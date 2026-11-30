@@ -318,6 +318,16 @@ ThreadPilot uses C#/.NET and WPF for its Windows desktop interface and integrate
 - Improve accessibility and localization readiness across major views.
 - Formalize release signing and distribution hardening.
 
+## ⭐ Star History
+
+<a href="https://www.star-history.com/#PrimeBuild-pc/ThreadPilot&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=PrimeBuild-pc/ThreadPilot&type=date&legend=top-left&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=PrimeBuild-pc/ThreadPilot&type=date&legend=top-left" />
+   <img alt="ThreadPilot star history chart" src="https://api.star-history.com/chart?repos=PrimeBuild-pc/ThreadPilot&type=date&legend=top-left" />
+ </picture>
+</a>
+
 ## 🤝 Contributing
 
 Contributions are welcome. Before opening a pull request, please read [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) and [`docs/CODE_OF_CONDUCT.md`](docs/CODE_OF_CONDUCT.md).
