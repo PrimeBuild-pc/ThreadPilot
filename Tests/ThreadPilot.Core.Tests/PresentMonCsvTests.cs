@@ -47,6 +47,7 @@ public class PresentMonCsvTests
             Assert.Equal(200, a.Peaks.Max());
             Assert.Equal(1, a.Dropped);
             Assert.InRange(a.Peaks.Length, 1, 240);
+            Assert.Throws<InvalidOperationException>(() => new CapturePairs().Add(groups[0] with { Seconds = 40 }, groups[1] with { Seconds = 40 }));
             Assert.Throws<OperationCanceledException>(() => PresentMonCsv.Read(path, new CancellationToken(true)));
             File.AppendAllText(path, "bad,row");
             Assert.Throws<InvalidDataException>(() => PresentMonCsv.Read(path, default));

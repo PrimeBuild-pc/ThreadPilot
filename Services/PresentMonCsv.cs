@@ -49,6 +49,9 @@ internal sealed record CaptureResult(FrameStream Stream, int Count, int? Dropped
     public string Summary => $"{Count:N0} present intervals · {Seconds:F1} s · median {Median:F2} ms · P99 {P99:F2} ms · {Count / Seconds:F1} FPS · {SpikesPerMinute:F1} spikes/min (>33.3 ms)"
         + (Dropped.HasValue ? $" · displayed {Count - Dropped}, dropped {Dropped}" : " · displayed/dropped unknown")
         + (Seconds < 30 ? " · short sample (<30 s)" : "");
+
+    // Shared by every stream read from one CSV, so streams of one capture never count as independent runs.
+    internal Guid Capture { get; init; } = Guid.NewGuid();
 }
 
 internal sealed class CapturePairs
@@ -78,8 +81,8 @@ internal sealed class CapturePairs
         return $"{this.pairs.Count} pairs · P99 A {aMin:F2}–{aMax:F2} ms / B {bMin:F2}–{bMax:F2} ms. {decision}";
     }
 
-    private static bool SameRun(CaptureResult x, CaptureResult y) => x.Stream == y.Stream && x.Count == y.Count
-        && x.Seconds == y.Seconds && x.Peaks.SequenceEqual(y.Peaks);
+    private static bool SameRun(CaptureResult x, CaptureResult y) => x.Capture == y.Capture || (x.Stream == y.Stream && x.Count == y.Count
+        && x.Seconds == y.Seconds && x.Peaks.SequenceEqual(y.Peaks));
 
     internal void Clear()
     {
@@ -118,6 +121,7 @@ internal static class PresentMonCsv
         }
 
         if (groups.Count == 0) throw new InvalidDataException("No valid frame intervals.");
+        var capture = Guid.NewGuid();
         return groups.Select(pair =>
         {
             token.ThrowIfCancellationRequested();
@@ -128,7 +132,7 @@ internal static class PresentMonCsv
             values.Sort();
             return new CaptureResult(pair.Key, values.Count, pair.Value.Lost, seconds,
                 (values[(values.Count - 1) / 2] + values[values.Count / 2]) / 2,
-                values[(int)Math.Ceiling(values.Count * 0.99) - 1], spikes * 60 / seconds, peaks);
+                values[(int)Math.Ceiling(values.Count * 0.99) - 1], spikes * 60 / seconds, peaks) { Capture = capture };
         }).ToArray();
     }
 }
