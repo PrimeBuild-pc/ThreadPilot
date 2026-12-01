@@ -2448,7 +2448,7 @@ namespace ThreadPilot.ViewModels
                         // Show notification about restart requirement
                         await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                         {
-                            System.Windows.MessageBox.Show(
+                            ThreadPilot.Helpers.AppMessageBox.Show(
                                 $"Registry priority has been set for {this.SelectedProcess.Name}.\n\n" +
                                 "The process must be restarted for the registry changes to take effect.\n\n" +
                                 $"{ProcessOperationUserMessages.PersistentLaunchTimePriorityNotice}\n\n" +

@@ -33,7 +33,8 @@ namespace ThreadPilot.ViewModels
             IEnhancedLoggingService? enhancedLoggingService = null,
             IActivityAuditService? activityAuditService = null,
             IApplicationSettingsService? settingsService = null,
-            IGameSessionService? gameSessionService = null)
+            IGameSessionService? gameSessionService = null,
+            IPowerPlanService? powerPlanService = null)
             : base(logger, enhancedLoggingService, activityAuditService)
         {
             this.systemTweaksService = systemTweaksService;
@@ -41,6 +42,7 @@ namespace ThreadPilot.ViewModels
             this.localizationService = localizationService;
             this.settingsService = settingsService;
             this.gameSessionService = gameSessionService;
+            this.powerPlanService = powerPlanService;
 
             this.systemTweaksService.TweakStatusChanged += this.OnTweakStatusChanged;
             this.localizationService.LanguageChanged += this.OnLanguageChanged;
@@ -54,7 +56,7 @@ namespace ThreadPilot.ViewModels
                 Enum.GetValues<SystemTweak>().Select(type => new SystemTweakItem
                 {
                     TweakType = type,
-                    IsGuidedAction = type is SystemTweak.MemoryIntegrity or SystemTweak.Hags or SystemTweak.WindowedOptimizations,
+                    IsGuidedAction = type is SystemTweak.MemoryIntegrity or SystemTweak.Hags or SystemTweak.WindowedOptimizations or SystemTweak.BackgroundRecording,
                     ToggleCommand = new AsyncRelayCommand<SystemTweakItem>(this.ToggleTweakAsync),
                     ActionCommand = new AsyncRelayCommand<SystemTweakItem>(this.OpenTweakSettingsAsync),
                 }));
@@ -112,6 +114,7 @@ namespace ThreadPilot.ViewModels
             {
                 TweakStatus status = item.TweakType switch
                 {
+                    SystemTweak.BackgroundRecording => await this.systemTweaksService.GetBackgroundRecordingStatusAsync(),
                     SystemTweak.GameMode => await this.systemTweaksService.GetGameModeStatusAsync(),
                     SystemTweak.CoreParking => await this.systemTweaksService.GetCoreParkingStatusAsync(),
                     SystemTweak.CStates => await this.systemTweaksService.GetCStatesStatusAsync(),
@@ -274,6 +277,7 @@ namespace ThreadPilot.ViewModels
             {
                 var text = item.TweakType switch
                 {
+                    SystemTweak.BackgroundRecording => ("SystemTweak_Recording_Name", "Background recording", "SystemTweak_Recording_Desc", "Open Windows Captures to change background recording for this user."),
                     SystemTweak.GameMode => ("SystemTweak_GameMode_Name", "Game Mode", "SystemTweak_GameMode_Desc", "Windows Game Mode scheduling optimizations"),
                     SystemTweak.CoreParking => ("SystemTweak_CoreParking_Name", "Prevent Core Parking", "SystemTweak_CoreParking_Desc", "Keeps all logical processors unparked for the active power plan while plugged in."),
                     SystemTweak.CStates => ("SystemTweak_CStates_Name", "C-States", "SystemTweak_CStates_Desc", "Controls CPU C-States for power management"),
@@ -295,7 +299,7 @@ namespace ThreadPilot.ViewModels
 
                 item.Name = this.Localize(text.Item1, text.Item2);
                 item.Description = this.Localize(text.Item3, text.Item4);
-                if (!string.IsNullOrEmpty(item.StatusText) && item.TweakType is not SystemTweak.Hags and not SystemTweak.WindowedOptimizations)
+                if (!string.IsNullOrEmpty(item.StatusText) && item.TweakType is not SystemTweak.Hags and not SystemTweak.WindowedOptimizations and not SystemTweak.BackgroundRecording)
                 {
                     item.StatusText = this.GetStatusText(new TweakStatus { IsAvailable = item.IsAvailable, IsEnabled = item.IsEnabled });
                 }

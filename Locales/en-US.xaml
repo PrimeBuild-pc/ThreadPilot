@@ -561,6 +561,10 @@
     <sys:String x:Key="MonitoringDisableDialog_Message">Automation monitoring will remain disabled after restart.</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Impact">Process power-plan, CPU mask, priority, and saved-rule automation will not run until you enable it again.</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Cancel">Cancel</sys:String>
+    <sys:String x:Key="Dialog_OK">OK</sys:String>
+    <sys:String x:Key="Dialog_Cancel">Cancel</sys:String>
+    <sys:String x:Key="Dialog_Yes">Yes</sys:String>
+    <sys:String x:Key="Dialog_No">No</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Confirm">Disable monitoring</sys:String>
     <sys:String x:Key="SettingsWindow_Discard">Discard</sys:String>
     <sys:String x:Key="SettingsWindow_Save">Save</sys:String>
@@ -594,6 +598,8 @@
     <sys:String x:Key="SystemTweak_MemoryIntegrity_Desc">Opens Windows Security. Disabling this protection reduces system security and may require a restart.</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Name">Hardware-accelerated GPU scheduling</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Desc">Opens Windows graphics settings to let you review HAGS.</sys:String>
+    <sys:String x:Key="SystemTweak_Recording_Name">Background recording</sys:String>
+    <sys:String x:Key="SystemTweak_Recording_Desc">Open Windows Captures to change background recording for this user.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Name">Optimizations for windowed games</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">Opens Windows graphics settings to manage Flip Model optimizations.</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">USB Selective Suspend</sys:String>
@@ -807,4 +813,7 @@
     <sys:String x:Key="SettingsView_ShortcutAlt">Alt</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShift">Shift</sys:String>
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
+    <sys:String x:Key="GameDiagnostics_Inspect">Inspect game settings</sys:String>
+    <sys:String x:Key="GameDiagnostics_Compare">Compare two captures</sys:String>
+    <sys:String x:Key="GameDiagnostics_Export">Save edited report…</sys:String>
 </ResourceDictionary>

@@ -141,7 +141,7 @@ namespace ThreadPilot.ViewModels
             {
                 this.logger.LogError(ex, "Failed to create mask");
                 this.StatusMessage = $"Error creating mask: {ex.Message}";
-                MessageBox.Show($"Failed to create mask: {ex.Message}", "Error",
+                ThreadPilot.Helpers.AppMessageBox.Show($"Failed to create mask: {ex.Message}", "Error",
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -162,7 +162,7 @@ namespace ThreadPilot.ViewModels
                 // 1. Check if mask is the "All Cores" baseline (cannot be deleted)
                 if (maskName == "All Cores")
                 {
-                    MessageBox.Show(
+                    ThreadPilot.Helpers.AppMessageBox.Show(
                         "The 'All Cores' mask is the baseline mask and cannot be deleted.\n\n" +
                         "This mask is required as the default fallback for all processes.",
                         "Cannot Delete Baseline Mask",
@@ -175,7 +175,7 @@ namespace ThreadPilot.ViewModels
                 bool isActivelyApplied = await this.coreMaskService.IsMaskActivelyAppliedAsync(maskId);
                 if (isActivelyApplied)
                 {
-                    MessageBox.Show(
+                    ThreadPilot.Helpers.AppMessageBox.Show(
                         $"The mask '{maskName}' is currently applied to one or more running processes.\n\n" +
                         "You must change the mask on those processes before deleting this mask.\n\n" +
                         "Go to the Processes tab to change the affinity of the affected processes.",
@@ -195,7 +195,7 @@ namespace ThreadPilot.ViewModels
                         profileList += $"\n  ... and {referencingProfiles.Count - 10} more";
                     }
 
-                    var result = MessageBox.Show(
+                    var result = ThreadPilot.Helpers.AppMessageBox.Show(
                         $"The mask '{maskName}' is referenced by the following profiles/rules:\n\n" +
                         $"  - {profileList}\n\n" +
                         "If you delete this mask, these profiles will be updated to use the 'All Cores' mask instead.\n\n" +
@@ -216,7 +216,7 @@ namespace ThreadPilot.ViewModels
                 else
                 {
                     // Simple confirmation
-                    var result = MessageBox.Show(
+                    var result = ThreadPilot.Helpers.AppMessageBox.Show(
                         $"Are you sure you want to delete the mask '{maskName}'?",
                         "Confirm Delete",
                         MessageBoxButton.YesNo,
@@ -239,7 +239,7 @@ namespace ThreadPilot.ViewModels
             {
                 this.logger.LogError(ex, "Failed to delete mask");
                 this.StatusMessage = $"Error deleting mask: {ex.Message}";
-                MessageBox.Show($"Failed to delete mask: {ex.Message}", "Error",
+                ThreadPilot.Helpers.AppMessageBox.Show($"Failed to delete mask: {ex.Message}", "Error",
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -267,7 +267,7 @@ namespace ThreadPilot.ViewModels
             {
                 this.logger.LogError(ex, "Failed to duplicate mask");
                 this.StatusMessage = $"Error duplicating mask: {ex.Message}";
-                MessageBox.Show($"Failed to duplicate mask: {ex.Message}", "Error",
+                ThreadPilot.Helpers.AppMessageBox.Show($"Failed to duplicate mask: {ex.Message}", "Error",
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }

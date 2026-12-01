@@ -561,6 +561,10 @@
     <sys:String x:Key="MonitoringDisableDialog_Message">自动化监控在重启后仍将保持禁用。</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Impact">在再次启用前，进程电源计划、CPU 掩码、优先级和已保存规则的自动化不会运行。</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Cancel">取消</sys:String>
+    <sys:String x:Key="Dialog_OK">确定</sys:String>
+    <sys:String x:Key="Dialog_Cancel">取消</sys:String>
+    <sys:String x:Key="Dialog_Yes">是</sys:String>
+    <sys:String x:Key="Dialog_No">否</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Confirm">禁用监控</sys:String>
     <sys:String x:Key="SettingsWindow_Discard">放弃更改</sys:String>
     <sys:String x:Key="SettingsWindow_Save">保存</sys:String>
@@ -594,6 +598,8 @@
     <sys:String x:Key="SystemTweak_MemoryIntegrity_Desc">打开 Windows 安全中心。关闭此保护会降低系统安全性，并且可能需要重启。</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Name">硬件加速 GPU 计划</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Desc">打开 Windows 图形设置以查看 HAGS。</sys:String>
+    <sys:String x:Key="SystemTweak_Recording_Name">后台录制</sys:String>
+    <sys:String x:Key="SystemTweak_Recording_Desc">打开 Windows 捕获设置以更改此用户的后台录制。</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Name">窗口化游戏优化</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">打开 Windows 图形设置以管理 Flip Model 优化。</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">USB 选择性暂停</sys:String>
@@ -807,4 +813,7 @@
     <sys:String x:Key="SettingsView_ShortcutAlt">Alt</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShift">Shift</sys:String>
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
+    <sys:String x:Key="GameDiagnostics_Inspect">检查游戏设置</sys:String>
+    <sys:String x:Key="GameDiagnostics_Compare">比较两次捕获</sys:String>
+    <sys:String x:Key="GameDiagnostics_Export">保存编辑后的报告…</sys:String>
 </ResourceDictionary>

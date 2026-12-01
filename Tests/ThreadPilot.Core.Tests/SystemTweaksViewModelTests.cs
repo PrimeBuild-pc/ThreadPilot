@@ -7,11 +7,24 @@ namespace ThreadPilot.Core.Tests
 
     public sealed class SystemTweaksViewModelTests
     {
+        [Theory]
+        [InlineData(0, 1, 1, 1, "Disabled by Windows policy")]
+        [InlineData(null, null, null, null, "Unknown (check Windows Captures)")]
+        [InlineData(1, 1, 1, 1, "Enabled")]
+        [InlineData(null, 0, 1, 1, "Disabled")]
+        public void RecordingReflectsPolicyAndExplicitValues(int? policy, int? capture, int? store, int? history, string expected)
+            => Assert.Equal(expected, SystemTweaksService.DescribeRecording(policy, capture, store, history));
+
+        [Fact]
+        public void LocalDiagnosticSnapshotIncludesParking()
+            => Assert.Contains("parked logical processors", GameDiagnosticReport.Read());
+
         [Fact]
         public async Task LoadAsync_QueriesEverySupportedTweakExactlyOnce()
         {
             var harness = new Harness();
             var status = new TweakStatus { IsEnabled = true, IsAvailable = true };
+            harness.Tweaks.Setup(service => service.GetBackgroundRecordingStatusAsync()).ReturnsAsync(status);
             harness.Tweaks.Setup(service => service.GetGameModeStatusAsync()).ReturnsAsync(status);
             harness.Tweaks.Setup(service => service.GetCoreParkingStatusAsync()).ReturnsAsync(status);
             harness.Tweaks.Setup(service => service.GetCStatesStatusAsync()).ReturnsAsync(status);
@@ -33,6 +46,7 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(Enum.GetValues<SystemTweak>().Length, viewModel.TweakItems.Count);
             Assert.All(viewModel.TweakItems.Where(item => !item.IsGuidedAction), item => Assert.True(item.IsEnabled));
             Assert.All(viewModel.TweakItems, item => Assert.True(item.IsAvailable));
+            harness.Tweaks.Verify(service => service.GetBackgroundRecordingStatusAsync(), Times.Once);
             harness.Tweaks.Verify(service => service.GetGameModeStatusAsync(), Times.Once);
             harness.Tweaks.Verify(service => service.GetCoreParkingStatusAsync(), Times.Once);
             harness.Tweaks.Verify(service => service.GetCStatesStatusAsync(), Times.Once);

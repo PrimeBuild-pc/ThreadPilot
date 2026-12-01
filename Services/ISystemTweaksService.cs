@@ -61,6 +61,8 @@ namespace ThreadPilot.Services
 
         Task<TweakStatus> GetMemoryIntegrityStatusAsync();
 
+        Task<TweakStatus> GetBackgroundRecordingStatusAsync();
+
         Task<bool> OpenSettingsAsync(SystemTweak tweak);
     }
 
@@ -109,6 +111,7 @@ namespace ThreadPilot.Services
         PowerThrottling,
         HighSchedulingCategory,
         MenuShowDelay,
+        BackgroundRecording,
     }
 }
 

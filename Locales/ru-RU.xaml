@@ -561,6 +561,10 @@
     <sys:String x:Key="MonitoringDisableDialog_Message">Мониторинг автоматизации останется отключенным после перезапуска.</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Impact">Автоматизация планов питания, масок ЦП, приоритетов и сохраненных правил не будет выполняться, пока вы не включите ее снова.</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Cancel">Отмена</sys:String>
+    <sys:String x:Key="Dialog_OK">ОК</sys:String>
+    <sys:String x:Key="Dialog_Cancel">Отмена</sys:String>
+    <sys:String x:Key="Dialog_Yes">Да</sys:String>
+    <sys:String x:Key="Dialog_No">Нет</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Confirm">Отключить мониторинг</sys:String>
     <sys:String x:Key="SettingsWindow_Discard">Отбросить</sys:String>
     <sys:String x:Key="SettingsWindow_Save">Сохранить</sys:String>
@@ -594,6 +598,8 @@
     <sys:String x:Key="SystemTweak_MemoryIntegrity_Desc">Открывает Безопасность Windows. Отключение снижает безопасность и может потребовать перезагрузки.</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Name">Аппаратное планирование GPU</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Desc">Открывает параметры графики Windows для проверки HAGS.</sys:String>
+    <sys:String x:Key="SystemTweak_Recording_Name">Фоновая запись</sys:String>
+    <sys:String x:Key="SystemTweak_Recording_Desc">Открывает раздел «Клипы» Windows, чтобы изменить фоновую запись для этого пользователя.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Name">Оптимизация оконных игр</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">Открывает параметры графики Windows для управления Flip Model.</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">Выборочная приостановка USB</sys:String>
@@ -807,4 +813,7 @@
     <sys:String x:Key="SettingsView_ShortcutAlt">Alt</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShift">Shift</sys:String>
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
+    <sys:String x:Key="GameDiagnostics_Inspect">Проверить настройки игры</sys:String>
+    <sys:String x:Key="GameDiagnostics_Compare">Сравнить две записи</sys:String>
+    <sys:String x:Key="GameDiagnostics_Export">Сохранить изменённый отчёт…</sys:String>
 </ResourceDictionary>

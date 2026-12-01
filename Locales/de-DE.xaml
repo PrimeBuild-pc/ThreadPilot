@@ -561,6 +561,10 @@
     <sys:String x:Key="MonitoringDisableDialog_Message">Die Automatisierungsüberwachung bleibt auch nach einem Neustart deaktiviert.</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Impact">Automatisierung für Energiepläne, CPU-Masken, Prioritäten und gespeicherte Regeln läuft erst nach erneutem Aktivieren wieder.</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Cancel">Abbrechen</sys:String>
+    <sys:String x:Key="Dialog_OK">OK</sys:String>
+    <sys:String x:Key="Dialog_Cancel">Abbrechen</sys:String>
+    <sys:String x:Key="Dialog_Yes">Ja</sys:String>
+    <sys:String x:Key="Dialog_No">Nein</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Confirm">Überwachung deaktivieren</sys:String>
     <sys:String x:Key="SettingsWindow_Discard">Verwerfen</sys:String>
     <sys:String x:Key="SettingsWindow_Save">Speichern</sys:String>
@@ -594,6 +598,8 @@
     <sys:String x:Key="SystemTweak_MemoryIntegrity_Desc">Öffnet Windows-Sicherheit. Das Deaktivieren verringert die Systemsicherheit und kann einen Neustart erfordern.</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Name">Hardwarebeschleunigte GPU-Planung</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Desc">Öffnet die Windows-Grafikeinstellungen zur Prüfung von HAGS.</sys:String>
+    <sys:String x:Key="SystemTweak_Recording_Name">Hintergrundaufnahme</sys:String>
+    <sys:String x:Key="SystemTweak_Recording_Desc">Öffnet die Windows-Aufnahmeeinstellungen, um die Hintergrundaufnahme für diesen Benutzer zu ändern.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Name">Optimierungen für Fensterspiele</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">Öffnet die Windows-Grafikeinstellungen für Flip-Model-Optimierungen.</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">Selektives USB-Energiesparen</sys:String>
@@ -807,4 +813,7 @@
     <sys:String x:Key="SettingsView_ShortcutAlt">Alt</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShift">Umschalt</sys:String>
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
+    <sys:String x:Key="GameDiagnostics_Inspect">Spieleinstellungen prüfen</sys:String>
+    <sys:String x:Key="GameDiagnostics_Compare">Zwei Aufzeichnungen vergleichen</sys:String>
+    <sys:String x:Key="GameDiagnostics_Export">Bearbeiteten Bericht speichern…</sys:String>
 </ResourceDictionary>

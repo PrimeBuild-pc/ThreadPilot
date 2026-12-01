@@ -1,0 +1,50 @@
+<Window x:Class="ThreadPilot.Views.CaptureComparisonWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="PresentMon · Game Boost" Width="760" Height="690" MinWidth="480" WindowStartupLocation="CenterOwner"
+ Background="{DynamicResource AppBackgroundBrush}" Foreground="{DynamicResource TextPrimaryBrush}" FontFamily="{DynamicResource AppFontFamily}">
+ <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="20">
+  <TextBlock Text="Compare two captures" FontSize="20" FontWeight="SemiBold"/>
+  <TextBlock Text="PresentMon 2.6.0 · --v1_metrics. Use the same scene after warm-up. Record resolution, frame cap, VRR, frame generation, power plan and rule changes for each run." TextWrapping="Wrap" Margin="0,6"/>
+  <WrapPanel><Button x:Name="LoadA" Click="Import" Content="Load A…" Padding="10,4"/><Button x:Name="LoadB" Click="Import" Content="Load B…" Padding="10,4" Margin="8,0"/><Button x:Name="StopImport" Click="CancelImport" Content="Cancel import" IsEnabled="False"/></WrapPanel>
+  <TextBlock x:Name="Status" TextWrapping="Wrap" Margin="0,4"/>
+  <TextBlock Text="A · baseline"/><ComboBox x:Name="StreamA" SelectionChanged="SelectStream" DisplayMemberPath="Stream" AutomationProperties.Name="Baseline process and swap chain"/>
+  <TextBox x:Name="NotesA" AutomationProperties.Name="Baseline conditions" ToolTip="Baseline conditions"/>
+  <TextBlock x:Name="MetricsA" TextWrapping="Wrap"/>
+  <TextBlock Text="B · candidate" Margin="0,10,0,0"/><ComboBox x:Name="StreamB" SelectionChanged="SelectStream" DisplayMemberPath="Stream" AutomationProperties.Name="Candidate process and swap chain"/>
+  <TextBox x:Name="NotesB" AutomationProperties.Name="Candidate conditions" ToolTip="Candidate conditions"/>
+  <TextBlock x:Name="MetricsB" TextWrapping="Wrap"/>
+  <TextBlock x:Name="Assessment" TextWrapping="Wrap" Margin="0,10"/>
+  <Viewbox Stretch="Fill" Height="110"><Canvas Width="480" Height="100" Background="{DynamicResource CardSurfaceBrush}" ClipToBounds="True">
+   <Polyline x:Name="LineA" Stroke="SkyBlue" StrokeThickness="1.5"/><Polyline x:Name="LineB" Stroke="Orange" StrokeThickness="1.5"/>
+  </Canvas></Viewbox>
+  <TextBlock x:Name="Scale" TextWrapping="Wrap"/>
+  <TextBlock Text="External CSVs have no aligned ThreadPilot audit markers. Use the Performance timeline to annotate applied changes. Repeat at least three balanced pairs before choosing a rule for this game in Processes." TextWrapping="Wrap" Margin="0,8"/>
+  <CheckBox x:Name="Matched" Content="I matched the scene, warm-up, cap and display settings and balanced run order." Margin="0,4"/>
+  <WrapPanel>
+   <Button Content="Add independent pair" Click="AddPair"/>
+   <Button x:Name="ReviewRule" Content="Review rule for this game…" Click="OpenRules" IsEnabled="False" Margin="8,0"/>
+   <Button Content="Clear pairs" Click="ClearPairs"/>
+  </WrapPanel>
+  <TextBlock x:Name="PairResult" TextWrapping="Wrap"/>
+  <Expander Header="Recent ThreadPilot activity (local clock)" Expanded="ReadActivity">
+   <TextBox x:Name="Activity" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="160" VerticalScrollBarVisibility="Auto"/>
+  </Expander>
+  <Expander Header="Conditions and manual tests for this game">
+   <StackPanel Margin="8">
+    <TextBlock Text="CPU placement and priority" FontWeight="SemiBold"/>
+    <TextBlock Text="Compare free scheduling with P-cores or the selected L3 group. Test background offload separately. On dual-CCD X3D, check the optimizer driver and parking on Balanced in Power Plans. In Processes, test High only for this game or Below Normal for one competing process. Check audio and streaming in each run." TextWrapping="Wrap"/>
+    <TextBlock Text="Display and latency" FontWeight="SemiBold" Margin="0,6,0,0"/>
+    <TextBlock Text="For windowed DX10/11 games, check Windows Graphics settings, Auto HDR and the app override. If frames plateau at a cap, record your limiter (including RTSS or FlatLine), in-game cap and NVIDIA Control Panel → Manage 3D settings → Max Frame Rate. Record global and program overrides separately for V-Sync, Low Latency Mode and Power Management. Check Reflex in the game." TextWrapping="Wrap"/>
+    <TextBlock Text="Unreal and title-specific tests" FontWeight="SemiBold" Margin="0,6,0,0"/>
+    <TextBlock Text="For repeatable traversal spikes, test title-specific streaming settings and inspect pop-in. Adjust the texture pool only with measured VRAM pressure. Separate cold and warm shader cache runs; see SCSKiller for supported games. Check frame smoothing when another cap conflicts. GC tuning needs long runs with memory and GC traces. Use the title’s own guide for fixes such as Batman: Arkham City." TextWrapping="Wrap"/>
+   </StackPanel>
+  </Expander>
+  <Separator Margin="0,12"/>
+  <TextBlock Text="Guided capture · PresentMon 2.6.0" FontWeight="SemiBold"/>
+  <TextBlock Text="Select the actual game executable, then launch the game normally. After loading, start a 30-second segment. Save the CSV locally to compare later." TextWrapping="Wrap"/>
+  <WrapPanel Margin="0,6"><Button x:Name="Arm" Content="Choose game and arm…" Click="ArmGame"/>
+   <Button x:Name="StartMeasurement" Content="Start segment" Click="StartSegment" IsEnabled="False" Margin="6,0"/>
+   <Button x:Name="StopCapture" Content="Cancel capture" Click="CancelCapture" IsEnabled="False"/>
+  </WrapPanel><TextBlock x:Name="RecorderStatus" TextWrapping="Wrap"/>
+ </StackPanel></ScrollViewer>
+</Window>

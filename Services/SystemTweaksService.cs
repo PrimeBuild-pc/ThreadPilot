@@ -247,11 +247,45 @@ namespace ThreadPilot.Services
             }
         }
 
+        public Task<TweakStatus> GetBackgroundRecordingStatusAsync()
+        {
+            try
+            {
+                using var policy = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Policies\Microsoft\Windows\GameDVR");
+                var restriction = policy?.GetValue("AllowGameDVR");
+                if (restriction is 0 || !WindowsSessionUser.IsCurrent())
+                    return Task.FromResult(new TweakStatus { IsAvailable = true, StatusText = restriction is 0
+                        ? "Disabled by Windows policy" : "Unknown (different or unavailable session user)" });
+
+                using var settings = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\GameDVR");
+                using var store = Registry.CurrentUser.OpenSubKey(@"System\GameConfigStore");
+                return Task.FromResult(new TweakStatus
+                {
+                    IsAvailable = true,
+                    StatusText = DescribeRecording(restriction, settings?.GetValue("AppCaptureEnabled"),
+                        store?.GetValue("GameDVR_Enabled"), settings?.GetValue("HistoricalCaptureEnabled")),
+                });
+            }
+            catch (Exception ex) when (ex is UnauthorizedAccessException or SecurityException or System.Security.Principal.IdentityNotMappedException)
+            {
+                return Task.FromResult(new TweakStatus { IsAvailable = true, StatusText = "Unknown (check Windows Captures)" });
+            }
+        }
+
+        internal static string DescribeRecording(object? policy, object? capture, object? gameDvr, object? history)
+        {
+            if (policy is 0) return "Disabled by Windows policy";
+            if (policy is not (null or 1)) return "Unknown Windows policy";
+            if (capture is 0 || gameDvr is 0 || history is 0) return "Disabled";
+            return capture is 1 && gameDvr is 1 && history is 1 ? "Enabled" : "Unknown (check Windows Captures)";
+        }
+
         public Task<bool> OpenSettingsAsync(SystemTweak tweak)
         {
             var uri = tweak switch
             {
                 SystemTweak.MemoryIntegrity => "windowsdefender://coreisolation",
+                SystemTweak.BackgroundRecording => "ms-settings:gaming-gamedvr",
                 SystemTweak.Hags or SystemTweak.WindowedOptimizations => "ms-settings:display-advancedgraphics-default",
                 _ => null,
             };

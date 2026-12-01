@@ -561,6 +561,10 @@
     <sys:String x:Key="MonitoringDisableDialog_Message">La supervisión de automatización seguirá deshabilitada después de reiniciar.</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Impact">La automatización de planes de energía, máscaras de CPU, prioridades y reglas guardadas no se ejecutará hasta volver a habilitarla.</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Cancel">Cancelar</sys:String>
+    <sys:String x:Key="Dialog_OK">Aceptar</sys:String>
+    <sys:String x:Key="Dialog_Cancel">Cancelar</sys:String>
+    <sys:String x:Key="Dialog_Yes">Sí</sys:String>
+    <sys:String x:Key="Dialog_No">No</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Confirm">Deshabilitar supervisión</sys:String>
     <sys:String x:Key="SettingsWindow_Discard">Descartar</sys:String>
     <sys:String x:Key="SettingsWindow_Save">Guardar</sys:String>
@@ -594,6 +598,8 @@
     <sys:String x:Key="SystemTweak_MemoryIntegrity_Desc">Abre Seguridad de Windows. Desactivarla reduce la seguridad y puede requerir reiniciar.</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Name">Programación de GPU acelerada por hardware</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Desc">Abre la configuración gráfica de Windows para revisar HAGS.</sys:String>
+    <sys:String x:Key="SystemTweak_Recording_Name">Grabación en segundo plano</sys:String>
+    <sys:String x:Key="SystemTweak_Recording_Desc">Abre Capturas de Windows para cambiar la grabación en segundo plano de este usuario.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Name">Optimizaciones para juegos en ventana</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">Abre la configuración gráfica de Windows para administrar Flip Model.</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">Suspensión selectiva USB</sys:String>
@@ -807,4 +813,7 @@
     <sys:String x:Key="SettingsView_ShortcutAlt">Alt</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShift">Mayús</sys:String>
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
+    <sys:String x:Key="GameDiagnostics_Inspect">Revisar ajustes del juego</sys:String>
+    <sys:String x:Key="GameDiagnostics_Compare">Comparar dos capturas</sys:String>
+    <sys:String x:Key="GameDiagnostics_Export">Guardar informe editado…</sys:String>
 </ResourceDictionary>

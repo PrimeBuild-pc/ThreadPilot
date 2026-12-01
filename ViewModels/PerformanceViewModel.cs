@@ -180,6 +180,20 @@ namespace ThreadPilot.ViewModels
             this.systemTweaksService.TweakStatusChanged += this.OnTweakStatusChanged;
         }
 
+        internal async Task<string> GetCaptureContextAsync()
+        {
+            var lines = this.TimelineEvents.Select(e => (e.Timestamp, Text: $"{e.Category} · {e.Detail}")).ToList();
+            if (this.ActivityAuditService != null)
+            {
+                var entries = await this.ActivityAuditService.GetEntriesAsync(DateTime.Now.AddHours(-2));
+                lines.AddRange(entries.Where(e => e.Category is ActivityAuditCategories.GameBoost or ActivityAuditCategories.Rules
+                    or ActivityAuditCategories.PowerPlans or ActivityAuditCategories.Affinity or ActivityAuditCategories.Priority)
+                    .Select(e => (e.Timestamp, $"{e.Category} · {e.Message} {e.Details}")));
+            }
+            return string.Join(Environment.NewLine, lines.OrderByDescending(e => e.Timestamp).Take(40)
+                .Select(e => $"{e.Timestamp.ToLocalTime():HH:mm:ss} · {e.Text}"));
+        }
+
         public override async Task InitializeAsync()
         {
             this.MonitoringStateText = "Stopped";

@@ -561,6 +561,10 @@
     <sys:String x:Key="MonitoringDisableDialog_Message">Il monitoraggio dell'automazione rimarrà disabilitato anche dopo il riavvio.</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Impact">L'automazione di piano energetico, maschera CPU, priorità e regole salvate non verrà eseguita finché non la riabiliti.</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Cancel">Annulla</sys:String>
+    <sys:String x:Key="Dialog_OK">OK</sys:String>
+    <sys:String x:Key="Dialog_Cancel">Annulla</sys:String>
+    <sys:String x:Key="Dialog_Yes">Sì</sys:String>
+    <sys:String x:Key="Dialog_No">No</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Confirm">Disabilita monitoraggio</sys:String>
     <sys:String x:Key="SettingsWindow_Discard">Scartare</sys:String>
     <sys:String x:Key="SettingsWindow_Save">Salva</sys:String>
@@ -594,6 +598,8 @@
     <sys:String x:Key="SystemTweak_MemoryIntegrity_Desc">Apre Sicurezza di Windows. Disattivare questa protezione riduce la sicurezza e può richiedere il riavvio.</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Name">Pianificazione GPU con accelerazione hardware</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Desc">Apre le impostazioni grafiche di Windows per controllare HAGS.</sys:String>
+    <sys:String x:Key="SystemTweak_Recording_Name">Registrazione in background</sys:String>
+    <sys:String x:Key="SystemTweak_Recording_Desc">Apre Acquisizioni di Windows per modificare la registrazione in background di questo utente.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Name">Ottimizzazioni per giochi in finestra</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">Apre le impostazioni grafiche di Windows per gestire le ottimizzazioni Flip Model.</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">Sospensione selettiva USB</sys:String>
@@ -807,4 +813,7 @@
     <sys:String x:Key="SettingsView_ShortcutAlt">Alt</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShift">Maiusc</sys:String>
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
+    <sys:String x:Key="GameDiagnostics_Inspect">Diagnostica gioco</sys:String>
+    <sys:String x:Key="GameDiagnostics_Compare">Confronta due catture</sys:String>
+    <sys:String x:Key="GameDiagnostics_Export">Salva il rapporto modificato…</sys:String>
 </ResourceDictionary>
