@@ -4,6 +4,7 @@ namespace ThreadPilot.Services
     using System.Collections.Generic;
     using System.IO;
     using System.Linq;
+    using ThreadPilot.Models;
 
     /// <summary>
     /// Deterministic lists Game Boost decides with. Audio and voice (Discord), capture (OBS) and
@@ -89,6 +90,19 @@ namespace ThreadPilot.Services
             return name.Length > 0
                 && (Matches(userBackground, name, executablePath)
                     || (mode == GameBoostMode.Isolation && IsolationExtraProcesses.Any(entry => Normalize(entry).Equals(name, StringComparison.OrdinalIgnoreCase))));
+        }
+
+        /// <summary>
+        /// A game the user handed to Intel APO: in that mode neither Game Boost nor saved rules change its CPU Sets or affinity.
+        /// ThreadPilot cannot read APO's own per-game list, so the user repeats it here.
+        /// </summary>
+        public static bool IsApoGame(ApplicationSettingsModel settings, string? processName, string? executablePath)
+        {
+            var name = Normalize(processName);
+            return settings.GameBoostEnabled
+                && settings.GameBoostMode == GameBoostMode.IntelApo
+                && name.Length > 0
+                && Matches(settings.GameBoostApoGames, name, executablePath);
         }
 
         /// <summary>Every name <see cref="IsListedBackground"/> can match (path entries by file name): a cheap prefilter, not the decision.</summary>

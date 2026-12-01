@@ -19,6 +19,7 @@ namespace ThreadPilot.ViewModels
         private readonly IGameSessionService? gameSessionService;
         private bool isLoadingGameBoost;
         private readonly IPowerPlanService? powerPlanService;
+        private readonly ICpuTopologyService? cpuTopologyService;
 
         [ObservableProperty]
         private string gameDiagnostics = string.Empty;
@@ -57,6 +58,22 @@ namespace ThreadPilot.ViewModels
         private bool gameBoostIsolation;
 
         [ObservableProperty]
+        private bool gameBoostIntelApo;
+
+        /// <summary>The Intel APO mode is offered only on CPUs Intel lists, or when it is already selected.</summary>
+        [ObservableProperty]
+        private bool isIntelApoAvailable;
+
+        [ObservableProperty]
+        private bool intelApoDriverMissing;
+
+        [ObservableProperty]
+        private string intelApoStatusText = string.Empty;
+
+        [ObservableProperty]
+        private string gameBoostApoGamesText = string.Empty;
+
+        [ObservableProperty]
         private bool gameBoostAboveNormal;
 
         [ObservableProperty]
@@ -90,11 +107,11 @@ namespace ThreadPilot.ViewModels
                 {
                     this.IsGameBoostAvailable = true;
                     this.GameBoostEnabled = settings.GameBoostEnabled;
-                    this.GameBoostIsolation = settings.GameBoostMode == GameBoostMode.Isolation;
-                    this.GameBoostAutomatic = !this.GameBoostIsolation;
+                    this.SelectMode(settings.GameBoostMode);
                     this.GameBoostAboveNormal = settings.GameBoostAboveNormalPriority;
                     this.GameBoostManualGamesText = string.Join(Environment.NewLine, settings.GameBoostManualGames);
                     this.GameBoostExcludedGamesText = string.Join(Environment.NewLine, settings.GameBoostExcludedGames);
+                    this.GameBoostApoGamesText = string.Join(Environment.NewLine, settings.GameBoostApoGames);
                     this.GameBoostBackgroundText = string.Join(Environment.NewLine, settings.GameBoostBackgroundProcesses);
                 }
                 finally
@@ -103,8 +120,68 @@ namespace ThreadPilot.ViewModels
                 }
             });
 
+            await this.RefreshIntelApoAsync(settings.GameBoostMode == GameBoostMode.IntelApo);
             await this.RefreshGameBoostDecisionTextAsync();
         }
+
+        private async Task RefreshIntelApoAsync(bool selected)
+        {
+            if (this.cpuTopologyService == null)
+            {
+                await InvokeOnUiAsync(() => this.IsIntelApoAvailable = selected);
+                return;
+            }
+
+            var topology = await this.cpuTopologyService.DetectTopologyAsync();
+            var performanceCores = topology.LogicalCores
+                .Where(core => core.CoreType == CpuCoreType.PerformanceCore)
+                .Select(core => core.PhysicalCoreId)
+                .Distinct()
+                .Count();
+            var level = IntelApo.Classify(topology.CpuBrand, performanceCores);
+            var (driver, appInstalled) = level == IntelApoSupportLevel.None
+                ? (true, false)
+                : await Task.Run(() => (IntelApo.HasDttDriver(), IntelApo.FindAppUserModelId() != null));
+            var status = new List<string>
+            {
+                level == IntelApoSupportLevel.Full
+                    ? this.Localize("GameBoost_IntelApo_Full", "This CPU is on Intel's verified list for APO.")
+                    : this.Localize("GameBoost_IntelApo_Limited", "On this CPU Intel APO works only in Advanced Mode, without Intel validation."),
+                appInstalled
+                    ? this.Localize("GameBoost_IntelApo_AppInstalled", "Intel APO app installed.")
+                    : this.Localize("GameBoost_IntelApo_AppMissing", "Intel APO app not installed: Open Intel APO leads to the Microsoft Store."),
+            };
+            if (!driver)
+            {
+                status.Add(this.Localize("GameBoost_IntelApo_NoDriver", "Intel DTT driver not found: APO does not work without it, and it may also need enabling in the BIOS."));
+            }
+
+            await InvokeOnUiAsync(() =>
+            {
+                this.IsIntelApoAvailable = level != IntelApoSupportLevel.None || selected;
+                this.IntelApoDriverMissing = !driver;
+                this.IntelApoStatusText = level == IntelApoSupportLevel.None ? string.Empty : string.Join(" ", status);
+            });
+        }
+
+        [RelayCommand]
+        private void OpenIntelApo()
+        {
+            try
+            {
+                IntelApo.OpenAppOrStore();
+            }
+            catch (Exception ex)
+            {
+                this.SetError(this.Localize("GameBoost_IntelApo_OpenFailed", "Could not open Intel APO"), ex);
+            }
+        }
+
+        [RelayCommand]
+        private void OpenIntelApoGames() => this.OpenExternalLink(IntelApo.SupportedGamesUrl);
+
+        [RelayCommand]
+        private void OpenIntelDttDriver() => this.OpenExternalLink(IntelApo.DriverUrl);
 
         [RelayCommand]
         private Task SaveGameBoostListsAsync() => this.SaveGameBoostAsync();
@@ -113,22 +190,26 @@ namespace ThreadPilot.ViewModels
 
         partial void OnGameBoostAboveNormalChanged(bool value) => this.QueueGameBoostSave();
 
-        partial void OnGameBoostIsolationChanged(bool value)
-        {
-            if (this.GameBoostAutomatic == value)
-            {
-                this.GameBoostAutomatic = !value;
-            }
+        partial void OnGameBoostAutomaticChanged(bool value) => this.OnModeChosen(value, GameBoostMode.Automatic);
 
-            this.QueueGameBoostSave();
+        partial void OnGameBoostIsolationChanged(bool value) => this.OnModeChosen(value, GameBoostMode.Isolation);
+
+        partial void OnGameBoostIntelApoChanged(bool value) => this.OnModeChosen(value, GameBoostMode.IntelApo);
+
+        private void OnModeChosen(bool chosen, GameBoostMode mode)
+        {
+            if (chosen)
+            {
+                this.SelectMode(mode);
+                this.QueueGameBoostSave();
+            }
         }
 
-        partial void OnGameBoostAutomaticChanged(bool value)
+        private void SelectMode(GameBoostMode mode)
         {
-            if (this.GameBoostIsolation == value)
-            {
-                this.GameBoostIsolation = !value;
-            }
+            this.GameBoostAutomatic = mode == GameBoostMode.Automatic;
+            this.GameBoostIsolation = mode == GameBoostMode.Isolation;
+            this.GameBoostIntelApo = mode == GameBoostMode.IntelApo;
         }
 
         private void QueueGameBoostSave()
@@ -149,10 +230,13 @@ namespace ThreadPilot.ViewModels
             }
 
             var enabled = this.GameBoostEnabled;
-            var mode = this.GameBoostIsolation ? GameBoostMode.Isolation : GameBoostMode.Automatic;
+            var mode = this.GameBoostIntelApo ? GameBoostMode.IntelApo
+                : this.GameBoostIsolation ? GameBoostMode.Isolation
+                : GameBoostMode.Automatic;
             var aboveNormal = this.GameBoostAboveNormal;
             var manualGames = SplitLines(this.GameBoostManualGamesText);
             var excludedGames = SplitLines(this.GameBoostExcludedGamesText);
+            var apoGames = SplitLines(this.GameBoostApoGamesText);
             var backgroundProcesses = SplitLines(this.GameBoostBackgroundText);
 
             await this.settingsService.EditSettingsAsync(draft =>
@@ -162,6 +246,7 @@ namespace ThreadPilot.ViewModels
                 draft.GameBoostAboveNormalPriority = aboveNormal;
                 draft.GameBoostManualGames = manualGames;
                 draft.GameBoostExcludedGames = excludedGames;
+                draft.GameBoostApoGames = apoGames;
                 draft.GameBoostBackgroundProcesses = backgroundProcesses;
             });
             await this.LogUserActionAsync(
@@ -221,6 +306,14 @@ namespace ThreadPilot.ViewModels
                     "GameBoost_Decision_Unsupported",
                     "On this CPU Windows decides the cores; Game Boost only applies the optional priority."),
             };
+
+            if (this.GameBoostIntelApo)
+            {
+                text = this.Localize(
+                    "GameBoost_Decision_IntelApo",
+                    "Games listed for Intel APO keep every core: ThreadPilot leaves their CPU Sets and affinity to APO. Other games:")
+                    + " " + text;
+            }
 
             await InvokeOnUiAsync(() =>
             {

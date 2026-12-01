@@ -638,6 +638,19 @@
     <sys:String x:Key="GameBoost_Decision_AmdBackgroundOnly">游戏由 Windows 放置；选定的后台应用移出 CCD0（{0} 个 CPU）。隔离模式还会让游戏保持在 CCD0。</sys:String>
     <sys:String x:Key="GameBoost_Decision_IntelHybrid">游戏在 P 核上（{0} 个 CPU），选定的后台应用在 E 核上（{1} 个 CPU）。</sys:String>
     <sys:String x:Key="GameBoost_Decision_Unsupported">在此 CPU 上由 Windows 决定核心；游戏加速会请求 Windows 不对游戏限速，并应用可选的优先级，在隔离模式下还会让后台应用进入效率模式。</sys:String>
+    <sys:String x:Key="GameBoost_Mode_IntelApo">Intel APO</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_Dialog" xml:space="preserve">Intel Application Optimization (APO) 是 Intel 按游戏调整调度的优化工具，需要在 Intel APO 应用中为每个游戏单独开启。&#x0a;&#x0a;请在下方列出相同的游戏：对这些游戏，ThreadPilot 将 CPU 集和相关性交给 APO，包括你的规则中的相关性。优先级、电源设置等其他功能照常生效。其他游戏使用自动模式。&#x0a;&#x0a;现在打开 Intel APO 吗？如果尚未安装，将打开其 Microsoft Store 页面。</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_Games">已在 Intel APO 中设置的游戏（每行一个可执行文件名或完整路径）</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_Open">打开 Intel APO</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_SupportedGames">支持的游戏</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_Driver">Intel DTT 驱动</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_Full">此 CPU 在 Intel 的 APO 验证列表中。</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_Limited">在此 CPU 上 Intel APO 仅能以 Advanced Mode 运行，未经 Intel 验证。</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_AppInstalled">已安装 Intel APO 应用。</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_AppMissing">未安装 Intel APO 应用：“打开 Intel APO”将前往 Microsoft Store。</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_NoDriver">未找到 Intel DTT 驱动：没有它 APO 无法工作，可能还需要在 BIOS 中启用。</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_OpenFailed">无法打开 Intel APO</sys:String>
+    <sys:String x:Key="GameBoost_Decision_IntelApo">列入 Intel APO 的游戏保留所有核心：ThreadPilot 将其 CPU 集和相关性交给 APO。其他游戏：</sys:String>
     <sys:String x:Key="SystemTweaks_StatusManagedByWindows">由 Windows 管理</sys:String>
     <sys:String x:Key="SystemTweaks_StatusOpenSettingsFailed">无法打开 Windows 设置</sys:String>
     <sys:String x:Key="SystemTweaks_StatusSettingsOpenedFormat">已打开 {0} 的设置</sys:String>

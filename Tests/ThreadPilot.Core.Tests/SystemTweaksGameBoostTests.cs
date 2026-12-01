@@ -78,12 +78,56 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task IntelApoMode_LoadsShownAndSwitchingKeepsTheApoList()
+        {
+            var settings = new ApplicationSettingsModel { GameBoostMode = GameBoostMode.IntelApo, GameBoostApoGames = ["Apo"] };
+            ApplicationSettingsModel? saved = null;
+            var settingsService = new Mock<IApplicationSettingsService>();
+            settingsService.SetupGet(s => s.Settings).Returns(settings);
+            settingsService.Setup(s => s.EditSettingsAsync(It.IsAny<Action<ApplicationSettingsModel>>()))
+                .Callback((Action<ApplicationSettingsModel> edit) =>
+                {
+                    var updated = settings.Clone();
+                    edit(updated);
+                    saved = updated;
+                })
+                .Returns(Task.CompletedTask);
+            var session = new Mock<IGameSessionService>();
+            session.Setup(s => s.GetDecisionAsync()).ReturnsAsync(GameBoostDecision.None);
+            var viewModel = new SystemTweaksViewModel(
+                new Mock<ISystemTweaksService>().Object,
+                new Mock<INotificationService>().Object,
+                new Mock<ILocalizationService>().Object,
+                NullLogger<SystemTweaksViewModel>.Instance,
+                settingsService: settingsService.Object,
+                gameSessionService: session.Object);
+
+            await viewModel.LoadGameBoostAsync();
+
+            Assert.True(viewModel.GameBoostIntelApo);
+            Assert.False(viewModel.GameBoostAutomatic);
+            Assert.False(viewModel.GameBoostIsolation);
+            Assert.True(viewModel.IsIntelApoAvailable); // a saved choice stays visible even without topology
+            Assert.Equal("Apo", viewModel.GameBoostApoGamesText);
+            Assert.Contains("Intel APO", viewModel.GameBoostDecisionText, StringComparison.Ordinal);
+
+            viewModel.GameBoostAutomatic = true;
+            await Task.Delay(50);
+
+            Assert.False(viewModel.GameBoostIntelApo);
+            Assert.Equal(GameBoostMode.Automatic, saved!.GameBoostMode);
+            Assert.Equal(["Apo"], saved.GameBoostApoGames);
+        }
+
+        [Fact]
         public void TweaksView_HasGameBoostCard()
         {
             var serialized = XDocument.Load(RepositoryFile("Views", "SystemTweaksView.xaml")).ToString(SaveOptions.DisableFormatting);
 
             Assert.Contains("{Binding GameBoostEnabled, Mode=TwoWay}", serialized, StringComparison.Ordinal);
             Assert.Contains("{Binding GameBoostIsolation, Mode=TwoWay}", serialized, StringComparison.Ordinal);
+            Assert.Contains("{Binding GameBoostIntelApo, Mode=TwoWay}", serialized, StringComparison.Ordinal);
+            Assert.Contains("{Binding GameBoostApoGamesText, UpdateSourceTrigger=PropertyChanged}", serialized, StringComparison.Ordinal);
             Assert.Contains("{Binding SaveGameBoostListsCommand}", serialized, StringComparison.Ordinal);
             Assert.Contains("{Binding GameBoostDecisionText}", serialized, StringComparison.Ordinal);
             Assert.Contains("{Binding GameBoostIsolationDescription}", serialized, StringComparison.Ordinal);
@@ -94,7 +138,7 @@ namespace ThreadPilot.Core.Tests
         public void EveryLocale_HasTheGameBoostKeys()
         {
             var english = GameBoostKeys("en-US");
-            Assert.Equal(23, english.Count);
+            Assert.Equal(36, english.Count);
             foreach (var language in new[] { "it-IT", "de-DE", "es-ES", "fr-FR", "ru-RU", "zh-CN" })
             {
                 Assert.Equal(english, GameBoostKeys(language));
