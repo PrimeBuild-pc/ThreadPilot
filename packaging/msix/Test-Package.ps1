@@ -29,6 +29,12 @@ try {
     foreach ($property in @('RegistryWriteVirtualization','FileSystemWriteVirtualization')) {
         if ($manifest.SelectSingleNode("/f:Package/f:Properties/d:$property", $ns).InnerText -ne 'disabled') { throw "$property must be disabled" }
     }
+    # Windows 11 uses only these exclusions; keep them exactly as justified to Store certification (10.6.3).
+    $ns.AddNamespace('v','http://schemas.microsoft.com/appx/manifest/virtualization/windows10')
+    $dirs = @($manifest.SelectNodes('/f:Package/f:Properties/v:FileSystemWriteVirtualization/v:ExcludedDirectories/v:ExcludedDirectory', $ns) | ForEach-Object { $_.InnerText })
+    if (@(Compare-Object $dirs @('$(KnownFolder:RoamingAppData)\ThreadPilot','$(KnownFolder:LocalAppData)\ThreadPilot')).Count) { throw 'Unexpected excluded directories' }
+    $keys = @($manifest.SelectNodes('/f:Package/f:Properties/v:RegistryWriteVirtualization/v:ExcludedKeys/v:ExcludedKey', $ns) | ForEach-Object { $_.InnerText })
+    if (@(Compare-Object $keys @('HKEY_CURRENT_USER\Control Panel\Mouse','HKEY_CURRENT_USER\Control Panel\Desktop','HKEY_CURRENT_USER\Software\Microsoft\GameBar')).Count) { throw 'Unexpected excluded registry keys' }
     $application = $manifest.Package.Applications.Application
     $exeEntry = $zip.GetEntry($application.Executable.Replace('\','/'))
     if (!$exeEntry) { throw 'Start-menu executable missing' }
