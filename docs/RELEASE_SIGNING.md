@@ -1,6 +1,6 @@
 # Release Signing Guide
 
-ThreadPilot releases are currently unsigned. An application for SignPath Foundation code signing is pending; the release workflow remains fully automated and unchanged until the project is approved.
+ThreadPilot releases are currently unsigned. The release workflow integrates SignPath signing. Until SignPath Foundation activates the production certificate, the repository variable `SIGNPATH_SIGNING_POLICY_SLUG` is set to `unsigned`: the workflow skips the signing steps and the release notes say the assets are unsigned. Set the variable to `release-signing` to sign the next release; a missing or unknown value stops the release.
 
 ## Intended signing model
 
