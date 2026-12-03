@@ -13,18 +13,18 @@ Everything below was read from the code and manifest of this repository. Where s
 >
 > **allowElevation.** ThreadPilot always runs elevated: its embedded manifest is requireAdministrator, so it cannot run as asInvoker. Elevation is needed to set affinity and priority on processes owned by services, other users or elevated games; to write HKLM (Image File Execution Options PerfOptions, Memory Management, PowerThrottling, MMCSS Games, network-adapter and GPU driver properties); and to change the SysMain service start type. UAC is shown at every launch. The app starts no other elevated program except schtasks, powercfg and sc.exe from System32. It installs no service or driver. Start with Windows is off by default. Only if the user turns it on (a one-time notice at first launch, or Settings) does ThreadPilot register one non-elevated logon task that starts the app through normal package activation, so Windows shows the UAC prompt at sign-in. No scheduled task runs elevated and nothing bypasses UAC. Turning the option off deletes the task. In the background it only sits in the tray and applies the user's own rules.
 >
-> **unvirtualizedResources.** Virtualization is disabled for the whole package. (1) Targets are open-ended: Image File Execution Options is keyed by the executable name of whatever program the user picks, and driver keys by the adapters present, so a fixed ExcludedKeys list cannot describe them. (2) Original values saved before a tweak (%APPDATA%\ThreadPilot) must outlive the package, because the system changes do.
+> **unvirtualizedResources.** Narrowed after the 2026-12-01 review: virtualization is no longer disabled package-wide on any supported OS. The package targets Windows 11 only (MinVersion 10.0.22000.0), where the Flexible Virtualization lists take precedence over the legacy desktop6 switches: only `$(KnownFolder:RoamingAppData)\ThreadPilot`, `$(KnownFolder:LocalAppData)\ThreadPilot`, `HKEY_CURRENT_USER\Control Panel\Mouse`, `HKEY_CURRENT_USER\Control Panel\Desktop` and `HKEY_CURRENT_USER\Software\Microsoft\GameBar` are excluded; every other HKCU and AppData write stays virtualized. The HKCU keys hold the mouse acceleration, menu delay and Game Mode values that Windows reads from the real user hive. The HKLM targets (Image File Execution Options, Memory Management, PowerThrottling, MMCSS, driver keys, ThreadPilot's own undo history under HKLM\SOFTWARE\ThreadPilot) are not part of the package hive; the elevated process writes them directly, so they do not depend on this capability. The two AppData folders hold settings and the original values saved before each tweak, which must survive uninstall because the system changes do.
 >
 > Every system change starts from a user toggle or rule. The Store build makes no network request and downloads or runs no executable; updates come only from Microsoft Store. No telemetry. What remains after uninstall, and how to remove it, is in docs/PRIVACY.md. Details: https://github.com/PrimeBuild-pc/ThreadPilot/blob/main/docs/store-capability-justification.md
 
-(≈2,330 characters including spaces. If the field limit is lower, cut the last two sentences of the `allowElevation` paragraph first, then the first paragraph. The link points at `main` and works only after the PR for 1.7.11 is merged; before that use `.../blob/feat/store-autostart-opt-in/docs/store-capability-justification.md`.)
+(≈2,330 characters including spaces. If the field limit is lower, cut the last two sentences of the `allowElevation` paragraph first, then the first paragraph. The link points at `main`.)
 
 ---
 
 ## 2. Point-by-point answers
 
 ### 2.1 Exact paths and keys excluded from virtualization
-None are listed individually. The manifest has no `ExcludedKeys` or `ExcludedDirectories`; virtualization is switched off for the **entire package**. Effective scope is whatever the user switches on in ThreadPilot. Targets observed in code:
+Since the 2026-12-01 review the manifest excludes only `$(KnownFolder:RoamingAppData)\ThreadPilot`, `$(KnownFolder:LocalAppData)\ThreadPilot`, `HKEY_CURRENT_USER\Control Panel\Mouse`, `HKEY_CURRENT_USER\Control Panel\Desktop` and `HKEY_CURRENT_USER\Software\Microsoft\GameBar` (see 2.2). HKLM writes are not affected by package virtualization. Targets observed in code:
 
 | Area | Target | Written by / when |
 |---|---|---|
@@ -36,7 +36,7 @@ None are listed individually. The manifest has no `ExcludedKeys` or `ExcludedDir
 | HKLM | `SYSTEM\CurrentControlSet\Enum\<PNPDeviceID of the display adapter>\Device Parameters\Interrupt Management\MessageSignaledInterruptProperties` value `MSISupported`; only if the driver already exposes it | Tweaks page toggle; original saved first |
 | Power scheme | AC values for core parking, processor idle disable (C-states) and USB selective suspend, written with `PowerWriteACValueIndex` and `PowerSetActiveScheme` (PowrProf API, not direct registry writes) | Tweaks page toggles |
 | HKCU | `Control Panel\Mouse` (`MouseThreshold1`, `MouseThreshold2`, `MouseSpeed`), `Control Panel\Desktop` (`MenuShowDelay`), `Software\Microsoft\GameBar` (`AutoGameModeEnabled`) | Tweaks page toggles |
-| HKCU | `Software\Microsoft\Windows\CurrentVersion\Run` value `ThreadPilot`: **only deleted**, legacy cleanup when the logon task is registered | `AutostartService` |
+| HKCU | `Software\Microsoft\Windows\CurrentVersion\Run` value `ThreadPilot`: **only deleted, EXE edition only**; the Store build skips this cleanup, so the key stays virtualized | `AutostartService` |
 | File system (real profile) | `%APPDATA%\ThreadPilot\` (`settings.json`, `Profiles\`, `Configuration\`, `core_masks.json`, `persistent_rules.json`, `device_tweak_backups.json`, `game_boost_journal.json`, `ui-state.json`, `Powerplans\`), `%LOCALAPPDATA%\ThreadPilot\Logs\` | The app (`StoragePaths`, `EnhancedLoggingService`) |
 | File system | `%SystemRoot%\Temp\ThreadPilot-task-<guid>\launch-task.xml`: admin-only directory (`AdminOnlyDirectory`), deleted right after `schtasks /Create` | `ElevatedTaskService.EnsureLaunchTaskAsync` |
 | File system | Exports the user asks for (log export to Desktop) | `LogFileManager`, `LogViewerViewModel` |
@@ -44,7 +44,9 @@ None are listed individually. The manifest has no `ExcludedKeys` or `ExcludedDir
 Read-only access, for context: process list and executable paths (WMI/Win32), CPU topology, `SYSTEM\CurrentControlSet\Services\amd3dvcache`, HVCI/DeviceGuard state, HKCU Personalize theme key.
 
 ### 2.2 Whole package or specific keys/directories?
-Whole package: `<desktop6:RegistryWriteVirtualization>disabled</…>` and `<desktop6:FileSystemWriteVirtualization>disabled</…>` in `<Properties>`, together with the `unvirtualizedResources` capability. No `ExcludedKeys`/`ExcludedDirectories`.
+**Since the 2026-12-01 review: specific keys and directories.** The manifest keeps the legacy switches (honoured only before Windows 11, which the package does not support) and adds `virtualization:ExcludedDirectories` (`$(KnownFolder:RoamingAppData)\ThreadPilot`, `$(KnownFolder:LocalAppData)\ThreadPilot`) and `virtualization:ExcludedKeys` (`HKEY_CURRENT_USER\Control Panel\Mouse`, `\Control Panel\Desktop`, `\Software\Microsoft\GameBar`). `Test-Package.ps1` fails the build if these lists change. The legacy HKCU `Run` value is deliberately not excluded: the Store build neither writes nor deletes it (`AutostartService` skips the legacy cleanup when `StoreDistribution.IsStoreBuild`), so that entry stays owned by the EXE edition. Verified on an installed test-signed package on 2026-12-03 (see section 4).
+
+Before that review, whole package: `<desktop6:RegistryWriteVirtualization>disabled</…>` and `<desktop6:FileSystemWriteVirtualization>disabled</…>` in `<Properties>`, together with the `unvirtualizedResources` capability. No `ExcludedKeys`/`ExcludedDirectories`.
 
 ### 2.3 Writes by the packaged app vs. an elevated child process
 There is no separate elevated child. The packaged executable has `requireAdministrator` in its embedded manifest (`app.manifest:8`, checked at build time by `packaging/msix/Build-Msix.ps1:54`), so **the main process is itself elevated** and does all the writes in 2.1 directly through the Win32 registry API and PowrProf. `uap10:TrustLevel="mediumIL"` in the manifest only describes the app type; it does not override the executable's UAC manifest.
@@ -156,6 +158,7 @@ Where this was declared before this document: one line in `packaging/msix/README
 Package for this version: `artifacts/msix/1.7.11.0/ThreadPilot_1.7.11.0_x64-Store.msix` (SHA-256 in `SHA256SUMS.txt` next to it). The manifest and its capabilities are unchanged from 1.7.9.0; the code changes are G1 and G4.
 
 ## 4. Not verified
+- Flexible Virtualization was checked on 2026-12-03 on Windows 11 (build 26200) with the test-signed 1.8.0.0 package: a process run in the package (`Invoke-CommandInDesktopPackage`) wrote to `%APPDATA%\ThreadPilot` and to `HKCU\Control Panel\Mouse` in the real locations, while a new `%APPDATA%` folder went to the package `LocalCache` and a new `HKCU\Software` key stayed private. The app started and kept running. Not tested: each feature end to end, and `Control Panel\Desktop` / `GameBar` one by one.
 - Microsoft's current wording of 10.6.3, and the exact length limit of the justification field.
 - Behaviour at a real sign-in with default UAC settings: the host used for testing has `ConsentPromptBehaviorAdmin=0` (no prompt) and the shared VM was unreachable, so the UAC prompt shown by the logon task at sign-in was not observed. Tested on the host (1.7.11.0 test package): install, first-launch notice in 7 languages, turning autostart on and off, the logon task started manually (elevated, with package identity), a package update 1.7.11.0 → 1.7.12.0, uninstall. Not tested: tweak round trips, reinstall.
 - Whether the power-scheme tweaks work with virtualization on (2.5).

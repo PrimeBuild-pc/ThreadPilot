@@ -285,6 +285,12 @@ namespace ThreadPilot.Services
 
         private void TryRemoveLegacyRegistryAutostart()
         {
+            // The Store package virtualizes HKCU\Run, so a delete would hide the EXE edition's entry instead of removing it.
+            if (StoreDistribution.IsStoreBuild)
+            {
+                return;
+            }
+
             try
             {
                 using var key = Registry.CurrentUser.OpenSubKey(REGISTRYKEYPATH, true);

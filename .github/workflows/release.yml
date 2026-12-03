@@ -52,20 +52,17 @@ jobs:
         shell: pwsh
         env:
           REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          DOTNET_NOLOGO: "true"
         run: |
-          $refName = $env:REF_NAME
-          if ($refName -match '^v\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') {
-            $version = $refName.TrimStart('v')
-            $tag = $refName
+          $version = (& dotnet msbuild ThreadPilot.csproj -nologo -getProperty:Version | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0 -or $version -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$') {
+            throw "Unable to resolve a valid release version from ThreadPilot.csproj."
           }
-          else {
-            [xml]$project = Get-Content "ThreadPilot.csproj"
-            $version = $project.Project.PropertyGroup.Version
-            if ([string]::IsNullOrWhiteSpace($version)) {
-              throw "Unable to resolve version from tag or ThreadPilot.csproj"
-            }
 
-            $tag = "v$version"
+          $tag = "v$version"
+          if ($env:REF_TYPE -eq 'tag' -and $env:REF_NAME -cne $tag) {
+            throw "Tag '$env:REF_NAME' does not match project version '$version'."
           }
 
           $prerelease = $version.Contains('-').ToString().ToLowerInvariant()
@@ -513,7 +510,7 @@ jobs:
           fi
 
       - name: Install git-cliff
-        uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2.90.6
+        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
         with:
           tool: git-cliff@2.10.0
 
