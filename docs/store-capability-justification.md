@@ -17,14 +17,14 @@ Everything below was read from the code and manifest of this repository. Where s
 >
 > Every system change starts from a user toggle or rule. The Store build makes no network request and downloads or runs no executable; updates come only from Microsoft Store. No telemetry. What remains after uninstall, and how to remove it, is in docs/PRIVACY.md. Details: https://github.com/PrimeBuild-pc/ThreadPilot/blob/main/docs/store-capability-justification.md
 
-(≈2,330 characters including spaces. If the field limit is lower, cut the last two sentences of the `allowElevation` paragraph first, then the first paragraph. The link points at `main` and works only after the PR for 1.7.11 is merged; before that use `.../blob/feat/store-autostart-opt-in/docs/store-capability-justification.md`.)
+(≈2,330 characters including spaces. If the field limit is lower, cut the last two sentences of the `allowElevation` paragraph first, then the first paragraph. The link points at `main`.)
 
 ---
 
 ## 2. Point-by-point answers
 
 ### 2.1 Exact paths and keys excluded from virtualization
-None are listed individually. The manifest has no `ExcludedKeys` or `ExcludedDirectories`; virtualization is switched off for the **entire package**. Effective scope is whatever the user switches on in ThreadPilot. Targets observed in code:
+Since the 2026-12-01 review the manifest excludes only `$(KnownFolder:RoamingAppData)\ThreadPilot`, `$(KnownFolder:LocalAppData)\ThreadPilot`, `HKEY_CURRENT_USER\Control Panel\Mouse`, `HKEY_CURRENT_USER\Control Panel\Desktop` and `HKEY_CURRENT_USER\Software\Microsoft\GameBar` (see 2.2). HKLM writes are not affected by package virtualization. Targets observed in code:
 
 | Area | Target | Written by / when |
 |---|---|---|
@@ -36,7 +36,7 @@ None are listed individually. The manifest has no `ExcludedKeys` or `ExcludedDir
 | HKLM | `SYSTEM\CurrentControlSet\Enum\<PNPDeviceID of the display adapter>\Device Parameters\Interrupt Management\MessageSignaledInterruptProperties` value `MSISupported`; only if the driver already exposes it | Tweaks page toggle; original saved first |
 | Power scheme | AC values for core parking, processor idle disable (C-states) and USB selective suspend, written with `PowerWriteACValueIndex` and `PowerSetActiveScheme` (PowrProf API, not direct registry writes) | Tweaks page toggles |
 | HKCU | `Control Panel\Mouse` (`MouseThreshold1`, `MouseThreshold2`, `MouseSpeed`), `Control Panel\Desktop` (`MenuShowDelay`), `Software\Microsoft\GameBar` (`AutoGameModeEnabled`) | Tweaks page toggles |
-| HKCU | `Software\Microsoft\Windows\CurrentVersion\Run` value `ThreadPilot`: **only deleted**, legacy cleanup when the logon task is registered | `AutostartService` |
+| HKCU | `Software\Microsoft\Windows\CurrentVersion\Run` value `ThreadPilot`: **only deleted, EXE edition only**; the Store build skips this cleanup, so the key stays virtualized | `AutostartService` |
 | File system (real profile) | `%APPDATA%\ThreadPilot\` (`settings.json`, `Profiles\`, `Configuration\`, `core_masks.json`, `persistent_rules.json`, `device_tweak_backups.json`, `game_boost_journal.json`, `ui-state.json`, `Powerplans\`), `%LOCALAPPDATA%\ThreadPilot\Logs\` | The app (`StoragePaths`, `EnhancedLoggingService`) |
 | File system | `%SystemRoot%\Temp\ThreadPilot-task-<guid>\launch-task.xml`: admin-only directory (`AdminOnlyDirectory`), deleted right after `schtasks /Create` | `ElevatedTaskService.EnsureLaunchTaskAsync` |
 | File system | Exports the user asks for (log export to Desktop) | `LogFileManager`, `LogViewerViewModel` |
