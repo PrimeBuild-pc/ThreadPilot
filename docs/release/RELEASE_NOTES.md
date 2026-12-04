@@ -1,4 +1,4 @@
-# ThreadPilot v1.9.0
+# ThreadPilot v1.9.1
 
 ## Game Boost diagnostics
 
