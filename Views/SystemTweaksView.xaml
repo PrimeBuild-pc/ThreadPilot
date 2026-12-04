@@ -154,6 +154,11 @@
                                        Foreground="{DynamicResource TextSecondaryBrush}"
                                        TextWrapping="Wrap"
                                        Margin="0,2,0,0"/>
+                            <Button Content="{DynamicResource GameDiagnostics_Inspect}" HorizontalAlignment="Left" Command="{Binding InspectGameCommand}" Margin="0,6"/>
+                            <StackPanel Visibility="{Binding GameDiagnostics, Converter={StaticResource StringToVisibilityConverter}}">
+                                <TextBox x:Name="ReportPreview" Text="{Binding GameDiagnostics, Mode=OneWay}" TextWrapping="Wrap" AcceptsReturn="True" AutomationProperties.Name="{DynamicResource GameDiagnostics_Export}"/>
+                                <Button Content="{DynamicResource GameDiagnostics_Export}" Click="ExportReport" HorizontalAlignment="Left" Margin="0,4"/>
+                            </StackPanel>
                             <TextBlock Text="{Binding GameBoostDecisionText}"
                                        FontSize="12"
                                        Foreground="{DynamicResource TextPrimaryBrush}"
@@ -270,6 +275,8 @@
                                                Foreground="{DynamicResource TextSecondaryBrush}"
                                                TextWrapping="Wrap"
                                                Margin="0,2,0,0"/>
+                                    <TextBlock Text="{Binding StatusText}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}"
+                                               Visibility="{Binding IsGuidedAction, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                                     <TextBlock Text="{Binding ErrorMessage}"
                                                FontSize="12"
                                                Foreground="{DynamicResource ErrorTextBrush}"

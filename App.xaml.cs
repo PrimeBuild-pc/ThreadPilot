@@ -169,7 +169,7 @@ namespace ThreadPilot
 
             if (!createdNew)
             {
-                System.Windows.MessageBox.Show(
+                ThreadPilot.Helpers.AppMessageBox.Show(
                     "ThreadPilot is already running.",
                     "Instance already open",
                     MessageBoxButton.OK,
@@ -315,7 +315,7 @@ namespace ThreadPilot
 
                 // Show error message and exit gracefully
                 var errorMessage = $"ThreadPilot failed to start:\n\n{ex.Message}\n\nStack Trace:\n{ex.StackTrace}";
-                System.Windows.MessageBox.Show(errorMessage, "ThreadPilot Startup Error",
+                ThreadPilot.Helpers.AppMessageBox.Show(errorMessage, "ThreadPilot Startup Error",
                     MessageBoxButton.OK, MessageBoxImage.Error);
 
                 // Exit the application
@@ -475,7 +475,7 @@ namespace ThreadPilot
                 return;
             }
 
-            System.Windows.MessageBox.Show(
+            ThreadPilot.Helpers.AppMessageBox.Show(
                 "ThreadPilot requires administrator privileges to start.\n\n" +
                 "Please relaunch the application and approve the UAC prompt.\n\n" +
                 "This instance will now close.",
@@ -490,7 +490,7 @@ namespace ThreadPilot
             this.ReportUnhandledException(exception, "AppDomain.CurrentDomain.UnhandledException", LogLevel.Critical);
 
             var errorMessage = $"A critical error occurred:\n\n{exception?.Message}\n\nThe application will now exit.";
-            System.Windows.MessageBox.Show(errorMessage, "Critical Error",
+            ThreadPilot.Helpers.AppMessageBox.Show(errorMessage, "Critical Error",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
 
@@ -514,7 +514,7 @@ namespace ThreadPilot
             this.lastUiExceptionDialogUtc = DateTime.UtcNow;
 
             var errorMessage = $"An error occurred in the user interface:\n\n{e.Exception.Message}\n\nDo you want to continue?";
-            var result = System.Windows.MessageBox.Show(errorMessage, "UI Error",
+            var result = ThreadPilot.Helpers.AppMessageBox.Show(errorMessage, "UI Error",
                 MessageBoxButton.YesNo, MessageBoxImage.Error);
 
             if (result == MessageBoxResult.Yes)

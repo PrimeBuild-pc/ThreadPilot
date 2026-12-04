@@ -579,7 +579,7 @@ namespace ThreadPilot.ViewModels
                         bundle.PersistentProcessRules == null
                             ? this.GetLocalizedString("Settings_ImportKeepRules", "keep existing rules")
                             : this.GetLocalizedString("Settings_ImportReplaceRules", "replace with {0} imported rules", bundle.PersistentProcessRules.Count));
-                    if (MessageBox.Show(preview, this.GetLocalizedString("Settings_DialogImportTitle", "Import ThreadPilot Configuration"),
+                    if (ThreadPilot.Helpers.AppMessageBox.Show(preview, this.GetLocalizedString("Settings_DialogImportTitle", "Import ThreadPilot Configuration"),
                         MessageBoxButton.OKCancel, MessageBoxImage.Question, MessageBoxResult.Cancel) != MessageBoxResult.OK)
                     {
                         return;
@@ -794,7 +794,7 @@ namespace ThreadPilot.ViewModels
         }
 
         internal Func<string, string, bool> ConfirmPrompt { get; set; } = (message, title) =>
-            System.Windows.MessageBox.Show(message, title, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+            ThreadPilot.Helpers.AppMessageBox.Show(message, title, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
 
         // A portable copy cannot autostart safely, so offer the official installer through the verified update
         // path; the installed copy turns autostart on at its first start (App.OnStartup).
@@ -911,7 +911,7 @@ namespace ThreadPilot.ViewModels
                 "Settings_UpdateConfirmMessageFormat",
                 "ThreadPilot will download, verify and install version {0}, then restart automatically. Continue?",
                 this.availableUpdate.Version);
-            var confirmation = System.Windows.MessageBox.Show(
+            var confirmation = ThreadPilot.Helpers.AppMessageBox.Show(
                 message,
                 this.GetLocalizedString("Settings_UpdateConfirmTitle", "Install ThreadPilot update"),
                 MessageBoxButton.YesNo,

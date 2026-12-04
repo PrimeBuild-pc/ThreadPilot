@@ -101,7 +101,6 @@ namespace ThreadPilot
                 this.InitializeComponent();
                 System.Diagnostics.Debug.WriteLine("InitializeComponent completed");
                 this.RestoreUiState();
-                this.ConfigureDiagnosticsNavigation();
 
                 // Initialize loading overlay
                 this.InitializeLoadingOverlay();
@@ -148,7 +147,7 @@ namespace ThreadPilot
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"Error in MainWindow constructor: {ex}");
-                System.Windows.MessageBox.Show(
+                ThreadPilot.Helpers.AppMessageBox.Show(
                     $"Error initializing MainWindow:\n\n{ex.Message}\n\nStack Trace:\n{ex.StackTrace}",
                     "MainWindow Initialization Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 throw;
@@ -176,11 +175,10 @@ namespace ThreadPilot
             this.powerPlanViewModel.PauseAutoRefresh();
         }
 
-        private void ConfigureDiagnosticsNavigation()
+        internal async Task ReviewGameRulesAsync(string executable)
         {
-            this.NavPerf.Visibility = AppNavigationOptions.ShowAdvancedDiagnostics
-                ? Visibility.Visible
-                : Visibility.Collapsed;
+            await this.NavMenuItem_ClickAsync(this.NavProcess, new RoutedEventArgs());
+            this.processViewModel.SearchText = System.IO.Path.GetFileNameWithoutExtension(executable);
         }
 
         private PerformanceViewModel GetPerformanceViewModel()

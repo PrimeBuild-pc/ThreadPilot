@@ -128,7 +128,7 @@ internal static partial class UninstallCleanup
             var installedPath = install?.GetValue("InstallLocation") is string installDir
                 ? Path.Combine(installDir, "ThreadPilot.exe")
                 : null;
-            var sameUser = IsSessionUser();
+            var sameUser = WindowsSessionUser.IsCurrent();
             var shared = StoreDistribution.IsStoreBuild
                 ? installedPath != null
                 : IsStoreInstalled() || (installedPath != null && !SamePath(installedPath, executable));
@@ -557,33 +557,6 @@ internal static partial class UninstallCleanup
         };
     }
 
-    private static bool IsSessionUser()
-    {
-        using var process = Process.GetCurrentProcess();
-        using var identity = WindowsIdentity.GetCurrent();
-        var user = ReadSessionInfo(process.SessionId, 5);
-        var domain = ReadSessionInfo(process.SessionId, 7);
-        return !string.IsNullOrEmpty(user)
-            && new NTAccount(domain ?? string.Empty, user).Translate(typeof(SecurityIdentifier)).Equals(identity.User);
-    }
-
-    private static string? ReadSessionInfo(int sessionId, int field)
-    {
-        if (!WTSQuerySessionInformation(IntPtr.Zero, sessionId, field, out var value, out _))
-        {
-            return null;
-        }
-
-        try
-        {
-            return Marshal.PtrToStringUni(value);
-        }
-        finally
-        {
-            WTSFreeMemory(value);
-        }
-    }
-
     internal static bool HasReparsePoint(string path)
     {
         for (string? current = Path.GetFullPath(path); current != null; current = Path.GetDirectoryName(current))
@@ -631,7 +604,7 @@ internal static partial class UninstallCleanup
 
         if (!silent)
         {
-            System.Windows.MessageBox.Show(summary, "ThreadPilot cleanup", MessageBoxButton.OK,
+            ThreadPilot.Helpers.AppMessageBox.Show(summary, "ThreadPilot cleanup", MessageBoxButton.OK,
                 residuals.Count == 0 ? MessageBoxImage.Information : MessageBoxImage.Warning);
         }
 
@@ -675,10 +648,5 @@ internal static partial class UninstallCleanup
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
     private static extern int GetPackagesByPackageFamily(string family, ref uint count, IntPtr fullNames, ref uint bufferLength, IntPtr buffer);
 
-    [DllImport("wtsapi32.dll", CharSet = CharSet.Unicode)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool WTSQuerySessionInformation(IntPtr server, int session, int infoClass, out IntPtr buffer, out int bytes);
 
-    [DllImport("wtsapi32.dll")]
-    private static extern void WTSFreeMemory(IntPtr memory);
 }

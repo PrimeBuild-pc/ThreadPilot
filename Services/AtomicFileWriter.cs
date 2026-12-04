@@ -7,6 +7,19 @@ namespace ThreadPilot.Services
 
     internal static class AtomicFileWriter
     {
+        // User-selected exports may already have a neighbouring .bak file owned by the user.
+        internal static async Task SaveExportAsync(string path, Stream content)
+        {
+            var staging = Path.Combine(Path.GetDirectoryName(path)!, $".{Guid.NewGuid():N}.tmp");
+            var file = new FileStream(staging, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, FileOptions.Asynchronous);
+            try
+            {
+                using (file) await content.CopyToAsync(file);
+                File.Move(staging, path, overwrite: true);
+            }
+            finally { File.Delete(staging); }
+        }
+
         public static async Task WriteAllTextAsync(string filePath, string content, Encoding? encoding = null)
         {
             if (string.IsNullOrWhiteSpace(filePath))

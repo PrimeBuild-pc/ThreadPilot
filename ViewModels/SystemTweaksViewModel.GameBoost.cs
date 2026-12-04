@@ -18,6 +18,31 @@ namespace ThreadPilot.ViewModels
         private readonly IApplicationSettingsService? settingsService;
         private readonly IGameSessionService? gameSessionService;
         private bool isLoadingGameBoost;
+        private readonly IPowerPlanService? powerPlanService;
+
+        [ObservableProperty]
+        private string gameDiagnostics = string.Empty;
+
+        [RelayCommand]
+        private async Task InspectGameAsync()
+        {
+            try
+            {
+                var decision = this.gameSessionService == null ? null : await this.gameSessionService.GetDecisionAsync();
+                var report = await Task.Run(() => GameDiagnosticReport.Read(decision));
+                var plan = this.powerPlanService == null ? null : await this.powerPlanService.GetActivePowerPlan();
+                var relevant = this.TweakItems.Where(i => i.TweakType is SystemTweak.GameMode or SystemTweak.MemoryIntegrity
+                    or SystemTweak.BackgroundRecording or SystemTweak.Hags or SystemTweak.WindowedOptimizations).ToList();
+                this.GameDiagnostics = report + Environment.NewLine + this.GameBoostDecisionText + Environment.NewLine + $"Power plan: {plan?.Name ?? "Unknown"}"
+                    + Environment.NewLine + $"{relevant.Count} related settings (last refresh): "
+                    + string.Join(", ", relevant.Select(i => $"{i.Name}: {i.StatusText}"))
+                    + Environment.NewLine + "See Performance timeline for applied rules. Unparked CPU Sets indicate availability, not measured execution.";
+            }
+            catch (Exception ex)
+            {
+                this.GameDiagnostics = ex.Message;
+            }
+        }
 
         [ObservableProperty]
         private bool isGameBoostAvailable;

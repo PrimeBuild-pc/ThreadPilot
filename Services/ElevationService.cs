@@ -51,7 +51,7 @@ namespace ThreadPilot.Services
             LogRequestingElevation(this.logger);
 
             // Show elevation prompt to user
-            var result = System.Windows.MessageBox.Show(
+            var result = ThreadPilot.Helpers.AppMessageBox.Show(
                 "ThreadPilot requires administrator privileges to manage process affinity and power plans.\n\n" +
                 "Would you like to restart the application with administrator privileges?",
                 "Administrator Privileges Required",
@@ -127,7 +127,7 @@ namespace ThreadPilot.Services
                 await this.securityService.AuditElevatedAction("ApplicationRestart", "Self", false);
 
                 // Show user-friendly error message
-                System.Windows.MessageBox.Show(
+                ThreadPilot.Helpers.AppMessageBox.Show(
                     "Failed to restart with administrator privileges. Please manually run ThreadPilot as administrator.",
                     "Elevation Failed",
                     MessageBoxButton.OK,

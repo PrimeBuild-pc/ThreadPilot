@@ -144,7 +144,7 @@ namespace ThreadPilot
                     ?? "Install ThreadPilot update";
                 var messageFormat = Application.Current.TryFindResource("Settings_UpdateConfirmMessageFormat") as string
                     ?? "ThreadPilot will download, verify and install version {0}, then restart automatically. Continue?";
-                var confirmation = MessageBox.Show(
+                var confirmation = ThreadPilot.Helpers.AppMessageBox.Show(
                     this,
                     string.Format(messageFormat, result.Release.Version),
                     title,
@@ -166,7 +166,7 @@ namespace ThreadPilot
                 {
                     var failureFormat = Application.Current.TryFindResource("Settings_StatusUpdateInstallFailedFormat") as string
                         ?? "Update install failed: {0}";
-                    MessageBox.Show(
+                    ThreadPilot.Helpers.AppMessageBox.Show(
                         this,
                         string.Format(failureFormat, installResult.Message),
                         title,
@@ -342,7 +342,7 @@ namespace ThreadPilot
             {
                 this.UpdateLoadingStatus("Initialization failed", ex.Message);
 
-                var result = System.Windows.MessageBox.Show(
+                var result = ThreadPilot.Helpers.AppMessageBox.Show(
                     $"ThreadPilot failed to initialize properly:\n\n{ex.Message}\n\nDebug log: {this.debugLogPath}\n\nWould you like to retry initialization or close the application?",
                     "Initialization Error",
                     MessageBoxButton.YesNo,
@@ -2285,7 +2285,7 @@ namespace ThreadPilot
             if (this.isPerformanceIntroVisible)
             {
                 e.Cancel = true;
-                System.Windows.MessageBox.Show(
+                ThreadPilot.Helpers.AppMessageBox.Show(
                     "Please complete the Performance introduction before closing the application.\n\nClick 'Continue to Performance' to proceed.",
                     "Performance Introduction Required",
                     MessageBoxButton.OK,

@@ -83,7 +83,7 @@ namespace ThreadPilot.Services
             return Task.FromResult(this.CreateSnapshot(cancellationToken));
         }
 
-        private CpuTopologySnapshot CreateSnapshot(CancellationToken cancellationToken)
+        internal CpuTopologySnapshot CreateSnapshot(CancellationToken cancellationToken, Dictionary<ProcessorRef, bool>? parking = null)
         {
             var logicalProcessors = new HashSet<ProcessorRef>();
             var cpuSetIds = new Dictionary<ProcessorRef, uint>();
@@ -104,6 +104,7 @@ namespace ThreadPilot.Services
                 numaNodeIndexes,
                 lastLevelCacheIndexes,
                 reservedLogicalProcessorIndexes,
+                parking,
                 cancellationToken);
 
             this.ReadLogicalProcessorRelationships(
@@ -173,6 +174,7 @@ namespace ThreadPilot.Services
             IDictionary<ProcessorRef, int> numaNodeIndexes,
             IDictionary<ProcessorRef, int> lastLevelCacheIndexes,
             HashSet<int> reservedLogicalProcessorIndexes,
+            Dictionary<ProcessorRef, bool>? parking,
             CancellationToken cancellationToken)
         {
             uint requiredLength = 0;
@@ -214,6 +216,7 @@ namespace ThreadPilot.Services
                         var processor = WindowsCpuTopologyNativeLayout.CreateProcessorRef(info.Group, info.LogicalProcessorIndex);
                         logicalProcessors.Add(processor);
                         cpuSetIds[processor] = info.Id;
+                        if (parking != null) parking[processor] = (info.AllFlags & 1) != 0;
                         efficiencyClasses[processor] = info.EfficiencyClass;
                         coreIndexes.TryAdd(processor, info.CoreIndex);
                         numaNodeIndexes[processor] = info.NumaNodeIndex;
