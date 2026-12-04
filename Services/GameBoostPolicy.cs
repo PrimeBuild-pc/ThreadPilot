@@ -9,6 +9,9 @@ namespace ThreadPilot.Services
     {
         Automatic = 0,
         Isolation = 1,
+
+        /// <summary>Automatic, except that games listed for Intel APO keep every core: APO places their threads.</summary>
+        IntelApo = 2,
     }
 
     public enum GameBoostTopologyKind

@@ -202,6 +202,9 @@ namespace ThreadPilot.Models
         private List<string> gameBoostExcludedGames = new();
 
         [ObservableProperty]
+        private List<string> gameBoostApoGames = new();
+
+        [ObservableProperty]
         private List<string> gameBoostBackgroundProcesses = new(GameBoostProcessLists.DefaultBackgroundProcesses);
 
         public void CopyFrom(ApplicationSettingsModel other)
@@ -285,6 +288,7 @@ namespace ThreadPilot.Models
             this.GameBoostAboveNormalPriority = other.GameBoostAboveNormalPriority;
             this.GameBoostManualGames = new List<string>(other.GameBoostManualGames ?? new());
             this.GameBoostExcludedGames = new List<string>(other.GameBoostExcludedGames ?? new());
+            this.GameBoostApoGames = new List<string>(other.GameBoostApoGames ?? new());
             this.GameBoostBackgroundProcesses = new List<string>(other.GameBoostBackgroundProcesses ?? new());
         }
 

@@ -34,7 +34,8 @@ namespace ThreadPilot.ViewModels
             IActivityAuditService? activityAuditService = null,
             IApplicationSettingsService? settingsService = null,
             IGameSessionService? gameSessionService = null,
-            IPowerPlanService? powerPlanService = null)
+            IPowerPlanService? powerPlanService = null,
+            ICpuTopologyService? cpuTopologyService = null)
             : base(logger, enhancedLoggingService, activityAuditService)
         {
             this.systemTweaksService = systemTweaksService;
@@ -43,6 +44,7 @@ namespace ThreadPilot.ViewModels
             this.settingsService = settingsService;
             this.gameSessionService = gameSessionService;
             this.powerPlanService = powerPlanService;
+            this.cpuTopologyService = cpuTopologyService;
 
             this.systemTweaksService.TweakStatusChanged += this.OnTweakStatusChanged;
             this.localizationService.LanguageChanged += this.OnLanguageChanged;

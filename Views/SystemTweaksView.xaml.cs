@@ -20,6 +20,23 @@ namespace ThreadPilot.Views
             }
         }
 
+        // The only popup of the Intel APO mode: what it does, then an offer to open (or install) Intel's app.
+        private void IntelApoChosen(object sender, System.Windows.RoutedEventArgs e)
+        {
+            if (this.DataContext is not ViewModels.SystemTweaksViewModel viewModel)
+            {
+                return;
+            }
+
+            var text = this.TryFindResource("GameBoost_IntelApo_Dialog") as string ?? string.Empty;
+            var answer = ThreadPilot.Helpers.AppMessageBox.Show(
+                System.Windows.Window.GetWindow(this), text, "Intel APO", System.Windows.MessageBoxButton.YesNo);
+            if (answer == System.Windows.MessageBoxResult.Yes)
+            {
+                viewModel.OpenIntelApoCommand.Execute(null);
+            }
+        }
+
         public SystemTweaksView()
         {
             this.InitializeComponent();

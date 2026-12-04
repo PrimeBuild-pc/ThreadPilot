@@ -812,8 +812,9 @@ namespace ThreadPilot.Services
             var applied = PersistentRuleApplyOptions.None;
             try
             {
-                // Apply CPU affinity mask if configured
-                if (!string.IsNullOrEmpty(association.CoreMaskId))
+                // Apply CPU affinity mask if configured; a game listed for Intel APO keeps its cores
+                if (!string.IsNullOrEmpty(association.CoreMaskId)
+                    && !GameBoostProcessLists.IsApoGame(this.settingsService.Settings, process.Name, process.ExecutablePath))
                 {
                     var coreMask = this.coreMaskService.AvailableMasks.FirstOrDefault(m => m.Id == association.CoreMaskId);
                     if (coreMask != null)

@@ -532,6 +532,33 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task IntelApoGame_KeepsEveryCore_AndSaysSo()
+        {
+            this.settings.GameBoostMode = GameBoostMode.IntelApo;
+            this.settings.GameBoostApoGames = ["Game"];
+            using var service = this.CreateService();
+
+            await service.TickAsync();
+
+            Assert.Equal("Game", service.ActiveGameName);
+            Assert.Empty(this.processes.ApplyCalls);
+            Assert.Contains(await this.audit.GetEntriesAsync(), entry => entry.Message.Contains("left to Intel APO", StringComparison.Ordinal));
+        }
+
+        [Fact]
+        public async Task IntelApoMode_UnlistedGame_GetsAutomatic()
+        {
+            this.settings.GameBoostMode = GameBoostMode.IntelApo;
+            this.settings.GameBoostApoGames = ["OtherGame"];
+            using var service = this.CreateService();
+
+            await service.TickAsync();
+
+            Assert.Equal(VCacheCpus, this.processes.CpuSets[GamePid]);
+            Assert.Equal(OtherCcdCpus, this.processes.CpuSets[ChromePid]);
+        }
+
+        [Fact]
         public async Task UnsupportedCpu_NoCpuSets()
         {
             using var service = this.CreateService(TopologyFixtures.Amd([8], [96 * MB]));

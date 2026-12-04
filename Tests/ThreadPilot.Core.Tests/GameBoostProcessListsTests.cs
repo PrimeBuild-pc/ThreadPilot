@@ -28,6 +28,32 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public void IsApoGame_OnlyInIntelApoModeWithGameBoostOn()
+        {
+            const string path = @"C:\Games\Apo\Apo.exe";
+            var settings = new ThreadPilot.Models.ApplicationSettingsModel
+            {
+                GameBoostEnabled = true,
+                GameBoostMode = GameBoostMode.IntelApo,
+                GameBoostApoGames = ["apo.exe"],
+            };
+
+            Assert.True(GameBoostProcessLists.IsApoGame(settings, "Apo", path));
+            Assert.False(GameBoostProcessLists.IsApoGame(settings, "Other", @"C:\Games\Other.exe"));
+
+            settings.GameBoostExcludedGames = ["apo.exe"];
+            Assert.False(GameBoostProcessLists.IsApoGame(settings, "Apo", path));
+            settings.GameBoostExcludedGames = [];
+
+            settings.GameBoostMode = GameBoostMode.Automatic;
+            Assert.False(GameBoostProcessLists.IsApoGame(settings, "Apo", path));
+
+            settings.GameBoostMode = GameBoostMode.IntelApo;
+            settings.GameBoostEnabled = false;
+            Assert.False(GameBoostProcessLists.IsApoGame(settings, "Apo", path));
+        }
+
+        [Fact]
         public void IsGame_ExclusionWinsOverLibraryAndManual()
         {
             const string path = @"D:\SteamLibrary\steamapps\common\Game\Game.exe";

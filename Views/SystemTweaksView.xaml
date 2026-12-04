@@ -182,13 +182,38 @@
                                          Margin="0,0,16,0"/>
                             <RadioButton GroupName="GameBoostMode"
                                          Content="{DynamicResource GameBoost_Mode_Isolation}"
-                                         IsChecked="{Binding GameBoostIsolation, Mode=TwoWay}"/>
+                                         IsChecked="{Binding GameBoostIsolation, Mode=TwoWay}"
+                                         Margin="0,0,16,0"/>
+                            <RadioButton GroupName="GameBoostMode"
+                                         Content="{DynamicResource GameBoost_Mode_IntelApo}"
+                                         IsChecked="{Binding GameBoostIntelApo, Mode=TwoWay}"
+                                         Visibility="{Binding IsIntelApoAvailable, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                         Click="IntelApoChosen"/>
                         </StackPanel>
                         <TextBlock Text="{Binding GameBoostIsolationDescription}"
                                    FontSize="12"
                                    Foreground="{DynamicResource TextSecondaryBrush}"
                                    TextWrapping="Wrap"
                                    Margin="0,2,0,0"/>
+
+                        <Border Margin="0,10,0,0" Padding="12" CornerRadius="6"
+                                Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}"
+                                Visibility="{Binding GameBoostIntelApo, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding IntelApoStatusText}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{DynamicResource GameBoost_IntelApo_Games}" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                <TextBox Text="{Binding GameBoostApoGamesText, UpdateSourceTrigger=PropertyChanged}"
+                                         AcceptsReturn="True" TextWrapping="NoWrap" Height="72" VerticalScrollBarVisibility="Auto" Margin="0,4,0,8"
+                                         AutomationProperties.Name="{DynamicResource GameBoost_IntelApo_Games}"/>
+                                <WrapPanel>
+                                    <Button Content="{DynamicResource GameBoost_SaveLists}" Command="{Binding SaveGameBoostListsCommand}" Padding="10,4" Margin="0,0,8,4"/>
+                                    <Button Content="{DynamicResource GameBoost_IntelApo_Open}" Command="{Binding OpenIntelApoCommand}" Padding="10,4" Margin="0,0,8,4"/>
+                                    <Button Content="{DynamicResource GameBoost_IntelApo_SupportedGames}" Command="{Binding OpenIntelApoGamesCommand}" Padding="10,4" Margin="0,0,8,4"/>
+                                    <Button Content="{DynamicResource GameBoost_IntelApo_Driver}" Command="{Binding OpenIntelDttDriverCommand}" Padding="10,4" Margin="0,0,8,4"
+                                            Visibility="{Binding IntelApoDriverMissing, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
 
                         <Grid Margin="0,12,0,0">
                             <Grid.ColumnDefinitions>

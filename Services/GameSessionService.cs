@@ -514,8 +514,7 @@ namespace ThreadPilot.Services
             }
 
             var game = await this.processService.GetProcessByIdAsync(processId).ConfigureAwait(false);
-            if (game != null
-                && !GameBoostProcessLists.IsGame(game.Name, game.ExecutablePath, this.Settings.GameBoostManualGames, this.Settings.GameBoostExcludedGames))
+            if (game != null && !this.IsGame(game))
             {
                 // Remembered only when the path was readable: a game just starting may not expose it yet.
                 if (!string.IsNullOrEmpty(game.ExecutablePath))
@@ -567,7 +566,7 @@ namespace ThreadPilot.Services
         private async Task AuditSessionStartAsync(ProcessModel game)
         {
             var decision = await this.GetDecisionAsync().ConfigureAwait(false);
-            var mode = this.Settings.GameBoostMode == GameBoostMode.Isolation ? "Isolation" : "Automatic";
+            var mode = this.Settings.GameBoostMode.ToString();
             var gameCpus = decision.GameSelection?.GlobalLogicalProcessorIndexes.Count ?? 0;
             var background = decision.BackgroundSelection?.GlobalLogicalProcessorIndexes.Count ?? 0;
             var policy = decision.Kind switch
@@ -578,6 +577,11 @@ namespace ThreadPilot.Services
                 GameBoostTopologyKind.IntelHybrid => $"Intel hybrid: game on {gameCpus} P-core CPUs, listed background on {background} E-core CPUs",
                 _ => "CPU Sets unchanged: this CPU topology is not supported, Windows decides the cores",
             };
+            if (GameBoostProcessLists.IsApoGame(this.Settings, game.Name, game.ExecutablePath))
+            {
+                policy = "Intel APO: CPU Sets and affinity left to APO";
+            }
+
             if (this.Settings.GameBoostMode == GameBoostMode.Isolation)
             {
                 policy += "; listed background in efficiency mode (EcoQoS)";
@@ -597,6 +601,13 @@ namespace ThreadPilot.Services
             var decision = await this.GetDecisionAsync().ConfigureAwait(false);
             var rules = await this.ruleStore.LoadAsync().ConfigureAwait(false);
 
+            // APO places the game's threads, E-cores included: no CPU Sets for the game or for the background.
+            var leftToApo = GameBoostProcessLists.IsApoGame(this.Settings, currentSession.Game.Name, currentSession.Game.ExecutablePath);
+            if (leftToApo)
+            {
+                decision = decision with { GameSelection = null, BackgroundSelection = null };
+            }
+
             // Inside the shared gate: persistent rules and Game Boost never write to processes concurrently.
             using var gate = await this.applyGate.EnterAsync().ConfigureAwait(false);
 
@@ -604,6 +615,14 @@ namespace ThreadPilot.Services
             {
                 var game = currentSession.Game;
                 var startTicks = currentSession.GameStartTimeUtcTicks;
+                if (leftToApo)
+                {
+                    await this.AuditAsync(
+                        ActivityAuditSeverity.Info,
+                        $"{game.Name}: cores left to Intel APO",
+                        "Game Boost and your rules do not change its CPU Sets or affinity, and background apps stay where they are. Affinity set before the game was listed stays until it restarts").ConfigureAwait(false);
+                }
+
                 if (decision.GameSelection != null)
                 {
                     var (outcome, reason) = await this.TryApplyCpuSetsAsync(game, startTicks, decision.GameSelection, rules).ConfigureAwait(false);
@@ -839,6 +858,11 @@ namespace ThreadPilot.Services
             ApplyOutcome.Unreadable or ApplyOutcome.Failed => this.AuditAsync(ActivityAuditSeverity.Warning, $"{game}: QoS not changed", reason),
             _ => Task.CompletedTask,
         };
+
+        // A game listed for Intel APO counts as a game even outside the game libraries; IsApoGame already honors exclusions.
+        private bool IsGame(ProcessModel process) =>
+            GameBoostProcessLists.IsApoGame(this.Settings, process.Name, process.ExecutablePath)
+            || GameBoostProcessLists.IsGame(process.Name, process.ExecutablePath, this.Settings.GameBoostManualGames, this.Settings.GameBoostExcludedGames);
 
         private bool IsBackgroundCandidate(ProcessModel process, GameSession currentSession) =>
             process.ProcessId != currentSession.Game.ProcessId
@@ -1219,7 +1243,8 @@ namespace ThreadPilot.Services
                 || oldSettings.GameBoostAboveNormalPriority != newSettings.GameBoostAboveNormalPriority
                 || !oldSettings.GameBoostBackgroundProcesses.SequenceEqual(newSettings.GameBoostBackgroundProcesses)
                 || !oldSettings.GameBoostManualGames.SequenceEqual(newSettings.GameBoostManualGames)
-                || !oldSettings.GameBoostExcludedGames.SequenceEqual(newSettings.GameBoostExcludedGames);
+                || !oldSettings.GameBoostExcludedGames.SequenceEqual(newSettings.GameBoostExcludedGames)
+                || !oldSettings.GameBoostApoGames.SequenceEqual(newSettings.GameBoostApoGames);
             if (changed)
             {
                 this.rejectedForeground = null;
@@ -1240,7 +1265,7 @@ namespace ThreadPilot.Services
                     || this.journal.Count > 0
                     || !this.Settings.GameBoostEnabled
                     || !this.IsSameProcessAlive(previous.Game.ProcessId, previous.GameStartTimeUtcTicks)
-                    || !GameBoostProcessLists.IsGame(previous.Game.Name, previous.Game.ExecutablePath, this.Settings.GameBoostManualGames, this.Settings.GameBoostExcludedGames))
+                    || !this.IsGame(previous.Game))
                 {
                     return;
                 }

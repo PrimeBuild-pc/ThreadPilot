@@ -360,6 +360,19 @@ namespace ThreadPilot.Services
                 // Runtime auto-apply only runs while ThreadPilot is open; it does not use registry,
                 // IFEO, services, or protected-process bypass techniques.
                 var options = getOptions?.Invoke(process) ?? PersistentRuleApplyOptions.None;
+                if (GameBoostProcessLists.IsApoGame(this.settingsService.Settings, process.Name, process.ExecutablePath))
+                {
+                    options |= PersistentRuleApplyOptions.PreserveAffinity;
+                    var skipped = selectedRules.Where(rule => rule.ApplyAffinityOnStart).Select(rule => rule.Name).ToList();
+                    if (skipped.Count > 0 && this.activityAuditService != null)
+                    {
+                        await this.activityAuditService.LogInfoAsync(
+                            "GameBoost",
+                            $"{process.Name}: affinity of {string.Join(", ", skipped)} left to Intel APO",
+                            "The rest of the rule still applies").ConfigureAwait(false);
+                    }
+                }
+
                 var preserved = options & (PersistentRuleApplyOptions.PreserveAffinity | PersistentRuleApplyOptions.PreservePriority);
                 bool Filter(PersistentProcessRule rule) => selectedSignatures.Contains(PersistentRuleRuntimeKeys.GetRuleSignature(rule));
                 var applyResults = preserved == PersistentRuleApplyOptions.None

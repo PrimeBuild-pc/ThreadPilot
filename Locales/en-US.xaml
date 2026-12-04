@@ -638,6 +638,19 @@
     <sys:String x:Key="GameBoost_Decision_AmdBackgroundOnly">Windows places the game; selected background apps move off CCD0 ({0} CPUs). Isolation also keeps the game on CCD0.</sys:String>
     <sys:String x:Key="GameBoost_Decision_IntelHybrid">Game on the P-cores ({0} CPUs), selected background apps on the E-cores ({1} CPUs).</sys:String>
     <sys:String x:Key="GameBoost_Decision_Unsupported">On this CPU Windows decides the cores; Game Boost asks Windows not to throttle the game, plus the optional priority and, in Isolation, efficiency mode for background apps.</sys:String>
+    <sys:String x:Key="GameBoost_Mode_IntelApo">Intel APO</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_Dialog" xml:space="preserve">Intel Application Optimization (APO) is Intel's own per-game scheduling tuner. You turn it on for each game in the Intel APO app.&#x0a;&#x0a;List the same games below: for them ThreadPilot leaves CPU Sets and affinity to APO, including the affinity from your rules. Priority, power settings and everything else still apply. Other games get Automatic mode. A game that is already running keeps its current affinity until you restart it.&#x0a;&#x0a;Open Intel APO now? If it is not installed, its Microsoft Store page opens.</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_Games">Games you set up in Intel APO (one executable name or full path per line)</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_Open">Open Intel APO</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_SupportedGames">Supported games</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_Driver">Intel DTT driver</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_Full">This CPU is on Intel's verified list for APO.</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_Limited">On this CPU Intel APO works only in Advanced Mode, without Intel validation.</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_AppInstalled">Intel APO app installed.</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_AppMissing">Intel APO app not installed: Open Intel APO leads to the Microsoft Store.</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_NoDriver">Intel DTT driver not found: APO does not work without it, and it may also need enabling in the BIOS.</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_OpenFailed">Could not open Intel APO</sys:String>
+    <sys:String x:Key="GameBoost_Decision_IntelApo">Games listed for Intel APO keep every core: ThreadPilot leaves their CPU Sets and affinity to APO. Other games:</sys:String>
     <sys:String x:Key="SystemTweaks_StatusManagedByWindows">Managed by Windows</sys:String>
     <sys:String x:Key="SystemTweaks_StatusOpenSettingsFailed">Could not open Windows settings</sys:String>
     <sys:String x:Key="SystemTweaks_StatusSettingsOpenedFormat">Opened settings for {0}</sys:String>
