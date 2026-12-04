@@ -25,6 +25,26 @@ public partial class CaptureComparisonWindow : Window
         base.OnClosing(e);
     }
 
+    // Ctrl+Alt+F9 lets a fullscreen game keep focus: switching to this window minimizes exclusive fullscreen.
+    private const int StartHotkey = 0x5450;
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool RegisterHotKey(nint hWnd, int id, uint modifiers, uint vk);
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool UnregisterHotKey(nint hWnd, int id);
+
+    private nint HotkeyHook(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled)
+    {
+        if (msg == 0x0312 && wParam == StartHotkey && this.StartMeasurement.IsEnabled)
+        {
+            this.StartSegment(this, new RoutedEventArgs());
+            System.Media.SystemSounds.Asterisk.Play();
+            handled = true;
+        }
+        return 0;
+    }
+
     private void StartSegment(object sender, RoutedEventArgs e)
     {
         this.start?.TrySetResult();
@@ -43,13 +63,15 @@ public partial class CaptureComparisonWindow : Window
         this.Arm.IsEnabled = false;
         this.StopCapture.IsEnabled = true;
         string? temp = null;
+        var handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+        var hotkey = RegisterHotKey(handle, StartHotkey, 0x4003, 0x78); // MOD_NOREPEAT | Ctrl | Alt, VK_F9
         try
         {
             temp = System.IO.Path.GetTempFileName();
             var progress = new Progress<string>(message =>
             {
-                this.RecorderStatus.Text = message;
                 this.StartMeasurement.IsEnabled = this.recording != null && message.StartsWith("Frames detected", StringComparison.Ordinal);
+                this.RecorderStatus.Text = hotkey && this.StartMeasurement.IsEnabled ? message + " " + Helpers.UiText.Get("CaptureComparison_Hotkey") : message;
             });
             using (var output = System.IO.File.CreateText(temp))
             {
@@ -71,6 +93,7 @@ public partial class CaptureComparisonWindow : Window
         catch (Exception ex) { this.RecorderStatus.Text = ex.Message; }
         finally
         {
+            if (hotkey) UnregisterHotKey(handle, StartHotkey);
             this.recording = null;
             this.start = null;
             this.StopCapture.IsEnabled = this.StartMeasurement.IsEnabled = false;
@@ -120,8 +143,11 @@ public partial class CaptureComparisonWindow : Window
     public CaptureComparisonWindow()
     {
         this.InitializeComponent();
-        this.SourceInitialized += (_, _) => Helpers.DwmHelper.ApplyWindowCaptionTheme(
-            this, this.Background is SolidColorBrush b && b.Color.R + b.Color.G + b.Color.B < 384);
+        this.SourceInitialized += (_, _) =>
+        {
+            Helpers.DwmHelper.ApplyWindowCaptionTheme(this, this.Background is SolidColorBrush b && b.Color.R + b.Color.G + b.Color.B < 384);
+            System.Windows.Interop.HwndSource.FromHwnd(new System.Windows.Interop.WindowInteropHelper(this).Handle).AddHook(this.HotkeyHook);
+        };
     }
 
     protected override void OnClosed(EventArgs e)

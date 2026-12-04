@@ -3,7 +3,7 @@
 ## Game Boost diagnostics
 
 - **Inspect game settings** (Tweaks → Game Boost) builds an editable report: L3 groups and parked cores, the CPUs Game Boost would use, HAGS and dedicated VRAM per display, refresh rate, Game Mode, the AMD V-Cache optimizer driver and an Intel microcode hint.
-- **Compare two captures** (Diagnostics) records 30-second segments with Intel PresentMon 2.6.0 and compares them: median, P99, spikes per minute and a peak-interval chart. A rule is suggested only after three independent pairs with separated P99 ranges. Validated with Cyberpunk 2077: the capture waits up to 10 minutes for intros and loading, and leaves no PresentMon process or ETW session behind.
+- **Compare two captures** (Diagnostics) records 30-second segments with Intel PresentMon 2.6.0 and compares them: median, P99, spikes per minute and a peak-interval chart. A rule is suggested only after three independent pairs with separated P99 ranges. Validated with Cyberpunk 2077: the capture waits up to 10 minutes for intros and loading, and leaves no PresentMon process or ETW session behind. Ctrl+Alt+F9 starts the segment without leaving a fullscreen game.
 - The comparison window is available in all 7 languages. App dialogs now follow the app theme and language.
 
 ## Intel APO mode

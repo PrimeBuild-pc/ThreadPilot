@@ -856,6 +856,7 @@
     <sys:String x:Key="CaptureComparison_GuidedText">Выберите исполняемый файл самой игры, затем запустите игру как обычно. После загрузки начните 30-секундный отрезок. Сохраните CSV локально, чтобы сравнить позже.</sys:String>
     <sys:String x:Key="CaptureComparison_Arm">Выбрать игру и подготовить…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Начать отрезок</sys:String>
+    <sys:String x:Key="CaptureComparison_Hotkey">Ctrl+Alt+F9 запускает его, не выходя из игры.</sys:String>
     <sys:String x:Key="CaptureComparison_CancelCapture">Отменить захват</sys:String>
     <sys:String x:Key="CaptureComparison_GameFilter">Исполняемый файл игры</sys:String>
     <sys:String x:Key="CaptureComparison_Saved">Сохранено: {0}</sys:String>
