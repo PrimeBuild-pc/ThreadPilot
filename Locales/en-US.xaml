@@ -856,6 +856,7 @@
     <sys:String x:Key="CaptureComparison_GuidedText">Select the actual game executable, then launch the game normally. After loading, start a 30-second segment. Save the CSV locally to compare later.</sys:String>
     <sys:String x:Key="CaptureComparison_Arm">Choose game and arm…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Start segment</sys:String>
+    <sys:String x:Key="CaptureComparison_Hotkey">Ctrl+Alt+F9 starts it without leaving the game.</sys:String>
     <sys:String x:Key="CaptureComparison_CancelCapture">Cancel capture</sys:String>
     <sys:String x:Key="CaptureComparison_GameFilter">Game executable</sys:String>
     <sys:String x:Key="CaptureComparison_Saved">Saved {0}</sys:String>

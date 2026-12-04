@@ -856,6 +856,7 @@
     <sys:String x:Key="CaptureComparison_GuidedText">选择游戏本身的可执行文件，然后正常启动游戏。加载完成后开始 30 秒的片段。将 CSV 保存在本地以便稍后比较。</sys:String>
     <sys:String x:Key="CaptureComparison_Arm">选择游戏并就绪…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">开始片段</sys:String>
+    <sys:String x:Key="CaptureComparison_Hotkey">按 Ctrl+Alt+F9 可在不离开游戏的情况下开始。</sys:String>
     <sys:String x:Key="CaptureComparison_CancelCapture">取消捕获</sys:String>
     <sys:String x:Key="CaptureComparison_GameFilter">游戏可执行文件</sys:String>
     <sys:String x:Key="CaptureComparison_Saved">已保存 {0}</sys:String>

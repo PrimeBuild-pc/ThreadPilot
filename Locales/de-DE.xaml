@@ -856,6 +856,7 @@
     <sys:String x:Key="CaptureComparison_GuidedText">Wähle die eigentliche Spieldatei aus und starte das Spiel dann normal. Starte nach dem Laden ein 30-Sekunden-Segment. Speichere die CSV lokal, um später zu vergleichen.</sys:String>
     <sys:String x:Key="CaptureComparison_Arm">Spiel wählen und scharf schalten…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Segment starten</sys:String>
+    <sys:String x:Key="CaptureComparison_Hotkey">Strg+Alt+F9 startet es, ohne das Spiel zu verlassen.</sys:String>
     <sys:String x:Key="CaptureComparison_CancelCapture">Aufnahme abbrechen</sys:String>
     <sys:String x:Key="CaptureComparison_GameFilter">Spieldatei</sys:String>
     <sys:String x:Key="CaptureComparison_Saved">{0} gespeichert</sys:String>
