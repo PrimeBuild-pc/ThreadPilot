@@ -46,13 +46,11 @@ internal sealed class FrameColumns
 internal sealed record CaptureResult(FrameStream Stream, int Count, int? Dropped, double Seconds,
     double Median, double P99, double SpikesPerMinute, double[] Peaks)
 {
-    public string Summary => $"{Count:N0} present intervals · {Seconds:F1} s · median {Median:F2} ms · P99 {P99:F2} ms · {Count / Seconds:F1} FPS · {SpikesPerMinute:F1} spikes/min (>33.3 ms)"
-        + (Dropped.HasValue ? $" · displayed {Count - Dropped}, dropped {Dropped}" : " · displayed/dropped unknown")
-        + (Seconds < 30 ? " · short sample (<30 s)" : "");
-
     // Shared by every stream read from one CSV, so streams of one capture never count as independent runs.
     internal Guid Capture { get; init; } = Guid.NewGuid();
 }
+
+internal sealed record PairsVerdict(int Count, double AMin, double AMax, double BMin, double BMax, string? Winner);
 
 internal sealed class CapturePairs
 {
@@ -60,25 +58,24 @@ internal sealed class CapturePairs
     internal string? Game => this.pairs.FirstOrDefault().A?.Stream.Application;
     internal bool Supported { get; private set; }
 
-    internal string Add(CaptureResult a, CaptureResult b)
+    // Messages are resource keys; the window localizes them.
+    internal PairsVerdict Add(CaptureResult a, CaptureResult b)
     {
         if (!string.Equals(a.Stream.Application, b.Stream.Application, StringComparison.OrdinalIgnoreCase)
             || (this.Game != null && !string.Equals(a.Stream.Application, this.Game, StringComparison.OrdinalIgnoreCase)))
-            throw new InvalidOperationException("Use independent runs of the same game, or clear the pairs first.");
+            throw new InvalidOperationException("CaptureComparison_PairSameGame");
         // Allow the boundary interval at the end of a 30-second segment.
         if (a.Seconds < 29.9 || b.Seconds < 29.9)
-            throw new InvalidOperationException("Each stream needs at least 30 seconds of frame intervals.");
+            throw new InvalidOperationException("CaptureComparison_PairTooShort");
         if (SameRun(a, b) || this.pairs.Any(p => SameRun(p.A, a) || SameRun(p.B, a) || SameRun(p.A, b) || SameRun(p.B, b)))
-            throw new InvalidOperationException("A matching run has already been selected. Use fresh captures for each pair.");
+            throw new InvalidOperationException("CaptureComparison_PairReused");
         this.pairs.Add((a, b));
         var aMin = this.pairs.Min(p => p.A.P99);
         var aMax = this.pairs.Max(p => p.A.P99);
         var bMin = this.pairs.Min(p => p.B.P99);
         var bMax = this.pairs.Max(p => p.B.P99);
         this.Supported = this.pairs.Count >= 3 && (aMax < bMin || bMax < aMin);
-        string decision = this.Supported ? $"{(aMax < bMin ? "A" : "B")} has consistently lower P99. Review its settings before saving a rule."
-            : "Inconclusive. At least three matched pairs and non-overlapping observed P99 ranges are required.";
-        return $"{this.pairs.Count} pairs · P99 A {aMin:F2}–{aMax:F2} ms / B {bMin:F2}–{bMax:F2} ms. {decision}";
+        return new(this.pairs.Count, aMin, aMax, bMin, bMax, this.Supported ? (aMax < bMin ? "A" : "B") : null);
     }
 
     private static bool SameRun(CaptureResult x, CaptureResult y) => x.Capture == y.Capture || (x.Stream == y.Stream && x.Count == y.Count
@@ -98,6 +95,9 @@ internal static class PresentMonCsv
         token.ThrowIfCancellationRequested();
         using var file = File.OpenRead(path);
         if (file.Length > 512L * 1024 * 1024) throw new InvalidDataException("Maximum CSV size is 512 MiB.");
+        // Same file content gives the same id, so re-importing one CSV as A and B never counts as two runs.
+        var capture = new Guid(System.Security.Cryptography.SHA256.HashData(file).AsSpan(0, 16));
+        file.Position = 0;
         using var parser = new TextFieldParser(file);
         parser.SetDelimiters(",");
         var schema = new FrameColumns(parser.ReadFields() ?? []);
@@ -121,7 +121,6 @@ internal static class PresentMonCsv
         }
 
         if (groups.Count == 0) throw new InvalidDataException("No valid frame intervals.");
-        var capture = Guid.NewGuid();
         return groups.Select(pair =>
         {
             token.ThrowIfCancellationRequested();

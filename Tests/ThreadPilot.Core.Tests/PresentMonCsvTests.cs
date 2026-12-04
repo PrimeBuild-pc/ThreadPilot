@@ -16,7 +16,7 @@ public class PresentMonCsvTests
         Assert.Throws<InvalidOperationException>(() => runs.Add(a with { Seconds = 1 }, Run(9, 21)));
         runs.Add(Run(3, 24), Run(4, 19));
         Assert.False(runs.Supported);
-        runs.Add(Run(5, 25), Run(6, 21));
+        Assert.Equal("B", runs.Add(Run(5, 25), Run(6, 21)).Winner);
         Assert.True(runs.Supported);
         runs.Add(Run(7, 20), Run(8, 22));
         Assert.False(runs.Supported);
@@ -48,6 +48,8 @@ public class PresentMonCsvTests
             Assert.Equal(1, a.Dropped);
             Assert.InRange(a.Peaks.Length, 1, 240);
             Assert.Throws<InvalidOperationException>(() => new CapturePairs().Add(groups[0] with { Seconds = 40 }, groups[1] with { Seconds = 40 }));
+            var again = PresentMonCsv.Read(path, default);
+            Assert.Throws<InvalidOperationException>(() => new CapturePairs().Add(groups[0] with { Seconds = 40 }, again.Single(g => g.Stream != groups[0].Stream) with { Seconds = 40 }));
             Assert.Throws<OperationCanceledException>(() => PresentMonCsv.Read(path, new CancellationToken(true)));
             File.AppendAllText(path, "bad,row");
             Assert.Throws<InvalidDataException>(() => PresentMonCsv.Read(path, default));
