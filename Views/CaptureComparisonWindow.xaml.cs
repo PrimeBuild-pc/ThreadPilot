@@ -35,7 +35,7 @@ public partial class CaptureComparisonWindow : Window
 
     private async void ArmGame(object sender, RoutedEventArgs e)
     {
-        var game = new OpenFileDialog { Filter = "Game executable|*.exe" };
+        var game = new OpenFileDialog { Filter = Helpers.UiText.Get("CaptureComparison_GameFilter") + "|*.exe" };
         if (game.ShowDialog(this) != true) return;
         using var source = new CancellationTokenSource();
         this.recording = source;
@@ -63,11 +63,11 @@ public partial class CaptureComparisonWindow : Window
             {
                 using var captured = System.IO.File.OpenRead(temp);
                 await AtomicFileWriter.SaveExportAsync(save.FileName, captured);
-                this.RecorderStatus.Text = "Saved " + save.SafeFileName;
+                this.RecorderStatus.Text = Helpers.UiText.Get("CaptureComparison_Saved", save.SafeFileName);
             }
-            else this.RecorderStatus.Text = "Capture discarded.";
+            else this.RecorderStatus.Text = Helpers.UiText.Get("CaptureComparison_Discarded");
         }
-        catch (OperationCanceledException) { this.RecorderStatus.Text = source.IsCancellationRequested ? "Capture cancelled." : "Game detection timed out."; }
+        catch (OperationCanceledException) { this.RecorderStatus.Text = source.IsCancellationRequested ? Helpers.UiText.Get("CaptureComparison_Cancelled") : Helpers.UiText.Get("CaptureComparison_DetectionTimeout"); }
         catch (Exception ex) { this.RecorderStatus.Text = ex.Message; }
         finally
         {
@@ -96,12 +96,12 @@ public partial class CaptureComparisonWindow : Window
         try
         {
             if (this.Matched.IsChecked != true || this.StreamA.SelectedItem is not CaptureResult a || this.StreamB.SelectedItem is not CaptureResult b)
-                throw new InvalidOperationException("Choose both streams and confirm matching conditions first.");
-            this.PairResult.Text = this.pairs.Add(a, b);
+                throw new InvalidOperationException(Helpers.UiText.Get("CaptureComparison_ChooseBoth"));
+            this.PairResult.Text = Localize(this.pairs.Add(a, b));
             this.ReviewRule.IsEnabled = this.pairs.Supported;
             this.Matched.IsChecked = false;
         }
-        catch (InvalidOperationException ex) { this.PairResult.Text = ex.Message; }
+        catch (InvalidOperationException ex) { this.PairResult.Text = Helpers.UiText.Get(ex.Message); }
     }
 
     private void ClearPairs(object sender, RoutedEventArgs e)
@@ -142,7 +142,7 @@ public partial class CaptureComparisonWindow : Window
         this.importing = source;
         this.LoadA.IsEnabled = this.LoadB.IsEnabled = false;
         this.StopImport.IsEnabled = true;
-        this.Status.Text = "Reading " + picker.SafeFileName;
+        this.Status.Text = Helpers.UiText.Get("CaptureComparison_Reading", picker.SafeFileName);
         try
         {
             var data = await Task.Run(() => PresentMonCsv.Read(picker.FileName, source.Token));
@@ -151,9 +151,9 @@ public partial class CaptureComparisonWindow : Window
             target.ItemsSource = data;
             target.SelectedIndex = data.Length == 1 ? 0 : -1;
             (first ? this.NotesA : this.NotesB).Text = picker.SafeFileName + " · ";
-            this.Status.Text = data.Length == 1 ? "" : "Choose a process and swap chain.";
+            this.Status.Text = data.Length == 1 ? "" : Helpers.UiText.Get("CaptureComparison_ChooseStream");
         }
-        catch (OperationCanceledException) { this.Status.Text = "Import cancelled."; }
+        catch (OperationCanceledException) { this.Status.Text = Helpers.UiText.Get("CaptureComparison_ImportCancelled"); }
         catch (Exception ex) { this.Status.Text = ex.Message; }
         finally
         {
@@ -167,16 +167,24 @@ public partial class CaptureComparisonWindow : Window
     {
         var a = this.StreamA.SelectedItem as CaptureResult;
         var b = this.StreamB.SelectedItem as CaptureResult;
-        this.MetricsA.Text = a?.Summary;
-        this.MetricsB.Text = b?.Summary;
+        this.MetricsA.Text = Summary(a);
+        this.MetricsB.Text = Summary(b);
         var max = Math.Max(a?.Peaks.Max() ?? 0, b?.Peaks.Max() ?? 0);
         this.LineA.Points = Points(a, max);
         this.LineB.Points = Points(b, max);
-        this.Scale.Text = $"Peak frame intervals · 0–{max:F1} ms · relative frame index · A blue / B orange";
+        this.Scale.Text = Helpers.UiText.Get("CaptureComparison_Scale", max);
         this.Assessment.Text = a == null || b == null ? ""
-            : !string.Equals(a.Stream.Application, b.Stream.Application, StringComparison.OrdinalIgnoreCase) ? "Different games. These runs cannot establish a benefit."
-            : $"B − A: median {b.Median - a.Median:+0.00;-0.00;0} ms, P99 {b.P99 - a.P99:+0.00;-0.00;0} ms. Run-to-run variability unknown.";
+            : !string.Equals(a.Stream.Application, b.Stream.Application, StringComparison.OrdinalIgnoreCase) ? Helpers.UiText.Get("CaptureComparison_DifferentGames")
+            : Helpers.UiText.Get("CaptureComparison_Delta", b.Median - a.Median, b.P99 - a.P99);
     }
+
+    private static string? Summary(CaptureResult? c) => c == null ? null
+        : Helpers.UiText.Get("CaptureComparison_Summary", c.Count, c.Seconds, c.Median, c.P99, c.Count / c.Seconds, c.SpikesPerMinute)
+        + " · " + (c.Dropped.HasValue ? Helpers.UiText.Get("CaptureComparison_Dropped", c.Count - c.Dropped, c.Dropped) : Helpers.UiText.Get("CaptureComparison_DroppedUnknown"))
+        + (c.Seconds < 30 ? " · " + Helpers.UiText.Get("CaptureComparison_ShortSample") : "");
+
+    private static string Localize(PairsVerdict v) => Helpers.UiText.Get("CaptureComparison_PairResult", v.Count, v.AMin, v.AMax, v.BMin, v.BMax,
+        v.Winner == null ? Helpers.UiText.Get("CaptureComparison_PairInconclusive") : Helpers.UiText.Get("CaptureComparison_PairWinner", v.Winner));
 
     private static PointCollection Points(CaptureResult? capture, double max)
         => capture == null ? new() : new(capture.Peaks.Select((v, i) =>
