@@ -41,6 +41,10 @@ namespace ThreadPilot.Core.Tests
             Assert.True(GameBoostProcessLists.IsApoGame(settings, "Apo", path));
             Assert.False(GameBoostProcessLists.IsApoGame(settings, "Other", @"C:\Games\Other.exe"));
 
+            settings.GameBoostExcludedGames = ["apo.exe"];
+            Assert.False(GameBoostProcessLists.IsApoGame(settings, "Apo", path));
+            settings.GameBoostExcludedGames = [];
+
             settings.GameBoostMode = GameBoostMode.Automatic;
             Assert.False(GameBoostProcessLists.IsApoGame(settings, "Apo", path));
 

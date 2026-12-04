@@ -102,7 +102,8 @@ namespace ThreadPilot.Services
             return settings.GameBoostEnabled
                 && settings.GameBoostMode == GameBoostMode.IntelApo
                 && name.Length > 0
-                && Matches(settings.GameBoostApoGames, name, executablePath);
+                && Matches(settings.GameBoostApoGames, name, executablePath)
+                && !Matches(settings.GameBoostExcludedGames, name, executablePath);
         }
 
         /// <summary>Every name <see cref="IsListedBackground"/> can match (path entries by file name): a cheap prefilter, not the decision.</summary>

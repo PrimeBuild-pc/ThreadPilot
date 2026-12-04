@@ -620,7 +620,7 @@ namespace ThreadPilot.Services
                     await this.AuditAsync(
                         ActivityAuditSeverity.Info,
                         $"{game.Name}: cores left to Intel APO",
-                        "Game Boost and your rules do not change its CPU Sets or affinity, and background apps stay where they are").ConfigureAwait(false);
+                        "Game Boost and your rules do not change its CPU Sets or affinity, and background apps stay where they are. Affinity set before the game was listed stays until it restarts").ConfigureAwait(false);
                 }
 
                 if (decision.GameSelection != null)
@@ -859,7 +859,7 @@ namespace ThreadPilot.Services
             _ => Task.CompletedTask,
         };
 
-        // A game listed for Intel APO counts as a game even outside the game libraries.
+        // A game listed for Intel APO counts as a game even outside the game libraries; IsApoGame already honors exclusions.
         private bool IsGame(ProcessModel process) =>
             GameBoostProcessLists.IsApoGame(this.Settings, process.Name, process.ExecutablePath)
             || GameBoostProcessLists.IsGame(process.Name, process.ExecutablePath, this.Settings.GameBoostManualGames, this.Settings.GameBoostExcludedGames);

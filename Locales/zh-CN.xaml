@@ -639,7 +639,7 @@
     <sys:String x:Key="GameBoost_Decision_IntelHybrid">游戏在 P 核上（{0} 个 CPU），选定的后台应用在 E 核上（{1} 个 CPU）。</sys:String>
     <sys:String x:Key="GameBoost_Decision_Unsupported">在此 CPU 上由 Windows 决定核心；游戏加速会请求 Windows 不对游戏限速，并应用可选的优先级，在隔离模式下还会让后台应用进入效率模式。</sys:String>
     <sys:String x:Key="GameBoost_Mode_IntelApo">Intel APO</sys:String>
-    <sys:String x:Key="GameBoost_IntelApo_Dialog" xml:space="preserve">Intel Application Optimization (APO) 是 Intel 按游戏调整调度的优化工具，需要在 Intel APO 应用中为每个游戏单独开启。&#x0a;&#x0a;请在下方列出相同的游戏：对这些游戏，ThreadPilot 将 CPU 集和相关性交给 APO，包括你的规则中的相关性。优先级、电源设置等其他功能照常生效。其他游戏使用自动模式。&#x0a;&#x0a;现在打开 Intel APO 吗？如果尚未安装，将打开其 Microsoft Store 页面。</sys:String>
+    <sys:String x:Key="GameBoost_IntelApo_Dialog" xml:space="preserve">Intel Application Optimization (APO) 是 Intel 按游戏调整调度的优化工具，需要在 Intel APO 应用中为每个游戏单独开启。&#x0a;&#x0a;请在下方列出相同的游戏：对这些游戏，ThreadPilot 将 CPU 集和相关性交给 APO，包括你的规则中的相关性。优先级、电源设置等其他功能照常生效。其他游戏使用自动模式。已在运行的游戏会保持当前的处理器相关性，直到你重新启动它。&#x0a;&#x0a;现在打开 Intel APO 吗？如果尚未安装，将打开其 Microsoft Store 页面。</sys:String>
     <sys:String x:Key="GameBoost_IntelApo_Games">已在 Intel APO 中设置的游戏（每行一个可执行文件名或完整路径）</sys:String>
     <sys:String x:Key="GameBoost_IntelApo_Open">打开 Intel APO</sys:String>
     <sys:String x:Key="GameBoost_IntelApo_SupportedGames">支持的游戏</sys:String>
