@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## v1.9.0 - Game Boost diagnostics and Intel APO mode
+
+- Added a game diagnostic report and guided PresentMon 2.6.0 capture comparison, validated with Cyberpunk 2077. The comparison window is localized in 7 languages.
+- Added Intel APO mode for Game Boost: listed games keep every core, exclusions still win.
+- App dialogs follow the app theme and language.
+- Installer and portable executable are unsigned. [Full release notes](releases/v1.9.0.md).
+
 ## v1.8.0 - Game Boost, tray and uninstall improvements
 
 - Validated Game Boost CPU placement and restoration on an Intel Core i9-12900K. Improved game detection, including Arma Reforger, and recorded session decisions in Activity and the diagnostic log.
