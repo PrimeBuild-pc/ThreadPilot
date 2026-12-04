@@ -856,7 +856,7 @@
     <sys:String x:Key="CaptureComparison_Scale">Spitzen-Frameintervalle · 0–{0:F1} ms · relativer Frame-Index · A blau / B orange</sys:String>
     <sys:String x:Key="CaptureComparison_DifferentGames">Verschiedene Spiele. Diese Läufe können keinen Vorteil belegen.</sys:String>
     <sys:String x:Key="CaptureComparison_Delta">B − A: Median {0:+0.00;-0.00;0} ms, P99 {1:+0.00;-0.00;0} ms. Schwankung zwischen Läufen unbekannt.</sys:String>
-    <sys:String x:Key="CaptureComparison_Summary">{0:N0} Present-Intervalle · {1:F1} s · Median {2:F2} ms · P99 {3:F2} ms · {4:F1} FPS · {5:F1} Spitzen/min (&gt;33,3 ms)</sys:String>
+    <sys:String x:Key="CaptureComparison_Summary">{0:N0} Present-Intervalle · {1:F1} s · Median {2:F2} ms · P99 {3:F2} ms · {4:F1} FPS · {5:F1} Spitzen/min (&gt;33.3 ms)</sys:String>
     <sys:String x:Key="CaptureComparison_Dropped">angezeigt {0}, verworfen {1}</sys:String>
     <sys:String x:Key="CaptureComparison_DroppedUnknown">angezeigt/verworfen unbekannt</sys:String>
     <sys:String x:Key="CaptureComparison_ShortSample">kurze Probe (&lt;30 s)</sys:String>

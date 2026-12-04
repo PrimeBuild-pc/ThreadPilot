@@ -30,5 +30,17 @@ Validazione locale del piano [game-boost-diagnostics-plan.md](../design/game-boo
 
 - Coppie CPU-bound su Intel ibrido e su AMD dual-CCD, con piano Balanced e parking dei core.
 - Letture HAGS e VRAM su NVIDIA.
-- Cattura in un gioco reale.
-- Prova interattiva della finestra di confronto nell'app completa. Il rendering fuori schermo con due CSV reali è stato verificato in tema scuro e chiaro, ma i testi di `CaptureComparisonWindow` sono ancora solo in inglese.
+- Catture in giochi con launcher, anti-cheat o Vulkan (#146 è chiusa con un solo titolo DX12 GOG).
+
+## Gioco reale (4 dicembre 2026)
+
+Cyberpunk 2077 (GOG, DX12, fullscreen, nessun launcher), stessa macchina, build Release del branch. La GUI è stata guidata con `agent-desktop`.
+
+| Prova | Risultato |
+| --- | --- |
+| Attesa prima del segmento | Con un solo budget di 2 minuti dall'aggancio la cattura scadeva: intro e caricamento di Cyberpunk durano circa 90 s. Ora l'attesa dura fino a 10 minuti, in sessioni PresentMon `--timed 125` rinnovate (verificato: nuovo processo e nuova sessione ETW a ~125 s, mai due insieme). Il segmento usa una sessione nuova `--timed 45`. |
+| Catture A2/B2 (gioco in primo piano, scena ferma) | A2: 4451 intervalli, mediana 6,64 ms, P99 9,11 ms, 148 FPS, 0 scartati. B2: 4861 intervalli, mediana 6,13 ms, P99 8,17 ms, 162 FPS, 0 scartati. Hardware: Independent Flip. I numeri della finestra coincidono con un calcolo indipendente dalle CSV. |
+| Gioco coperto o minimizzato | Il fullscreen esclusivo si minimizza quando si clicca *Start segment* in ThreadPilot. Se resta coperto, quasi tutti i frame risultano non mostrati (2201 su 2204, Composed: Flip) e il riepilogo lo dice. Se resta minimizzato, PresentMon segnala buffer saturi e il segmento non arriva a 30 s: messaggio di errore chiaro, nessun residuo. |
+| Stessa CSV come A e B | Coppia rifiutata: l'identità della cattura è l'hash SHA-256 del file. |
+| Lingua | Finestra, riepilogo, delta e scala in italiano dopo il cambio lingua; il dialogo `AppMessageBox` (impostazioni non salvate) appare a tema e localizzato. |
+| Pulizia | Dopo ogni prova, riuscita o fallita: 0 processi PresentMon e 0 sessioni ETW. |

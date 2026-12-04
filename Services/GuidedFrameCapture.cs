@@ -28,21 +28,46 @@ internal static class GuidedFrameCapture
         var pid = target.Id;
         var identity = target.StartTime.ToUniversalTime().Ticks;
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancel);
-        linked.CancelAfter(TimeSpan.FromMinutes(2));
         using var handle = probe.TryOpen(pid, identity, () =>
         {
             try { linked.Cancel(); } catch (ObjectDisposedException) { }
             return Task.CompletedTask;
         }) ?? throw new InvalidOperationException("Game exited or its identity could not be verified.");
 
-        string session = $"ThreadPilot-{Guid.NewGuid():N}";
         status.Report($"PID {pid} · waiting for frames. Frames before attachment are outside this capture.");
+        try
+        {
+            // Real games can take minutes of intros and loading before a repeatable scene. Each waiting
+            // session stays --timed, so a ThreadPilot crash never leaves ETW running for more than ~125 s.
+            using (var waiting = CancellationTokenSource.CreateLinkedTokenSource(linked.Token))
+            {
+                waiting.CancelAfter(TimeSpan.FromMinutes(10));
+                while (!startSegment.IsCompletedSuccessfully)
+                    await RecordAsync(pid, 125, null, startSegment, status, waiting.Token);
+            }
+
+            // A fresh session for the segment, so it never runs into the end of a waiting session.
+            linked.CancelAfter(TimeSpan.FromSeconds(60));
+            return await RecordAsync(pid, 45, output, startSegment, status, linked.Token);
+        }
+        catch (OperationCanceledException) when (!cancel.IsCancellationRequested)
+        {
+            throw new InvalidOperationException(target.HasExited ? "Game exited before the segment completed." : "Timed out waiting for frames or segment completion.");
+        }
+    }
+
+    // Without output: report frames and return once the segment is requested or the session ends.
+    // With output: write 30 seconds from the first frame and return the interval count.
+    private static async Task<int> RecordAsync(int pid, int seconds, TextWriter? output, Task startSegment,
+        IProgress<string> status, CancellationToken token)
+    {
+        string session = $"ThreadPilot-{Guid.NewGuid():N}";
         using var recorder = StartRecorder(session, "--process_id", pid.ToString(CultureInfo.InvariantCulture),
-            "--output_stdout", "--no_console_stats", "--v1_metrics", "--terminate_on_proc_exit", "--timed", "125", "--terminate_after_timed");
+            "--output_stdout", "--no_console_stats", "--v1_metrics", "--terminate_on_proc_exit",
+            "--timed", seconds.ToString(CultureInfo.InvariantCulture), "--terminate_after_timed");
         var errors = recorder.StandardError.ReadToEndAsync();
         try
         {
-            var token = linked.Token;
             string? header = await recorder.StandardOutput.ReadLineAsync(token);
             if (header == null) throw new InvalidDataException("Zero frames. " + await errors);
             var names = Split(header);
@@ -60,13 +85,18 @@ internal static class GuidedFrameCapture
                 if (frame.Stream.Pid != pid || frame.Ms == 0) continue;
                 if (!double.TryParse(fields[timeIndex], NumberStyles.Float, CultureInfo.InvariantCulture, out var time) || !double.IsFinite(time))
                     throw new InvalidDataException("Invalid frame timestamp.");
-                if (!ready)
+                if (output == null)
                 {
-                    ready = true;
-                    status.Report("Frames detected · start the 30 s segment when the scene is ready.");
+                    if (startSegment.IsCompletedSuccessfully) return 0;
+                    if (!ready)
+                    {
+                        ready = true;
+                        status.Report("Frames detected · start the 30 s segment when the scene is ready.");
+                    }
+
+                    continue;
                 }
 
-                if (!startSegment.IsCompletedSuccessfully) continue;
                 if (!first.HasValue)
                 {
                     first = time;
@@ -78,11 +108,8 @@ internal static class GuidedFrameCapture
                 frames++;
             }
 
+            if (output == null) return 0;
             throw new InvalidDataException($"{frames} measured intervals; recording ended before the segment completed. {await errors}");
-        }
-        catch (OperationCanceledException) when (!cancel.IsCancellationRequested)
-        {
-            throw new InvalidOperationException(target.HasExited ? "Game exited before the segment completed." : "Timed out waiting for frames or segment completion.");
         }
         finally
         {

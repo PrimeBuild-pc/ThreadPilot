@@ -181,7 +181,7 @@ public partial class CaptureComparisonWindow : Window
     private static string? Summary(CaptureResult? c) => c == null ? null
         : Helpers.UiText.Get("CaptureComparison_Summary", c.Count, c.Seconds, c.Median, c.P99, c.Count / c.Seconds, c.SpikesPerMinute)
         + " · " + (c.Dropped.HasValue ? Helpers.UiText.Get("CaptureComparison_Dropped", c.Count - c.Dropped, c.Dropped) : Helpers.UiText.Get("CaptureComparison_DroppedUnknown"))
-        + (c.Seconds < 30 ? " · " + Helpers.UiText.Get("CaptureComparison_ShortSample") : "");
+        + (c.Seconds < 29.9 ? " · " + Helpers.UiText.Get("CaptureComparison_ShortSample") : "");
 
     private static string Localize(PairsVerdict v) => Helpers.UiText.Get("CaptureComparison_PairResult", v.Count, v.AMin, v.AMax, v.BMin, v.BMax,
         v.Winner == null ? Helpers.UiText.Get("CaptureComparison_PairInconclusive") : Helpers.UiText.Get("CaptureComparison_PairWinner", v.Winner));
