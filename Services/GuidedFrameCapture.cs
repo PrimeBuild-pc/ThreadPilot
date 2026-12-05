@@ -12,18 +12,21 @@ internal static class GuidedFrameCapture
     // The containing app is elevated. Execute only the tested upstream console from Program Files.
     internal static readonly string RecorderPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
         @"Intel\PresentMon\PresentMonConsoleApplication\PresentMon-2.6.0-x64.exe");
+    internal const string ReadyStatus = "CaptureComparison_Ready";
     private const string RecorderHash = "B2A706BC6AD475749E3B7E3409263AA1E6906D45BDCF993F6DBC0F660188F1AF";
 
     internal static async Task<int> RunAsync(string executable, TextWriter output, Task startSegment,
         IProgress<string> status, CancellationToken cancel)
     {
+        // Status and error texts are resource keys; the window translates them.
+        if (!File.Exists(RecorderPath)) throw new InvalidDataException("CaptureComparison_RecorderMissing");
         using var image = File.OpenRead(RecorderPath);
         if (Convert.ToHexString(await SHA256.HashDataAsync(image, cancel)) != RecorderHash)
-            throw new InvalidDataException("This capture requires the tested Intel PresentMon 2.6.0 x64 console.");
+            throw new InvalidDataException("CaptureComparison_RecorderMissing");
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancel);
         deadline.CancelAfter(TimeSpan.FromMinutes(2));
         var probe = new GameBoostProcessProbe();
-        status.Report("Armed · waiting for the selected game executable (2 minutes).");
+        status.Report("CaptureComparison_Armed");
         using var target = await FindGameAsync(executable, deadline.Token);
         var pid = target.Id;
         var identity = target.StartTime.ToUniversalTime().Ticks;
@@ -32,9 +35,9 @@ internal static class GuidedFrameCapture
         {
             try { linked.Cancel(); } catch (ObjectDisposedException) { }
             return Task.CompletedTask;
-        }) ?? throw new InvalidOperationException("Game exited or its identity could not be verified.");
+        }) ?? throw new InvalidOperationException("CaptureComparison_GameExited");
 
-        status.Report($"PID {pid} · waiting for frames. Frames before attachment are outside this capture.");
+        status.Report("CaptureComparison_WaitingFrames");
         try
         {
             // Real games can take minutes of intros and loading before a repeatable scene. Each waiting
@@ -52,7 +55,7 @@ internal static class GuidedFrameCapture
         }
         catch (OperationCanceledException) when (!cancel.IsCancellationRequested)
         {
-            throw new InvalidOperationException(target.HasExited ? "Game exited before the segment completed." : "Timed out waiting for frames or segment completion.");
+            throw new InvalidOperationException(target.HasExited ? "CaptureComparison_GameExited" : "CaptureComparison_Timeout");
         }
     }
 
@@ -91,7 +94,7 @@ internal static class GuidedFrameCapture
                     if (!ready)
                     {
                         ready = true;
-                        status.Report("Frames detected · start the 30 s segment when the scene is ready.");
+                        status.Report(ReadyStatus);
                     }
 
                     continue;
@@ -101,7 +104,7 @@ internal static class GuidedFrameCapture
                 {
                     first = time;
                     await output.WriteLineAsync(header);
-                    status.Report("Measuring 30 seconds from the first selected frame.");
+                    status.Report("CaptureComparison_Measuring");
                 }
                 if (time - first >= 30) return frames;
                 await output.WriteLineAsync(line);
@@ -179,7 +182,7 @@ internal static class GuidedFrameCapture
                             continue;
                     }
                     catch (Exception ex) when (ex is InvalidOperationException or Win32Exception) { continue; }
-                    if (match != null) throw new IOException("Multiple matching game instances. Close extra instances and arm again.");
+                    if (match != null) throw new IOException("CaptureComparison_MultipleInstances");
                     match = candidate;
                 }
 

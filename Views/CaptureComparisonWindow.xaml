@@ -1,50 +1,122 @@
 <Window x:Class="ThreadPilot.Views.CaptureComparisonWindow"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="PresentMon · Game Boost" Width="760" Height="690" MinWidth="480" WindowStartupLocation="CenterOwner"
+ xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+ Title="PresentMon · Game Boost" Width="820" Height="760" MinWidth="560" MinHeight="480" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
  Background="{DynamicResource AppBackgroundBrush}" Foreground="{DynamicResource TextPrimaryBrush}" FontFamily="{DynamicResource AppFontFamily}">
- <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="20">
-  <TextBlock Text="{DynamicResource GameDiagnostics_Compare}" FontSize="20" FontWeight="SemiBold"/>
-  <TextBlock Text="{DynamicResource CaptureComparison_Intro}" TextWrapping="Wrap" Margin="0,6"/>
-  <WrapPanel><Button x:Name="LoadA" Click="Import" Content="{DynamicResource CaptureComparison_LoadA}" Padding="10,4"/><Button x:Name="LoadB" Click="Import" Content="{DynamicResource CaptureComparison_LoadB}" Padding="10,4" Margin="8,0"/><Button x:Name="StopImport" Click="CancelImport" Content="{DynamicResource CaptureComparison_CancelImport}" IsEnabled="False"/></WrapPanel>
-  <TextBlock x:Name="Status" TextWrapping="Wrap" Margin="0,4"/>
-  <TextBlock Text="{DynamicResource CaptureComparison_Baseline}"/><ComboBox x:Name="StreamA" SelectionChanged="SelectStream" DisplayMemberPath="Stream" AutomationProperties.Name="{DynamicResource CaptureComparison_BaselineStream}"/>
-  <TextBox x:Name="NotesA" AutomationProperties.Name="{DynamicResource CaptureComparison_BaselineNotes}" ToolTip="{DynamicResource CaptureComparison_BaselineNotes}"/>
-  <TextBlock x:Name="MetricsA" TextWrapping="Wrap"/>
-  <TextBlock Text="{DynamicResource CaptureComparison_Candidate}" Margin="0,10,0,0"/><ComboBox x:Name="StreamB" SelectionChanged="SelectStream" DisplayMemberPath="Stream" AutomationProperties.Name="{DynamicResource CaptureComparison_CandidateStream}"/>
-  <TextBox x:Name="NotesB" AutomationProperties.Name="{DynamicResource CaptureComparison_CandidateNotes}" ToolTip="{DynamicResource CaptureComparison_CandidateNotes}"/>
-  <TextBlock x:Name="MetricsB" TextWrapping="Wrap"/>
-  <TextBlock x:Name="Assessment" TextWrapping="Wrap" Margin="0,10"/>
-  <Viewbox Stretch="Fill" Height="110"><Canvas Width="480" Height="100" Background="{DynamicResource CardSurfaceBrush}" ClipToBounds="True">
-   <Polyline x:Name="LineA" Stroke="SkyBlue" StrokeThickness="1.5"/><Polyline x:Name="LineB" Stroke="Orange" StrokeThickness="1.5"/>
-  </Canvas></Viewbox>
-  <TextBlock x:Name="Scale" TextWrapping="Wrap"/>
-  <TextBlock Text="{DynamicResource CaptureComparison_ExternalNote}" TextWrapping="Wrap" Margin="0,8"/>
-  <CheckBox x:Name="Matched" Content="{DynamicResource CaptureComparison_Matched}" Margin="0,4"/>
-  <WrapPanel>
-   <Button Content="{DynamicResource CaptureComparison_AddPair}" Click="AddPair"/>
-   <Button x:Name="ReviewRule" Content="{DynamicResource CaptureComparison_ReviewRule}" Click="OpenRules" IsEnabled="False" Margin="8,0"/>
-   <Button Content="{DynamicResource CaptureComparison_ClearPairs}" Click="ClearPairs"/>
-  </WrapPanel>
-  <TextBlock x:Name="PairResult" TextWrapping="Wrap"/>
-  <Expander Header="{DynamicResource CaptureComparison_Activity}" Expanded="ReadActivity">
-   <TextBox x:Name="Activity" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="160" VerticalScrollBarVisibility="Auto"/>
-  </Expander>
-  <Expander Header="{DynamicResource CaptureComparison_Conditions}">
-   <StackPanel Margin="8">
-    <TextBlock Text="{DynamicResource CaptureComparison_CpuHeading}" FontWeight="SemiBold"/>
-    <TextBlock Text="{DynamicResource CaptureComparison_CpuText}" TextWrapping="Wrap"/>
-    <TextBlock Text="{DynamicResource CaptureComparison_DisplayHeading}" FontWeight="SemiBold" Margin="0,6,0,0"/>
-    <TextBlock Text="{DynamicResource CaptureComparison_DisplayText}" TextWrapping="Wrap"/>
-    <TextBlock Text="{DynamicResource CaptureComparison_UnrealHeading}" FontWeight="SemiBold" Margin="0,6,0,0"/>
-    <TextBlock Text="{DynamicResource CaptureComparison_UnrealText}" TextWrapping="Wrap"/>
-   </StackPanel>
-  </Expander>
-  <Separator Margin="0,12"/>
-  <TextBlock Text="{DynamicResource CaptureComparison_GuidedHeading}" FontWeight="SemiBold"/>
-  <TextBlock Text="{DynamicResource CaptureComparison_GuidedText}" TextWrapping="Wrap"/>
-  <WrapPanel Margin="0,6"><Button x:Name="Arm" Content="{DynamicResource CaptureComparison_Arm}" Click="ArmGame"/>
-   <Button x:Name="StartMeasurement" Content="{DynamicResource CaptureComparison_StartSegment}" Click="StartSegment" IsEnabled="False" Margin="6,0"/>
-   <Button x:Name="StopCapture" Content="{DynamicResource CaptureComparison_CancelCapture}" Click="CancelCapture" IsEnabled="False"/>
-  </WrapPanel><TextBlock x:Name="RecorderStatus" TextWrapping="Wrap"/>
- </StackPanel></ScrollViewer>
+ <Window.Resources>
+  <Style x:Key="Card" TargetType="Border" BasedOn="{StaticResource StandardCardStyle}">
+   <Setter Property="Margin" Value="0,0,0,12"/>
+  </Style>
+  <Style x:Key="Hint" TargetType="TextBlock">
+   <Setter Property="FontSize" Value="12"/>
+   <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+   <Setter Property="TextWrapping" Value="Wrap"/>
+  </Style>
+  <Style x:Key="Status" TargetType="TextBlock" BasedOn="{StaticResource Hint}">
+   <Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger></Style.Triggers>
+  </Style>
+  <Style x:Key="WhileBusy" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="MinWidth" Value="96"/>
+   <Setter Property="Margin" Value="0,0,8,0"/>
+   <Style.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Visibility" Value="Collapsed"/></Trigger></Style.Triggers>
+  </Style>
+  <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="MinWidth" Value="96"/>
+   <Setter Property="Margin" Value="0,0,8,0"/>
+  </Style>
+  <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+   <Setter Property="MinWidth" Value="96"/>
+   <Setter Property="Margin" Value="0,0,8,0"/>
+  </Style>
+ </Window.Resources>
+ <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel Margin="24,20,24,12">
+   <TextBlock Text="{DynamicResource GameDiagnostics_Compare}" Style="{StaticResource PageTitleTextStyle}"/>
+   <TextBlock Text="{DynamicResource CaptureComparison_Intro}" Style="{StaticResource PageSubtitleTextStyle}" Margin="0,4,0,16"/>
+
+   <!-- 1 · Record -->
+   <Border Style="{StaticResource Card}">
+    <StackPanel>
+     <TextBlock Text="{DynamicResource CaptureComparison_GuidedHeading}" Style="{StaticResource SectionTitleTextStyle}"/>
+     <TextBlock Text="{DynamicResource CaptureComparison_GuidedText}" Style="{StaticResource Hint}" Margin="0,4,0,12"/>
+     <WrapPanel>
+      <ui:Button x:Name="Arm" Appearance="Primary" Content="{DynamicResource CaptureComparison_Arm}" Click="ArmGame"/>
+      <Button x:Name="StartMeasurement" Content="{DynamicResource CaptureComparison_StartSegment}" Click="StartSegment" IsEnabled="False"/>
+      <Button x:Name="StopCapture" Style="{StaticResource WhileBusy}" Content="{DynamicResource CaptureComparison_CancelCapture}" Click="CancelCapture" IsEnabled="False"/>
+     </WrapPanel>
+     <TextBlock x:Name="RecorderStatus" Style="{StaticResource Status}" Margin="0,8,0,0"/>
+    </StackPanel>
+   </Border>
+
+   <!-- 2 · Compare -->
+   <Border Style="{StaticResource Card}">
+    <StackPanel>
+     <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <StackPanel>
+       <StackPanel Orientation="Horizontal">
+        <Ellipse Width="10" Height="10" Fill="SkyBlue" VerticalAlignment="Center" Margin="0,0,8,0"/>
+        <TextBlock Text="{DynamicResource CaptureComparison_Baseline}" Style="{StaticResource SectionTitleTextStyle}"/>
+       </StackPanel>
+       <Button x:Name="LoadA" Click="Import" Content="{DynamicResource CaptureComparison_LoadA}" HorizontalAlignment="Left" Margin="0,12,0,8"/>
+       <ComboBox x:Name="StreamA" SelectionChanged="SelectStream" DisplayMemberPath="Stream" AutomationProperties.Name="{DynamicResource CaptureComparison_BaselineStream}"/>
+       <ui:TextBox x:Name="NotesA" Margin="0,8,0,0" PlaceholderText="{DynamicResource CaptureComparison_BaselineNotes}" AutomationProperties.Name="{DynamicResource CaptureComparison_BaselineNotes}"/>
+      </StackPanel>
+      <StackPanel Grid.Column="2">
+       <StackPanel Orientation="Horizontal">
+        <Ellipse Width="10" Height="10" Fill="Orange" VerticalAlignment="Center" Margin="0,0,8,0"/>
+        <TextBlock Text="{DynamicResource CaptureComparison_Candidate}" Style="{StaticResource SectionTitleTextStyle}"/>
+       </StackPanel>
+       <Button x:Name="LoadB" Click="Import" Content="{DynamicResource CaptureComparison_LoadB}" HorizontalAlignment="Left" Margin="0,12,0,8"/>
+       <ComboBox x:Name="StreamB" SelectionChanged="SelectStream" DisplayMemberPath="Stream" AutomationProperties.Name="{DynamicResource CaptureComparison_CandidateStream}"/>
+       <ui:TextBox x:Name="NotesB" Margin="0,8,0,0" PlaceholderText="{DynamicResource CaptureComparison_CandidateNotes}" AutomationProperties.Name="{DynamicResource CaptureComparison_CandidateNotes}"/>
+      </StackPanel>
+     </Grid>
+     <DockPanel Margin="0,4,0,0">
+      <Button x:Name="StopImport" Style="{StaticResource WhileBusy}" DockPanel.Dock="Right" Margin="8,0,0,0" Click="CancelImport" Content="{DynamicResource CaptureComparison_CancelImport}" IsEnabled="False"/>
+      <TextBlock x:Name="Status" Style="{StaticResource Status}" VerticalAlignment="Center"/>
+     </DockPanel>
+     <Grid x:Name="Results" Margin="0,12,0,0" Visibility="Collapsed">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="110"/><ColumnDefinition Width="110"/><ColumnDefinition Width="110"/></Grid.ColumnDefinitions>
+     </Grid>
+     <Border Margin="0,12,0,0" CornerRadius="6" BorderThickness="1" BorderBrush="{DynamicResource BorderSubtleBrush}" Background="{DynamicResource AppBackgroundBrush}" ClipToBounds="True">
+      <Viewbox Stretch="Fill" Height="120"><Canvas Width="480" Height="100" ClipToBounds="True">
+       <Polyline x:Name="LineA" Stroke="SkyBlue" StrokeThickness="1.5"/><Polyline x:Name="LineB" Stroke="Orange" StrokeThickness="1.5"/>
+      </Canvas></Viewbox>
+     </Border>
+     <TextBlock x:Name="Scale" Style="{StaticResource Hint}" Margin="0,4,0,0"/>
+     <TextBlock x:Name="Assessment" Style="{StaticResource Status}" FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" Margin="0,8,0,0"/>
+    </StackPanel>
+   </Border>
+
+   <!-- 3 · Confirm with pairs -->
+   <Border Style="{StaticResource Card}">
+    <StackPanel>
+     <TextBlock Text="{DynamicResource CaptureComparison_PairsHeading}" Style="{StaticResource SectionTitleTextStyle}"/>
+     <TextBlock Text="{DynamicResource CaptureComparison_ExternalNote}" Style="{StaticResource Hint}" Margin="0,4,0,8"/>
+     <CheckBox x:Name="Matched" Content="{DynamicResource CaptureComparison_Matched}" Margin="0,0,0,12"/>
+     <WrapPanel>
+      <ui:Button Appearance="Primary" Content="{DynamicResource CaptureComparison_AddPair}" Click="AddPair"/>
+      <Button Content="{DynamicResource CaptureComparison_ClearPairs}" Click="ClearPairs"/>
+      <Button x:Name="ReviewRule" Content="{DynamicResource CaptureComparison_ReviewRule}" Click="OpenRules" IsEnabled="False"/>
+     </WrapPanel>
+     <TextBlock x:Name="PairResult" Style="{StaticResource Status}" FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,0"/>
+    </StackPanel>
+   </Border>
+
+   <Expander Header="{DynamicResource CaptureComparison_Activity}" Expanded="ReadActivity" Margin="0,0,0,8">
+    <TextBox x:Name="Activity" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="160" VerticalScrollBarVisibility="Auto" Margin="0,8,0,0"/>
+   </Expander>
+   <Expander Header="{DynamicResource CaptureComparison_Conditions}">
+    <StackPanel Margin="0,8,0,0">
+     <TextBlock Text="{DynamicResource CaptureComparison_CpuHeading}" FontWeight="SemiBold"/>
+     <TextBlock Text="{DynamicResource CaptureComparison_CpuText}" Style="{StaticResource Hint}"/>
+     <TextBlock Text="{DynamicResource CaptureComparison_DisplayHeading}" FontWeight="SemiBold" Margin="0,8,0,0"/>
+     <TextBlock Text="{DynamicResource CaptureComparison_DisplayText}" Style="{StaticResource Hint}"/>
+     <TextBlock Text="{DynamicResource CaptureComparison_UnrealHeading}" FontWeight="SemiBold" Margin="0,8,0,0"/>
+     <TextBlock Text="{DynamicResource CaptureComparison_UnrealText}" Style="{StaticResource Hint}"/>
+    </StackPanel>
+   </Expander>
+  </StackPanel>
+ </ScrollViewer>
 </Window>

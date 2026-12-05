@@ -42,8 +42,8 @@
         </Style>
     </UserControl.Resources>
 
-    <Grid Margin="10" Background="{DynamicResource AppBackgroundBrush}">
-        <Grid x:Name="MainDashboardContent" Background="{DynamicResource AppBackgroundBrush}">
+    <Grid Margin="10">
+        <Grid x:Name="MainDashboardContent">
             <Grid.Style>
                 <Style TargetType="Grid">
                     <Style.Triggers>

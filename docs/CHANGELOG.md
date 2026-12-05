@@ -2,14 +2,16 @@
 
 All notable changes to this project are documented in this file.
 
-## v1.9.1 - Game Boost diagnostics and Intel APO mode
+## v1.9.2 - Game Boost diagnostics and Intel APO mode
 
-v1.9.0 was tagged but never published; v1.9.1 replaces it and adds the Ctrl+Alt+F9 capture shortcut.
+v1.9.0 and v1.9.1 were tagged but never published; v1.9.2 replaces them.
 
-- Added a game diagnostic report and guided PresentMon 2.6.0 capture comparison, validated with Cyberpunk 2077. The comparison window is localized in 7 languages. Ctrl+Alt+F9 starts the capture segment without leaving a fullscreen game.
+- Added a game diagnostic report and guided PresentMon 2.6.0 capture comparison, validated with Cyberpunk 2077. The comparison window is localized in 7 languages. Ctrl+Alt+F9 starts the capture segment without leaving a fullscreen game. Results show in an A/B table with a smoothness score.
+- Fixed Ctrl+Shift+M and Ctrl+Shift+H shortcuts that only showed a notification.
+- ThreadPilot returns its working memory to Windows while in the tray.
 - Added Intel APO mode for Game Boost: listed games keep every core, exclusions still win.
 - App dialogs follow the app theme and language.
-- Installer and portable executable are unsigned. [Full release notes](releases/v1.9.1.md).
+- Installer and portable executable are unsigned. [Full release notes](releases/v1.9.2.md).
 
 ## v1.8.0 - Game Boost, tray and uninstall improvements
 

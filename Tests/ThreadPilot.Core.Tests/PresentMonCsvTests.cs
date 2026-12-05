@@ -5,6 +5,17 @@ using ThreadPilot.Services;
 public class PresentMonCsvTests
 {
     [Fact]
+    public void SmoothnessFollowsPacingSpikesAndDrops()
+    {
+        static CaptureResult Run(double p99, double spikes, int? dropped) => new(new("game.exe", 1, "1"), 1000, dropped, 30, 6, p99, spikes, []);
+
+        Assert.Equal(100, Run(6, 0, 0).Smoothness);
+        Assert.Equal(75, Run(8, 0, 0).Smoothness);
+        Assert.Equal(38, Run(8, 30, null).Smoothness);
+        Assert.Equal(68, Run(8, 0, 100).Smoothness);
+    }
+
+    [Fact]
     public void RepeatabilityRequiresIndependentPairsAndSeparatedRanges()
     {
         static CaptureResult Run(int pid, double p99) => new(new("game.exe", pid, "1"), 3000, 0, 40, 13, p99, 2, [p99]);
