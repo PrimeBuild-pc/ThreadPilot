@@ -376,16 +376,17 @@ namespace ThreadPilot.Services
 
         public async Task StopAsync()
         {
-            lock (this.timerGate)
-            {
-                this.started = false;
-                this.stopped = true;
-                this.SyncTimer();
-            }
-
             await this.stateLock.WaitAsync().ConfigureAwait(false);
             try
             {
+                // Under the state lock: a StartAsync already running finishes first, and this stop wins over it.
+                lock (this.timerGate)
+                {
+                    this.started = false;
+                    this.stopped = true;
+                    this.SyncTimer();
+                }
+
                 if (this.startupRecovery != JournalRecoveryState.Complete)
                 {
                     await this.RecoverStartupJournalAsync().ConfigureAwait(false);
@@ -411,7 +412,7 @@ namespace ThreadPilot.Services
             this.disposed = true;
             this.settingsService.SettingsChanged -= this.OnSettingsChanged;
             this.SyncTimer();
-            this.gameHandle?.Dispose();
+            this.SetGameHandle(null);
         }
 
         // Startup recovery needs a timer even when Game Boost is disabled.
@@ -726,9 +727,18 @@ namespace ThreadPilot.Services
             this.tickCount = 0;
             this.loadTracker = null;
             this.lastLoadSample = null;
-            this.gameHandle?.Dispose();
             var current = this.session!;
-            this.gameHandle = this.processProbe.TryOpen(current.Game.ProcessId, current.GameStartTimeUtcTicks, () => this.OnGameExitedAsync(current));
+            this.SetGameHandle(this.processProbe.TryOpen(current.Game.ProcessId, current.GameStartTimeUtcTicks, () => this.OnGameExitedAsync(current)));
+        }
+
+        // Not under the state lock: Dispose can run while a tick holds it. A handle opened after Dispose is closed at once.
+        private void SetGameHandle(IGameProcessHandle? handle)
+        {
+            Interlocked.Exchange(ref this.gameHandle, handle)?.Dispose();
+            if (this.disposed)
+            {
+                Interlocked.Exchange(ref this.gameHandle, null)?.Dispose();
+            }
         }
 
         // Raised on a thread-pool thread by the held game handle, so it takes the same lock as the tick.
@@ -1050,8 +1060,7 @@ namespace ThreadPilot.Services
             }
 
             this.session = null;
-            this.gameHandle?.Dispose();
-            this.gameHandle = null;
+            this.SetGameHandle(null);
             this.attempted.Clear();
             var (restored, left, failed) = await this.RestoreAllAsync().ConfigureAwait(false);
             await this.AuditAsync(
@@ -1128,6 +1137,13 @@ namespace ThreadPilot.Services
                 return this.IsSameProcessAlive(entry.ProcessId, entry.StartTimeUtcTicks)
                     ? RestoreOutcome.Failed
                     : RestoreOutcome.LeftAlone;
+            }
+
+            // The PID can be reused while the process model was fetched: restore only the instance checked above.
+            // shortcut: the check and the write are still separate awaits, closing that window needs a held process handle.
+            if (!this.IsSameProcessAlive(entry.ProcessId, entry.StartTimeUtcTicks))
+            {
+                return RestoreOutcome.LeftAlone;
             }
 
             if (this.HasUserRule(rules, process, entry.Setting))
