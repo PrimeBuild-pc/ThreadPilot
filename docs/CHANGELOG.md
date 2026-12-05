@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## v1.9.3 - Direct windowed-games switch and Game Boost fixes
+
+- Optimizations for windowed games is a switch that ThreadPilot tracks and restores (#164). The Store build keeps the link to Windows Settings.
+- The HAGS card shows only when a graphics driver supports HAGS (#171).
+- Fixed Game Boost races at session start, stop and shutdown (#160).
+- Documented the installer location and how to update the portable build (#166).
+- Installer and portable executable are unsigned. [Full release notes](releases/v1.9.3.md).
 ## v1.9.2 - Game Boost diagnostics and Intel APO mode
 
 v1.9.0 and v1.9.1 were tagged but never published; v1.9.2 replaces them.
