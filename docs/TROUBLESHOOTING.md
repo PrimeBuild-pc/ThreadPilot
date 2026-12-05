@@ -45,3 +45,9 @@ ThreadPilot.exe --smoke-test
 ```
 
 Exit code 0 means startup wiring and DI resolution succeeded.
+
+## Uninstall Details
+
+- **Unattended Setup removal:** run the registered uninstaller with `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`. It restores tracked Windows changes and removes app data by default. Add `/PURGEDATA=0` to keep app data or `/RESTOREWINDOWS=0` to keep Windows changes. Warnings are written to `%WINDIR%\Temp\ThreadPilot-uninstall-*\cleanup.log`.
+- **Unattended portable removal:** run `uninstall.bat -Silent` from an elevated shell. Add `-KeepData` to keep app data or `-KeepWindowsChanges` to skip Windows recovery. Exit code 1 means files or changes were left behind; exit code 2 means the app could not prepare for removal.
+- Cleanup keeps shared data when it finds another ThreadPilot distribution, and keeps user data when the elevated account differs from the signed-in account. Windows changes without reliable provenance and failed restores are listed in the last cleanup report. Exports saved in folders you chose stay in place.
