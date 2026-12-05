@@ -40,6 +40,7 @@ namespace ThreadPilot.Core.Tests
             harness.Tweaks.Setup(service => service.GetHighSchedulingCategoryStatusAsync()).ReturnsAsync(status);
             harness.Tweaks.Setup(service => service.GetMenuShowDelayStatusAsync()).ReturnsAsync(status);
             harness.Tweaks.Setup(service => service.GetWindowedOptimizationsStatusAsync()).ReturnsAsync(status);
+            harness.Tweaks.Setup(service => service.IsHagsSupported()).Returns(true);
             var viewModel = harness.CreateViewModel();
 
             await viewModel.LoadAsync();
@@ -62,6 +63,20 @@ namespace ThreadPilot.Core.Tests
             harness.Tweaks.Verify(service => service.GetPowerThrottlingStatusAsync(), Times.Once);
             harness.Tweaks.Verify(service => service.GetHighSchedulingCategoryStatusAsync(), Times.Once);
             harness.Tweaks.Verify(service => service.GetMenuShowDelayStatusAsync(), Times.Once);
+        }
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void HagsCardAppearsOnlyWhenAnAdapterSupportsIt(bool supported)
+        {
+            var harness = new Harness();
+            harness.Tweaks.Setup(service => service.IsHagsSupported()).Returns(supported);
+
+            var viewModel = harness.CreateViewModel();
+
+            Assert.Equal(supported, viewModel.TweakItems.Any(item => item.TweakType == SystemTweak.Hags));
+            Assert.Contains(viewModel.TweakItems, item => item.TweakType == SystemTweak.GameMode);
         }
 
         [Theory]

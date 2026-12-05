@@ -250,6 +250,8 @@ namespace ThreadPilot.Services
             }
         }
 
+        public bool IsHagsSupported() => GameDiagnosticReport.IsHagsSupported();
+
         public Task<TweakStatus> GetBackgroundRecordingStatusAsync()
         {
             try
