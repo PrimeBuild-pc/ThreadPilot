@@ -43,5 +43,26 @@ namespace ThreadPilot.Core.Tests
 
             Assert.Equal([4, 8, 2], values);
         }
+
+        [Theory]
+        [InlineData("SwapEffectUpgradeEnable=0;VRROptimizeEnable=0;AutoHDREnable=0;", true, "SwapEffectUpgradeEnable=1;VRROptimizeEnable=0;AutoHDREnable=0;")]
+        [InlineData("SwapEffectUpgradeEnable=1;VRROptimizeEnable=0;AutoHDREnable=0;", false, "SwapEffectUpgradeEnable=0;VRROptimizeEnable=0;AutoHDREnable=0;")]
+        [InlineData("AutoHDREnable=1;", true, "SwapEffectUpgradeEnable=1;AutoHDREnable=1;")]
+        [InlineData(null, false, "SwapEffectUpgradeEnable=0;")]
+        public void WithSwapEffectUpgrade_ChangesOnlyThatPair_LikeWindowsSettings(string? settings, bool enabled, string expected)
+        {
+            var written = SystemTweaksService.WithSwapEffectUpgrade(settings, enabled);
+
+            Assert.Equal(expected, written);
+            Assert.Equal(enabled, SystemTweaksService.IsSwapEffectUpgradeEnabled(written));
+        }
+
+        [Theory]
+        [InlineData(null, false)]
+        [InlineData("AutoHDREnable=1;", false)]
+        [InlineData("AutoHDREnable=1;SwapEffectUpgradeEnable=1;", true)]
+        [InlineData("SwapEffectUpgradeEnable=10;", false)]
+        public void IsSwapEffectUpgradeEnabled_ReadsOnlyAnExplicitOne(string? settings, bool expected) =>
+            Assert.Equal(expected, SystemTweaksService.IsSwapEffectUpgradeEnabled(settings));
     }
 }

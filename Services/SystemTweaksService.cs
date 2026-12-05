@@ -32,6 +32,9 @@ namespace ThreadPilot.Services
         private const string MsiPropertiesSuffix = @"Device Parameters\Interrupt Management\MessageSignaledInterruptProperties";
         private const string GamesSchedulingKeyPath = @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games";
         private const string SchedulingCategoryValueName = "Scheduling Category";
+        private const string DirectXUserGpuPreferencesPath = @"Software\Microsoft\DirectX\UserGpuPreferences";
+        private const string DirectXGlobalSettingsName = "DirectXUserGlobalSettings";
+        private const string SwapEffectUpgradeKey = "SwapEffectUpgradeEnable";
         internal const string HighSchedulingCategoryEnabledValue = "High";
         private const string HighSchedulingCategoryDisabledValue = "Medium";
         private readonly ILogger<SystemTweaksService> logger;
@@ -1220,6 +1223,71 @@ namespace ThreadPilot.Services
                 this.logger.LogError(ex, "Error setting Menu Show Delay to {Enabled}", enabled);
                 return false;
             }
+        }
+
+        public Task<TweakStatus> GetWindowedOptimizationsStatusAsync()
+        {
+            try
+            {
+                using var key = Registry.CurrentUser.OpenSubKey(DirectXUserGpuPreferencesPath);
+
+                // shortcut: a missing pair shows as off although Windows decides the default; a toggle writes an explicit value.
+                return Task.FromResult(new TweakStatus
+                {
+                    IsEnabled = IsSwapEffectUpgradeEnabled(key?.GetValue(DirectXGlobalSettingsName) as string),
+                    IsAvailable = true,
+                });
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogError(ex, "Error getting windowed game optimizations status");
+                return Task.FromResult(new TweakStatus { IsAvailable = false, ErrorMessage = ex.Message });
+            }
+        }
+
+        public async Task<bool> SetWindowedOptimizationsAsync(bool enabled)
+        {
+            try
+            {
+                string? settings;
+                using (var key = Registry.CurrentUser.OpenSubKey(DirectXUserGpuPreferencesPath))
+                {
+                    settings = key?.GetValue(DirectXGlobalSettingsName) as string;
+                }
+
+                // Same edit as Windows Settings: only this pair changes, AutoHDREnable and the others stay.
+                RegistryTweakHistory.Write(Registry.CurrentUser, DirectXUserGpuPreferencesPath, DirectXGlobalSettingsName,
+                    WithSwapEffectUpgrade(settings, enabled), RegistryValueKind.String);
+
+                var status = await this.GetWindowedOptimizationsStatusAsync();
+                this.TweakStatusChanged?.Invoke(this, new TweakStatusChangedEventArgs("WindowedOptimizations", status));
+                return status.IsAvailable && status.IsEnabled == enabled;
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogError(ex, "Error setting windowed game optimizations to {Enabled}", enabled);
+                return false;
+            }
+        }
+
+        internal static bool IsSwapEffectUpgradeEnabled(string? settings) =>
+            (settings ?? string.Empty).Split(';').Any(pair => pair.Trim() == SwapEffectUpgradeKey + "=1");
+
+        internal static string WithSwapEffectUpgrade(string? settings, bool enabled)
+        {
+            var pairs = (settings ?? string.Empty).Split(';', StringSplitOptions.RemoveEmptyEntries).ToList();
+            var value = $"{SwapEffectUpgradeKey}={(enabled ? 1 : 0)}";
+            var index = pairs.FindIndex(pair => pair.Trim().StartsWith(SwapEffectUpgradeKey + "=", StringComparison.Ordinal));
+            if (index >= 0)
+            {
+                pairs[index] = value;
+            }
+            else
+            {
+                pairs.Insert(0, value);
+            }
+
+            return string.Join(";", pairs) + ";";
         }
 
         private static class NativeMethods

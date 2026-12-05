@@ -39,6 +39,10 @@ namespace ThreadPilot.Services
 
         Task<bool> SetMenuShowDelayAsync(bool enabled);
 
+        Task<TweakStatus> GetWindowedOptimizationsStatusAsync();
+
+        Task<bool> SetWindowedOptimizationsAsync(bool enabled);
+
         Task<TweakStatus> GetUsbSelectiveSuspendStatusAsync();
 
         Task<bool> SetUsbSelectiveSuspendAsync(bool enabled);

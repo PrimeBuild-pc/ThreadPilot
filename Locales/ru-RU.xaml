@@ -602,6 +602,7 @@
     <sys:String x:Key="SystemTweak_Recording_Desc">Открывает раздел «Клипы» Windows, чтобы изменить фоновую запись для этого пользователя.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Name">Оптимизация оконных игр</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">Открывает параметры графики Windows для управления Flip Model.</sys:String>
+    <sys:String x:Key="SystemTweak_WindowedOptimizations_ToggleDesc">Flip Model для игр DirectX 10 и 11 в оконном и безрамочном режиме. Действует для игр, запущенных после изменения.</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">Выборочная приостановка USB</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">Управляет приостановкой USB в активном плане при питании от сети.</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Name">Повышенная точность указателя</sys:String>

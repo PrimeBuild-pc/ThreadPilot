@@ -602,6 +602,7 @@
     <sys:String x:Key="SystemTweak_Recording_Desc">打开 Windows 捕获设置以更改此用户的后台录制。</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Name">窗口化游戏优化</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">打开 Windows 图形设置以管理 Flip Model 优化。</sys:String>
+    <sys:String x:Key="SystemTweak_WindowedOptimizations_ToggleDesc">为窗口和无边框模式下的 DirectX 10 和 11 游戏启用 Flip Model。对之后启动的游戏生效。</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">USB 选择性暂停</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">控制接通电源时当前电源计划的 USB 选择性暂停。</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Name">提高指针精确度</sys:String>

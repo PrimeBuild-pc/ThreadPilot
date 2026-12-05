@@ -602,6 +602,7 @@
     <sys:String x:Key="SystemTweak_Recording_Desc">Ouvre Captures de Windows pour modifier l'enregistrement en arrière-plan de cet utilisateur.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Name">Optimisations des jeux fenêtrés</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">Ouvre les paramètres graphiques Windows pour gérer les optimisations Flip Model.</sys:String>
+    <sys:String x:Key="SystemTweak_WindowedOptimizations_ToggleDesc">Flip Model pour les jeux DirectX 10 et 11 en mode fenêtré et sans bordure. S’applique aux jeux lancés ensuite.</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">Suspension sélective USB</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">Contrôle la suspension sélective USB du mode d'alimentation actif sur secteur.</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Name">Améliorer la précision du pointeur</sys:String>
