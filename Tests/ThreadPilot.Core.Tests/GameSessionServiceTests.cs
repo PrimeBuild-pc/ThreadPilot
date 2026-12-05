@@ -510,10 +510,18 @@ namespace ThreadPilot.Core.Tests
         [Fact]
         public async Task StopCalledWhileStartRuns_StopWins_NoSessionStarts()
         {
+            using (var crashed = this.CreateService())
+            {
+                await crashed.TickAsync(); // leaves a journal, so StartAsync restores it under the state lock
+            }
+
+            var lookups = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            this.processes.LookupGate = lookups.Task;
             using var service = this.CreateService();
 
-            var start = service.StartAsync();
+            var start = service.StartAsync(); // waits inside the lock on the first process lookup
             var stop = service.StopAsync();
+            lookups.SetResult();
             await Task.WhenAll(start, stop);
 
             await service.TickAsync();
@@ -863,17 +871,7 @@ namespace ThreadPilot.Core.Tests
             public FakeProcesses()
             {
                 var processService = new Mock<IProcessService>();
-                processService.Setup(s => s.GetProcessByIdAsync(It.IsAny<int>()))
-                    .ReturnsAsync((int pid) =>
-                    {
-                        if (this.restartOnLookup == pid)
-                        {
-                            this.restartOnLookup = null;
-                            this.Restart(pid);
-                        }
-
-                        return this.startTimes.ContainsKey(pid) ? this.Snapshot(pid) : null;
-                    });
+                processService.Setup(s => s.GetProcessByIdAsync(It.IsAny<int>())).Returns((int pid) => this.LookupAsync(pid));
                 processService.Setup(s => s.GetProcessesWithPathsAsync(It.IsAny<Func<string, bool>>()))
                     .ReturnsAsync((Func<string, bool> nameFilter) =>
                     {
@@ -987,6 +985,9 @@ namespace ThreadPilot.Core.Tests
             /// <summary>Replaces the process with this PID by a new instance on its next lookup, as PID reuse would.</summary>
             public void RestartOnNextLookup(int pid) => this.restartOnLookup = pid;
 
+            /// <summary>Gets or sets a task every process lookup waits for, to hold the service in the middle of an operation.</summary>
+            public Task? LookupGate { get; set; }
+
             public bool TryGetIdentity(int processId, out long startTimeUtcTicks, out int sessionId)
             {
                 this.Lookups[processId] = this.Lookups.GetValueOrDefault(processId) + 1;
@@ -1026,6 +1027,22 @@ namespace ThreadPilot.Core.Tests
                         owner.handles.Remove(pid);
                     }
                 }
+            }
+
+            private async Task<ProcessModel?> LookupAsync(int pid)
+            {
+                if (this.LookupGate is { } gate)
+                {
+                    await gate;
+                }
+
+                if (this.restartOnLookup == pid)
+                {
+                    this.restartOnLookup = null;
+                    this.Restart(pid);
+                }
+
+                return this.startTimes.ContainsKey(pid) ? this.Snapshot(pid) : null;
             }
 
             private ProcessModel Snapshot(int pid)
