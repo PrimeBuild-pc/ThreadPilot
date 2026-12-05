@@ -86,6 +86,10 @@ This is ThreadPilot's own cost, not an FPS claim. History: [v1.7.8 performance n
 
 Releases are unsigned for now: compare the file with `SHA256SUMS.txt` from the same release (`Get-FileHash <file> -Algorithm SHA256`). Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org) ([code signing policy](docs/CODE_SIGNING_POLICY.md)). All channels share the same settings: export a backup before switching.
 
+**Where it installs:** `Setup.exe` always installs into Program Files; the folder cannot be changed. An older install in another folder has its ThreadPilot program files removed, and the new copy goes to Program Files. Settings in `%AppData%\ThreadPilot` are kept.
+
+**Updating the portable build:** extract `Portable.zip` and replace the whole folder, not only `ThreadPilot.exe`. The native `*_cor3.dll` files next to it must match the new exe. Settings stay in `%AppData%\ThreadPilot`.
+
 **Requirements:** Windows 11 (build 22000+), administrator rights. The .NET 8 SDK only to build from source.
 
 #### Uninstall
