@@ -598,6 +598,7 @@
     <sys:String x:Key="SystemTweak_MemoryIntegrity_Desc">打开 Windows 安全中心。关闭此保护会降低系统安全性，并且可能需要重启。</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Name">硬件加速 GPU 计划</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Desc">打开 Windows 图形设置以查看 HAGS。</sys:String>
+    <sys:String x:Key="SystemTweak_Hags_ToggleDesc">与 Windows 图形设置中的开关相同。需要重启才能生效。</sys:String>
     <sys:String x:Key="SystemTweak_Recording_Name">后台录制</sys:String>
     <sys:String x:Key="SystemTweak_Recording_Desc">打开 Windows 捕获设置以更改此用户的后台录制。</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Name">窗口化游戏优化</sys:String>
@@ -653,6 +654,7 @@
     <sys:String x:Key="GameBoost_IntelApo_OpenFailed">无法打开 Intel APO</sys:String>
     <sys:String x:Key="GameBoost_Decision_IntelApo">列入 Intel APO 的游戏保留所有核心：ThreadPilot 将其 CPU 集和相关性交给 APO。其他游戏：</sys:String>
     <sys:String x:Key="SystemTweaks_StatusManagedByWindows">由 Windows 管理</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRestartRequired">需要重启</sys:String>
     <sys:String x:Key="SystemTweaks_StatusOpenSettingsFailed">无法打开 Windows 设置</sys:String>
     <sys:String x:Key="SystemTweaks_StatusSettingsOpenedFormat">已打开 {0} 的设置</sys:String>
 

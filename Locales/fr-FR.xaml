@@ -598,6 +598,7 @@
     <sys:String x:Key="SystemTweak_MemoryIntegrity_Desc">Ouvre Sécurité Windows. La désactivation réduit la sécurité et peut nécessiter un redémarrage.</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Name">Planification GPU à accélération matérielle</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Desc">Ouvre les paramètres graphiques Windows pour vérifier HAGS.</sys:String>
+    <sys:String x:Key="SystemTweak_Hags_ToggleDesc">Le même interrupteur que les paramètres graphiques Windows. Un redémarrage est nécessaire pour l'appliquer.</sys:String>
     <sys:String x:Key="SystemTweak_Recording_Name">Enregistrement en arrière-plan</sys:String>
     <sys:String x:Key="SystemTweak_Recording_Desc">Ouvre Captures de Windows pour modifier l'enregistrement en arrière-plan de cet utilisateur.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Name">Optimisations des jeux fenêtrés</sys:String>
@@ -653,6 +654,7 @@
     <sys:String x:Key="GameBoost_IntelApo_OpenFailed">Impossible d'ouvrir Intel APO</sys:String>
     <sys:String x:Key="GameBoost_Decision_IntelApo">Les jeux indiqués pour Intel APO gardent tous les cœurs : ThreadPilot laisse à APO leurs CPU Sets et leur affinité. Autres jeux :</sys:String>
     <sys:String x:Key="SystemTweaks_StatusManagedByWindows">Géré par Windows</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRestartRequired">Redémarrage requis</sys:String>
     <sys:String x:Key="SystemTweaks_StatusOpenSettingsFailed">Impossible d'ouvrir les paramètres Windows</sys:String>
     <sys:String x:Key="SystemTweaks_StatusSettingsOpenedFormat">Paramètres ouverts pour {0}</sys:String>
 
