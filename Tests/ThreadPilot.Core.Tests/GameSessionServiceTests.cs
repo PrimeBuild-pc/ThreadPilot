@@ -491,6 +491,36 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task CrashRecovery_PidReusedAfterTheCheck_LeavesTheNewProcessAlone()
+        {
+            using (var crashed = this.CreateService())
+            {
+                await crashed.TickAsync();
+            }
+
+            this.processes.RestartOnNextLookup(ChromePid); // reused between the identity check and the read of the process
+            using var service = this.CreateService();
+            await service.StartAsync();
+
+            Assert.Equal(OtherCcdCpus, this.processes.CpuSets[ChromePid]);
+            Assert.False(File.Exists(this.journalPath));
+            await service.StopAsync();
+        }
+
+        [Fact]
+        public async Task StopCalledWhileStartRuns_StopWins_NoSessionStarts()
+        {
+            using var service = this.CreateService();
+
+            var start = service.StartAsync();
+            var stop = service.StopAsync();
+            await Task.WhenAll(start, stop);
+
+            await service.TickAsync();
+            Assert.Null(service.ActiveGameName);
+        }
+
+        [Fact]
         public async Task FailedApply_StaysInJournal_AndIsUndoneIfItHalfSucceeded()
         {
             this.processes.FailButApply.Add(ChromePid);
@@ -828,12 +858,22 @@ namespace ThreadPilot.Core.Tests
             private readonly Dictionary<int, ProcessModel> models = new();
             private readonly Dictionary<int, long> startTimes = new();
             private readonly Dictionary<int, FakeHandle> handles = new();
+            private int? restartOnLookup;
 
             public FakeProcesses()
             {
                 var processService = new Mock<IProcessService>();
                 processService.Setup(s => s.GetProcessByIdAsync(It.IsAny<int>()))
-                    .ReturnsAsync((int pid) => this.startTimes.ContainsKey(pid) ? this.Snapshot(pid) : null);
+                    .ReturnsAsync((int pid) =>
+                    {
+                        if (this.restartOnLookup == pid)
+                        {
+                            this.restartOnLookup = null;
+                            this.Restart(pid);
+                        }
+
+                        return this.startTimes.ContainsKey(pid) ? this.Snapshot(pid) : null;
+                    });
                 processService.Setup(s => s.GetProcessesWithPathsAsync(It.IsAny<Func<string, bool>>()))
                     .ReturnsAsync((Func<string, bool> nameFilter) =>
                     {
@@ -943,6 +983,9 @@ namespace ThreadPilot.Core.Tests
             }
 
             public void Restart(int pid) => this.startTimes[pid] += 1;
+
+            /// <summary>Replaces the process with this PID by a new instance on its next lookup, as PID reuse would.</summary>
+            public void RestartOnNextLookup(int pid) => this.restartOnLookup = pid;
 
             public bool TryGetIdentity(int processId, out long startTimeUtcTicks, out int sessionId)
             {
