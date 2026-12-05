@@ -598,6 +598,7 @@
     <sys:String x:Key="SystemTweak_MemoryIntegrity_Desc">Открывает Безопасность Windows. Отключение снижает безопасность и может потребовать перезагрузки.</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Name">Аппаратное планирование GPU</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Desc">Открывает параметры графики Windows для проверки HAGS.</sys:String>
+    <sys:String x:Key="SystemTweak_Hags_ToggleDesc">Тот же переключатель, что и в параметрах графики Windows. Для применения нужна перезагрузка.</sys:String>
     <sys:String x:Key="SystemTweak_Recording_Name">Фоновая запись</sys:String>
     <sys:String x:Key="SystemTweak_Recording_Desc">Открывает раздел «Клипы» Windows, чтобы изменить фоновую запись для этого пользователя.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Name">Оптимизация оконных игр</sys:String>
@@ -653,6 +654,7 @@
     <sys:String x:Key="GameBoost_IntelApo_OpenFailed">Не удалось открыть Intel APO</sys:String>
     <sys:String x:Key="GameBoost_Decision_IntelApo">Игры из списка Intel APO сохраняют все ядра: ThreadPilot оставляет их CPU Sets и привязку APO. Остальные игры:</sys:String>
     <sys:String x:Key="SystemTweaks_StatusManagedByWindows">Управляется Windows</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRestartRequired">Требуется перезагрузка</sys:String>
     <sys:String x:Key="SystemTweaks_StatusOpenSettingsFailed">Не удалось открыть параметры Windows</sys:String>
     <sys:String x:Key="SystemTweaks_StatusSettingsOpenedFormat">Открыты параметры для {0}</sys:String>
 

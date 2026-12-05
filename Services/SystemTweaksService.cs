@@ -35,6 +35,9 @@ namespace ThreadPilot.Services
         private const string DirectXUserGpuPreferencesPath = @"Software\Microsoft\DirectX\UserGpuPreferences";
         private const string DirectXGlobalSettingsName = "DirectXUserGlobalSettings";
         private const string SwapEffectUpgradeKey = "SwapEffectUpgradeEnable";
+        private const string GraphicsDriversKeyPath = @"SYSTEM\CurrentControlSet\Control\GraphicsDrivers";
+        private const string HwSchModeValueName = "HwSchMode";
+        internal const string HagsRestartPendingStatus = "Restart required";
         internal const string HighSchedulingCategoryEnabledValue = "High";
         private const string HighSchedulingCategoryDisabledValue = "Medium";
         private readonly ILogger<SystemTweaksService> logger;
@@ -251,6 +254,62 @@ namespace ThreadPilot.Services
         }
 
         public bool IsHagsSupported() => GameDiagnosticReport.IsHagsSupported();
+
+        public Task<TweakStatus> GetHagsStatusAsync()
+        {
+            try
+            {
+                return Task.FromResult(DescribeHags(ReadRegistryIntValueOrNull(GraphicsDriversKeyPath, HwSchModeValueName),
+                    GameDiagnosticReport.IsHagsRunning()));
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogError(ex, "Error getting HAGS status");
+                return Task.FromResult(new TweakStatus { IsAvailable = false, ErrorMessage = ex.Message });
+            }
+        }
+
+        // HwSchMode is what Windows Settings writes (2 on, 1 off); the drivers read it only at boot,
+        // so a preference that differs from what runs now waits for a restart.
+        internal static TweakStatus DescribeHags(int? preference, bool? running)
+        {
+            if (running == null)
+            {
+                return new TweakStatus { IsAvailable = false, ErrorMessage = "No display adapter reports HAGS support." };
+            }
+
+            bool? preferred = preference switch { 2 => true, 1 => false, _ => null };
+            var enabled = preferred ?? running.Value;
+            return new TweakStatus
+            {
+                IsAvailable = true,
+                IsEnabled = enabled,
+                StatusText = enabled != running.Value ? HagsRestartPendingStatus : null,
+            };
+        }
+
+        public async Task<bool> SetHagsAsync(bool enabled)
+        {
+            if (!this.elevationService.IsRunningAsAdministrator() || !this.IsHagsSupported())
+            {
+                this.logger.LogWarning("HAGS not changed: administrator rights and a supporting adapter are required");
+                return false;
+            }
+
+            try
+            {
+                RegistryTweakHistory.Write(Registry.LocalMachine, GraphicsDriversKeyPath, HwSchModeValueName,
+                    enabled ? 2 : 1, RegistryValueKind.DWord);
+                var status = await this.GetHagsStatusAsync();
+                this.RaiseStatusChanged(nameof(SystemTweak.Hags), status);
+                return status.IsAvailable && status.IsEnabled == enabled;
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogError(ex, "Error setting HAGS to {Enabled}", enabled);
+                return false;
+            }
+        }
 
         public Task<TweakStatus> GetBackgroundRecordingStatusAsync()
         {
