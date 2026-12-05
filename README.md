@@ -31,144 +31,63 @@
 
 ## What is ThreadPilot?
 
-ThreadPilot is a modern Windows process control center for users who want predictable control over process behavior, CPU affinity, CPU Sets, priority, memory priority, power plans, and saved process rules.
-
-It is designed as an open-source alternative for power users who need Process Lasso-style capabilities, automation support, system tray controls, and a Windows 11-first experience. ThreadPilot is not a performance overlay: its primary job is applying explicit process controls safely and making the result visible.
+A Windows 11 process control center: CPU Sets and affinity, CPU/memory/I/O priority, efficiency mode, power plans and saved rules that apply when a process starts. It applies the controls you choose and shows the result; it is not a performance overlay.
 
 ## ⚖️ How it compares
 
-ThreadPilot started as an open-source alternative to [Process Lasso](https://bitsum.com/). Here is the honest version of how they differ. Check each product's own site for its current features and pricing.
+ThreadPilot started as an open-source alternative to [Process Lasso](https://bitsum.com/). Check each product's site for current features and pricing.
 
-**What ThreadPilot does**
-
-- Open source (AGPL-3.0) and free, with no feature limits and no nag screens. The code is here, so you can check.
-- CPU Sets support and topology-aware core selection, including processor groups and more than 64 logical processors; Intel hybrid handling comes from Windows topology (`EfficiencyClass`), not hardcoded CPU lists.
-- Saved rules are shown in an editor you can read, and every change lands in an Activity log with filters and export.
-- Windows 11 Fluent interface, seven UI languages, plus a Tweaks page for a few basic Windows performance settings.
-- No telemetry ([`PRIVACY.md`](docs/PRIVACY.md)). Updated through WinGet and Chocolatey.
-
-**What it does not do (yet)**
-
-- It applies the rules you set. It has no automatic responsiveness management like Process Lasso's ProBalance.
-- Saved rules apply only while ThreadPilot is running: no Windows service, no registry or IFEO persistence.
-- Windows 11 only (build 22000 or newer), and it always asks for administrator rights.
-- Releases are unsigned for now, so SmartScreen may warn ([details](#-faq)).
-- Game Boost is still unvalidated on real dual-CCD Ryzen and Intel hybrid CPUs.
-- Process Lasso is the older, more established tool with a much longer track record. ThreadPilot is younger and moves fast.
+| ThreadPilot does | ThreadPilot does not (yet) |
+|---|---|
+| Free and open source (AGPL-3.0), no limits or nag screens | Automatic responsiveness management like ProBalance |
+| CPU Sets with processor groups and more than 64 CPUs; Intel hybrid detected from Windows topology | Apply rules while closed: no service, registry or IFEO persistence |
+| Readable rule editor, every change in a filterable Activity log | Run on Windows 10 or without administrator rights |
+| Fluent UI in 7 languages, no telemetry ([privacy](docs/PRIVACY.md)) | Signed releases: signing is pending, so SmartScreen may warn |
+| Updates through WinGet and Chocolatey | Match Process Lasso's long track record: ThreadPilot is younger and moves fast |
 
 ## ✨ Features
 
-- Live process management with refresh, filtering, context-menu actions, and a selected-process summary.
-- Topology-aware CPU affinity through `CpuSelection`, including CPU Sets support, processor groups, and safe handling for systems with more than 64 logical processors.
-- Safer CPU indexing in new affinity paths: CPU64 no longer aliases CPU0.
-- Intel hybrid CPU handling through Windows topology and `EfficiencyClass`, not hardcoded SKU lists.
-- Reusable CPU mask presets and custom core selections for process and rule workflows.
-- Three-state efficiency mode / EcoQoS for running processes and persistent rules, independently of CPU priority.
-- Opt-in Game Boost (off by default) with topology-aware game/background CPU Sets, optional priority and restoration. Real dual-CCD Ryzen/X3D and supported Intel hybrid validation is still pending.
-- CPU priority controls with guardrails: High priority warning and Realtime priority blocked.
-- Process memory priority support.
-- Persistent process rules with explicit Apply now and Save as rule flows.
-- Apply saved rules automatically when matching processes start while ThreadPilot is running.
-- Rule-based automation for power plan switching when selected processes start or stop.
-- Optional Diagnostics view, hidden by default, plus tray controls and dashboard views.
-- Administrator-aware Windows desktop workflow.
-- CI-backed build validation and package-manager distribution.
-- Windows 11 native visual refresh with neutral Fluent surfaces and refined card-based layouts.
+- **Processes:** live list with filters; priority, memory and I/O priority, efficiency mode (EcoQoS) and core selection, with **Undo last change**. High priority warns, Realtime is blocked.
+- **CPU masks:** reusable core selections built from the real topology (Intel P/E-cores, AMD CCDs and L3 groups).
+- **Rules:** save a process setup and apply it automatically when the process starts; switch power plans when chosen apps start or stop.
+- **Game Boost** (off by default): keeps the game on the best cores, moves background apps away, and restores everything when the game closes. Validated on an [Intel i9-12900K](docs/validation/intel-hybrid-12900k.md); dual-CCD Ryzen testing is [ongoing](https://github.com/PrimeBuild-pc/ThreadPilot/issues/133). An **Intel APO mode** leaves listed games to Intel Application Optimization (not yet tested on APO hardware, [#149](https://github.com/PrimeBuild-pc/ThreadPilot/issues/149)).
+- **Diagnostics:** a game settings report and **Compare two captures**, which records two 30 s runs with Intel PresentMon and compares FPS, 1% low, P99 and a smoothness score.
+- **Tray and shortcuts:** tray menu, global shortcuts and autostart; Activity log with export.
 
 ### Performance footprint
 
-The v1.7.8 optimization was measured in a Release build on a Ryzen 7 5800X3D, with about 200 running processes and the Processes page open where applicable. CPU percentages are **percentages of one logical CPU**, not of the whole processor. These are measurements from one system, not a guarantee for every workload.
+ThreadPilot v1.9.2 on a Ryzen 7 5800X3D with about 300 processes. Percentages are of **one logical CPU**.
 
-| Measurement | Before optimization | v1.7.8 |
+| State | CPU | Memory |
 |---|---:|---:|
-| Window open, idle | ~25–30% of one core | ~2.3% of one core (about **91–92% less**) |
-| Minimized to tray | ~2% of one core | 0 ms CPU in 90 s (0–0.03% of one core) |
-| Tray wake-ups (context switches/s) | ~275 | 0–10 |
-| Startup CPU time (first 15–20 s) | ~8.4–9.9 s | ~6.0 s |
-| Main window appearance | ~1.3 s | ~1.3 s |
-| During a game, Game Boost Isolation in tray | ~0.42–0.62% of one core | ~0.10–0.15% of one core |
-| Restore after the game closes | ~1.4–3 s | ~0.05–0.1 s |
-| Steady-state private memory | ~225 MB | ~220–230 MB (roughly unchanged) |
+| Window open, Processes page | ~0.7–1.0% | ~215 MB private |
+| Minimized to the tray | 0–0.13% | ~35 MB working set |
+| Game Boost session, in the tray (v1.7.x measurement) | ~0.1% | – |
 
-See the [v1.7.8 performance notes](docs/releases/v1.7.8.md#performance-before-and-after) for details. These figures describe ThreadPilot's own footprint, not a claimed FPS improvement.
+This is ThreadPilot's own cost, not an FPS claim. History: [v1.7.8 performance notes](docs/releases/v1.7.8.md#performance-before-and-after).
 
 ## 📦 Install
 
-### Install with WinGet
-
-ThreadPilot is available on WinGet as `PrimeBuild.ThreadPilot`.
-
-From **Command Prompt** or **PowerShell**:
-
-```cmd
-winget install --id PrimeBuild.ThreadPilot -e
-```
-
-To refresh your local WinGet source first:
-
-```cmd
-winget source update
-winget search ThreadPilot
-```
-
-### Install with Chocolatey
-
-Install ThreadPilot from Chocolatey Community:
-
-```powershell
-choco install threadpilot
-```
-
-Upgrade an existing installation:
-
-```powershell
-choco upgrade threadpilot
-```
-
-### Download from GitHub Releases
-
-[Code signing policy](docs/CODE_SIGNING_POLICY.md)
-
-Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
-
-Published ThreadPilot releases are currently unsigned. Production signing will start after the certificate is activated and the signing workflow is enabled.
-
-[![Download Latest Stable](https://img.shields.io/badge/Download-Latest%20Stable-2ea44f?logo=github)](https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest)
-**Stable releases include Game Boost** (off by default). CPU placement and restoration were validated on a real [Intel Core i9-12900K](docs/validation/intel-hybrid-12900k.md). [Testing on dual-CCD Ryzen and other Intel hybrid CPUs](https://github.com/PrimeBuild-pc/ThreadPilot/issues/133) is ongoing.
-
-Both channels use the same application/settings location. Export a configuration backup before switching; they are not separate side-by-side installations.
-
-| Package | Recommended use |
+| Channel | Command or link |
 |---|---|
-| `ThreadPilot_v<version>_Setup.exe` | Standard Windows installer for most users |
-| `ThreadPilot_v<version>_Portable.zip` | Portable/no-install deployment |
+| WinGet | `winget install --id PrimeBuild.ThreadPilot -e` |
+| Chocolatey | `choco install threadpilot` |
+| GitHub | [![Download Latest](https://img.shields.io/badge/Download-Latest%20Stable-2ea44f?logo=github)](https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest): `Setup.exe` (installer) or `Portable.zip` |
 
-Optional checksum verification:
+Releases are unsigned for now: compare the file with `SHA256SUMS.txt` from the same release (`Get-FileHash <file> -Algorithm SHA256`). Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org) ([code signing policy](docs/CODE_SIGNING_POLICY.md)). All channels share the same settings: export a backup before switching.
 
-```powershell
-Get-FileHash .\ThreadPilot_v<version>_Setup.exe -Algorithm SHA256
-Get-FileHash .\ThreadPilot_v<version>_Portable.zip -Algorithm SHA256
-```
-
-**Tray keyboard shortcut**. Edit **Open tray menu** under **Settings → Global shortcuts**. New installations use **Ctrl+Shift+F11**. In an existing shortcut configuration, enable the new action and choose a combination.
+**Requirements:** Windows 11 (build 22000+), administrator rights. The .NET 8 SDK only to build from source.
 
 #### Uninstall
 
-- **Setup EXE**. Use **Settings → Apps → Installed apps → ThreadPilot → Uninstall**. The confirmation offers data removal and restoration of tracked Windows settings. Both options start selected. In-place setup keeps your data.
-- **Portable ZIP**. Run `uninstall.bat` in the extracted folder. The script checks the packaged file hashes and leaves exports and changed files in place. The containing folder is kept.
-- **Microsoft Store**. In ThreadPilot, open **Settings → Clean up before uninstalling**. Then uninstall ThreadPilot in Windows Settings. The Store removal handles the package. The ThreadPilot cleanup handles external data, the startup task and eligible Windows changes.
+- **Setup:** Settings → Apps → Installed apps → ThreadPilot → Uninstall. It offers to remove app data and restore tracked Windows settings.
+- **Portable:** run `uninstall.bat` in the extracted folder.
 
-For unattended EXE removal use the registered uninstaller with `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`. It attempts Windows recovery and removes app data by default. Set `/PURGEDATA=0` to keep app data or `/RESTOREWINDOWS=0` to keep Windows changes. Silent cleanup warnings are written to `%WINDIR%\Temp\ThreadPilot-uninstall-*\cleanup.log`.
-
-For unattended portable removal run `uninstall.bat -Silent` from an elevated shell. Use `-KeepData` to preserve app data and `-KeepWindowsChanges` to skip Windows recovery. Exit code 1 indicates residual files or changes. Exit code 2 means the app could not prepare for removal.
-
-Cleanup retains shared data when it detects another distribution. It also retains user data when the elevated Windows account differs from the interactive account. Windows changes without reliable provenance and failed restore entries appear in the last cleanup report. Existing exports in user-chosen locations remain in place.
-
-Compare the result with `SHA256SUMS.txt` from the same release.
+Silent options and what cleanup keeps: [Uninstall details](docs/TROUBLESHOOTING.md#uninstall-details).
 
 ## 🖼️ Screenshots
 
-Real captures of ThreadPilot v1.7.9 (see [`assets/screenshots/README.md`](assets/screenshots/README.md)). They show the interface, not benchmarks. Click a thumbnail for the full-size image.
+Real captures of ThreadPilot v1.7.9 ([details](assets/screenshots/README.md)). Click a thumbnail for the full-size image.
 
 <table>
   <tr>
@@ -191,132 +110,55 @@ Real captures of ThreadPilot v1.7.9 (see [`assets/screenshots/README.md`](assets
 ## ❓ FAQ
 
 <details>
-<summary><strong>Windows SmartScreen warns me when I run the installer. Is it safe?</strong></summary>
+<summary><strong>SmartScreen warns me when I run the installer. Is it safe?</strong></summary>
 
-Releases are currently unsigned, so SmartScreen may warn on first launch. A free code-signing application with SignPath Foundation is pending. Until then, compare the file's SHA-256 with `SHA256SUMS.txt` on the same release page (commands in [Install](#download-from-github-releases)), and only then use **More info → Run anyway**. The code is public and CI builds the releases. See [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md).
+Releases are unsigned until SignPath code signing is active. Compare the file's SHA-256 with `SHA256SUMS.txt` on the release page, then use **More info → Run anyway**. CI builds every release from this public code. See [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md).
 </details>
 
 <details>
 <summary><strong>Why does it need administrator rights?</strong></summary>
 
-The app manifest requests elevation so ThreadPilot can change settings of other processes. If you decline the UAC prompt, the app exits instead of running in a limited mode.
+To change settings of other processes. If you decline the UAC prompt, the app exits.
 </details>
 
 <details>
 <summary><strong>Will it get me banned by an anti-cheat?</strong></summary>
 
-ThreadPilot uses standard Windows APIs (CPU Sets, priority, EcoQoS) and does not inject into other processes. It does not bypass anti-cheat or protected-process restrictions, and we have not tested it against specific anti-cheat systems. If a game's rules forbid touching its process, leave that game alone: the Game Boost feature is off by default for this reason too.
+It uses standard Windows APIs (CPU Sets, priority, EcoQoS) and injects nothing. It does not bypass anti-cheat or protected processes, and it is not tested against specific anti-cheat systems. If a game's rules forbid touching its process, leave it alone.
 </details>
 
 <details>
 <summary><strong>How do I undo a change?</strong></summary>
 
-- **A process change:** on the Processes page, use **Undo last change**.
-- **A saved rule:** disable or delete it on the Rules page.
-- **Game Boost:** turn it off in Tweaks. It also restores its changes when the game closes.
-- **Everything:** priority, CPU Sets and efficiency mode set on a running process do not survive the process exiting. Use **Settings → Export Configuration** before big changes to keep a backup.
+**Undo last change** on the Processes page; disable or delete a rule on the Rules page; turn off Game Boost in Tweaks (it also restores when the game closes). Changes on a running process end when it exits. Use **Settings → Export Configuration** for a backup.
 </details>
 
 <details>
 <summary><strong>Does it keep working when ThreadPilot is closed?</strong></summary>
 
-No. Saved rules apply only while ThreadPilot is running. It installs no Windows service and writes no registry or IFEO persistence. Use the tray icon and the `--start-minimized` / `--autostart` arguments to keep it in the background.
+No. Rules apply only while ThreadPilot runs. Keep it in the tray with autostart, or start it with `--start-minimized`.
 </details>
 
 <details>
-<summary><strong>Does it collect data?</strong></summary>
+<summary><strong>Why C# and not Rust?</strong></summary>
 
-No analytics or telemetry. See [`docs/PRIVACY.md`](docs/PRIVACY.md).
+Windows schedules the workloads, so a rewrite would not make games faster by itself. The app's own cost is measured above; the project improves it with profiling instead of a rewrite.
 </details>
-
-## ⚙️ Requirements
-
-- Windows 11, build 22000 or newer.
-- Administrator privileges to launch and manage system-level process settings.
-- .NET 8 SDK only if you want to build from source.
-
-## 🚀 Usage Notes
-
-ThreadPilot uses an administrator-required manifest and requests elevation at startup. If UAC elevation is declined, the application exits instead of continuing in a limited mode.
-
-Persistent process rules are runtime-based. Apply at process start works only while ThreadPilot is running; it does not install a Windows Service, write registry or IFEO persistence, or use installer privilege tricks.
-
-ThreadPilot does not bypass anti-cheat or protected-process restrictions. Running as administrator may help with normal access-denied cases, but it does not override protected-process or anti-cheat enforcement.
-
-Useful startup arguments:
-
-```text
---start-minimized
---autostart
---test
---smoke-test
-```
-
-In `Power Plans > Custom Power Plans`, use `Add .pow File` to import custom power plans directly from the app.
-
-ThreadPilot does not bundle third-party `.pow` files. The Power Plans page can open the community Discord catalog on request; Settings also links to Discord support and GitHub Issues. Existing plans already imported into Windows are not removed by updates.
 
 ## 🧱 Build from Source
 
 ```powershell
 git clone https://github.com/PrimeBuild-pc/ThreadPilot.git
 cd ThreadPilot
-dotnet restore ThreadPilot_1.sln
 dotnet build ThreadPilot_1.sln --configuration Release
 dotnet run --project ThreadPilot.csproj --configuration Release
 ```
 
-Run integrated runtime tests:
+Release packages: `./build/build-release.ps1`.
 
-```powershell
-dotnet run --project ThreadPilot.csproj --configuration Release -- --test
-```
+## 🧭 Documentation
 
-Publish a self-contained Windows build:
-
-```powershell
-dotnet publish ThreadPilot.csproj --configuration Release --runtime win-x64 --self-contained true
-```
-
-Build release artifacts with the project script:
-
-```powershell
-./build/build-release.ps1
-```
-
-## 🔐 Quality and Security
-
-- CI validates build, formatting, analyzers, vulnerability checks, and secret scanning.
-- Security disclosures are handled through private GitHub advisories. See [`docs/SECURITY.md`](docs/SECURITY.md).
-- ThreadPilot has no analytics or telemetry. See [`docs/PRIVACY.md`](docs/PRIVACY.md).
-- Change history is tracked in [`docs/CHANGELOG.md`](docs/CHANGELOG.md).
-- Coverage focuses on business/application code and excludes generated build artifacts.
-
-## ❓ FAQ
-
-### Why is ThreadPilot written in C# instead of Rust?
-
-ThreadPilot uses C#/.NET and WPF for its Windows desktop interface and integrates with Windows APIs to manage processes. Windows still schedules the workloads: rewriting the app in Rust would not by itself make games faster or guarantee a measurable FPS gain. The [performance measurements above](#performance-footprint) show the app's measured overhead after the v1.7.8 optimization, although memory usage and other workloads can still be improved. A rewrite would also require rebuilding the interface, Windows integrations and their tests. The project therefore prioritizes profiling and targeted improvements; a different implementation can be considered if measurements reveal a concrete need.
-
-## 🧭 Project Documentation
-
-- [`docs/README.md`](docs/README.md)
-- [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md)
-- [`docs/CODE_OF_CONDUCT.md`](docs/CODE_OF_CONDUCT.md)
-- [`docs/RELEASE_SIGNING.md`](docs/RELEASE_SIGNING.md)
-- [`docs/CODE_SIGNING_POLICY.md`](docs/CODE_SIGNING_POLICY.md)
-- [`docs/PRIVACY.md`](docs/PRIVACY.md)
-- [`docs/release/PACKAGING.md`](docs/release/PACKAGING.md)
-- [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md)
-- [`docs/adr/`](docs/adr/)
-- [`docs/releases/`](docs/releases/)
-
-## 🗺️ Roadmap
-
-- Expand unit and integration coverage for core services.
-- Continue async reliability refactoring for long-running monitoring paths.
-- Improve accessibility and localization readiness across major views.
-- Formalize release signing and distribution hardening.
+[Changelog](docs/CHANGELOG.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY.md) · [Contributing](docs/CONTRIBUTING.md) · [Code of conduct](docs/CODE_OF_CONDUCT.md) · [All docs](docs/README.md)
 
 ## ⭐ Star History
 
@@ -330,15 +172,9 @@ ThreadPilot uses C#/.NET and WPF for its Windows desktop interface and integrate
 
 ## 🤝 Contributing
 
-Contributions are welcome. Before opening a pull request, please read [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) and [`docs/CODE_OF_CONDUCT.md`](docs/CODE_OF_CONDUCT.md).
+Contributions are welcome: read [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) first. For bugs or requests, open an issue with steps and your Windows version. Contact: [primebuild.official@gmail.com](mailto:primebuild.official@gmail.com) · [primebuild.website](https://primebuild.website).
 
-For bugs, feature requests, or packaging issues, open a GitHub issue with reproduction steps and your Windows version.
-
-Support: [primebuild.official@gmail.com](mailto:primebuild.official@gmail.com) · [primebuild.website](https://primebuild.website). What stays on the system after uninstalling is listed in [`docs/PRIVACY.md`](docs/PRIVACY.md).
-
-## 📄 License
-
-ThreadPilot is licensed under the **GNU Affero General Public License v3.0**. See [`LICENSE`](LICENSE).
+Licensed under the **GNU Affero General Public License v3.0** ([`LICENSE`](LICENSE)).
 
 ## 💬 Support the Project
 
@@ -350,6 +186,6 @@ ThreadPilot is licensed under the **GNU Affero General Public License v3.0**. Se
 [![GitHub Discussions](https://img.shields.io/badge/Ask%20a%20Question-Discussions-6f42c1?logo=github)](https://github.com/PrimeBuild-pc/ThreadPilot/discussions)
 [![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?style=plastic&logo=ko-fi&logoColor=white)](https://ko-fi.com/primebuild) [![PayPal](https://img.shields.io/badge/Support-PayPal-0070BA?style=plastic&logo=paypal&logoColor=white)](https://paypal.me/PrimeBuildOfficial?country.x=IT&locale.x=it_IT)
 
-If ThreadPilot is useful to you, consider starring the repository, opening thoughtful issues, sharing feedback, or supporting development with a small donation.
+If ThreadPilot is useful to you, a star, an issue or a small donation helps.
 
 </div>
