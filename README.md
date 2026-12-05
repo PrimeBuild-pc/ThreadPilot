@@ -25,9 +25,9 @@
 
 </div>
 
-<p align="center"><a href="assets/screenshots/overview-themes.png"><img src="assets/screenshots/overview-themes.png" alt="ThreadPilot v1.7.9: the Processes page in dark and light themes" width="900"></a></p>
+<p align="center"><a href="assets/screenshots/overview-themes.png"><img src="assets/screenshots/overview-themes.png" alt="ThreadPilot v1.9.2: the Processes page in dark and light themes" width="900"></a></p>
 
-<p align="center"><sub>ThreadPilot v1.7.9, real screenshot in dark and light themes. More in the <a href="#-screenshots">gallery</a>.</sub></p>
+<p align="center"><sub>ThreadPilot v1.9.2, real screenshot in dark and light themes. More in the <a href="#-screenshots">gallery</a>.</sub></p>
 
 ## What is ThreadPilot?
 
