@@ -71,18 +71,66 @@ internal static class GameDiagnosticReport
         if (D3DKMTOpenAdapterFromGdiDisplayName(ref adapter) != 0) return "HAGS and VRAM unknown";
         try
         {
-            // d3dkmthk.h: WDDM_2_7_CAPS bits 0/1 are supported/enabled for this adapter.
-            uint caps = 0;
-            var query = new AdapterQuery { Adapter = adapter.Handle, Type = 70, Data = (nint)(&caps), Size = sizeof(uint) };
-            string hags = D3DKMTQueryAdapterInfo(ref query) != 0 ? "unknown" : (caps & 1) == 0 ? "unsupported"
+            var caps = QueryHagsCaps(adapter.Handle);
+            string hags = caps == null ? "unknown" : (caps & 1) == 0 ? "unsupported"
                 : (caps & 2) != 0 ? "enabled" : "disabled";
             // GETSEGMENTSIZE returns dedicated video, dedicated system and shared system memory in bytes.
             ulong* segments = stackalloc ulong[3];
-            query = new AdapterQuery { Adapter = adapter.Handle, Type = 3, Data = (nint)segments, Size = 3 * sizeof(ulong) };
+            var query = new AdapterQuery { Adapter = adapter.Handle, Type = 3, Data = (nint)segments, Size = 3 * sizeof(ulong) };
             var vram = D3DKMTQueryAdapterInfo(ref query) == 0 ? $"{segments[0] / 1048576} MiB" : "unknown";
             return $"HAGS {hags} · dedicated video memory {vram}";
         }
         finally { _ = D3DKMTCloseAdapter(ref adapter.Handle); }
+    }
+
+    // d3dkmthk.h: WDDM_2_7_CAPS bits 0/1 are supported/enabled for this adapter.
+    private static unsafe uint? QueryHagsCaps(uint handle)
+    {
+        uint caps = 0;
+        var query = new AdapterQuery { Adapter = handle, Type = 70, Data = (nint)(&caps), Size = sizeof(uint) };
+        return D3DKMTQueryAdapterInfo(ref query) == 0 ? caps : null;
+    }
+
+    // Windows Settings shows the HAGS switch only when an adapter's driver reports support. Every
+    // adapter is checked because on hybrid laptops the dGPU drives no display.
+    public static bool IsHagsSupported()
+    {
+        var adapters = new EnumAdapters2();
+        if (D3DKMTEnumAdapters2(ref adapters) != 0 || adapters.Count == 0) return false;
+        var infos = new AdapterInfo[adapters.Count];
+        var pin = GCHandle.Alloc(infos, GCHandleType.Pinned);
+        try
+        {
+            adapters.Adapters = pin.AddrOfPinnedObject();
+            if (D3DKMTEnumAdapters2(ref adapters) != 0) return false;
+        }
+        finally { pin.Free(); }
+
+        var supported = false;
+        for (var i = 0; i < adapters.Count; i++)
+        {
+            supported |= (QueryHagsCaps(infos[i].Handle) & 1) == 1;
+            _ = D3DKMTCloseAdapter(ref infos[i].Handle);
+        }
+
+        return supported;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct AdapterInfo
+    {
+        public uint Handle;
+        public uint LuidLow;
+        public int LuidHigh;
+        public uint Sources;
+        public int Present;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct EnumAdapters2
+    {
+        public uint Count;
+        public nint Adapters;
     }
 
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
@@ -106,6 +154,7 @@ internal static class GameDiagnosticReport
     [DllImport("gdi32.dll")] private static extern int D3DKMTOpenAdapterFromGdiDisplayName(ref OpenDisplayAdapter adapter);
     [DllImport("gdi32.dll")] private static extern int D3DKMTQueryAdapterInfo(ref AdapterQuery query);
     [DllImport("gdi32.dll")] private static extern int D3DKMTCloseAdapter(ref uint adapter);
+    [DllImport("gdi32.dll")] private static extern int D3DKMTEnumAdapters2(ref EnumAdapters2 adapters);
 
     private static string Query(string table, string fields, string filter)
     {

@@ -67,6 +67,8 @@ namespace ThreadPilot.Services
 
         Task<TweakStatus> GetBackgroundRecordingStatusAsync();
 
+        bool IsHagsSupported();
+
         Task<bool> OpenSettingsAsync(SystemTweak tweak);
     }
 

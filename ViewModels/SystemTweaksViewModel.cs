@@ -58,7 +58,9 @@ namespace ThreadPilot.ViewModels
         private void InitializeTweakItems()
         {
             this.TweakItems = new ObservableCollection<SystemTweakItem>(
-                Enum.GetValues<SystemTweak>().Select(type => new SystemTweakItem
+                Enum.GetValues<SystemTweak>()
+                .Where(type => type != SystemTweak.Hags || this.systemTweaksService.IsHagsSupported())
+                .Select(type => new SystemTweakItem
                 {
                     TweakType = type,
                     IsGuidedAction = type is SystemTweak.MemoryIntegrity or SystemTweak.Hags or SystemTweak.BackgroundRecording
