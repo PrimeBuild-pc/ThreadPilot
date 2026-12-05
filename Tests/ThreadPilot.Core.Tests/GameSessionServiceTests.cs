@@ -529,6 +529,22 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task DisposeWhileATickStartsASession_LeavesNoGameHandleOpen()
+        {
+            this.processes.HandleAllowed = true;
+            var lookups = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            this.processes.LookupGate = lookups.Task;
+            var service = this.CreateService();
+
+            var tick = service.TickAsync(); // waits inside the lock on the game lookup, before it opens the handle
+            service.Dispose();
+            lookups.SetResult();
+            await tick;
+
+            Assert.Equal(0, this.processes.OpenHandles);
+        }
+
+        [Fact]
         public async Task FailedApply_StaysInJournal_AndIsUndoneIfItHalfSucceeded()
         {
             this.processes.FailButApply.Add(ChromePid);
