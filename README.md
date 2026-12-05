@@ -35,15 +35,25 @@ A Windows 11 process control center: CPU Sets and affinity, CPU/memory/I/O prior
 
 ## ⚖️ How it compares
 
-ThreadPilot started as an open-source alternative to [Process Lasso](https://bitsum.com/). Check each product's site for current features and pricing.
+ThreadPilot started as an open-source alternative to [Process Lasso](https://bitsum.com/), a mature tool with a much longer track record. Check each product's site for current features and pricing.
 
-| ThreadPilot does | ThreadPilot does not (yet) |
-|---|---|
-| Free and open source (AGPL-3.0), no limits or nag screens | Automatic responsiveness management like ProBalance |
-| CPU Sets with processor groups and more than 64 CPUs; Intel hybrid detected from Windows topology | Apply rules while closed: no service, registry or IFEO persistence |
-| Readable rule editor, every change in a filterable Activity log | Run on Windows 10 or without administrator rights |
-| Fluent UI in 7 languages, no telemetry ([privacy](docs/PRIVACY.md)) | Signed releases: signing is pending, so SmartScreen may warn |
-| Updates through WinGet and Chocolatey | Match Process Lasso's long track record: ThreadPilot is younger and moves fast |
+**Where ThreadPilot stands out**
+
+- Free and open source (AGPL-3.0): no paid tier, limits or nag screens.
+- Built for modern CPUs: CPU Sets from the real topology (Intel P/E-cores, AMD CCDs and L3 groups), processor groups and more than 64 CPUs.
+- Measure, don't guess: record two runs with Intel PresentMon and compare FPS, 1% low and P99 before you keep a change.
+- Every change is visible and reversible: Activity log, **Undo last change**, and Game Boost restores everything when the game closes.
+- Light: ~0.1% of one core and ~35 MB in the tray. No telemetry ([privacy](docs/PRIVACY.md)), 7 languages, updates through WinGet and Chocolatey.
+
+**Different by design**
+
+| Process Lasso | ThreadPilot | Why |
+|---|---|---|
+| ProBalance adjusts any busy process automatically | Changes only what you choose; Game Boost handles the game in the foreground | Nothing changes without showing up in Activity, and everything can be undone |
+| Can run its engine as a separate background service | Runs in the tray; rules apply while it is running | No service with system privileges and no permanent registry changes: closing or uninstalling leaves nothing behind |
+| Supports older Windows versions | Windows 11 only, with administrator rights | Relies on Windows 11 scheduling for hybrid CPUs and EcoQoS, and needs elevation to change other processes |
+
+Releases are not code-signed yet: signing through SignPath Foundation is in progress.
 
 ## ✨ Features
 
