@@ -39,6 +39,7 @@ namespace ThreadPilot.Core.Tests
             harness.Tweaks.Setup(service => service.GetPowerThrottlingStatusAsync()).ReturnsAsync(status);
             harness.Tweaks.Setup(service => service.GetHighSchedulingCategoryStatusAsync()).ReturnsAsync(status);
             harness.Tweaks.Setup(service => service.GetMenuShowDelayStatusAsync()).ReturnsAsync(status);
+            harness.Tweaks.Setup(service => service.GetWindowedOptimizationsStatusAsync()).ReturnsAsync(status);
             var viewModel = harness.CreateViewModel();
 
             await viewModel.LoadAsync();
@@ -77,6 +78,7 @@ namespace ThreadPilot.Core.Tests
         [InlineData(SystemTweak.PowerThrottling, "Power Throttling")]
         [InlineData(SystemTweak.HighSchedulingCategory, "High Scheduling Category")]
         [InlineData(SystemTweak.MenuShowDelay, "Menu Show Delay")]
+        [InlineData(SystemTweak.WindowedOptimizations, "Optimizations for windowed games")]
         public async Task ToggleTweakCommand_CallsExpectedServiceAndLogsSuccess(SystemTweak tweakType, string name)
         {
             var harness = new Harness();
@@ -199,6 +201,10 @@ namespace ThreadPilot.Core.Tests
                         this.Tweaks.Setup(service => service.SetMenuShowDelayAsync(true)).ReturnsAsync(setResult);
                         this.Tweaks.Setup(service => service.GetMenuShowDelayStatusAsync()).ReturnsAsync(CreateEnabledStatus());
                         break;
+                    case SystemTweak.WindowedOptimizations:
+                        this.Tweaks.Setup(service => service.SetWindowedOptimizationsAsync(true)).ReturnsAsync(setResult);
+                        this.Tweaks.Setup(service => service.GetWindowedOptimizationsStatusAsync()).ReturnsAsync(CreateEnabledStatus());
+                        break;
                     default:
                         throw new ArgumentOutOfRangeException(nameof(tweakType), tweakType, null);
                 }
@@ -246,6 +252,9 @@ namespace ThreadPilot.Core.Tests
                         break;
                     case SystemTweak.MenuShowDelay:
                         this.Tweaks.Verify(service => service.SetMenuShowDelayAsync(true), Times.Once);
+                        break;
+                    case SystemTweak.WindowedOptimizations:
+                        this.Tweaks.Verify(service => service.SetWindowedOptimizationsAsync(true), Times.Once);
                         break;
                     default:
                         throw new ArgumentOutOfRangeException(nameof(tweakType), tweakType, null);

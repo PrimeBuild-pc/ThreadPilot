@@ -602,6 +602,7 @@
     <sys:String x:Key="SystemTweak_Recording_Desc">Öffnet die Windows-Aufnahmeeinstellungen, um die Hintergrundaufnahme für diesen Benutzer zu ändern.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Name">Optimierungen für Fensterspiele</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">Öffnet die Windows-Grafikeinstellungen für Flip-Model-Optimierungen.</sys:String>
+    <sys:String x:Key="SystemTweak_WindowedOptimizations_ToggleDesc">Flip Model für DirectX-10- und -11-Spiele im Fenster- und randlosen Modus. Gilt für danach gestartete Spiele.</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">Selektives USB-Energiesparen</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">Steuert selektives USB-Energiesparen im aktiven Netzstromplan.</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Name">Zeigerbeschleunigung</sys:String>

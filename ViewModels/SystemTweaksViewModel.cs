@@ -52,13 +52,17 @@ namespace ThreadPilot.ViewModels
             this.InitializeTweakItems();
         }
 
+        // The Store package virtualizes this HKCU key, so a write there would not reach Windows.
+        private static bool WindowedOptimizationsIsGuided => StoreDistribution.IsStoreBuild;
+
         private void InitializeTweakItems()
         {
             this.TweakItems = new ObservableCollection<SystemTweakItem>(
                 Enum.GetValues<SystemTweak>().Select(type => new SystemTweakItem
                 {
                     TweakType = type,
-                    IsGuidedAction = type is SystemTweak.MemoryIntegrity or SystemTweak.Hags or SystemTweak.WindowedOptimizations or SystemTweak.BackgroundRecording,
+                    IsGuidedAction = type is SystemTweak.MemoryIntegrity or SystemTweak.Hags or SystemTweak.BackgroundRecording
+                        || (type is SystemTweak.WindowedOptimizations && WindowedOptimizationsIsGuided),
                     ToggleCommand = new AsyncRelayCommand<SystemTweakItem>(this.ToggleTweakAsync),
                     ActionCommand = new AsyncRelayCommand<SystemTweakItem>(this.OpenTweakSettingsAsync),
                 }));
@@ -121,6 +125,7 @@ namespace ThreadPilot.ViewModels
                     SystemTweak.CoreParking => await this.systemTweaksService.GetCoreParkingStatusAsync(),
                     SystemTweak.CStates => await this.systemTweaksService.GetCStatesStatusAsync(),
                     SystemTweak.MemoryIntegrity => await this.systemTweaksService.GetMemoryIntegrityStatusAsync(),
+                    SystemTweak.WindowedOptimizations when !WindowedOptimizationsIsGuided => await this.systemTweaksService.GetWindowedOptimizationsStatusAsync(),
                     SystemTweak.Hags or SystemTweak.WindowedOptimizations => new TweakStatus
                     {
                         IsAvailable = true,
@@ -187,6 +192,7 @@ namespace ThreadPilot.ViewModels
                     SystemTweak.PowerThrottling => await this.systemTweaksService.SetPowerThrottlingAsync(newState),
                     SystemTweak.HighSchedulingCategory => await this.systemTweaksService.SetHighSchedulingCategoryAsync(newState),
                     SystemTweak.MenuShowDelay => await this.systemTweaksService.SetMenuShowDelayAsync(newState),
+                    SystemTweak.WindowedOptimizations when !WindowedOptimizationsIsGuided => await this.systemTweaksService.SetWindowedOptimizationsAsync(newState),
                     _ => false,
                 };
 
@@ -285,7 +291,8 @@ namespace ThreadPilot.ViewModels
                     SystemTweak.CStates => ("SystemTweak_CStates_Name", "C-States", "SystemTweak_CStates_Desc", "Controls CPU C-States for power management"),
                     SystemTweak.MemoryIntegrity => ("SystemTweak_MemoryIntegrity_Name", "Memory Integrity (HVCI)", "SystemTweak_MemoryIntegrity_Desc", "Opens Windows Security. Disabling this protection reduces system security and may require a restart."),
                     SystemTweak.Hags => ("SystemTweak_Hags_Name", "Hardware-accelerated GPU scheduling", "SystemTweak_Hags_Desc", "Opens Windows graphics settings to let you review HAGS."),
-                    SystemTweak.WindowedOptimizations => ("SystemTweak_WindowedOptimizations_Name", "Optimizations for windowed games", "SystemTweak_WindowedOptimizations_Desc", "Opens Windows graphics settings to manage Flip Model optimizations."),
+                    SystemTweak.WindowedOptimizations when WindowedOptimizationsIsGuided => ("SystemTweak_WindowedOptimizations_Name", "Optimizations for windowed games", "SystemTweak_WindowedOptimizations_Desc", "Opens Windows graphics settings to manage Flip Model optimizations."),
+                    SystemTweak.WindowedOptimizations => ("SystemTweak_WindowedOptimizations_Name", "Optimizations for windowed games", "SystemTweak_WindowedOptimizations_ToggleDesc", "Flip Model for DirectX 10 and 11 games in windowed and borderless mode. Applies to games started afterwards."),
                     SystemTweak.UsbSelectiveSuspend => ("SystemTweak_UsbSelectiveSuspend_Name", "USB Selective Suspend", "SystemTweak_UsbSelectiveSuspend_Desc", "Controls USB selective suspend for the active power plan while plugged in."),
                     SystemTweak.PointerPrecision => ("SystemTweak_PointerPrecision_Name", "Enhance pointer precision", "SystemTweak_PointerPrecision_Desc", "Controls Windows mouse acceleration."),
                     SystemTweak.EthernetPowerSaving => ("SystemTweak_EthernetPowerSaving_Name", "Disable Ethernet power saving", "SystemTweak_EthernetPowerSaving_Desc", "Disables supported EEE, Green Ethernet and power-saving driver properties on physical Ethernet adapters."),
@@ -301,7 +308,8 @@ namespace ThreadPilot.ViewModels
 
                 item.Name = this.Localize(text.Item1, text.Item2);
                 item.Description = this.Localize(text.Item3, text.Item4);
-                if (!string.IsNullOrEmpty(item.StatusText) && item.TweakType is not SystemTweak.Hags and not SystemTweak.WindowedOptimizations and not SystemTweak.BackgroundRecording)
+                if (!string.IsNullOrEmpty(item.StatusText) && item.TweakType is not SystemTweak.Hags and not SystemTweak.BackgroundRecording
+                    && !(item.TweakType is SystemTweak.WindowedOptimizations && WindowedOptimizationsIsGuided))
                 {
                     item.StatusText = this.GetStatusText(new TweakStatus { IsAvailable = item.IsAvailable, IsEnabled = item.IsEnabled });
                 }
