@@ -1,6 +1,6 @@
 param(
     [ValidatePattern('^v?[0-9][0-9A-Za-z.+-]*$')]
-    [string]$Version = "1.9.1",
+    [string]$Version = "1.9.2",
     [string]$Configuration = "Release",
     [string]$Runtime = "win-x64"
 )

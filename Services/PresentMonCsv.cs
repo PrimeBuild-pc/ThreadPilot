@@ -48,6 +48,11 @@ internal sealed record CaptureResult(FrameStream Stream, int Count, int? Dropped
 {
     // Shared by every stream read from one CSV, so streams of one capture never count as independent runs.
     internal Guid Capture { get; init; } = Guid.NewGuid();
+
+    // Rough 0-100 guide for non-experts: 100 = slow frames as fast as typical ones; spikes and drops lower it.
+    internal double Smoothness => Math.Round(100 * Math.Min(1, this.Median / this.P99)
+        * (1 - Math.Min(this.SpikesPerMinute, 30) / 60)
+        * (this.Dropped is int d && this.Count > 0 ? (this.Count - d) / (double)this.Count : 1));
 }
 
 internal sealed record PairsVerdict(int Count, double AMin, double AMax, double BMin, double BMax, string? Winner);

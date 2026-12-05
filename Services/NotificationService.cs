@@ -475,9 +475,6 @@ namespace ThreadPilot.Services
 
             key = input switch
             {
-                "Toggle monitoring shortcut activated" => "Notification_ToggleMonitoringShortcut",
-                "High Performance power plan shortcut activated" => "Notification_HighPerformanceShortcut",
-                "Refresh process list shortcut activated" => "Notification_RefreshProcessListShortcut",
                 "Process monitoring and power plan management is now active" => "Notification_ThreadPilotStartedMessage",
                 "Failed to start process monitoring manager" => "Notification_ProcessMonitoringStartFailed",
                 "Application settings have been saved successfully" => "Notification_SettingsSavedMessage",

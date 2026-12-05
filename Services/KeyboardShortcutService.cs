@@ -445,7 +445,6 @@ namespace ThreadPilot.Services
                 ShortcutActions.PowerPlanBalanced => "Switch to Balanced power plan",
                 ShortcutActions.PowerPlanHighPerformance => "Switch to High Performance power plan",
                 ShortcutActions.PowerPlanPowerSaver => "Switch to Power Saver power plan",
-                ShortcutActions.RefreshProcessList => "Refresh process list",
                 ShortcutActions.OpenSettings => "Open Settings tab",
                 ShortcutActions.OpenTrayMenu => "Open tray menu",
                 ShortcutActions.OpenTweaks => "Open System Tweaks tab",

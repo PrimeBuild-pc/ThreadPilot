@@ -1,4 +1,4 @@
-namespace ThreadPilot
+﻿namespace ThreadPilot
 {
     using System;
     using System.Collections.Generic;
@@ -1131,13 +1131,26 @@ namespace ThreadPilot
                     break;
 
                 case ShortcutActions.ToggleMonitoring:
-                    // Toggle monitoring - implementation can be added later
-                    await this.notificationService.ShowNotificationAsync("Keyboard Shortcut", "Toggle monitoring shortcut activated");
+                    await this.OnMonitoringToggleRequestedAsync(new MonitoringToggleEventArgs(!this.settingsService.Settings.EnableAutomationMonitoring));
                     break;
 
                 case ShortcutActions.PowerPlanHighPerformance:
-                    // Switch to high performance power plan - implementation can be added later
-                    await this.notificationService.ShowNotificationAsync("Keyboard Shortcut", "High Performance power plan shortcut activated");
+                    var powerPlans = this.serviceProvider.GetRequiredService<IPowerPlanService>();
+                    if (await powerPlans.PowerPlanExistsAsync(HighPerformancePlanGuid)
+                        && await powerPlans.SetActivePowerPlanByGuidAsync(HighPerformancePlanGuid, preventDuplicateChanges: false))
+                    {
+                        await this.notificationService.ShowSuccessNotificationAsync(
+                            this.Localize("Notification_HighPerformanceShortcutTitle", "Power plan"),
+                            this.Localize("Notification_HighPerformanceShortcut", "Switched to the High Performance power plan."));
+                    }
+                    else
+                    {
+                        await this.notificationService.ShowNotificationAsync(
+                            this.Localize("Notification_HighPerformanceShortcutTitle", "Power plan"),
+                            this.Localize("Notification_HighPerformanceMissing", "The High Performance power plan is not available on this PC."),
+                            Models.NotificationType.Warning);
+                    }
+
                     break;
 
                 case ShortcutActions.OpenTweaks:
@@ -1150,11 +1163,6 @@ namespace ThreadPilot
 
                 case ShortcutActions.OpenSettings:
                     this.ShowWindowFromTray("Settings");
-                    break;
-
-                case ShortcutActions.RefreshProcessList:
-                    // Refresh process list - implementation can be added later
-                    await this.notificationService.ShowNotificationAsync("Keyboard Shortcut", "Refresh process list shortcut activated");
                     break;
 
                 case ShortcutActions.ExitApplication:
@@ -1526,6 +1534,11 @@ namespace ThreadPilot
                 : AppActivityState.ForegroundOtherTab;
         }
 
+        private const string HighPerformancePlanGuid = "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c";
+
+        [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+        private static extern bool SetProcessWorkingSetSize(nint process, nint minimum, nint maximum);
+
         private void ApplyAppRefreshPolicy(AppActivityState state)
         {
             if (!AppRefreshPolicy.ShouldApplyTransition(this.lastAppliedRefreshState, state))
@@ -1541,6 +1554,12 @@ namespace ThreadPilot
 
             if (isHiddenState)
             {
+                if (state == AppActivityState.TrayHidden)
+                {
+                    // Give the window's pages back to Windows while it sits in the tray; they reload on demand when shown.
+                    SetProcessWorkingSetSize(-1, -1, -1);
+                }
+
                 this.isSystemTrayUpdatesSuspended = true;
                 this.systemTrayUpdateTimer?.Stop();
                 Interlocked.Exchange(ref this.isSystemTrayUpdateInProgress, 0);
