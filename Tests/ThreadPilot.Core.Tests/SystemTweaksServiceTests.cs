@@ -45,6 +45,26 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Theory]
+        [InlineData(2, true, true, null)]
+        [InlineData(1, false, false, null)]
+        [InlineData(1, true, false, "Restart required")]
+        [InlineData(2, false, true, "Restart required")]
+        [InlineData(null, true, true, null)]
+        [InlineData(0, false, false, null)]
+        public void DescribeHags_ShowsThePreferenceAndARestartWhenItDiffersFromWhatRuns(int? preference, bool running, bool expectedEnabled, string? expectedText)
+        {
+            var status = SystemTweaksService.DescribeHags(preference, running);
+
+            Assert.True(status.IsAvailable);
+            Assert.Equal(expectedEnabled, status.IsEnabled);
+            Assert.Equal(expectedText, status.StatusText);
+        }
+
+        [Fact]
+        public void DescribeHags_IsUnavailableWithoutASupportingAdapter() =>
+            Assert.False(SystemTweaksService.DescribeHags(2, running: null).IsAvailable);
+
+        [Theory]
         [InlineData("SwapEffectUpgradeEnable=0;VRROptimizeEnable=0;AutoHDREnable=0;", true, "SwapEffectUpgradeEnable=1;VRROptimizeEnable=0;AutoHDREnable=0;")]
         [InlineData("SwapEffectUpgradeEnable=1;VRROptimizeEnable=0;AutoHDREnable=0;", false, "SwapEffectUpgradeEnable=0;VRROptimizeEnable=0;AutoHDREnable=0;")]
         [InlineData("AutoHDREnable=1;", true, "SwapEffectUpgradeEnable=1;AutoHDREnable=1;")]

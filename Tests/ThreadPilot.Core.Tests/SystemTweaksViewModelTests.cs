@@ -40,6 +40,7 @@ namespace ThreadPilot.Core.Tests
             harness.Tweaks.Setup(service => service.GetHighSchedulingCategoryStatusAsync()).ReturnsAsync(status);
             harness.Tweaks.Setup(service => service.GetMenuShowDelayStatusAsync()).ReturnsAsync(status);
             harness.Tweaks.Setup(service => service.GetWindowedOptimizationsStatusAsync()).ReturnsAsync(status);
+            harness.Tweaks.Setup(service => service.GetHagsStatusAsync()).ReturnsAsync(status);
             harness.Tweaks.Setup(service => service.IsHagsSupported()).Returns(true);
             var viewModel = harness.CreateViewModel();
 
@@ -63,6 +64,24 @@ namespace ThreadPilot.Core.Tests
             harness.Tweaks.Verify(service => service.GetPowerThrottlingStatusAsync(), Times.Once);
             harness.Tweaks.Verify(service => service.GetHighSchedulingCategoryStatusAsync(), Times.Once);
             harness.Tweaks.Verify(service => service.GetMenuShowDelayStatusAsync(), Times.Once);
+            harness.Tweaks.Verify(service => service.GetHagsStatusAsync(), Times.Once);
+        }
+
+        [Fact]
+        public async Task HagsCardShowsRestartRequiredWhenThePreferenceDiffersFromWhatRuns()
+        {
+            var harness = new Harness();
+            harness.Tweaks.Setup(service => service.IsHagsSupported()).Returns(true);
+            harness.Tweaks.Setup(service => service.GetHagsStatusAsync())
+                .ReturnsAsync(SystemTweaksService.DescribeHags(preference: 1, running: true));
+            var viewModel = harness.CreateViewModel();
+
+            await viewModel.RefreshAllTweaksAsync();
+
+            var item = viewModel.TweakItems.Single(tweak => tweak.TweakType == SystemTweak.Hags);
+            Assert.False(item.IsGuidedAction);
+            Assert.False(item.IsEnabled);
+            Assert.Equal("Restart required", item.StatusText);
         }
 
         [Theory]
@@ -94,6 +113,7 @@ namespace ThreadPilot.Core.Tests
         [InlineData(SystemTweak.HighSchedulingCategory, "High Scheduling Category")]
         [InlineData(SystemTweak.MenuShowDelay, "Menu Show Delay")]
         [InlineData(SystemTweak.WindowedOptimizations, "Optimizations for windowed games")]
+        [InlineData(SystemTweak.Hags, "Hardware-accelerated GPU scheduling")]
         public async Task ToggleTweakCommand_CallsExpectedServiceAndLogsSuccess(SystemTweak tweakType, string name)
         {
             var harness = new Harness();
@@ -220,6 +240,11 @@ namespace ThreadPilot.Core.Tests
                         this.Tweaks.Setup(service => service.SetWindowedOptimizationsAsync(true)).ReturnsAsync(setResult);
                         this.Tweaks.Setup(service => service.GetWindowedOptimizationsStatusAsync()).ReturnsAsync(CreateEnabledStatus());
                         break;
+                    case SystemTweak.Hags:
+                        this.Tweaks.Setup(service => service.IsHagsSupported()).Returns(true);
+                        this.Tweaks.Setup(service => service.SetHagsAsync(true)).ReturnsAsync(setResult);
+                        this.Tweaks.Setup(service => service.GetHagsStatusAsync()).ReturnsAsync(CreateEnabledStatus());
+                        break;
                     default:
                         throw new ArgumentOutOfRangeException(nameof(tweakType), tweakType, null);
                 }
@@ -270,6 +295,9 @@ namespace ThreadPilot.Core.Tests
                         break;
                     case SystemTweak.WindowedOptimizations:
                         this.Tweaks.Verify(service => service.SetWindowedOptimizationsAsync(true), Times.Once);
+                        break;
+                    case SystemTweak.Hags:
+                        this.Tweaks.Verify(service => service.SetHagsAsync(true), Times.Once);
                         break;
                     default:
                         throw new ArgumentOutOfRangeException(nameof(tweakType), tweakType, null);

@@ -69,6 +69,10 @@ namespace ThreadPilot.Services
 
         bool IsHagsSupported();
 
+        Task<TweakStatus> GetHagsStatusAsync();
+
+        Task<bool> SetHagsAsync(bool enabled);
+
         Task<bool> OpenSettingsAsync(SystemTweak tweak);
     }
 

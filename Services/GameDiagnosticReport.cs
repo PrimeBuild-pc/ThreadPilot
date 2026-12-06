@@ -93,27 +93,39 @@ internal static class GameDiagnosticReport
 
     // Windows Settings shows the HAGS switch only when an adapter's driver reports support. Every
     // adapter is checked because on hybrid laptops the dGPU drives no display.
-    public static bool IsHagsSupported()
+    public static bool IsHagsSupported() => QueryHags().Supported;
+
+    // Whether HAGS runs now on an adapter that supports it: what the last restart applied, not
+    // the pending HwSchMode preference. Null when no adapter reports support.
+    public static bool? IsHagsRunning()
+    {
+        var (supported, enabled) = QueryHags();
+        return supported ? enabled : null;
+    }
+
+    private static (bool Supported, bool Enabled) QueryHags()
     {
         var adapters = new EnumAdapters2();
-        if (D3DKMTEnumAdapters2(ref adapters) != 0 || adapters.Count == 0) return false;
+        if (D3DKMTEnumAdapters2(ref adapters) != 0 || adapters.Count == 0) return (false, false);
         var infos = new AdapterInfo[adapters.Count];
         var pin = GCHandle.Alloc(infos, GCHandleType.Pinned);
         try
         {
             adapters.Adapters = pin.AddrOfPinnedObject();
-            if (D3DKMTEnumAdapters2(ref adapters) != 0) return false;
+            if (D3DKMTEnumAdapters2(ref adapters) != 0) return (false, false);
         }
         finally { pin.Free(); }
 
-        var supported = false;
+        bool supported = false, enabled = false;
         for (var i = 0; i < adapters.Count; i++)
         {
-            supported |= (QueryHagsCaps(infos[i].Handle) & 1) == 1;
+            var caps = QueryHagsCaps(infos[i].Handle) ?? 0;
+            supported |= (caps & 1) == 1;
+            enabled |= (caps & 3) == 3;
             _ = D3DKMTCloseAdapter(ref infos[i].Handle);
         }
 
-        return supported;
+        return (supported, enabled);
     }
 
     [StructLayout(LayoutKind.Sequential)]

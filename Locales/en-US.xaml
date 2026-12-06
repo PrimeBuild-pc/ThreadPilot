@@ -598,6 +598,7 @@
     <sys:String x:Key="SystemTweak_MemoryIntegrity_Desc">Opens Windows Security. Disabling this protection reduces system security and may require a restart.</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Name">Hardware-accelerated GPU scheduling</sys:String>
     <sys:String x:Key="SystemTweak_Hags_Desc">Opens Windows graphics settings to let you review HAGS.</sys:String>
+    <sys:String x:Key="SystemTweak_Hags_ToggleDesc">Same switch as Windows graphics settings. A restart is required to apply it.</sys:String>
     <sys:String x:Key="SystemTweak_Recording_Name">Background recording</sys:String>
     <sys:String x:Key="SystemTweak_Recording_Desc">Open Windows Captures to change background recording for this user.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Name">Optimizations for windowed games</sys:String>
@@ -653,6 +654,7 @@
     <sys:String x:Key="GameBoost_IntelApo_OpenFailed">Could not open Intel APO</sys:String>
     <sys:String x:Key="GameBoost_Decision_IntelApo">Games listed for Intel APO keep every core: ThreadPilot leaves their CPU Sets and affinity to APO. Other games:</sys:String>
     <sys:String x:Key="SystemTweaks_StatusManagedByWindows">Managed by Windows</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRestartRequired">Restart required</sys:String>
     <sys:String x:Key="SystemTweaks_StatusOpenSettingsFailed">Could not open Windows settings</sys:String>
     <sys:String x:Key="SystemTweaks_StatusSettingsOpenedFormat">Opened settings for {0}</sys:String>
 
