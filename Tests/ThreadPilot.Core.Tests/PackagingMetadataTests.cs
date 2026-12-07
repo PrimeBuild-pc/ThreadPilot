@@ -2,8 +2,8 @@ namespace ThreadPilot.Core.Tests
 {
     public sealed class PackagingMetadataTests
     {
-        private const string ReleaseVersion = "1.9.3";
-        private const string ReleaseAssemblyVersion = "1.9.3.0";
+        private const string ReleaseVersion = "1.9.4";
+        private const string ReleaseAssemblyVersion = "1.9.4.0";
 
         [Fact]
         public void InnoInstaller_UsesStableDisplayNameAndSeparateVersionMetadata()
