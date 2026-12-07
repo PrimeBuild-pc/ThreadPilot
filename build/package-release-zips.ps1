@@ -1,6 +1,6 @@
 param(
     [ValidatePattern('^v?[0-9][0-9A-Za-z.+-]*$')]
-    [string]$Version = "1.9.3",
+    [string]$Version = "1.9.4",
     [string]$PublishDirectory = "artifacts/release/singlefile",
     [string]$OutputDirectory = "artifacts/release/packages"
 )

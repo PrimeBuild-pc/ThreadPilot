@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## v1.9.4 - Hardware-accelerated GPU scheduling switch
+
+- Hardware-accelerated GPU scheduling is a switch that ThreadPilot tracks and restores, with a "Restart required" note (#171). The Store build keeps the link to Windows Settings.
+- Updated test and release workflow dependencies.
+- Installer and portable executable are unsigned. [Full release notes](releases/v1.9.4.md).
 ## v1.9.3 - Direct windowed-games switch and Game Boost fixes
 
 - Optimizations for windowed games is a switch that ThreadPilot tracks and restores (#164). The Store build keeps the link to Windows Settings.
