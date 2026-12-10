@@ -696,6 +696,7 @@
                 () => this.Dispatcher.InvokeAsync(() => this.PerformGracefulShutdownAsync()).Task.Unwrap());
             Services.Cli.ProcessCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IProcessService>());
             Services.Cli.TopologyCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<ICpuTopologyService>(), this.serviceProvider.GetRequiredService<ICoreMaskService>());
+            Services.Cli.RuleCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IPersistentProcessRuleStore>(), this.serviceProvider.GetRequiredService<IProcessPowerPlanAssociationService>());
 
             if (!Services.Cli.ControlPipeServer.EnabledInThisBuild)
             {

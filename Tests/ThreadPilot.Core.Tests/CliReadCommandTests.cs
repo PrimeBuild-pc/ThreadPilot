@@ -132,6 +132,34 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(CliErrorCodes.NotFound, missing.Error!.Code);
         }
 
+        [Fact]
+        public async Task RuleListAndShow_AssocListInMatchOrder()
+        {
+            var rules = new Mock<IPersistentProcessRuleStore>();
+            rules.Setup(r => r.LoadAsync()).ReturnsAsync(new[]
+            {
+                new PersistentProcessRule { Id = "r1", Name = "CP2077", IsEnabled = true, ProcessName = "cyberpunk2077.exe", Priority = ProcessPriorityClass.High },
+            });
+            var associations = new Mock<IProcessPowerPlanAssociationService>();
+            associations.Setup(a => a.GetAssociationsAsync()).ReturnsAsync(new[]
+            {
+                new ProcessPowerPlanAssociation { ExecutableName = "b.exe", Priority = 2, PowerPlanName = "Balanced" },
+                new ProcessPowerPlanAssociation { ExecutableName = "a.exe", Priority = 1, PowerPlanName = "Ultimate" },
+            });
+            var dispatcher = Dispatcher(d => RuleCliCommands.Register(d, rules.Object, associations.Object));
+
+            var list = await OkAsync(dispatcher, "rule.list", "{}");
+            Assert.Equal("High", list[0].GetProperty("priority").GetString());
+            Assert.Equal("cyberpunk2077.exe", list[0].GetProperty("process").GetString());
+
+            var shown = await OkAsync(dispatcher, "rule.show", """{"rule":"cp2077"}""");
+            Assert.Equal("r1", shown.GetProperty("id").GetString());
+            Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(dispatcher, "rule.show", """{"rule":"x"}""")).Error!.Code);
+
+            var assoc = await OkAsync(dispatcher, "assoc.list", "{}");
+            Assert.Equal("a.exe", assoc[0].GetProperty("executable").GetString());
+        }
+
         internal static CliCommandDispatcher Dispatcher(Action<CliCommandDispatcher> register)
         {
             var audit = new Mock<IActivityAuditService>();

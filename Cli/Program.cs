@@ -22,6 +22,8 @@ namespace ThreadPilot.Cli
             root.Subcommands.Add(ProcessCommands.Create());
             root.Subcommands.Add(TopologyCommands.Topology());
             root.Subcommands.Add(TopologyCommands.Mask());
+            root.Subcommands.Add(RuleCommands.Rule());
+            root.Subcommands.Add(RuleCommands.Assoc());
 
             var parsed = root.Parse(args);
             return parsed.Errors.Count > 0 ? ReportUsage(parsed) : parsed.Invoke();
