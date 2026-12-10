@@ -11,20 +11,22 @@ namespace ThreadPilot.Services
     {
         public static bool TrySelectInstaller(UpdateReleaseInfo release, out UpdateAsset asset)
         {
-            var selected = release.Assets
+            var installers = release.Assets
                 .Where(IsInstallerAsset)
-                .OrderByDescending(candidate => candidate.Name.Contains("setup", StringComparison.OrdinalIgnoreCase))
-                .FirstOrDefault();
+                .ToArray();
 
-            asset = selected!;
-            return selected != null;
+            asset = installers.Length == 1 ? installers[0] : null!;
+            return installers.Length == 1;
         }
 
         public static UpdateAsset? SelectChecksumAsset(UpdateReleaseInfo release)
         {
-            return release.Assets.FirstOrDefault(asset =>
+            var checksumAssets = release.Assets.Where(asset =>
                 string.Equals(asset.Name, "SHA256SUMS.txt", StringComparison.OrdinalIgnoreCase) &&
-                IsSafeGitHubAssetUrl(asset.DownloadUrl));
+                IsSafeGitHubAssetUrl(asset.DownloadUrl))
+                .ToArray();
+
+            return checksumAssets.Length == 1 ? checksumAssets[0] : null;
         }
 
         public static bool IsSafeGitHubAssetUrl(Uri uri)

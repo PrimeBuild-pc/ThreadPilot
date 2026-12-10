@@ -1,33 +1,42 @@
 # Release Signing Guide
 
-ThreadPilot releases are currently unsigned. The release workflow integrates SignPath signing. Until SignPath Foundation activates the production certificate, the repository variable `SIGNPATH_SIGNING_POLICY_SLUG` is set to `unsigned`: the workflow skips the signing steps and the release notes say the assets are unsigned. Set the variable to `release-signing` to sign the next release; a missing or unknown value stops the release.
+The repository's release-signing strategy is Authenticode through SignPath, not a detached signature over `SHA256SUMS.txt`. The release workflow signs the application executables and installer, then generates `SHA256SUMS.txt` from the final release package and installer bytes. The checksum manifest itself is not signed; Authenticode authenticates the installer independently of the manifest.
 
-## Intended signing model
+## Current status
 
-- Sign the published executable and installer with Authenticode through SignPath.
-- Use the publisher identity assigned by SignPath Foundation.
-- Submit signing requests only from the protected GitHub release workflow.
-- Keep SignPath project identifiers and organization secrets in GitHub environment secrets.
-- Require an explicit SignPath approval when the selected policy requires it.
+Production releases remain unsigned while SignPath Foundation's production certificate and release policy are not activated. The release workflow uses `SIGNPATH_SIGNING_POLICY_SLUG`; `unsigned` explicitly skips signing, while an unset or unsupported policy fails. A workflow-dispatch dry run can use the separate test-signing policy.
 
-Signing will be inserted between artifact creation and checksum generation. Builds, tests, packaging, GitHub Release creation, and artifact upload remain automated; no private certificate or PFX will be stored in the repository or on a GitHub runner.
+The updater now calls Windows `WinVerifyTrust` with the generic Authenticode policy and revocation checking enabled, then compares the verified signer's exact certificate subject to a build-time publisher value. Certificate extraction is used only to identify the signer after Windows has accepted the image signature and chain. The checksum parser rejects malformed, duplicate, missing, or unsafe installer entries. At or after its build-time version cutoff, the updater rejects missing, invalid, unknown, and unverifiable signatures and fails closed if the expected publisher is missing. Before cutoff, `Unknown` remains allowed for legacy unsigned releases; if a publisher is configured, any present, verifiable signature must match it. On non-Windows platforms, signature verification reports `Unknown`; it is never accepted at/after cutoff.
 
-## Status and rollout
+## Intended release flow
 
-1. Complete the SignPath Foundation application.
-2. Wait for approval and the SignPath organization/project invitation.
-3. Configure the SignPath project and trusted build policy.
-4. Add the identifiers and token supplied by SignPath as protected GitHub secrets.
-5. Integrate signing on a separate change and test it with a prerelease tag.
-6. Verify the Authenticode publisher, timestamp, checksums, and installer before publishing a stable release.
+1. Build the release using the configured signature cutoff and production publisher subject.
+2. Package the release.
+3. Submit application binaries and the installer to SignPath through the protected release workflow.
+4. Verify signed output and exact publisher before building the public portable archive.
+5. Generate `SHA256SUMS.txt` after signing and packaging, from the final installer and portable ZIP bytes.
+6. Upload the installer, portable ZIP, and checksum manifest; validate the uploaded assets before publishing.
 
-Until those steps are complete, release artifacts must be described as unsigned. Do not enable the legacy PFX signing path without a separately acquired certificate and a reviewed secret-storage procedure.
+The workflow keeps signing credentials in GitHub secrets and the signing key in SignPath. It does not store a private certificate or PFX in the repository or runner.
 
-## Verification
+## Maintainer prerequisites for enforcement
+
+Before claiming production signing is operational, maintainers must:
+
+1. Complete SignPath Foundation enrollment and activate the production certificate.
+2. Configure and protect the SignPath project, production policy, and token.
+3. Set the repository variable `UPDATE_EXPECTED_PUBLISHER` to the exact production certificate subject reported by SignPath. Do not use the test certificate subject.
+4. Set `UPDATE_SIGNATURE_REQUIRED_FROM_VERSION` to the exact first release that requires signatures.
+5. Publish a bootstrap update containing this verifier through a trusted distribution path before setting a later release as the mandatory cutoff. Older installed clients do not retroactively gain Authenticode verification.
+6. Validate signing and update verification on Windows before publishing the signed-required release.
+
+The production publisher, cutoff, and production SignPath activation are not confirmed/configured in this repository. The release workflow refuses a production signing policy without both variables and refuses an unsigned publication at or beyond the cutoff. Until the maintainers set the values and activate SignPath, `SIGNPATH_SIGNING_POLICY_SLUG` must be explicitly set to `unsigned` to publish legacy unsigned releases; an unset value fails the workflow. Existing installed releases do not contain this verifier or the new policy, so the first bootstrap upgrade remains dependent on the existing GitHub/TLS trust path; no client-side change can retroactively authenticate those legacy binaries.
+
+## Manual checks
 
 ```powershell
 Get-AuthenticodeSignature .\ThreadPilot.exe
 Get-FileHash .\ThreadPilot.exe -Algorithm SHA256
 ```
 
-See the public [code-signing policy](CODE_SIGNING_POLICY.md) for scope, approvals, and incident handling.
+See the [code-signing policy](CODE_SIGNING_POLICY.md) for scope, approvals, and incident handling.

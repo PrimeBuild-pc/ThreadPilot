@@ -109,7 +109,16 @@ namespace ThreadPilot.Services
 
     public interface IUpdateSignatureVerifier
     {
-        UpdateSignatureStatus Verify(string installerPath);
+        UpdateSignatureStatus Verify(string installerPath, string? expectedPublisher);
+    }
+
+    public interface IUpdateSignaturePolicy
+    {
+        string? ExpectedPublisher { get; }
+
+        bool IsSignatureRequired(SemanticVersion currentVersion, SemanticVersion releaseVersion);
+
+        string GetExpectedPublisher();
     }
 
     public interface IUpdateProcessLauncher

@@ -6,9 +6,7 @@ This document describes the current production packaging and distribution contra
 
 - Windows 11 build machine (or GitHub Actions `windows-latest`)
 - .NET SDK 8.x
-- Optional for signing:
-- Code-signing certificate (`.pfx`) for Authenticode signing
-- Optional strong-name key (`.snk`) if strong naming is required
+- SignPath production access and protected workflow configuration when signing a public release
 
 ## Publish Profiles
 
@@ -73,43 +71,9 @@ Output folder:
 
 ## Code Signing
 
-### Strong name (optional)
+The release workflow submits application executables and the installer to SignPath when `SIGNPATH_SIGNING_POLICY_SLUG` selects a signing policy. The signing key remains with SignPath; do not add PFX files or private signing keys to the repository or runner. The explicit `unsigned` policy skips signing and labels the release accordingly. Production signing is not considered active until the production certificate and policy have been configured and tested.
 
-1. Generate key:
-
-```powershell
-sn -k ThreadPilot.snk
-```
-
-2. Add to project settings:
-
-- `<SignAssembly>true</SignAssembly>`
-- `<AssemblyOriginatorKeyFile>ThreadPilot.snk</AssemblyOriginatorKeyFile>`
-
-### Authenticode (recommended for release)
-
-Sign binaries after publish:
-
-```powershell
-signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /f path\to\cert.pfx /p <password> artifacts\release\singlefile\ThreadPilot.exe
-```
-
-## CI Signing Placeholders
-
-`.github/workflows/release.yml` supports optional signing with these repository secrets:
-
-- `WINDOWS_SIGNING_CERT_BASE64`: base64-encoded `.pfx` certificate
-- `WINDOWS_SIGNING_CERT_PASSWORD`: certificate password
-
-Expose these values to the workflow as environment variables (same names) via repository/environment secrets.
-
-When both secrets are present:
-
-1. The workflow decodes the certificate to the runner temp directory.
-2. `signtool.exe` signs `.exe` artifacts before ZIP packaging.
-3. SHA-256 checksums are generated for signed outputs.
-
-When secrets are missing, the release still builds and publishes unsigned artifacts.
+The workflow generates the public portable archive and `SHA256SUMS.txt` after the signing stage. The manifest contains hashes for the final public installer and portable ZIP, but it is not detached-signed. See the [release signing guide](../RELEASE_SIGNING.md) for the updater's current limitations and the maintainer prerequisites for enforcing the production publisher identity.
 
 ## Classic Installer
 
@@ -126,10 +90,10 @@ iscc Installer/setup.iss
 3. `dotnet test Tests/ThreadPilot.Core.Tests/ThreadPilot.Core.Tests.csproj --configuration Release --collect:"XPlat Code Coverage" --settings "Tests/ThreadPilot.Core.Tests/coverlet.runsettings" --results-directory TestResults`
 4. Publish Single-file and ReadyToRun profiles
 5. Build Inno Setup installer from Single-file output
-6. Generate winget manifests from release metadata
-7. Sign artifacts
-8. Generate SHA-256 checksums
-9. Upload release artifacts
+6. Sign the application executables and installer through SignPath when the release policy requires it
+7. Build the public portable archive from the final signed executable
+8. Generate SHA-256 checksums from the final installer and portable archive
+9. Generate winget manifests and upload release artifacts
 
 ## Release Asset Contract
 
@@ -271,4 +235,4 @@ The release workflow (`.github/workflows/release.yml`) now builds:
 - Portable package (ZIP) as public distribution
 - ReadyToRun build output for internal CI validation only
 - SHA-256 checksum manifest for public assets
-- Optional signing of EXE artifacts when signing secrets are configured
+- SignPath signing of release executables and installer when a signing policy is configured
