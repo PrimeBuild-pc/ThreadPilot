@@ -695,6 +695,7 @@
                 () => this.Dispatcher.InvokeAsync(() => this.ShowWindowFromTray()).Task,
                 () => this.Dispatcher.InvokeAsync(() => this.PerformGracefulShutdownAsync()).Task.Unwrap());
             Services.Cli.ProcessCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IProcessService>());
+            Services.Cli.TopologyCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<ICpuTopologyService>(), this.serviceProvider.GetRequiredService<ICoreMaskService>());
 
             if (!Services.Cli.ControlPipeServer.EnabledInThisBuild)
             {

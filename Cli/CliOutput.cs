@@ -48,6 +48,14 @@ namespace ThreadPilot.Cli
             return CliExitCodes.Ok;
         }
 
+        /// <summary>A command without arguments that sends one read request.</summary>
+        public static Command ReadCommand(string name, string description, string wireCommand)
+        {
+            var command = new Command(name, description);
+            command.SetAction((parsed, ct) => RunAsync(parsed, wireCommand, default, ct));
+            return command;
+        }
+
         /// <summary>Sends a read command (starting the app in the tray if needed) and prints its data: raw with --json, else as tables.</summary>
         public static async Task<int> RunAsync(ParseResult parsed, string command, JsonElement args, CancellationToken cancellationToken)
         {

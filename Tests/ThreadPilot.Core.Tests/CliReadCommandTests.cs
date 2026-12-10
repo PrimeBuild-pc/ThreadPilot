@@ -84,6 +84,54 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal("x", data[0].GetProperty("name").GetString());
         }
 
+        [Fact]
+        public async Task TopologyShow_ListsCoresAndPresets()
+        {
+            var topology = new Mock<ICpuTopologyService>();
+            topology.SetupGet(t => t.CurrentTopology).Returns(new CpuTopologyModel
+            {
+                CpuBrand = "Test CPU",
+                LogicalCores =
+                {
+                    new CpuCoreModel { LogicalCoreId = 1, PhysicalCoreId = 0, CoreType = CpuCoreType.EfficiencyCore },
+                    new CpuCoreModel { LogicalCoreId = 0, PhysicalCoreId = 0, CoreType = CpuCoreType.PerformanceCore },
+                },
+            });
+            topology.Setup(t => t.GetAffinityPresets()).Returns(new[] { new CpuAffinityPreset { Name = "P-cores", AffinityMask = 1 } });
+            var dispatcher = Dispatcher(d => TopologyCliCommands.Register(d, topology.Object, new Mock<ICoreMaskService>().Object));
+
+            var data = await OkAsync(dispatcher, "topology.show", "{}");
+
+            Assert.Equal("Test CPU", data.GetProperty("cpu").GetString());
+            Assert.True(data.GetProperty("hybrid").GetBoolean());
+            Assert.Equal("PerformanceCore", data.GetProperty("cores")[0].GetProperty("type").GetString());
+            Assert.Equal("0x1", data.GetProperty("presets")[0].GetProperty("affinity").GetString());
+        }
+
+        [Fact]
+        public async Task MaskShow_FindsByNameIgnoringCase_AndListsSelectedCores()
+        {
+            var mask = new CoreMask { Name = "Gaming" };
+            foreach (var on in new[] { true, false, true })
+            {
+                mask.BoolMask.Add(on);
+            }
+
+            var masks = new Mock<ICoreMaskService>();
+            masks.SetupGet(m => m.AvailableMasks).Returns(new System.Collections.ObjectModel.ObservableCollection<CoreMask> { mask });
+            var dispatcher = Dispatcher(d => TopologyCliCommands.Register(d, new Mock<ICpuTopologyService>().Object, masks.Object));
+
+            var list = await OkAsync(dispatcher, "mask.list", "{}");
+            Assert.Equal(2, list[0].GetProperty("cores").GetInt32());
+
+            var shown = await OkAsync(dispatcher, "mask.show", """{"mask":"gaming"}""");
+            Assert.Equal(new[] { 0, 2 }, shown.GetProperty("cores").EnumerateArray().Select(c => c.GetInt32()));
+            Assert.Equal("0x5", shown.GetProperty("affinity").GetString());
+
+            var missing = await DispatchAsync(dispatcher, "mask.show", """{"mask":"nope"}""");
+            Assert.Equal(CliErrorCodes.NotFound, missing.Error!.Code);
+        }
+
         internal static CliCommandDispatcher Dispatcher(Action<CliCommandDispatcher> register)
         {
             var audit = new Mock<IActivityAuditService>();
