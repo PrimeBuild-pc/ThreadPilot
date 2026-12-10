@@ -137,7 +137,7 @@ namespace ThreadPilot.Services
 
         public string WindowTitle { get; set; } = string.Empty;
 
-        public double CpuUsage { get; set; }
+        public double? CpuUsage { get; set; }
 
         public long MemoryUsage { get; set; }
 

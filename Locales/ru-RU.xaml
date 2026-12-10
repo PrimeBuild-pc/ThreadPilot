@@ -375,7 +375,7 @@
     <sys:String x:Key="ProcessSummary_SelectedProcessFormat">Выбранный процесс: {0} (PID {1})</sys:String>
     <sys:String x:Key="ProcessSummary_StatusProtected">Текущий статус процесса: защищен или доступ запрещен.</sys:String>
     <sys:String x:Key="ProcessSummary_StatusSelected">Текущий статус процесса: выбрано</sys:String>
-    <sys:String x:Key="ProcessSummary_CpuFormat">CPU: {0:N1}%</sys:String>
+    <sys:String x:Key="ProcessSummary_CpuFormat">CPU: {0}%</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryFormat">Память: {0}</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityFormat">CPU приоритет: {0}</sys:String>
     <sys:String x:Key="ProcessSummary_AffinityLegacyFormat">Привязка: устаревшая маска 0x{0:X}</sys:String>

@@ -28,5 +28,20 @@ namespace ThreadPilot.Core.Tests
             var remaining = Assert.Single(result);
             Assert.Equal("UserApp", remaining.Name);
         }
+
+        [Fact]
+        public void FilterAndSort_KeepsUnavailableCpuVisibleWhenHidingIdle_AndSortsItLast()
+        {
+            var service = new ProcessFilterService();
+            var unavailable = new ProcessModel { Name = "Unavailable" };
+            var idle = new ProcessModel { Name = "Idle", CpuUsage = 0 };
+            var active = new ProcessModel { Name = "Active", CpuUsage = 3 };
+
+            var result = service.FilterAndSort(
+                new[] { unavailable, idle, active },
+                new ProcessFilterCriteria { HideIdleProcesses = true, SortMode = "CpuUsage" });
+
+            Assert.Equal(new[] { "Active", "Unavailable" }, result.Select(process => process.Name));
+        }
     }
 }

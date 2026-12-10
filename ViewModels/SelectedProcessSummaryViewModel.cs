@@ -20,7 +20,7 @@ namespace ThreadPilot.ViewModels
         private int processId;
         private string processName = string.Empty;
         private string executablePath = string.Empty;
-        private double cpuUsage;
+        private double? cpuUsage;
         private long memoryUsage;
         private ProcessPriorityClass cpuPriority;
         private long processorAffinity;
@@ -83,7 +83,7 @@ namespace ThreadPilot.ViewModels
             private set => this.SetProperty(ref this.executablePath, value);
         }
 
-        public double CpuUsage
+        public double? CpuUsage
         {
             get => this.cpuUsage;
             private set => this.SetProperty(ref this.cpuUsage, value);
@@ -240,7 +240,9 @@ namespace ThreadPilot.ViewModels
             this.CurrentProcessStatusText = this.IsProtectedOrAccessDenied
                 ? this.L("ProcessSummary_StatusProtected", "Current process status: protected or access denied")
                 : this.L("ProcessSummary_StatusSelected", "Current process status: selected");
-            this.CpuUsageText = this.L("ProcessSummary_CpuFormat", "CPU: {0:N1}%", this.CpuUsage);
+            this.CpuUsageText = this.CpuUsage.HasValue
+                ? this.L("ProcessSummary_CpuFormat", "CPU: {0}%", ThreadPilot.Converters.CpuUsageDisplayConverter.FormatValue(this.CpuUsage, System.Globalization.CultureInfo.CurrentCulture))
+                : this.L("ProcessSummary_CpuUnavailable", "CPU: unavailable");
             this.MemoryUsageText = this.L("ProcessSummary_MemoryFormat", "Memory: {0}", FormatMemory(this.MemoryUsage));
             this.CpuPriorityText = this.L("ProcessSummary_CpuPriorityFormat", "CPU priority: {0}", this.CpuPriority);
             this.AffinityText = this.L("ProcessSummary_AffinityLegacyFormat", "Affinity: legacy mask 0x{0:X}", this.ProcessorAffinity);
@@ -289,7 +291,7 @@ namespace ThreadPilot.ViewModels
             this.ProcessId = 0;
             this.ProcessName = string.Empty;
             this.ExecutablePath = string.Empty;
-            this.CpuUsage = 0;
+            this.CpuUsage = null;
             this.MemoryUsage = 0;
             this.CpuPriority = default;
             this.ProcessorAffinity = 0;
