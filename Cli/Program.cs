@@ -1,0 +1,33 @@
+namespace ThreadPilot.Cli
+{
+    using System.CommandLine;
+    using System.Text;
+    using ThreadPilot.Cli.Protocol;
+
+    internal static class Program
+    {
+        private static int Main(string[] args)
+        {
+            Console.OutputEncoding = Encoding.UTF8;
+            var root = new RootCommand("ThreadPilot command line: control the running ThreadPilot app.");
+            root.Options.Add(CliOutput.JsonOption);
+
+            var app = new Command("app", "Status and lifetime of the ThreadPilot app.");
+            app.Subcommands.Add(AppCommands.Status());
+            app.Subcommands.Add(AppCommands.Start());
+            app.Subcommands.Add(AppCommands.Stop());
+            app.Subcommands.Add(AppCommands.Show());
+            root.Subcommands.Add(app);
+            root.Subcommands.Add(AppCommands.Status());
+
+            var parsed = root.Parse(args);
+            return parsed.Errors.Count > 0 ? ReportUsage(parsed) : parsed.Invoke();
+        }
+
+        private static int ReportUsage(ParseResult parsed)
+        {
+            parsed.Invoke();
+            return CliExitCodes.Usage;
+        }
+    }
+}

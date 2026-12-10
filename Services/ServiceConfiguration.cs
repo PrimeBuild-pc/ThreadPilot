@@ -154,6 +154,10 @@ namespace ThreadPilot.Services
             // Keyboard shortcut service
             services.AddSingleton<IKeyboardShortcutService, KeyboardShortcutService>();
 
+            // Command line control pipe (tp.exe)
+            services.AddSingleton<Cli.CliCommandDispatcher>();
+            services.AddSingleton<Cli.ControlPipeServer>();
+
             return services;
         }
 
