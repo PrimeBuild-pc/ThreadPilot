@@ -69,6 +69,8 @@ namespace ThreadPilot.Services.Cli
         private static PipeSecurity CreateSecurity()
         {
             var security = new PipeSecurity();
+            // ReadWrite includes CreateNewInstance (= FILE_APPEND_DATA, part of the GENERIC_WRITE clients open with), so a program
+            // of the user could add its own server instance; tp refuses any server that is not elevated (CliPipeClient).
             security.AddAccessRule(new PipeAccessRule(WindowsIdentity.GetCurrent().User!, PipeAccessRights.ReadWrite, AccessControlType.Allow));
             security.AddAccessRule(new PipeAccessRule(new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null), PipeAccessRights.FullControl, AccessControlType.Allow));
             security.AddAccessRule(new PipeAccessRule(new SecurityIdentifier(WellKnownSidType.NetworkSid, null), PipeAccessRights.FullControl, AccessControlType.Deny));

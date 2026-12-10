@@ -81,7 +81,7 @@ namespace ThreadPilot
 
             // Parse command line arguments early so special startup modes can short-circuit normal flow.
             var startupMode = StartupMode.Parse(e.Args);
-            if (startupMode.LaunchedViaTask && ThreadPilot.Cli.Protocol.CliStartMarker.TryConsume())
+            if (startupMode.LaunchedViaTask && ThreadPilot.Cli.Protocol.CliStartMarker.IsFresh())
             {
                 startupMode = startupMode with { StartMinimized = true };
             }

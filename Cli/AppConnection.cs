@@ -85,7 +85,7 @@ namespace ThreadPilot.Cli
         {
             if (!await TryRunLaunchTaskAsync(cancellationToken))
             {
-                CliStartMarker.TryConsume(); // the UAC path passes --start-minimized; a leftover marker must not affect a later start
+                CliStartMarker.Remove(); // the UAC path passes --start-minimized; a leftover marker must not affect a later start
                 var exe = Path.Combine(AppContext.BaseDirectory, "ThreadPilot.exe");
                 if (!File.Exists(exe))
                 {
@@ -106,15 +106,22 @@ namespace ThreadPilot.Cli
                 }
             }
 
-            var deadline = DateTime.UtcNow + StartTimeout;
-            while (DateTime.UtcNow < deadline)
+            try
             {
-                if (await IsRunningAsync(cancellationToken))
+                var deadline = DateTime.UtcNow + StartTimeout;
+                while (DateTime.UtcNow < deadline)
                 {
-                    return CliExitCodes.Ok;
-                }
+                    if (await IsRunningAsync(cancellationToken))
+                    {
+                        return CliExitCodes.Ok;
+                    }
 
-                await Task.Delay(500, cancellationToken);
+                    await Task.Delay(500, cancellationToken);
+                }
+            }
+            finally
+            {
+                CliStartMarker.Remove();
             }
 
             return CliOutput.Fail(parsed, "StartTimeout", "ThreadPilot did not answer within 60 seconds of starting. Is command line control on in Settings?", CliExitCodes.StartFailed);
