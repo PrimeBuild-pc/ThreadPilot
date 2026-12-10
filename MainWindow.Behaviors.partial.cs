@@ -694,6 +694,7 @@
                 this.serviceProvider.GetRequiredService<IElevationService>(),
                 () => this.Dispatcher.InvokeAsync(() => this.ShowWindowFromTray()).Task,
                 () => this.Dispatcher.InvokeAsync(() => this.PerformGracefulShutdownAsync()).Task.Unwrap());
+            Services.Cli.ProcessCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IProcessService>());
 
             if (!Services.Cli.ControlPipeServer.EnabledInThisBuild)
             {

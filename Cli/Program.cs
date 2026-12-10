@@ -19,6 +19,7 @@ namespace ThreadPilot.Cli
             app.Subcommands.Add(AppCommands.Show());
             root.Subcommands.Add(app);
             root.Subcommands.Add(AppCommands.Status());
+            root.Subcommands.Add(ProcessCommands.Create());
 
             var parsed = root.Parse(args);
             return parsed.Errors.Count > 0 ? ReportUsage(parsed) : parsed.Invoke();
