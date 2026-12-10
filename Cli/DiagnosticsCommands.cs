@@ -1,6 +1,8 @@
 namespace ThreadPilot.Cli
 {
     using System.CommandLine;
+    using System.Text.Json;
+    using Spectre.Console;
 
     /// <summary>tp perf snapshot | history, tp log show | path, tp settings get.</summary>
     internal static class DiagnosticsCommands
@@ -27,7 +29,8 @@ namespace ThreadPilot.Cli
                 parsed,
                 "log.show",
                 CliOutput.Args(("count", parsed.GetValue(count)), ("level", parsed.GetValue(level)), ("since", parsed.GetValue(since))),
-                ct));
+                ct,
+                RenderLog));
             group.Subcommands.Add(show);
             group.Subcommands.Add(CliOutput.ReadCommand("path", "Show the log folder and the current log file.", "log.path"));
             return group;
@@ -41,6 +44,22 @@ namespace ThreadPilot.Cli
             get.SetAction((parsed, ct) => CliOutput.RunAsync(parsed, "settings.get", CliOutput.Args(("key", parsed.GetValue(key))), ct));
             group.Subcommands.Add(get);
             return group;
+        }
+
+        /// <summary>One line per entry, local time: a log reads better as lines than as a table.</summary>
+        private static void RenderLog(JsonElement entries)
+        {
+            foreach (var e in entries.EnumerateArray())
+            {
+                var time = e.GetProperty("time").GetDateTime().ToLocalTime();
+                var level = e.GetProperty("level").GetString();
+                var color = level switch { "Critical" or "Error" => "red", "Warning" => "yellow", "Debug" or "Trace" => "grey", _ => "default" };
+                AnsiConsole.MarkupLine($"[grey]{time:yyyy-MM-dd HH:mm:ss}[/] [{color}]{Markup.Escape(level ?? string.Empty),-11}[/] [grey]{Markup.Escape(e.GetProperty("category").GetString() ?? string.Empty)}[/] {Markup.Escape(e.GetProperty("message").GetString() ?? string.Empty)}");
+                if (e.TryGetProperty("exception", out var ex) && ex.ValueKind == JsonValueKind.String)
+                {
+                    AnsiConsole.MarkupLine($"    [red]{Markup.Escape(ex.GetString()!)}[/]");
+                }
+            }
         }
     }
 }

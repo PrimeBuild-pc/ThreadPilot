@@ -14,7 +14,11 @@ namespace ThreadPilot.Core.Tests
 
     public sealed class CliReadCommandTests
     {
-        static CliReadCommandTests() => ProcessCliCommands.CpuSampleDelay = TimeSpan.Zero;
+        static CliReadCommandTests()
+        {
+            ProcessCliCommands.CpuSampleDelay = TimeSpan.Zero;
+            DiagnosticsCliCommands.CounterSampleDelay = TimeSpan.Zero;
+        }
 
         [Fact]
         public async Task ProcessList_FiltersSortsAndLimits()
@@ -220,7 +224,7 @@ namespace ThreadPilot.Core.Tests
         public async Task LogShow_FiltersByLevelAndCount_AndRejectsBadArguments()
         {
             var logs = new Mock<IEnhancedLoggingService>();
-            var now = DateTime.Now;
+            var now = DateTime.UtcNow;
             logs.Setup(l => l.GetRecentLogEntriesAsync(It.IsAny<int>())).ReturnsAsync(new List<LogEntry>
             {
                 new() { Timestamp = now.AddMinutes(-3), Level = Microsoft.Extensions.Logging.LogLevel.Error, Message = "old error" },
@@ -231,7 +235,9 @@ namespace ThreadPilot.Core.Tests
 
             var data = await OkAsync(dispatcher, "log.show", """{"level":"warning","count":1}""");
 
-            Assert.Equal("new warning", Assert.Single(data.EnumerateArray()).GetProperty("message").GetString());
+            var row = Assert.Single(data.EnumerateArray());
+            Assert.Equal("new warning", row.GetProperty("message").GetString());
+            Assert.EndsWith("Z", row.GetProperty("time").GetString());
             Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "log.show", """{"level":"loud"}""")).Error!.Code);
             Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "log.show", """{"since":"2w"}""")).Error!.Code);
         }

@@ -13,7 +13,6 @@ namespace ThreadPilot.Services.Cli
 
     public sealed record TopologyDto(
         string Cpu,
-        string Architecture,
         int LogicalCores,
         int PhysicalCores,
         int Sockets,
@@ -47,7 +46,6 @@ namespace ThreadPilot.Services.Cli
                 var t = topology.CurrentTopology ?? await topology.DetectTopologyAsync().ConfigureAwait(false);
                 return new TopologyDto(
                     t.CpuBrand,
-                    t.CpuArchitecture,
                     t.TotalLogicalCores,
                     t.TotalPhysicalCores,
                     t.TotalSockets,

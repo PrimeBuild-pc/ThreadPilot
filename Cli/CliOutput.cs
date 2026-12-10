@@ -48,6 +48,8 @@ namespace ThreadPilot.Cli
             return CliExitCodes.Ok;
         }
 
+        private const int MaxTableColumns = 8;
+
         /// <summary>A command without arguments that sends one read request.</summary>
         public static Command ReadCommand(string name, string description, string wireCommand)
         {
@@ -57,7 +59,7 @@ namespace ThreadPilot.Cli
         }
 
         /// <summary>Sends a read command (starting the app in the tray if needed) and prints its data: raw with --json, else as tables.</summary>
-        public static async Task<int> RunAsync(ParseResult parsed, string command, JsonElement args, CancellationToken cancellationToken)
+        public static async Task<int> RunAsync(ParseResult parsed, string command, JsonElement args, CancellationToken cancellationToken, Action<JsonElement>? render = null)
         {
             var result = await AppConnection.CallAsync(parsed, command, args, true, cancellationToken);
             if (!result.Ok)
@@ -71,7 +73,7 @@ namespace ThreadPilot.Cli
             }
             else
             {
-                Render(result.Data, null);
+                (render ?? (data => Render(data, null)))(result.Data);
             }
 
             return CliExitCodes.Ok;
@@ -95,6 +97,18 @@ namespace ThreadPilot.Cli
                     break;
                 case JsonValueKind.Array when data[0].ValueKind == JsonValueKind.Object:
                     var columns = data.EnumerateArray().SelectMany(row => row.EnumerateObject().Select(p => p.Name)).Distinct().ToList();
+                    if (columns.Count > MaxTableColumns && title == null)
+                    {
+                        // Top-level detail records (process show) read better one block each; nested lists stay tables.
+                        foreach (var item in data.EnumerateArray())
+                        {
+                            Render(item, null);
+                            AnsiConsole.WriteLine();
+                        }
+
+                        break;
+                    }
+
                     var table = new Table().Border(TableBorder.Simple);
                     foreach (var column in columns)
                     {

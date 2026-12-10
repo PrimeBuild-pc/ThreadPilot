@@ -20,7 +20,6 @@ namespace ThreadPilot.Services.Cli
         double MemoryTotalMb,
         double MemoryPercent,
         int Processes,
-        int Threads,
         TopProcessDto? TopCpu,
         TopProcessDto? TopMemory,
         IReadOnlyList<CoreUsageDto> Cores);
@@ -34,14 +33,20 @@ namespace ThreadPilot.Services.Cli
     /// <summary>The "perf", "log" and "settings" groups, read side.</summary>
     public static class DiagnosticsCliCommands
     {
+        /// <summary>Gets or sets the gap between the two counter reads of perf snapshot (tests set it to zero).</summary>
+        internal static TimeSpan CounterSampleDelay { get; set; } = TimeSpan.FromSeconds(1);
+
         public static void Register(
             CliCommandDispatcher dispatcher,
             IPerformanceMonitoringService performance,
             IEnhancedLoggingService logs,
             IApplicationSettingsService settings)
         {
-            dispatcher.Register("perf.snapshot", CliAccess.Read, async (_, _) =>
+            dispatcher.Register("perf.snapshot", CliAccess.Read, async (_, ct) =>
             {
+                // CPU counters give a rate between two reads: a cheap first read, then the real one a second later.
+                await performance.GetSystemMetricsAsync(lightweight: true).ConfigureAwait(false);
+                await Task.Delay(CounterSampleDelay, ct).ConfigureAwait(false);
                 var m = await performance.GetSystemMetricsAsync().ConfigureAwait(false);
                 return new PerfSnapshotDto(
                     m.Timestamp,
@@ -50,7 +55,6 @@ namespace ThreadPilot.Services.Cli
                     Mb(m.TotalMemory),
                     Math.Round(m.MemoryUsagePercentage, 1),
                     m.ActiveProcessCount,
-                    m.ThreadCount,
                     Top(m.TopCpuProcess),
                     Top(m.TopMemoryProcess),
                     m.CpuCoreUsages.Select(c => new CoreUsageDto(c.CoreId, c.CoreType, Math.Round(c.Usage, 1))).ToList());
@@ -76,7 +80,7 @@ namespace ThreadPilot.Services.Cli
                     throw new ArgumentException("'level' must be trace, debug, information, warning, error or critical.");
                 }
 
-                var now = DateTime.Now;
+                var now = DateTime.UtcNow; // the log stores UTC times
                 var entries = sinceMinutes is int minutes
                     ? await logs.GetLogEntriesAsync(now.AddMinutes(-minutes), now).ConfigureAwait(false)
                     : await logs.GetRecentLogEntriesAsync(levelText == null ? count : 10_000).ConfigureAwait(false);
@@ -84,7 +88,7 @@ namespace ThreadPilot.Services.Cli
                     .Where(e => e.Level >= minimum)
                     .OrderBy(e => e.Timestamp)
                     .TakeLast(count)
-                    .Select(e => new LogRowDto(e.Timestamp, e.Level.ToString(), e.Category, e.Message, e.Exception))
+                    .Select(e => new LogRowDto(DateTime.SpecifyKind(e.Timestamp, DateTimeKind.Utc), e.Level.ToString(), e.Category, e.Message, e.Exception))
                     .ToList();
             });
 
