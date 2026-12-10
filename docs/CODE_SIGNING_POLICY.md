@@ -2,7 +2,7 @@
 
 Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 
-Published ThreadPilot releases are currently unsigned. The GitHub Actions integration has been tested separately with a self-signed certificate. Production signing will start after SignPath Foundation activates the production certificate and the signing workflow is enabled.
+Published ThreadPilot releases remain unsigned while production certificate activation is pending. The release workflow has a SignPath integration and separately supports test signing, but those facts do not establish that the production certificate is active.
 
 ## Scope
 
@@ -14,7 +14,8 @@ Once enabled, production signing will cover the ThreadPilot Windows executable a
 - The commit must pass the repository's required build, test, analyzer, and packaging checks.
 - Signing requests must be created by the GitHub release workflow through the approved SignPath integration.
 - A maintainer manually approves each production signing request.
-- For signed releases, SHA-256 checksums will be generated after signing and published with the release.
+- For signed releases, the installer and application executables are signed through SignPath before the public portable ZIP and SHA-256 checksum manifest are generated.
+- The checksum manifest is not detached-signed. The intended authenticity check for signed releases is verification of the signed executable, alongside its SHA-256 checksum.
 
 ## Team roles and approval
 
@@ -40,7 +41,9 @@ See the [ThreadPilot privacy policy](PRIVACY.md) for what is stored locally and 
 
 ## Verification and transparency
 
-Release notes identify whether artifacts are signed. Users can inspect the Authenticode signature with `Get-AuthenticodeSignature` and compare the published SHA-256 checksums. The source revision used for a release is represented by its public Git tag.
+Release notes identify whether artifacts are signed. Users can inspect an artifact's Authenticode status with `Get-AuthenticodeSignature` and compare the published SHA-256 checksums. The source revision used for a release is represented by its public Git tag.
+
+The updater's Windows verifier uses `WinVerifyTrust` to validate the PE Authenticode image signature and Windows trust chain, including revocation checks, before extracting the signer subject for comparison. When `UPDATE_EXPECTED_PUBLISHER` is configured, missing, invalid, unknown, unverifiable, or mismatched signatures stop installation. When it is unset or empty, the updater preserves legacy behavior: invalid signatures are rejected, while unsigned or unverifiable files may be accepted. The expected publisher is supplied at build time and is not inferred from release metadata. Until the production publisher and SignPath activation are configured, publisher enforcement is not active.
 
 ## Revocation and incidents
 

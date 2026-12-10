@@ -4,6 +4,7 @@
 namespace ThreadPilot.Services
 {
     using System;
+    using System.Collections.Generic;
     using System.Globalization;
     using System.IO;
     using System.Linq;
@@ -14,43 +15,93 @@ namespace ThreadPilot.Services
         public static bool TryFindExpectedHash(string checksumsText, string fileName, out string expectedHash)
         {
             expectedHash = string.Empty;
-            foreach (var rawLine in checksumsText.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries))
+            if (string.IsNullOrWhiteSpace(checksumsText) || string.IsNullOrWhiteSpace(fileName))
             {
-                var line = rawLine.Trim();
-                if (line.Length == 0 || line.StartsWith('#'))
+                return false;
+            }
+
+            var seenNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var matchingEntries = 0;
+            foreach (var rawLine in checksumsText.Split('\n'))
+            {
+                var line = rawLine.TrimEnd('\r');
+                if (line.Length > 0 && line[0] == '\uFEFF')
+                {
+                    line = line[1..];
+                }
+
+                if (string.IsNullOrWhiteSpace(line) || line.TrimStart().StartsWith('#'))
                 {
                     continue;
                 }
 
-                if (line.StartsWith("SHA256(", StringComparison.OrdinalIgnoreCase))
+                if (!TryParseEntry(line, out var listedName, out var hash) ||
+                    !seenNames.Add(listedName))
                 {
-                    var close = line.IndexOf(')');
-                    var equals = line.IndexOf('=', StringComparison.Ordinal);
-                    if (close > 7 && equals > close)
-                    {
-                        var listedName = line[7..close];
-                        var hash = line[(equals + 1)..].Trim();
-                        if (IsHash(hash) && string.Equals(listedName, fileName, StringComparison.OrdinalIgnoreCase))
-                        {
-                            expectedHash = hash.ToUpperInvariant();
-                            return true;
-                        }
-                    }
+                    expectedHash = string.Empty;
+                    return false;
                 }
 
-                var parts = line.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-                if (parts.Length >= 2 && IsHash(parts[0]))
+                if (string.Equals(listedName, fileName, StringComparison.OrdinalIgnoreCase))
                 {
-                    var listedName = parts[^1].TrimStart('*');
-                    if (string.Equals(listedName, fileName, StringComparison.OrdinalIgnoreCase))
-                    {
-                        expectedHash = parts[0].ToUpperInvariant();
-                        return true;
-                    }
+                    expectedHash = hash;
+                    matchingEntries++;
                 }
             }
 
-            return false;
+            if (matchingEntries != 1)
+            {
+                expectedHash = string.Empty;
+                return false;
+            }
+
+            return true;
+        }
+
+        private static bool TryParseEntry(string line, out string fileName, out string hash)
+        {
+            fileName = string.Empty;
+            hash = string.Empty;
+
+            if (line.StartsWith("SHA256(", StringComparison.OrdinalIgnoreCase))
+            {
+                var close = line.IndexOf(')', 7);
+                if (close <= 7 || close + 1 >= line.Length || line[close + 1] != '=')
+                {
+                    return false;
+                }
+
+                fileName = line[7..close];
+                hash = line[(close + 2)..];
+            }
+            else
+            {
+                if (line.Length < 66 || !IsHash(line[..64]) || !char.IsWhiteSpace(line[64]))
+                {
+                    return false;
+                }
+
+                var remainder = line[64..].TrimStart(' ', '\t');
+                if (remainder.StartsWith('*'))
+                {
+                    remainder = remainder[1..];
+                }
+
+                fileName = remainder.TrimEnd(' ', '\t');
+                hash = line[..64];
+            }
+
+            if (!IsHash(hash) ||
+                string.IsNullOrWhiteSpace(fileName) ||
+                fileName.Contains('/') ||
+                fileName.Contains('\\') ||
+                !string.Equals(Path.GetFileName(fileName), fileName, StringComparison.Ordinal))
+            {
+                return false;
+            }
+
+            hash = hash.ToUpperInvariant();
+            return true;
         }
 
         public static string ComputeSha256(string filePath)

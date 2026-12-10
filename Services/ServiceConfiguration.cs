@@ -53,6 +53,8 @@ namespace ThreadPilot.Services
             services.AddSingleton(TimeProvider.System);
             services.AddSingleton<IUpdateDownloadClient, HttpUpdateDownloadClient>();
             services.AddSingleton<IUpdateTempDirectoryProvider, UpdateTempDirectoryProvider>();
+            services.AddSingleton<IUpdateSignaturePolicy, UpdateSignaturePolicy>();
+            services.AddSingleton<IAuthenticodeTrustProvider, WindowsAuthenticodeTrustProvider>();
             services.AddSingleton<IUpdateSignatureVerifier, AuthenticodeSignatureVerifier>();
             services.AddSingleton<IUpdateDownloadService, UpdateDownloadService>();
             services.AddSingleton<IUpdateProcessLauncher, ShellUpdateProcessLauncher>();

@@ -119,6 +119,13 @@ namespace ThreadPilot.Services
                     "Updates for this installation are managed by Microsoft Store.");
             }
 
+            if (release.Version <= this.versionProvider.CurrentVersion)
+            {
+                return new UpdateInstallResult(
+                    UpdateInstallStatus.Failed,
+                    "Refusing to install an update that is not newer than the installed version.");
+            }
+
             if (!await this.installGate.WaitAsync(0, cancellationToken).ConfigureAwait(false))
             {
                 return new UpdateInstallResult(UpdateInstallStatus.Failed, "Another update is already in progress.");
@@ -131,6 +138,15 @@ namespace ThreadPilot.Services
                 await this.installerService.LaunchInstallerElevatedAsync(download.InstallerPath, cancellationToken).ConfigureAwait(false);
                 this.shutdownService.RequestShutdownForUpdate();
                 return new UpdateInstallResult(UpdateInstallStatus.Started, "Update installer started.");
+            }
+            catch (OperationCanceledException)
+            {
+                if (download != null)
+                {
+                    this.TryCleanup(download.TempDirectory);
+                }
+
+                throw;
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {

@@ -34,6 +34,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <AssemblyMetadata Include="UpdateExpectedPublisher" Value="$(UPDATE_EXPECTED_PUBLISHER)" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.23" />
     <PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.23" />
