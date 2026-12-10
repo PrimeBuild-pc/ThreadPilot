@@ -463,6 +463,8 @@
                 }
             }
 
+            this.InitializeCliControl();
+
             this.LogDebug("About to initialize notifications...");
             this.InitializeNotifications();
             this.LogDebug("Notifications initialized successfully");
@@ -681,6 +683,31 @@
             {
                 this.LogDebug($"Failed to initialize basic system tray: {ex.Message}");
                 throw;
+            }
+        }
+
+        private void InitializeCliControl()
+        {
+            var dispatcher = this.serviceProvider.GetRequiredService<Services.Cli.CliCommandDispatcher>();
+            Services.Cli.AppCliCommands.Register(
+                dispatcher,
+                this.serviceProvider.GetRequiredService<IElevationService>(),
+                () => this.Dispatcher.InvokeAsync(() => this.ShowWindowFromTray()).Task,
+                () => this.Dispatcher.InvokeAsync(() => this.PerformGracefulShutdownAsync()).Task.Unwrap());
+
+            if (!Services.Cli.ControlPipeServer.EnabledInThisBuild)
+            {
+                return;
+            }
+
+            try
+            {
+                this.serviceProvider.GetRequiredService<Services.Cli.ControlPipeServer>().Start();
+            }
+            catch (Exception ex)
+            {
+                // Another process holds the pipe name: the CLI stays off rather than talking through someone else's pipe.
+                this.LogDebug($"Command line control pipe not started: {ex.Message}");
             }
         }
 

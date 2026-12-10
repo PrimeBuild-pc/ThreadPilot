@@ -57,6 +57,9 @@
 
   <ItemGroup>
     <Compile Remove="Tests\ThreadPilot.Core.Tests\**\*.cs" />
+    <!-- tp.exe is its own project (Cli\ThreadPilot.Cli.csproj); only Shared\Cli is compiled into both. -->
+    <Compile Remove="Cli\**" />
+    <None Remove="Cli\**" />
     <EmbeddedResource Remove="Tests\ThreadPilot.Core.Tests\**\*.*" />
     <None Remove="Tests\ThreadPilot.Core.Tests\**\*.*" />
     <!-- The old in-app test harness runs only in Debug with the test switch; keep it out of the shipped exe. -->
