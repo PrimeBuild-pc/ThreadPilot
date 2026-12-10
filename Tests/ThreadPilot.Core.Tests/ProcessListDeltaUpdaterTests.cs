@@ -140,6 +140,39 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public void ApplyDelta_WhenPidIsReused_ReplacesThePreviousProcessInstance()
+        {
+            var previousStart = new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc);
+            var existing = new ProcessModel { ProcessId = 42, Name = "Game", StartTimeUtc = previousStart, CpuUsage = 25 };
+            var processes = new ObservableCollection<ProcessModel> { existing };
+            var replacement = new ProcessModel
+            {
+                ProcessId = 42,
+                Name = "Game",
+                StartTimeUtc = previousStart.AddMinutes(1),
+            };
+
+            var result = ProcessListDeltaUpdater.ApplyDelta(processes, new[] { replacement }, 42);
+
+            Assert.Same(replacement, processes[0]);
+            Assert.Same(replacement, result.SelectedProcess);
+            Assert.Null(processes[0].CpuUsage);
+        }
+
+        [Fact]
+        public void ApplyDelta_WhenCpuMeasurementIsUnavailable_ClearsPreviousUsage()
+        {
+            var existing = new ProcessModel { ProcessId = 42, Name = "Game", CpuUsage = 15 };
+            var processes = new ObservableCollection<ProcessModel> { existing };
+            var incoming = new ProcessModel { ProcessId = 42, Name = "Game" };
+
+            ProcessListDeltaUpdater.ApplyDelta(processes, new[] { incoming }, 42);
+
+            Assert.Same(existing, processes[0]);
+            Assert.Null(existing.CpuUsage);
+        }
+
+        [Fact]
         public void ApplyDelta_PreservesSelectionDuringAddRemoveChurn()
         {
             var selected = new ProcessModel { ProcessId = 20, Name = "Selected" };

@@ -590,7 +590,9 @@ namespace ThreadPilot.ViewModels
                 this.SelectedProcessExecutable = string.IsNullOrWhiteSpace(this.SelectedHotspotProcess.ExecutablePath)
                     ? executableName
                     : this.SelectedHotspotProcess.ExecutablePath;
-                this.SelectedProcessCpuText = $"{this.SelectedHotspotProcess.CpuUsage:F1}% CPU";
+                this.SelectedProcessCpuText = this.SelectedHotspotProcess.CpuUsage.HasValue
+                    ? $"{ThreadPilot.Converters.CpuUsageDisplayConverter.FormatValue(this.SelectedHotspotProcess.CpuUsage, System.Globalization.CultureInfo.CurrentCulture)}% CPU"
+                    : "n/a CPU";
                 this.SelectedProcessMemoryText = FormatBytes(this.SelectedHotspotProcess.MemoryUsage);
 
                 if (association == null)
@@ -641,7 +643,7 @@ namespace ThreadPilot.ViewModels
                     var merged = topCpu
                         .Concat(topMemory)
                         .GroupBy(p => p.ProcessId)
-                        .Select(g => g.OrderByDescending(x => x.CpuUsage).First())
+                        .Select(g => g.OrderByDescending(x => x.CpuUsage ?? double.NegativeInfinity).First())
                         .ToList();
 
                     var associations = await this.associationService.GetAssociationsAsync();
@@ -664,14 +666,14 @@ namespace ThreadPilot.ViewModels
 
                     if (this.ShowOnlyActionableHotspots)
                     {
-                        filtered = filtered.Where(p => p.CpuUsage >= 1.0 || p.MemoryUsage >= (200L * 1024 * 1024));
+                        filtered = filtered.Where(p => p.CpuUsage is >= 1.0 || p.MemoryUsage >= (200L * 1024 * 1024));
                     }
 
                     filtered = this.SortMode switch
                     {
                         "Memory" => filtered.OrderByDescending(p => p.MemoryUsage),
                         "Name" => filtered.OrderBy(p => p.ProcessName),
-                        _ => filtered.OrderByDescending(p => p.CpuUsage),
+                        _ => filtered.OrderByDescending(p => p.CpuUsage ?? double.NegativeInfinity),
                     };
 
                     var snapshot = filtered.Take(50).ToList();

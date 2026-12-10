@@ -36,10 +36,21 @@ namespace ThreadPilot.Services
 
                 if (currentByPid.TryGetValue(incoming.ProcessId, out var existing))
                 {
-                    CopyProcessState(incoming, existing);
-                    if (selectedProcessId == incoming.ProcessId)
+                    if (existing.IsSameInstance(incoming))
                     {
-                        selectedProcess = existing;
+                        CopyProcessState(incoming, existing);
+                        if (selectedProcessId == incoming.ProcessId)
+                        {
+                            selectedProcess = existing;
+                        }
+                    }
+                    else
+                    {
+                        target[target.IndexOf(existing)] = incoming;
+                        if (selectedProcessId == incoming.ProcessId)
+                        {
+                            selectedProcess = incoming;
+                        }
                     }
 
                     continue;
@@ -120,6 +131,7 @@ namespace ThreadPilot.Services
             target.Name = source.Name;
             target.ExecutablePath = source.ExecutablePath;
             target.CpuUsage = source.CpuUsage;
+            target.StartTimeUtc = source.StartTimeUtc;
             target.MemoryUsage = source.MemoryUsage;
             target.Priority = source.Priority;
             target.ProcessorAffinity = source.ProcessorAffinity;
