@@ -78,21 +78,12 @@ jobs:
           TEST_SIGNING: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run_publish == 'true' }}
           RELEASE_POLICY: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
           SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
-          UPDATE_SIGNATURE_REQUIRED_FROM_VERSION: ${{ vars.UPDATE_SIGNATURE_REQUIRED_FROM_VERSION }}
           UPDATE_EXPECTED_PUBLISHER: ${{ vars.UPDATE_EXPECTED_PUBLISHER }}
-          VERSION: ${{ steps.version.outputs.version }}
         run: |
           $policy = $env:RELEASE_POLICY
           if ($env:TEST_SIGNING -ne 'true' -and $policy -ceq 'unsigned') {
-            if (-not [string]::IsNullOrWhiteSpace($env:UPDATE_SIGNATURE_REQUIRED_FROM_VERSION)) {
-              if ($env:UPDATE_SIGNATURE_REQUIRED_FROM_VERSION -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$') {
-                throw "UPDATE_SIGNATURE_REQUIRED_FROM_VERSION must be a valid semantic version."
-              }
-              $releaseVersion = [version]($env:VERSION -split '-')[0]
-              $requiredFromVersion = [version]($env:UPDATE_SIGNATURE_REQUIRED_FROM_VERSION -split '-')[0]
-              if ($releaseVersion -ge $requiredFromVersion) {
-                throw "This release is at or beyond the signed-release cutoff but SIGNPATH_SIGNING_POLICY_SLUG is unsigned."
-              }
+            if (-not [string]::IsNullOrWhiteSpace($env:UPDATE_EXPECTED_PUBLISHER)) {
+              throw "Cannot publish an unsigned release while UPDATE_EXPECTED_PUBLISHER is configured."
             }
             # Explicit opt-in until SignPath issues the certificate; a missing variable still fails.
             'policy=unsigned' >> $env:GITHUB_OUTPUT
@@ -110,9 +101,6 @@ jobs:
           }
 
           if ($policy -ne 'test-signing') {
-            if ($env:UPDATE_SIGNATURE_REQUIRED_FROM_VERSION -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$') {
-              throw "UPDATE_SIGNATURE_REQUIRED_FROM_VERSION must be configured to the first signed-required release."
-            }
             if ([string]::IsNullOrWhiteSpace($env:UPDATE_EXPECTED_PUBLISHER)) {
               throw "UPDATE_EXPECTED_PUBLISHER must be configured to the exact production Authenticode certificate subject."
             }
@@ -132,16 +120,14 @@ jobs:
       - name: Publish self-contained single-file
         env:
           VERSION: ${{ steps.version.outputs.version }}
-          UPDATE_SIGNATURE_REQUIRED_FROM_VERSION: ${{ vars.UPDATE_SIGNATURE_REQUIRED_FROM_VERSION }}
           UPDATE_EXPECTED_PUBLISHER: ${{ vars.UPDATE_EXPECTED_PUBLISHER }}
-        run: dotnet publish "ThreadPilot.csproj" --configuration Release -p:PublishProfile=WinX64-SingleFile "-p:InformationalVersion=$env:VERSION" "-p:UpdateSignatureRequiredFromVersion=$env:UPDATE_SIGNATURE_REQUIRED_FROM_VERSION" "-p:UpdateExpectedPublisher=$env:UPDATE_EXPECTED_PUBLISHER" -p:IncludeSourceRevisionInInformationalVersion=false
+        run: dotnet publish "ThreadPilot.csproj" --configuration Release -p:PublishProfile=WinX64-SingleFile "-p:InformationalVersion=$env:VERSION" -p:IncludeSourceRevisionInInformationalVersion=false
 
       - name: Publish ReadyToRun
         env:
           VERSION: ${{ steps.version.outputs.version }}
-          UPDATE_SIGNATURE_REQUIRED_FROM_VERSION: ${{ vars.UPDATE_SIGNATURE_REQUIRED_FROM_VERSION }}
           UPDATE_EXPECTED_PUBLISHER: ${{ vars.UPDATE_EXPECTED_PUBLISHER }}
-        run: dotnet publish "ThreadPilot.csproj" --configuration Release -p:PublishProfile=WinX64-ReadyToRun "-p:InformationalVersion=$env:VERSION" "-p:UpdateSignatureRequiredFromVersion=$env:UPDATE_SIGNATURE_REQUIRED_FROM_VERSION" "-p:UpdateExpectedPublisher=$env:UPDATE_EXPECTED_PUBLISHER" -p:IncludeSourceRevisionInInformationalVersion=false
+        run: dotnet publish "ThreadPilot.csproj" --configuration Release -p:PublishProfile=WinX64-ReadyToRun "-p:InformationalVersion=$env:VERSION" -p:IncludeSourceRevisionInInformationalVersion=false
 
       - name: Package application binaries for signing
         if: steps.signing.outputs.policy != 'unsigned'

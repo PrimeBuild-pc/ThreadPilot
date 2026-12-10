@@ -157,10 +157,11 @@ namespace ThreadPilot.Core.Tests
             var result = await service.DownloadInstallerAsync(CreateReleaseWithInstallerAndChecksum());
 
             Assert.True(File.Exists(result.InstallerPath));
+            Assert.Equal(UpdateSignatureStatus.Unknown, result.SignatureStatus);
         }
 
         [Fact]
-        public async Task DownloadInstallerAsync_RejectsUnknownSignatureWhenReleaseRequiresSigning()
+        public async Task DownloadInstallerAsync_RejectsUnknownSignatureWhenPublisherIsConfigured()
         {
             using var tempRoot = new TempDirectory();
             var installerBytes = Encoding.UTF8.GetBytes("installer-content");
@@ -170,7 +171,7 @@ namespace ThreadPilot.Core.Tests
             var service = CreateDownloadService(
                 tempRoot.Path,
                 client,
-                new UpdateSignaturePolicy("1.4.0", "CN=ThreadPilot"),
+                new UpdateSignaturePolicy("CN=ThreadPilot"),
                 UpdateSignatureStatus.Unknown);
 
             await Assert.ThrowsAsync<InvalidOperationException>(
@@ -199,23 +200,72 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
-        public async Task DownloadInstallerAsync_FailsClosedWhenRequiredPublisherIsNotConfigured()
+        public async Task DownloadInstallerAsync_RejectsInvalidSignatureWhenPublisherIsConfigured()
         {
             using var tempRoot = new TempDirectory();
-            var client = new FakeUpdateDownloadClient(Encoding.UTF8.GetBytes("installer-content"), null);
+            var installerBytes = Encoding.UTF8.GetBytes("installer-content");
+            var client = new FakeUpdateDownloadClient(
+                installerBytes,
+                $"{ComputeSha256(installerBytes)}  ThreadPilot_v1.4.0_Setup.exe");
             var service = CreateDownloadService(
                 tempRoot.Path,
                 client,
-                new UpdateSignaturePolicy("1.4.0", null));
+                new UpdateSignaturePolicy("CN=ThreadPilot"),
+                UpdateSignatureStatus.Invalid);
 
             await Assert.ThrowsAsync<InvalidOperationException>(
                 () => service.DownloadInstallerAsync(CreateReleaseWithInstallerAndChecksum()));
 
-            Assert.Empty(Directory.GetFileSystemEntries(tempRoot.Path));
+            Assert.Empty(Directory.GetDirectories(tempRoot.Path));
         }
 
         [Fact]
-        public async Task DownloadInstallerAsync_AllowsValidExpectedPublisherForRequiredRelease()
+        public async Task DownloadInstallerAsync_RejectsMismatchedPublisherWhenConfigured()
+        {
+            using var tempRoot = new TempDirectory();
+            var installerBytes = Encoding.UTF8.GetBytes("installer-content");
+            var client = new FakeUpdateDownloadClient(
+                installerBytes,
+                $"{ComputeSha256(installerBytes)}  ThreadPilot_v1.4.0_Setup.exe");
+            var signature = new Mock<IUpdateSignatureVerifier>();
+            signature.Setup(verifier => verifier.Verify(It.IsAny<string>(), "CN=SignPath Foundation, O=SignPath Foundation"))
+                .Returns(UpdateSignatureStatus.Invalid);
+            var service = CreateDownloadService(
+                tempRoot.Path,
+                client,
+                new UpdateSignaturePolicy("CN=SignPath Foundation, O=SignPath Foundation"),
+                signature.Object);
+
+            await Assert.ThrowsAsync<InvalidOperationException>(
+                () => service.DownloadInstallerAsync(CreateReleaseWithInstallerAndChecksum()));
+
+            signature.Verify(
+                verifier => verifier.Verify(It.IsAny<string>(), "CN=SignPath Foundation, O=SignPath Foundation"),
+                Times.Once);
+            Assert.Empty(Directory.GetDirectories(tempRoot.Path));
+        }
+
+        [Fact]
+        public async Task DownloadInstallerAsync_AllowsUnknownSignatureWhenPublisherIsNotConfigured()
+        {
+            using var tempRoot = new TempDirectory();
+            var installerBytes = Encoding.UTF8.GetBytes("installer-content");
+            var client = new FakeUpdateDownloadClient(
+                installerBytes,
+                $"{ComputeSha256(installerBytes)}  ThreadPilot_v1.4.0_Setup.exe");
+            var signature = new Mock<IUpdateSignatureVerifier>();
+            signature.Setup(verifier => verifier.Verify(It.IsAny<string>(), null))
+                .Returns(UpdateSignatureStatus.Unknown);
+            var service = CreateDownloadService(tempRoot.Path, client, signaturePolicy: null, signature: signature.Object);
+
+            var result = await service.DownloadInstallerAsync(CreateReleaseWithInstallerAndChecksum());
+
+            Assert.Equal(UpdateSignatureStatus.Unknown, result.SignatureStatus);
+            signature.Verify(verifier => verifier.Verify(It.IsAny<string>(), null), Times.Once);
+        }
+
+        [Fact]
+        public async Task DownloadInstallerAsync_AllowsValidConfiguredPublisherSignature()
         {
             using var tempRoot = new TempDirectory();
             var installerBytes = Encoding.UTF8.GetBytes("installer-content");
@@ -228,7 +278,7 @@ namespace ThreadPilot.Core.Tests
             var service = CreateDownloadService(
                 tempRoot.Path,
                 client,
-                new UpdateSignaturePolicy("1.4.0", "CN=ThreadPilot"),
+                new UpdateSignaturePolicy("CN=ThreadPilot"),
                 signature.Object);
 
             var result = await service.DownloadInstallerAsync(CreateReleaseWithInstallerAndChecksum());
@@ -506,13 +556,12 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
-        public void ReleaseWorkflow_RequiresProductionCutoffAndPublisherWhenSigningIsEnabled()
+        public void ReleaseWorkflow_RequiresPublisherForProductionSigningAndRejectsUnsignedWhenConfigured()
         {
             var workflow = File.ReadAllText(Path.Combine(GetRepositoryRoot(), ".github", "workflows", "release.yml"));
 
-            Assert.Contains("UPDATE_SIGNATURE_REQUIRED_FROM_VERSION must be configured", workflow, StringComparison.Ordinal);
             Assert.Contains("UPDATE_EXPECTED_PUBLISHER must be configured", workflow, StringComparison.Ordinal);
-            Assert.Contains("at or beyond the signed-release cutoff", workflow, StringComparison.Ordinal);
+            Assert.Contains("Cannot publish an unsigned release while UPDATE_EXPECTED_PUBLISHER is configured.", workflow, StringComparison.Ordinal);
         }
 
         private static UpdateDownloadService CreateDownloadService(
@@ -537,7 +586,7 @@ namespace ThreadPilot.Core.Tests
                 new UpdateTempDirectoryProvider(tempRoot),
                 CreateVersionProvider(),
                 signature,
-                signaturePolicy ?? new UpdateSignaturePolicy(null, null),
+                signaturePolicy ?? new UpdateSignaturePolicy(null),
                 NullLogger<UpdateDownloadService>.Instance);
         }
 

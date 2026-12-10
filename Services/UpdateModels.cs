@@ -115,10 +115,6 @@ namespace ThreadPilot.Services
     public interface IUpdateSignaturePolicy
     {
         string? ExpectedPublisher { get; }
-
-        bool IsSignatureRequired(SemanticVersion currentVersion, SemanticVersion releaseVersion);
-
-        string GetExpectedPublisher();
     }
 
     public interface IUpdateProcessLauncher

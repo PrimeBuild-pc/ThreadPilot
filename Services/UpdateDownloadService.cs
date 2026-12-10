@@ -49,12 +49,7 @@ namespace ThreadPilot.Services
             // The installer runs elevated and silent: never without a checksum to check it against.
             var checksumAsset = UpdateAssetSelector.SelectChecksumAsset(release)
                 ?? throw new InvalidOperationException("Release has no SHA256SUMS.txt, so the installer cannot be verified.");
-            var signatureRequired = this.signaturePolicy.IsSignatureRequired(
-                this.versionProvider.CurrentVersion,
-                release.Version);
-            var expectedPublisher = signatureRequired
-                ? this.signaturePolicy.GetExpectedPublisher()
-                : this.signaturePolicy.ExpectedPublisher;
+            var expectedPublisher = this.signaturePolicy.ExpectedPublisher;
 
             var tempDirectory = this.tempDirectoryProvider.CreateUpdateTempDirectory(release.Version);
             try
@@ -78,10 +73,10 @@ namespace ThreadPilot.Services
 
                 var signatureStatus = this.signatureVerifier.Verify(installerPath, expectedPublisher);
                 if (signatureStatus == UpdateSignatureStatus.Invalid ||
-                    (signatureRequired && signatureStatus != UpdateSignatureStatus.Valid))
+                    (expectedPublisher is not null && signatureStatus != UpdateSignatureStatus.Valid))
                 {
-                    throw new InvalidOperationException(signatureRequired
-                        ? "Installer Authenticode verification failed for a release that requires a trusted signature."
+                    throw new InvalidOperationException(expectedPublisher is not null
+                        ? "Installer Authenticode verification failed for the configured publisher."
                         : "Installer Authenticode signature is invalid.");
                 }
 
@@ -94,9 +89,9 @@ namespace ThreadPilot.Services
                     installerPath,
                     tempDirectory,
                     signatureStatus,
-                    signatureRequired
-                        ? "Installer checksum and required Authenticode signature verified."
-                        : "Installer checksum verified; legacy signature policy applied.");
+                    expectedPublisher is not null
+                        ? "Installer checksum and configured publisher Authenticode signature verified."
+                        : "Installer checksum verified; no expected publisher is configured.");
             }
             catch
             {

@@ -6,11 +6,11 @@ The repository's release-signing strategy is Authenticode through SignPath, not 
 
 Production releases remain unsigned while SignPath Foundation's production certificate and release policy are not activated. The release workflow uses `SIGNPATH_SIGNING_POLICY_SLUG`; `unsigned` explicitly skips signing, while an unset or unsupported policy fails. A workflow-dispatch dry run can use the separate test-signing policy.
 
-The updater now calls Windows `WinVerifyTrust` with the generic Authenticode policy and revocation checking enabled, then compares the verified signer's exact certificate subject to a build-time publisher value. Certificate extraction is used only to identify the signer after Windows has accepted the image signature and chain. The checksum parser rejects malformed, duplicate, missing, or unsafe installer entries. At or after its build-time version cutoff, the updater rejects missing, invalid, unknown, and unverifiable signatures and fails closed if the expected publisher is missing. Before cutoff, `Unknown` remains allowed for legacy unsigned releases; if a publisher is configured, any present, verifiable signature must match it. On non-Windows platforms, signature verification reports `Unknown`; it is never accepted at/after cutoff.
+The updater now calls Windows `WinVerifyTrust` with the generic Authenticode policy and revocation checking enabled, then compares the verified signer's exact certificate subject to the configured publisher. Certificate extraction is used only to identify the signer after Windows has accepted the image signature and chain. The checksum parser rejects malformed, duplicate, missing, or unsafe installer entries. When `UPDATE_EXPECTED_PUBLISHER` is configured, the updater requires a valid signature from that publisher; missing, invalid, unknown, and unverifiable signatures fail closed. When the setting is empty, the updater preserves legacy behavior: invalid signatures are rejected, while unknown signatures remain allowed. On non-Windows platforms, signature verification reports `Unknown`, so updates fail when publisher enforcement is enabled.
 
 ## Intended release flow
 
-1. Build the release using the configured signature cutoff and production publisher subject.
+1. Build the release with the production publisher subject configured in `UPDATE_EXPECTED_PUBLISHER`.
 2. Package the release.
 3. Submit application binaries and the installer to SignPath through the protected release workflow.
 4. Verify signed output and exact publisher before building the public portable archive.
@@ -26,11 +26,11 @@ Before claiming production signing is operational, maintainers must:
 1. Complete SignPath Foundation enrollment and activate the production certificate.
 2. Configure and protect the SignPath project, production policy, and token.
 3. Set the repository variable `UPDATE_EXPECTED_PUBLISHER` to the exact production certificate subject reported by SignPath. Do not use the test certificate subject.
-4. Set `UPDATE_SIGNATURE_REQUIRED_FROM_VERSION` to the exact first release that requires signatures.
-5. Publish a bootstrap update containing this verifier through a trusted distribution path before setting a later release as the mandatory cutoff. Older installed clients do not retroactively gain Authenticode verification.
-6. Validate signing and update verification on Windows before publishing the signed-required release.
+4. Ensure the release uses the configured production signing policy. The workflow rejects an unsigned release when a publisher is configured.
+5. Publish a bootstrap update containing this verifier through the existing trusted distribution path. Older installed clients do not retroactively gain Authenticode verification.
+6. Validate signing and update verification on Windows before publishing the signed release.
 
-The production publisher, cutoff, and production SignPath activation are not confirmed/configured in this repository. The release workflow refuses a production signing policy without both variables and refuses an unsigned publication at or beyond the cutoff. Until the maintainers set the values and activate SignPath, `SIGNPATH_SIGNING_POLICY_SLUG` must be explicitly set to `unsigned` to publish legacy unsigned releases; an unset value fails the workflow. Existing installed releases do not contain this verifier or the new policy, so the first bootstrap upgrade remains dependent on the existing GitHub/TLS trust path; no client-side change can retroactively authenticate those legacy binaries.
+The production publisher and production SignPath activation are not confirmed/configured in this repository. The release workflow refuses a production signing policy without `UPDATE_EXPECTED_PUBLISHER` and refuses an unsigned publication while that value is set. Until maintainers configure the publisher and activate SignPath, `SIGNPATH_SIGNING_POLICY_SLUG` must be explicitly set to `unsigned` to publish legacy unsigned releases; an unset value fails the workflow. Existing installed releases do not contain this verifier or publisher policy, so the first bootstrap upgrade remains dependent on the existing GitHub/TLS trust path; no client-side change can retroactively authenticate those legacy binaries.
 
 ## Manual checks
 

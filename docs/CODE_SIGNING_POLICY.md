@@ -1,6 +1,6 @@
 # Code signing policy
 
-Free code signing is intended to be provided by [SignPath.io](https://signpath.io), with a certificate from [SignPath Foundation](https://signpath.org).
+Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 
 Published ThreadPilot releases remain unsigned while production certificate activation is pending. The release workflow has a SignPath integration and separately supports test signing, but those facts do not establish that the production certificate is active.
 
@@ -43,7 +43,7 @@ See the [ThreadPilot privacy policy](PRIVACY.md) for what is stored locally and 
 
 Release notes identify whether artifacts are signed. Users can inspect an artifact's Authenticode status with `Get-AuthenticodeSignature` and compare the published SHA-256 checksums. The source revision used for a release is represented by its public Git tag.
 
-The updater's Windows verifier uses `WinVerifyTrust` to validate the PE Authenticode image signature and Windows trust chain, including revocation checks, before extracting the signer subject for comparison. At/after the embedded cutoff, missing, invalid, unknown, or unverifiable signatures and an absent/mismatched expected publisher stop installation. Before cutoff, `Unknown` remains allowed for legacy unsigned installers. The expected publisher and cutoff are build-time values supplied through `UPDATE_EXPECTED_PUBLISHER` and `UPDATE_SIGNATURE_REQUIRED_FROM_VERSION`; neither value is inferred from release metadata. Until production values and SignPath activation are configured, production signed-update enforcement is not active.
+The updater's Windows verifier uses `WinVerifyTrust` to validate the PE Authenticode image signature and Windows trust chain, including revocation checks, before extracting the signer subject for comparison. When `UPDATE_EXPECTED_PUBLISHER` is configured, missing, invalid, unknown, unverifiable, or mismatched signatures stop installation. When it is unset or empty, the updater preserves legacy behavior: invalid signatures are rejected, while unsigned or unverifiable files may be accepted. The expected publisher is supplied at build time and is not inferred from release metadata. Until the production publisher and SignPath activation are configured, publisher enforcement is not active.
 
 ## Revocation and incidents
 

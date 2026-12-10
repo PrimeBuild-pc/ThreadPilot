@@ -27,8 +27,6 @@
     <AssemblyVersion>1.9.4.0</AssemblyVersion>
     <FileVersion>1.9.4.0</FileVersion>
     <InformationalVersion>1.9.4</InformationalVersion>
-    <UpdateSignatureRequiredFromVersion Condition="'$(UpdateSignatureRequiredFromVersion)' == ''"></UpdateSignatureRequiredFromVersion>
-    <UpdateExpectedPublisher Condition="'$(UpdateExpectedPublisher)' == ''"></UpdateExpectedPublisher>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(StorePackage)' == 'true'">
@@ -36,8 +34,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <AssemblyMetadata Include="UpdateSignatureRequiredFromVersion" Value="$(UpdateSignatureRequiredFromVersion)" />
-    <AssemblyMetadata Include="UpdateExpectedPublisher" Value="$(UpdateExpectedPublisher)" />
+    <AssemblyMetadata Include="UpdateExpectedPublisher" Value="$(UPDATE_EXPECTED_PUBLISHER)" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.23" />
     <PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.23" />

@@ -64,16 +64,20 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
-        public void SignaturePolicy_RequiresSignaturesFromConfiguredCutoffAndFailsClosedWithoutPublisher()
+        public void SignaturePolicy_LeavesPublisherEnforcementDisabledWhenConfigurationIsEmpty()
         {
-            var policy = new UpdateSignaturePolicy("1.5.0", "CN=ThreadPilot");
-            var missingPublisherPolicy = new UpdateSignaturePolicy("1.5.0", null);
+            Assert.Null(new UpdateSignaturePolicy(null).ExpectedPublisher);
+            Assert.Null(new UpdateSignaturePolicy(string.Empty).ExpectedPublisher);
+            Assert.Null(new UpdateSignaturePolicy(" ").ExpectedPublisher);
+        }
 
-            Assert.False(policy.IsSignatureRequired(new SemanticVersion(1, 4, 8), new SemanticVersion(1, 4, 9)));
-            Assert.True(policy.IsSignatureRequired(new SemanticVersion(1, 4, 8), new SemanticVersion(1, 5, 0)));
-            Assert.True(policy.IsSignatureRequired(new SemanticVersion(1, 5, 0), new SemanticVersion(1, 5, 1)));
-            Assert.Equal("CN=ThreadPilot", policy.GetExpectedPublisher());
-            Assert.Throws<InvalidOperationException>(() => missingPublisherPolicy.GetExpectedPublisher());
+        [Fact]
+        public void SignaturePolicy_PreservesCommaContainingPublisherExactly()
+        {
+            const string Publisher = "CN=SignPath Foundation, O=SignPath Foundation, C=US";
+            var policy = new UpdateSignaturePolicy(Publisher);
+
+            Assert.Equal(Publisher, policy.ExpectedPublisher);
         }
 
         private sealed class TemporaryDirectory : IDisposable
