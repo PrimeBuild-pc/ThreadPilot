@@ -160,6 +160,27 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal("a.exe", assoc[0].GetProperty("executable").GetString());
         }
 
+        [Fact]
+        public async Task PowerPlanListActiveAndMonitorStatus()
+        {
+            var plans = new Mock<IPowerPlanService>();
+            var balanced = new PowerPlanModel { Guid = "g1", Name = "Balanced", IsActive = true };
+            plans.Setup(p => p.GetPowerPlansAsync()).ReturnsAsync(new System.Collections.ObjectModel.ObservableCollection<PowerPlanModel> { balanced });
+            plans.Setup(p => p.GetActivePowerPlan()).ReturnsAsync(balanced);
+            var associations = new Mock<IProcessPowerPlanAssociationService>();
+            associations.SetupGet(a => a.Configuration).Returns(new ProcessMonitorConfiguration { DefaultPowerPlanName = "Power saver" });
+            var monitor = new Mock<IProcessMonitorManagerService>();
+            monitor.SetupGet(m => m.IsRunning).Returns(true);
+            monitor.SetupGet(m => m.Status).Returns("Running");
+            var dispatcher = Dispatcher(d => PowerPlanCliCommands.Register(d, plans.Object, associations.Object, monitor.Object));
+
+            Assert.True((await OkAsync(dispatcher, "powerplan.list", "{}"))[0].GetProperty("active").GetBoolean());
+            var active = await OkAsync(dispatcher, "powerplan.active", "{}");
+            Assert.Equal("Balanced", active.GetProperty("name").GetString());
+            Assert.Equal("Power saver", active.GetProperty("defaultName").GetString());
+            Assert.True((await OkAsync(dispatcher, "monitor.status", "{}")).GetProperty("running").GetBoolean());
+        }
+
         internal static CliCommandDispatcher Dispatcher(Action<CliCommandDispatcher> register)
         {
             var audit = new Mock<IActivityAuditService>();
