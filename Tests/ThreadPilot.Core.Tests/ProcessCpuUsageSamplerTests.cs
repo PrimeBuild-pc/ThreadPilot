@@ -1,6 +1,7 @@
 namespace ThreadPilot.Core.Tests
 {
     using System;
+    using System.Collections.Generic;
     using ThreadPilot.Services;
 
     public sealed class ProcessCpuUsageSamplerTests
@@ -21,7 +22,7 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
-        public void Sample_AccessDeniedReadIsUnavailable_AndLaterSuccessRecovers()
+        public void Sample_AccessDeniedReadInvalidatesBaseline_AndRecoveryRequiresFreshInterval()
         {
             var sampler = new ProcessCpuUsageSampler();
             sampler.Sample(42, ProcessStartTimeUtc, TimestampUtc, () => TimeSpan.FromSeconds(1), _ => { });
@@ -33,15 +34,22 @@ namespace ThreadPilot.Core.Tests
                 TimestampUtc.AddSeconds(1),
                 () => throw new UnauthorizedAccessException("Access denied"),
                 ex => reportedFailure = ex);
-            var recoveredSample = sampler.Sample(
+            var firstSuccessfulReadAfterFailure = sampler.Sample(
                 42,
                 ProcessStartTimeUtc,
                 TimestampUtc.AddSeconds(2),
                 () => TimeSpan.FromSeconds(2),
                 _ => { });
+            var recoveredSample = sampler.Sample(
+                42,
+                ProcessStartTimeUtc,
+                TimestampUtc.AddSeconds(3),
+                () => TimeSpan.FromSeconds(2.5),
+                _ => { });
 
             Assert.Null(failedSample);
             Assert.IsType<UnauthorizedAccessException>(reportedFailure);
+            Assert.Null(firstSuccessfulReadAfterFailure);
             Assert.Equal(50d / Environment.ProcessorCount, recoveredSample!.Value, precision: 8);
         }
 
@@ -57,8 +65,15 @@ namespace ThreadPilot.Core.Tests
                 TimestampUtc.AddSeconds(1),
                 () => throw new InvalidOperationException("Process has exited"),
                 _ => { });
+            var firstSampleAfterTermination = sampler.Sample(
+                42,
+                ProcessStartTimeUtc,
+                TimestampUtc.AddSeconds(2),
+                () => TimeSpan.FromSeconds(2),
+                _ => { });
 
             Assert.Null(usage);
+            Assert.Null(firstSampleAfterTermination);
         }
 
         [Fact]
@@ -101,6 +116,61 @@ namespace ThreadPilot.Core.Tests
 
             Assert.Null(unavailable);
             Assert.Null(firstAfterIdentityReturns);
+        }
+
+        [Fact]
+        public void Sample_InvalidTimestampAndNegativeCpuDeltaDoNotProduceUsage()
+        {
+            var sampler = new ProcessCpuUsageSampler();
+            sampler.Sample(42, ProcessStartTimeUtc, TimestampUtc, () => TimeSpan.FromSeconds(1), _ => { });
+
+            var zeroInterval = sampler.Sample(
+                42,
+                ProcessStartTimeUtc,
+                TimestampUtc,
+                () => TimeSpan.FromSeconds(2),
+                _ => { });
+            var afterZeroInterval = sampler.Sample(
+                42,
+                ProcessStartTimeUtc,
+                TimestampUtc.AddSeconds(1),
+                () => TimeSpan.FromSeconds(3),
+                _ => { });
+            var negativeCpuDelta = sampler.Sample(
+                42,
+                ProcessStartTimeUtc,
+                TimestampUtc.AddSeconds(2),
+                () => TimeSpan.FromSeconds(2.5),
+                _ => { });
+            var afterNegativeCpuDelta = sampler.Sample(
+                42,
+                ProcessStartTimeUtc,
+                TimestampUtc.AddSeconds(3),
+                () => TimeSpan.FromSeconds(3.5),
+                _ => { });
+
+            Assert.Null(zeroInterval);
+            Assert.Equal(100d / Environment.ProcessorCount, afterZeroInterval!.Value, precision: 8);
+            Assert.Null(negativeCpuDelta);
+            Assert.Equal(100d / Environment.ProcessorCount, afterNegativeCpuDelta!.Value, precision: 8);
+        }
+
+        [Fact]
+        public void RemoveSamplesForMissingProcesses_ReclaimsTerminatedProcessSamples()
+        {
+            var sampler = new ProcessCpuUsageSampler();
+            sampler.Sample(42, ProcessStartTimeUtc, TimestampUtc, () => TimeSpan.FromSeconds(1), _ => { });
+
+            sampler.RemoveSamplesForMissingProcesses(new HashSet<int>());
+
+            var firstSampleAfterPrune = sampler.Sample(
+                42,
+                ProcessStartTimeUtc,
+                TimestampUtc.AddSeconds(1),
+                () => TimeSpan.FromSeconds(2),
+                _ => { });
+
+            Assert.Null(firstSampleAfterPrune);
         }
 
         [Fact]

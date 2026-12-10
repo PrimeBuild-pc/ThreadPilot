@@ -40,6 +40,7 @@ namespace ThreadPilot.Services
                 }
                 catch (Exception ex)
                 {
+                    this.samples.Remove(processId);
                     onReadFailure(ex);
                     return null;
                 }
@@ -69,6 +70,22 @@ namespace ThreadPilot.Services
             lock (this.sync)
             {
                 this.samples.Remove(processId);
+            }
+        }
+
+        internal void RemoveSamplesForMissingProcesses(IReadOnlySet<int> liveProcessIds)
+        {
+            ArgumentNullException.ThrowIfNull(liveProcessIds);
+
+            lock (this.sync)
+            {
+                foreach (var processId in new List<int>(this.samples.Keys))
+                {
+                    if (!liveProcessIds.Contains(processId))
+                    {
+                        this.samples.Remove(processId);
+                    }
+                }
             }
         }
 

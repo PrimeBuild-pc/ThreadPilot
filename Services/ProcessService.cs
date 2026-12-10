@@ -2,6 +2,7 @@ namespace ThreadPilot.Services
 {
     using System;
     using System.Collections.Concurrent;
+    using System.Collections.Generic;
     using System.Collections.ObjectModel;
     using System.ComponentModel;
     using System.Diagnostics;
@@ -119,10 +120,16 @@ namespace ThreadPilot.Services
             var foregroundProcessId = this.foregroundProcessService?.TryGetForegroundProcessId();
             var mainWindows = MainWindowSnapshot.Capture();
             var models = new List<ProcessModel>();
+            var liveProcessIds = new HashSet<int>();
             foreach (var process in Process.GetProcesses())
             {
                 using (process)
                 {
+                    if (TryGetProcessId(process) is int processId)
+                    {
+                        liveProcessIds.Add(processId);
+                    }
+
                     // The name is already in the snapshot GetProcesses took, so skipping here costs no query.
                     if (nameFilter != null && !nameFilter(process.ProcessName))
                     {
@@ -137,6 +144,7 @@ namespace ThreadPilot.Services
                 }
             }
 
+            this.cpuUsageSampler.RemoveSamplesForMissingProcesses(liveProcessIds);
             return models.OrderBy(process => process.Name).ToList();
         }
 
