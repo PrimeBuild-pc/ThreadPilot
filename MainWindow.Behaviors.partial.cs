@@ -698,6 +698,7 @@
             Services.Cli.TopologyCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<ICpuTopologyService>(), this.serviceProvider.GetRequiredService<ICoreMaskService>());
             Services.Cli.RuleCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IPersistentProcessRuleStore>(), this.serviceProvider.GetRequiredService<IProcessPowerPlanAssociationService>());
             Services.Cli.PowerPlanCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IPowerPlanService>(), this.serviceProvider.GetRequiredService<IProcessPowerPlanAssociationService>(), this.serviceProvider.GetRequiredService<IProcessMonitorManagerService>());
+            Services.Cli.TweakCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<ISystemTweaksService>(), this.serviceProvider.GetRequiredService<IGameSessionService>(), this.serviceProvider.GetRequiredService<IApplicationSettingsService>(), this.serviceProvider.GetRequiredService<IPowerPlanService>());
 
             if (!Services.Cli.ControlPipeServer.EnabledInThisBuild)
             {

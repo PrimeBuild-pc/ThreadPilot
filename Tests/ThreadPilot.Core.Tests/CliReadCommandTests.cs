@@ -181,6 +181,41 @@ namespace ThreadPilot.Core.Tests
             Assert.True((await OkAsync(dispatcher, "monitor.status", "{}")).GetProperty("running").GetBoolean());
         }
 
+        [Fact]
+        public async Task TweakList_CoversEveryTweak_AndGetAcceptsKebabOrEnumNames()
+        {
+            var tweaks = new Mock<ISystemTweaksService> { DefaultValue = DefaultValue.Mock }; // unset readers return an empty status
+            tweaks.Setup(t => t.GetHagsStatusAsync()).ReturnsAsync(new TweakStatus { IsEnabled = true, IsAvailable = true });
+            tweaks.Setup(t => t.GetCStatesStatusAsync()).ReturnsAsync(new TweakStatus { IsAvailable = true });
+            var dispatcher = Dispatcher(d => TweakCliCommands.Register(d, tweaks.Object, new Mock<IGameSessionService>().Object, new Mock<IApplicationSettingsService>().Object, new Mock<IPowerPlanService>().Object));
+
+            var list = await OkAsync(dispatcher, "tweak.list", "{}");
+            Assert.Equal(Enum.GetValues<SystemTweak>().Length, list.GetArrayLength());
+            Assert.Contains(list.EnumerateArray(), t => t.GetProperty("name").GetString() == "gpu-msi-mode");
+
+            Assert.True((await OkAsync(dispatcher, "tweak.get", """{"name":"HAGS"}""")).GetProperty("enabled").GetBoolean());
+            Assert.Equal("c-states", (await OkAsync(dispatcher, "tweak.get", """{"name":"c-states"}""")).GetProperty("name").GetString());
+            Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(dispatcher, "tweak.get", """{"name":"3"}""")).Error!.Code);
+            Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(dispatcher, "tweak.get", """{"name":"turbo"}""")).Error!.Code);
+        }
+
+        [Fact]
+        public async Task GameBoostStatus_ReportsSettingsAndDecision()
+        {
+            var settings = new Mock<IApplicationSettingsService>();
+            settings.SetupGet(s => s.Settings).Returns(new ApplicationSettingsModel { GameBoostEnabled = true });
+            var session = new Mock<IGameSessionService>();
+            session.Setup(s => s.GetDecisionAsync()).ReturnsAsync(GameBoostDecision.None);
+            session.SetupGet(s => s.ActiveGameName).Returns("game.exe");
+            var dispatcher = Dispatcher(d => TweakCliCommands.Register(d, new Mock<ISystemTweaksService>().Object, session.Object, settings.Object, new Mock<IPowerPlanService>().Object));
+
+            var data = await OkAsync(dispatcher, "gameboost.status", "{}");
+
+            Assert.True(data.GetProperty("enabled").GetBoolean());
+            Assert.Equal("game.exe", data.GetProperty("activeGame").GetString());
+            Assert.Equal("Unsupported", data.GetProperty("topology").GetString());
+        }
+
         internal static CliCommandDispatcher Dispatcher(Action<CliCommandDispatcher> register)
         {
             var audit = new Mock<IActivityAuditService>();
