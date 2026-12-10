@@ -63,9 +63,9 @@ namespace ThreadPilot.Models
 
         internal bool IsSameInstance(ProcessModel other) =>
             this.ProcessId == other.ProcessId
-            && (this.StartTimeUtc.HasValue && other.StartTimeUtc.HasValue
-                ? this.StartTimeUtc == other.StartTimeUtc
-                : string.Equals(this.Name, other.Name, StringComparison.OrdinalIgnoreCase));
+            && (!this.StartTimeUtc.HasValue
+                || !other.StartTimeUtc.HasValue
+                || this.StartTimeUtc == other.StartTimeUtc);
 
         public void ForceNotifyProcessorAffinityChanged()
         {
