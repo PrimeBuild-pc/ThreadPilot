@@ -216,6 +216,69 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal("Unsupported", data.GetProperty("topology").GetString());
         }
 
+        [Fact]
+        public async Task LogShow_FiltersByLevelAndCount_AndRejectsBadArguments()
+        {
+            var logs = new Mock<IEnhancedLoggingService>();
+            var now = DateTime.Now;
+            logs.Setup(l => l.GetRecentLogEntriesAsync(It.IsAny<int>())).ReturnsAsync(new List<LogEntry>
+            {
+                new() { Timestamp = now.AddMinutes(-3), Level = Microsoft.Extensions.Logging.LogLevel.Error, Message = "old error" },
+                new() { Timestamp = now.AddMinutes(-2), Level = Microsoft.Extensions.Logging.LogLevel.Information, Message = "info" },
+                new() { Timestamp = now.AddMinutes(-1), Level = Microsoft.Extensions.Logging.LogLevel.Warning, Message = "new warning" },
+            });
+            var dispatcher = Dispatcher(d => DiagnosticsCliCommands.Register(d, new Mock<IPerformanceMonitoringService>().Object, logs.Object, new Mock<IApplicationSettingsService>().Object));
+
+            var data = await OkAsync(dispatcher, "log.show", """{"level":"warning","count":1}""");
+
+            Assert.Equal("new warning", Assert.Single(data.EnumerateArray()).GetProperty("message").GetString());
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "log.show", """{"level":"loud"}""")).Error!.Code);
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "log.show", """{"since":"2w"}""")).Error!.Code);
+        }
+
+        [Theory]
+        [InlineData("45", 45)]
+        [InlineData("30m", 30)]
+        [InlineData("2H", 120)]
+        [InlineData("1d", 1440)]
+        public void ParseMinutes_AcceptsMinutesHoursDays(string text, int minutes) =>
+            Assert.Equal(minutes, DiagnosticsCliCommands.ParseMinutes(text));
+
+        [Fact]
+        public async Task SettingsGet_AllOrOneKeyIgnoringCase()
+        {
+            var settings = new Mock<IApplicationSettingsService>();
+            settings.SetupGet(s => s.Settings).Returns(new ApplicationSettingsModel { GameBoostEnabled = true });
+            var dispatcher = Dispatcher(d => DiagnosticsCliCommands.Register(d, new Mock<IPerformanceMonitoringService>().Object, new Mock<IEnhancedLoggingService>().Object, settings.Object));
+
+            var all = await OkAsync(dispatcher, "settings.get", "{}");
+            Assert.True(all.GetProperty("gameBoostEnabled").GetBoolean());
+
+            var one = await OkAsync(dispatcher, "settings.get", """{"key":"GAMEBOOSTENABLED"}""");
+            Assert.True(Assert.Single(one.EnumerateObject()).Value.GetBoolean());
+
+            Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(dispatcher, "settings.get", """{"key":"nope"}""")).Error!.Code);
+        }
+
+        [Fact]
+        public async Task PerfSnapshot_RoundsAndConvertsToMb()
+        {
+            var performance = new Mock<IPerformanceMonitoringService>();
+            performance.Setup(p => p.GetSystemMetricsAsync(false)).ReturnsAsync(new SystemPerformanceMetrics
+            {
+                TotalCpuUsage = 12.345,
+                TotalMemory = 16L * 1024 * 1024 * 1024,
+                TopCpuProcess = new ProcessPerformanceInfo { ProcessId = 9, ProcessName = "game", CpuUsage = 30 },
+            });
+            var dispatcher = Dispatcher(d => DiagnosticsCliCommands.Register(d, performance.Object, new Mock<IEnhancedLoggingService>().Object, new Mock<IApplicationSettingsService>().Object));
+
+            var data = await OkAsync(dispatcher, "perf.snapshot", "{}");
+
+            Assert.Equal(12.3, data.GetProperty("cpu").GetDouble());
+            Assert.Equal(16384, data.GetProperty("memoryTotalMb").GetDouble());
+            Assert.Equal(9, data.GetProperty("topCpu").GetProperty("pid").GetInt32());
+        }
+
         internal static CliCommandDispatcher Dispatcher(Action<CliCommandDispatcher> register)
         {
             var audit = new Mock<IActivityAuditService>();
