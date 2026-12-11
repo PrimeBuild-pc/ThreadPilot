@@ -21,10 +21,10 @@ namespace ThreadPilot.Cli
         public static Command Log()
         {
             var group = new Command("log", "ThreadPilot's log.");
-            var count = new Option<int?>("--count") { Description = "How many entries (default 100)." };
+            var count = new Option<int?>("--count") { Description = "How many entries (default 100, at most 1000)." };
             var level = new Option<string?>("--level") { Description = "Minimum level: debug, information, warning, error." };
             var since = new Option<string?>("--since") { Description = "Only entries newer than this: 30m, 2h, 1d." };
-            var show = new Command("show", "Show recent log entries.") { count, level, since };
+            var show = new Command("show", "Show recent log entries (filters look at the newest 1000 of the window, default the last day).") { count, level, since };
             show.SetAction((parsed, ct) => CliOutput.RunAsync(
                 parsed,
                 "log.show",

@@ -240,6 +240,7 @@ namespace ThreadPilot.Core.Tests
             Assert.EndsWith("Z", row.GetProperty("time").GetString());
             Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "log.show", """{"level":"loud"}""")).Error!.Code);
             Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "log.show", """{"since":"2w"}""")).Error!.Code);
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "log.show", """{"count":1001}""")).Error!.Code);
         }
 
         [Theory]

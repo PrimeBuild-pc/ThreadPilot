@@ -33,6 +33,9 @@ namespace ThreadPilot.Services.Cli
     /// <summary>The "perf", "log" and "settings" groups, read side.</summary>
     public static class DiagnosticsCliCommands
     {
+        // The logging service returns at most the newest 1000 entries of a window (as the GUI shows).
+        private const int MaxLogEntries = 1000;
+
         /// <summary>Gets or sets the gap between the two counter reads of perf snapshot (tests set it to zero).</summary>
         internal static TimeSpan CounterSampleDelay { get; set; } = TimeSpan.FromSeconds(1);
 
@@ -71,7 +74,7 @@ namespace ThreadPilot.Services.Cli
 
             dispatcher.Register("log.show", CliAccess.Read, async (args, ct) =>
             {
-                var count = CliArgs.Int(args, "count", 1, 10_000) ?? 100;
+                var count = CliArgs.Int(args, "count", 1, MaxLogEntries) ?? 100;
                 var sinceMinutes = ParseMinutes(CliArgs.String(args, "since"));
                 var levelText = CliArgs.String(args, "level");
                 var minimum = LogLevel.Trace;
@@ -83,7 +86,7 @@ namespace ThreadPilot.Services.Cli
                 var now = DateTime.UtcNow; // the log stores UTC times
                 var entries = sinceMinutes is int minutes
                     ? await logs.GetLogEntriesAsync(now.AddMinutes(-minutes), now).ConfigureAwait(false)
-                    : await logs.GetRecentLogEntriesAsync(levelText == null ? count : 10_000).ConfigureAwait(false);
+                    : await logs.GetRecentLogEntriesAsync(MaxLogEntries).ConfigureAwait(false);
                 return entries
                     .Where(e => e.Level >= minimum)
                     .OrderBy(e => e.Timestamp)
