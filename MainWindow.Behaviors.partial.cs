@@ -694,6 +694,12 @@
                 this.serviceProvider.GetRequiredService<IElevationService>(),
                 () => this.Dispatcher.InvokeAsync(() => this.ShowWindowFromTray()).Task,
                 () => this.Dispatcher.InvokeAsync(() => this.PerformGracefulShutdownAsync()).Task.Unwrap());
+            Services.Cli.ProcessCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IProcessService>());
+            Services.Cli.TopologyCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<ICpuTopologyService>(), this.serviceProvider.GetRequiredService<ICoreMaskService>());
+            Services.Cli.RuleCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IPersistentProcessRuleStore>(), this.serviceProvider.GetRequiredService<IProcessPowerPlanAssociationService>());
+            Services.Cli.PowerPlanCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IPowerPlanService>(), this.serviceProvider.GetRequiredService<IProcessPowerPlanAssociationService>(), this.serviceProvider.GetRequiredService<IProcessMonitorManagerService>());
+            Services.Cli.TweakCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<ISystemTweaksService>(), this.serviceProvider.GetRequiredService<IGameSessionService>(), this.serviceProvider.GetRequiredService<IApplicationSettingsService>(), this.serviceProvider.GetRequiredService<IPowerPlanService>());
+            Services.Cli.DiagnosticsCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IPerformanceMonitoringService>(), this.serviceProvider.GetRequiredService<IEnhancedLoggingService>(), this.serviceProvider.GetRequiredService<IApplicationSettingsService>());
 
             if (!Services.Cli.ControlPipeServer.EnabledInThisBuild)
             {

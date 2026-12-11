@@ -4,6 +4,7 @@ namespace ThreadPilot.Services.Cli
     using System.Collections.Concurrent;
     using System.Text.Encodings.Web;
     using System.Text.Json;
+    using System.Text.Json.Serialization;
     using System.Threading;
     using System.Threading.Tasks;
     using Microsoft.Extensions.Logging;
@@ -37,7 +38,11 @@ namespace ThreadPilot.Services.Cli
     public sealed class CliCommandDispatcher
     {
         // Output goes to a terminal or a script, not to HTML: no need to escape ' or +.
-        internal static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+        internal static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
+        {
+            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+            Converters = { new JsonStringEnumConverter() }, // enum names, not numbers: stable and readable for scripts
+        };
 
         private readonly ConcurrentDictionary<string, Registration> commands = new(StringComparer.Ordinal);
         private readonly IActivityAuditService audit;
