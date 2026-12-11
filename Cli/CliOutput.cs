@@ -63,6 +63,14 @@ namespace ThreadPilot.Cli
             return command;
         }
 
+        /// <summary>A write command without arguments (only --dry-run).</summary>
+        public static Command WriteCommand(string name, string description, string wireCommand)
+        {
+            var command = new Command(name, description) { DryRunOption };
+            command.SetAction((parsed, ct) => RunWriteAsync(parsed, wireCommand, ct));
+            return command;
+        }
+
         /// <summary>Sends a read command (starting the app in the tray if needed) and prints its data: raw with --json, else as tables.</summary>
         public static async Task<int> RunAsync(ParseResult parsed, string command, JsonElement args, CancellationToken cancellationToken, Action<JsonElement>? render = null)
         {

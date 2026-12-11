@@ -110,6 +110,84 @@ namespace ThreadPilot.Core.Tests
             Assert.Throws<ArgumentException>(() => Resolve("3-1"));
         }
 
+        [Fact]
+        public async Task PowerPlanSetAndDefault_FindByNameOrGuid_DryRunChangesNothing()
+        {
+            var plans = new Mock<IPowerPlanService>();
+            var balanced = new PowerPlanModel { Guid = "381b4222-f694-41f0-9685-ff5bb260df2e", Name = "Balanced" };
+            var ultimate = new PowerPlanModel { Guid = "e9a42b02-d5df-448d-aa00-03f14749eb61", Name = "Ultimate Performance" };
+            plans.Setup(p => p.GetPowerPlansAsync()).ReturnsAsync(new ObservableCollection<PowerPlanModel> { balanced, ultimate });
+            plans.Setup(p => p.GetActivePowerPlan()).ReturnsAsync(balanced);
+            plans.Setup(p => p.SetActivePowerPlan(ultimate)).ReturnsAsync(true);
+            var associations = new Mock<IProcessPowerPlanAssociationService>();
+            associations.Setup(a => a.Configuration).Returns(new ProcessMonitorConfiguration());
+            associations.Setup(a => a.SetDefaultPowerPlanAsync(balanced.Guid, "Balanced")).ReturnsAsync(true);
+            var monitor = new Mock<IProcessMonitorManagerService>();
+            var dispatcher = NewDispatcher();
+            PowerPlanCliCommands.Register(dispatcher, plans.Object, associations.Object, monitor.Object);
+
+            var dry = (await OkAsync(dispatcher, "powerplan.set", """{"plan":"ultimate performance","dryRun":true}"""))[0];
+            Assert.Equal((CliChange.WouldChange, "Balanced", "Ultimate Performance"), (Str(dry, "status"), Str(dry, "before"), Str(dry, "after")));
+            plans.Verify(p => p.SetActivePowerPlan(It.IsAny<PowerPlanModel>()), Times.Never);
+
+            var set = (await OkAsync(dispatcher, "powerplan.set", $$"""{"plan":"{{{ultimate.Guid}}}"}"""))[0];
+            Assert.Equal(CliChange.Applied, Str(set, "status"));
+
+            Assert.Equal(CliChange.Applied, Str((await OkAsync(dispatcher, "powerplan.default", """{"plan":"Balanced"}"""))[0], "status"));
+            Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(dispatcher, "powerplan.set", """{"plan":"Turbo"}""")).Error!.Code);
+
+            await OkAsync(dispatcher, "monitor.stop", "{}");
+            monitor.Verify(m => m.SetAutomationMonitoringEnabledAsync(false), Times.Once);
+        }
+
+        [Fact]
+        public async Task TweakSet_WritesAndReReads_GuidedTweaksOnlyOpenSettings_GameBoostEditsSettings()
+        {
+            var tweaks = new Mock<ISystemTweaksService>();
+            var parked = new TweakStatus { IsAvailable = true, IsEnabled = false };
+            tweaks.Setup(t => t.GetCoreParkingStatusAsync()).ReturnsAsync(() => parked);
+            tweaks.Setup(t => t.SetCoreParkingAsync(true)).Callback(() => parked = new TweakStatus { IsAvailable = true, IsEnabled = true }).ReturnsAsync(true);
+            tweaks.Setup(t => t.GetMemoryIntegrityStatusAsync()).ReturnsAsync(new TweakStatus { IsAvailable = true, IsEnabled = true });
+            var settings = new ApplicationSettingsModel();
+            var settingsService = new Mock<IApplicationSettingsService>();
+            settingsService.Setup(s => s.Settings).Returns(settings);
+            settingsService.Setup(s => s.EditSettingsAsync(It.IsAny<Action<ApplicationSettingsModel>>())).Callback<Action<ApplicationSettingsModel>>(e => e(settings)).Returns(Task.CompletedTask);
+            var dispatcher = NewDispatcher();
+            TweakCliCommands.Register(dispatcher, tweaks.Object, new Mock<IGameSessionService>().Object, settingsService.Object, new Mock<IPowerPlanService>().Object);
+
+            var set = (await OkAsync(dispatcher, "tweak.set", """{"name":"core-parking","state":"on"}"""))[0];
+            Assert.Equal((CliChange.Applied, "off", "on"), (Str(set, "status"), Str(set, "before"), Str(set, "after")));
+
+            var guided = (await OkAsync(dispatcher, "tweak.set", """{"name":"memory-integrity","state":"off","dryRun":true}"""))[0];
+            Assert.Equal(CliChange.Unchanged, Str(guided, "status"));
+            tweaks.Verify(t => t.OpenSettingsAsync(It.IsAny<SystemTweak>()), Times.Never);
+
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "tweak.set", """{"name":"hags","state":"maybe"}""")).Error!.Code);
+
+            await OkAsync(dispatcher, "gameboost.on", "{}");
+            Assert.True(settings.GameBoostEnabled);
+        }
+
+        [Fact]
+        public async Task RuleApplyNow_ReportsEachMatch_AndUnknownRuleIsNotFound()
+        {
+            var rule = new PersistentProcessRule { Id = "r1", Name = "Game rule", ProcessName = "game.exe", IsEnabled = true };
+            var store = new Mock<IPersistentProcessRuleStore>();
+            store.Setup(s => s.LoadAsync()).ReturnsAsync(new[] { rule });
+            var processes = new Mock<IProcessService>();
+            var running = new[] { new ProcessModel { ProcessId = 9, Name = "game" } };
+            processes.Setup(p => p.GetProcessesWithPathsAsync(It.IsAny<Func<string, bool>>())).ReturnsAsync(running);
+            var autoApply = new Mock<IPersistentRuleAutoApplyService>();
+            autoApply.Setup(a => a.ApplyNowAsync(running, "r1", false, It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new[] { new PersistentRuleAutoApplyResult { Success = false, RuleId = "r1", ProcessId = 9, ProcessName = "game", UserMessage = "Access denied." } });
+            var dispatcher = NewDispatcher();
+            RuleCliCommands.RegisterActions(dispatcher, store.Object, autoApply.Object, processes.Object);
+
+            var change = Assert.Single((await OkAsync(dispatcher, "rule.apply-now", """{"rule":"game RULE"}""")).EnumerateArray());
+            Assert.Equal(("game (9)", "Game rule", CliChange.Failed, "Access denied."), (Str(change, "target"), Str(change, "after"), Str(change, "status"), Str(change, "message")));
+            Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(dispatcher, "rule.apply-now", """{"rule":"nope"}""")).Error!.Code);
+        }
+
         internal static Task<CliResponse> DispatchAsync(CliCommandDispatcher dispatcher, string command, string args) =>
             dispatcher.DispatchAsync(new CliRequest(CliProtocol.Version, 1, command, JsonDocument.Parse(args).RootElement.Clone()), clientElevated: true, CancellationToken.None);
 
