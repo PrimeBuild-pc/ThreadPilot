@@ -375,7 +375,7 @@
     <sys:String x:Key="ProcessSummary_SelectedProcessFormat">选定进程: {0} (PID {1})</sys:String>
     <sys:String x:Key="ProcessSummary_StatusProtected">当前进程状态: 受保护或访问被拒绝</sys:String>
     <sys:String x:Key="ProcessSummary_StatusSelected">当前进程状态: 已选择</sys:String>
-    <sys:String x:Key="ProcessSummary_CpuFormat">CPU: {0:N1}%</sys:String>
+    <sys:String x:Key="ProcessSummary_CpuFormat">CPU: {0}%</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryFormat">内存: {0}</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityFormat">CPU 优先级: {0}</sys:String>
     <sys:String x:Key="ProcessSummary_AffinityLegacyFormat">关联性: 旧版掩码 0x{0:X}</sys:String>

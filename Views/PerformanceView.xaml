@@ -9,6 +9,7 @@
              d:DesignWidth="1080">
 
     <UserControl.Resources>
+        <converters:CpuUsageDisplayConverter x:Key="CpuUsageDisplayConverter"/>
         <Style x:Key="CardStyle" TargetType="Border">
             <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
@@ -252,7 +253,7 @@
                                        MaxHeight="380">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="{DynamicResource PerformanceView_Process}" Binding="{Binding ProcessName}" Width="2*"/>
-                                    <DataGridTextColumn Header="{DynamicResource PerformanceView_CpuPercent}" Binding="{Binding CpuUsage, StringFormat={}{0:F1}}" Width="90"/>
+                                    <DataGridTextColumn Header="{DynamicResource PerformanceView_CpuPercent}" Binding="{Binding CpuUsage, Converter={StaticResource CpuUsageDisplayConverter}, ConverterParameter=NoPercent}" Width="90"/>
                                     <DataGridTextColumn Header="{DynamicResource PerformanceView_Memory}" Binding="{Binding MemoryUsage, Converter={StaticResource BytesToStringConverter}}" Width="110"/>
                                     <DataGridTextColumn Header="{DynamicResource PerformanceView_Threads}" Binding="{Binding ThreadCount}" Width="80"/>
                                     <DataGridTextColumn Header="{DynamicResource PerformanceView_Priority}" Binding="{Binding Priority}" Width="110"/>
