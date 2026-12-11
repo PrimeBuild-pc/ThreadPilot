@@ -727,7 +727,7 @@
         // Toast clicks arrive on a WinRT thread pool thread.
         private void OnToastActivated(object? sender, EventArgs e)
         {
-            this.Dispatcher.BeginInvoke(this.ShowWindowFromTray);
+            this.Dispatcher.InvokeAsync(() => this.ShowWindowFromTray());
         }
 
         private void OnExitRequested(object? sender, EventArgs e)
