@@ -416,13 +416,14 @@
     <sys:String x:Key="SettingsView_NotificationLevelAll">All</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelWarningsErrors">Warnings/Errors only</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelSilent">Silent</sys:String>
-    <sys:String x:Key="SettingsView_EnableBalloon">Enable balloon notifications (system tray)</sys:String>
-    <sys:String x:Key="SettingsView_EnableToast">Enable toast notifications (Windows 10+)</sys:String>
+    <sys:String x:Key="SettingsView_QuietDuringGameBoost">During Game Boost, send notifications silently to the Notification Center</sys:String>
+    <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Open Windows notification settings</sys:String>
+    <sys:String x:Key="SettingsView_EnableToast">Windows notifications for automatic events</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">Notification Types</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">Power plan changes</sys:String>
     <sys:String x:Key="SettingsView_NotifyProcess">Process monitoring events</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">Error notifications</sys:String>
-    <sys:String x:Key="SettingsView_NotifySuccess">Success notifications</sys:String>
+    <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost notifications</sys:String>
     <sys:String x:Key="SettingsView_Duration">Duration (ms):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">Test Notification</sys:String>
     
@@ -717,6 +718,10 @@
     <sys:String x:Key="Notification_GameBoostActivatedFormat">Game Boost mode activated for {0}</sys:String>
     <sys:String x:Key="Notification_GameBoostDeactivatedTitle">Game Boost Deactivated</sys:String>
     <sys:String x:Key="Notification_GameBoostDeactivatedFormat">Game Boost mode deactivated after {0}</sys:String>
+    <sys:String x:Key="Notification_RuleAppliedTitle">Rule applied</sys:String>
+    <sys:String x:Key="Notification_RuleAppliedFormat">Persistent rule applied to '{0}'</sys:String>
+    <sys:String x:Key="Notification_RuleFailedTitle">Rule not applied</sys:String>
+    <sys:String x:Key="Notification_RuleFailedFormat">Couldn't apply the persistent rule to '{0}': {1}</sys:String>
     <sys:String x:Key="Notification_ProcessMonitorErrorTitle">Process Monitor Error</sys:String>
     <sys:String x:Key="Notification_AffinityBlockedTitle">CPU assignment blocked</sys:String>
     <sys:String x:Key="Notification_AffinityAppliedTitle">CPU assignment applied</sys:String>

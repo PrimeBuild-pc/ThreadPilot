@@ -70,6 +70,9 @@ namespace ThreadPilot.ViewModels
 
         public ICommand TestNotificationCommand { get; }
 
+        // Banner time, sound and priority are Windows' own per-app settings: ThreadPilot links there instead of copying them.
+        public ICommand OpenWindowsNotificationSettingsCommand { get; }
+
         public ICommand RefreshPowerPlansCommand { get; }
 
         public ICommand CheckUpdatesCommand { get; }
@@ -141,6 +144,7 @@ namespace ThreadPilot.ViewModels
             this.ExportSettingsCommand = new AsyncRelayCommand(this.ExportSettingsAsync);
             this.ImportSettingsCommand = new AsyncRelayCommand(this.ImportSettingsAsync);
             this.TestNotificationCommand = new AsyncRelayCommand(this.TestNotificationAsync);
+            this.OpenWindowsNotificationSettingsCommand = new RelayCommand(() => this.OpenExternalLink("ms-settings:notifications"));
             this.RefreshPowerPlansCommand = new AsyncRelayCommand(this.RefreshPowerPlansAsync);
             this.CheckUpdatesCommand = new AsyncRelayCommand(this.CheckUpdatesAsync);
             this.DownloadAndInstallUpdateCommand = new AsyncRelayCommand(
@@ -636,10 +640,15 @@ namespace ThreadPilot.ViewModels
         {
             try
             {
-                await this.notificationService.ShowNotificationAsync(
+                // A system event, so the test reaches Windows the same way a real automatic event does.
+                await this.notificationService.ShowNotificationAsync(new NotificationModel(
                     "Test Notification",
                     "This is a test notification to verify your settings are working correctly.",
-                    NotificationType.Information);
+                    NotificationType.Information)
+                {
+                    IsSystemEvent = true,
+                    Tag = "test",
+                });
 
                 this.StatusMessage = this.GetLocalizedString("Settings_StatusTestSent", "Test notification sent");
                 this.Logger.LogInformation("Test notification sent");

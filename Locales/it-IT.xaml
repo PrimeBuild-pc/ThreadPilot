@@ -416,13 +416,14 @@
     <sys:String x:Key="SettingsView_NotificationLevelAll">Tutto</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelWarningsErrors">Solo avvisi/errori</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelSilent">Silenzioso</sys:String>
-    <sys:String x:Key="SettingsView_EnableBalloon">Abilita notifiche tramite fumetto (barra delle applicazioni)</sys:String>
-    <sys:String x:Key="SettingsView_EnableToast">Abilita notifiche toast (Windows 10+)</sys:String>
+    <sys:String x:Key="SettingsView_QuietDuringGameBoost">Durante Game Boost invia le notifiche in silenzio al Centro notifiche</sys:String>
+    <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Apri le impostazioni notifiche di Windows</sys:String>
+    <sys:String x:Key="SettingsView_EnableToast">Notifiche di Windows per gli eventi automatici</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">Tipi di notifica</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">Modifiche al piano di alimentazione</sys:String>
     <sys:String x:Key="SettingsView_NotifyProcess">Eventi di monitoraggio dei processi</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">Notifiche di errore</sys:String>
-    <sys:String x:Key="SettingsView_NotifySuccess">Notifiche di successo</sys:String>
+    <sys:String x:Key="SettingsView_NotifyGameBoost">Notifiche Game Boost</sys:String>
     <sys:String x:Key="SettingsView_Duration">Durata (ms):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">Notifica di prova</sys:String>
 
@@ -717,6 +718,10 @@
     <sys:String x:Key="Notification_GameBoostActivatedFormat">Modalità Game Boost attivata per {0}</sys:String>
     <sys:String x:Key="Notification_GameBoostDeactivatedTitle">Potenziamento del gioco disattivato</sys:String>
     <sys:String x:Key="Notification_GameBoostDeactivatedFormat">Modalità Game Boost disattivata dopo {0}</sys:String>
+    <sys:String x:Key="Notification_RuleAppliedTitle">Regola applicata</sys:String>
+    <sys:String x:Key="Notification_RuleAppliedFormat">Regola persistente applicata a '{0}'</sys:String>
+    <sys:String x:Key="Notification_RuleFailedTitle">Regola non applicata</sys:String>
+    <sys:String x:Key="Notification_RuleFailedFormat">Impossibile applicare la regola persistente a '{0}': {1}</sys:String>
     <sys:String x:Key="Notification_ProcessMonitorErrorTitle">Errore di monitoraggio del processo</sys:String>
     <sys:String x:Key="Notification_AffinityBlockedTitle">Assegnazione CPU bloccata</sys:String>
     <sys:String x:Key="Notification_AffinityAppliedTitle">Assegnazione CPU applicata</sys:String>

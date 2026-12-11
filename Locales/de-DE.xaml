@@ -416,13 +416,14 @@
     <sys:String x:Key="SettingsView_NotificationLevelAll">Alle</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelWarningsErrors">Nur Warnungen/Fehler</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelSilent">Stumm</sys:String>
-    <sys:String x:Key="SettingsView_EnableBalloon">Sprechblasenbenachrichtigungen aktivieren (Taskleiste)</sys:String>
-    <sys:String x:Key="SettingsView_EnableToast">Toastbenachrichtigungen aktivieren (Windows 10+)</sys:String>
+    <sys:String x:Key="SettingsView_QuietDuringGameBoost">Während Game Boost Benachrichtigungen lautlos an das Benachrichtigungscenter senden</sys:String>
+    <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Windows-Benachrichtigungseinstellungen öffnen</sys:String>
+    <sys:String x:Key="SettingsView_EnableToast">Windows-Benachrichtigungen für automatische Ereignisse</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">Benachrichtigungstypen</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">Änderungen des Energieplans</sys:String>
     <sys:String x:Key="SettingsView_NotifyProcess">Prozessüberwachungsereignisse</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">Fehlermeldungen</sys:String>
-    <sys:String x:Key="SettingsView_NotifySuccess">Erfolgsbenachrichtigungen</sys:String>
+    <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost-Benachrichtigungen</sys:String>
     <sys:String x:Key="SettingsView_Duration">Dauer (ms):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">Testbenachrichtigung</sys:String>
 
@@ -717,6 +718,10 @@
     <sys:String x:Key="Notification_GameBoostActivatedFormat">Game Boost-Modus für {0} aktiviert</sys:String>
     <sys:String x:Key="Notification_GameBoostDeactivatedTitle">Game Boost deaktiviert</sys:String>
     <sys:String x:Key="Notification_GameBoostDeactivatedFormat">Game Boost-Modus nach {0} deaktiviert</sys:String>
+    <sys:String x:Key="Notification_RuleAppliedTitle">Regel angewendet</sys:String>
+    <sys:String x:Key="Notification_RuleAppliedFormat">Dauerhafte Regel auf '{0}' angewendet</sys:String>
+    <sys:String x:Key="Notification_RuleFailedTitle">Regel nicht angewendet</sys:String>
+    <sys:String x:Key="Notification_RuleFailedFormat">Die dauerhafte Regel konnte nicht auf '{0}' angewendet werden: {1}</sys:String>
     <sys:String x:Key="Notification_ProcessMonitorErrorTitle">Fehler im Prozessmonitor</sys:String>
     <sys:String x:Key="Notification_AffinityBlockedTitle">CPU-Zuweisung blockiert</sys:String>
     <sys:String x:Key="Notification_AffinityAppliedTitle">CPU-Zuweisung angewendet</sys:String>

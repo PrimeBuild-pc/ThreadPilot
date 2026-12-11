@@ -73,6 +73,10 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Flags: nowait; Check: IsThreadPilotUpdate
 
+; ThreadPilot registers its notification identity itself at runtime; uninstall only removes it.
+[Registry]
+Root: HKCU; Subkey: "Software\Classes\AppUserModelId\PrimeBuild.ThreadPilot"; Flags: uninsdeletekey dontcreatekey
+
 [UninstallDelete]
 Type: dirifempty; Name: "{app}"
 

@@ -416,13 +416,14 @@
     <sys:String x:Key="SettingsView_NotificationLevelAll">全部显示</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelWarningsErrors">仅警告与错误</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelSilent">静音模式</sys:String>
-    <sys:String x:Key="SettingsView_EnableBalloon">启用系统托盘气泡通知</sys:String>
-    <sys:String x:Key="SettingsView_EnableToast">启用 Windows 吐司通知 (Windows 10+)</sys:String>
+    <sys:String x:Key="SettingsView_QuietDuringGameBoost">Game Boost 期间将通知静默发送到通知中心</sys:String>
+    <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">打开 Windows 通知设置</sys:String>
+    <sys:String x:Key="SettingsView_EnableToast">自动事件的 Windows 通知</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">通知事件类别</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">电源计划变更</sys:String>
     <sys:String x:Key="SettingsView_NotifyProcess">进程监控事件</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">错误与异常通知</sys:String>
-    <sys:String x:Key="SettingsView_NotifySuccess">操作成功提示</sys:String>
+    <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost 通知</sys:String>
     <sys:String x:Key="SettingsView_Duration">持续显示时间 (毫秒):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">测试通知发送</sys:String>
     
@@ -717,6 +718,10 @@
     <sys:String x:Key="Notification_GameBoostActivatedFormat">已为 {0} 启用游戏加速模式</sys:String>
     <sys:String x:Key="Notification_GameBoostDeactivatedTitle">游戏加速已关闭</sys:String>
     <sys:String x:Key="Notification_GameBoostDeactivatedFormat">游戏加速模式已关闭，持续时间: {0}</sys:String>
+    <sys:String x:Key="Notification_RuleAppliedTitle">规则已应用</sys:String>
+    <sys:String x:Key="Notification_RuleAppliedFormat">已将持久规则应用于“{0}”</sys:String>
+    <sys:String x:Key="Notification_RuleFailedTitle">规则未应用</sys:String>
+    <sys:String x:Key="Notification_RuleFailedFormat">无法将持久规则应用于“{0}”：{1}</sys:String>
     <sys:String x:Key="Notification_ProcessMonitorErrorTitle">进程监控器错误</sys:String>
     <sys:String x:Key="Notification_AffinityBlockedTitle">CPU 分配被阻止</sys:String>
     <sys:String x:Key="Notification_AffinityAppliedTitle">CPU 分配已应用</sys:String>

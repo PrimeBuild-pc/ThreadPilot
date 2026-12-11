@@ -2,6 +2,7 @@ namespace ThreadPilot.Core.Tests
 {
     using Microsoft.Extensions.Logging.Abstractions;
     using Moq;
+    using ThreadPilot.Helpers;
     using ThreadPilot.Models;
     using ThreadPilot.Services;
 
@@ -131,13 +132,18 @@ namespace ThreadPilot.Core.Tests
 
             public Mock<ILocalizationService> Localization { get; } = new(MockBehavior.Loose);
 
+            public Mock<IToastPresenter> Toast { get; } = new(MockBehavior.Loose);
+
             public Harness(IReadOnlyDictionary<string, string> localizedStrings)
             {
                 this.localizedStrings = localizedStrings;
                 this.Settings.SetupGet(service => service.Settings).Returns(new ApplicationSettingsModel
                 {
-                    EnableToastNotifications = false,
+                    EnableToastNotifications = true,
                 });
+
+                // No toast registration here, so system events fall back to the tray balloon.
+                this.Toast.SetupGet(toast => toast.Availability).Returns(ToastAvailability.Unavailable);
                 this.Localization
                     .Setup(service => service.GetString(It.IsAny<string>()))
                     .Returns<string>(this.GetLocalizedString);
@@ -149,7 +155,8 @@ namespace ThreadPilot.Core.Tests
                     NullLogger<NotificationService>.Instance,
                     this.Settings.Object,
                     this.Tray.Object,
-                    this.Localization.Object);
+                    this.Localization.Object,
+                    this.Toast.Object);
             }
 
             private string GetLocalizedString(string key)
