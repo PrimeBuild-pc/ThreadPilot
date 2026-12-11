@@ -343,9 +343,10 @@
                     <Border Style="{StaticResource SubSettingRowStyle}">
                         <DockPanel>
                             <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                             IsChecked="{Binding Settings.EnableBalloonNotifications}"
-                                             AutomationProperties.Name="{DynamicResource SettingsView_EnableBalloon}"/>
-                            <TextBlock Text="{DynamicResource SettingsView_EnableBalloon}" Style="{StaticResource SettingTitleStyle}"/>
+                                             IsChecked="{Binding Settings.QuietNotificationsDuringGameBoost}"
+                                             IsEnabled="{Binding Settings.EnableToastNotifications}"
+                                             AutomationProperties.Name="{DynamicResource SettingsView_QuietDuringGameBoost}"/>
+                            <TextBlock Text="{DynamicResource SettingsView_QuietDuringGameBoost}" Style="{StaticResource SettingTitleStyle}"/>
                         </DockPanel>
                     </Border>
                     <Border Style="{StaticResource SubSettingRowStyle}">
@@ -355,27 +356,18 @@
                                 <CheckBox Content="{DynamicResource SettingsView_NotifyPowerPlan}" IsChecked="{Binding Settings.EnablePowerPlanChangeNotifications}" Margin="0,0,24,4"/>
                                 <CheckBox Content="{DynamicResource SettingsView_NotifyProcess}" IsChecked="{Binding Settings.EnableProcessMonitoringNotifications}" Margin="0,0,24,4"/>
                                 <CheckBox Content="{DynamicResource SettingsView_NotifyError}" IsChecked="{Binding Settings.EnableErrorNotifications}" Margin="0,0,24,4"/>
-                                <CheckBox Content="{DynamicResource SettingsView_NotifySuccess}" IsChecked="{Binding Settings.EnableSuccessNotifications}" Margin="0,0,24,4"/>
+                                <CheckBox Content="{DynamicResource SettingsView_NotifyGameBoost}" IsChecked="{Binding Settings.EnableGameBoostNotifications}" Margin="0,0,24,4"/>
                             </WrapPanel>
                         </StackPanel>
                     </Border>
                     <Border Style="{StaticResource SubSettingRowStyle}">
                         <DockPanel>
-                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
-                                <Slider Width="200" VerticalAlignment="Center"
-                                        Value="{Binding Settings.NotificationDisplayDurationMs}"
-                                        Minimum="1000" Maximum="30000" TickFrequency="1000" IsSnapToTickEnabled="True"
-                                        AutomationProperties.Name="{DynamicResource SettingsView_Duration}"/>
-                                <TextBlock Text="{Binding Settings.NotificationDisplayDurationMs}" MinWidth="52" TextAlignment="Right" VerticalAlignment="Center"/>
-                            </StackPanel>
-                            <TextBlock Text="{DynamicResource SettingsView_Duration}" Style="{StaticResource SettingTitleStyle}"/>
-                        </DockPanel>
-                    </Border>
-                    <Border Style="{StaticResource SubSettingRowStyle}">
-                        <DockPanel>
-                            <Button DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                            <Button DockPanel.Dock="Right" Margin="8,0,0,0" VerticalAlignment="Center"
                                     Content="{DynamicResource SettingsView_TestNotification}"
                                     Command="{Binding TestNotificationCommand}"/>
+                            <Button DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                    Content="{DynamicResource SettingsView_OpenWindowsNotificationSettings}"
+                                    Command="{Binding OpenWindowsNotificationSettingsCommand}"/>
                             <TextBlock/>
                         </DockPanel>
                     </Border>

@@ -134,6 +134,7 @@ namespace ThreadPilot.Services
             services.AddSingleton<ISelfResourceManagementService, SelfResourceManagementService>();
 
             // User interface services
+            services.AddSingleton<IToastPresenter, WindowsToastPresenter>();
             services.AddSingleton<INotificationService, NotificationService>();
             services.AddSingleton<ISystemTrayService, SystemTrayService>();
 

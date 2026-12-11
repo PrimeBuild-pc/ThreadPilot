@@ -19,9 +19,11 @@ namespace ThreadPilot.Services
 
         Task ShowNotificationAsync(NotificationModel notification);
 
-        Task ShowBalloonTipAsync(string title, string message, NotificationType type = NotificationType.Information, int timeoutMs = 3000);
+        /// <summary>Notifies an automatic persistent rule result, at most once per rule per app session.</summary>
+        Task ShowPersistentRuleNotificationAsync(string ruleId, string processName, bool success, string? detail = null);
 
-        Task ShowToastNotificationAsync(string title, string message, NotificationType type = NotificationType.Information);
+        /// <summary>Notifies a Game Boost session start or end; while a session runs, other toasts can stay silent.</summary>
+        Task ShowGameBoostNotificationAsync(bool activated, string gameName, TimeSpan? duration = null);
 
         Task ShowPowerPlanChangeNotificationAsync(string oldPlan, string newPlan, string processName = "");
 
@@ -29,7 +31,7 @@ namespace ThreadPilot.Services
 
         Task ShowCpuAffinityNotificationAsync(string processName, string affinityInfo);
 
-        Task ShowErrorNotificationAsync(string title, string message, Exception? exception = null);
+        Task ShowErrorNotificationAsync(string title, string message, Exception? exception = null, bool isSystemEvent = false);
 
         Task ShowSuccessNotificationAsync(string title, string message);
 

@@ -702,7 +702,8 @@ namespace ThreadPilot.Services
                     this.notificationService.ShowErrorNotificationAsync(
                         "Process Monitor Error",
                         details ?? status,
-                        error),
+                        error,
+                        isSystemEvent: true),
                     ex =>
                 {
                     this.logger.LogError(ex, "Failed to show error notification");
@@ -785,9 +786,16 @@ namespace ThreadPilot.Services
                         result.ProcessName,
                         result.ProcessId,
                         $"Persistent rule '{result.RuleId}' applied automatically");
+                    await this.notificationService.ShowPersistentRuleNotificationAsync(result.RuleId, result.ProcessName, success: true);
                 }
                 else
                 {
+                    if (!result.IsProcessExited)
+                    {
+                        await this.notificationService.ShowPersistentRuleNotificationAsync(
+                            result.RuleId, result.ProcessName, success: false, result.UserMessage);
+                    }
+
                     this.logger.LogDebug(
                         "Persistent rule {RuleId} was not applied to process {ProcessName} (PID: {ProcessId}): {Message}",
                         result.RuleId,

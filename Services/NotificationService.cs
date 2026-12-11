@@ -7,6 +7,7 @@ namespace ThreadPilot.Services
     using System.Threading.Tasks;
     using System.Windows.Forms;
     using Microsoft.Extensions.Logging;
+    using ThreadPilot.Helpers;
     using ThreadPilot.Models;
 
     public class NotificationService : INotificationService, IDisposable
@@ -17,8 +18,11 @@ namespace ThreadPilot.Services
         private readonly IApplicationSettingsService settingsService;
         private readonly ISystemTrayService systemTrayService;
         private readonly ILocalizationService localizationService;
+        private readonly IToastPresenter toastPresenter;
         private readonly List<NotificationModel> notificationHistory;
+        private readonly HashSet<string> notifiedRules = new(StringComparer.OrdinalIgnoreCase);
         private ApplicationSettingsModel settings;
+        private volatile bool gameBoostActive;
         private bool disposed = false;
 
         public event EventHandler<NotificationEventArgs>? NotificationShown;
@@ -33,12 +37,14 @@ namespace ThreadPilot.Services
             ILogger<NotificationService> logger,
             IApplicationSettingsService settingsService,
             ISystemTrayService systemTrayService,
-            ILocalizationService localizationService)
+            ILocalizationService localizationService,
+            IToastPresenter toastPresenter)
         {
             this.logger = logger ?? throw new ArgumentNullException(nameof(logger));
             this.settingsService = settingsService ?? throw new ArgumentNullException(nameof(settingsService));
             this.systemTrayService = systemTrayService ?? throw new ArgumentNullException(nameof(systemTrayService));
             this.localizationService = localizationService ?? throw new ArgumentNullException(nameof(localizationService));
+            this.toastPresenter = toastPresenter ?? throw new ArgumentNullException(nameof(toastPresenter));
 
             this.notificationHistory = new List<NotificationModel>();
             this.settings = this.settingsService.Settings;
@@ -100,17 +106,7 @@ namespace ThreadPilot.Services
                 notification.DurationMs = NotificationDisplayDurationMs;
                 this.AddToHistory(notification);
 
-                // Show balloon tip if enabled
-                if (this.settings.EnableBalloonNotifications)
-                {
-                    await this.ShowBalloonTipInternalAsync(notification);
-                }
-
-                // Show toast notification if enabled and available
-                if (this.settings.EnableToastNotifications)
-                {
-                    await this.ShowToastNotificationInternalAsync(notification);
-                }
+                await this.DeliverToWindowsAsync(notification);
 
                 // Fire event
                 this.NotificationShown?.Invoke(this, new NotificationEventArgs(notification));
@@ -120,39 +116,6 @@ namespace ThreadPilot.Services
             catch (Exception ex)
             {
                 this.logger.LogError(ex, "Error showing notification: {Title}", notification.Title);
-            }
-        }
-
-        public async Task ShowBalloonTipAsync(string title, string message, NotificationType type = NotificationType.Information, int timeoutMs = 3000)
-        {
-            var notification = new NotificationModel(title, message, type)
-            {
-                DurationMs = NotificationDisplayDurationMs,
-                Category = "BalloonTip",
-                SourceService = "NotificationService",
-            };
-
-            if (this.settings.EnableBalloonNotifications && this.AreNotificationsEnabled(type))
-            {
-                this.AddToHistory(notification);
-                await this.ShowBalloonTipInternalAsync(notification);
-                this.NotificationShown?.Invoke(this, new NotificationEventArgs(notification));
-            }
-        }
-
-        public async Task ShowToastNotificationAsync(string title, string message, NotificationType type = NotificationType.Information)
-        {
-            var notification = new NotificationModel(title, message, type)
-            {
-                Category = "Toast",
-                SourceService = "NotificationService",
-            };
-
-            if (this.settings.EnableToastNotifications && this.AreNotificationsEnabled(type))
-            {
-                this.AddToHistory(notification);
-                await this.ShowToastNotificationInternalAsync(notification);
-                this.NotificationShown?.Invoke(this, new NotificationEventArgs(notification));
             }
         }
 
@@ -179,6 +142,8 @@ namespace ThreadPilot.Services
                 Category = "PowerPlan",
                 SourceService = "PowerPlanService",
                 Priority = NotificationPriority.Normal,
+                IsSystemEvent = true,
+                Tag = "powerplan",
             };
 
             await this.ShowNotificationAsync(notification);
@@ -227,7 +192,7 @@ namespace ThreadPilot.Services
             await this.ShowNotificationAsync(notification);
         }
 
-        public async Task ShowErrorNotificationAsync(string title, string message, Exception? exception = null)
+        public async Task ShowErrorNotificationAsync(string title, string message, Exception? exception = null, bool isSystemEvent = false)
         {
             if (!this.settings.EnableErrorNotifications)
             {
@@ -242,9 +207,55 @@ namespace ThreadPilot.Services
                 SourceService = "System",
                 Priority = NotificationPriority.High,
                 IsPersistent = true,
+                IsSystemEvent = isSystemEvent,
             };
 
             await this.ShowNotificationAsync(notification);
+        }
+
+        public async Task ShowPersistentRuleNotificationAsync(string ruleId, string processName, bool success, string? detail = null)
+        {
+            lock (this.notifiedRules)
+            {
+                if (!this.notifiedRules.Add(ruleId))
+                {
+                    return;
+                }
+            }
+
+            var title = this.GetLocalizedString(success ? "Notification_RuleAppliedTitle" : "Notification_RuleFailedTitle");
+            var message = success
+                ? string.Format(this.GetLocalizedString("Notification_RuleAppliedFormat"), processName)
+                : string.Format(this.GetLocalizedString("Notification_RuleFailedFormat"), processName, detail ?? string.Empty);
+
+            await this.ShowNotificationAsync(new NotificationModel(title, message, success ? NotificationType.ProcessMonitoring : NotificationType.Warning)
+            {
+                Category = "PersistentRule",
+                SourceService = "PersistentRuleAutoApplyService",
+                IsSystemEvent = true,
+                Tag = $"rule-{ruleId}",
+            });
+        }
+
+        public async Task ShowGameBoostNotificationAsync(bool activated, string gameName, TimeSpan? duration = null)
+        {
+            this.gameBoostActive = activated;
+
+            var title = this.GetLocalizedString(activated ? "Notification_GameBoostActivatedTitle" : "Notification_GameBoostDeactivatedTitle");
+            var message = activated
+                ? string.Format(this.GetLocalizedString("Notification_GameBoostActivatedFormat"), gameName)
+                : string.Format(this.GetLocalizedString("Notification_GameBoostDeactivatedFormat"), FormatDuration(duration ?? TimeSpan.Zero));
+
+            await this.ShowNotificationAsync(new NotificationModel(title, message, NotificationType.GameBoost)
+            {
+                Category = "GameBoost",
+                SourceService = "GameSessionService",
+                IsSystemEvent = true,
+
+                // The game has just started in front of the user: the start goes only to the Notification Center.
+                IsSilent = activated,
+                Tag = "gameboost",
+            });
         }
 
         public async Task ShowSuccessNotificationAsync(string title, string message)
@@ -332,6 +343,7 @@ namespace ThreadPilot.Services
                 NotificationType.ProcessMonitoring => this.settings.EnableProcessMonitoringNotifications,
                 NotificationType.Error => this.settings.EnableErrorNotifications,
                 NotificationType.Success => this.settings.EnableSuccessNotifications,
+                NotificationType.GameBoost => this.settings.EnableGameBoostNotifications,
                 _ => true,
             };
         }
@@ -378,18 +390,34 @@ namespace ThreadPilot.Services
             }
         }
 
-        private async Task ShowToastNotificationInternalAsync(NotificationModel notification)
+        private static string FormatDuration(TimeSpan duration) =>
+            duration.TotalHours >= 1 ? $"{(int)duration.TotalHours} h {duration.Minutes} min" : $"{Math.Max(1, (int)Math.Round(duration.TotalMinutes))} min";
+
+        private async Task DeliverToWindowsAsync(NotificationModel notification)
         {
-            try
+            var delivery = NotificationRoutingPolicy.Decide(
+                notification.IsSystemEvent,
+                notification.Type,
+                this.settings.EnableToastNotifications,
+                this.gameBoostActive,
+                this.settings.QuietNotificationsDuringGameBoost,
+                notification.IsSilent,
+                notification.IsSystemEvent ? this.toastPresenter.Availability : ToastAvailability.Unavailable);
+
+            switch (delivery)
             {
-                // Toast notifications would require Windows 10+ and additional setup
-                // For now, we'll just log it
-                this.logger.LogDebug("Toast notification: {Title} - {Message}", notification.Title, notification.Message);
-                await Task.CompletedTask;
-            }
-            catch (Exception ex)
-            {
-                this.logger.LogError(ex, "Error showing toast notification");
+                case NotificationDelivery.Toast:
+                case NotificationDelivery.SilentToast:
+                    var silent = delivery == NotificationDelivery.SilentToast;
+                    if (!this.toastPresenter.Show(notification.Title, notification.Message, notification.Tag, silent) && !silent)
+                    {
+                        await this.ShowBalloonTipInternalAsync(notification);
+                    }
+
+                    break;
+                case NotificationDelivery.Balloon:
+                    await this.ShowBalloonTipInternalAsync(notification);
+                    break;
             }
         }
 

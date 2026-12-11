@@ -416,13 +416,14 @@
     <sys:String x:Key="SettingsView_NotificationLevelAll">Все</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelWarningsErrors">Только предупреждения/ошибки</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelSilent">Тихий</sys:String>
-    <sys:String x:Key="SettingsView_EnableBalloon">Включить всплывающие уведомления (в системном трее)</sys:String>
-    <sys:String x:Key="SettingsView_EnableToast">Включить всплывающие уведомления (Windows 10+)</sys:String>
+    <sys:String x:Key="SettingsView_QuietDuringGameBoost">Во время Game Boost отправлять уведомления без всплывающего окна в центр уведомлений</sys:String>
+    <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Открыть параметры уведомлений Windows</sys:String>
+    <sys:String x:Key="SettingsView_EnableToast">Уведомления Windows об автоматических событиях</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">Типы уведомлений</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">Изменения в схеме электропитания</sys:String>
     <sys:String x:Key="SettingsView_NotifyProcess">События мониторинга процесса</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">Уведомления об ошибках</sys:String>
-    <sys:String x:Key="SettingsView_NotifySuccess">Уведомления об успехах</sys:String>
+    <sys:String x:Key="SettingsView_NotifyGameBoost">Уведомления Game Boost</sys:String>
     <sys:String x:Key="SettingsView_Duration">Длительность (мс):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">Тестовое уведомление</sys:String>
 
@@ -717,6 +718,10 @@
     <sys:String x:Key="Notification_GameBoostActivatedFormat">Режим Game Boost активирован для {0}</sys:String>
     <sys:String x:Key="Notification_GameBoostDeactivatedTitle">Ускорение игры отключено</sys:String>
     <sys:String x:Key="Notification_GameBoostDeactivatedFormat">Режим Game Boost отключен после {0}</sys:String>
+    <sys:String x:Key="Notification_RuleAppliedTitle">Правило применено</sys:String>
+    <sys:String x:Key="Notification_RuleAppliedFormat">Постоянное правило применено к '{0}'</sys:String>
+    <sys:String x:Key="Notification_RuleFailedTitle">Правило не применено</sys:String>
+    <sys:String x:Key="Notification_RuleFailedFormat">Не удалось применить постоянное правило к '{0}': {1}</sys:String>
     <sys:String x:Key="Notification_ProcessMonitorErrorTitle">Ошибка монитора процесса</sys:String>
     <sys:String x:Key="Notification_AffinityBlockedTitle">Назначение ЦП заблокировано</sys:String>
     <sys:String x:Key="Notification_AffinityAppliedTitle">Назначение ЦП применено</sys:String>

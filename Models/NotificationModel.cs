@@ -47,6 +47,18 @@ namespace ThreadPilot.Models
         [ObservableProperty]
         private string? sourceService;
 
+        /// <summary>Gets or sets a value indicating whether an automatic background event raised it; only these reach Windows.</summary>
+        [ObservableProperty]
+        private bool isSystemEvent;
+
+        /// <summary>Gets or sets a value indicating whether it goes straight to the Notification Center, without a banner.</summary>
+        [ObservableProperty]
+        private bool isSilent;
+
+        /// <summary>Gets or sets the toast tag: a newer toast with the same tag replaces the older one.</summary>
+        [ObservableProperty]
+        private string? tag;
+
         public NotificationModel()
         {
         }
@@ -81,6 +93,7 @@ namespace ThreadPilot.Models
             NotificationType.PowerPlanChange => "Power Plan",
             NotificationType.ProcessMonitoring => "Process Monitor",
             NotificationType.CpuAffinity => "CPU Affinity",
+            NotificationType.GameBoost => "Game Boost",
             _ => "Unknown",
         };
 
@@ -98,6 +111,7 @@ namespace ThreadPilot.Models
         PowerPlanChange,
         ProcessMonitoring,
         CpuAffinity,
+        GameBoost,
     }
 
     public enum NotificationPriority

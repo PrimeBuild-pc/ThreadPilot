@@ -624,6 +624,7 @@
                 // Subscribe to tray events
                 this.UnsubscribeSystemTrayEvents();
                 this.systemTrayService.ShowMainWindowRequested += this.OnShowMainWindowRequested;
+                this.serviceProvider.GetRequiredService<IToastPresenter>().Activated += this.OnToastActivated;
                 this.systemTrayService.DashboardRequested += this.OnDashboardRequested;
                 this.systemTrayService.ExitRequested += this.OnExitRequested;
                 this.systemTrayService.MonitoringToggleRequested += this.OnMonitoringToggleRequested;
@@ -669,6 +670,7 @@
                 // Subscribe to essential tray events only
                 this.UnsubscribeSystemTrayEvents();
                 this.systemTrayService.ShowMainWindowRequested += this.OnShowMainWindowRequested;
+                this.serviceProvider.GetRequiredService<IToastPresenter>().Activated += this.OnToastActivated;
                 this.systemTrayService.DashboardRequested += this.OnDashboardRequested;
                 this.systemTrayService.ExitRequested += this.OnExitRequested;
 
@@ -720,6 +722,12 @@
         private void OnShowMainWindowRequested(object? sender, EventArgs e)
         {
             this.ShowWindowFromTray();
+        }
+
+        // Toast clicks arrive on a WinRT thread pool thread.
+        private void OnToastActivated(object? sender, EventArgs e)
+        {
+            this.Dispatcher.BeginInvoke(this.ShowWindowFromTray);
         }
 
         private void OnExitRequested(object? sender, EventArgs e)
@@ -2404,6 +2412,7 @@
         private void UnsubscribeSystemTrayEvents()
         {
             this.systemTrayService.ShowMainWindowRequested -= this.OnShowMainWindowRequested;
+            this.serviceProvider.GetRequiredService<IToastPresenter>().Activated -= this.OnToastActivated;
             this.systemTrayService.DashboardRequested -= this.OnDashboardRequested;
             this.systemTrayService.ExitRequested -= this.OnExitRequested;
             this.systemTrayService.MonitoringToggleRequested -= this.OnMonitoringToggleRequested;

@@ -1027,7 +1027,7 @@ namespace ThreadPilot.Core.Tests
                 x => x.ShowNotificationAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<NotificationType>()),
                 Times.Never);
             notificationService.Verify(
-                x => x.ShowErrorNotificationAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<Exception?>()),
+                x => x.ShowErrorNotificationAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<Exception?>(), It.IsAny<bool>()),
                 Times.Never);
         }
 
@@ -1441,9 +1441,11 @@ namespace ThreadPilot.Core.Tests
             notificationService.SetupGet(x => x.NotificationHistory).Returns(Array.Empty<NotificationModel>());
             notificationService.Setup(x => x.ShowPowerPlanChangeNotificationAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>()))
                 .Returns(Task.CompletedTask);
-            notificationService.Setup(x => x.ShowErrorNotificationAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<Exception?>()))
+            notificationService.Setup(x => x.ShowErrorNotificationAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<Exception?>(), It.IsAny<bool>()))
                 .Returns(Task.CompletedTask);
             notificationService.Setup(x => x.ShowNotificationAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<NotificationType>()))
+                .Returns(Task.CompletedTask);
+            notificationService.Setup(x => x.ShowPersistentRuleNotificationAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<string?>()))
                 .Returns(Task.CompletedTask);
             return notificationService;
         }

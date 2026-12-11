@@ -383,7 +383,7 @@ namespace ThreadPilot.Services
 
         public void ShowTrayNotification(string title, string message, NotificationType type = NotificationType.Information, int timeoutMs = 3000)
         {
-            if (this.notifyIcon == null || !this.settings.EnableBalloonNotifications)
+            if (this.notifyIcon == null)
             {
                 return;
             }

@@ -49,6 +49,12 @@ namespace ThreadPilot.Models
         private bool enableSuccessNotifications = true;
 
         [ObservableProperty]
+        private bool enableGameBoostNotifications = true;
+
+        [ObservableProperty]
+        private bool quietNotificationsDuringGameBoost = true;
+
+        [ObservableProperty]
         private bool minimizeToTray = true;
 
         [ObservableProperty]
@@ -222,6 +228,8 @@ namespace ThreadPilot.Models
             this.EnableProcessMonitoringNotifications = other.EnableProcessMonitoringNotifications;
             this.EnableErrorNotifications = other.EnableErrorNotifications;
             this.EnableSuccessNotifications = other.EnableSuccessNotifications;
+            this.EnableGameBoostNotifications = other.EnableGameBoostNotifications;
+            this.QuietNotificationsDuringGameBoost = other.QuietNotificationsDuringGameBoost;
             this.MinimizeToTray = other.MinimizeToTray;
             this.CloseToTray = other.CloseToTray;
             this.StartMinimized = other.StartMinimized;

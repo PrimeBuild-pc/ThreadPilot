@@ -234,6 +234,7 @@ namespace ThreadPilot.Services
         private readonly TimeProvider timeProvider;
         private readonly ILogger<GameSessionService> logger;
         private readonly IActivityAuditService? activityAuditService;
+        private readonly INotificationService? notificationService;
         private readonly string journalPath;
         private readonly SemaphoreSlim stateLock = new(1, 1);
         private readonly HashSet<(int ProcessId, long StartTimeUtcTicks, GameBoostSetting Setting)> attempted = new();
@@ -255,6 +256,7 @@ namespace ThreadPilot.Services
         private readonly HashSet<(int ProcessId, long StartTicks)> reportedUnreadableForeground = new();
         private string? lastTickFailure;
         private GameSession? session;
+        private long sessionStartTimestamp;
         private IGameProcessHandle? gameHandle;
         private GameBoostDecision? cachedDecision;
         private GameBoostMode cachedDecisionMode;
@@ -279,7 +281,8 @@ namespace ThreadPilot.Services
             ILogger<GameSessionService> logger,
             string? journalPath = null,
             IActivityAuditService? activityAuditService = null,
-            TimeProvider? timeProvider = null)
+            TimeProvider? timeProvider = null,
+            INotificationService? notificationService = null)
         {
             this.settingsService = settingsService ?? throw new ArgumentNullException(nameof(settingsService));
             this.topologyProvider = topologyProvider ?? throw new ArgumentNullException(nameof(topologyProvider));
@@ -297,6 +300,7 @@ namespace ThreadPilot.Services
             this.logger = logger ?? throw new ArgumentNullException(nameof(logger));
             this.journalPath = journalPath ?? Path.Combine(StoragePaths.AppDataRoot, "game_boost_journal.json");
             this.activityAuditService = activityAuditService;
+            this.notificationService = notificationService;
 
             this.settingsService.SettingsChanged += this.OnSettingsChanged;
         }
@@ -393,7 +397,7 @@ namespace ThreadPilot.Services
                 }
                 else
                 {
-                    await this.EndSessionAsync("ThreadPilot is closing").ConfigureAwait(false);
+                    await this.EndSessionAsync("ThreadPilot is closing", notify: false).ConfigureAwait(false);
                 }
             }
             finally
@@ -540,9 +544,11 @@ namespace ThreadPilot.Services
             }
 
             this.session = new GameSession(game, startTicks, sessionId, Path.GetDirectoryName(game.ExecutablePath));
+            this.sessionStartTimestamp = this.timeProvider.GetTimestamp();
             this.ResetSessionState();
             this.logger.LogInformation("Game Boost session started for {Game} (PID {ProcessId})", game.Name, game.ProcessId);
             await this.AuditSessionStartAsync(game).ConfigureAwait(false);
+            await this.NotifyAsync(n => n.ShowGameBoostNotificationAsync(activated: true, game.Name)).ConfigureAwait(false);
             await this.ApplyToSessionAsync(includeGame: true).ConfigureAwait(false);
         }
 
@@ -1046,7 +1052,7 @@ namespace ThreadPilot.Services
             }
         }
 
-        private async Task EndSessionAsync(string reason)
+        private async Task EndSessionAsync(string reason, bool notify = true)
         {
             if (this.session == null && this.journal.Count == 0)
             {
@@ -1067,6 +1073,40 @@ namespace ThreadPilot.Services
                 failed.Count > 0 ? ActivityAuditSeverity.Warning : ActivityAuditSeverity.Info,
                 gameName == null ? $"Changes restored: {reason}" : $"Session ended for {gameName}: {reason}",
                 DescribeRestore(restored, left, failed)).ConfigureAwait(false);
+
+            if (!notify)
+            {
+                return;
+            }
+
+            if (gameName != null)
+            {
+                var duration = this.timeProvider.GetElapsedTime(this.sessionStartTimestamp);
+                await this.NotifyAsync(n => n.ShowGameBoostNotificationAsync(activated: false, gameName, duration)).ConfigureAwait(false);
+            }
+
+            if (failed.Count > 0)
+            {
+                await this.NotifyAsync(n => n.ShowErrorNotificationAsync("Game Boost", DescribeRestore(restored, left, failed), isSystemEvent: true)).ConfigureAwait(false);
+            }
+        }
+
+        // A notification must never break a session start or a restore.
+        private async Task NotifyAsync(Func<INotificationService, Task> notify)
+        {
+            if (this.notificationService == null)
+            {
+                return;
+            }
+
+            try
+            {
+                await notify(this.notificationService).ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogWarning(ex, "Game Boost notification failed");
+            }
         }
 
         private async Task<(int Restored, int LeftAlone, List<string> Failed)> RestoreAllAsync()
