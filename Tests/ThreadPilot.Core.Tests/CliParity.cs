@@ -103,6 +103,7 @@ namespace ThreadPilot.Core.Tests
             ["SettingsViewModel.ResetToDefaultsCommand"] = "settings reset (phase 4)",
             ["SettingsViewModel.SaveSettingsCommand"] = "settings set (phase 4)",
             ["SettingsViewModel.TestNotificationCommand"] = "excluded: GUI notification preview (CLI actions never notify, decision 18)",
+            ["SettingsViewModel.OpenWindowsNotificationSettingsCommand"] = "excluded: opens the Windows notification settings page (CLI actions never notify, decision 18)",
             ["SystemTweakItem.ActionCommand"] = "tweak set <name> (phase 3)",
             ["SystemTweakItem.ToggleCommand"] = "tweak set <name> on|off (phase 3)",
             ["SystemTweaksViewModel.InspectGameCommand"] = "gameboost inspect",
