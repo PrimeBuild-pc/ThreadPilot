@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101929">
-  <title>ThreadPilot — CPU sets and process control for Windows 11</title>
-  <meta name="description" content="Tune CPU Sets, affinity, priorities and power plans on Windows 11 with ThreadPilot. Save process rules and compare two PresentMon captures.">
+  <title>ThreadPilot — Free, lightweight process control for Windows 11</title>
+  <meta name="description" content="Free, open-source process control for Windows 11. Choose CPU Sets, save process rules, and see what changed with ThreadPilot.">
   <link rel="canonical" href="https://primebuild-pc.github.io/ThreadPilot/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ThreadPilot — Process control for Windows 11">
-  <meta property="og:description" content="Choose where your Windows processes run, save rules, and measure what changes.">
+  <meta property="og:description" content="Free, lightweight process control for Windows 11. Choose CPU Sets, set priorities and save rules you can review and undo.">
   <meta property="og:url" content="https://primebuild-pc.github.io/ThreadPilot/">
   <meta property="og:image" content="https://primebuild-pc.github.io/ThreadPilot/assets/social.jpg">
   <meta property="og:image:alt" content="The Processes page in ThreadPilot">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="tour.css?v=3">
   <script src="motion.js?v=3" defer></script>
   <script src="tour.js?v=3" defer></script>
@@ -26,7 +26,7 @@
   <header class="masthead">
     <div class="wrap bar">
       <a class="brand" href="./"><img src="assets/icon.png" alt="" width="34" height="34">ThreadPilot</a>
-      <nav aria-label="Main"><a href="#controls">Controls</a><a href="#interface">App tour</a><a href="#diagnostics">Diagnostics</a></nav>
+      <nav aria-label="Main"><a href="#footprint">Footprint</a><a href="#controls">Controls</a><a href="#interface">App tour</a><a href="#diagnostics">Diagnostics</a></nav>
       <a class="nav-cta" href="#download">Download <span aria-hidden="true">↗</span></a>
     </div>
   </header>
@@ -34,12 +34,13 @@
     <section class="hero" aria-labelledby="headline">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">PROCESS CONTROL FOR WINDOWS 11</p>
+          <p class="eyebrow">FREE, OPEN-SOURCE PROCESS CONTROL</p>
           <h1 id="headline">Put work on<br><em>the right cores.</em></h1>
-          <p class="lead">Choose CPU Sets, set process priorities and save rules for the next launch. ThreadPilot shows what changed and lets you undo it.</p>
+          <p class="lead">Choose which cores your Windows 11 apps use, set priorities and save rules for the next launch. See what changed and undo a recent change from the app.</p>
+          <p class="hero-promise"><a href="#footprint">~35 MB in the tray</a> · No telemetry · No paid tier</p>
           <div class="actions">
             <a class="button primary" href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest">Download ThreadPilot <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#controls">Explore the controls <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#game-boost">Try a game session <span aria-hidden="true">↓</span></a>
           </div>
           <label class="motion-control" data-motion-control hidden>
             <span>Animations</span>
@@ -74,6 +75,27 @@
         </div>
       </div>
     </section>
+    <section id="footprint" class="footprint" aria-labelledby="footprint-title">
+      <div class="wrap footprint-grid">
+        <div>
+          <p class="eyebrow">LIGHTWEIGHT BY DESIGN</p>
+          <h2 id="footprint-title">Small enough to leave in the tray.</h2>
+          <p>Set the rules you want, then minimize ThreadPilot. Your saved rules apply while it runs, and the Activity log shows what it did.</p>
+          <p class="project-links"><a href="https://github.com/PrimeBuild-pc/ThreadPilot">Browse the source <span aria-hidden="true">↗</span></a><a href="https://github.com/PrimeBuild-pc/ThreadPilot/blob/main/docs/PRIVACY.md">Privacy details <span aria-hidden="true">↗</span></a></p>
+        </div>
+        <div class="footprint-measurements">
+          <div class="footprint-mode">
+            <h3>Minimized to tray</h3>
+            <dl><div><dt>Working set</dt><dd>~35 <span>MB</span></dd></div><div><dt>CPU usage</dt><dd>0–0.13<span>%</span></dd></div></dl>
+          </div>
+          <div class="footprint-mode">
+            <h3>Processes window open</h3>
+            <dl><div><dt>Private memory</dt><dd>~215 <span>MB</span></dd></div><div><dt>CPU usage</dt><dd>~0.7–1.0<span>%</span></dd></div></dl>
+          </div>
+          <p>ThreadPilot v1.9.2 on a Ryzen 7 5800X3D with about 300 processes. CPU values are a share of one logical CPU. <a href="https://github.com/PrimeBuild-pc/ThreadPilot#performance-footprint">Measurement notes ↗</a></p>
+        </div>
+      </div>
+    </section>
     <section id="controls" class="controls" aria-labelledby="controls-title">
       <div class="wrap">
         <h2 id="controls-title">From topology<br>to process rules.</h2>
@@ -94,6 +116,33 @@
             <p>Opt into Game Boost to assign cores for a foreground game. ThreadPilot restores the tracked settings when the game closes.</p>
           </article>
         </div>
+      </div>
+    </section>
+    <section id="game-boost" class="wrap boost-demo" aria-labelledby="boost-demo-title">
+      <div class="boost-intro">
+        <p class="eyebrow">GAME BOOST</p>
+        <h2 id="boost-demo-title">Start a game.<br>See what changes.</h2>
+        <p>Enable Game Boost to give a supported foreground game its own CPU assignment. Follow the session on an illustrative Intel hybrid CPU, from the first detected launch to restoration.</p>
+      </div>
+      <div class="boost-session">
+        <fieldset>
+          <legend>Walk through a game session</legend>
+          <div class="sets">
+            <label><input type="radio" name="game-session" value="before" checked><span>Before launch</span></label>
+            <label><input type="radio" name="game-session" value="running"><span>Game running</span></label>
+            <label><input type="radio" name="game-session" value="after"><span>Game closed</span></label>
+          </div>
+        </fieldset>
+        <div class="boost-lanes" aria-hidden="true">
+          <div class="boost-lane boost-p"><span>P-cores</span><div><i></i><i></i><i></i><i></i></div></div>
+          <div class="boost-lane boost-e"><span>E-cores</span><div><i></i><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="boost-events">
+          <article data-stage="before"><h3>Windows scheduling</h3><p>Windows places foreground and background workloads. Game Boost waits for the game.</p></article>
+          <article data-stage="running"><h3>Game and background separated</h3><p>The example assigns P-cores to the game and sends selected background processes to E-cores. The changes appear in Activity.</p></article>
+          <article data-stage="after"><h3>Previous settings restored</h3><p>The game exits. ThreadPilot restores the tracked background settings and records the restoration in Activity.</p></article>
+        </div>
+        <p class="boost-note">Illustrative core layout · <a href="https://github.com/PrimeBuild-pc/ThreadPilot/blob/main/docs/validation/intel-hybrid-12900k.md">Intel hybrid validation ↗</a></p>
       </div>
     </section>
     <section id="interface" class="wrap interface" aria-labelledby="interface-title">
@@ -163,7 +212,7 @@
     </section>
     <section id="download" class="download">
       <div class="wrap download-grid">
-        <div><h2>Get ThreadPilot.</h2><p>For Windows 11 build 22000 or newer. Administrator rights are required to adjust other processes.</p></div>
+        <div><h2>Get ThreadPilot.</h2><p>Free under AGPL-3.0. Choose the installer or portable build for Windows 11 build 22000 or newer. Administrator rights are required to adjust other processes.</p></div>
         <div class="install-links"><a class="button primary" href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest">GitHub Releases <span aria-hidden="true">↗</span></a><p class="command"><code>winget install --id PrimeBuild.ThreadPilot -e</code></p></div>
       </div>
     </section>
