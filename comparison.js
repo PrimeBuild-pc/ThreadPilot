@@ -2,7 +2,6 @@
   const comparison = document.querySelector("[data-comparison]");
   const canvas = comparison.querySelector("canvas");
   const plot = canvas.getContext("2d");
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
   if (plot) {
     const example = [
@@ -36,24 +35,37 @@
 
     canvas.hidden = false;
     comparison.querySelector(".chart-fallback").remove();
-    if (reducedMotion.matches) {
-      draw(1);
-    } else {
-      const observer = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        const start = performance.now();
+    let visible = false;
+    let played = false;
+    let frame;
 
-        function reveal(now) {
-          const elapsed = Math.max(0, now - start);
-          const progress = reducedMotion.matches ? 1 : Math.min(elapsed / 1050, 1);
-          draw(1 - (1 - progress) ** 2);
-          if (progress < 1) requestAnimationFrame(reveal);
-        }
+    function sync() {
+      if (!siteMotion.enabled) {
+        cancelAnimationFrame(frame);
+        draw(1);
+        played = false;
+        return;
+      }
+      if (!visible || played) return;
+      played = true;
+      const start = performance.now();
 
-        requestAnimationFrame(reveal);
-      }, { threshold: 0.3 });
-      observer.observe(comparison);
+      function reveal(now) {
+        const elapsed = Math.max(0, now - start);
+        const progress = Math.min(elapsed / 1050, 1);
+        draw(1 - (1 - progress) ** 2);
+        if (progress < 1) frame = requestAnimationFrame(reveal);
+      }
+
+      frame = requestAnimationFrame(reveal);
     }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }, { threshold: 0.3 });
+    observer.observe(comparison);
+    siteMotion.onChange(sync);
+    sync();
   }
 }

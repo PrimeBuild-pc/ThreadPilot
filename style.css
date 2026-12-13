@@ -34,7 +34,7 @@ label:has(input[type="radio"]) { position: relative; cursor: pointer; }
 label input[type="radio"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
 label input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 3px; }
 @keyframes enter { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
-@media (prefers-reduced-motion: no-preference) {
+:root[data-motion="on"] {
   .hero-copy { animation: enter .58s cubic-bezier(.2,.7,.25,1) both; }
 }
 @media (max-width: 42rem) {
@@ -44,8 +44,27 @@ label input:focus-visible + span { outline: 2px solid var(--focus); outline-offs
   .footer { align-items: flex-start; flex-direction: column; justify-content: center; gap: .2rem; padding-block: 1rem; }
   .footer nav { gap: .95rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+:root:not([data-motion="on"]) *, :root:not([data-motion="on"]) *::before, :root:not([data-motion="on"]) *::after { animation: none !important; transition: none !important; }
+:root:not([data-motion="on"]) { scroll-behavior: auto; }
+.motion-control {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  gap: .55rem;
+  margin-top: 1.15rem;
+  color: var(--muted);
+  font: .78rem/1.35 var(--mono);
+}
+.motion-control[hidden] { display: none; }
+.motion-control select {
+  min-height: 2.75rem;
+  padding-inline: .5rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color-scheme: dark;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
 }
 :root {
   --paper: #101929;
@@ -193,7 +212,6 @@ h1 em { font-style: normal; color: var(--teal); }
 .interface { padding-block: clamp(4.5rem, 8vw, 7.5rem) 1rem; }
 .interface-copy { max-width: 46rem; margin-bottom: 1.55rem; }
 .interface-copy > p:last-child { color: var(--muted); }
-.interface .app-tour { max-width: 58rem; }
 .comparison { min-width: 0; padding: clamp(1rem, 3vw, 1.8rem); border: 1px solid #63849b; background: #17283d; border-radius: 6px; box-shadow: .65rem .7rem 0 #0a1322; }
 .comparison h3 { font-size: 1.28rem; margin-bottom: .35rem; }
 .comparison figcaption > p { color: var(--muted); font-size: .82rem; }
@@ -222,7 +240,7 @@ h1 em { font-style: normal; color: var(--teal); }
 .download h2 { margin-top: 0; }
 .install-links .command { margin-top: .82rem; }
 @keyframes grid-shift { to { transform: translateY(8%); } }
-@media (prefers-reduced-motion: no-preference) {
+:root[data-motion="on"] {
   @supports (animation-timeline: view()) {
     .hero::before { animation: grid-shift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
   }

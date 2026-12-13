@@ -29,19 +29,18 @@
   background: var(--tour-panel);
 }
 .tour-image {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 10;
+  display: block;
   border-radius: 2px;
   background-color: var(--paper);
 }
-.tour-image img { width: 100%; height: 100%; object-fit: contain; }
+.tour-image img { width: 100%; height: auto; }
+.tour-full-size { display: block; padding: .45rem .6rem; color: var(--tour-accent); text-align: right; font: 650 .76rem/1.4 var(--body); }
 .tour-slide figcaption { padding: .8rem .25rem .4rem; }
 .tour-ready figcaption { min-height: 7rem; }
 .tour-slide h3 { margin-bottom: .45rem; color: var(--tour-accent); font-size: 1.12rem; }
 .tour-slide p, .tour-note { color: var(--tour-quiet); font-size: .9rem; }
 .tour-note { margin-top: .6rem; }
 @keyframes tour-in { from { opacity: .46; translate: 0 5px; } to { opacity: 1; translate: 0 0; } }
-@media (prefers-reduced-motion: no-preference) {
+:root[data-motion="on"] {
   .tour-ready .tour-slide { animation: tour-in .35s ease-out both; }
 }

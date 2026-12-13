@@ -2,10 +2,9 @@ for (const tour of document.querySelectorAll("[data-tour]")) {
   const panel = tour.querySelector("[data-tour-slides]");
   const slides = [...panel.querySelectorAll("[data-slide]")];
   const controls = tour.querySelector("[data-tour-controls]");
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let current = 0;
   let visible = false;
-  let paused = reducedMotion.matches;
+  let paused = !siteMotion.enabled;
   let timer;
 
   function button(label, action) {
@@ -69,8 +68,8 @@ for (const tour of document.querySelectorAll("[data-tour]")) {
     paused = true;
     schedule();
   });
-  reducedMotion.addEventListener("change", (event) => {
-    paused = event.matches;
+  siteMotion.onChange(() => {
+    paused = !siteMotion.enabled;
     schedule();
   });
   document.addEventListener("visibilitychange", schedule);

@@ -15,11 +15,11 @@
   <meta property="og:image:alt" content="The Processes page in ThreadPilot">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="tour.css">
-  <script src="motion.js" defer></script>
-  <script src="tour.js" defer></script>
-  <script src="comparison.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="tour.css?v=3">
+  <script src="motion.js?v=3" defer></script>
+  <script src="tour.js?v=3" defer></script>
+  <script src="comparison.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -41,6 +41,10 @@
             <a class="button primary" href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest">Download ThreadPilot <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="#controls">Explore the controls <span aria-hidden="true">↓</span></a>
           </div>
+          <label class="motion-control" data-motion-control hidden>
+            <span>Animations</span>
+            <select><option value="system">System preference</option><option value="on">On</option><option value="off">Off</option></select>
+          </label>
         </div>
         <div class="topology">
           <fieldset>
@@ -102,31 +106,31 @@
         <div class="tour-controls" data-tour-controls hidden></div>
         <div class="tour-slides" data-tour-slides>
         <figure class="tour-slide" data-slide>
-          <a class="tour-image" href="assets/tour-processes-light.webp"><img src="assets/tour-processes-light.webp" alt="Light-theme Processes view with a live process list" width="1280" height="768" loading="lazy" decoding="async"></a>
+          <a class="tour-image" href="assets/tour-processes-light.png" aria-description="Opens the original screenshot at full size"><img src="assets/tour-processes-light.png" alt="Light-theme Processes view with a live process list" width="1600" height="960" loading="lazy" decoding="async"><span class="tour-full-size" aria-hidden="true">View full size ↗</span></a>
           <figcaption><h3>Processes</h3><p>Inspect running processes, choose CPU Sets or affinity, and change CPU, I/O and memory priorities. Undo a recent change from the same view.</p></figcaption>
         </figure>
         <figure class="tour-slide" data-slide>
-          <a class="tour-image" href="assets/tour-cpu-masks-light.webp"><img src="assets/tour-cpu-masks-light.webp" alt="Light-theme CPU Masks editor with logical CPU controls" width="1280" height="768" loading="lazy" decoding="async"></a>
+          <a class="tour-image" href="assets/tour-cpu-masks-light.png" aria-description="Opens the original screenshot at full size"><img src="assets/tour-cpu-masks-light.png" alt="Light-theme CPU Masks editor with logical CPU controls" width="1600" height="960" loading="lazy" decoding="async"><span class="tour-full-size" aria-hidden="true">View full size ↗</span></a>
           <figcaption><h3>CPU Masks</h3><p>Save reusable groups of logical CPUs using topology such as AMD CCDs and L3 cache or Intel P-cores and E-cores.</p></figcaption>
         </figure>
         <figure class="tour-slide" data-slide>
-          <a class="tour-image" href="assets/tour-rules-dark.webp"><img src="assets/tour-rules-dark.webp" alt="Rules page with saved process rules" width="1280" height="768" loading="lazy" decoding="async"></a>
+          <a class="tour-image" href="assets/tour-rules-dark.png" aria-description="Opens the original screenshot at full size"><img src="assets/tour-rules-dark.png" alt="Rules page with saved process rules" width="1600" height="960" loading="lazy" decoding="async"><span class="tour-full-size" aria-hidden="true">View full size ↗</span></a>
           <figcaption><h3>Rules</h3><p>Save settings for an executable so ThreadPilot can reapply them to matching processes as they start.</p></figcaption>
         </figure>
         <figure class="tour-slide" data-slide>
-          <a class="tour-image" href="assets/tour-game-boost-dark.webp"><img src="assets/tour-game-boost-dark.webp" alt="Game Boost configuration page" width="1280" height="768" loading="lazy" decoding="async"></a>
+          <a class="tour-image" href="assets/tour-game-boost-dark.png" aria-description="Opens the original screenshot at full size"><img src="assets/tour-game-boost-dark.png" alt="Game Boost configuration page" width="1600" height="960" loading="lazy" decoding="async"><span class="tour-full-size" aria-hidden="true">View full size ↗</span></a>
           <figcaption><h3>Game Boost</h3><p>Assign cores for a foreground game. ThreadPilot tracks the settings it changes and restores them when the game closes.</p></figcaption>
         </figure>
         <figure class="tour-slide" data-slide>
-          <a class="tour-image" href="assets/tour-power-plans-light.webp"><img src="assets/tour-power-plans-light.webp" alt="Light-theme Power Plans view" width="1280" height="768" loading="lazy" decoding="async"></a>
+          <a class="tour-image" href="assets/tour-power-plans-light.png" aria-description="Opens the original screenshot at full size"><img src="assets/tour-power-plans-light.png" alt="Light-theme Power Plans view" width="1600" height="960" loading="lazy" decoding="async"><span class="tour-full-size" aria-hidden="true">View full size ↗</span></a>
           <figcaption><h3>Power Plans</h3><p>Inspect the active Windows power plan and configure which plan to use alongside your process settings.</p></figcaption>
         </figure>
         <figure class="tour-slide" data-slide>
-          <a class="tour-image" href="assets/tour-activity-light.webp"><img src="assets/tour-activity-light.webp" alt="Light-theme Activity history" width="1280" height="768" loading="lazy" decoding="async"></a>
+          <a class="tour-image" href="assets/tour-activity-light.png" aria-description="Opens the original screenshot at full size"><img src="assets/tour-activity-light.png" alt="Light-theme Activity history" width="1600" height="960" loading="lazy" decoding="async"><span class="tour-full-size" aria-hidden="true">View full size ↗</span></a>
           <figcaption><h3>Activity</h3><p>Review recently applied actions and see when ThreadPilot applied or restored a setting.</p></figcaption>
         </figure>
         <figure class="tour-slide" data-slide>
-          <a class="tour-image" href="assets/tour-settings-dark.webp"><img src="assets/tour-settings-dark.webp" alt="ThreadPilot settings view" width="1280" height="768" loading="lazy" decoding="async"></a>
+          <a class="tour-image" href="assets/tour-settings-dark.png" aria-description="Opens the original screenshot at full size"><img src="assets/tour-settings-dark.png" alt="ThreadPilot settings view" width="1600" height="960" loading="lazy" decoding="async"><span class="tour-full-size" aria-hidden="true">View full size ↗</span></a>
           <figcaption><h3>Settings</h3><p>Configure how the engine starts and how the app presents system and process information.</p></figcaption>
         </figure>
         </div>
