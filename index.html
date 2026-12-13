@@ -16,14 +16,17 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tour.css">
   <script src="motion.js" defer></script>
+  <script src="tour.js" defer></script>
+  <script src="comparison.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="wrap bar">
       <a class="brand" href="./"><img src="assets/icon.png" alt="" width="34" height="34">ThreadPilot</a>
-      <nav aria-label="Main"><a href="#controls">Controls</a><a href="#diagnostics">Diagnostics</a></nav>
+      <nav aria-label="Main"><a href="#controls">Controls</a><a href="#interface">App tour</a><a href="#diagnostics">Diagnostics</a></nav>
       <a class="nav-cta" href="#download">Download <span aria-hidden="true">↗</span></a>
     </div>
   </header>
@@ -40,26 +43,30 @@
           </div>
         </div>
         <div class="topology">
+          <fieldset>
+            <legend>Ryzen 9 7950X3D package</legend>
+            <div class="sets">
+              <label><input type="radio" name="layers" value="package"><span>Assembled</span></label>
+              <label><input type="radio" name="layers" value="exploded" checked><span>Exploded</span></label>
+            </div>
+          </fieldset>
           <div class="schematic">
-            <div class="schematic-label">Illustrative CPU topology</div>
             <div class="chip-stage">
               <div class="chip" data-tilt aria-hidden="true">
-                <div class="traces"></div>
-                <div class="chip-face">
-                  <div class="core-group p-cores"><span>P-CORES</span><div class="tiles"><i></i><i></i><i></i><i></i></div></div>
-                  <div class="core-group e-cores"><span>E-CORES</span><div class="tiles"><i></i><i></i><i></i><i></i></div></div>
-                </div>
+                <div class="substrate"></div>
+                <div class="die ccd cached"><span>CCD 0</span></div>
+                <div class="die ccd standard"><span>CCD 1</span></div>
+                <div class="die iod"><span>I/O DIE</span></div>
+                <div class="die vcache"><span>3D V-CACHE</span></div>
               </div>
             </div>
           </div>
-          <fieldset>
-            <legend>Try a CPU Set</legend>
-            <div class="sets">
-              <label><input type="radio" name="set" value="all" checked><span>All cores</span></label>
-              <label><input type="radio" name="set" value="p"><span>P-cores</span></label>
-              <label><input type="radio" name="set" value="e"><span>E-cores</span></label>
-            </div>
-          </fieldset>
+          <dl class="topology-key">
+            <div><dt><i class="key-cache" aria-hidden="true"></i>CCD with 3D V-Cache</dt><dd>8 cores · 96 MB L3 <small>32 MB base + 64 MB stacked</small></dd></div>
+            <div><dt><i class="key-core" aria-hidden="true"></i>Second CCD</dt><dd>8 cores · 32 MB L3</dd></div>
+            <div><dt><i class="key-io" aria-hidden="true"></i>I/O die</dt><dd>Memory and PCIe</dd></div>
+          </dl>
+          <p class="topology-note">Schematic drawing · <a href="https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7950x3d.html">AMD specifications</a></p>
         </div>
       </div>
     </section>
@@ -85,10 +92,63 @@
         </div>
       </div>
     </section>
+    <section id="interface" class="wrap interface" aria-labelledby="interface-title">
+      <div class="interface-copy">
+        <p class="eyebrow">INSIDE THREADPILOT</p>
+        <h2 id="interface-title">From a process list to a saved setup.</h2>
+        <p>Follow the controls you use to inspect an app, choose where it runs and record the changes.</p>
+      </div>
+      <div class="app-tour" data-tour role="group" aria-label="App screenshots">
+        <div class="tour-controls" data-tour-controls hidden></div>
+        <div class="tour-slides" data-tour-slides>
+        <figure class="tour-slide" data-slide>
+          <a class="tour-image" href="assets/tour-processes-light.webp"><img src="assets/tour-processes-light.webp" alt="Light-theme Processes view with a live process list" width="1280" height="768" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Processes</h3><p>Inspect running processes, choose CPU Sets or affinity, and change CPU, I/O and memory priorities. Undo a recent change from the same view.</p></figcaption>
+        </figure>
+        <figure class="tour-slide" data-slide>
+          <a class="tour-image" href="assets/tour-cpu-masks-light.webp"><img src="assets/tour-cpu-masks-light.webp" alt="Light-theme CPU Masks editor with logical CPU controls" width="1280" height="768" loading="lazy" decoding="async"></a>
+          <figcaption><h3>CPU Masks</h3><p>Save reusable groups of logical CPUs using topology such as AMD CCDs and L3 cache or Intel P-cores and E-cores.</p></figcaption>
+        </figure>
+        <figure class="tour-slide" data-slide>
+          <a class="tour-image" href="assets/tour-rules-dark.webp"><img src="assets/tour-rules-dark.webp" alt="Rules page with saved process rules" width="1280" height="768" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Rules</h3><p>Save settings for an executable so ThreadPilot can reapply them to matching processes as they start.</p></figcaption>
+        </figure>
+        <figure class="tour-slide" data-slide>
+          <a class="tour-image" href="assets/tour-game-boost-dark.webp"><img src="assets/tour-game-boost-dark.webp" alt="Game Boost configuration page" width="1280" height="768" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Game Boost</h3><p>Assign cores for a foreground game. ThreadPilot tracks the settings it changes and restores them when the game closes.</p></figcaption>
+        </figure>
+        <figure class="tour-slide" data-slide>
+          <a class="tour-image" href="assets/tour-power-plans-light.webp"><img src="assets/tour-power-plans-light.webp" alt="Light-theme Power Plans view" width="1280" height="768" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Power Plans</h3><p>Inspect the active Windows power plan and configure which plan to use alongside your process settings.</p></figcaption>
+        </figure>
+        <figure class="tour-slide" data-slide>
+          <a class="tour-image" href="assets/tour-activity-light.webp"><img src="assets/tour-activity-light.webp" alt="Light-theme Activity history" width="1280" height="768" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Activity</h3><p>Review recently applied actions and see when ThreadPilot applied or restored a setting.</p></figcaption>
+        </figure>
+        <figure class="tour-slide" data-slide>
+          <a class="tour-image" href="assets/tour-settings-dark.webp"><img src="assets/tour-settings-dark.webp" alt="ThreadPilot settings view" width="1280" height="768" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Settings</h3><p>Configure how the engine starts and how the app presents system and process information.</p></figcaption>
+        </figure>
+        </div>
+        <p class="tour-note">Screenshots show the app in its light and dark themes.</p>
+      </div>
+    </section>
     <section id="diagnostics" class="wrap diagnostics" aria-labelledby="diagnostics-title">
-      <figure class="process-shot">
-        <a href="assets/processes.webp"><img src="assets/processes.webp" alt="ThreadPilot Processes shows a live process list and the controls available for a selected process" width="1200" height="720" loading="lazy" decoding="async"></a>
-        <figcaption>ThreadPilot Processes</figcaption>
+      <figure class="comparison" data-comparison>
+        <figcaption>
+          <h3>Frametime stability</h3>
+          <p>Illustrative data · synthetic capture</p>
+        </figcaption>
+        <p class="chart-units">Frametime (ms) · lower is better</p>
+        <div class="chart" role="img" aria-label="Illustrative frametime chart over two seconds. The baseline fluctuates from 10 to 26 milliseconds. The tuned example fluctuates from 9 to 13 milliseconds.">
+          <div class="chart-axis" aria-hidden="true"><span>30</span><span>20</span><span>10</span><span>0</span></div>
+          <div class="chart-area" aria-hidden="true">
+            <canvas width="720" height="300" hidden></canvas>
+            <span class="chart-fallback">Baseline 10–26 ms · Tuned 9–13 ms</span>
+            <div class="chart-time"><span>0 s</span><span>1 s</span><span>2 s</span></div>
+          </div>
+        </div>
+        <div class="chart-legend"><span>Baseline</span><span>Tuned example</span></div>
       </figure>
       <div class="diagnostics-copy">
         <p class="eyebrow">PRESENTMON DIAGNOSTICS</p>
