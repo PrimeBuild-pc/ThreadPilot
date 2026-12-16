@@ -25,6 +25,28 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public void ProcessCpuColumn_UsesUnavailableAwareFormatting()
+        {
+            var serialized = File.ReadAllText(ProcessViewPath);
+
+            Assert.Contains("CpuUsageDisplayConverter", serialized, StringComparison.Ordinal);
+            Assert.Contains("Binding=\"{Binding CpuUsage, Converter={StaticResource CpuUsageDisplayConverter}}\"", serialized, StringComparison.Ordinal);
+            Assert.DoesNotContain("Binding=\"{Binding CpuUsage, StringFormat=", serialized, StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void PerformanceCpuColumn_UsesUnavailableAwareFormatting()
+        {
+            var performanceViewPath = Path.Combine(GetRepositoryRoot(), "Views", "PerformanceView.xaml");
+            var serialized = File.ReadAllText(performanceViewPath);
+
+            Assert.Contains(
+                "Binding=\"{Binding CpuUsage, Converter={StaticResource CpuUsageDisplayConverter}, ConverterParameter=NoPercent}\"",
+                serialized,
+                StringComparison.Ordinal);
+        }
+
+        [Fact]
         public void LastOperationMessageBinding_IsDisplayOnly()
         {
             var document = XDocument.Load(ProcessViewPath, LoadOptions.PreserveWhitespace);

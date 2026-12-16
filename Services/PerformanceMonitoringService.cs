@@ -228,7 +228,7 @@ namespace ThreadPilot.Services
             {
                 var processes = await this.processService.GetProcessesAsync().ConfigureAwait(false);
                 return processes
-                    .OrderByDescending(p => p.CpuUsage)
+                    .OrderByDescending(p => p.CpuUsage ?? double.NegativeInfinity)
                     .Take(count)
                     .Select(p => new ProcessPerformanceInfo
                     {
