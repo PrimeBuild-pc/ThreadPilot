@@ -188,6 +188,62 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(dispatcher, "rule.apply-now", """{"rule":"nope"}""")).Error!.Code);
         }
 
+        [Fact]
+        public async Task MaskCreateEditDuplicate_DryRunChangesNothing_AndRunsOnTheUiMarshaller()
+        {
+            var fx = new MaskFixture();
+
+            var dry = (await OkAsync(fx.Dispatcher, "mask.create", """{"name":"Gaming","cores":"0-1","dryRun":true}"""))[0];
+            Assert.Equal((CliChange.WouldChange, "2 cores (0,1)"), (Str(dry, "status"), Str(dry, "after")));
+            fx.Masks.Verify(m => m.CreateMaskAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<IEnumerable<bool>>()), Times.Never);
+
+            var created = (await OkAsync(fx.Dispatcher, "mask.create", """{"name":"Gaming","cores":"0-1"}"""))[0];
+            Assert.Equal(CliChange.Applied, Str(created, "status"));
+            Assert.Equal(new[] { true, true }, fx.Masks.Object.GetMaskByName("Gaming")!.BoolMask.Take(2));
+            Assert.True(fx.UiCalls > 0);
+
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "mask.create", """{"name":"gaming","cores":"0"}""")).Error!.Code);
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "mask.create", """{"name":"Other"}""")).Error!.Code);
+
+            var mask = fx.Masks.Object.GetMaskByName("Gaming")!;
+            await OkAsync(fx.Dispatcher, "mask.edit", """{"mask":"gaming","name":"Dry","dryRun":true}""");
+            Assert.Equal("Gaming", mask.Name);
+            var edited = await OkAsync(fx.Dispatcher, "mask.edit", """{"mask":"gaming","name":"Work","cores":"0","enabled":false}""");
+            Assert.Equal(3, edited.GetArrayLength());
+            Assert.Equal(("Work", false, 1), (mask.Name, mask.IsEnabled, mask.SelectedCoreCount));
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "mask.edit", """{"mask":"work"}""")).Error!.Code);
+
+            await OkAsync(fx.Dispatcher, "mask.duplicate", """{"mask":"work","name":"Work 2"}""");
+            Assert.NotNull(fx.Masks.Object.GetMaskByName("Work 2"));
+            Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(fx.Dispatcher, "mask.duplicate", """{"mask":"nope"}""")).Error!.Code);
+        }
+
+        [Fact]
+        public async Task MaskDelete_RefusesBaselineAndInUse_MovesReferencingProfiles_DryRunKeepsEverything()
+        {
+            var fx = new MaskFixture();
+            var all = new CoreMask { Name = "All Cores", IsDefault = true };
+            var used = new CoreMask { Name = "Used" };
+            fx.Collection.Add(all);
+            fx.Collection.Add(used);
+            fx.Masks.Setup(m => m.GetProfilesReferencingMaskAsync(used.Id)).ReturnsAsync(new[] { "game.exe" });
+
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "mask.delete", """{"mask":"all cores"}""")).Error!.Code);
+
+            var dry = await OkAsync(fx.Dispatcher, "mask.delete", """{"mask":"used","dryRun":true}""");
+            Assert.Equal(new[] { "game.exe", "Used" }, dry.EnumerateArray().Select(c => Str(c, "target")));
+            fx.Masks.Verify(m => m.DeleteMaskAsync(It.IsAny<string>()), Times.Never);
+
+            fx.Masks.Setup(m => m.IsMaskActivelyAppliedAsync(used.Id)).ReturnsAsync(true);
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "mask.delete", """{"mask":"used"}""")).Error!.Code);
+
+            fx.Masks.Setup(m => m.IsMaskActivelyAppliedAsync(used.Id)).ReturnsAsync(false);
+            await OkAsync(fx.Dispatcher, "mask.delete", """{"mask":"used"}""");
+            fx.Masks.Verify(m => m.UpdateProfilesToDefaultMaskAsync(used.Id), Times.Once);
+            fx.Masks.Verify(m => m.DeleteMaskAsync(used.Id), Times.Once);
+            Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(fx.Dispatcher, "mask.delete", """{"mask":"nope"}""")).Error!.Code);
+        }
+
         internal static Task<CliResponse> DispatchAsync(CliCommandDispatcher dispatcher, string command, string args) =>
             dispatcher.DispatchAsync(new CliRequest(CliProtocol.Version, 1, command, JsonDocument.Parse(args).RootElement.Clone()), clientElevated: true, CancellationToken.None);
 
@@ -203,6 +259,40 @@ namespace ThreadPilot.Core.Tests
 
         internal static CliCommandDispatcher NewDispatcher() =>
             new(new Mock<IActivityAuditService>().Object, NullLogger<CliCommandDispatcher>.Instance);
+
+        private sealed class MaskFixture
+        {
+            public MaskFixture()
+            {
+                this.Masks.SetupGet(m => m.AvailableMasks).Returns(this.Collection);
+                this.Masks.Setup(m => m.GetMaskById(It.IsAny<string>())).Returns<string>(id => this.Collection.FirstOrDefault(m => m.Id == id));
+                this.Masks.Setup(m => m.GetMaskByName(It.IsAny<string>())).Returns<string>(n => this.Collection.FirstOrDefault(m => string.Equals(m.Name, n, StringComparison.OrdinalIgnoreCase)));
+                this.Masks.Setup(m => m.CreateMaskAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<IEnumerable<bool>>()))
+                    .Returns<string, string, IEnumerable<bool>>((name, description, bits) =>
+                    {
+                        var mask = new CoreMask { Name = name, Description = description };
+                        bits.ToList().ForEach(mask.BoolMask.Add);
+                        this.Collection.Add(mask);
+                        return Task.FromResult(mask);
+                    });
+                this.Masks.Setup(m => m.GetProfilesReferencingMaskAsync(It.IsAny<string>())).ReturnsAsync(Array.Empty<string>());
+                this.Masks.Setup(m => m.DeleteMaskAsync(It.IsAny<string>())).Callback<string>(id => this.Collection.Remove(this.Collection.First(m => m.Id == id))).Returns(Task.CompletedTask);
+                this.Dispatcher = NewDispatcher();
+                MaskActionCliCommands.Register(this.Dispatcher, this.Masks.Object, new Mock<ICpuTopologyService>().Object, work =>
+                {
+                    this.UiCalls++;
+                    return work();
+                });
+            }
+
+            public int UiCalls { get; private set; }
+
+            public ObservableCollection<CoreMask> Collection { get; } = new();
+
+            public Mock<ICoreMaskService> Masks { get; } = new();
+
+            public CliCommandDispatcher Dispatcher { get; }
+        }
 
         private sealed class ProcessFixture
         {
