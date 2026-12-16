@@ -15,6 +15,9 @@ namespace ThreadPilot.Services
 
         event EventHandler<CriticalErrorEventArgs>? CriticalErrorOccurred;
 
+        /// <summary>Raised for each entry as it is logged, before it reaches the file (non-errors are written every 5 s).</summary>
+        event EventHandler<LogEntry>? EntryLogged;
+
         Task InitializeAsync();
 
         Task LogPowerPlanChangeAsync(string fromPlan, string toPlan, string reason, string? processName = null);

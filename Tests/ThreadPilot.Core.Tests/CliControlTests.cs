@@ -292,5 +292,17 @@ namespace ThreadPilot.Core.Tests
 
             return (await new CliLineReader(pipe, CliProtocol.MaxResponseBytes).ReadLineAsync(CancellationToken.None))!;
         }
+
+        [Fact]
+        public void AuditDetails_KeepsShortArgs_TruncatesFileContents()
+        {
+            Assert.Null(CliCommandDispatcher.AuditDetails(default));
+            Assert.Equal("""{"target":"game"}""", CliCommandDispatcher.AuditDetails(JsonDocument.Parse("""{"target":"game"}""").RootElement));
+
+            var big = CliCommandDispatcher.AuditDetails(JsonSerializer.SerializeToElement(new { name = "plan.pow", content = new string('A', 100_000) }))!;
+            Assert.True(big.Length < 600);
+            Assert.StartsWith("""{"name":"plan.pow","content":"AAA""", big);
+            Assert.EndsWith("characters)", big);
+        }
     }
 }

@@ -158,9 +158,19 @@ namespace ThreadPilot.Services.Cli
                     return changes.Select(c => CliChange.Planned(rule.Name, c.Setting, c.Before, c.After)).ToList();
                 }
 
-                var result = cpus is null
-                    ? await creation.UpdateRuleAsync(updated, ct).ConfigureAwait(false)
-                    : await creation.UpdateRuleWithCoreSelectionAsync(updated, cpus.Selection, ct).ConfigureAwait(false);
+                // Only the fields given change, on the rule as saved now: an edit made in the window meanwhile is kept.
+                var result = await creation.EditRuleAsync(
+                    rule.Id,
+                    saved => saved with
+                    {
+                        IsEnabled = enabled ?? saved.IsEnabled,
+                        Priority = priority is null ? saved.Priority : priority.Value,
+                        MemoryPriority = memory is null ? saved.MemoryPriority : memory.Value,
+                        IoPriority = io is null ? saved.IoPriority : io.Value,
+                        EfficiencyMode = efficiency is null ? saved.EfficiencyMode : efficiency.Value,
+                    },
+                    cpus?.Selection,
+                    ct).ConfigureAwait(false);
                 if (!result.Success)
                 {
                     return new[] { new CliChange(rule.Name, "rule", null, null, CliChange.Failed, result.UserMessage) };

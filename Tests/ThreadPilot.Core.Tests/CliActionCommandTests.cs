@@ -474,12 +474,19 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "rule.add", """{"target":"tool","priority":"realtime"}""")).Error!.Code);
             Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "rule.add", """{"target":"tool","priority":"high","name":"game RULE"}""")).Error!.Code);
 
-            fx.Creation.Setup(c => c.UpdateRuleAsync(It.IsAny<PersistentProcessRule>(), It.IsAny<CancellationToken>())).ReturnsAsync(new ProcessRuleCreationResult { Success = true });
+            Func<PersistentProcessRule, PersistentProcessRule>? change = null;
+            fx.Creation.Setup(c => c.EditRuleAsync("r1", It.IsAny<Func<PersistentProcessRule, PersistentProcessRule>>(), null, It.IsAny<CancellationToken>()))
+                .Callback((string _, Func<PersistentProcessRule, PersistentProcessRule> f, IReadOnlyList<bool>? _, CancellationToken _) => change = f)
+                .ReturnsAsync(new ProcessRuleCreationResult { Success = true });
             await OkAsync(fx.Dispatcher, "rule.edit", """{"rule":"game rule","enabled":false,"priority":"none","dryRun":true}""");
-            fx.Creation.Verify(c => c.UpdateRuleAsync(It.IsAny<PersistentProcessRule>(), It.IsAny<CancellationToken>()), Times.Never);
+            Assert.Null(change);
             var edit = await OkAsync(fx.Dispatcher, "rule.edit", """{"rule":"r1","enabled":false,"priority":"none"}""");
             Assert.Equal(new[] { ("enabled", "yes", "no"), ("priority", "High", "none") }, edit.EnumerateArray().Select(c => (Str(c, "setting")!, Str(c, "before")!, Str(c, "after")!)));
-            fx.Creation.Verify(c => c.UpdateRuleAsync(It.Is<PersistentProcessRule>(r => !r.IsEnabled && r.Priority == null), It.IsAny<CancellationToken>()), Times.Once);
+            // Applied to the rule as saved now: a memory priority set in the window meanwhile survives.
+            var saved = change!(new PersistentProcessRule { Id = "r1", Name = "Game rule", ProcessName = "game", IsEnabled = true, Priority = ProcessPriorityClass.High, MemoryPriority = ProcessMemoryPriority.Low });
+            Assert.False(saved.IsEnabled);
+            Assert.Null(saved.Priority);
+            Assert.Equal(ProcessMemoryPriority.Low, saved.MemoryPriority);
             Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "rule.edit", """{"rule":"r1"}""")).Error!.Code);
             Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(fx.Dispatcher, "rule.edit", """{"rule":"nope","enabled":true}""")).Error!.Code);
 
