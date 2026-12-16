@@ -4,6 +4,18 @@ namespace ThreadPilot.Core.Tests
 
     public sealed class SystemTweaksServiceTests
     {
+        [Theory]
+        [InlineData(true, null, 100u)]
+        [InlineData(true, 0u, 100u)]
+        [InlineData(false, 0u, 0u)]
+        [InlineData(false, 5u, 5u)]
+        [InlineData(false, null, 10u)]
+        [InlineData(false, 100u, 10u)]
+        public void GetCoreParkingAcValue_WhenDisabled_RestoresRecordedOriginal(bool enabled, uint? original, uint expected)
+        {
+            Assert.Equal(expected, SystemTweaksService.GetCoreParkingAcValue(enabled, original));
+        }
+
         [Fact]
         public void GetHighSchedulingCategoryRegistryValue_WhenEnabled_ReturnsHigh()
         {
