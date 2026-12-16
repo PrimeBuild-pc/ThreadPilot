@@ -2,7 +2,7 @@ namespace ThreadPilot.Cli
 {
     using System.CommandLine;
 
-    /// <summary>tp rule list | show, tp assoc list.</summary>
+    /// <summary>tp rule list | show | apply-now, tp assoc list.</summary>
     internal static class RuleCommands
     {
         public static Command Rule()
@@ -13,6 +13,10 @@ namespace ThreadPilot.Cli
             var show = new Command("show", "Show a process rule in full.") { rule };
             show.SetAction((parsed, ct) => CliOutput.RunAsync(parsed, "rule.show", CliOutput.Args(("rule", parsed.GetValue(rule))), ct));
             group.Subcommands.Add(show);
+            var only = new Option<string?>("--rule") { Description = "Only this rule (name or ID)." };
+            var applyNow = new Command("apply-now", "Apply the enabled rules to the running processes they match, now.") { only, CliOutput.DryRunOption };
+            applyNow.SetAction((parsed, ct) => CliOutput.RunWriteAsync(parsed, "rule.apply-now", ct, ("rule", parsed.GetValue(only))));
+            group.Subcommands.Add(applyNow);
             return group;
         }
 

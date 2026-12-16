@@ -375,7 +375,7 @@
     <sys:String x:Key="ProcessSummary_SelectedProcessFormat">Processus sélectionné : {0} (PID {1})</sys:String>
     <sys:String x:Key="ProcessSummary_StatusProtected">Statut actuel du processus : protégé ou accès refusé</sys:String>
     <sys:String x:Key="ProcessSummary_StatusSelected">Statut actuel du processus : sélectionné</sys:String>
-    <sys:String x:Key="ProcessSummary_CpuFormat">CPU : {0:N1} %</sys:String>
+    <sys:String x:Key="ProcessSummary_CpuFormat">CPU : {0} %</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryFormat">Mémoire : {0}</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityFormat">Priorité CPU : {0}</sys:String>
     <sys:String x:Key="ProcessSummary_AffinityLegacyFormat">Affinité : masque hérité 0x{0:X}</sys:String>

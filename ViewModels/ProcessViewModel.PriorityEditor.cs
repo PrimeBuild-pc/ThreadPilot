@@ -22,7 +22,7 @@ namespace ThreadPilot.ViewModels
         [ObservableProperty]
         private ProcessEfficiencyMode? pendingEfficiencyMode;
 
-        private PriorityUndoSnapshot? priorityUndo;
+        private ProcessUndoSnapshot? priorityUndo;
 
         [RelayCommand]
         private Task ApplySelectedCpuPriority() =>
@@ -79,7 +79,7 @@ namespace ThreadPilot.ViewModels
             }
 
             var previous = await this.memoryPriorityService.GetEfficiencyModeAsync(process);
-            var undo = previous.HasValue ? CapturePriorityUndo(process, efficiency: previous) : null;
+            var undo = previous.HasValue ? ProcessUndoSnapshot.Capture(process, efficiency: previous) : null;
             var result = await this.memoryPriorityService.SetEfficiencyModeAsync(process, mode);
             if (!result.Success)
             {
@@ -103,26 +103,10 @@ namespace ThreadPilot.ViewModels
 
         private bool CanUndoPriority() => this.priorityUndo != null;
 
-        private void RememberPriority(PriorityUndoSnapshot? snapshot)
+        private void RememberPriority(ProcessUndoSnapshot? snapshot)
         {
             this.priorityUndo = snapshot;
             this.UndoPriorityCommand.NotifyCanExecuteChanged();
-        }
-
-        private static PriorityUndoSnapshot? CapturePriorityUndo(
-            ProcessModel process, bool cpu = false, ProcessMemoryPriority? memory = null, ProcessIoPriority? io = null,
-            ProcessEfficiencyMode? efficiency = null)
-        {
-            try
-            {
-                using var native = Process.GetProcessById(process.ProcessId);
-                return new(process.ProcessId, native.StartTime.ToUniversalTime(), process.Name,
-                    cpu ? native.PriorityClass : null, memory, io, efficiency);
-            }
-            catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception)
-            {
-                return null;
-            }
         }
 
         [RelayCommand(CanExecute = nameof(CanUndoPriority))]
@@ -136,34 +120,16 @@ namespace ThreadPilot.ViewModels
 
             try
             {
-                using var native = Process.GetProcessById(undo.ProcessId);
-                if (!undo.Matches(native.Id, native.StartTime.ToUniversalTime()) || native.HasExited)
+                var error = await undo.RestoreAsync(this.processService, this.memoryPriorityService);
+                if (error != null)
                 {
-                    this.RememberPriority(null);
-                    this.SetContextError(ProcessOperationUserMessages.ProcessExited);
+                    if (error == ProcessOperationUserMessages.ProcessExited)
+                    {
+                        this.RememberPriority(null);
+                    }
+
+                    this.SetContextError(error);
                     return;
-                }
-
-                var process = new ProcessModel { ProcessId = undo.ProcessId, Name = undo.Name };
-                if (undo.Cpu.HasValue)
-                {
-                    await this.processService.SetProcessPriority(process, undo.Cpu.Value, ProcessPriorityWriteSource.ManualUiAction);
-                }
-                else
-                {
-                    if (this.memoryPriorityService == null)
-                    {
-                        return;
-                    }
-
-                    var result = undo.Memory.HasValue ? await this.memoryPriorityService.SetMemoryPriorityAsync(process, undo.Memory.Value)
-                        : undo.Io.HasValue ? await this.memoryPriorityService.SetIoPriorityAsync(process, undo.Io.Value)
-                        : await this.memoryPriorityService.SetEfficiencyModeAsync(process, undo.Efficiency!.Value);
-                    if (!result.Success)
-                    {
-                        this.SetContextError(result.UserMessage);
-                        return;
-                    }
                 }
 
                 this.RememberPriority(null);
@@ -184,12 +150,6 @@ namespace ThreadPilot.ViewModels
         {
             var text = this.uiLocalization?.GetString(key);
             return string.IsNullOrWhiteSpace(text) || text == key ? fallback : text;
-        }
-
-        internal sealed record PriorityUndoSnapshot(int ProcessId, DateTime StartedUtc, string Name,
-            ProcessPriorityClass? Cpu, ProcessMemoryPriority? Memory, ProcessIoPriority? Io, ProcessEfficiencyMode? Efficiency)
-        {
-            public bool Matches(int processId, DateTime startedUtc) => this.ProcessId == processId && this.StartedUtc == startedUtc;
         }
     }
 }

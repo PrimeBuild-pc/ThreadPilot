@@ -2,15 +2,74 @@ namespace ThreadPilot.Cli
 {
     using System.CommandLine;
 
-    /// <summary>tp process list | show.</summary>
+    /// <summary>tp process list | show | set | undo.</summary>
     internal static class ProcessCommands
     {
         public static Command Create()
         {
-            var group = new Command("process", "Running processes: list, inspect.");
+            var group = new Command("process", "Running processes: list, inspect, change, undo.");
             group.Subcommands.Add(List());
             group.Subcommands.Add(Show());
+            group.Subcommands.Add(Set());
+            group.Subcommands.Add(Undo());
             return group;
+        }
+
+        private static Command Set()
+        {
+            var target = Target();
+            var path = PathOption();
+            var priority = Choice("--priority", "CPU priority.", "idle", "below-normal", "normal", "above-normal", "high");
+            var affinity = new Option<string?>("--affinity")
+            {
+                Description = "CPUs: a list (0-3,8), a hex mask (0xF0), a mask or preset name, or 'clear' to remove CPU Sets.",
+            };
+            var io = Choice("--io", "I/O priority.", "very-low", "low", "normal", "high");
+            var memory = Choice("--memory", "Memory priority.", "very-low", "low", "medium", "below-normal", "normal");
+            var efficiency = Choice("--efficiency", "Efficiency mode (EcoQoS).", "on", "off", "system-managed");
+            var saveRule = new Option<bool>("--save-rule") { Description = "Also save these settings as a rule applied when the process starts." };
+            var command = new Command("set", "Change a running process (every instance when given a name).")
+            {
+                target, path, priority, affinity, io, memory, efficiency, saveRule, CliOutput.DryRunOption,
+            };
+            command.SetAction((parsed, ct) => CliOutput.RunWriteAsync(
+                parsed,
+                "process.set",
+                ct,
+                ("target", parsed.GetValue(target)),
+                ("path", parsed.GetValue(path)),
+                ("priority", parsed.GetValue(priority)),
+                ("affinity", parsed.GetValue(affinity)),
+                ("io", parsed.GetValue(io)),
+                ("memory", parsed.GetValue(memory)),
+                ("efficiency", parsed.GetValue(efficiency)),
+                ("saveRule", parsed.GetValue(saveRule))));
+            return command;
+        }
+
+        private static Command Undo()
+        {
+            var target = Target();
+            var path = PathOption();
+            var command = new Command("undo", "Put back what 'tp process set' changed on a process.") { target, path, CliOutput.DryRunOption };
+            command.SetAction((parsed, ct) => CliOutput.RunWriteAsync(
+                parsed,
+                "process.undo",
+                ct,
+                ("target", parsed.GetValue(target)),
+                ("path", parsed.GetValue(path))));
+            return command;
+        }
+
+        private static Argument<string> Target() => new("pid|name") { Description = "A process ID, or an executable name (every instance)." };
+
+        private static Option<string?> PathOption() => new("--path") { Description = "Only instances started from this executable path." };
+
+        private static Option<string?> Choice(string name, string description, params string[] values)
+        {
+            var option = new Option<string?>(name) { Description = description };
+            option.AcceptOnlyFromAmong(values);
+            return option;
         }
 
         private static Command List()

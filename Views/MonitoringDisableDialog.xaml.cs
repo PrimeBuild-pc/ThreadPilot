@@ -7,6 +7,7 @@ namespace ThreadPilot.Views
         public MonitoringDisableDialog()
         {
             this.InitializeComponent();
+            this.MouseLeftButtonDown += (_, _) => this.DragMove();
         }
 
         private void Confirm_Click(object sender, RoutedEventArgs e)

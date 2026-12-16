@@ -40,55 +40,30 @@ internal static partial class UninstallCleanup
     {
         var data = new System.Windows.Controls.CheckBox
         {
-            Content = "Remove ThreadPilot settings, profiles, rules, logs and temporary files",
+            Content = new System.Windows.Controls.TextBlock { Text = "Remove ThreadPilot settings, profiles, rules, logs and temporary files", TextWrapping = TextWrapping.Wrap },
             IsChecked = true,
             Margin = new Thickness(0, 0, 0, 12),
         };
         var windows = new System.Windows.Controls.CheckBox
         {
-            Content = "Restore Windows changes tracked by ThreadPilot",
+            Content = new System.Windows.Controls.TextBlock { Text = "Restore Windows changes tracked by ThreadPilot", TextWrapping = TextWrapping.Wrap },
             IsChecked = true,
             Margin = new Thickness(0, 0, 0, 18),
         };
-        var buttons = new System.Windows.Controls.StackPanel
-        {
-            Orientation = System.Windows.Controls.Orientation.Horizontal,
-            HorizontalAlignment = System.Windows.HorizontalAlignment.Right,
-        };
-        var proceed = new System.Windows.Controls.Button
-        {
-            Content = "Continue",
-            IsDefault = true,
-            MinWidth = 94,
-            Padding = new Thickness(12, 5, 12, 5),
-            Margin = new Thickness(0, 0, 8, 0),
-        };
-        buttons.Children.Add(proceed);
-        buttons.Children.Add(new System.Windows.Controls.Button
-        {
-            Content = "Cancel",
-            IsCancel = true,
-            MinWidth = 94,
-            Padding = new Thickness(12, 5, 12, 5),
-        });
-        var panel = new System.Windows.Controls.StackPanel { Margin = new Thickness(20) };
+        var panel = new System.Windows.Controls.StackPanel();
         panel.Children.Add(data);
         panel.Children.Add(windows);
-        panel.Children.Add(buttons);
-        var window = new Window
-        {
-            Title = title,
-            Content = panel,
-            SizeToContent = SizeToContent.WidthAndHeight,
-            ResizeMode = ResizeMode.NoResize,
-            WindowStartupLocation = WindowStartupLocation.CenterScreen,
-        };
+        var buttons = new System.Windows.Controls.StackPanel();
+        var proceed = ThreadPilot.Helpers.AppMessageBox.CreateButton("Continue", primary: true);
+        proceed.IsDefault = true;
+        var cancel = ThreadPilot.Helpers.AppMessageBox.CreateButton("Cancel", primary: false);
+        cancel.IsCancel = true;
+        buttons.Children.Add(proceed);
+        buttons.Children.Add(cancel);
+
+        var owner = System.Windows.Application.Current.MainWindow is { IsVisible: true } main ? main : null;
+        var window = ThreadPilot.Helpers.AppMessageBox.CreateCard(owner, title, panel, buttons);
         proceed.Click += (_, _) => window.DialogResult = true;
-        if (System.Windows.Application.Current.MainWindow is { IsVisible: true } owner)
-        {
-            window.Owner = owner;
-            window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        }
 
         var confirmed = window.ShowDialog() == true;
         purge = data.IsChecked == true;

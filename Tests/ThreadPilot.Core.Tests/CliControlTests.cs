@@ -79,6 +79,35 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task Dispatch_DryRun_ReachesTheHandler_IsNotAudited_AndNeedsSupportAndElevation()
+        {
+            var (dispatcher, audit) = CreateDispatcher();
+            bool? seen = null;
+            dispatcher.RegisterWrite("x.set", (_, dryRun, _) =>
+            {
+                seen = dryRun;
+                return Task.FromResult<object?>(null);
+            });
+            dispatcher.Register("x.write", CliAccess.Write, (_, _) => Task.FromResult<object?>(null));
+
+            var dry = await dispatcher.DispatchAsync(Request("x.set", """{"dryRun":true}"""), clientElevated: true, CancellationToken.None);
+            Assert.True(dry.Ok);
+            Assert.True(seen);
+            audit.Verify(a => a.LogUserActionAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string?>()), Times.Never);
+
+            var real = await dispatcher.DispatchAsync(Request("x.set", "{}"), clientElevated: true, CancellationToken.None);
+            Assert.True(real.Ok);
+            Assert.False(seen);
+            audit.Verify(a => a.LogUserActionAsync("CLI", "x.set", "{}"), Times.Once);
+
+            var unsupported = await dispatcher.DispatchAsync(Request("x.write", """{"dryRun":true}"""), clientElevated: true, CancellationToken.None);
+            Assert.Equal(CliErrorCodes.InvalidArguments, unsupported.Error!.Code);
+
+            var notElevated = await dispatcher.DispatchAsync(Request("x.set", """{"dryRun":true}"""), clientElevated: false, CancellationToken.None);
+            Assert.Equal(CliErrorCodes.AccessDenied, notElevated.Error!.Code);
+        }
+
+        [Fact]
         public async Task Dispatch_ReadFromNonElevatedClient_IsAllowedAndNotAudited()
         {
             var (dispatcher, audit) = CreateDispatcher();
@@ -232,6 +261,9 @@ namespace ThreadPilot.Core.Tests
         }
 
         private static CliRequest Request(string command) => new(CliProtocol.Version, 1, command);
+
+        private static CliRequest Request(string command, string args) =>
+            new(CliProtocol.Version, 1, command, JsonDocument.Parse(args).RootElement.Clone());
 
         private static string TestPipeName() => "ThreadPilot.Test." + Guid.NewGuid().ToString("N");
 

@@ -122,12 +122,12 @@ namespace ThreadPilot.Core.Tests
         [Fact]
         public void ApplyDelta_WhenSnapshotContainsDuplicatePid_UsesLatestSnapshot()
         {
-            var existing = new ProcessModel { ProcessId = 42, Name = "Old" };
+            var existing = new ProcessModel { ProcessId = 42, Name = "Game" };
             var processes = new ObservableCollection<ProcessModel> { existing };
             var snapshot = new[]
             {
-                new ProcessModel { ProcessId = 42, Name = "First", CpuUsage = 1 },
-                new ProcessModel { ProcessId = 42, Name = "Latest", CpuUsage = 9 },
+                new ProcessModel { ProcessId = 42, Name = "Game", CpuUsage = 1, MemoryUsage = 1 },
+                new ProcessModel { ProcessId = 42, Name = "Game", CpuUsage = 9, MemoryUsage = 9 },
             };
 
             var result = ProcessListDeltaUpdater.ApplyDelta(processes, snapshot, 42);
@@ -135,8 +135,90 @@ namespace ThreadPilot.Core.Tests
             Assert.Single(processes);
             Assert.Same(existing, processes[0]);
             Assert.Same(existing, result.SelectedProcess);
-            Assert.Equal("Latest", existing.Name);
+            Assert.Equal(9, existing.MemoryUsage);
             Assert.Equal(9, existing.CpuUsage);
+        }
+
+        [Fact]
+        public void ApplyDelta_WhenPidIsReused_ReplacesThePreviousProcessInstance()
+        {
+            var previousStart = new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc);
+            var existing = new ProcessModel { ProcessId = 42, Name = "Game", StartTimeUtc = previousStart, CpuUsage = 25 };
+            var processes = new ObservableCollection<ProcessModel> { existing };
+            var replacement = new ProcessModel
+            {
+                ProcessId = 42,
+                Name = "ReusedPidProcess",
+                StartTimeUtc = previousStart.AddMinutes(1),
+            };
+
+            var result = ProcessListDeltaUpdater.ApplyDelta(processes, new[] { replacement }, 42);
+
+            Assert.Same(replacement, processes[0]);
+            Assert.Null(result.SelectedProcess);
+            Assert.True(result.SelectedProcessTerminated);
+            Assert.Null(processes[0].CpuUsage);
+        }
+
+        [Fact]
+        public void ApplyDelta_WhenStartTimesMatch_PreservesInstanceWhenNameChanges()
+        {
+            var startTime = new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc);
+            var existing = new ProcessModel { ProcessId = 42, Name = "OldName", StartTimeUtc = startTime };
+            var processes = new ObservableCollection<ProcessModel> { existing };
+            var incoming = new ProcessModel { ProcessId = 42, Name = "NewName", StartTimeUtc = startTime };
+
+            var result = ProcessListDeltaUpdater.ApplyDelta(processes, new[] { incoming }, 42);
+
+            Assert.Same(existing, processes[0]);
+            Assert.Same(existing, result.SelectedProcess);
+            Assert.Equal("NewName", existing.Name);
+        }
+
+        [Theory]
+        [InlineData(true, false, "Game", true)]
+        [InlineData(false, true, "Game", true)]
+        [InlineData(true, false, "Unrelated", false)]
+        [InlineData(false, true, "Unrelated", false)]
+        public void ApplyDelta_WhenEitherStartTimeIsMissing_FallsBackToName(
+            bool existingHasStartTime,
+            bool incomingHasStartTime,
+            string incomingName,
+            bool expectSameInstance)
+        {
+            var startTime = new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc);
+            var existing = new ProcessModel
+            {
+                ProcessId = 42,
+                Name = "Game",
+                StartTimeUtc = existingHasStartTime ? startTime : null,
+            };
+            var processes = new ObservableCollection<ProcessModel> { existing };
+            var incoming = new ProcessModel
+            {
+                ProcessId = 42,
+                Name = incomingName,
+                StartTimeUtc = incomingHasStartTime ? startTime.AddMinutes(1) : null,
+            };
+
+            var result = ProcessListDeltaUpdater.ApplyDelta(processes, new[] { incoming }, 42);
+
+            Assert.Same(expectSameInstance ? existing : incoming, processes[0]);
+            Assert.Same(expectSameInstance ? existing : null, result.SelectedProcess);
+            Assert.Equal(!expectSameInstance, result.SelectedProcessTerminated);
+        }
+
+        [Fact]
+        public void ApplyDelta_WhenCpuMeasurementIsUnavailable_ClearsPreviousUsage()
+        {
+            var existing = new ProcessModel { ProcessId = 42, Name = "Game", CpuUsage = 15 };
+            var processes = new ObservableCollection<ProcessModel> { existing };
+            var incoming = new ProcessModel { ProcessId = 42, Name = "Game" };
+
+            ProcessListDeltaUpdater.ApplyDelta(processes, new[] { incoming }, 42);
+
+            Assert.Same(existing, processes[0]);
+            Assert.Null(existing.CpuUsage);
         }
 
         [Fact]
@@ -151,7 +233,7 @@ namespace ThreadPilot.Core.Tests
 
             var snapshot = new[]
             {
-                new ProcessModel { ProcessId = 20, Name = "Selected Updated" },
+                new ProcessModel { ProcessId = 20, Name = "Selected", CpuUsage = 5 },
                 new ProcessModel { ProcessId = 30, Name = "Added" },
             };
 
