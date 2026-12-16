@@ -51,6 +51,8 @@ DisableReadyPage=yes
 ; Installs in another folder move here on upgrade (see MovePreviousInstall below).
 DisableDirPage=yes
 UsePreviousAppDir=no
+; tp.exe on the PATH: running shells pick it up after a restart, new ones at once.
+ChangesEnvironment=yes
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
@@ -58,9 +60,11 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 [Tasks]
 ; New name: Inno reuses an old task choice on upgrade, and before 1.9.5 this task was unchecked by default.
 Name: "desktopshortcut"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
+Name: "addtopath"; Description: "Add the tp command to the PATH"; GroupDescription: "Command line:"
 
 [Files]
 Source: "{#MyAppSourceDir}\ThreadPilot.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#MyAppSourceDir}\tp.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#MyAppSourceDir}\*.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#MyAppSourceDir}\*.pdb"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 
@@ -77,6 +81,7 @@ Filename: "{app}\{#MyAppExeName}"; Flags: nowait; Check: IsThreadPilotUpdate
 ; ThreadPilot registers its notification identity itself at runtime; uninstall only removes it.
 [Registry]
 Root: HKCU; Subkey: "Software\Classes\AppUserModelId\PrimeBuild.ThreadPilot"; Flags: uninsdeletekey dontcreatekey
+Root: HKLM; Subkey: "SYSTEM\CurrentControlSet\Control\Session Manager\Environment"; ValueType: expandsz; ValueName: "Path"; ValueData: "{olddata};{app}"; Tasks: addtopath; Check: NeedsAddPath(ExpandConstant('{app}'))
 
 [UninstallDelete]
 Type: dirifempty; Name: "{app}"
@@ -184,11 +189,46 @@ begin
     MovePreviousInstall();
 end;
 
+const
+  EnvironmentKey = 'SYSTEM\CurrentControlSet\Control\Session Manager\Environment';
+
+// The PATH entry is the install folder itself, matched whole and case-insensitively.
+function NeedsAddPath(Dir: string): Boolean;
+var
+  Path: string;
+begin
+  if not RegQueryStringValue(HKEY_LOCAL_MACHINE, EnvironmentKey, 'Path', Path) then
+  begin
+    Result := True;
+    exit;
+  end;
+  Result := Pos(';' + Uppercase(Dir) + ';', ';' + Uppercase(Path) + ';') = 0;
+end;
+
+procedure RemoveFromPath(Dir: string);
+var
+  Path: string;
+  P: Integer;
+begin
+  if not RegQueryStringValue(HKEY_LOCAL_MACHINE, EnvironmentKey, 'Path', Path) then
+    exit;
+  Path := ';' + Path + ';';
+  P := Pos(';' + Uppercase(Dir) + ';', Uppercase(Path));
+  if P = 0 then
+    exit;
+  Delete(Path, P, Length(Dir) + 1);
+  Path := Copy(Path, 2, Length(Path) - 2);
+  RegWriteExpandStringValue(HKEY_LOCAL_MACHINE, EnvironmentKey, 'Path', Path);
+end;
+
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   Parameters: string;
   ExitCode: Integer;
 begin
+  if CurUninstallStep = usPostUninstall then
+    RemoveFromPath(ExpandConstant('{app}'));
+
   if CurUninstallStep <> usUninstall then
     exit;
 

@@ -67,6 +67,15 @@ try {
         $source = Join-Path $repo $notice
         if (Test-Path -LiteralPath $source) { Copy-Item -LiteralPath $source -Destination $app -Force }
     }
+    if ($config.App -eq 'ThreadPilot') {
+        # tp (Native AOT) sits next to ThreadPilot.exe; the manifest gives it the tp alias. The AOT linker needs vswhere on the PATH.
+        $env:PATH = "$env:PATH;$(Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer')"
+        $tpOut = Join-Path $stage 'tp-publish'
+        & dotnet publish (Join-Path $repo 'Cli\ThreadPilot.Cli.csproj') -c Release -r win-x64 -o $tpOut '-p:Deterministic=true' '-p:ContinuousIntegrationBuild=true' '-p:IncludeSourceRevisionInInformationalVersion=false' "-p:PathMap=$repo=/_/"
+        if ($LASTEXITCODE -ne 0) { throw 'tp publish failed' }
+        Copy-Item -LiteralPath (Join-Path $tpOut 'tp.exe') -Destination $app -Force
+        Remove-Item -LiteralPath $tpOut -Recurse -Force
+    }
     if ($config.App -eq 'TweakHub') {
         # Keep packaged scripts read-only; all script context/download paths use the writable Store root.
         Copy-Item -LiteralPath (Join-Path $repo 'Scripts') -Destination $app -Recurse -Force

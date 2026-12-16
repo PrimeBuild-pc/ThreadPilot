@@ -129,6 +129,18 @@ jobs:
           UPDATE_EXPECTED_PUBLISHER: ${{ vars.UPDATE_EXPECTED_PUBLISHER }}
         run: dotnet publish "ThreadPilot.csproj" --configuration Release -p:PublishProfile=WinX64-ReadyToRun "-p:InformationalVersion=$env:VERSION" -p:IncludeSourceRevisionInInformationalVersion=false
 
+      - name: Publish tp (command line client, Native AOT)
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # The AOT linker looks for vswhere.exe on the PATH.
+          $env:PATH = "$env:PATH;${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer"
+          dotnet publish "Cli/ThreadPilot.Cli.csproj" --configuration Release -r win-x64 -o artifacts/release/tp "-p:InformationalVersion=$env:VERSION" -p:IncludeSourceRevisionInInformationalVersion=false
+          if ($LASTEXITCODE -ne 0) { throw 'tp publish failed' }
+          # tp ships next to ThreadPilot.exe: installer, portable zip and MSIX all start from this folder.
+          Copy-Item -LiteralPath artifacts/release/tp/tp.exe -Destination artifacts/release/singlefile/ -Force
+
       - name: Package application binaries for signing
         if: steps.signing.outputs.policy != 'unsigned'
         shell: pwsh
@@ -139,6 +151,7 @@ jobs:
             New-Item -ItemType Directory -Path "$staging/apps/$profile" -Force | Out-Null
             Copy-Item -LiteralPath "artifacts/release/$profile/ThreadPilot.exe" -Destination "$staging/apps/$profile/"
           }
+          Copy-Item -LiteralPath "artifacts/release/singlefile/tp.exe" -Destination "$staging/apps/singlefile/"
           Compress-Archive -Path "$staging/apps/*" -DestinationPath "$staging/unsigned/threadpilot-apps.zip"
 
       - name: Upload unsigned application binaries ZIP
@@ -184,6 +197,7 @@ jobs:
           foreach ($profile in 'singlefile', 'readytorun') {
             Copy-Item -LiteralPath "$staging/signed-apps/$profile/ThreadPilot.exe" -Destination "artifacts/release/$profile/" -Force
           }
+          Copy-Item -LiteralPath "$staging/signed-apps/singlefile/tp.exe" -Destination "artifacts/release/singlefile/" -Force
 
       - name: Install Inno Setup
         shell: pwsh
@@ -269,6 +283,7 @@ jobs:
 
           $files = @(
             'artifacts/release/singlefile/ThreadPilot.exe'
+            'artifacts/release/singlefile/tp.exe'
             'artifacts/release/readytorun/ThreadPilot.exe'
             "artifacts/release/installer/$installer"
           )
@@ -460,6 +475,14 @@ jobs:
           {
             throw "Smoke test failed with exit code $($process.ExitCode)."
           }
+
+          $tp = Join-Path $exe.DirectoryName 'tp.exe'
+          $tpVersion = & $tp --version
+          if ($LASTEXITCODE -ne 0 -or -not $tpVersion)
+          {
+            throw "tp --version failed (exit $LASTEXITCODE)."
+          }
+          "tp $tpVersion"
 
   release:
     if: github.event_name != 'workflow_dispatch' || inputs.dry_run_publish == 'false'
