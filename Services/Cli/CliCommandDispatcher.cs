@@ -55,7 +55,11 @@ namespace ThreadPilot.Services.Cli
         }
 
         public void Register(string name, CliAccess access, Func<JsonElement, CancellationToken, Task<object?>> handler) =>
-            this.commands[name] = new Registration(access, handler);
+            this.commands[name] = new Registration(access, (args, _, ct) => handler(args, ct), SupportsDryRun: false);
+
+        /// <summary>A write that can preview itself: with dryRun the handler validates and reports, and must change nothing.</summary>
+        public void RegisterWrite(string name, Func<JsonElement, bool, CancellationToken, Task<object?>> handler) =>
+            this.commands[name] = new Registration(CliAccess.Write, handler, SupportsDryRun: true);
 
         public async Task<CliResponse> DispatchAsync(CliRequest request, bool clientElevated, CancellationToken cancellationToken)
         {
@@ -82,8 +86,15 @@ namespace ThreadPilot.Services.Cli
 
             try
             {
-                var result = await registration.Handler(request.Args, cancellationToken).ConfigureAwait(false);
-                if (registration.Access == CliAccess.Write)
+                // Dry runs still need an elevated client: a handler that ignored the flag must not become a UAC bypass.
+                var dryRun = CliArgs.Bool(request.Args, "dryRun");
+                if (dryRun && !registration.SupportsDryRun)
+                {
+                    throw new ArgumentException($"'{request.Cmd}' has no --dry-run.");
+                }
+
+                var result = await registration.Handler(request.Args, dryRun, cancellationToken).ConfigureAwait(false);
+                if (registration.Access == CliAccess.Write && !dryRun)
                 {
                     await this.audit.LogUserActionAsync("CLI", request.Cmd, request.Args.ValueKind == JsonValueKind.Undefined ? null : request.Args.GetRawText()).ConfigureAwait(false);
                 }
@@ -105,6 +116,6 @@ namespace ThreadPilot.Services.Cli
             }
         }
 
-        private sealed record Registration(CliAccess Access, Func<JsonElement, CancellationToken, Task<object?>> Handler);
+        private sealed record Registration(CliAccess Access, Func<JsonElement, bool, CancellationToken, Task<object?>> Handler, bool SupportsDryRun);
     }
 }
