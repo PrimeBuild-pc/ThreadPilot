@@ -203,6 +203,20 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task RemoveTasksAsync_Exit1WhileTheTaskStillExists_IsNotTreatedAsRemoved()
+        {
+            // Delete fails (e.g. access denied, exit 1) but /Query still finds the task.
+            var runner = new RecordingProcessRunner
+            {
+                ResultFactory = i => new ProcessRunResult(i.Arguments[0] == "/Query" ? 0 : 1, string.Empty, "denied"),
+            };
+            var service = CreateService(runner);
+
+            Assert.False(await service.RemoveLaunchTaskAsync());
+            Assert.False(await service.RemoveAutostartTaskAsync());
+        }
+
+        [Fact]
         public async Task GetAutostartTaskExecutablePathAsync_ReturnsTheTaskCommand_OrNullWhenMissing()
         {
             const string packaged = @"C:\Program Files\WindowsApps\LorenzoMassafra.ThreadPilot_1.7.10.0_x64__abc\App\ThreadPilot.exe";
