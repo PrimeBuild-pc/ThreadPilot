@@ -62,7 +62,7 @@ Changes report one row per setting with a `status` of `applied`, `unchanged`, `w
 | 0 | Done |
 | 1 | Error, or at least one change failed |
 | 2 | Wrong usage (unknown option, missing `--yes` without a console...) |
-| 3 | ThreadPilot not reachable (not running, or command line control off) |
+| 3 | ThreadPilot not reachable (not running, command line control off, or busy: all its connections in use) |
 | 4 | Needs an administrator terminal |
 | 5 | Not found (process, rule, mask, plan...) |
 | 6 | `tp` and ThreadPilot versions do not match |
