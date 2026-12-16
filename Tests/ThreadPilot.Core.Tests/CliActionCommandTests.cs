@@ -169,6 +169,33 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task GameBoostLists_ShowAddRemove_DryRunChangesNothing_AndRefusesBadListOrMissingEntry()
+        {
+            var settings = new ApplicationSettingsModel { GameBoostManualGames = ["old.exe"] };
+            var settingsService = new Mock<IApplicationSettingsService>();
+            settingsService.Setup(s => s.Settings).Returns(() => settings);
+            settingsService.Setup(s => s.EditSettingsAsync(It.IsAny<Action<ApplicationSettingsModel>>())).Callback<Action<ApplicationSettingsModel>>(e => e(settings)).Returns(Task.CompletedTask);
+            var dispatcher = NewDispatcher();
+            TweakCliCommands.Register(dispatcher, new Mock<ISystemTweaksService>().Object, new Mock<IGameSessionService>().Object, settingsService.Object, new Mock<IPowerPlanService>().Object);
+
+            await OkAsync(dispatcher, "gameboost.lists.add", """{"list":"games","entry":"new.exe","dryRun":true}""");
+            Assert.Equal(new[] { "old.exe" }, settings.GameBoostManualGames);
+
+            var added = (await OkAsync(dispatcher, "gameboost.lists.add", """{"list":"games","entry":"new.exe"}"""))[0];
+            Assert.Equal(CliChange.Applied, Str(added, "status"));
+            Assert.Equal(new[] { "old.exe", "new.exe" }, settings.GameBoostManualGames);
+
+            Assert.Equal(CliChange.Unchanged, Str((await OkAsync(dispatcher, "gameboost.lists.add", """{"list":"games","entry":"NEW"}"""))[0], "status"));
+            await OkAsync(dispatcher, "gameboost.lists.remove", """{"list":"games","entry":"Old"}""");
+            Assert.Equal(new[] { "new.exe" }, settings.GameBoostManualGames);
+
+            var shown = await OkAsync(dispatcher, "gameboost.lists.show", "{}");
+            Assert.Equal(new[] { "games", "excluded", "apo", "background" }, shown.EnumerateArray().Select(l => Str(l, "list")));
+            Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(dispatcher, "gameboost.lists.remove", """{"list":"apo","entry":"nope"}""")).Error!.Code);
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "gameboost.lists.add", """{"list":"bogus","entry":"x"}""")).Error!.Code);
+        }
+
+        [Fact]
         public async Task RuleApplyNow_ReportsEachMatch_AndUnknownRuleIsNotFound()
         {
             var rule = new PersistentProcessRule { Id = "r1", Name = "Game rule", ProcessName = "game.exe", IsEnabled = true };

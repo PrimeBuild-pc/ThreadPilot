@@ -112,7 +112,7 @@ namespace ThreadPilot.Core.Tests
             ["SystemTweaksViewModel.OpenIntelApoGamesCommand"] = "excluded: opens a web page",
             ["SystemTweaksViewModel.OpenIntelDttDriverCommand"] = "excluded: opens a web page",
             ["SystemTweaksViewModel.RefreshAllTweaksCommand"] = "tweak list (reads every tweak live)",
-            ["SystemTweaksViewModel.SaveGameBoostListsCommand"] = "gameboost lists add/remove (phase 4)",
+            ["SystemTweaksViewModel.SaveGameBoostListsCommand"] = "gameboost lists add/remove",
         };
     }
 }
