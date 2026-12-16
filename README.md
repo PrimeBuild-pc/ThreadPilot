@@ -64,6 +64,7 @@ Releases are not code-signed yet: signing through SignPath Foundation is in prog
 - **Game Boost** (off by default): keeps the game on the best cores, moves background apps away, and restores everything when the game closes. Validated on an [Intel i9-12900K](docs/validation/intel-hybrid-12900k.md); dual-CCD Ryzen testing is [ongoing](https://github.com/PrimeBuild-pc/ThreadPilot/issues/133). An **Intel APO mode** leaves listed games to Intel Application Optimization (not yet tested on APO hardware, [#149](https://github.com/PrimeBuild-pc/ThreadPilot/issues/149)).
 - **Diagnostics:** a game settings report and **Compare two captures**, which records two 30 s runs with Intel PresentMon and compares FPS, 1% low, P99 and a smoothness score.
 - **Tray and shortcuts:** tray menu, global shortcuts and autostart; Activity log with export.
+- **Command line:** `tp` does everything the window does from any terminal, with `--json` for scripts and AI agents, a live `tp top` and a full-screen `tp dashboard`. Changes need an administrator terminal. See [docs/cli.md](docs/cli.md).
 
 ### Performance footprint
 
@@ -173,7 +174,7 @@ Release packages: `./build/build-release.ps1`.
 
 ## 🧭 Documentation
 
-[Changelog](docs/CHANGELOG.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY.md) · [Contributing](docs/CONTRIBUTING.md) · [Code of conduct](docs/CODE_OF_CONDUCT.md) · [All docs](docs/README.md)
+[Changelog](docs/CHANGELOG.md) · [Command line](docs/cli.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY.md) · [Contributing](docs/CONTRIBUTING.md) · [Code of conduct](docs/CODE_OF_CONDUCT.md) · [All docs](docs/README.md)
 
 ## ⭐ Star History
 
