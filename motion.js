@@ -9,7 +9,7 @@ const siteMotion = (() => {
   function apply(value) {
     choice = ["on", "off"].includes(value) ? value : "system";
     select.value = choice;
-    select.options[0].textContent = preference.matches ? "System (reduced)" : "System (on)";
+    select.options[0].textContent = preference.matches ? "System (reduced)" : "System";
     const enabled = choice === "on" || (choice === "system" && !preference.matches);
     if (root.dataset.motion === (enabled ? "on" : "off")) return;
     root.dataset.motion = enabled ? "on" : "off";
