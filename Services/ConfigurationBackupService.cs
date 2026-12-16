@@ -8,7 +8,8 @@ namespace ThreadPilot.Services
     public sealed class ConfigurationBackupService(
         IApplicationSettingsService settings,
         IProcessPowerPlanAssociationService associations,
-        IPersistentProcessRuleStore rules)
+        IPersistentProcessRuleStore rules,
+        IProcessMonitorManagerService? monitor = null)
     {
         internal static readonly JsonSerializerOptions JsonOptions = new()
         {
@@ -118,8 +119,37 @@ namespace ThreadPilot.Services
             });
         }
 
+        /// <summary>
+        /// Imports what the Settings tab and 'tp settings import' hand over as text: a bundle (settings, associations, rules)
+        /// or a legacy settings-only file. Refreshes the process monitor afterwards. Dialogs and notices stay with the caller.
+        /// </summary>
+        public async Task<ConfigurationImportResult> ImportJsonAsync(string json)
+        {
+            var bundle = Parse(json);
+            if (bundle != null)
+            {
+                await this.ApplyAsync(bundle);
+                if (monitor != null)
+                {
+                    await monitor.RefreshConfigurationAsync();
+                    monitor.UpdateSettings();
+                }
+
+                return new ConfigurationImportResult(true, bundle.ProcessMonitorConfiguration!.Associations.Count, bundle.PersistentProcessRules?.Count);
+            }
+
+            var legacy = JsonSerializer.Deserialize<ApplicationSettingsModel>(json, JsonOptions)
+                ?? throw new InvalidOperationException("Failed to deserialize imported settings");
+            await settings.UpdateSettingsAsync(legacy);
+            monitor?.UpdateSettings();
+            return new ConfigurationImportResult(false, 0, null);
+        }
+
         private static T Clone<T>(T source) => JsonSerializer.Deserialize<T>(JsonSerializer.Serialize(source, JsonOptions), JsonOptions)!;
     }
+
+    /// <summary>What an import replaced; Rules is null when the file did not carry rules (the existing ones stay).</summary>
+    public sealed record ConfigurationImportResult(bool IsBundle, int Associations, int? Rules);
 
     public sealed class ConfigurationBackup
     {

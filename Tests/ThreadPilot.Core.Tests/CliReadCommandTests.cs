@@ -233,7 +233,7 @@ namespace ThreadPilot.Core.Tests
                 new() { Timestamp = now.AddMinutes(-2), Level = Microsoft.Extensions.Logging.LogLevel.Information, Message = "info" },
                 new() { Timestamp = now.AddMinutes(-1), Level = Microsoft.Extensions.Logging.LogLevel.Warning, Message = "new warning" },
             });
-            var dispatcher = Dispatcher(d => DiagnosticsCliCommands.Register(d, new Mock<IPerformanceMonitoringService>().Object, logs.Object, new Mock<IApplicationSettingsService>().Object));
+            var dispatcher = Dispatcher(d => DiagnosticsCliCommands.Register(d, new Mock<IPerformanceMonitoringService>().Object, logs.Object, new Mock<IApplicationSettingsService>().Object, new Mock<IActivityAuditService>().Object));
 
             var data = await OkAsync(dispatcher, "log.show", """{"level":"warning","count":1}""");
 
@@ -258,7 +258,7 @@ namespace ThreadPilot.Core.Tests
         {
             var settings = new Mock<IApplicationSettingsService>();
             settings.SetupGet(s => s.Settings).Returns(new ApplicationSettingsModel { GameBoostEnabled = true });
-            var dispatcher = Dispatcher(d => DiagnosticsCliCommands.Register(d, new Mock<IPerformanceMonitoringService>().Object, new Mock<IEnhancedLoggingService>().Object, settings.Object));
+            var dispatcher = Dispatcher(d => DiagnosticsCliCommands.Register(d, new Mock<IPerformanceMonitoringService>().Object, new Mock<IEnhancedLoggingService>().Object, settings.Object, new Mock<IActivityAuditService>().Object));
 
             var all = await OkAsync(dispatcher, "settings.get", "{}");
             Assert.True(all.GetProperty("gameBoostEnabled").GetBoolean());
@@ -279,7 +279,7 @@ namespace ThreadPilot.Core.Tests
                 TotalMemory = 16L * 1024 * 1024 * 1024,
                 TopCpuProcess = new ProcessPerformanceInfo { ProcessId = 9, ProcessName = "game", CpuUsage = 30 },
             });
-            var dispatcher = Dispatcher(d => DiagnosticsCliCommands.Register(d, performance.Object, new Mock<IEnhancedLoggingService>().Object, new Mock<IApplicationSettingsService>().Object));
+            var dispatcher = Dispatcher(d => DiagnosticsCliCommands.Register(d, performance.Object, new Mock<IEnhancedLoggingService>().Object, new Mock<IApplicationSettingsService>().Object, new Mock<IActivityAuditService>().Object));
 
             var data = await OkAsync(dispatcher, "perf.snapshot", "{}");
 

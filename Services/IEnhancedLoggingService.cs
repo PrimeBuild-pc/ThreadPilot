@@ -39,6 +39,9 @@ namespace ThreadPilot.Services
 
         Task CleanupOldLogsAsync();
 
+        /// <summary>Deletes the rotated log files created more than <paramref name="age"/> ago (never the current one) and returns how many.</summary>
+        Task<int> DeleteLogFilesOlderThanAsync(TimeSpan age);
+
         Task<LogFileStatistics> GetLogStatisticsAsync();
 
         Task<string> ExportLogsAsync(DateTime fromDate, DateTime toDate, string? exportPath = null);

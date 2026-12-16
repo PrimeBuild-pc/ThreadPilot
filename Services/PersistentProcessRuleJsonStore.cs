@@ -38,6 +38,8 @@ namespace ThreadPilot.Services
             this.copyFile = copyFile ?? ((source, destination) => File.Copy(source, destination, overwrite: false));
         }
 
+        public event EventHandler? Changed;
+
         public Task<IReadOnlyList<PersistentProcessRule>> LoadAsync() => this.LoadAsync(failOnUnreadable: false);
 
         Task<IReadOnlyList<PersistentProcessRule>> IPersistentProcessRuleStore.LoadForEditAsync() =>
@@ -140,6 +142,8 @@ namespace ThreadPilot.Services
             {
                 this.cacheLock.Release();
             }
+
+            this.Changed?.Invoke(this, EventArgs.Empty);
         }
 
         private bool TryPreserveUnreadableFile(string filePath, Exception? readException)

@@ -65,7 +65,7 @@ namespace ThreadPilot.Cli
 
         private static Option<string?> PathOption() => new("--path") { Description = "Only instances started from this executable path." };
 
-        private static Option<string?> Choice(string name, string description, params string[] values)
+        internal static Option<string?> Choice(string name, string description, params string[] values)
         {
             var option = new Option<string?>(name) { Description = description };
             option.AcceptOnlyFromAmong(values);

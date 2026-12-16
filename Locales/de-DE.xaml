@@ -819,6 +819,8 @@
     <sys:String x:Key="ProcessView_RowEfficiency">Effizienz</sys:String>
     <sys:String x:Key="ProcessView_SelectProcessHint">Wählen Sie einen Prozess, um Priorität, Kerne und Regel zu sehen und zu ändern.</sys:String>
     <sys:String x:Key="Rules_NotSet">Nicht festgelegt</sys:String>
+    <sys:String x:Key="Rules_ChangedExternally">Regel wurde über die Befehlszeile geändert: Speichern überschreibt sie.</sys:String>
+    <sys:String x:Key="GameBoost_ListsChangedExternally">Game-Boost-Listen wurden über die Befehlszeile geändert: Speichern überschreibt sie.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">hält den PC wach</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">nichts</sys:String>
     <sys:String x:Key="Rules_Unnamed">(ohne Namen)</sys:String>

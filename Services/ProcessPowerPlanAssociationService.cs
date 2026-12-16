@@ -274,7 +274,7 @@ namespace ThreadPilot.Services
             this.ConfigurationChanged?.Invoke(this, new ConfigurationChangedEventArgs(changeType, association, details));
         }
 
-        private static bool AreAssociationsConflicting(ProcessPowerPlanAssociation existing, ProcessPowerPlanAssociation candidate)
+        internal static bool AreAssociationsConflicting(ProcessPowerPlanAssociation existing, ProcessPowerPlanAssociation candidate)
         {
             var existingName = NormalizeExecutableName(existing.ExecutableName);
             var candidateName = NormalizeExecutableName(candidate.ExecutableName);

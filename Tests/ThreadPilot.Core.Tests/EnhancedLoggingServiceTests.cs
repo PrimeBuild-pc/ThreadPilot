@@ -64,6 +64,21 @@ namespace ThreadPilot.Core.Tests
             Assert.True(File.Exists(service.CurrentLogFilePath));
         }
 
+        [Fact]
+        public async Task DeleteLogFilesOlderThan_UsesTheGivenAge_AndCountsWhatItDeleted()
+        {
+            using var service = this.CreateService();
+            await service.InitializeAsync();
+            var threeDays = Path.Combine(this.directory.FullName, "ThreadPilot_3d.log");
+            await File.WriteAllTextAsync(threeDays, "old");
+            File.SetCreationTimeUtc(threeDays, DateTime.UtcNow.AddDays(-3));
+
+            Assert.Equal(0, await service.DeleteLogFilesOlderThanAsync(TimeSpan.FromDays(5)));
+            Assert.Equal(1, await service.DeleteLogFilesOlderThanAsync(TimeSpan.FromDays(1)));
+            Assert.False(File.Exists(threeDays));
+            Assert.True(File.Exists(service.CurrentLogFilePath));
+        }
+
         public void Dispose() => this.directory.Delete(recursive: true);
 
         private EnhancedLoggingService CreateService()

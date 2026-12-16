@@ -24,6 +24,8 @@ namespace ThreadPilot.Services.Cli
         IReadOnlyList<string> ApoGames,
         IReadOnlyList<string> BackgroundProcesses);
 
+    public sealed record GameBoostListDto(string List, IReadOnlyList<string> Entries);
+
     public sealed record GameInspectDto(string Report, string Topology, string? PowerPlan);
 
     /// <summary>The "tweak" and "gameboost" groups.</summary>
@@ -118,9 +120,66 @@ namespace ThreadPilot.Services.Cli
                 return new[] { new CliChange(name, "state", OnOff(before), OnOff(now), ok ? CliChange.Applied : CliChange.Failed, now.ErrorMessage ?? now.StatusText) };
             });
 
+            dispatcher.Register("gameboost.lists.show", CliAccess.Read, (_, _) => Task.FromResult<object?>(
+                Lists.Select(l => new GameBoostListDto(l.Key, l.Get(settings.Settings).ToList())).ToList()));
+
+            // The four lists of System Tweaks; entries are saved as typed (a bare name, or a full path for one executable).
+            dispatcher.RegisterWrite("gameboost.lists.add", (args, dryRun, _) => EditListAsync(settings, args, dryRun, add: true));
+            dispatcher.RegisterWrite("gameboost.lists.remove", (args, dryRun, _) => EditListAsync(settings, args, dryRun, add: false));
+
             dispatcher.RegisterWrite("gameboost.on", (_, dryRun, _) => SetGameBoostAsync(settings, true, dryRun));
             dispatcher.RegisterWrite("gameboost.off", (_, dryRun, _) => SetGameBoostAsync(settings, false, dryRun));
         }
+
+        private static readonly (string Key, Func<ApplicationSettingsModel, List<string>> Get, Action<ApplicationSettingsModel, List<string>> Set)[] Lists =
+        [
+            ("games", s => s.GameBoostManualGames, (s, v) => s.GameBoostManualGames = v),
+            ("excluded", s => s.GameBoostExcludedGames, (s, v) => s.GameBoostExcludedGames = v),
+            ("apo", s => s.GameBoostApoGames, (s, v) => s.GameBoostApoGames = v),
+            ("background", s => s.GameBoostBackgroundProcesses, (s, v) => s.GameBoostBackgroundProcesses = v),
+        ];
+
+        private static async Task<object?> EditListAsync(IApplicationSettingsService settings, System.Text.Json.JsonElement args, bool dryRun, bool add)
+        {
+            var key = CliArgs.Required(args, "list").ToLowerInvariant();
+            var list = Lists.FirstOrDefault(l => l.Key == key);
+            if (list.Key is null)
+            {
+                throw new ArgumentException("'list' must be games, excluded, apo or background.");
+            }
+
+            var entry = CliArgs.Required(args, "entry").Trim();
+            var current = list.Get(settings.Settings);
+            var existing = current.FirstOrDefault(e => SameEntry(e, entry));
+            if (!add && existing is null)
+            {
+                throw new CliCommandException(CliErrorCodes.NotFound, $"'{entry}' is not in the {key} list. See 'tp gameboost lists show'.");
+            }
+
+            var changed = add ? existing is null : true;
+            var status = !changed ? CliChange.Unchanged : dryRun ? CliChange.WouldChange : CliChange.Applied;
+            if (changed && !dryRun)
+            {
+                await settings.EditSettingsAsync(draft =>
+                {
+                    var items = list.Get(draft).Where(e => !SameEntry(e, entry)).ToList();
+                    if (add)
+                    {
+                        items.Add(entry);
+                    }
+
+                    list.Set(draft, items);
+                }).ConfigureAwait(false);
+            }
+
+            return new[] { new CliChange(key, "entry", add ? null : existing, add ? entry : null, status) };
+        }
+
+        // "C:\x\Game.exe", "Game.exe" and "game" are one entry unless a directory pins an exact executable.
+        private static bool SameEntry(string a, string b) =>
+            a.Contains('\\') || b.Contains('\\')
+                ? string.Equals(a.Trim(), b.Trim(), StringComparison.OrdinalIgnoreCase)
+                : string.Equals(GameBoostProcessLists.Normalize(a), GameBoostProcessLists.Normalize(b), StringComparison.OrdinalIgnoreCase);
 
         private static string OnOff(TweakStatus status) => status.IsEnabled ? "on" : "off";
 

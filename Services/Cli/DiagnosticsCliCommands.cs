@@ -43,7 +43,8 @@ namespace ThreadPilot.Services.Cli
             CliCommandDispatcher dispatcher,
             IPerformanceMonitoringService performance,
             IEnhancedLoggingService logs,
-            IApplicationSettingsService settings)
+            IApplicationSettingsService settings,
+            IActivityAuditService activity)
         {
             dispatcher.Register("perf.snapshot", CliAccess.Read, async (_, ct) =>
             {
@@ -98,6 +99,42 @@ namespace ThreadPilot.Services.Cli
             dispatcher.Register("log.path", CliAccess.Read, (_, _) =>
                 Task.FromResult<object?>(new LogPathDto(logs.LogDirectoryPath, logs.CurrentLogFilePath)));
 
+            // "Clear" in the Logs tab empties the activity list it shows; --older-than is its "clean up old logs" (files only).
+            dispatcher.RegisterWrite("log.clear", async (args, dryRun, _) =>
+            {
+                if (ParseMinutes(CliArgs.String(args, "olderThan"), "olderThan") is { } minutes)
+                {
+                    var age = TimeSpan.FromMinutes(minutes);
+                    if (dryRun)
+                    {
+                        return new[] { CliChange.Planned("log files", "older than " + CliArgs.String(args, "olderThan"), null, "deleted") };
+                    }
+
+                    var deleted = await logs.DeleteLogFilesOlderThanAsync(age).ConfigureAwait(false);
+                    return new[] { new CliChange("log files", "older than " + CliArgs.String(args, "olderThan"), null, $"{deleted} deleted", deleted > 0 ? CliChange.Applied : CliChange.Unchanged) };
+                }
+
+                if (dryRun)
+                {
+                    return new[] { CliChange.Planned("activity list", "entries", null, "cleared") };
+                }
+
+                await activity.ClearDisplayAsync().ConfigureAwait(false);
+                return new[] { new CliChange("activity list", "entries", null, "cleared", CliChange.Applied) };
+            });
+
+            dispatcher.RegisterWrite("perf.clear-history", async (_, dryRun, _) =>
+            {
+                var samples = (await performance.GetHistoricalDataAsync(TimeSpan.FromDays(365)).ConfigureAwait(false)).Count();
+                if (dryRun)
+                {
+                    return new[] { CliChange.Planned("performance history", "samples", samples.ToString(CultureInfo.InvariantCulture), "0") };
+                }
+
+                await performance.ClearHistoricalDataAsync().ConfigureAwait(false);
+                return new[] { new CliChange("performance history", "samples", samples.ToString(CultureInfo.InvariantCulture), "0", CliChange.Applied) };
+            });
+
             // The settings as the app holds them, in the same JSON shape as export; one key on request.
             dispatcher.Register("settings.get", CliAccess.Read, (args, _) =>
             {
@@ -121,7 +158,7 @@ namespace ThreadPilot.Services.Cli
         }
 
         /// <summary>"30m", "2h", "1d" or a bare number of minutes, up to a year.</summary>
-        internal static int? ParseMinutes(string? text)
+        internal static int? ParseMinutes(string? text, string name = "since")
         {
             if (string.IsNullOrWhiteSpace(text))
             {
@@ -133,7 +170,7 @@ namespace ThreadPilot.Services.Cli
             factor = Math.Max(factor, 1);
             return int.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out var number) && number > 0 && number <= 365 * 24 * 60 / factor
                 ? number * factor
-                : throw new ArgumentException("'since' takes a number followed by m, h or d (e.g. 30m, 2h, 1d).");
+                : throw new ArgumentException($"'{name}' takes a number followed by m, h or d (e.g. 30m, 2h, 1d).");
         }
 
         private static TopProcessDto? Top(ProcessPerformanceInfo? p) =>
