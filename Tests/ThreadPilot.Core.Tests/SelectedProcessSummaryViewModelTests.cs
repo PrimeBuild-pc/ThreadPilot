@@ -40,6 +40,19 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task UpdateAsync_WithUnavailableCpu_ShowsUnavailableInsteadOfZero()
+        {
+            var viewModel = new SelectedProcessSummaryViewModel();
+            var process = CreateProcess();
+            process.CpuUsage = null;
+
+            await viewModel.UpdateAsync(process);
+
+            Assert.Null(viewModel.CpuUsage);
+            Assert.Equal("CPU: unavailable", viewModel.CpuUsageText);
+        }
+
+        [Fact]
         public async Task UpdateAsync_WhenSelectionChanges_ReplacesSummary()
         {
             var viewModel = new SelectedProcessSummaryViewModel();

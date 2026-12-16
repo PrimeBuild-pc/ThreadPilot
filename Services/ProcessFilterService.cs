@@ -46,16 +46,16 @@ namespace ThreadPilot.Services
 
             if (criteria.HideIdleProcesses)
             {
-                filtered = filtered.Where(p => p.CpuUsage > 0.1);
+                filtered = filtered.Where(p => !p.CpuUsage.HasValue || p.CpuUsage.Value > 0.1);
             }
 
             var sorted = criteria.SortMode switch
             {
-                "CpuUsage" => filtered.OrderByDescending(p => p.CpuUsage),
+                "CpuUsage" => filtered.OrderByDescending(p => p.CpuUsage ?? double.NegativeInfinity),
                 "MemoryUsage" => filtered.OrderByDescending(p => p.MemoryUsage),
                 "Name" => filtered.OrderBy(p => p.Name),
                 "ProcessId" => filtered.OrderBy(p => p.ProcessId),
-                _ => filtered.OrderByDescending(p => p.CpuUsage),
+                _ => filtered.OrderByDescending(p => p.CpuUsage ?? double.NegativeInfinity),
             };
 
             return sorted.ToList();
