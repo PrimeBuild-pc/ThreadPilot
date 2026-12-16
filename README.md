@@ -63,7 +63,7 @@ Releases are not code-signed yet: signing through SignPath Foundation is in prog
 - **Rules:** save a process setup and apply it automatically when the process starts; switch power plans when chosen apps start or stop.
 - **Game Boost** (off by default): keeps the game on the best cores, moves background apps away, and restores everything when the game closes. Validated on an [Intel i9-12900K](docs/validation/intel-hybrid-12900k.md); dual-CCD Ryzen testing is [ongoing](https://github.com/PrimeBuild-pc/ThreadPilot/issues/133). An **Intel APO mode** leaves listed games to Intel Application Optimization (not yet tested on APO hardware, [#149](https://github.com/PrimeBuild-pc/ThreadPilot/issues/149)).
 - **Diagnostics:** a game settings report and **Compare two captures**, which records two 30 s runs with Intel PresentMon and compares FPS, 1% low, P99 and a smoothness score.
-- **Tray and shortcuts:** tray menu, global shortcuts and autostart; Activity log with export.
+- **Tray and shortcuts:** starts with Windows in the tray (installed copies, can be turned off), tray menu, global shortcuts; Activity log with export.
 - **Command line:** `tp` does everything the window does from any terminal, with `--json` for scripts and AI agents, a live `tp top` and a full-screen `tp dashboard`. Changes need an administrator terminal. See [docs/cli.md](docs/cli.md).
 
 ### Performance footprint
@@ -100,6 +100,26 @@ Releases are unsigned for now: compare the file with `SHA256SUMS.txt` from the s
 - **Portable:** run `uninstall.bat` in the extracted folder.
 
 Silent options and what cleanup keeps: [Uninstall details](docs/TROUBLESHOOTING.md#uninstall-details).
+
+## ⌨️ Command line (`tp`)
+
+Since v1.10.0 every channel ships `tp`, a small client that controls the running app from any terminal (the installer adds it to the PATH, the Store registers the alias, Chocolatey adds a shim). Changes made with `tp` show up in the window and in the Activity log, and the other way round.
+
+```powershell
+tp status                                   # is ThreadPilot running?
+tp process list --sort cpu --top 10         # busiest processes
+tp process set cyberpunk2077 --priority high --affinity "P-cores" --dry-run
+sudo tp process set cyberpunk2077 --priority high --save-rule
+tp powerplan set "Ultimate Performance"
+tp gameboost on
+tp top                                      # live process view
+tp dashboard                                # full-screen view with keys
+```
+
+- Reading works from any terminal; **changes need an administrator terminal** (or `sudo tp` where Windows sudo is on).
+- `--json` on every command for scripts and AI agents, `--dry-run` on every change.
+- The pipe is local only (your user and Administrators). **Settings → Rules & automation → Command line control** turns it off.
+- `threadpilot` in a terminal opens the window. Full reference: [docs/cli.md](docs/cli.md).
 
 ## 🖼️ Screenshots
 
