@@ -710,6 +710,17 @@
             Services.Cli.TopologyCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<ICpuTopologyService>(), this.serviceProvider.GetRequiredService<ICoreMaskService>(), onUi);
             Services.Cli.MaskActionCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<ICoreMaskService>(), this.serviceProvider.GetRequiredService<ICpuTopologyService>(), onUi);
             Services.Cli.RuleCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IPersistentProcessRuleStore>(), this.serviceProvider.GetRequiredService<IProcessPowerPlanAssociationService>());
+            Services.Cli.RuleActionCliCommands.Register(
+                dispatcher,
+                this.serviceProvider.GetRequiredService<IProcessService>(),
+                this.serviceProvider.GetRequiredService<IPersistentProcessRuleStore>(),
+                this.serviceProvider.GetRequiredService<IProcessRuleCreationService>(),
+                this.serviceProvider.GetRequiredService<IProcessPowerPlanAssociationService>(),
+                this.serviceProvider.GetRequiredService<IPowerPlanService>(),
+                this.serviceProvider.GetRequiredService<ICoreMaskService>(),
+                this.serviceProvider.GetRequiredService<ICpuTopologyService>(),
+                this.serviceProvider.GetRequiredService<IApplicationSettingsService>(),
+                onUi);
             Services.Cli.RuleCliCommands.RegisterActions(dispatcher, this.serviceProvider.GetRequiredService<IPersistentProcessRuleStore>(), this.serviceProvider.GetRequiredService<IPersistentRuleAutoApplyService>(), this.serviceProvider.GetRequiredService<IProcessService>());
             Services.Cli.PowerPlanCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IPowerPlanService>(), this.serviceProvider.GetRequiredService<IProcessPowerPlanAssociationService>(), this.serviceProvider.GetRequiredService<IProcessMonitorManagerService>());
             Services.Cli.TweakCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<ISystemTweaksService>(), this.serviceProvider.GetRequiredService<IGameSessionService>(), this.serviceProvider.GetRequiredService<IApplicationSettingsService>(), this.serviceProvider.GetRequiredService<IPowerPlanService>());

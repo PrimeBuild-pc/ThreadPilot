@@ -244,6 +244,83 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(fx.Dispatcher, "mask.delete", """{"mask":"nope"}""")).Error!.Code);
         }
 
+        [Fact]
+        public async Task RuleAddEditRemove_DryRunChangesNothing_GuardrailsAndNotFound()
+        {
+            var fx = new RuleFixture();
+            fx.Rules.Add(new PersistentProcessRule { Id = "r1", Name = "Game rule", ProcessName = "game", IsEnabled = true, Priority = ProcessPriorityClass.High });
+            fx.Creation.Setup(c => c.SaveRuleAsync(It.IsAny<ProcessModel>(), It.IsAny<ProcessRuleCreationPayload>(), null, It.IsAny<CancellationToken>()))
+                .Callback(() => fx.Rules.Add(new PersistentProcessRule { Id = "r2", Name = "tool rule", ProcessName = "tool" }))
+                .ReturnsAsync(new ProcessRuleCreationResult { Success = true, Created = true, Rule = new PersistentProcessRule { Id = "r2", Name = "tool rule", ProcessName = "tool" } });
+
+            var dry = await OkAsync(fx.Dispatcher, "rule.add", """{"target":"tool","priority":"high","dryRun":true}""");
+            Assert.Equal(CliChange.WouldChange, Str(dry[0], "status"));
+            fx.Creation.Verify(c => c.SaveRuleAsync(It.IsAny<ProcessModel>(), It.IsAny<ProcessRuleCreationPayload>(), It.IsAny<IReadOnlyList<bool>?>(), It.IsAny<CancellationToken>()), Times.Never);
+
+            // "tool" is not running: the rule is still saved, for its later runs.
+            var added = await OkAsync(fx.Dispatcher, "rule.add", """{"target":"tool.exe","priority":"high","memory":"low","name":"My tool"}""");
+            Assert.Equal(new[] { "priority", "memory" }, added.EnumerateArray().Select(c => Str(c, "setting")));
+            fx.Creation.Verify(c => c.SaveRuleAsync(It.Is<ProcessModel>(p => p.Name == "tool"), It.Is<ProcessRuleCreationPayload>(p => p.Priority == ProcessPriorityClass.High && p.MemoryPriority == ProcessMemoryPriority.Low), null, It.IsAny<CancellationToken>()), Times.Once);
+            Assert.Equal("My tool", fx.Rules.First(r => r.Id == "r2").Name);
+
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "rule.add", """{"target":"tool"}""")).Error!.Code);
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "rule.add", """{"target":"tool","priority":"realtime"}""")).Error!.Code);
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "rule.add", """{"target":"tool","priority":"high","name":"game RULE"}""")).Error!.Code);
+
+            fx.Creation.Setup(c => c.UpdateRuleAsync(It.IsAny<PersistentProcessRule>(), It.IsAny<CancellationToken>())).ReturnsAsync(new ProcessRuleCreationResult { Success = true });
+            await OkAsync(fx.Dispatcher, "rule.edit", """{"rule":"game rule","enabled":false,"priority":"none","dryRun":true}""");
+            fx.Creation.Verify(c => c.UpdateRuleAsync(It.IsAny<PersistentProcessRule>(), It.IsAny<CancellationToken>()), Times.Never);
+            var edit = await OkAsync(fx.Dispatcher, "rule.edit", """{"rule":"r1","enabled":false,"priority":"none"}""");
+            Assert.Equal(new[] { ("enabled", "yes", "no"), ("priority", "High", "none") }, edit.EnumerateArray().Select(c => (Str(c, "setting")!, Str(c, "before")!, Str(c, "after")!)));
+            fx.Creation.Verify(c => c.UpdateRuleAsync(It.Is<PersistentProcessRule>(r => !r.IsEnabled && r.Priority == null), It.IsAny<CancellationToken>()), Times.Once);
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "rule.edit", """{"rule":"r1"}""")).Error!.Code);
+            Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(fx.Dispatcher, "rule.edit", """{"rule":"nope","enabled":true}""")).Error!.Code);
+
+            fx.Creation.Setup(c => c.DeleteRuleByIdAsync("r1", It.IsAny<CancellationToken>())).ReturnsAsync(new ProcessRuleCreationResult { Success = true });
+            await OkAsync(fx.Dispatcher, "rule.remove", """{"rule":"Game rule","dryRun":true}""");
+            fx.Creation.Verify(c => c.DeleteRuleByIdAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
+            Assert.Equal(CliChange.Applied, Str((await OkAsync(fx.Dispatcher, "rule.remove", """{"rule":"Game rule"}"""))[0], "status"));
+            Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(fx.Dispatcher, "rule.remove", """{"rule":"nope"}""")).Error!.Code);
+        }
+
+        [Fact]
+        public async Task AssocAddEditRemove_DryRunChangesNothing_ConflictsAndAmbiguityAreRefused()
+        {
+            var fx = new RuleFixture();
+            // The service hands out snapshots; a handler that edits one must not touch the stored one.
+            ProcessPowerPlanAssociation Existing() => new() { Id = "a1", ExecutableName = "game.exe", PowerPlanGuid = "g", PowerPlanName = "Balanced" };
+            fx.Associations.Setup(a => a.GetAssociationsAsync()).ReturnsAsync(() => new[] { Existing() });
+            fx.Associations.Setup(a => a.AddAssociationAsync(It.IsAny<ProcessPowerPlanAssociation>())).ReturnsAsync(true);
+            fx.Associations.Setup(a => a.UpdateAssociationAsync(It.IsAny<ProcessPowerPlanAssociation>())).ReturnsAsync(true);
+            fx.Associations.Setup(a => a.RemoveAssociationAsync("a1")).ReturnsAsync(true);
+
+            var dry = await OkAsync(fx.Dispatcher, "assoc.add", """{"exe":"tool","plan":"ultimate performance","dryRun":true}""");
+            Assert.Equal(("tool.exe", "Ultimate Performance", CliChange.WouldChange), (Str(dry[0], "target"), Str(dry[0], "after"), Str(dry[0], "status")));
+            fx.Associations.Verify(a => a.AddAssociationAsync(It.IsAny<ProcessPowerPlanAssociation>()), Times.Never);
+
+            await OkAsync(fx.Dispatcher, "assoc.add", """{"exe":"tool","plan":"ultimate performance","priority":"high","order":3}""");
+            fx.Associations.Verify(a => a.AddAssociationAsync(It.Is<ProcessPowerPlanAssociation>(a => a.ExecutableName == "tool.exe" && a.PowerPlanName == "Ultimate Performance" && a.ProcessPriority == "High" && a.Priority == 3)), Times.Once);
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "assoc.add", """{"exe":"Game.exe","plan":"ultimate performance"}""")).Error!.Code);
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "assoc.add", """{"plan":"ultimate performance"}""")).Error!.Code);
+            Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(fx.Dispatcher, "assoc.add", """{"exe":"tool","plan":"Turbo"}""")).Error!.Code);
+            Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(fx.Dispatcher, "assoc.add", """{"fromPid":4242,"plan":"ultimate performance"}""")).Error!.Code);
+
+            await OkAsync(fx.Dispatcher, "assoc.edit", """{"assoc":"game","plan":"ultimate performance","dryRun":true}""");
+            fx.Associations.Verify(a => a.UpdateAssociationAsync(It.IsAny<ProcessPowerPlanAssociation>()), Times.Never);
+            var edit = await OkAsync(fx.Dispatcher, "assoc.edit", """{"assoc":"game.exe","plan":"ultimate performance","enabled":false}""");
+            Assert.Equal(new[] { ("power plan", "Balanced", "Ultimate Performance"), ("enabled", "yes", "no") }, edit.EnumerateArray().Select(c => (Str(c, "setting")!, Str(c, "before")!, Str(c, "after")!)));
+            fx.Associations.Verify(a => a.UpdateAssociationAsync(It.Is<ProcessPowerPlanAssociation>(a => a.Id == "a1" && !a.IsEnabled && a.PowerPlanName == "Ultimate Performance")), Times.Once);
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "assoc.edit", """{"assoc":"a1"}""")).Error!.Code);
+
+            fx.Associations.Setup(a => a.GetAssociationsAsync()).ReturnsAsync(() => new[] { Existing(), new ProcessPowerPlanAssociation { Id = "a2", ExecutableName = "game.exe", MatchByPath = true, ExecutablePath = "c:\\x\\game.exe" } });
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "assoc.remove", """{"assoc":"game"}""")).Error!.Code);
+            await OkAsync(fx.Dispatcher, "assoc.remove", """{"assoc":"a1","dryRun":true}""");
+            fx.Associations.Verify(a => a.RemoveAssociationAsync(It.IsAny<string>()), Times.Never);
+            await OkAsync(fx.Dispatcher, "assoc.remove", """{"assoc":"a1"}""");
+            fx.Associations.Verify(a => a.RemoveAssociationAsync("a1"), Times.Once);
+            Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(fx.Dispatcher, "assoc.remove", """{"assoc":"nope"}""")).Error!.Code);
+        }
+
         internal static Task<CliResponse> DispatchAsync(CliCommandDispatcher dispatcher, string command, string args) =>
             dispatcher.DispatchAsync(new CliRequest(CliProtocol.Version, 1, command, JsonDocument.Parse(args).RootElement.Clone()), clientElevated: true, CancellationToken.None);
 
@@ -288,6 +365,45 @@ namespace ThreadPilot.Core.Tests
             public int UiCalls { get; private set; }
 
             public ObservableCollection<CoreMask> Collection { get; } = new();
+
+            public Mock<ICoreMaskService> Masks { get; } = new();
+
+            public CliCommandDispatcher Dispatcher { get; }
+        }
+
+        private sealed class RuleFixture
+        {
+            public RuleFixture()
+            {
+                var plans = new Mock<IPowerPlanService>();
+                plans.Setup(p => p.GetPowerPlansAsync()).ReturnsAsync(new ObservableCollection<PowerPlanModel> { new() { Guid = "11111111-1111-1111-1111-111111111111", Name = "Ultimate Performance" } });
+                var store = new Mock<IPersistentProcessRuleStore>();
+                store.Setup(s => s.LoadAsync()).ReturnsAsync(() => this.Rules.ToList());
+                store.Setup(s => s.EditAsync(It.IsAny<Func<List<PersistentProcessRule>, Task<bool>>>(), It.IsAny<CancellationToken>()))
+                    .Returns<Func<List<PersistentProcessRule>, Task<bool>>, CancellationToken>((edit, _) => edit(this.Rules));
+                var settings = new Mock<IApplicationSettingsService>();
+                settings.Setup(s => s.Settings).Returns(new ApplicationSettingsModel());
+                var processes = new Mock<IProcessService>();
+                processes.Setup(p => p.GetProcessesByNameAsync(It.IsAny<string>())).ReturnsAsync(Array.Empty<ProcessModel>());
+                this.Masks.SetupGet(m => m.AvailableMasks).Returns(new ObservableCollection<CoreMask>());
+                this.Dispatcher = NewDispatcher();
+                RuleActionCliCommands.Register(
+                    this.Dispatcher,
+                    processes.Object,
+                    store.Object,
+                    this.Creation.Object,
+                    this.Associations.Object,
+                    plans.Object,
+                    this.Masks.Object,
+                    new Mock<ICpuTopologyService>().Object,
+                    settings.Object);
+            }
+
+            public List<PersistentProcessRule> Rules { get; } = new();
+
+            public Mock<IProcessRuleCreationService> Creation { get; } = new();
+
+            public Mock<IProcessPowerPlanAssociationService> Associations { get; } = new();
 
             public Mock<ICoreMaskService> Masks { get; } = new();
 
