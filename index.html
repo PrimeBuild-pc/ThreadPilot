@@ -26,9 +26,9 @@
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preconnect" href="https://api.github.com" crossorigin>
 <link rel="preload" href="assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=7">
-<script>document.documentElement.className='js'</script>
-<script src="main.js?v=7" defer></script>
+<link rel="stylesheet" href="style.css?v=9">
+<script>(function(d,c){c='js';if(/[?&]motion\b/.test(location.search))c+=' fm';else if(matchMedia('(prefers-reduced-motion: reduce)').matches)c+=' rm';d.className=c})(document.documentElement)</script>
+<script src="main.js?v=9" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"ThreadPilot","description":"Free, open-source process manager for Windows 11: CPU affinity and CPU Sets, CPU, memory and I/O priority, efficiency mode, automatic power plans, Game Boost and per-process rules.","operatingSystem":"Windows 11","applicationCategory":"UtilitiesApplication","softwareVersion":"1.9.4","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/agpl-3.0.html","isAccessibleForFree":true,"url":"https://primebuild-pc.github.io/ThreadPilot/","downloadUrl":"https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest","installUrl":"https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest","image":"https://primebuild-pc.github.io/ThreadPilot/assets/icon.png","screenshot":"https://primebuild-pc.github.io/ThreadPilot/assets/img/processes-dark-1600.webp","codeRepository":"https://github.com/PrimeBuild-pc/ThreadPilot","author":{"@type":"Organization","name":"PrimeBuild","url":"https://github.com/PrimeBuild-pc"}}
 </script>
@@ -74,28 +74,47 @@
         </div>
       </div>
 
-      <div class="die-wrap ld" style="--d:1">
-        <div class="die-scene" aria-hidden="true">
-          <div class="die" id="die">
-            <div class="die-face">
-              <div class="pcores">
-                <i data-c="p0"></i><i data-c="p1"></i><i data-c="p2"></i><i data-c="p3"></i>
-                <i data-c="p4"></i><i data-c="p5"></i><i data-c="p6"></i><i data-c="p7"></i>
-              </div>
-              <div class="l3"></div>
-              <div class="ecores">
-                <b><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i></b>
-                <b><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i></b>
-              </div>
+      <div class="chip-wrap ld" style="--d:1">
+        <div class="chip" id="chip" data-stage="pkg" aria-hidden="true">
+          <div class="scene3d">
+            <div class="pkg">
+              <div class="ly sub"><div class="caps"></div></div>
+              <div class="ly dies"><i class="ccd c0"></i><i class="ccd c1"></i><i class="iod"></i></div>
+              <div class="ly vc"></div>
+              <div class="ly lid"></div>
+            </div>
+          </div>
+          <div class="inside">
+            <div class="cdie">
+              <div class="crow"><div class="core"><b></b></div><div class="core"><b></b></div><div class="core"><b></b></div><div class="core"><b></b></div></div>
+              <div class="l3c"></div>
+              <div class="crow"><div class="core"><b></b></div><div class="core"><b></b></div><div class="core"><b></b></div><div class="core"><b></b></div></div>
+              <div class="threads"></div>
             </div>
           </div>
         </div>
-        <p class="die-cap" aria-live="off"><span class="mono" id="die-cap">P-cores for the game</span></p>
+        <div class="chip-bar">
+          <p class="chip-cap mono" id="chip-cap">Inside the package</p>
+          <button class="replay" type="button" id="replay" hidden>Replay</button>
+        </div>
       </div>
     </div>
 
     <div class="wrap hero-shot">
-      <img class="shot-tilt" src="assets/img/processes-dark-1600.webp" srcset="assets/img/processes-dark-800.webp 800w, assets/img/processes-dark-1600.webp 1600w" sizes="(min-width: 1200px) 1100px, 92vw" width="1600" height="960" alt="ThreadPilot Processes page: priority, memory and I/O priority, efficiency mode and per-core selection for Notepad" fetchpriority="low">
+      <div class="show" id="show">
+        <div class="show-float">
+          <div class="show-tilt">
+            <div class="screen">
+              <img src="assets/img/processes-dark-1600.webp" srcset="assets/img/processes-dark-800.webp 800w, assets/img/processes-dark-1600.webp 1600w" sizes="(min-width: 1200px) 1100px, 92vw" width="1600" height="960" alt="ThreadPilot Processes page: priority, memory and I/O priority, efficiency mode and per-core selection for Notepad" fetchpriority="low">
+              <img src="assets/img/rules-dark-1600.webp" srcset="assets/img/rules-dark-800.webp 800w, assets/img/rules-dark-1600.webp 1600w" sizes="(min-width: 1200px) 1100px, 92vw" width="1600" height="960" alt="ThreadPilot Rules page: saved per-process rules applied on launch" loading="lazy">
+              <img src="assets/img/game-boost-dark-1600.webp" srcset="assets/img/game-boost-dark-800.webp 800w, assets/img/game-boost-dark-1600.webp 1600w" sizes="(min-width: 1200px) 1100px, 92vw" width="1600" height="960" alt="ThreadPilot Game Boost page: settings applied while a game runs" loading="lazy">
+            </div>
+            <p class="fchip f1" aria-hidden="true"><svg><use href="#i-check"/></svg>Per-core affinity</p>
+            <p class="fchip f2" aria-hidden="true"><svg><use href="#i-check"/></svg>Rules apply on launch</p>
+            <p class="fchip f3" aria-hidden="true"><svg><use href="#i-plug"/></svg>Power plan follows the app</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -209,7 +228,7 @@
         </div>
         <div class="inst inst-soon reveal">
           <h3>Microsoft Store</h3>
-          <p>A Store build is on the way. Until it is listed, use one of the options above.</p>
+          <p>The Store version is in certification. Until it is listed, use one of the options above.</p>
         </div>
       </div>
     </div>
