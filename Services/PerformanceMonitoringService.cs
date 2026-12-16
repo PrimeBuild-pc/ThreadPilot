@@ -47,6 +47,11 @@ namespace ThreadPilot.Services
         private volatile bool disposed;
 
         private static readonly TimeSpan GcPauseAlertCooldown = TimeSpan.FromMinutes(1);
+
+        // A rate counter read right after priming returns 0 or 100: the first read waits until this much time has passed.
+        private const long MinFirstSampleIntervalMs = 500;
+        private long systemCountersPrimedAtMs;
+        private long coreCountersPrimedAtMs;
         private static readonly TimeSpan WmiQueryTimeout = TimeSpan.FromSeconds(5);
 
         private static readonly TimeSpan FirstMonitoringTickDelay = TimeSpan.FromSeconds(1);
@@ -140,6 +145,8 @@ namespace ThreadPilot.Services
                 {
                     counters = this.cpuCoreCounters.ToArray();
                 }
+
+                await WaitForFirstSampleAsync(this.coreCountersPrimedAtMs).ConfigureAwait(false);
 
                 coreUsages.AddRange(BuildCpuCoreUsages(
                     counters.Select(counter => (counter.LogicalProcessorIndex, (double)counter.Counter.NextValue())),
@@ -413,6 +420,7 @@ namespace ThreadPilot.Services
                     return;
                 }
 
+                this.coreCountersPrimedAtMs = Environment.TickCount64;
                 this.cpuCoreCounters.Clear();
                 this.cpuCoreCounters.AddRange(tempCounters);
 
@@ -463,6 +471,7 @@ namespace ThreadPilot.Services
                     totalCpu = this.CreatePrimedCounter("Processor", "% Processor Time", "_Total");
                     memory = this.CreatePrimedCounter("Memory", "Available MBytes");
 
+                    this.systemCountersPrimedAtMs = Environment.TickCount64;
                     this.totalCpuCounter = totalCpu;
                     this.memoryCounter = memory;
                 }
@@ -516,11 +525,18 @@ namespace ThreadPilot.Services
             }
         }
 
+        internal static Task WaitForFirstSampleAsync(long primedAtMs)
+        {
+            var remaining = MinFirstSampleIntervalMs - (Environment.TickCount64 - primedAtMs);
+            return remaining > 0 ? Task.Delay(TimeSpan.FromMilliseconds(remaining)) : Task.CompletedTask;
+        }
+
         private async Task<double> GetTotalCpuUsageAsync()
         {
             try
             {
                 this.EnsureSystemCountersInitialized();
+                await WaitForFirstSampleAsync(this.systemCountersPrimedAtMs).ConfigureAwait(false);
                 return this.totalCpuCounter?.NextValue() ?? 0;
             }
             catch (Exception ex)

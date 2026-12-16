@@ -185,8 +185,7 @@ namespace ThreadPilot.Services
                 await this.RemoveTasksOutsideProtectedLocationsAsync();
                 var result = await this.RunSchTasksAsync(new List<string> { "/Delete", "/TN", this.LaunchTaskName, "/F" });
 
-                // Exit code 1: the task does not exist.
-                var removed = result.ExitCode is 0 or 1;
+                var removed = result.ExitCode == 0 || (result.ExitCode == 1 && await this.IsTaskAbsentAsync(this.LaunchTaskName));
                 LogLaunchTaskRemoved(this.logger, this.LaunchTaskName, result.ExitCode);
                 return removed;
             }
@@ -255,7 +254,7 @@ namespace ThreadPilot.Services
                     "/SC", "ONLOGON",
                     "/RL", runLevel,
                     "/F",
-                    "/RU", Environment.UserName,
+                    "/RU", this.currentUserProvider?.Invoke() ?? GetCurrentUserName(),
                 });
 
                 if (result.ExitCode == 0)
@@ -291,8 +290,8 @@ namespace ThreadPilot.Services
                     return true;
                 }
 
-                // Exit code 1 is expected when task doesn't exist; treat as already removed.
-                if (result.ExitCode == 1)
+                // Exit code 1 also covers access denied: only "already removed" if the task is really gone.
+                if (result.ExitCode == 1 && await this.IsTaskAbsentAsync(this.AutostartTaskName))
                 {
                     LogAutostartTaskAlreadyRemoved(this.logger, this.AutostartTaskName);
                     return true;
@@ -307,6 +306,9 @@ namespace ThreadPilot.Services
                 return false;
             }
         }
+
+        private async Task<bool> IsTaskAbsentAsync(string taskName) =>
+            (await this.RunSchTasksAsync(new List<string> { "/Query", "/TN", taskName })).ExitCode != 0;
 
         public async Task<bool> IsAutostartTaskRegisteredAsync()
         {

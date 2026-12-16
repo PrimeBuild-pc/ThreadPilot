@@ -184,6 +184,7 @@ namespace ThreadPilot.Services
                 else
                 {
                     this.logger.LogWarning("Failed to deserialize settings, using defaults");
+                    this.PreserveUnreadableSettings();
                     var defaults = this.CreateDefaultSettings();
                     await this.PersistAsync(defaults);
                     this.settings = defaults;
@@ -192,6 +193,7 @@ namespace ThreadPilot.Services
             catch (Exception ex)
             {
                 this.logger.LogError(ex, "Error loading settings, using defaults");
+                this.PreserveUnreadableSettings();
                 this.settings = this.CreateDefaultSettings();
             }
         }
@@ -316,6 +318,22 @@ namespace ThreadPilot.Services
             }
         }
 
+        // Keeps the user's file before defaults can overwrite it on the next save.
+        private void PreserveUnreadableSettings()
+        {
+            try
+            {
+                if (this.settingsStorage.Exists(this.settingsFilePath))
+                {
+                    this.settingsStorage.Copy(this.settingsFilePath, $"{this.settingsFilePath}.corrupt-{DateTime.Now:yyyyMMddHHmmss}", overwrite: true);
+                }
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogWarning(ex, "Could not back up the unreadable settings file");
+            }
+        }
+
         public async Task ExportSettingsAsync(string filePath)
         {
             try
@@ -323,7 +341,7 @@ namespace ThreadPilot.Services
                 this.logger.LogInformation("Exporting settings to {FilePath}", filePath);
 
                 var json = JsonSerializer.Serialize(this.settings, JsonOptions);
-                await this.settingsStorage.WriteAsync(filePath, json);
+                await AtomicFileWriter.SaveExportAsync(filePath, new MemoryStream(new UTF8Encoding(false).GetBytes(json)));
 
                 this.logger.LogInformation("Settings exported successfully");
             }

@@ -19,6 +19,16 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task WaitForFirstSample_WaitsOnlyRightAfterPriming()
+        {
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            await PerformanceMonitoringService.WaitForFirstSampleAsync(Environment.TickCount64);
+            Assert.True(watch.ElapsedMilliseconds >= 400, $"waited {watch.ElapsedMilliseconds} ms");
+
+            Assert.True(PerformanceMonitoringService.WaitForFirstSampleAsync(Environment.TickCount64 - 1000).IsCompleted);
+        }
+
+        [Fact]
         public async Task StopStart_DoesNotClearAnInFlightTickGuard()
         {
             using var service = CreateService();
