@@ -48,6 +48,10 @@ namespace ThreadPilot.ViewModels
 
             this.systemTweaksService.TweakStatusChanged += this.OnTweakStatusChanged;
             this.localizationService.LanguageChanged += this.OnLanguageChanged;
+            if (settingsService != null)
+            {
+                settingsService.SettingsChanged += this.OnGameBoostSettingsChanged;
+            }
 
             this.InitializeTweakItems();
         }
