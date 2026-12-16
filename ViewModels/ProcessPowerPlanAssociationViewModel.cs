@@ -760,7 +760,7 @@ namespace ThreadPilot.ViewModels
         {
             try
             {
-                if (new Views.MonitoringDisableDialog().ShowDialog() != true)
+                if (new Views.MonitoringDisableDialog { Owner = System.Windows.Application.Current?.MainWindow }.ShowDialog() != true)
                 {
                     return;
                 }
