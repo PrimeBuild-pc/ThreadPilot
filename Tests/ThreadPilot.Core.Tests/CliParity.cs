@@ -9,17 +9,17 @@ namespace ThreadPilot.Core.Tests
     {
         public static readonly IReadOnlyDictionary<string, string> Map = new Dictionary<string, string>(StringComparer.Ordinal)
         {
-            ["LogViewerViewModel.CleanupOldLogsCommand"] = "log clear --older-than (phase 4)",
-            ["LogViewerViewModel.ClearLogsCommand"] = "log clear (phase 4)",
+            ["LogViewerViewModel.CleanupOldLogsCommand"] = "log clear --older-than",
+            ["LogViewerViewModel.ClearLogsCommand"] = "log clear",
             ["LogViewerViewModel.CopyLogEntryCommand"] = "excluded: clipboard; tp log show prints the entry",
-            ["LogViewerViewModel.ExportLogsCommand"] = "log export (phase 4)",
+            ["LogViewerViewModel.ExportLogsCommand"] = "log export",
             ["LogViewerViewModel.OpenLogDirectoryCommand"] = "excluded: opens Explorer; tp log path prints the folder",
             ["LogViewerViewModel.RefreshLogsCommand"] = "log show",
             ["LogViewerViewModel.SaveSettingsCommand"] = "settings set (phase 4)",
             ["MasksViewModel.CreateMaskCommand"] = "mask create",
             ["MasksViewModel.DeleteMaskCommand"] = "mask delete",
             ["MasksViewModel.DuplicateMaskCommand"] = "mask duplicate",
-            ["PerformanceViewModel.ClearHistoricalDataCommand"] = "perf clear-history (phase 4)",
+            ["PerformanceViewModel.ClearHistoricalDataCommand"] = "perf clear-history",
             ["PerformanceViewModel.CreateRuleFromSelectedProcessCommand"] = "rule add --from-pid",
             ["PerformanceViewModel.HidePopupCommand"] = "excluded: GUI popup",
             ["PerformanceViewModel.LoadHistoricalDataCommand"] = "perf history",

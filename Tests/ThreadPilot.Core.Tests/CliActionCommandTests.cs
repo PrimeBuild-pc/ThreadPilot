@@ -204,6 +204,37 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task LogClearAndPerfClearHistory_DryRunChangesNothing_OlderThanDeletesFilesOnly()
+        {
+            var logs = new Mock<IEnhancedLoggingService>();
+            logs.Setup(l => l.DeleteLogFilesOlderThanAsync(TimeSpan.FromDays(7))).ReturnsAsync(2);
+            var activity = new Mock<IActivityAuditService>();
+            var performance = new Mock<IPerformanceMonitoringService>();
+            performance.Setup(p => p.GetHistoricalDataAsync(It.IsAny<TimeSpan>())).ReturnsAsync(new List<SystemPerformanceMetrics> { new(), new(), new() });
+            var dispatcher = NewDispatcher();
+            DiagnosticsCliCommands.Register(dispatcher, performance.Object, logs.Object, new Mock<IApplicationSettingsService>().Object, activity.Object);
+
+            await OkAsync(dispatcher, "log.clear", """{"dryRun":true}""");
+            await OkAsync(dispatcher, "log.clear", """{"olderThan":"7d","dryRun":true}""");
+            await OkAsync(dispatcher, "perf.clear-history", """{"dryRun":true}""");
+            activity.Verify(a => a.ClearDisplayAsync(), Times.Never);
+            logs.Verify(l => l.DeleteLogFilesOlderThanAsync(It.IsAny<TimeSpan>()), Times.Never);
+            performance.Verify(p => p.ClearHistoricalDataAsync(), Times.Never);
+
+            var deleted = (await OkAsync(dispatcher, "log.clear", """{"olderThan":"7d"}"""))[0];
+            Assert.Equal(("2 deleted", CliChange.Applied), (Str(deleted, "after"), Str(deleted, "status")));
+            activity.Verify(a => a.ClearDisplayAsync(), Times.Never);
+
+            await OkAsync(dispatcher, "log.clear", "{}");
+            activity.Verify(a => a.ClearDisplayAsync(), Times.Once);
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "log.clear", """{"olderThan":"soon"}""")).Error!.Code);
+
+            var cleared = (await OkAsync(dispatcher, "perf.clear-history", "{}"))[0];
+            Assert.Equal(("3", "0"), (Str(cleared, "before"), Str(cleared, "after")));
+            performance.Verify(p => p.ClearHistoricalDataAsync(), Times.Once);
+        }
+
+        [Fact]
         public async Task TweakSet_WritesAndReReads_GuidedTweaksOnlyOpenSettings_GameBoostEditsSettings()
         {
             var tweaks = new Mock<ISystemTweaksService>();
