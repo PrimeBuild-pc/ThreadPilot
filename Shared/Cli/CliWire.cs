@@ -5,6 +5,7 @@ namespace ThreadPilot.Cli.Protocol
     using System.IO;
     using System.IO.Pipes;
     using System.Runtime.InteropServices;
+    using System.Security.Principal;
     using System.Text;
     using System.Threading;
     using System.Threading.Tasks;
@@ -156,17 +157,22 @@ namespace ThreadPilot.Cli.Protocol
         }
 
         /// <summary>
-        /// Connects to the app. CurrentUserOnly makes Windows check that the pipe belongs to this user; the extra
-        /// integrity check refuses a pipe squatted by a non-elevated program posing as ThreadPilot.
+        /// Connects to the app and checks the pipe belongs to this user (see IsOwnedByCurrentUser); the integrity check
+        /// refuses a pipe squatted by a non-elevated program posing as ThreadPilot.
         /// </summary>
         /// <exception cref="TimeoutException">No app listening.</exception>
         /// <exception cref="UnauthorizedAccessException">The pipe is not served by an elevated ThreadPilot.</exception>
         public static async Task<CliPipeClient> ConnectAsync(string pipeName, int timeoutMs, bool requireElevatedServer, CancellationToken cancellationToken)
         {
-            var pipe = new NamedPipeClientStream(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+            var pipe = new NamedPipeClientStream(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous);
             try
             {
                 await pipe.ConnectAsync(timeoutMs, cancellationToken).ConfigureAwait(false);
+                if (!IsOwnedByCurrentUser(pipe))
+                {
+                    throw new UnauthorizedAccessException("The control pipe does not belong to this user.");
+                }
+
                 if (requireElevatedServer && !(CliPeer.ServerIntegrity(pipe) >= CliProtocol.HighIntegrity))
                 {
                     throw new UnauthorizedAccessException("The control pipe is not served by an elevated ThreadPilot.");
@@ -179,6 +185,19 @@ namespace ThreadPilot.Cli.Protocol
                 await pipe.DisposeAsync().ConfigureAwait(false);
                 throw;
             }
+        }
+
+        /// <summary>
+        /// PipeOptions.CurrentUserOnly compares the pipe owner with the client's token owner: that is the user for a
+        /// non-elevated client but Administrators for an elevated one, while the elevated app's pipe is always owned by
+        /// Administrators. So it fit only elevated clients; this accepts the user's own SIDs and Administrators.
+        /// </summary>
+        private static bool IsOwnedByCurrentUser(NamedPipeClientStream pipe)
+        {
+            var owner = pipe.GetAccessControl().GetOwner(typeof(SecurityIdentifier));
+            using var identity = WindowsIdentity.GetCurrent();
+            return owner != null
+                && (owner.Equals(identity.User) || owner.Equals(identity.Owner) || owner.Equals(new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null)));
         }
 
         public async Task<CliResponse> SendAsync(string command, System.Text.Json.JsonElement args, CancellationToken cancellationToken)

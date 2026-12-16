@@ -26,7 +26,7 @@ namespace ThreadPilot.Services.Cli
 
     public sealed record GameInspectDto(string Report, string Topology, string? PowerPlan);
 
-    /// <summary>The "tweak" and "gameboost" groups, read side.</summary>
+    /// <summary>The "tweak" and "gameboost" groups.</summary>
     public static class TweakCliCommands
     {
         public static void Register(
@@ -83,6 +83,59 @@ namespace ThreadPilot.Services.Cli
                 var plan = await powerPlans.GetActivePowerPlan().ConfigureAwait(false);
                 return new GameInspectDto(report.Trim(), decision.Kind.ToString(), plan?.Name);
             });
+
+            dispatcher.RegisterWrite("tweak.set", async (args, dryRun, _) =>
+            {
+                var tweak = Parse(CliArgs.Required(args, "name"));
+                var enabled = CliArgs.Required(args, "state").ToLowerInvariant() switch
+                {
+                    "on" => true,
+                    "off" => false,
+                    _ => throw new ArgumentException("'state' must be on or off."),
+                };
+                var name = Name(tweak);
+                var before = await readers[tweak]().ConfigureAwait(false);
+                var after = enabled ? "on" : "off";
+                if (SystemTweakActions.IsGuided(tweak))
+                {
+                    // As the System Tweaks card: ThreadPilot does not write this one, it opens the Windows Settings page.
+                    var opened = !dryRun && await tweaks.OpenSettingsAsync(tweak).ConfigureAwait(false);
+                    return new[] { new CliChange(name, "state", OnOff(before), OnOff(before), CliChange.Unchanged, dryRun ? "Changed in Windows Settings; tp would open the page." : opened ? "Changed in Windows Settings: the page is open." : "Changed in Windows Settings.") };
+                }
+
+                if (!before.IsAvailable)
+                {
+                    throw new CliCommandException(CliErrorCodes.NotFound, $"{name} is not available on this system{(string.IsNullOrEmpty(before.ErrorMessage) ? "." : $": {before.ErrorMessage}")}");
+                }
+
+                if (dryRun)
+                {
+                    return new[] { CliChange.Planned(name, "state", OnOff(before), after) };
+                }
+
+                var ok = await tweaks.SetAsync(tweak, enabled).ConfigureAwait(false);
+                var now = await readers[tweak]().ConfigureAwait(false);
+                return new[] { new CliChange(name, "state", OnOff(before), OnOff(now), ok ? CliChange.Applied : CliChange.Failed, now.ErrorMessage ?? now.StatusText) };
+            });
+
+            dispatcher.RegisterWrite("gameboost.on", (_, dryRun, _) => SetGameBoostAsync(settings, true, dryRun));
+            dispatcher.RegisterWrite("gameboost.off", (_, dryRun, _) => SetGameBoostAsync(settings, false, dryRun));
+        }
+
+        private static string OnOff(TweakStatus status) => status.IsEnabled ? "on" : "off";
+
+        // Same settings write as the Game Boost switch in System Tweaks; the game session service reacts to it.
+        private static async Task<object?> SetGameBoostAsync(IApplicationSettingsService settings, bool enabled, bool dryRun)
+        {
+            var before = settings.Settings.GameBoostEnabled ? "on" : "off";
+            var after = enabled ? "on" : "off";
+            if (dryRun)
+            {
+                return new[] { CliChange.Planned("Game Boost", "state", before, after) };
+            }
+
+            await settings.EditSettingsAsync(draft => draft.GameBoostEnabled = enabled).ConfigureAwait(false);
+            return new[] { new CliChange("Game Boost", "state", before, after, CliChange.Applied) };
         }
 
         /// <summary>CLI name of a tweak: kebab case of the enum (CStates → c-states, GpuMsiMode → gpu-msi-mode).</summary>

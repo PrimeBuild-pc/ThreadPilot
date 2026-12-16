@@ -1824,7 +1824,7 @@ namespace ThreadPilot.ViewModels
 
             try
             {
-                var undo = CapturePriorityUndo(process, cpu: true);
+                var undo = ProcessUndoSnapshot.Capture(process, cpu: true);
                 await this.processService.SetProcessPriority(process, priority, ProcessPriorityWriteSource.ManualUiAction);
                 this.RememberPriority(undo);
                 await this.processService.RefreshProcessInfo(process);
@@ -1877,7 +1877,7 @@ namespace ThreadPilot.ViewModels
             try
             {
                 var previous = await this.memoryPriorityService.GetMemoryPriorityAsync(process);
-                var undo = previous.HasValue ? CapturePriorityUndo(process, memory: previous) : null;
+                var undo = previous.HasValue ? ProcessUndoSnapshot.Capture(process, memory: previous) : null;
                 var result = await this.memoryPriorityService.SetMemoryPriorityAsync(process, priority);
                 if (!result.Success)
                 {
@@ -1921,7 +1921,7 @@ namespace ThreadPilot.ViewModels
             }
 
             var previous = await this.memoryPriorityService.GetIoPriorityAsync(process);
-            var undo = previous.HasValue ? CapturePriorityUndo(process, io: previous) : null;
+            var undo = previous.HasValue ? ProcessUndoSnapshot.Capture(process, io: previous) : null;
             var result = await this.memoryPriorityService.SetIoPriorityAsync(process, priority);
             if (!result.Success)
             {

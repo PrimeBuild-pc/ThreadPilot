@@ -14,6 +14,11 @@ namespace ThreadPilot.Cli
             Recursive = true,
         };
 
+        public static readonly Option<bool> DryRunOption = new("--dry-run")
+        {
+            Description = "Show what would change without changing anything.",
+        };
+
         public static bool IsJson(ParseResult parsed) => parsed.GetValue(JsonOption);
 
         public static int Fail(ParseResult parsed, string code, string message, int exitCode)
@@ -58,6 +63,14 @@ namespace ThreadPilot.Cli
             return command;
         }
 
+        /// <summary>A write command without arguments (only --dry-run).</summary>
+        public static Command WriteCommand(string name, string description, string wireCommand)
+        {
+            var command = new Command(name, description) { DryRunOption };
+            command.SetAction((parsed, ct) => RunWriteAsync(parsed, wireCommand, ct));
+            return command;
+        }
+
         /// <summary>Sends a read command (starting the app in the tray if needed) and prints its data: raw with --json, else as tables.</summary>
         public static async Task<int> RunAsync(ParseResult parsed, string command, JsonElement args, CancellationToken cancellationToken, Action<JsonElement>? render = null)
         {
@@ -78,6 +91,39 @@ namespace ThreadPilot.Cli
 
             return CliExitCodes.Ok;
         }
+
+        /// <summary>
+        /// Sends a write command: refused here, before starting or reaching the app, when tp is not elevated (decision 10).
+        /// Adds dryRun from --dry-run; exits 1 when any reported change failed, so scripts can tell.
+        /// </summary>
+        public static async Task<int> RunWriteAsync(ParseResult parsed, string command, CancellationToken cancellationToken, params (string Name, object? Value)[] args)
+        {
+            if (!Elevation.IsElevated())
+            {
+                return Fail(parsed, CliErrorCodes.AccessDenied, Elevation.WriteRefusedMessage(), CliExitCodes.AccessDenied);
+            }
+
+            var result = await AppConnection.CallAsync(parsed, command, Args([.. args, ("dryRun", parsed.GetValue(DryRunOption))]), true, cancellationToken);
+            if (!result.Ok)
+            {
+                return result.ExitCode;
+            }
+
+            if (IsJson(parsed))
+            {
+                Console.Out.WriteLine(result.Data.ValueKind == JsonValueKind.Undefined ? "null" : result.Data.GetRawText());
+            }
+            else
+            {
+                Render(result.Data, null);
+            }
+
+            return HasFailedChange(result.Data) ? CliExitCodes.Error : CliExitCodes.Ok;
+        }
+
+        private static bool HasFailedChange(JsonElement data) =>
+            data.ValueKind == JsonValueKind.Array
+            && data.EnumerateArray().Any(e => e.ValueKind == JsonValueKind.Object && e.TryGetProperty("status", out var s) && s.GetString() == "failed");
 
         /// <summary>
         /// Generic human rendering of a command's JSON data: arrays of objects become tables, objects become key/value
