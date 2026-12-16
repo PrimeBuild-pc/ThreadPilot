@@ -46,11 +46,8 @@ namespace ThreadPilot.Services
                     }
                     else
                     {
+                        // A reused PID is a different process: the selected one ended, so selection must not follow the PID.
                         target[target.IndexOf(existing)] = incoming;
-                        if (selectedProcessId == incoming.ProcessId)
-                        {
-                            selectedProcess = incoming;
-                        }
                     }
 
                     continue;

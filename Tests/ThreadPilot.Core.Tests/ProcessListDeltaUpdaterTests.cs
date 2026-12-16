@@ -155,7 +155,8 @@ namespace ThreadPilot.Core.Tests
             var result = ProcessListDeltaUpdater.ApplyDelta(processes, new[] { replacement }, 42);
 
             Assert.Same(replacement, processes[0]);
-            Assert.Same(replacement, result.SelectedProcess);
+            Assert.Null(result.SelectedProcess);
+            Assert.True(result.SelectedProcessTerminated);
             Assert.Null(processes[0].CpuUsage);
         }
 
@@ -202,9 +203,9 @@ namespace ThreadPilot.Core.Tests
 
             var result = ProcessListDeltaUpdater.ApplyDelta(processes, new[] { incoming }, 42);
 
-            var expected = expectSameInstance ? existing : incoming;
-            Assert.Same(expected, processes[0]);
-            Assert.Same(expected, result.SelectedProcess);
+            Assert.Same(expectSameInstance ? existing : incoming, processes[0]);
+            Assert.Same(expectSameInstance ? existing : null, result.SelectedProcess);
+            Assert.Equal(!expectSameInstance, result.SelectedProcessTerminated);
         }
 
         [Fact]
