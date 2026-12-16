@@ -35,6 +35,7 @@ namespace ThreadPilot.Cli
             root.Subcommands.Add(DiagnosticsCommands.Update());
             root.Subcommands.Add(DashboardCommand.Create());
             root.Subcommands.Add(ShellCommand.Create(root));
+            root.Subcommands.Add(CompletionCommand.Create());
 
             var parsed = root.Parse(args);
             return parsed.Errors.Count > 0 ? ReportUsage(parsed) : parsed.Invoke();
