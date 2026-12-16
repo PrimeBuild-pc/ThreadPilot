@@ -37,6 +37,10 @@ namespace ThreadPilot.Services.Cli
             };
         }
 
+        /// <summary>A boolean that may be absent (null), so "not given" differs from false.</summary>
+        public static bool? OptionalBool(JsonElement args, string name) =>
+            Get(args, name, null) is { } value ? Bool(args, name) : null;
+
         /// <summary>An enum value by name, any case, dashes ignored ("above-normal" = AboveNormal); numbers are refused.</summary>
         public static T? Enum<T>(JsonElement args, string name)
             where T : struct, System.Enum

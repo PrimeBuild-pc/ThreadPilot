@@ -143,6 +143,11 @@ namespace ThreadPilot.ViewModels
 
             // Subscribe to events
             this.associationService.ConfigurationChanged += this.OnConfigurationChanged;
+            if (persistentRuleStore != null)
+            {
+                persistentRuleStore.Changed += this.OnRulesChanged;
+            }
+
             this.monitorManagerService.ServiceStatusChanged += this.OnServiceStatusChanged;
             this.monitorManagerService.ProcessPowerPlanChanged += this.OnProcessPowerPlanChanged;
         }
@@ -203,9 +208,61 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
-            var result = await this.ruleCreationService.DeleteRuleByIdAsync(rule.Id).ConfigureAwait(true);
-            this.SetStatus(result.UserMessage, false);
+            this.ownRuleWrites++;
+            try
+            {
+                var result = await this.ruleCreationService.DeleteRuleByIdAsync(rule.Id).ConfigureAwait(true);
+                this.SetStatus(result.UserMessage, false);
+                await this.RefreshSavedProcessRulesAsync().ConfigureAwait(true);
+            }
+            finally
+            {
+                this.ownRuleWrites--;
+            }
+        }
+
+        // Rules saved by anyone else (the command line) while this tab is open: reload the list, and an editor with
+        // unsaved changes keeps them and says so, since saving then overwrites what the other writer saved.
+        private int ownRuleWrites;
+
+        private void OnRulesChanged(object? sender, EventArgs e)
+        {
+            if (this.ownRuleWrites > 0 || !this.isInitialized)
+            {
+                return;
+            }
+
+            var dispatcher = System.Windows.Application.Current?.Dispatcher;
+            if (dispatcher == null)
+            {
+                TaskSafety.FireAndForget(this.ReloadSavedRulesAfterExternalChangeAsync(), _ => { });
+                return;
+            }
+
+            _ = dispatcher.InvokeAsync(() => TaskSafety.FireAndForget(this.ReloadSavedRulesAfterExternalChangeAsync(), _ => { }));
+        }
+
+        internal async Task ReloadSavedRulesAfterExternalChangeAsync()
+        {
+            var selectedId = this.SelectedSavedProcessRule?.Id;
+            var pending = this.HasPendingRuleChanges;
+            var edit = (this.SavedRuleIsEnabled, this.SavedRulePreventSleep, this.SavedRulePriority, this.SavedRuleMemoryPriority, this.SavedRuleIoPriority, this.SavedRuleEfficiencyMode, this.SavedRuleCpuAssignmentMode, this.SavedRuleCoreMask);
+
             await this.RefreshSavedProcessRulesAsync().ConfigureAwait(true);
+            if (selectedId == null)
+            {
+                return;
+            }
+
+            this.SelectedSavedProcessRule = this.SavedProcessRules.FirstOrDefault(row => string.Equals(row.Id, selectedId, StringComparison.Ordinal));
+            if (!pending || this.SelectedSavedProcessRule == null)
+            {
+                return;
+            }
+
+            // Selecting reset the editor to the stored rule: put back what the user had typed.
+            (this.SavedRuleIsEnabled, this.SavedRulePreventSleep, this.SavedRulePriority, this.SavedRuleMemoryPriority, this.SavedRuleIoPriority, this.SavedRuleEfficiencyMode, this.SavedRuleCpuAssignmentMode, this.SavedRuleCoreMask) = edit;
+            this.SetStatus(this.Localize("Rules_ChangedExternally", "Rule changed from the command line: saving will overwrite it."), false);
         }
 
         // Editing a saved rule in place. Everything except the core selection is editable here;
@@ -338,13 +395,21 @@ namespace ThreadPilot.ViewModels
                     : selected.Source.CpuAssignmentMode,
             };
 
-            var result = this.SavedRuleCoreMask == null
-                ? await this.ruleCreationService.UpdateRuleAsync(updated).ConfigureAwait(true)
-                : await this.ruleCreationService.UpdateRuleWithCoreSelectionAsync(updated, this.SavedRuleCoreMask.BoolMask).ConfigureAwait(true);
-            this.SetStatus(result.UserMessage, false);
-            await this.RefreshSavedProcessRulesAsync().ConfigureAwait(true);
-            this.SelectedSavedProcessRule = this.SavedProcessRules
-                .FirstOrDefault(row => string.Equals(row.Id, selected.Id, StringComparison.Ordinal));
+            this.ownRuleWrites++;
+            try
+            {
+                var result = this.SavedRuleCoreMask == null
+                    ? await this.ruleCreationService.UpdateRuleAsync(updated).ConfigureAwait(true)
+                    : await this.ruleCreationService.UpdateRuleWithCoreSelectionAsync(updated, this.SavedRuleCoreMask.BoolMask).ConfigureAwait(true);
+                this.SetStatus(result.UserMessage, false);
+                await this.RefreshSavedProcessRulesAsync().ConfigureAwait(true);
+                this.SelectedSavedProcessRule = this.SavedProcessRules
+                    .FirstOrDefault(row => string.Equals(row.Id, selected.Id, StringComparison.Ordinal));
+            }
+            finally
+            {
+                this.ownRuleWrites--;
+            }
         }
 
         private static T? ParseOption<T>(string? option)
@@ -465,6 +530,11 @@ namespace ThreadPilot.ViewModels
             }
 
             this.associationService.ConfigurationChanged -= this.OnConfigurationChanged;
+            if (this.persistentRuleStore != null)
+            {
+                this.persistentRuleStore.Changed -= this.OnRulesChanged;
+            }
+
             this.monitorManagerService.ServiceStatusChanged -= this.OnServiceStatusChanged;
             this.monitorManagerService.ProcessPowerPlanChanged -= this.OnProcessPowerPlanChanged;
             base.OnDispose();

@@ -486,22 +486,27 @@ namespace ThreadPilot.Services
             return entries;
         }
 
-        public async Task CleanupOldLogsAsync()
+        public async Task CleanupOldLogsAsync() =>
+            await this.DeleteLogFilesOlderThanAsync(TimeSpan.FromDays(Math.Clamp(this.settingsService.Settings.LogRetentionDays, 1, 365))).ConfigureAwait(false);
+
+        public async Task<int> DeleteLogFilesOlderThanAsync(TimeSpan age)
         {
             await this.fileLock.WaitAsync();
             try
             {
-                var retentionDate = DateTime.UtcNow.AddDays(-Math.Clamp(this.settingsService.Settings.LogRetentionDays, 1, 365));
+                var deleted = 0;
+                var retentionDate = DateTime.UtcNow - age;
                 var logFiles = Directory.GetFiles(this.logDirectory, "*.log");
 
                 foreach (var logFile in logFiles)
                 {
                     var fileInfo = new FileInfo(logFile);
-                    if (fileInfo.CreationTime < retentionDate && Path.GetFileName(logFile) != "ThreadPilot.log")
+                    if (fileInfo.CreationTimeUtc < retentionDate && Path.GetFileName(logFile) != "ThreadPilot.log" && !string.Equals(Path.GetFullPath(logFile), Path.GetFullPath(this.currentLogFilePath), StringComparison.OrdinalIgnoreCase))
                     {
                         try
                         {
                             File.Delete(logFile);
+                            deleted++;
                             this.logger.LogDebug("Deleted old log file: {LogFile}", logFile);
                         }
                         catch (Exception ex)
@@ -510,6 +515,8 @@ namespace ThreadPilot.Services
                         }
                     }
                 }
+
+                return deleted;
             }
             finally
             {
