@@ -21,6 +21,7 @@
         <converters:NullToBoolConverter x:Key="NullToBoolConverter"/>
         <converters:AffinityMaskConverter x:Key="AffinityMaskConverter"/>
         <converters:BytesToMbConverter x:Key="BytesToMbConverter"/>
+        <converters:CpuUsageDisplayConverter x:Key="CpuUsageDisplayConverter"/>
         <sys:Double x:Key="ProcessFontLarge">24</sys:Double>
         <sys:Double x:Key="ProcessFontMedium">14</sys:Double>
         <sys:Double x:Key="ProcessFontMediumSmall">14</sys:Double>
@@ -439,7 +440,7 @@
                             <DataGridTextColumn Header="{DynamicResource ProcessView_ID}" Binding="{Binding ProcessId}" Width="70" Visibility="{Binding IsChecked, Source={x:Reference ShowPidColumn}, Converter={StaticResource BoolToVisibilityConverter}}"/>
                             <DataGridTextColumn Header="{DynamicResource ProcessView_ColWindowTitle}" Binding="{Binding MainWindowTitle}" Width="220" Visibility="{Binding IsChecked, Source={x:Reference ShowWindowColumn}, Converter={StaticResource BoolToVisibilityConverter}}"/>
                             <DataGridCheckBoxColumn Header="{DynamicResource ProcessView_HasWindow}" Binding="{Binding HasVisibleWindow}" Width="90" Visibility="{Binding IsChecked, Source={x:Reference ShowHasWindowColumn}, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                            <DataGridTextColumn Header="{DynamicResource ProcessView_ColCpuUsage}" Binding="{Binding CpuUsage, StringFormat={}{0:N1}%}" Width="90"/>
+                            <DataGridTextColumn Header="{DynamicResource ProcessView_ColCpuUsage}" Binding="{Binding CpuUsage, Converter={StaticResource CpuUsageDisplayConverter}}" Width="90"/>
                             <DataGridTextColumn Header="{DynamicResource ProcessView_MemoryMb}" Width="110"
                                                 Binding="{Binding MemoryUsage, Converter={StaticResource BytesToMbConverter}}"/>
                             <DataGridTextColumn x:Name="PriorityColumn" Header="{DynamicResource ProcessView_Priority}" Binding="{Binding Priority}" Width="120"/>

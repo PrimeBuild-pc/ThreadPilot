@@ -36,10 +36,18 @@ namespace ThreadPilot.Services
 
                 if (currentByPid.TryGetValue(incoming.ProcessId, out var existing))
                 {
-                    CopyProcessState(incoming, existing);
-                    if (selectedProcessId == incoming.ProcessId)
+                    if (existing.IsSameInstance(incoming))
                     {
-                        selectedProcess = existing;
+                        CopyProcessState(incoming, existing);
+                        if (selectedProcessId == incoming.ProcessId)
+                        {
+                            selectedProcess = existing;
+                        }
+                    }
+                    else
+                    {
+                        // A reused PID is a different process: the selected one ended, so selection must not follow the PID.
+                        target[target.IndexOf(existing)] = incoming;
                     }
 
                     continue;
@@ -120,6 +128,7 @@ namespace ThreadPilot.Services
             target.Name = source.Name;
             target.ExecutablePath = source.ExecutablePath;
             target.CpuUsage = source.CpuUsage;
+            target.StartTimeUtc = source.StartTimeUtc;
             target.MemoryUsage = source.MemoryUsage;
             target.Priority = source.Priority;
             target.ProcessorAffinity = source.ProcessorAffinity;
