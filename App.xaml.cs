@@ -211,7 +211,6 @@ namespace ThreadPilot
                 var settings = settingsService.Settings;
                 loadedSettings = settings;
                 localizationService.ApplyLanguage(settings.Language);
-                effectiveStartMinimized = startupMode.StartMinimized || settings.StartMinimized;
                 var useDarkTheme = settings.HasUserThemePreference
                     ? settings.UseDarkTheme
                     : themeService.GetSystemUsesDarkTheme();

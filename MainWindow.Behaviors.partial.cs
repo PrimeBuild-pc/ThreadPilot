@@ -550,11 +550,6 @@
                 this.themeService.ApplyTheme(useDarkTheme);
                 this.mainWindowViewModel.IsDarkTheme = useDarkTheme;
                 DwmHelper.ApplyWindowCaptionTheme(this, useDarkTheme);
-
-                if (settings.StartMinimized)
-                {
-                    this.WindowState = WindowState.Minimized;
-                }
             }
             catch (Exception ex)
             {

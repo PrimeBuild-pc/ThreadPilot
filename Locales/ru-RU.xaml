@@ -431,12 +431,12 @@
     <sys:String x:Key="SettingsView_ShowTrayIcon">Показать значок в трее</sys:String>
     <sys:String x:Key="SettingsView_MinimizeToTray">Свернуть в трей</sys:String>
     <sys:String x:Key="SettingsView_CloseToTray">Рядом с лотком (вместо выхода)</sys:String>
-    <sys:String x:Key="SettingsView_StartMinimized">Начать сворачивать</sys:String>
+    <sys:String x:Key="SettingsView_StartMinimized">При запуске Windows запускать свёрнутым в трей</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Сбрасывать изменения процессов при выходе</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Восстанавливает назначения ЦП и приоритеты, изменённые ThreadPilot, при закрытии приложения.</sys:String>
 
     <sys:String x:Key="SettingsView_BasicPreferences">Основные настройки</sys:String>
-    <sys:String x:Key="SettingsView_StartWithWindows">Начните с Windows</sys:String>
+    <sys:String x:Key="SettingsView_StartWithWindows">Запускать вместе с Windows</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">Автоматически запускать ThreadPilot при запуске Windows.</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">Режим низкого воздействия в фоновом режиме</sys:String>
     <sys:String x:Key="SettingsView_LowImpactDescription">Понизьте приоритет процесса ThreadPilot, пока он свёрнут или скрыт в трее.</sys:String>

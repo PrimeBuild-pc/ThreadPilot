@@ -408,6 +408,7 @@ namespace ThreadPilot.Services
 
         private ApplicationSettingsModel CreateDefaultSettings()
         {
+            var autostartByDefault = !StoreDistribution.IsStoreBuild && ElevatedTaskService.IsProtectedInstallPath(Environment.ProcessPath);
             var defaults = new ApplicationSettingsModel
             {
                 Language = LocalizationService.ResolveSystemLanguage(this.systemUiCultureProvider()),
@@ -417,8 +418,10 @@ namespace ThreadPilot.Services
                 HasMigratedCpuAssignmentModeDefault = true,
                 HasSeenCpuAssignmentModeChangeNotice = true,
 
-                // New installs start with autostart off; tell them once.
-                HasSeenAutostartOffNotice = false,
+                // Installed copies start with Windows, in the tray. The Store build stays opt-in (since 1.7.11), and a
+                // portable copy cannot register the logon task: both start with it off and get the one-time notice.
+                AutostartWithWindows = autostartByDefault,
+                HasSeenAutostartOffNotice = autostartByDefault,
             };
             return defaults;
         }

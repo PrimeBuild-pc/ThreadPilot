@@ -8,7 +8,7 @@ namespace ThreadPilot.Core.Tests
         [Fact]
         public void ShouldShow_ReturnsTrue_ForFirstVisibleNormalLaunchWithoutStartMinimized()
         {
-            var settings = new ApplicationSettingsModel();
+            var settings = new ApplicationSettingsModel { StartMinimized = false };
             var behavior = StartupWindowBehavior.Resolve(isAutostart: false, startMinimized: false);
 
             Assert.True(StartupMinimizedSuggestionPolicy.ShouldShow(settings, behavior));

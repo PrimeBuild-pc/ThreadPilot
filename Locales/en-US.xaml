@@ -431,7 +431,7 @@
     <sys:String x:Key="SettingsView_ShowTrayIcon">Show tray icon</sys:String>
     <sys:String x:Key="SettingsView_MinimizeToTray">Minimize to tray</sys:String>
     <sys:String x:Key="SettingsView_CloseToTray">Close to tray (instead of exit)</sys:String>
-    <sys:String x:Key="SettingsView_StartMinimized">Start minimized</sys:String>
+    <sys:String x:Key="SettingsView_StartMinimized">Start minimized to the tray when Windows starts</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Reset process changes on exit</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Restores CPU assignments and priorities changed by ThreadPilot when the app exits.</sys:String>
     

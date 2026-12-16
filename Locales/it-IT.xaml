@@ -431,12 +431,12 @@
     <sys:String x:Key="SettingsView_ShowTrayIcon">Mostra l'icona nella barra delle applicazioni</sys:String>
     <sys:String x:Key="SettingsView_MinimizeToTray">Ridurre a icona nel vassoio</sys:String>
     <sys:String x:Key="SettingsView_CloseToTray">Vicino al vassoio (invece che all'uscita)</sys:String>
-    <sys:String x:Key="SettingsView_StartMinimized">Inizia minimizzato</sys:String>
+    <sys:String x:Key="SettingsView_StartMinimized">All'avvio di Windows, parti ridotto a icona</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Ripristina le modifiche ai processi all'uscita</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Ripristina le assegnazioni CPU e le priorità modificate da ThreadPilot quando l'app viene chiusa.</sys:String>
 
     <sys:String x:Key="SettingsView_BasicPreferences">Preferenze di base</sys:String>
-    <sys:String x:Key="SettingsView_StartWithWindows">Inizia con Windows</sys:String>
+    <sys:String x:Key="SettingsView_StartWithWindows">Avvia con Windows</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">Avvia automaticamente ThreadPilot all'avvio di Windows</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">Modalità a basso impatto in background</sys:String>
     <sys:String x:Key="SettingsView_LowImpactDescription">Diminuisce la priorità del processo di ThreadPilot mentre è ridotto a icona o nascosto nel vassoio.</sys:String>

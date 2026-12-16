@@ -69,6 +69,10 @@ LicenseUrl: https://github.com/PrimeBuild-pc/ThreadPilot/blob/main/LICENSE
 ShortDescription: Advanced Windows process and power plan manager.
 Description: ThreadPilot is a Process Lasso style utility for process affinity, priority, and power plan automation on Windows.
 ReleaseNotesUrl: https://github.com/PrimeBuild-pc/ThreadPilot/releases/tag/$Tag
+InstallationNotes: |-
+  Start ThreadPilot from the Start menu, from the desktop shortcut, or by typing threadpilot in a new terminal.
+  It then starts with Windows in the tray (Settings > Start with Windows).
+  Control it from any terminal with tp: run tp --help.
 Tags:
   - windows
   - process
@@ -82,6 +86,9 @@ $installerManifest = @"
 PackageIdentifier: PrimeBuild.ThreadPilot
 PackageVersion: $Version
 InstallerType: inno
+Commands:
+  - threadpilot
+  - tp
 Installers:
   - Architecture: x64
     InstallerUrl: $InstallerUrl

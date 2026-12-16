@@ -60,8 +60,9 @@ namespace ThreadPilot.Models
         [ObservableProperty]
         private bool closeToTray = true; // Default true: close to tray like CPU Set Setter
 
+        // Only for the start with Windows: a start by hand always shows the window.
         [ObservableProperty]
-        private bool startMinimized = false;
+        private bool startMinimized = true;
 
         [ObservableProperty]
         private bool showTrayIcon = true;

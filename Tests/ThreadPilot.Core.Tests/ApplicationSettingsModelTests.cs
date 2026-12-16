@@ -26,13 +26,13 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
-        public void Constructor_StartMinimizedDefaultsFalse_ForManualLaunchVisibility()
+        public void Constructor_StartMinimizedDefaultsTrue_ForStartWithWindows()
         {
             var settings = new ApplicationSettingsModel();
 
             Assert.False(settings.AutostartWithWindows);
             Assert.True(settings.HasSeenAutostartOffNotice);
-            Assert.False(settings.StartMinimized);
+            Assert.True(settings.StartMinimized);
             Assert.True(settings.ApplyPersistentRulesOnProcessStart);
             Assert.True(settings.EnableAutomationMonitoring);
             Assert.False(settings.HasSeenStartupMinimizedSuggestion);
