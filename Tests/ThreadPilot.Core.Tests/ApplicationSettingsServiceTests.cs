@@ -382,6 +382,19 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task LoadSettingsAsync_CopiesAnUnreadableFileAsideBeforeDefaultsCanOverwriteIt()
+        {
+            var storage = new FakeSettingsStorage();
+            storage.Files[TestPaths.SettingsFilePath] = "{ invalid json";
+            var service = CreateService(storage);
+
+            await service.LoadSettingsAsync();
+
+            var backup = Assert.Single(storage.Files, f => f.Key.Contains(".corrupt-", StringComparison.Ordinal));
+            Assert.Equal("{ invalid json", backup.Value);
+        }
+
+        [Fact]
         public async Task LoadSettingsAsync_EnablesSafeSelfLowImpactDefault_ForOlderSettingsJson()
         {
             var storage = new FakeSettingsStorage();

@@ -41,7 +41,11 @@ namespace ThreadPilot.Services
             try
             {
                 encoding ??= new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
-                await File.WriteAllTextAsync(tempFilePath, content, encoding);
+                await using (var temp = new FileStream(tempFilePath, FileMode.CreateNew, FileAccess.Write, FileShare.None, 4096, FileOptions.Asynchronous))
+                {
+                    await temp.WriteAsync(encoding.GetBytes(content));
+                    temp.Flush(true); // reach disk before Replace so a power loss cannot leave an empty file
+                }
 
                 if (File.Exists(filePath))
                 {
