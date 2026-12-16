@@ -31,28 +31,10 @@ namespace ThreadPilot.Cli
 
         public static async Task<CallResult> CallAsync(ParseResult parsed, string command, JsonElement args, bool startIfNeeded, CancellationToken cancellationToken)
         {
-            CliPipeClient client;
-            try
+            var (client, exitCode) = await OpenAsync(parsed, startIfNeeded, cancellationToken);
+            if (client is null)
             {
-                client = await CliPipeClient.ConnectAsync(CliProtocol.PipeName, ConnectTimeoutMs, true, cancellationToken);
-            }
-            catch (TimeoutException) when (startIfNeeded)
-            {
-                var started = await StartAsync(parsed, cancellationToken);
-                if (started != CliExitCodes.Ok)
-                {
-                    return new CallResult(false, default, started);
-                }
-
-                return await CallAsync(parsed, command, args, false, cancellationToken);
-            }
-            catch (TimeoutException)
-            {
-                return Failed(parsed, "NotRunning", "ThreadPilot is not running (or command line control is off). Start it with 'tp app start'.", CliExitCodes.Unreachable);
-            }
-            catch (UnauthorizedAccessException ex)
-            {
-                return Failed(parsed, CliErrorCodes.AccessDenied, ex.Message, CliExitCodes.AccessDenied);
+                return new CallResult(false, default, exitCode);
             }
 
             using (client)
@@ -74,6 +56,68 @@ namespace ThreadPilot.Cli
                 }
 
                 return new CallResult(true, response.Data, CliExitCodes.Ok);
+            }
+        }
+
+        /// <summary>
+        /// Opens a live view and hands every event to onEvent until the token is cancelled (Ctrl+C or q: a normal end, exit 0),
+        /// the app reports an error, or the connection drops.
+        /// </summary>
+        public static async Task<int> StreamAsync(ParseResult parsed, string command, JsonElement args, Action<JsonElement> onEvent, CancellationToken cancellationToken)
+        {
+            var (client, exitCode) = await OpenAsync(parsed, true, cancellationToken);
+            if (client is null)
+            {
+                return exitCode;
+            }
+
+            using (client)
+            {
+                try
+                {
+                    await foreach (var response in client.StreamAsync(command, args, cancellationToken))
+                    {
+                        if (!response.Ok)
+                        {
+                            return CliOutput.Fail(parsed, response.Error ?? new CliError(CliErrorCodes.Internal, "ThreadPilot returned an error without details."));
+                        }
+
+                        onEvent(response.Data);
+                    }
+                }
+                catch (OperationCanceledException)
+                {
+                    return CliExitCodes.Ok;
+                }
+                catch (Exception ex) when (ex is IOException or InvalidDataException or JsonException)
+                {
+                    return Failed(parsed, "ConnectionLost", $"Lost the connection to ThreadPilot: {ex.Message}", CliExitCodes.Unreachable).ExitCode;
+                }
+            }
+
+            return cancellationToken.IsCancellationRequested
+                ? CliExitCodes.Ok
+                : Failed(parsed, "ConnectionLost", "ThreadPilot closed the connection.", CliExitCodes.Unreachable).ExitCode;
+        }
+
+        private static async Task<(CliPipeClient? Client, int ExitCode)> OpenAsync(ParseResult parsed, bool startIfNeeded, CancellationToken cancellationToken)
+        {
+            try
+            {
+                return (await CliPipeClient.ConnectAsync(CliProtocol.PipeName, ConnectTimeoutMs, true, cancellationToken), CliExitCodes.Ok);
+            }
+            catch (TimeoutException) when (startIfNeeded)
+            {
+                var started = await StartAsync(parsed, cancellationToken);
+                return started != CliExitCodes.Ok ? (null, started) : await OpenAsync(parsed, false, cancellationToken);
+            }
+            catch (TimeoutException)
+            {
+                return (null, Failed(parsed, "NotRunning", "ThreadPilot is not running (or command line control is off). Start it with 'tp app start'.", CliExitCodes.Unreachable).ExitCode);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return (null, Failed(parsed, CliErrorCodes.AccessDenied, ex.Message, CliExitCodes.AccessDenied).ExitCode);
             }
         }
 
