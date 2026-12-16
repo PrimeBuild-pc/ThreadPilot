@@ -1,6 +1,7 @@
 namespace ThreadPilot.Cli
 {
     using System.CommandLine;
+    using ThreadPilot.Cli.Protocol;
 
     /// <summary>tp powerplan list | active | set | default, tp monitor status | start | stop.</summary>
     internal static class PowerPlanCommands
@@ -12,7 +13,40 @@ namespace ThreadPilot.Cli
             group.Subcommands.Add(CliOutput.ReadCommand("active", "Show the active power plan and ThreadPilot's default plan.", "powerplan.active"));
             group.Subcommands.Add(PlanCommand("set", "Make a power plan the active one.", "powerplan.set"));
             group.Subcommands.Add(PlanCommand("default", "Set the plan ThreadPilot restores when no associated process runs.", "powerplan.default"));
+            group.Subcommands.Add(Import());
+            group.Subcommands.Add(Delete());
             return group;
+        }
+
+        // The app is elevated and never opens a path from the client: tp reads the file and sends its bytes.
+        private static Command Import()
+        {
+            var file = new Argument<string>("file") { Description = "A .pow file (made with 'powercfg /export'), at most 1 MB." };
+            var command = new Command("import", "Install a power plan from a .pow file.") { file, CliOutput.DryRunOption };
+            command.SetAction((parsed, ct) =>
+            {
+                var path = parsed.GetValue(file)!;
+                if (!string.Equals(Path.GetExtension(path), ".pow", StringComparison.OrdinalIgnoreCase) || !File.Exists(path))
+                {
+                    return Task.FromResult(CliOutput.Fail(parsed, CliErrorCodes.InvalidArguments, $"'{path}' is not an existing .pow file.", CliExitCodes.Usage));
+                }
+
+                if (new FileInfo(path).Length is 0 or > 1024 * 1024)
+                {
+                    return Task.FromResult(CliOutput.Fail(parsed, CliErrorCodes.InvalidArguments, "A power plan file must be between 1 byte and 1024 KB.", CliExitCodes.Usage));
+                }
+
+                return CliOutput.RunWriteAsync(parsed, "powerplan.import", ct, ("name", Path.GetFileName(path)), ("content", Convert.ToBase64String(File.ReadAllBytes(path))));
+            });
+            return command;
+        }
+
+        private static Command Delete()
+        {
+            var plan = new Argument<string>("plan") { Description = "Plan name or GUID, as in 'tp powerplan list'." };
+            var command = new Command("delete", "Delete a power plan (not the active one).") { plan, CliOutput.YesOption, CliOutput.DryRunOption };
+            command.SetAction((parsed, ct) => CliOutput.RunDestructiveAsync(parsed, "powerplan.delete", ct, $"Delete power plan '{parsed.GetValue(plan)}'?", ("plan", parsed.GetValue(plan))));
+            return command;
         }
 
         public static Command Monitor()

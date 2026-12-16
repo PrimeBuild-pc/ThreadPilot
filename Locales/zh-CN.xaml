@@ -819,6 +819,8 @@
     <sys:String x:Key="ProcessView_RowEfficiency">效率</sys:String>
     <sys:String x:Key="ProcessView_SelectProcessHint">选择一个进程以查看和更改其优先级、核心和规则。</sys:String>
     <sys:String x:Key="Rules_NotSet">未设置</sys:String>
+    <sys:String x:Key="Rules_ChangedExternally">该规则已通过命令行修改：保存将覆盖它。</sys:String>
+    <sys:String x:Key="GameBoost_ListsChangedExternally">Game Boost 列表已通过命令行修改：保存将覆盖它们。</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">保持电脑唤醒</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">无</sys:String>
     <sys:String x:Key="Rules_Unnamed">（未命名）</sys:String>

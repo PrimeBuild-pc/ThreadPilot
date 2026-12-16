@@ -39,7 +39,7 @@ namespace ThreadPilot.Services.Cli
     /// <summary>The "topology" and "mask" groups, read side.</summary>
     public static class TopologyCliCommands
     {
-        public static void Register(CliCommandDispatcher dispatcher, ICpuTopologyService topology, ICoreMaskService masks)
+        public static void Register(CliCommandDispatcher dispatcher, ICpuTopologyService topology, ICoreMaskService masks, Func<Func<Task>, Task>? onUi = null)
         {
             dispatcher.Register("topology.show", CliAccess.Read, async (_, _) =>
             {
@@ -60,12 +60,12 @@ namespace ThreadPilot.Services.Cli
                         .ToList());
             });
 
-            dispatcher.Register("mask.list", CliAccess.Read, (_, _) => Task.FromResult<object?>(
+            dispatcher.Register("mask.list", CliAccess.Read, (_, _) => OnUi<object?>(onUi, () => Task.FromResult<object?>(
                 masks.AvailableMasks
                     .Select(m => new MaskRowDto(m.Id, m.Name, m.SelectedCoreCount, ProcessCliCommands.Hex(m.ToProcessorAffinity()), m.IsDefault, m.IsEnabled))
-                    .ToList()));
+                    .ToList())));
 
-            dispatcher.Register("mask.show", CliAccess.Read, (args, _) =>
+            dispatcher.Register("mask.show", CliAccess.Read, (args, _) => OnUi<object?>(onUi, () =>
             {
                 var m = Find(masks, CliArgs.Required(args, "mask"));
                 return Task.FromResult<object?>(new MaskDetailDto(
@@ -79,7 +79,20 @@ namespace ThreadPilot.Services.Cli
                     m.CreatedAt,
                     m.UpdatedAt,
                     m.CpuSelection));
-            });
+            }));
+        }
+
+        /// <summary>Runs work on the UI thread when the host gave a marshaller (the mask collection belongs to the GUI), else inline.</summary>
+        internal static async Task<T> OnUi<T>(Func<Func<Task>, Task>? onUi, Func<Task<T>> work)
+        {
+            if (onUi is null)
+            {
+                return await work().ConfigureAwait(false);
+            }
+
+            T result = default!;
+            await onUi(async () => result = await work()).ConfigureAwait(false);
+            return result;
         }
 
         /// <summary>By ID, else by name (case-insensitive, as names are shown to people).</summary>

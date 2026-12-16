@@ -19,6 +19,11 @@ namespace ThreadPilot.Cli
             Description = "Show what would change without changing anything.",
         };
 
+        public static readonly Option<bool> YesOption = new("--yes")
+        {
+            Description = "Do not ask for confirmation.",
+        };
+
         public static bool IsJson(ParseResult parsed) => parsed.GetValue(JsonOption);
 
         public static int Fail(ParseResult parsed, string code, string message, int exitCode)
@@ -121,6 +126,36 @@ namespace ThreadPilot.Cli
             return HasFailedChange(result.Data) ? CliExitCodes.Error : CliExitCodes.Ok;
         }
 
+        /// <summary>
+        /// A write that destroys data: asks "y/N" unless --yes (or --dry-run); with redirected input it refuses (usage error)
+        /// instead of guessing, so a script has to say --yes.
+        /// </summary>
+        public static async Task<int> RunDestructiveAsync(ParseResult parsed, string command, CancellationToken cancellationToken, string question, params (string Name, object? Value)[] args)
+        {
+            if (!Elevation.IsElevated())
+            {
+                return Fail(parsed, CliErrorCodes.AccessDenied, Elevation.WriteRefusedMessage(), CliExitCodes.AccessDenied);
+            }
+
+            if (!parsed.GetValue(DryRunOption) && !parsed.GetValue(YesOption))
+            {
+                if (Console.IsInputRedirected)
+                {
+                    return Fail(parsed, CliErrorCodes.InvalidArguments, "This deletes data and there is no console to ask: add --yes.", CliExitCodes.Usage);
+                }
+
+                Console.Error.Write($"{question} [y/N] ");
+                var answer = Console.ReadLine()?.Trim();
+                if (!string.Equals(answer, "y", StringComparison.OrdinalIgnoreCase) && !string.Equals(answer, "yes", StringComparison.OrdinalIgnoreCase))
+                {
+                    Message(parsed, "Cancelled: nothing was changed.");
+                    return CliExitCodes.Error;
+                }
+            }
+
+            return await RunWriteAsync(parsed, command, cancellationToken, args);
+        }
+
         private static bool HasFailedChange(JsonElement data) =>
             data.ValueKind == JsonValueKind.Array
             && data.EnumerateArray().Any(e => e.ValueKind == JsonValueKind.Object && e.TryGetProperty("status", out var s) && s.GetString() == "failed");
@@ -218,7 +253,7 @@ namespace ThreadPilot.Cli
             _ => value.GetRawText(),
         };
 
-        /// <summary>Builds the args object of a request; null values and false flags are left out.</summary>
+        /// <summary>Builds the args object of a request; null values are left out.</summary>
         public static JsonElement Args(params (string Name, object? Value)[] values)
         {
             using var buffer = new MemoryStream();
@@ -235,8 +270,8 @@ namespace ThreadPilot.Cli
                         case int number:
                             writer.WriteNumber(name, number);
                             break;
-                        case true:
-                            writer.WriteBoolean(name, true);
+                        case bool flag:
+                            writer.WriteBoolean(name, flag);
                             break;
                     }
                 }
