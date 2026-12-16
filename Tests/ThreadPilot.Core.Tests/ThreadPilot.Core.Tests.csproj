@@ -19,6 +19,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="..\..\Cli\DashboardState.cs" Link="Cli\DashboardState.cs" />
+    <Compile Include="..\..\Cli\ShellLine.cs" Link="Cli\ShellLine.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\ThreadPilot.csproj" />
   </ItemGroup>
 
