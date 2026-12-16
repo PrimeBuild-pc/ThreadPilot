@@ -21,6 +21,16 @@ namespace ThreadPilot.Services
             Func<ProcessModel, PersistentRuleApplyOptions>? getOptions = null,
             CancellationToken cancellationToken = default);
 
+        /// <summary>
+        /// Applies the enabled rules (or the one with ruleId) to the running processes they match, now and without the
+        /// start-up cooldown: tp rule apply-now. With dryRun it only reports the matches.
+        /// </summary>
+        Task<IReadOnlyList<PersistentRuleAutoApplyResult>> ApplyNowAsync(
+            IEnumerable<ProcessModel> processes,
+            string? ruleId,
+            bool dryRun,
+            CancellationToken cancellationToken = default);
+
         void MarkProcessExited(int processId);
     }
 
@@ -207,12 +217,48 @@ namespace ThreadPilot.Services
             this.priorityVerificationService?.MarkProcessExited(processId);
         }
 
+        public async Task<IReadOnlyList<PersistentRuleAutoApplyResult>> ApplyNowAsync(
+            IEnumerable<ProcessModel> processes,
+            string? ruleId,
+            bool dryRun,
+            CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(processes);
+            var rules = (await this.ruleStore.LoadAsync().ConfigureAwait(false))
+                .Where(rule => rule.IsEnabled && (ruleId == null || rule.Id == ruleId))
+                .ToList();
+            var results = new List<PersistentRuleAutoApplyResult>();
+            foreach (var process in processes.Where(IsProcessEligible).GroupBy(p => p.ProcessId).Select(g => g.First()))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                var matching = rules.Where(rule => IsPotentialNameMatch(rule, process.Name) && this.matcher.IsMatch(rule, process)).ToList();
+                if (matching.Count == 0)
+                {
+                    continue;
+                }
+
+                results.AddRange(dryRun
+                    ? matching.Select(rule => new PersistentRuleAutoApplyResult
+                    {
+                        Success = true,
+                        RuleId = rule.Id,
+                        ProcessId = process.ProcessId,
+                        ProcessName = process.Name,
+                        UserMessage = $"Would apply {rule.Name}.",
+                    })
+                    : await this.ApplyForProcessAsync(process, matching, "ApplyNow", null, cancellationToken, force: true).ConfigureAwait(false));
+            }
+
+            return results;
+        }
+
         private async Task<IReadOnlyList<PersistentRuleAutoApplyResult>> ApplyForProcessAsync(
             ProcessModel process,
             IReadOnlyList<PersistentProcessRule> rules,
             string source,
             Func<ProcessModel, PersistentRuleApplyOptions>? getOptions,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken,
+            bool force = false)
         {
             using var lifetime = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             lock (this.attemptLock)
@@ -225,7 +271,7 @@ namespace ThreadPilot.Services
 
             try
             {
-                return await this.ApplyForProcessCoreAsync(process, rules, source, getOptions, lifetime.Token).ConfigureAwait(false);
+                return await this.ApplyForProcessCoreAsync(process, rules, source, getOptions, lifetime.Token, force).ConfigureAwait(false);
             }
             finally
             {
@@ -244,7 +290,8 @@ namespace ThreadPilot.Services
             IReadOnlyList<PersistentProcessRule> rules,
             string source,
             Func<ProcessModel, PersistentRuleApplyOptions>? getOptions,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken,
+            bool force)
         {
             cancellationToken.ThrowIfCancellationRequested();
             var now = this.nowProvider();
@@ -339,7 +386,7 @@ namespace ThreadPilot.Services
             }
 
             var selectedRules = candidates
-                .Where(rule => this.TryRecordAttempt(process.ProcessId, rule, now))
+                .Where(rule => this.TryRecordAttempt(process.ProcessId, rule, now) || force) // force: an explicit "apply now" skips the cooldown
                 .ToList();
 
             if (selectedRules.Count == 0)

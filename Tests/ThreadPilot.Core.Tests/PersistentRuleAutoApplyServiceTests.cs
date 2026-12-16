@@ -36,6 +36,26 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task ApplyNowAsync_SkipsTheCooldown_AndDryRunOnlyReportsMatches()
+        {
+            var process = CreateProcess();
+            var rule = CreateRule();
+            var engine = CreateEngine(rule, CreateSuccess(rule, process));
+            var service = CreateService([rule], engine.Object);
+
+            Assert.Single(await service.ApplyForProcessStartAsync(process));
+            Assert.Empty(await service.ApplyForProcessStartAsync(process)); // cooldown
+
+            var dry = Assert.Single(await service.ApplyNowAsync([process], null, dryRun: true));
+            Assert.Equal(rule.Id, dry.RuleId);
+            Assert.Single(await service.ApplyNowAsync([process], rule.Id, dryRun: false));
+            Assert.Empty(await service.ApplyNowAsync([process], "other-rule", dryRun: false));
+            engine.Verify(
+                x => x.ApplyMatchingRulesAsync(process, It.IsAny<Predicate<PersistentProcessRule>?>(), It.IsAny<CancellationToken>()),
+                Times.Exactly(2));
+        }
+
+        [Fact]
         public async Task ApplyForProcessStartAsync_WithVerifiedPriority_LogsVerifiedSuccessAndSchedulesDelayedVerification()
         {
             var process = CreateProcess();

@@ -68,6 +68,11 @@ namespace ThreadPilot.Cli
                     return CliOutput.Message(parsed, "ThreadPilot is not running.");
                 }
 
+                if (!Elevation.IsElevated())
+                {
+                    return CliOutput.Fail(parsed, CliErrorCodes.AccessDenied, Elevation.WriteRefusedMessage(), CliExitCodes.AccessDenied);
+                }
+
                 var result = await AppConnection.CallAsync(parsed, "app.stop", default, false, ct);
                 return result.Ok ? CliOutput.Message(parsed, "ThreadPilot is closing.") : result.ExitCode;
             });

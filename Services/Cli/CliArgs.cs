@@ -37,6 +37,23 @@ namespace ThreadPilot.Services.Cli
             };
         }
 
+        /// <summary>An enum value by name, any case, dashes ignored ("above-normal" = AboveNormal); numbers are refused.</summary>
+        public static T? Enum<T>(JsonElement args, string name)
+            where T : struct, System.Enum
+        {
+            var text = String(args, name);
+            if (text is null)
+            {
+                return null;
+            }
+
+            return System.Enum.TryParse<T>(text.Replace("-", string.Empty, StringComparison.Ordinal), ignoreCase: true, out var value)
+                && System.Enum.IsDefined(value)
+                && !int.TryParse(text, out _)
+                    ? value
+                    : throw new ArgumentException($"'{name}' must be one of: {string.Join(", ", System.Enum.GetNames<T>())}.");
+        }
+
         /// <summary>Gets a required string; empty counts as missing.</summary>
         public static string Required(JsonElement args, string name)
         {

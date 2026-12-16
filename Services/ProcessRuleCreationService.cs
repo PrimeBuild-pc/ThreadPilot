@@ -14,6 +14,13 @@ namespace ThreadPilot.Services
             ProcessRuleCreationPayload payload,
             CancellationToken cancellationToken = default);
 
+        /// <summary>Saves (merges) a rule with these values and, when given, this core selection: tp process set --save-rule.</summary>
+        Task<ProcessRuleCreationResult> SaveRuleAsync(
+            ProcessModel process,
+            ProcessRuleCreationPayload payload,
+            IReadOnlyList<bool>? coreSelection,
+            CancellationToken cancellationToken = default);
+
         Task<ProcessRuleCreationResult> SaveCurrentSettingsAsRuleAsync(
             ProcessModel process,
             IReadOnlyList<bool>? currentCoreSelection,
@@ -115,6 +122,30 @@ namespace ThreadPilot.Services
             this.topologyProvider = topologyProvider;
             this.migrationService = migrationService ?? throw new ArgumentNullException(nameof(migrationService));
             this.logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        }
+
+        public async Task<ProcessRuleCreationResult> SaveRuleAsync(
+            ProcessModel process,
+            ProcessRuleCreationPayload payload,
+            IReadOnlyList<bool>? coreSelection,
+            CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(payload);
+            if (coreSelection != null)
+            {
+                var affinity = await this.BuildAffinityPayloadFromCoreSelectionAsync(coreSelection, "Saved from the command line", cancellationToken).ConfigureAwait(false);
+                if (!affinity.Success)
+                {
+                    return affinity;
+                }
+
+                if (affinity.Payload != null)
+                {
+                    payload = payload with { CpuSelection = affinity.Payload.CpuSelection, LegacyAffinityMask = affinity.Payload.LegacyAffinityMask };
+                }
+            }
+
+            return await this.SaveRuleAsync(process, payload, cancellationToken).ConfigureAwait(false);
         }
 
         public async Task<ProcessRuleCreationResult> SaveCurrentSettingsAsRuleAsync(
