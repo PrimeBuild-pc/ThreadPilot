@@ -40,7 +40,7 @@
                           Square44x44Logo="Assets\Logo44.png" Square150x150Logo="Assets\Logo150.png" />
     </Application>
     <!-- tp, the command line client: no Start menu entry, only the tp alias on the PATH (WindowsApps), running in the caller's console. -->
-    <Application Id="Cli" Executable="App\tp.exe" uap10:RuntimeBehavior="packagedClassicApp" uap10:TrustLevel="mediumIL">
+    <Application Id="Cli" Executable="App\tp.exe" uap10:RuntimeBehavior="packagedClassicApp" uap10:TrustLevel="mediumIL" desktop4:SupportsMultipleInstances="true">
       <uap:VisualElements DisplayName="ThreadPilot command line" Description="tp, the ThreadPilot command line" BackgroundColor="transparent"
                           Square44x44Logo="Assets\Logo44.png" Square150x150Logo="Assets\Logo150.png" AppListEntry="none" />
       <Extensions>
