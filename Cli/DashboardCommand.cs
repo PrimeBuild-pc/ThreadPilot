@@ -172,7 +172,7 @@ namespace ThreadPilot.Cli
             var header = new Panel(new Markup(Markup.Escape($"Power plan: {info.PowerPlan}   Game Boost: {info.GameBoost}   Monitor: {info.Monitor}   CPU: {cpu.ToString("0.0", CultureInfo.InvariantCulture)}%")))
                 .Header("ThreadPilot").Expand();
             var table = new Table().Border(TableBorder.Simple).Expand();
-            foreach (var column in new[] { "PID", "Name", "CPU %", "Mem MB", "Priority", "Affinity" })
+            foreach (var column in new[] { " ", "PID", "Name", "CPU %", "Mem MB", "Priority", "Affinity" })
             {
                 table.AddColumn(new TableColumn(column) { NoWrap = true });
             }
@@ -181,8 +181,12 @@ namespace ThreadPilot.Cli
             for (var i = start; i < Math.Min(state.Rows.Count, start + state.PageSize); i++)
             {
                 var r = state.Rows[i];
-                var style = i == state.Selected ? new Style(Color.Black, Color.Aqua) : Style.Plain;
+                var selected = i == state.Selected;
+
+                // The marker shows the selection even where the terminal drops colors.
+                var style = selected ? new Style(Color.Black, Color.Aqua, Decoration.Bold) : Style.Plain;
                 table.AddRow(
+                    new Text(selected ? "›" : " ", selected ? new Style(Color.Aqua, decoration: Decoration.Bold) : Style.Plain),
                     new Text(r.Pid.ToString(CultureInfo.InvariantCulture), style),
                     new Text(r.Name, style),
                     new Text(r.Cpu is { } c ? c.ToString("0.0", CultureInfo.InvariantCulture) : "-", style),
