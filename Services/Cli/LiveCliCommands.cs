@@ -5,6 +5,7 @@ namespace ThreadPilot.Services.Cli
     using System.Diagnostics;
     using System.Linq;
     using System.Threading;
+    using System.Threading.Channels;
     using System.Threading.Tasks;
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Cli.Protocol;
@@ -66,6 +67,7 @@ namespace ThreadPilot.Services.Cli
     public static class LiveCliCommands
     {
         private const int DefaultTop = 25;
+        private const int MaxTop = 500; // each row costs a process handle per tick
 
         public static void Register(CliCommandDispatcher dispatcher, IPerformanceMonitoringService performance, IEnhancedLoggingService logs) =>
             Register(dispatcher, performance, logs, ReadProcesses, ReadDetails);
@@ -82,7 +84,7 @@ namespace ThreadPilot.Services.Cli
                 var interval = Interval(args);
                 using var timer = new PeriodicTimer(interval); // a fixed beat: a slow read does not add to the interval
                 var sort = CliArgs.String(args, "sort") ?? "cpu";
-                var top = CliArgs.Int(args, "top", 1, 100_000) ?? DefaultTop;
+                var top = CliArgs.Int(args, "top", 1, MaxTop) ?? DefaultTop;
                 var filter = CliArgs.String(args, "filter");
                 ValidateSort(sort);
 
@@ -99,20 +101,28 @@ namespace ThreadPilot.Services.Cli
 
             dispatcher.RegisterStream("log.tail", async (args, emit, ct) =>
             {
-                var interval = Interval(args);
-                using var timer = new PeriodicTimer(interval); // a fixed beat: a slow read does not add to the interval
+                // Pushed as logged: the file gets non-error entries only every 5 s, so reading it back would miss them.
                 var minimum = DiagnosticsCliCommands.ParseLevel(CliArgs.String(args, "level"));
-                var seen = DateTime.UtcNow; // the log stores UTC times
-                while (true)
+                var fresh = Channel.CreateBounded<LogEntry>(new BoundedChannelOptions(1000) { FullMode = BoundedChannelFullMode.DropOldest, SingleReader = true });
+                void OnLogged(object? sender, LogEntry entry)
                 {
-                    await timer.WaitForNextTickAsync(ct).ConfigureAwait(false);
-                    var now = DateTime.UtcNow;
-                    var fresh = NewEntries(await logs.GetLogEntriesAsync(seen, now).ConfigureAwait(false), seen, minimum);
-                    seen = now;
-                    foreach (var entry in fresh)
+                    if (entry.Level >= minimum)
+                    {
+                        fresh.Writer.TryWrite(entry);
+                    }
+                }
+
+                logs.EntryLogged += OnLogged;
+                try
+                {
+                    await foreach (var entry in fresh.Reader.ReadAllAsync(ct).ConfigureAwait(false))
                     {
                         await emit(DiagnosticsCliCommands.LogRow(entry)).ConfigureAwait(false);
                     }
+                }
+                finally
+                {
+                    logs.EntryLogged -= OnLogged;
                 }
             });
 
@@ -128,10 +138,6 @@ namespace ThreadPilot.Services.Cli
                 }
             });
         }
-
-        /// <summary>Entries strictly newer than the last tick, oldest first, at or above the minimum level.</summary>
-        internal static IReadOnlyList<LogEntry> NewEntries(IEnumerable<LogEntry> entries, DateTime after, LogLevel minimum) =>
-            entries.Where(e => e.Timestamp > after && e.Level >= minimum).OrderBy(e => e.Timestamp).ToList();
 
         internal static ProcessTopDto BuildTop(
             IReadOnlyList<(ProcessReading Reading, double? Cpu)> rows,

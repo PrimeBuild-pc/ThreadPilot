@@ -41,6 +41,8 @@ namespace ThreadPilot.Services
 
         public event EventHandler<CriticalErrorEventArgs>? CriticalErrorOccurred;
 
+        public event EventHandler<LogEntry>? EntryLogged;
+
         public EnhancedLoggingService(ILogger<EnhancedLoggingService> logger, IApplicationSettingsService settingsService)
             : this(logger, settingsService, Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ThreadPilot", "Logs"))
         {
@@ -261,6 +263,8 @@ namespace ThreadPilot.Services
 
                 this.logQueue.Enqueue(logEntry);
             }
+
+            this.EntryLogged?.Invoke(this, logEntry);
 
             // Force immediate flush for errors and critical events.
             if (level >= LogLevel.Error)

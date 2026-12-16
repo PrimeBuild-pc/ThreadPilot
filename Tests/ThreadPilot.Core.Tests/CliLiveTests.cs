@@ -186,39 +186,22 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
-        public void NewEntries_KeepsOnlyNewerEntriesAtOrAboveTheLevel_OldestFirst()
-        {
-            var t = new DateTime(2026, 12, 16, 10, 0, 0, DateTimeKind.Utc);
-            var entries = new List<LogEntry>
-            {
-                new() { Timestamp = t.AddSeconds(3), Level = LogLevel.Error, Message = "late" },
-                new() { Timestamp = t, Level = LogLevel.Error, Message = "already seen" },
-                new() { Timestamp = t.AddSeconds(1), Level = LogLevel.Debug, Message = "too quiet" },
-                new() { Timestamp = t.AddSeconds(2), Level = LogLevel.Warning, Message = "early" },
-            };
-
-            var fresh = LiveCliCommands.NewEntries(entries, t, LogLevel.Warning);
-
-            Assert.Equal(new[] { "early", "late" }, fresh.Select(e => e.Message));
-        }
-
-        [Fact]
-        public async Task LogTail_SendsEntriesLoggedAfterItStarted()
+        public async Task LogTail_PushesEntriesAsLogged_AtOrAboveTheLevel_AndUnsubscribes()
         {
             var logs = new Mock<IEnhancedLoggingService>();
-            logs.Setup(l => l.GetLogEntriesAsync(It.IsAny<DateTime>(), It.IsAny<DateTime>()))
-                .ReturnsAsync(() => new List<LogEntry> { new() { Timestamp = DateTime.UtcNow, Level = LogLevel.Error, Category = "c", Message = "boom" } });
             var dispatcher = NewDispatcher();
             LiveCliCommands.Register(dispatcher, new Mock<IPerformanceMonitoringService>().Object, logs.Object);
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
             var events = new List<JsonElement>();
+            var subscribed = new TaskCompletionSource();
+            logs.SetupAdd(l => l.EntryLogged += It.IsAny<EventHandler<LogEntry>>()).Callback(() => subscribed.TrySetResult());
 
-            var failure = await dispatcher.StreamAsync(
-                new CliRequest(CliProtocol.Version, 7, "log.tail", JsonSerializer.SerializeToElement(new { intervalMs = 500, level = "warning" })),
+            var stream = dispatcher.StreamAsync(
+                new CliRequest(CliProtocol.Version, 7, "log.tail", JsonSerializer.SerializeToElement(new { level = "warning" })),
                 response =>
                 {
                     events.Add(response.Data);
-                    if (events.Count == 1)
+                    if (events.Count == 2)
                     {
                         cts.Cancel();
                     }
@@ -227,9 +210,16 @@ namespace ThreadPilot.Core.Tests
                 },
                 cts.Token);
 
+            await subscribed.Task.WaitAsync(cts.Token);
+            logs.Raise(l => l.EntryLogged += null, logs.Object, new LogEntry { Timestamp = DateTime.UtcNow, Level = LogLevel.Information, Category = "c", Message = "too quiet" });
+            logs.Raise(l => l.EntryLogged += null, logs.Object, new LogEntry { Timestamp = DateTime.UtcNow, Level = LogLevel.Warning, Category = "c", Message = "first" });
+            logs.Raise(l => l.EntryLogged += null, logs.Object, new LogEntry { Timestamp = DateTime.UtcNow, Level = LogLevel.Error, Category = "c", Message = "boom" });
+            var failure = await stream;
+
             Assert.Null(failure);
-            Assert.Equal("boom", events[0].GetProperty("message").GetString());
-            Assert.Equal("Error", events[0].GetProperty("level").GetString());
+            Assert.Equal(new[] { "first", "boom" }, events.Select(e => e.GetProperty("message").GetString()));
+            Assert.Equal("Error", events[1].GetProperty("level").GetString());
+            logs.VerifyRemove(l => l.EntryLogged -= It.IsAny<EventHandler<LogEntry>>(), Times.Once());
         }
 
         [Fact]

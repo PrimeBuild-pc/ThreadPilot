@@ -48,6 +48,13 @@ namespace ThreadPilot.Services
             IReadOnlyList<bool>? coreSelection,
             CancellationToken cancellationToken = default);
 
+        /// <summary>Like UpdateRuleWithCoreSelectionAsync, but builds the edited rule from the saved one inside the store's transaction.</summary>
+        Task<ProcessRuleCreationResult> EditRuleAsync(
+            string ruleId,
+            Func<PersistentProcessRule, PersistentProcessRule> change,
+            IReadOnlyList<bool>? coreSelection,
+            CancellationToken cancellationToken = default);
+
         Task<IReadOnlyList<string>> GetRulesNeedingTopologyReviewAsync(
             CancellationToken cancellationToken = default);
     }
@@ -238,30 +245,41 @@ namespace ThreadPilot.Services
             CancellationToken cancellationToken = default) =>
             this.UpdateRuleWithCoreSelectionAsync(rule, null, cancellationToken);
 
-        public async Task<ProcessRuleCreationResult> UpdateRuleWithCoreSelectionAsync(
+        public Task<ProcessRuleCreationResult> UpdateRuleWithCoreSelectionAsync(
             PersistentProcessRule rule,
             IReadOnlyList<bool>? coreSelection,
             CancellationToken cancellationToken = default)
         {
             ArgumentNullException.ThrowIfNull(rule);
+            return this.EditRuleAsync(rule.Id, _ => rule, coreSelection, cancellationToken);
+        }
 
-            if (rule.Priority.HasValue && ProcessPriorityGuardrails.IsBlocked(rule.Priority.Value))
-            {
-                return ProcessRuleCreationResult.Failed(
-                    "RealtimePriorityBlocked",
-                    ProcessOperationUserMessages.RealtimePriorityBlocked);
-            }
+        public async Task<ProcessRuleCreationResult> EditRuleAsync(
+            string ruleId,
+            Func<PersistentProcessRule, PersistentProcessRule> change,
+            IReadOnlyList<bool>? coreSelection,
+            CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(change);
 
             var result = await this.ruleStore.EditAsync(
                 async rules =>
                 {
-                    var existingIndex = rules.FindIndex(candidate => string.Equals(candidate.Id, rule.Id, StringComparison.Ordinal));
+                    var existingIndex = rules.FindIndex(candidate => string.Equals(candidate.Id, ruleId, StringComparison.Ordinal));
                     if (existingIndex < 0)
                     {
                         return ProcessRuleCreationResult.Failed("NoSavedRuleToUpdate", NoSavedRuleMessage);
                     }
 
                     var existing = rules[existingIndex];
+                    var rule = change(existing);
+                    if (rule.Priority.HasValue && ProcessPriorityGuardrails.IsBlocked(rule.Priority.Value))
+                    {
+                        return ProcessRuleCreationResult.Failed(
+                            "RealtimePriorityBlocked",
+                            ProcessOperationUserMessages.RealtimePriorityBlocked);
+                    }
+
                     var updated = existing with
                     {
                         IsEnabled = rule.IsEnabled,

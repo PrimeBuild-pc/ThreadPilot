@@ -37,6 +37,8 @@ namespace ThreadPilot.Services.Cli
     /// </summary>
     public sealed class CliCommandDispatcher
     {
+        private const int MaxAuditDetails = 512;
+
         // Output goes to a terminal or a script, not to HTML: no need to escape ' or +.
         internal static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
         {
@@ -143,7 +145,7 @@ namespace ThreadPilot.Services.Cli
                 var result = await registration.Handler(request.Args, dryRun, cancellationToken).ConfigureAwait(false);
                 if (registration.Access == CliAccess.Write && !dryRun)
                 {
-                    await this.audit.LogUserActionAsync("CLI", request.Cmd, request.Args.ValueKind == JsonValueKind.Undefined ? null : request.Args.GetRawText()).ConfigureAwait(false);
+                    await this.audit.LogUserActionAsync("CLI", request.Cmd, AuditDetails(request.Args)).ConfigureAwait(false);
                 }
 
                 return CliResponse.Success(request.Id, JsonSerializer.SerializeToElement(result, JsonOptions));
@@ -161,6 +163,18 @@ namespace ThreadPilot.Services.Cli
                 this.logger.LogError(ex, "CLI command {Command} failed", request.Cmd);
                 return CliResponse.Failure(request.Id, CliErrorCodes.Internal, $"'{request.Cmd}' failed inside ThreadPilot; see the app log.");
             }
+        }
+
+        // Imports carry whole files (up to MBs of base64): the audit keeps the start, enough to see what was asked.
+        internal static string? AuditDetails(JsonElement args)
+        {
+            if (args.ValueKind == JsonValueKind.Undefined)
+            {
+                return null;
+            }
+
+            var text = args.GetRawText();
+            return text.Length <= MaxAuditDetails ? text : string.Concat(text.AsSpan(0, MaxAuditDetails), $"... ({text.Length} characters)");
         }
 
         private sealed record Registration(CliAccess Access, Func<JsonElement, bool, CancellationToken, Task<object?>> Handler, bool SupportsDryRun, Func<JsonElement, Func<object?, Task>, CancellationToken, Task>? Stream = null);

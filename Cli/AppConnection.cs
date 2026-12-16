@@ -106,6 +106,10 @@ namespace ThreadPilot.Cli
             {
                 return (await CliPipeClient.ConnectAsync(CliProtocol.PipeName, ConnectTimeoutMs, true, cancellationToken), CliExitCodes.Ok);
             }
+            catch (TimeoutException) when (PipeExists())
+            {
+                return (null, Failed(parsed, "Busy", "ThreadPilot is busy: all its command line connections are in use (live views, dashboards). Close one and try again.", CliExitCodes.Unreachable).ExitCode);
+            }
             catch (TimeoutException) when (startIfNeeded)
             {
                 var started = await StartAsync(parsed, cancellationToken);
@@ -121,15 +125,36 @@ namespace ThreadPilot.Cli
             }
         }
 
+        // All pipe instances taken: a connect times out just as when no app listens, but the name is still listed.
+        private static bool PipeExists()
+        {
+            try
+            {
+                var name = @"\\.\pipe\" + CliProtocol.PipeName;
+                return Directory.GetFiles(@"\\.\pipe\").Any(p => string.Equals(p, name, StringComparison.OrdinalIgnoreCase));
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                return false;
+            }
+        }
+
         /// <summary>
         /// Starts the app in the tray: through the UAC-free launch task when autostart registered it, otherwise with a
         /// UAC prompt. Then waits until the control pipe answers.
         /// </summary>
         public static async Task<int> StartAsync(ParseResult parsed, CancellationToken cancellationToken)
         {
-            if (!await TryRunLaunchTaskAsync(cancellationToken))
+            // An elevated tp starts the app itself, with no UAC prompt, and never touches the marker: the marker lives
+            // in a folder the user controls, which a junction could point at any file an administrator may delete.
+            var elevated = Elevation.IsElevated();
+            if (elevated || !await TryRunLaunchTaskAsync(cancellationToken))
             {
-                CliStartMarker.Remove(); // the UAC path passes --start-minimized; a leftover marker must not affect a later start
+                if (!elevated)
+                {
+                    CliStartMarker.Remove(); // the UAC path passes --start-minimized; a leftover marker must not affect a later start
+                }
+
                 var exe = Path.Combine(AppContext.BaseDirectory, "ThreadPilot.exe");
                 if (!File.Exists(exe))
                 {
@@ -165,7 +190,10 @@ namespace ThreadPilot.Cli
             }
             finally
             {
-                CliStartMarker.Remove();
+                if (!elevated)
+                {
+                    CliStartMarker.Remove();
+                }
             }
 
             return CliOutput.Fail(parsed, "StartTimeout", "ThreadPilot did not answer within 60 seconds of starting. Is command line control on in Settings?", CliExitCodes.StartFailed);
