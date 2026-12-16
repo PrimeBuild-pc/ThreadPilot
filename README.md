@@ -198,7 +198,7 @@ Licensed under the **GNU Affero General Public License v3.0** ([`LICENSE`](LICEN
 **Built with care for Windows power users.**
 
 [![GitHub Issues](https://img.shields.io/badge/Report%20a%20Bug-GitHub%20Issues-d73a49?logo=github)](https://github.com/PrimeBuild-pc/ThreadPilot/issues)
-[![GitHub Discussions](https://img.shields.io/badge/Ask%20a%20Question-Discussions-6f42c1?logo=github)](https://github.com/PrimeBuild-pc/ThreadPilot/discussions)
+[![Discord](https://img.shields.io/badge/Ask%20a%20Question-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/FCKQz3yXA4)
 [![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?style=plastic&logo=ko-fi&logoColor=white)](https://ko-fi.com/primebuild) [![PayPal](https://img.shields.io/badge/Support-PayPal-0070BA?style=plastic&logo=paypal&logoColor=white)](https://paypal.me/PrimeBuildOfficial?country.x=IT&locale.x=it_IT)
 
 If ThreadPilot is useful to you, a star, an issue or a small donation helps.
