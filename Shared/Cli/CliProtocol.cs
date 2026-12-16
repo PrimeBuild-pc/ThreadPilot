@@ -15,9 +15,9 @@ namespace ThreadPilot.Cli.Protocol
 
         /// <summary>
         /// Largest request the app accepts. Requests are small, except 'powerplan import' that carries the .pow file
-        /// (at most 1 MB, so 1.4 MB as base64); anything bigger is a bug or an attack.
+        /// (at most 1 MB, so 1.4 MB as base64) and 'settings import' (at most 4 MB of JSON); anything bigger is a bug or an attack.
         /// </summary>
-        public const int MaxRequestBytes = 2 * 1024 * 1024;
+        public const int MaxRequestBytes = 8 * 1024 * 1024;
 
         /// <summary>Largest response tp accepts (process lists, logs).</summary>
         public const int MaxResponseBytes = 16 * 1024 * 1024;
@@ -38,6 +38,7 @@ namespace ThreadPilot.Cli.Protocol
         public const string VersionMismatch = "VersionMismatch";
         public const string NotFound = "NotFound";
         public const string Internal = "Internal";
+        public const string UpdatesManagedByStore = "UpdatesManagedByStore";
     }
 
     /// <summary>Process exit codes of tp; stable and documented, scripts depend on them.</summary>
@@ -51,6 +52,7 @@ namespace ThreadPilot.Cli.Protocol
         public const int NotFound = 5;
         public const int VersionMismatch = 6;
         public const int StartFailed = 7;
+        public const int UpdatesManagedByStore = 8;
 
         public static int FromErrorCode(string? code) => code switch
         {
@@ -58,6 +60,7 @@ namespace ThreadPilot.Cli.Protocol
             CliErrorCodes.AccessDenied => AccessDenied,
             CliErrorCodes.NotFound => NotFound,
             CliErrorCodes.VersionMismatch => VersionMismatch,
+            CliErrorCodes.UpdatesManagedByStore => UpdatesManagedByStore,
             _ => Error,
         };
     }

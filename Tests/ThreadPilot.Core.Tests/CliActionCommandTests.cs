@@ -235,6 +235,92 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task SettingsSet_ConvertsAndValidates_ReportsTheStoredValue_AndRefusesUnknownOrExcludedKeys()
+        {
+            var settings = new ApplicationSettingsModel();
+            var service = new Mock<IApplicationSettingsService>();
+            service.Setup(s => s.Settings).Returns(() => settings);
+            service.Setup(s => s.EditSettingsAsync(It.IsAny<Action<ApplicationSettingsModel>>()))
+                .Callback<Action<ApplicationSettingsModel>>(e =>
+                {
+                    e(settings);
+                    settings.NotificationDisplayDurationMs = Math.Clamp(settings.NotificationDisplayDurationMs, 1000, 30000); // what the service does
+                })
+                .Returns(Task.CompletedTask);
+            var dispatcher = NewDispatcher();
+            SettingsCliCommands.Register(dispatcher, service.Object, new ConfigurationBackupService(service.Object, new Mock<IProcessPowerPlanAssociationService>().Object, new Mock<IPersistentProcessRuleStore>().Object), new Mock<IUpdateService>().Object);
+
+            var dry = (await OkAsync(dispatcher, "settings.set", """{"key":"minimizeToTray","value":"off","dryRun":true}"""))[0];
+            Assert.Equal((CliChange.WouldChange, "true", "false"), (Str(dry, "status"), Str(dry, "before"), Str(dry, "after")));
+            Assert.True(settings.MinimizeToTray);
+
+            await OkAsync(dispatcher, "settings.set", """{"key":"MINIMIZETOTRAY","value":"off"}""");
+            Assert.False(settings.MinimizeToTray);
+
+            var clamped = (await OkAsync(dispatcher, "settings.set", """{"key":"notificationDisplayDurationMs","value":"5"}"""))[0];
+            Assert.Equal(("1000", "ThreadPilot corrected the value."), (Str(clamped, "after"), Str(clamped, "message")));
+
+            await OkAsync(dispatcher, "settings.set", """{"key":"gameBoostMode","value":"isolation"}""");
+            Assert.Equal(GameBoostMode.Isolation, settings.GameBoostMode);
+
+            foreach (var bad in new[] { """{"key":"nope","value":"1"}""", """{"key":"gameBoostManualGames","value":"x"}""", """{"key":"autostartWithWindows","value":"on"}""", """{"key":"minimizeToTray","value":"maybe"}""", """{"key":"gameBoostMode","value":"7"}""", """{"key":"logRetentionDays","value":"1.5"}""" })
+            {
+                Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "settings.set", bad)).Error!.Code);
+            }
+
+            service.Setup(s => s.ResetToDefaultsAsync()).Returns(Task.CompletedTask);
+            await OkAsync(dispatcher, "settings.reset", """{"dryRun":true}""");
+            service.Verify(s => s.ResetToDefaultsAsync(), Times.Never);
+            await OkAsync(dispatcher, "settings.reset", "{}");
+            service.Verify(s => s.ResetToDefaultsAsync(), Times.Once);
+        }
+
+        [Fact]
+        public async Task SettingsImportAndExport_DryRunDescribesTheBundle_BadFilesAreInvalidArguments()
+        {
+            var service = new Mock<IApplicationSettingsService>();
+            service.Setup(s => s.Settings).Returns(new ApplicationSettingsModel());
+            var associations = new Mock<IProcessPowerPlanAssociationService>();
+            associations.Setup(a => a.Configuration).Returns(new ProcessMonitorConfiguration());
+            var store = new Mock<IPersistentProcessRuleStore>();
+            store.Setup(s => s.LoadAsync()).ReturnsAsync(new List<PersistentProcessRule>());
+            var backup = new ConfigurationBackupService(service.Object, associations.Object, store.Object);
+            var dispatcher = NewDispatcher();
+            SettingsCliCommands.Register(dispatcher, service.Object, backup, new Mock<IUpdateService>().Object);
+
+            var exported = (await OkAsync(dispatcher, "settings.export", "{}")).GetString()!;
+            Assert.NotNull(ConfigurationBackupService.Parse(exported));
+
+            var content = JsonSerializer.Serialize(exported);
+            var dry = await OkAsync(dispatcher, "settings.import", $$"""{"name":"c.json","content":{{content}},"dryRun":true}""");
+            Assert.Equal(new[] { "settings", "associations", "rules" }, dry.EnumerateArray().Select(c => Str(c, "setting")));
+            service.Verify(s => s.UpdateSettingsAsync(It.IsAny<ApplicationSettingsModel>()), Times.Never);
+
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "settings.import", """{"name":"c.json","content":"[1]","dryRun":true}""")).Error!.Code);
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "settings.import", """{"name":"c.json","content":"not json","dryRun":true}""")).Error!.Code);
+        }
+
+        [Fact]
+        public async Task UpdateCheck_ReportsTheRelease_AndStoreErrorMapsToExitCode8()
+        {
+            var updates = new Mock<IUpdateService>();
+            updates.Setup(u => u.CheckForUpdatesAsync(It.IsAny<UpdateCheckRequest>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new UpdateCheckResult(UpdateCheckStatus.UpToDate, new SemanticVersion(1, 9, 0), null, "ok"));
+            var service = new Mock<IApplicationSettingsService>();
+            var dispatcher = NewDispatcher();
+            SettingsCliCommands.Register(dispatcher, service.Object, new ConfigurationBackupService(service.Object, new Mock<IProcessPowerPlanAssociationService>().Object, new Mock<IPersistentProcessRuleStore>().Object), updates.Object);
+
+            var data = await OkAsync(dispatcher, "update.check", "{}");
+            Assert.Equal(("UpToDate", "1.9.0", false), (Str(data, "status"), Str(data, "current"), data.GetProperty("updateAvailable").GetBoolean()));
+            var install = (await OkAsync(dispatcher, "update.install", """{"dryRun":true}"""))[0];
+            Assert.Equal(CliChange.Unchanged, Str(install, "status"));
+
+            Assert.Equal(8, CliExitCodes.FromErrorCode(CliErrorCodes.UpdatesManagedByStore));
+            Assert.Equal(CliExitCodes.UpdatesManagedByStore, CliExitCodes.FromErrorCode("UpdatesManagedByStore"));
+            Assert.Equal(CliExitCodes.Error, CliExitCodes.FromErrorCode(CliErrorCodes.Internal));
+        }
+
+        [Fact]
         public async Task TweakSet_WritesAndReReads_GuidedTweaksOnlyOpenSettings_GameBoostEditsSettings()
         {
             var tweaks = new Mock<ISystemTweaksService>();

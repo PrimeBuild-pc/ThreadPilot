@@ -122,7 +122,102 @@ namespace ThreadPilot.Cli
             var get = new Command("get", "Show the settings, or one of them.") { key };
             get.SetAction((parsed, ct) => CliOutput.RunAsync(parsed, "settings.get", CliOutput.Args(("key", parsed.GetValue(key))), ct));
             group.Subcommands.Add(get);
+            group.Subcommands.Add(Set());
+            group.Subcommands.Add(ExportSettings());
+            group.Subcommands.Add(ImportSettings());
+            var reset = new Command("reset", "Reset every setting to its default.") { CliOutput.YesOption, CliOutput.DryRunOption };
+            reset.SetAction((parsed, ct) => CliOutput.RunDestructiveAsync(parsed, "settings.reset", ct, "Reset all settings to their defaults?"));
+            group.Subcommands.Add(reset);
             return group;
+        }
+
+        public static Command Update()
+        {
+            var group = new Command("update", "ThreadPilot updates (not for the Microsoft Store version).");
+            group.Subcommands.Add(CliOutput.ReadCommand("check", "Check whether a newer version is available.", "update.check"));
+            var install = new Command("install", "Download, verify and install the newer version; ThreadPilot restarts.") { CliOutput.YesOption, CliOutput.DryRunOption };
+            install.SetAction((parsed, ct) => CliOutput.RunDestructiveAsync(parsed, "update.install", ct, "Install the update now? ThreadPilot will close and restart."));
+            group.Subcommands.Add(install);
+            return group;
+        }
+
+        private static Command Set()
+        {
+            var key = new Argument<string>("key") { Description = "Setting name as shown by 'tp settings get' (e.g. minimizeToTray)." };
+            var value = new Argument<string>("value") { Description = "true/false (or on/off), a number, a name or text, as the setting needs." };
+            var command = new Command("set", "Change one setting.") { key, value, CliOutput.DryRunOption };
+            command.SetAction((parsed, ct) => CliOutput.RunWriteAsync(parsed, "settings.set", ct, ("key", parsed.GetValue(key)), ("value", parsed.GetValue(value))));
+            return command;
+        }
+
+        // The app (elevated) never opens a path from the client: it returns the bundle and tp writes the file.
+        private static Command ExportSettings()
+        {
+            var file = new Argument<string>("file") { Description = "JSON file to write (same format as Settings > Export)." };
+            var force = new Option<bool>("--force") { Description = "Overwrite the file if it exists." };
+            var command = new Command("export", "Export settings, associations and rules to a file.") { file, force };
+            command.SetAction(async (parsed, ct) =>
+            {
+                var path = Path.GetFullPath(parsed.GetValue(file)!);
+                if (File.Exists(path) && !parsed.GetValue(force))
+                {
+                    return CliOutput.Fail(parsed, CliErrorCodes.InvalidArguments, $"'{path}' exists: add --force to overwrite it.", CliExitCodes.Usage);
+                }
+
+                var result = await AppConnection.CallAsync(parsed, "settings.export", default, true, ct);
+                if (!result.Ok)
+                {
+                    return result.ExitCode;
+                }
+
+                try
+                {
+                    await File.WriteAllTextAsync(path, result.Data.GetString() ?? string.Empty, new System.Text.UTF8Encoding(false), ct);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    return CliOutput.Fail(parsed, CliErrorCodes.Internal, $"Could not write '{path}': {ex.Message}", CliExitCodes.Error);
+                }
+
+                return CliOutput.IsJson(parsed)
+                    ? Print(CliOutput.Args(("file", path)).GetRawText())
+                    : CliOutput.Message(parsed, $"Configuration written to {path}");
+            });
+            return command;
+        }
+
+        private static int Print(string text)
+        {
+            Console.Out.WriteLine(text);
+            return CliExitCodes.Ok;
+        }
+
+        private static Command ImportSettings()
+        {
+            var file = new Argument<string>("file") { Description = "A configuration file exported by ThreadPilot, at most 4 MB." };
+            var command = new Command("import", "Replace settings, associations and rules with the ones in a file.") { file, CliOutput.YesOption, CliOutput.DryRunOption };
+            command.SetAction((parsed, ct) =>
+            {
+                var path = parsed.GetValue(file)!;
+                if (!File.Exists(path))
+                {
+                    return Task.FromResult(CliOutput.Fail(parsed, CliErrorCodes.NotFound, $"'{path}' does not exist.", CliExitCodes.NotFound));
+                }
+
+                if (new FileInfo(path).Length is 0 or > 4 * 1024 * 1024)
+                {
+                    return Task.FromResult(CliOutput.Fail(parsed, CliErrorCodes.InvalidArguments, "A configuration file must be between 1 byte and 4 MB.", CliExitCodes.Usage));
+                }
+
+                return CliOutput.RunDestructiveAsync(
+                    parsed,
+                    "settings.import",
+                    ct,
+                    $"Replace the current settings, associations and rules with those in '{Path.GetFileName(path)}'?",
+                    ("name", Path.GetFileName(path)),
+                    ("content", File.ReadAllText(path)));
+            });
+            return command;
         }
 
         /// <summary>One line per entry, local time: a log reads better as lines than as a table.</summary>
