@@ -316,6 +316,19 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task StopBeforeStart_StartIsIgnored_NoSessionStarts()
+        {
+            // Shutdown can reach StopAsync before the late StartAsync of the window setup.
+            using var service = this.CreateService();
+            await service.StopAsync();
+            await service.StartAsync();
+            await service.TickAsync();
+
+            Assert.Null(service.ActiveGameName);
+            Assert.Empty(this.processes.ApplyCalls);
+        }
+
+        [Fact]
         public async Task HeldGame_LateExitEventOfAnEndedSession_DoesNotEndTheNextOne()
         {
             this.processes.HandleAllowed = true;

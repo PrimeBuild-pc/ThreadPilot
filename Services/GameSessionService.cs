@@ -347,7 +347,8 @@ namespace ThreadPilot.Services
             await this.stateLock.WaitAsync().ConfigureAwait(false);
             try
             {
-                if (this.started)
+                // Stop is final: a shutdown that ran before this start must not be undone.
+                if (this.started || this.stopped)
                 {
                     return;
                 }
@@ -355,7 +356,6 @@ namespace ThreadPilot.Services
                 this.startupRecovery = JournalRecoveryState.ReadPending;
                 await this.RecoverStartupJournalAsync(logReadFailure: true).ConfigureAwait(false);
                 this.started = true;
-                this.stopped = false;
                 this.SyncTimer();
             }
             finally
@@ -780,8 +780,9 @@ namespace ThreadPilot.Services
 
             var game = currentSession.Game;
             var now = this.timeProvider.GetTimestamp();
-            var read = this.gameHandle != null
-                ? this.gameHandle.TryGetCpuTime(out var cpuTime)
+            var handle = this.gameHandle;
+            var read = handle != null
+                ? handle.TryGetCpuTime(out var cpuTime)
                 : this.processProbe.TryGetCpuTime(game.ProcessId, out cpuTime);
             if (!read)
             {
@@ -929,6 +930,12 @@ namespace ThreadPilot.Services
                 return (ApplyOutcome.Failed, "could not save recovery data");
             }
 
+            // The journal write awaited: the PID may have been reused since the identity was read.
+            if (!this.IsSameProcessAlive(process.ProcessId, startTicks))
+            {
+                return (ApplyOutcome.Failed, "process exited");
+            }
+
             var result = await this.affinityApplyService.ApplyAsync(process, selection, CpuAssignmentMode.CpuSets).ConfigureAwait(false);
             if (result.Success)
             {
@@ -994,6 +1001,11 @@ namespace ThreadPilot.Services
                 return (ApplyOutcome.Failed, "could not save recovery data");
             }
 
+            if (!this.IsSameProcessAlive(process.ProcessId, startTicks))
+            {
+                return (ApplyOutcome.Failed, "process exited");
+            }
+
             var result = await this.efficiencyService.SetEfficiencyModeAsync(process, mode).ConfigureAwait(false);
             if (!result.Success)
             {
@@ -1039,6 +1051,11 @@ namespace ThreadPilot.Services
                 return;
             }
 
+            if (!this.IsSameProcessAlive(game.ProcessId, startTicks))
+            {
+                return;
+            }
+
             try
             {
                 await this.processService.SetProcessPriority(game, ProcessPriorityClass.AboveNormal, ProcessPriorityWriteSource.GameBoost).ConfigureAwait(false);
@@ -1066,9 +1083,10 @@ namespace ThreadPilot.Services
             }
 
             this.session = null;
-            this.SetGameHandle(null);
             this.attempted.Clear();
+            this.reportedUnreadableForeground.Clear();
             var (restored, left, failed) = await this.RestoreAllAsync().ConfigureAwait(false);
+            this.SetGameHandle(null);
             await this.AuditAsync(
                 failed.Count > 0 ? ActivityAuditSeverity.Warning : ActivityAuditSeverity.Info,
                 gameName == null ? $"Changes restored: {reason}" : $"Session ended for {gameName}: {reason}",

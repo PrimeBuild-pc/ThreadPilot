@@ -967,18 +967,14 @@ namespace ThreadPilot.Services
                         return false;
                     }
 
-                    // Get or create CPU Set handler for this process
-                    var handler = this.cpuSetHandlers.GetOrAdd(process.ProcessId, pid =>
-                    {
-                        return new ProcessCpuSetHandler((uint)pid, process.Name, this.logger);
-                    });
+                    // Throwaway handler: caching it would leak the process handle when automation is off.
+                    using var handler = new ProcessCpuSetHandler((uint)process.ProcessId, process.Name, this.logger);
 
                     if (!handler.IsValid)
                     {
                         this.logger?.LogDebug(
                             "CPU Set handler for process {ProcessName} (PID: {ProcessId}) is invalid",
                             process.Name, process.ProcessId);
-                        this.cpuSetHandlers.TryRemove(process.ProcessId, out _);
                         return false;
                     }
 
