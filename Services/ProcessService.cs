@@ -2,6 +2,7 @@ namespace ThreadPilot.Services
 {
     using System;
     using System.Collections.Concurrent;
+    using System.Collections.Generic;
     using System.Collections.ObjectModel;
     using System.ComponentModel;
     using System.Diagnostics;
@@ -18,7 +19,7 @@ namespace ThreadPilot.Services
     {
         private static string LegacyProfilesDirectory => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Profiles");
 
-        private readonly ConcurrentDictionary<int, CpuSample> cpuSamples = new();
+        private readonly ProcessCpuUsageSampler cpuUsageSampler = new();
         private readonly ConcurrentDictionary<int, IProcessCpuSetHandler> cpuSetHandlers = new();
         private readonly ConcurrentDictionary<int, ProcessMetadata> processMetadata = new();
         private readonly ILogger<ProcessService>? logger;
@@ -119,10 +120,16 @@ namespace ThreadPilot.Services
             var foregroundProcessId = this.foregroundProcessService?.TryGetForegroundProcessId();
             var mainWindows = MainWindowSnapshot.Capture();
             var models = new List<ProcessModel>();
+            var liveProcessIds = new HashSet<int>();
             foreach (var process in Process.GetProcesses())
             {
                 using (process)
                 {
+                    if (TryGetProcessId(process) is int processId)
+                    {
+                        liveProcessIds.Add(processId);
+                    }
+
                     // The name is already in the snapshot GetProcesses took, so skipping here costs no query.
                     if (nameFilter != null && !nameFilter(process.ProcessName))
                     {
@@ -137,57 +144,34 @@ namespace ThreadPilot.Services
                 }
             }
 
+            this.cpuUsageSampler.RemoveSamplesForMissingProcesses(liveProcessIds);
             return models.OrderBy(process => process.Name).ToList();
         }
 
         private sealed record ProcessMetadata(DateTime StartTimeUtc, string ExecutablePath);
 
-        private sealed class CpuSample
+        private double? CalculateCpuUsage(Process process, int processId, DateTime? processStartTimeUtc)
         {
-            public CpuSample(TimeSpan totalProcessorTime, DateTime timestamp)
-            {
-                this.TotalProcessorTime = totalProcessorTime;
-                this.Timestamp = timestamp;
-            }
-
-            public TimeSpan TotalProcessorTime { get; set; }
-
-            public DateTime Timestamp { get; set; }
-        }
-
-        private double CalculateCpuUsage(Process process)
-        {
-            try
-            {
-                var now = DateTime.UtcNow;
-                var totalProcessorTime = process.TotalProcessorTime;
-
-                if (this.cpuSamples.TryGetValue(process.Id, out var previous))
+            return this.cpuUsageSampler.Sample(
+                processId,
+                processStartTimeUtc,
+                DateTime.UtcNow,
+                () => process.TotalProcessorTime,
+                ex =>
                 {
-                    var cpuDeltaMs = (totalProcessorTime - previous.TotalProcessorTime).TotalMilliseconds;
-                    var timeDeltaMs = (now - previous.Timestamp).TotalMilliseconds;
-
-                    // Ignore extremely small deltas to avoid noisy values
-                    if (timeDeltaMs <= 0 || cpuDeltaMs < 0)
+                    if (IsPassiveProcessAccessException(ex))
                     {
-                        this.cpuSamples[process.Id] = new CpuSample(totalProcessorTime, now);
-                        return 0;
+                        this.LogPassiveProcessReadFailure(processId, PassiveProcessErrorKind.AccessDenied, ex);
                     }
-
-                    var usage = (cpuDeltaMs / (timeDeltaMs * Environment.ProcessorCount)) * 100.0;
-                    usage = Math.Clamp(usage, 0, 100);
-
-                    this.cpuSamples[process.Id] = new CpuSample(totalProcessorTime, now);
-                    return usage;
-                }
-
-                this.cpuSamples[process.Id] = new CpuSample(totalProcessorTime, now);
-                return 0; // First sample cannot produce a rate
-            }
-            catch
-            {
-                return 0;
-            }
+                    else if (IsTerminatedProcessException(ex))
+                    {
+                        this.LogPassiveProcessReadFailure(processId, PassiveProcessErrorKind.Terminated, ex);
+                    }
+                    else
+                    {
+                        this.logger?.LogWarning(ex, "CPU usage sampling failed for process {ProcessId}", processId);
+                    }
+                });
         }
 
         internal static DateTime? TryGetProcessStartTimeUtc(int processId)
@@ -373,7 +357,7 @@ namespace ThreadPilot.Services
 
                 if (!terminated)
                 {
-                    model.CpuUsage = this.CalculateCpuUsage(process);
+                    model.CpuUsage = this.CalculateCpuUsage(process, model.ProcessId, startTimeUtc);
                 }
 
                 if (!terminated)
@@ -439,6 +423,7 @@ namespace ThreadPilot.Services
 
             if (terminated)
             {
+                model.CpuUsage = null;
                 this.CleanupProcessResources(model.ProcessId);
             }
 
@@ -789,6 +774,9 @@ namespace ThreadPilot.Services
                 {
                     using var p = Process.GetProcessById(process.ProcessId);
 
+                    process.CpuUsage = null;
+                    process.StartTimeUtc = null;
+
                     // Check if process has exited
                     if (p.HasExited)
                     {
@@ -798,7 +786,8 @@ namespace ThreadPilot.Services
                     process.MemoryUsage = p.PrivateMemorySize64;
                     process.Priority = p.PriorityClass;
                     process.ProcessorAffinity = (long)p.ProcessorAffinity;
-                    process.CpuUsage = this.CalculateCpuUsage(p);
+                    process.StartTimeUtc = p.StartTime.ToUniversalTime();
+                    process.CpuUsage = this.CalculateCpuUsage(p, process.ProcessId, process.StartTimeUtc);
 
                     // Update window information
                     process.MainWindowHandle = p.MainWindowHandle;
@@ -818,18 +807,21 @@ namespace ThreadPilot.Services
                 catch (ArgumentException)
                 {
                     // Process with the specified ID does not exist
+                    process.CpuUsage = null;
                     this.CleanupProcessResources(process.ProcessId);
                     this.ApplyProcessClassification(process, null, accessDenied: false, terminated: true);
                     throw new InvalidOperationException("Process no longer exists");
                 }
                 catch (Exception ex) when (IsAccessDeniedException(ex))
                 {
+                    process.CpuUsage = null;
                     this.ApplyProcessClassification(process, null, accessDenied: true, terminated: false);
                     throw new InvalidOperationException("Access denied while refreshing process information.", ex);
                 }
                 catch (Exception ex) when (ex.Message.Contains("exited") || ex.Message.Contains("terminated"))
                 {
                     // Process has terminated
+                    process.CpuUsage = null;
                     this.CleanupProcessResources(process.ProcessId);
                     this.ApplyProcessClassification(process, null, accessDenied: false, terminated: true);
                     throw new InvalidOperationException("Process has terminated");
@@ -934,7 +926,7 @@ namespace ThreadPilot.Services
         private void CleanupProcessResources(int processId)
         {
             // Remove process-scoped samples and static metadata.
-            this.cpuSamples.TryRemove(processId, out _);
+            this.cpuUsageSampler.Invalidate(processId);
             this.processMetadata.TryRemove(processId, out _);
 
             // Dispose and remove CPU Set handler

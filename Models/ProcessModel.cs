@@ -27,7 +27,7 @@ namespace ThreadPilot.Models
         private string executablePath = string.Empty;
 
         [ObservableProperty]
-        private double cpuUsage;
+        private double? cpuUsage;
 
         [ObservableProperty]
         private long memoryUsage;
