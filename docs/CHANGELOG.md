@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## v1.10.0 - Command line client (tp) and start with Windows by default
+
+- New `tp` command line client: every window action, live views (`tp top`, `tp dashboard`, `tp log tail -f`) and JSON output, over a local pipe ([docs/cli.md](cli.md)).
+- New installs start with Windows in the tray; opening ThreadPilot yourself always shows the window; the installer offers to open it.
+- Settings, Start with Windows, Game Boost and Diagnostics fixes; themed dialogs everywhere.
+- Installer and portable executable are unsigned. [Full release notes](releases/v1.10.0.md).
 ## v1.9.4 - Hardware-accelerated GPU scheduling switch
 
 - Hardware-accelerated GPU scheduling is a switch that ThreadPilot tracks and restores, with a "Restart required" note (#171). The Store build keeps the link to Windows Settings.
