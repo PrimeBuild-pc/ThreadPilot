@@ -1,7 +1,10 @@
 namespace ThreadPilot.Services.Cli
 {
     using System;
+    using System.Collections.Generic;
+    using System.IO;
     using System.Linq;
+    using System.Threading.Tasks;
     using ThreadPilot.Cli.Protocol;
     using ThreadPilot.Models;
 
@@ -30,13 +33,7 @@ namespace ThreadPilot.Services.Cli
 
             // The stored rule as is: the same shape the rules file and settings export use.
             dispatcher.Register("rule.show", CliAccess.Read, async (args, _) =>
-            {
-                var key = CliArgs.Required(args, "rule");
-                var all = await rules.LoadAsync().ConfigureAwait(false);
-                return all.FirstOrDefault(r => r.Id == key)
-                    ?? all.FirstOrDefault(r => string.Equals(r.Name, key, StringComparison.OrdinalIgnoreCase))
-                    ?? throw new CliCommandException(CliErrorCodes.NotFound, $"No rule named '{key}'. See 'tp rule list'.");
-            });
+                FindRule(await rules.LoadAsync().ConfigureAwait(false), CliArgs.Required(args, "rule")));
 
             dispatcher.Register("assoc.list", CliAccess.Read, async (_, _) =>
                 (await associations.GetAssociationsAsync().ConfigureAwait(false))
@@ -52,5 +49,44 @@ namespace ThreadPilot.Services.Cli
                         a.Priority))
                     .ToList());
         }
+
+        /// <summary>rule apply-now: the enabled rules, or one, applied to the running processes they match.</summary>
+        public static void RegisterActions(
+            CliCommandDispatcher dispatcher,
+            IPersistentProcessRuleStore rules,
+            IPersistentRuleAutoApplyService autoApply,
+            IProcessService processes)
+        {
+            dispatcher.RegisterWrite("rule.apply-now", async (args, dryRun, ct) =>
+            {
+                var all = await rules.LoadAsync().ConfigureAwait(false);
+                var key = CliArgs.String(args, "rule");
+                var only = key is null ? null : FindRule(all, key);
+
+                // Only processes a rule could name: reading every executable path would be slow for nothing.
+                var names = all
+                    .Select(r => !string.IsNullOrWhiteSpace(r.ProcessName) ? r.ProcessName : Path.GetFileNameWithoutExtension(r.ExecutablePath))
+                    .Where(n => !string.IsNullOrWhiteSpace(n))
+                    .Select(n => n!.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? n[..^4] : n)
+                    .ToHashSet(StringComparer.OrdinalIgnoreCase);
+                var running = await processes.GetProcessesWithPathsAsync(name => names.Contains(name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? name[..^4] : name)).ConfigureAwait(false);
+                var results = await autoApply.ApplyNowAsync(running, only?.Id, dryRun, ct).ConfigureAwait(false);
+                var ruleNames = all.ToDictionary(r => r.Id, r => r.Name);
+                return results
+                    .Select(r => new CliChange(
+                        $"{r.ProcessName} ({r.ProcessId})",
+                        "rule",
+                        null,
+                        ruleNames.GetValueOrDefault(r.RuleId, r.RuleId),
+                        dryRun ? CliChange.WouldChange : r.Success ? CliChange.Applied : CliChange.Failed,
+                        dryRun || r.Success ? null : r.UserMessage))
+                    .ToList();
+            });
+        }
+
+        private static PersistentProcessRule FindRule(IReadOnlyList<PersistentProcessRule> all, string key) =>
+            all.FirstOrDefault(r => r.Id == key)
+                ?? all.FirstOrDefault(r => string.Equals(r.Name, key, StringComparison.OrdinalIgnoreCase))
+                ?? throw new CliCommandException(CliErrorCodes.NotFound, $"No rule named '{key}'. See 'tp rule list'.");
     }
 }
