@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://primebuild-pc.github.io/ThreadPilot/sitemap.xml
