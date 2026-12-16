@@ -404,7 +404,10 @@ namespace ThreadPilot.Services
                     return false;
                 }
 
-                var acValue = enabled ? 100u : 10u;
+                var original = TryGetActivePowerScheme(out var scheme, out _)
+                    ? WindowsTweakHistory.ReadPowerSettingOriginal(scheme, ProcessorSettingsSubgroupGuid, CoreParkingSettingGuid)
+                    : null;
+                var acValue = GetCoreParkingAcValue(enabled, original);
                 if (!TryWriteAcPowerSetting(CoreParkingSettingGuid, acValue, out var error))
                 {
                     this.logger.LogError("Failed setting Core Parking AC value: {Error}", error);
@@ -718,6 +721,10 @@ namespace ThreadPilot.Services
                 return false;
             }
         }
+
+        // OFF puts back the plan's value from before ThreadPilot raised it; 10 only when none was recorded.
+        internal static uint GetCoreParkingAcValue(bool enabled, uint? recordedOriginal) =>
+            enabled ? 100u : recordedOriginal is < 100u ? recordedOriginal.Value : 10u;
 
         internal static string GetHighSchedulingCategoryRegistryValue(bool enabled) =>
             enabled ? HighSchedulingCategoryEnabledValue : HighSchedulingCategoryDisabledValue;
