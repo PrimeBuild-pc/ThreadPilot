@@ -234,16 +234,24 @@ namespace ThreadPilot.Cli
 
             private async Task<CliResponse?> SendAsync(string command, JsonElement args, CancellationToken ct)
             {
-                try
+                // The app drops a connection idle for 30 s, so a kept one may be dead: reconnect once.
+                for (var attempt = 0; ; attempt++)
                 {
-                    this.client ??= await CliPipeClient.ConnectAsync(CliProtocol.PipeName, 1500, true, ct);
-                    return await this.client.SendAsync(command, args, ct);
-                }
-                catch (Exception ex) when (ex is IOException or InvalidDataException or JsonException or TimeoutException or UnauthorizedAccessException)
-                {
-                    this.client?.Dispose();
-                    this.client = null;
-                    return null;
+                    var reused = this.client is not null;
+                    try
+                    {
+                        this.client ??= await CliPipeClient.ConnectAsync(CliProtocol.PipeName, 1500, true, ct);
+                        return await this.client.SendAsync(command, args, ct);
+                    }
+                    catch (Exception ex) when (ex is IOException or InvalidDataException or JsonException or TimeoutException or UnauthorizedAccessException)
+                    {
+                        this.client?.Dispose();
+                        this.client = null;
+                        if (!reused || attempt > 0)
+                        {
+                            return null;
+                        }
+                    }
                 }
             }
         }
@@ -275,6 +283,11 @@ namespace ThreadPilot.Cli
                     using var client = await CliPipeClient.ConnectAsync(CliProtocol.PipeName, 1500, true, ct);
                     await foreach (var response in client.StreamAsync("process.top", args, ct))
                     {
+                        if (ct.IsCancellationRequested)
+                        {
+                            return; // restarted: this stream's rows belong to the old sort or filter
+                        }
+
                         if (!response.Ok)
                         {
                             this.Error = response.Error?.Message ?? "The live view failed.";
