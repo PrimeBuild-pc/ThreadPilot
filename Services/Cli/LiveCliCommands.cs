@@ -80,6 +80,7 @@ namespace ThreadPilot.Services.Cli
             dispatcher.RegisterStream("process.top", async (args, emit, ct) =>
             {
                 var interval = Interval(args);
+                using var timer = new PeriodicTimer(interval); // a fixed beat: a slow read does not add to the interval
                 var sort = CliArgs.String(args, "sort") ?? "cpu";
                 var top = CliArgs.Int(args, "top", 1, 100_000) ?? DefaultTop;
                 var filter = CliArgs.String(args, "filter");
@@ -90,7 +91,7 @@ namespace ThreadPilot.Services.Cli
                 sampler.Sample(readProcesses(), clock.Elapsed);
                 while (true)
                 {
-                    await Task.Delay(interval, ct).ConfigureAwait(false);
+                    await timer.WaitForNextTickAsync(ct).ConfigureAwait(false);
                     var rows = sampler.Sample(readProcesses(), clock.Elapsed);
                     await emit(BuildTop(rows, sort, top, filter, readDetails, DateTime.UtcNow)).ConfigureAwait(false);
                 }
@@ -99,11 +100,12 @@ namespace ThreadPilot.Services.Cli
             dispatcher.RegisterStream("log.tail", async (args, emit, ct) =>
             {
                 var interval = Interval(args);
+                using var timer = new PeriodicTimer(interval); // a fixed beat: a slow read does not add to the interval
                 var minimum = DiagnosticsCliCommands.ParseLevel(CliArgs.String(args, "level"));
                 var seen = DateTime.UtcNow; // the log stores UTC times
                 while (true)
                 {
-                    await Task.Delay(interval, ct).ConfigureAwait(false);
+                    await timer.WaitForNextTickAsync(ct).ConfigureAwait(false);
                     var now = DateTime.UtcNow;
                     var fresh = NewEntries(await logs.GetLogEntriesAsync(seen, now).ConfigureAwait(false), seen, minimum);
                     seen = now;
@@ -117,10 +119,11 @@ namespace ThreadPilot.Services.Cli
             dispatcher.RegisterStream("perf.live", async (args, emit, ct) =>
             {
                 var interval = Interval(args);
+                using var timer = new PeriodicTimer(interval); // a fixed beat: a slow read does not add to the interval
                 await performance.GetSystemMetricsAsync(lightweight: true).ConfigureAwait(false); // warms the counters: a rate needs two reads
                 while (true)
                 {
-                    await Task.Delay(interval, ct).ConfigureAwait(false);
+                    await timer.WaitForNextTickAsync(ct).ConfigureAwait(false);
                     await emit(DiagnosticsCliCommands.Snapshot(await performance.GetSystemMetricsAsync().ConfigureAwait(false))).ConfigureAwait(false);
                 }
             });
@@ -180,6 +183,11 @@ namespace ThreadPilot.Services.Cli
             {
                 using (p)
                 {
+                    if (p.Id == 0)
+                    {
+                        continue; // System Idle Process: not a process anyone tunes
+                    }
+
                     try
                     {
                         result.Add(new ProcessReading(p.Id, p.ProcessName, p.TotalProcessorTime, p.WorkingSet64));
