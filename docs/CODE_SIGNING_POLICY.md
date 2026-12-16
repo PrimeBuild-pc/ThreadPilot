@@ -6,7 +6,7 @@ Published ThreadPilot releases remain unsigned while production certificate acti
 
 ## Scope
 
-Once enabled, production signing will cover the ThreadPilot Windows executable and Inno Setup installer built from the official public GitHub repository. The portable ZIP will contain the signed ThreadPilot executable. Third-party binaries and scripts are outside the signing configuration. Pull request builds, local builds, and builds from forks are never signed by ThreadPilot.
+Once enabled, production signing will cover the ThreadPilot Windows executable (`ThreadPilot.exe`), its command line client (`tp.exe`) and the Inno Setup installer built from the official public GitHub repository. The portable ZIP will contain the signed ThreadPilot and tp executables. Third-party binaries and scripts are outside the signing configuration. Pull request builds, local builds, and builds from forks are never signed by ThreadPilot.
 
 ## Authorized releases
 

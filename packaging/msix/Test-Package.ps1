@@ -35,7 +35,12 @@ try {
     if (@(Compare-Object $dirs @('$(KnownFolder:RoamingAppData)\ThreadPilot','$(KnownFolder:LocalAppData)\ThreadPilot')).Count) { throw 'Unexpected excluded directories' }
     $keys = @($manifest.SelectNodes('/f:Package/f:Properties/v:RegistryWriteVirtualization/v:ExcludedKeys/v:ExcludedKey', $ns) | ForEach-Object { $_.InnerText })
     if (@(Compare-Object $keys @('HKEY_CURRENT_USER\Control Panel\Mouse','HKEY_CURRENT_USER\Control Panel\Desktop','HKEY_CURRENT_USER\Software\Microsoft\GameBar')).Count) { throw 'Unexpected excluded registry keys' }
-    $application = $manifest.Package.Applications.Application
+    $application = @($manifest.Package.Applications.Application) | Where-Object { $_.Id -eq 'App' }
+    if ($config.App -eq 'ThreadPilot') {
+        if (!$zip.GetEntry('App/tp.exe')) { throw 'tp.exe missing from the package' }
+        $cli = @($manifest.Package.Applications.Application) | Where-Object { $_.Id -eq 'Cli' }
+        if (!$cli -or $cli.Executable -ne 'App\tp.exe' -or $cli.Extensions.Extension.AppExecutionAlias.ExecutionAlias.Alias -ne 'tp.exe') { throw 'tp alias missing from the manifest' }
+    }
     $exeEntry = $zip.GetEntry($application.Executable.Replace('\','/'))
     if (!$exeEntry) { throw 'Start-menu executable missing' }
     # The apphost must be an AMD64 PE, not a renamed portable archive or an AnyCPU executable.

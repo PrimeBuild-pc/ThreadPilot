@@ -18,3 +18,6 @@ $packageArgs = @{
 }
 
 Install-ChocolateyPackage @packageArgs
+
+# The installer always uses Program Files; the shim makes tp work at once in this shell (the installer's PATH entry needs a new one).
+Install-BinFile -Name 'tp' -Path (Join-Path $env:ProgramFiles 'ThreadPilot\tp.exe')

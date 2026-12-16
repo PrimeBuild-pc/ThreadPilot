@@ -458,6 +458,8 @@
     <sys:String x:Key="SettingsView_RuleAutoApply">Aplicación automática de regla guardada</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">Aplicar reglas guardadas cuando comiencen los procesos coincidentes</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">Aplica reglas guardadas habilitadas mientras se ejecuta ThreadPilot. Esto no instala un servicio Windows y no utiliza persistencia de registro/IFEO.</sys:String>
+    <sys:String x:Key="SettingsView_CommandLineControl">Control desde la línea de comandos (tp)</sys:String>
+    <sys:String x:Key="SettingsView_CommandLineControlDescription">Permite que el comando tp lea ThreadPilot desde cualquier terminal. Los cambios desde tp requieren un terminal de administrador y se registran en el registro de actividad.</sys:String>
     <sys:String x:Key="SettingsView_EnableWmi">Habilitar eventos de proceso WMI</sys:String>
     <sys:String x:Key="SettingsView_WmiDescription">Utilice Windows Management Instrumentation para eventos de inicio/detención de procesos</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">Habilitar el sondeo alternativo</sys:String>

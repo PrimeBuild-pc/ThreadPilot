@@ -110,6 +110,10 @@ namespace ThreadPilot.Cli
             {
                 return (null, Failed(parsed, "Busy", "ThreadPilot is busy: all its command line connections are in use (live views, dashboards). Close one and try again.", CliExitCodes.Unreachable).ExitCode);
             }
+            catch (TimeoutException) when (IsAppRunning())
+            {
+                return (null, Failed(parsed, "ControlOff", "ThreadPilot is running but command line control is off: turn it on in ThreadPilot, Settings > Rules & automation > Command line control (tp).", CliExitCodes.Unreachable).ExitCode);
+            }
             catch (TimeoutException) when (startIfNeeded)
             {
                 var started = await StartAsync(parsed, cancellationToken);
@@ -117,7 +121,7 @@ namespace ThreadPilot.Cli
             }
             catch (TimeoutException)
             {
-                return (null, Failed(parsed, "NotRunning", "ThreadPilot is not running (or command line control is off). Start it with 'tp app start'.", CliExitCodes.Unreachable).ExitCode);
+                return (null, Failed(parsed, "NotRunning", "ThreadPilot is not running. Start it with 'tp app start'.", CliExitCodes.Unreachable).ExitCode);
             }
             catch (UnauthorizedAccessException ex)
             {
@@ -137,6 +141,18 @@ namespace ThreadPilot.Cli
             {
                 return false;
             }
+        }
+
+        // The app runs but its pipe is not there: the Settings switch is off.
+        private static bool IsAppRunning()
+        {
+            var running = System.Diagnostics.Process.GetProcessesByName("ThreadPilot");
+            foreach (var process in running)
+            {
+                process.Dispose();
+            }
+
+            return running.Length > 0;
         }
 
         /// <summary>

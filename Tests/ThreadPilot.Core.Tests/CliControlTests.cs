@@ -172,6 +172,28 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task PipeServer_StopClosesThePipeAndOpenConnections_StartOpensItAgain()
+        {
+            var pipeName = TestPipeName();
+            var (dispatcher, _) = CreateDispatcher();
+            dispatcher.Register("x.read", CliAccess.Read, (_, _) => Task.FromResult<object?>(1));
+            using var server = new ControlPipeServer(dispatcher, NullLogger<ControlPipeServer>.Instance, pipeName, _ => false);
+            server.Start();
+            server.Start(); // already running: no second first-instance pipe
+            using var open = await CliPipeClient.ConnectAsync(pipeName, 2000, false, CancellationToken.None);
+
+            server.Stop();
+
+            Assert.False(server.IsRunning);
+            await Assert.ThrowsAnyAsync<Exception>(() => open.SendAsync("x.read", NoArgs, CancellationToken.None));
+            await Assert.ThrowsAsync<TimeoutException>(() => CliPipeClient.ConnectAsync(pipeName, 300, false, CancellationToken.None));
+
+            server.Start();
+            using var again = await CliPipeClient.ConnectAsync(pipeName, 2000, false, CancellationToken.None);
+            Assert.True((await again.SendAsync("x.read", NoArgs, CancellationToken.None)).Ok);
+        }
+
+        [Fact]
         public async Task PipeServer_PassesTheClientElevationToTheDispatcher()
         {
             var pipeName = TestPipeName();

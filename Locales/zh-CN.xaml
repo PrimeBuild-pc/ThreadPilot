@@ -458,6 +458,8 @@
     <sys:String x:Key="SettingsView_RuleAutoApply">保存规则自动应用</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">在匹配的进程启动时自动应用已保存规则</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">在 ThreadPilot 运行时自动应用已启用的保存规则。这不会注册 Windows 服务，也不使用注册表/IFEO 进行常驻。</sys:String>
+    <sys:String x:Key="SettingsView_CommandLineControl">命令行控制 (tp)</sys:String>
+    <sys:String x:Key="SettingsView_CommandLineControlDescription">允许 tp 命令从任意终端读取 ThreadPilot。通过 tp 进行的更改需要管理员终端，并会记录在活动日志中。</sys:String>
     <sys:String x:Key="SettingsView_EnableWmi">启用 WMI 进程启动监控</sys:String>
     <sys:String x:Key="SettingsView_WmiDescription">使用 Windows Management Instrumentation 来监听进程启动/退出事件</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">启用后备轮询监控</sys:String>

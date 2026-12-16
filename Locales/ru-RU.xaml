@@ -458,6 +458,8 @@
     <sys:String x:Key="SettingsView_RuleAutoApply">Сохраненное правило применяется автоматически</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">Применять сохраненные правила при запуске соответствующих процессов</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">Применяет включенные сохраненные правила во время работы ThreadPilot. При этом служба Windows не устанавливается и не используется сохранение реестра/IFEO.</sys:String>
+    <sys:String x:Key="SettingsView_CommandLineControl">Управление из командной строки (tp)</sys:String>
+    <sys:String x:Key="SettingsView_CommandLineControlDescription">Позволяет команде tp читать данные ThreadPilot из любого терминала. Изменения через tp требуют терминала администратора и записываются в журнал действий.</sys:String>
     <sys:String x:Key="SettingsView_EnableWmi">Включить события процесса WMI</sys:String>
     <sys:String x:Key="SettingsView_WmiDescription">Используйте Windows Инструментарий управления для событий запуска/остановки процесса.</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">Включить резервный опрос</sys:String>

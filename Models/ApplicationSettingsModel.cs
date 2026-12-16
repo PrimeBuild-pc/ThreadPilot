@@ -136,6 +136,10 @@ namespace ThreadPilot.Models
         [ObservableProperty]
         private bool applyPersistentRulesOnProcessStart = true;
 
+        /// <summary>Whether tp can reach this app through the control pipe (writes still need an elevated terminal).</summary>
+        [ObservableProperty]
+        private bool enableCommandLineControl = true;
+
         [ObservableProperty]
         private bool enableAutomationMonitoring = true;
 
@@ -262,6 +266,7 @@ namespace ThreadPilot.Models
             this.EnableWmiMonitoring = other.EnableWmiMonitoring;
             this.EnableFallbackPolling = other.EnableFallbackPolling;
             this.ApplyPersistentRulesOnProcessStart = other.ApplyPersistentRulesOnProcessStart;
+            this.EnableCommandLineControl = other.EnableCommandLineControl;
             this.EnableAutomationMonitoring = other.EnableAutomationMonitoring;
             // Repair to the shipped default, not to Automatic: a corrupt value is not a choice the
             // user made, and treating it as one would tell them their Automatic setting was changed.

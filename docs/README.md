@@ -6,6 +6,7 @@
 - [Architecture decisions](adr/)
 
 ## Users
+- [Command line (tp)](cli.md)
 - [Troubleshooting](TROUBLESHOOTING.md)
 - [In-app updates](UPDATES.md)
 - [Privacy](PRIVACY.md)

@@ -3,6 +3,8 @@ $ErrorActionPreference = 'Stop'
 $packageName = 'threadpilot'
 $softwareName = 'ThreadPilot*'
 
+Uninstall-BinFile -Name 'tp'
+
 $uninstallKey = Get-UninstallRegistryKey -SoftwareName $softwareName | Select-Object -First 1
 if ($null -eq $uninstallKey) {
     Write-Host "$packageName has already been uninstalled by other means."

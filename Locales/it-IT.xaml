@@ -458,6 +458,8 @@
     <sys:String x:Key="SettingsView_RuleAutoApply">Applicazione automatica della regola salvata</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">Applica le regole salvate all'avvio dei processi di corrispondenza</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">Applica le regole salvate abilitate mentre ThreadPilot è in esecuzione. Ciò non installa un servizio Windows e non utilizza la persistenza del registro/IFEO.</sys:String>
+    <sys:String x:Key="SettingsView_CommandLineControl">Controllo da riga di comando (tp)</sys:String>
+    <sys:String x:Key="SettingsView_CommandLineControlDescription">Permette al comando tp di leggere ThreadPilot da qualsiasi terminale. Le modifiche da tp richiedono un terminale amministratore e vengono registrate nel registro attività.</sys:String>
     <sys:String x:Key="SettingsView_EnableWmi">Abilita eventi di processo WMI</sys:String>
     <sys:String x:Key="SettingsView_WmiDescription">Utilizzare Windows Strumentazione di gestione per gli eventi di avvio/arresto del processo</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">Abilita il polling di fallback</sys:String>
