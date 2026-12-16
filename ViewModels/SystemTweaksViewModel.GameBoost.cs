@@ -113,6 +113,7 @@ namespace ThreadPilot.ViewModels
                     this.GameBoostExcludedGamesText = string.Join(Environment.NewLine, settings.GameBoostExcludedGames);
                     this.GameBoostApoGamesText = string.Join(Environment.NewLine, settings.GameBoostApoGames);
                     this.GameBoostBackgroundText = string.Join(Environment.NewLine, settings.GameBoostBackgroundProcesses);
+                    this.loadedGameBoostLists = [this.GameBoostManualGamesText, this.GameBoostExcludedGamesText, this.GameBoostApoGamesText, this.GameBoostBackgroundText];
                 }
                 finally
                 {
@@ -186,6 +187,56 @@ namespace ThreadPilot.ViewModels
         [RelayCommand]
         private Task SaveGameBoostListsAsync() => this.SaveGameBoostAsync();
 
+        // What each list box showed when it was last loaded or saved: a box that differs holds edits not saved yet.
+        private string[] loadedGameBoostLists = ["", "", "", ""];
+
+        private void OnGameBoostSettingsChanged(object? sender, ApplicationSettingsChangedEventArgs e) =>
+            _ = InvokeOnUiAsync(() => this.ApplyGameBoostSettings(e.NewSettings));
+
+        /// <summary>Shows Game Boost settings changed elsewhere (the command line); a list with unsaved edits keeps them and says so.</summary>
+        internal void ApplyGameBoostSettings(ApplicationSettingsModel settings)
+        {
+            if (!this.IsGameBoostAvailable)
+            {
+                return;
+            }
+
+            this.isLoadingGameBoost = true;
+            try
+            {
+                this.GameBoostEnabled = settings.GameBoostEnabled;
+                this.SelectMode(settings.GameBoostMode);
+                this.GameBoostAboveNormal = settings.GameBoostAboveNormalPriority;
+                var kept = false;
+                kept |= this.ReloadList(0, this.GameBoostManualGamesText, settings.GameBoostManualGames, text => this.GameBoostManualGamesText = text);
+                kept |= this.ReloadList(1, this.GameBoostExcludedGamesText, settings.GameBoostExcludedGames, text => this.GameBoostExcludedGamesText = text);
+                kept |= this.ReloadList(2, this.GameBoostApoGamesText, settings.GameBoostApoGames, text => this.GameBoostApoGamesText = text);
+                kept |= this.ReloadList(3, this.GameBoostBackgroundText, settings.GameBoostBackgroundProcesses, text => this.GameBoostBackgroundText = text);
+                if (kept)
+                {
+                    this.RefreshStatusText = this.Localize("GameBoost_ListsChangedExternally", "Game Boost lists modified from the command line: saving will overwrite them.");
+                }
+            }
+            finally
+            {
+                this.isLoadingGameBoost = false;
+            }
+        }
+
+        // Returns true when the box holds unsaved edits that differ from the new stored list (kept, not overwritten).
+        private bool ReloadList(int index, string current, IReadOnlyList<string> stored, Action<string> set)
+        {
+            var storedText = string.Join(Environment.NewLine, stored);
+            if (current == this.loadedGameBoostLists[index] || SplitLines(current).SequenceEqual(stored, StringComparer.OrdinalIgnoreCase))
+            {
+                set(storedText);
+                this.loadedGameBoostLists[index] = storedText;
+                return false;
+            }
+
+            return true;
+        }
+
         partial void OnGameBoostEnabledChanged(bool value) => this.QueueGameBoostSave();
 
         partial void OnGameBoostAboveNormalChanged(bool value) => this.QueueGameBoostSave();
@@ -249,6 +300,7 @@ namespace ThreadPilot.ViewModels
                 draft.GameBoostApoGames = apoGames;
                 draft.GameBoostBackgroundProcesses = backgroundProcesses;
             });
+            this.loadedGameBoostLists = [this.GameBoostManualGamesText, this.GameBoostExcludedGamesText, this.GameBoostApoGamesText, this.GameBoostBackgroundText];
             await this.LogUserActionAsync(
                 "GameBoostSettingsChanged",
                 $"Game Boost {(enabled ? "on" : "off")}, {mode}",

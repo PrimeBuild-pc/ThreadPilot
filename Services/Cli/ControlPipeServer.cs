@@ -178,6 +178,12 @@ namespace ThreadPilot.Services.Cli
                         return;
                     }
 
+                    if (this.dispatcher.IsStream(request.Cmd))
+                    {
+                        await StreamAsync(pipe, reader, request, cancellationToken).ConfigureAwait(false);
+                        return; // one stream per connection: it ends the connection
+                    }
+
                     var response = await this.dispatcher.DispatchAsync(request, elevated, cancellationToken).ConfigureAwait(false);
                     await WriteAsync(pipe, response, cancellationToken).ConfigureAwait(false);
                 }
@@ -189,6 +195,41 @@ namespace ThreadPilot.Services.Cli
             catch (Exception ex)
             {
                 this.logger.LogError(ex, "Control pipe connection failed");
+            }
+        }
+
+        // The client never sends anything during a stream: a finished read (EOF, error or stray data) means it is gone or misbehaving.
+        private async Task StreamAsync(NamedPipeServerStream pipe, CliLineReader reader, CliRequest request, CancellationToken cancellationToken)
+        {
+            using var streaming = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            var watcher = Task.Run(
+                async () =>
+                {
+                    try
+                    {
+                        await reader.ReadLineAsync(streaming.Token).ConfigureAwait(false);
+                    }
+                    catch (Exception ex) when (ex is IOException or InvalidDataException or ObjectDisposedException or OperationCanceledException)
+                    {
+                        // Same outcome as EOF.
+                    }
+
+                    streaming.Cancel();
+                },
+                CancellationToken.None);
+
+            try
+            {
+                var failure = await this.dispatcher.StreamAsync(request, response => WriteAsync(pipe, response, streaming.Token), streaming.Token).ConfigureAwait(false);
+                if (failure != null)
+                {
+                    await WriteAsync(pipe, failure, streaming.Token).ConfigureAwait(false);
+                }
+            }
+            finally
+            {
+                streaming.Cancel();
+                await watcher.ConfigureAwait(false);
             }
         }
 

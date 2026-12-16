@@ -10,6 +10,13 @@ namespace ThreadPilot.Services
     {
         private static readonly ConditionalWeakTable<IPersistentProcessRuleStore, SemaphoreSlim> EditLocks = new();
 
+        /// <summary>Raised after the rules were saved, by anyone (the Rules tab reloads when the command line changed them).</summary>
+        event EventHandler? Changed
+        {
+            add { }
+            remove { }
+        }
+
         Task<IReadOnlyList<PersistentProcessRule>> LoadAsync();
 
         Task SaveAsync(IReadOnlyList<PersistentProcessRule> rules);

@@ -589,9 +589,7 @@ namespace ThreadPilot.ViewModels
                         return;
                     }
 
-                    await (this.backupService ?? throw new InvalidOperationException("Backup service unavailable.")).ApplyAsync(bundle);
-                    await this.processMonitorManagerService.RefreshConfigurationAsync();
-                    this.processMonitorManagerService.UpdateSettings();
+                    await (this.backupService ?? throw new InvalidOperationException("Backup service unavailable.")).ImportJsonAsync(json);
                     await this.RefreshSettingsAsync();
                     this.HasUnsavedChanges = false;
 
@@ -605,8 +603,7 @@ namespace ThreadPilot.ViewModels
                     return;
                 }
 
-                await this.settingsService.ImportSettingsAsync(importPath);
-                this.processMonitorManagerService.UpdateSettings();
+                await (this.backupService ?? throw new InvalidOperationException("Backup service unavailable.")).ImportJsonAsync(json);
                 await this.RefreshSettingsAsync();
                 this.HasUnsavedChanges = false;
 
