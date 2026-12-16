@@ -20,7 +20,68 @@ namespace ThreadPilot.Cli
             var show = new Command("show", "Show a core mask and its cores.") { mask };
             show.SetAction((parsed, ct) => CliOutput.RunAsync(parsed, "mask.show", CliOutput.Args(("mask", parsed.GetValue(mask))), ct));
             group.Subcommands.Add(show);
+            group.Subcommands.Add(Create());
+            group.Subcommands.Add(Edit());
+            group.Subcommands.Add(Duplicate());
+            group.Subcommands.Add(Delete());
             return group;
+        }
+
+        private static readonly Option<string?> Cores = new("--cores") { Description = "CPU numbers, e.g. 0-7,16." };
+
+        private static readonly Option<string?> Affinity = new("--affinity") { Description = "Instead of --cores: hex mask (0xF0), mask name or preset name." };
+
+        private static Command Create()
+        {
+            var name = new Argument<string>("name") { Description = "Name of the new mask." };
+            var description = new Option<string?>("--description") { Description = "Free text." };
+            var command = new Command("create", "Create a core mask.") { name, Cores, Affinity, description, CliOutput.DryRunOption };
+            command.SetAction((parsed, ct) => CliOutput.RunWriteAsync(
+                parsed,
+                "mask.create",
+                ct,
+                ("name", parsed.GetValue(name)),
+                ("cores", parsed.GetValue(Cores)),
+                ("affinity", parsed.GetValue(Affinity)),
+                ("description", parsed.GetValue(description))));
+            return command;
+        }
+
+        private static Command Edit()
+        {
+            var mask = new Argument<string>("mask") { Description = "Mask name or ID." };
+            var name = new Option<string?>("--name") { Description = "New name." };
+            var description = new Option<string?>("--description") { Description = "New description." };
+            var enabled = new Option<bool?>("--enabled") { Description = "true or false." };
+            var command = new Command("edit", "Change a core mask.") { mask, name, description, Cores, Affinity, enabled, CliOutput.DryRunOption };
+            command.SetAction((parsed, ct) => CliOutput.RunWriteAsync(
+                parsed,
+                "mask.edit",
+                ct,
+                ("mask", parsed.GetValue(mask)),
+                ("name", parsed.GetValue(name)),
+                ("description", parsed.GetValue(description)),
+                ("cores", parsed.GetValue(Cores)),
+                ("affinity", parsed.GetValue(Affinity)),
+                ("enabled", parsed.GetValue(enabled))));
+            return command;
+        }
+
+        private static Command Duplicate()
+        {
+            var mask = new Argument<string>("mask") { Description = "Mask name or ID." };
+            var name = new Option<string?>("--name") { Description = "Name of the copy (default: '<name> (Copy)')." };
+            var command = new Command("duplicate", "Copy a core mask.") { mask, name, CliOutput.DryRunOption };
+            command.SetAction((parsed, ct) => CliOutput.RunWriteAsync(parsed, "mask.duplicate", ct, ("mask", parsed.GetValue(mask)), ("name", parsed.GetValue(name))));
+            return command;
+        }
+
+        private static Command Delete()
+        {
+            var mask = new Argument<string>("mask") { Description = "Mask name or ID." };
+            var command = new Command("delete", "Delete a core mask (profiles that use it move to 'All Cores').") { mask, CliOutput.YesOption, CliOutput.DryRunOption };
+            command.SetAction((parsed, ct) => CliOutput.RunDestructiveAsync(parsed, "mask.delete", ct, $"Delete mask '{parsed.GetValue(mask)}'?", ("mask", parsed.GetValue(mask))));
+            return command;
         }
     }
 }

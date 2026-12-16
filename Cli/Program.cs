@@ -28,9 +28,13 @@ namespace ThreadPilot.Cli
             root.Subcommands.Add(PowerPlanCommands.Monitor());
             root.Subcommands.Add(TweakCommands.Tweak());
             root.Subcommands.Add(TweakCommands.GameBoost());
+            root.Subcommands.Add(LiveCommands.Top());
             root.Subcommands.Add(DiagnosticsCommands.Perf());
             root.Subcommands.Add(DiagnosticsCommands.Log());
             root.Subcommands.Add(DiagnosticsCommands.Settings());
+            root.Subcommands.Add(DiagnosticsCommands.Update());
+            root.Subcommands.Add(DashboardCommand.Create());
+            root.Subcommands.Add(ShellCommand.Create(root));
 
             var parsed = root.Parse(args);
             return parsed.Errors.Count > 0 ? ReportUsage(parsed) : parsed.Invoke();

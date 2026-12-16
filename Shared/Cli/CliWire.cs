@@ -202,16 +202,43 @@ namespace ThreadPilot.Cli.Protocol
 
         public async Task<CliResponse> SendAsync(string command, System.Text.Json.JsonElement args, CancellationToken cancellationToken)
         {
+            await this.WriteRequestAsync(command, args, cancellationToken).ConfigureAwait(false);
+            return await this.ReadResponseAsync(cancellationToken).ConfigureAwait(false)
+                ?? throw new IOException("ThreadPilot closed the connection.");
+        }
+
+        /// <summary>
+        /// Sends a request for a live view and returns its events as they arrive, until the app ends the stream or the token is
+        /// cancelled. An error response comes as a last item with Ok false. Disposing the client is the unsubscribe.
+        /// </summary>
+        public async IAsyncEnumerable<CliResponse> StreamAsync(string command, System.Text.Json.JsonElement args, [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken)
+        {
+            await this.WriteRequestAsync(command, args, cancellationToken).ConfigureAwait(false);
+            while (await this.ReadResponseAsync(cancellationToken).ConfigureAwait(false) is { } response)
+            {
+                yield return response;
+                if (!response.Ok)
+                {
+                    yield break;
+                }
+            }
+        }
+
+        private async Task WriteRequestAsync(string command, System.Text.Json.JsonElement args, CancellationToken cancellationToken)
+        {
             var request = new CliRequest(CliProtocol.Version, Interlocked.Increment(ref this.nextId), command, args);
             var bytes = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(request, CliJson.Info<CliRequest>());
             await this.pipe.WriteAsync(bytes, cancellationToken).ConfigureAwait(false);
             this.pipe.WriteByte((byte)'\n');
             await this.pipe.FlushAsync(cancellationToken).ConfigureAwait(false);
+        }
 
-            var line = await this.reader.ReadLineAsync(cancellationToken).ConfigureAwait(false)
-                ?? throw new IOException("ThreadPilot closed the connection.");
-            return System.Text.Json.JsonSerializer.Deserialize(line, CliJsonContext.Default.CliResponse)
-                ?? throw new InvalidDataException("Empty response.");
+        private async Task<CliResponse?> ReadResponseAsync(CancellationToken cancellationToken)
+        {
+            var line = await this.reader.ReadLineAsync(cancellationToken).ConfigureAwait(false);
+            return line is null
+                ? null
+                : System.Text.Json.JsonSerializer.Deserialize(line, CliJsonContext.Default.CliResponse) ?? throw new InvalidDataException("Empty response.");
         }
 
         public void Dispose() => this.pipe.Dispose();

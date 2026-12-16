@@ -84,7 +84,7 @@ namespace ThreadPilot.Services.Cli
             });
         }
 
-        private static PersistentProcessRule FindRule(IReadOnlyList<PersistentProcessRule> all, string key) =>
+        internal static PersistentProcessRule FindRule(IReadOnlyList<PersistentProcessRule> all, string key) =>
             all.FirstOrDefault(r => r.Id == key)
                 ?? all.FirstOrDefault(r => string.Equals(r.Name, key, StringComparison.OrdinalIgnoreCase))
                 ?? throw new CliCommandException(CliErrorCodes.NotFound, $"No rule named '{key}'. See 'tp rule list'.");
