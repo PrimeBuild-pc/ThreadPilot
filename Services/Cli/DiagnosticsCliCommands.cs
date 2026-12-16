@@ -51,17 +51,7 @@ namespace ThreadPilot.Services.Cli
                 // CPU counters give a rate between two reads: a cheap first read, then the real one a second later.
                 await performance.GetSystemMetricsAsync(lightweight: true).ConfigureAwait(false);
                 await Task.Delay(CounterSampleDelay, ct).ConfigureAwait(false);
-                var m = await performance.GetSystemMetricsAsync().ConfigureAwait(false);
-                return new PerfSnapshotDto(
-                    m.Timestamp,
-                    Math.Round(m.TotalCpuUsage, 1),
-                    Mb(m.TotalMemoryUsage),
-                    Mb(m.TotalMemory),
-                    Math.Round(m.MemoryUsagePercentage, 1),
-                    m.ActiveProcessCount,
-                    Top(m.TopCpuProcess),
-                    Top(m.TopMemoryProcess),
-                    m.CpuCoreUsages.Select(c => new CoreUsageDto(c.CoreId, c.CoreType, Math.Round(c.Usage, 1))).ToList());
+                return Snapshot(await performance.GetSystemMetricsAsync().ConfigureAwait(false));
             });
 
             dispatcher.Register("perf.history", CliAccess.Read, async (args, _) =>
@@ -77,12 +67,7 @@ namespace ThreadPilot.Services.Cli
             {
                 var count = CliArgs.Int(args, "count", 1, MaxLogEntries) ?? 100;
                 var sinceMinutes = ParseMinutes(CliArgs.String(args, "since"));
-                var levelText = CliArgs.String(args, "level");
-                var minimum = LogLevel.Trace;
-                if (levelText != null && (!Enum.TryParse(levelText, ignoreCase: true, out minimum) || int.TryParse(levelText, out _)))
-                {
-                    throw new ArgumentException("'level' must be trace, debug, information, warning, error or critical.");
-                }
+                var minimum = ParseLevel(CliArgs.String(args, "level"));
 
                 var now = DateTime.UtcNow; // the log stores UTC times
                 var entries = sinceMinutes is int minutes
@@ -92,7 +77,7 @@ namespace ThreadPilot.Services.Cli
                     .Where(e => e.Level >= minimum)
                     .OrderBy(e => e.Timestamp)
                     .TakeLast(count)
-                    .Select(e => new LogRowDto(DateTime.SpecifyKind(e.Timestamp, DateTimeKind.Utc), e.Level.ToString(), e.Category, e.Message, e.Exception))
+                    .Select(LogRow)
                     .ToList();
             });
 
@@ -171,6 +156,33 @@ namespace ThreadPilot.Services.Cli
             return int.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out var number) && number > 0 && number <= 365 * 24 * 60 / factor
                 ? number * factor
                 : throw new ArgumentException($"'{name}' takes a number followed by m, h or d (e.g. 30m, 2h, 1d).");
+        }
+
+        internal static PerfSnapshotDto Snapshot(SystemPerformanceMetrics m) => new(
+            m.Timestamp,
+            Math.Round(m.TotalCpuUsage, 1),
+            Mb(m.TotalMemoryUsage),
+            Mb(m.TotalMemory),
+            Math.Round(m.MemoryUsagePercentage, 1),
+            m.ActiveProcessCount,
+            Top(m.TopCpuProcess),
+            Top(m.TopMemoryProcess),
+            m.CpuCoreUsages.Select(c => new CoreUsageDto(c.CoreId, c.CoreType, Math.Round(c.Usage, 1))).ToList());
+
+        /// <summary>One log line per DTO, in the shape of log show.</summary>
+        internal static LogRowDto LogRow(LogEntry e) =>
+            new(DateTime.SpecifyKind(e.Timestamp, DateTimeKind.Utc), e.Level.ToString(), e.Category, e.Message, e.Exception);
+
+        /// <summary>Parses the optional 'level' argument of log show / log tail.</summary>
+        internal static LogLevel ParseLevel(string? levelText)
+        {
+            var minimum = LogLevel.Trace;
+            if (levelText != null && (!Enum.TryParse(levelText, ignoreCase: true, out minimum) || int.TryParse(levelText, out _)))
+            {
+                throw new ArgumentException("'level' must be trace, debug, information, warning, error or critical.");
+            }
+
+            return minimum;
         }
 
         private static TopProcessDto? Top(ProcessPerformanceInfo? p) =>
