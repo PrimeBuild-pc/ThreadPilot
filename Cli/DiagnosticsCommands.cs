@@ -16,6 +16,7 @@ namespace ThreadPilot.Cli
             var history = new Command("history", "Show the performance samples ThreadPilot recorded.") { minutes };
             history.SetAction((parsed, ct) => CliOutput.RunAsync(parsed, "perf.history", CliOutput.Args(("minutes", parsed.GetValue(minutes))), ct));
             group.Subcommands.Add(history);
+            group.Subcommands.Add(LiveCommands.PerfLive());
             var clear = new Command("clear-history", "Delete the performance samples ThreadPilot recorded.") { CliOutput.YesOption, CliOutput.DryRunOption };
             clear.SetAction((parsed, ct) => CliOutput.RunDestructiveAsync(parsed, "perf.clear-history", ct, "Delete the recorded performance history?"));
             group.Subcommands.Add(clear);
@@ -36,10 +37,24 @@ namespace ThreadPilot.Cli
                 ct,
                 RenderLog));
             group.Subcommands.Add(show);
+            group.Subcommands.Add(Tail());
             group.Subcommands.Add(CliOutput.ReadCommand("path", "Show the log folder and the current log file.", "log.path"));
             group.Subcommands.Add(Clear());
             group.Subcommands.Add(Export());
             return group;
+        }
+
+        private static Command Tail()
+        {
+            var follow = new Option<bool>("--follow", "-f") { Description = "Keep running and print new entries as they are logged (Ctrl+C to stop)." };
+            var count = new Option<int?>("--count") { Description = "Without --follow: how many entries (default 20)." };
+            var level = new Option<string?>("--level") { Description = "Minimum level: debug, information, warning, error." };
+            var interval = LiveCommands.IntervalOption();
+            var command = new Command("tail", "Show the last log entries; with --follow, new ones as they arrive.") { follow, count, level, interval };
+            command.SetAction((parsed, ct) => parsed.GetValue(follow)
+                ? LiveCommands.Follow(parsed, "log.tail", CliOutput.Args(("level", parsed.GetValue(level)), ("intervalMs", parsed.GetValue(interval))), RenderLogEntry, ct)
+                : CliOutput.RunAsync(parsed, "log.show", CliOutput.Args(("count", parsed.GetValue(count) ?? 20), ("level", parsed.GetValue(level))), ct, RenderLog));
+            return command;
         }
 
         private static Command Clear()
@@ -225,14 +240,19 @@ namespace ThreadPilot.Cli
         {
             foreach (var e in entries.EnumerateArray())
             {
-                var time = e.GetProperty("time").GetDateTime().ToLocalTime();
-                var level = e.GetProperty("level").GetString();
-                var color = level switch { "Critical" or "Error" => "red", "Warning" => "yellow", "Debug" or "Trace" => "grey", _ => "default" };
-                AnsiConsole.MarkupLine($"[grey]{time:yyyy-MM-dd HH:mm:ss}[/] [{color}]{Markup.Escape(level ?? string.Empty),-11}[/] [grey]{Markup.Escape(e.GetProperty("category").GetString() ?? string.Empty)}[/] {Markup.Escape(e.GetProperty("message").GetString() ?? string.Empty)}");
-                if (e.TryGetProperty("exception", out var ex) && ex.ValueKind == JsonValueKind.String)
-                {
-                    AnsiConsole.MarkupLine($"    [red]{Markup.Escape(ex.GetString()!)}[/]");
-                }
+                RenderLogEntry(e);
+            }
+        }
+
+        private static void RenderLogEntry(JsonElement e)
+        {
+            var time = e.GetProperty("time").GetDateTime().ToLocalTime();
+            var level = e.GetProperty("level").GetString();
+            var color = level switch { "Critical" or "Error" => "red", "Warning" => "yellow", "Debug" or "Trace" => "grey", _ => "default" };
+            AnsiConsole.MarkupLine($"[grey]{time:yyyy-MM-dd HH:mm:ss}[/] [{color}]{Markup.Escape(level ?? string.Empty),-11}[/] [grey]{Markup.Escape(e.GetProperty("category").GetString() ?? string.Empty)}[/] {Markup.Escape(e.GetProperty("message").GetString() ?? string.Empty)}");
+            if (e.TryGetProperty("exception", out var ex) && ex.ValueKind == JsonValueKind.String)
+            {
+                AnsiConsole.MarkupLine($"    [red]{Markup.Escape(ex.GetString()!)}[/]");
             }
         }
     }
