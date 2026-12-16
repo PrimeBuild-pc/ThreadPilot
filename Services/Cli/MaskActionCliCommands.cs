@@ -94,10 +94,24 @@ namespace ThreadPilot.Services.Cli
 
                 if (cores is not null)
                 {
-                    mask.BoolMask.Clear();
-                    foreach (var on in cores)
+                    // Only the bits that differ, in place: the Masks tab auto-saves on every collection change, as one click does.
+                    if (mask.BoolMask.Count == cores.Length)
                     {
-                        mask.BoolMask.Add(on);
+                        for (var i = 0; i < cores.Length; i++)
+                        {
+                            if (mask.BoolMask[i] != cores[i])
+                            {
+                                mask.BoolMask[i] = cores[i];
+                            }
+                        }
+                    }
+                    else
+                    {
+                        mask.BoolMask.Clear();
+                        foreach (var on in cores)
+                        {
+                            mask.BoolMask.Add(on);
+                        }
                     }
 
                     // The stored CpuSelection no longer matches: let the save rebuild it from the new bits.
