@@ -33,6 +33,12 @@ internal static class WindowsTweakHistory
         Store(history, id, entry);
     }
 
+    internal static uint? ReadPowerSettingOriginal(Guid scheme, Guid subgroup, Guid setting)
+    {
+        using var history = Registry.LocalMachine.OpenSubKey($@"SOFTWARE\ThreadPilot\PowerSettings\{RegistryTweakHistory.CurrentUserSid}");
+        return history == null ? null : Read<PowerSettingChange>(history, $"{scheme:D}/{subgroup:D}/{setting:D}")?.Original;
+    }
+
     internal static void ConfirmPowerSetting(Guid scheme, Guid subgroup, Guid setting, uint written)
     {
         using var history = Open("PowerSettings");
