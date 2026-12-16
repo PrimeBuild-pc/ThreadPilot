@@ -243,6 +243,18 @@
                 </Border>
 
                 <!-- CPU assignment -->
+                <Border Style="{StaticResource SettingRowStyle}">
+                    <DockPanel>
+                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                         IsChecked="{Binding Settings.EnableCommandLineControl}"
+                                         AutomationProperties.Name="{DynamicResource SettingsView_CommandLineControl}"/>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource SettingsView_CommandLineControl}" TextWrapping="Wrap"/>
+                            <TextBlock Text="{DynamicResource SettingsView_CommandLineControlDescription}" Style="{StaticResource DescriptionStyle}"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
                 <TextBlock Text="{DynamicResource SettingsView_CpuAssignment}" Style="{StaticResource SectionHeaderStyle}"/>
                 <Border Style="{StaticResource SettingRowStyle}">
                     <DockPanel>

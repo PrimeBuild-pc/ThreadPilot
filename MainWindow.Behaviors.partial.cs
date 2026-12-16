@@ -728,14 +728,22 @@
             Services.Cli.DiagnosticsCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IPerformanceMonitoringService>(), this.serviceProvider.GetRequiredService<IEnhancedLoggingService>(), this.serviceProvider.GetRequiredService<IApplicationSettingsService>(), this.serviceProvider.GetRequiredService<IActivityAuditService>());
             Services.Cli.LiveCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IPerformanceMonitoringService>(), this.serviceProvider.GetRequiredService<IEnhancedLoggingService>());
 
-            if (!Services.Cli.ControlPipeServer.EnabledInThisBuild)
+            this.ApplyCommandLineControl(this.settingsService.Settings.EnableCommandLineControl);
+        }
+
+        // Settings > Command line control: the pipe opens and closes with the switch, no restart needed.
+        private void ApplyCommandLineControl(bool enabled)
+        {
+            var server = this.serviceProvider.GetRequiredService<Services.Cli.ControlPipeServer>();
+            if (!enabled)
             {
+                server.Stop();
                 return;
             }
 
             try
             {
-                this.serviceProvider.GetRequiredService<Services.Cli.ControlPipeServer>().Start();
+                server.Start();
             }
             catch (Exception ex)
             {
@@ -1446,6 +1454,10 @@
         {
             // Update tray service with new settings
             this.systemTrayService.UpdateSettings(e.NewSettings);
+            if (e.OldSettings.EnableCommandLineControl != e.NewSettings.EnableCommandLineControl)
+            {
+                this.ApplyCommandLineControl(e.NewSettings.EnableCommandLineControl);
+            }
 
             var useDarkTheme = e.NewSettings.HasUserThemePreference
                 ? e.NewSettings.UseDarkTheme

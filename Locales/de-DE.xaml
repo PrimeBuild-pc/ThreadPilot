@@ -458,6 +458,8 @@
     <sys:String x:Key="SettingsView_RuleAutoApply">Gespeicherte Regel automatisch anwenden</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">Wenden Sie gespeicherte Regeln an, wenn Matching-Prozesse beginnen</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">Wendet aktivierte gespeicherte Regeln an, während ThreadPilot ausgeführt wird. Dadurch wird kein Windows-Dienst installiert und es wird keine Registrierungs-/IFEO-Persistenz verwendet.</sys:String>
+    <sys:String x:Key="SettingsView_CommandLineControl">Steuerung über die Befehlszeile (tp)</sys:String>
+    <sys:String x:Key="SettingsView_CommandLineControlDescription">Erlaubt dem Befehl tp, ThreadPilot aus jedem Terminal zu lesen. Änderungen über tp erfordern ein Administrator-Terminal und werden im Aktivitätsprotokoll erfasst.</sys:String>
     <sys:String x:Key="SettingsView_EnableWmi">Aktivieren Sie WMI-Prozessereignisse</sys:String>
     <sys:String x:Key="SettingsView_WmiDescription">Verwenden Sie Windows Management Instrumentation für Prozessstart-/-stoppereignisse</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">Aktivieren Sie die Fallback-Abfrage</sys:String>

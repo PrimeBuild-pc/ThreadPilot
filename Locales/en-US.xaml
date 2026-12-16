@@ -458,6 +458,8 @@
     <sys:String x:Key="SettingsView_RuleAutoApply">Saved rule auto-apply</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">Apply saved rules when matching processes start</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">Applies enabled saved rules while ThreadPilot is running. This does not install a Windows Service and does not use registry/IFEO persistence.</sys:String>
+    <sys:String x:Key="SettingsView_CommandLineControl">Command line control (tp)</sys:String>
+    <sys:String x:Key="SettingsView_CommandLineControlDescription">Lets the tp command read ThreadPilot from any terminal. Changes from tp need an administrator terminal and are recorded in the activity log.</sys:String>
     <sys:String x:Key="SettingsView_EnableWmi">Enable WMI process events</sys:String>
     <sys:String x:Key="SettingsView_WmiDescription">Use Windows Management Instrumentation for process start/stop events</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">Enable fallback polling</sys:String>

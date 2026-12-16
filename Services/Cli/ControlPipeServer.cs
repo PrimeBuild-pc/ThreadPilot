@@ -17,9 +17,6 @@ namespace ThreadPilot.Services.Cli
     /// </summary>
     public sealed class ControlPipeServer : IDisposable
     {
-        /// <summary>Gets a value indicating whether the pipe starts. Dormant delivery: off until the 1.10.0 release turns the CLI on.</summary>
-        public static bool EnabledInThisBuild => false;
-
         private const int MaxConnections = 4;
         private static readonly TimeSpan IdleTimeout = TimeSpan.FromSeconds(30);
 
@@ -27,8 +24,20 @@ namespace ThreadPilot.Services.Cli
         private readonly ILogger<ControlPipeServer> logger;
         private readonly string pipeName;
         private readonly Func<NamedPipeServerStream, bool> isClientElevated;
-        private readonly CancellationTokenSource stopping = new();
+        private readonly object gate = new();
+        private CancellationTokenSource? stopping;
         private Task? acceptLoop;
+
+        public bool IsRunning
+        {
+            get
+            {
+                lock (this.gate)
+                {
+                    return this.stopping != null;
+                }
+            }
+        }
 
         public ControlPipeServer(CliCommandDispatcher dispatcher, ILogger<ControlPipeServer> logger)
             : this(dispatcher, logger, CliProtocol.PipeName, pipe => CliPeer.ClientIntegrity(pipe) >= CliProtocol.HighIntegrity)
@@ -47,24 +56,50 @@ namespace ThreadPilot.Services.Cli
         /// <exception cref="IOException">Another process already owns the pipe name.</exception>
         public void Start()
         {
-            var first = this.CreateInstance(PipeOptions.FirstPipeInstance);
-            this.acceptLoop = Task.Run(() => this.AcceptLoopAsync(first, this.stopping.Token));
+            lock (this.gate)
+            {
+                if (this.stopping != null)
+                {
+                    return;
+                }
+
+                var first = this.CreateInstance(PipeOptions.FirstPipeInstance);
+                var stopping = new CancellationTokenSource();
+                this.acceptLoop = Task.Run(() => this.AcceptLoopAsync(first, stopping.Token));
+                this.stopping = stopping;
+            }
         }
 
-        public void Dispose()
+        /// <summary>Closes the pipe and every open connection (Settings switch turned off); Start opens it again.</summary>
+        public void Stop()
         {
-            this.stopping.Cancel();
+            CancellationTokenSource? stopping;
+            Task? loop;
+            lock (this.gate)
+            {
+                (stopping, loop) = (this.stopping, this.acceptLoop);
+                (this.stopping, this.acceptLoop) = (null, null);
+            }
+
+            if (stopping == null)
+            {
+                return;
+            }
+
+            stopping.Cancel();
             try
             {
-                this.acceptLoop?.Wait(TimeSpan.FromSeconds(2));
+                loop?.Wait(TimeSpan.FromSeconds(2));
             }
             catch (AggregateException)
             {
                 // Cancelled accept: nothing left to clean up.
             }
 
-            this.stopping.Dispose();
+            stopping.Dispose();
         }
+
+        public void Dispose() => this.Stop();
 
         private static PipeSecurity CreateSecurity()
         {

@@ -25,6 +25,7 @@ namespace ThreadPilot.Services.Cli
             "autostartWithWindows", // also registers or removes the startup task: use the Settings tab
             "defaultPowerPlanId", "defaultPowerPlanName", // live in the associations: tp powerplan default
             "enableAutomationMonitoring", // tp monitor start | stop
+            "enableCommandLineControl", // turning it off would cut tp off mid-answer: use the Settings tab
             "hasMigratedCpuAssignmentModeDefault", "hasMigratedPersistentRuleCpuAssignmentModes",
         };
 
