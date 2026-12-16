@@ -1,6 +1,7 @@
 namespace ThreadPilot.Services.Cli
 {
     using System;
+    using System.IO;
     using System.Linq;
     using System.Threading.Tasks;
     using ThreadPilot.Cli.Protocol;
@@ -68,8 +69,89 @@ namespace ThreadPilot.Services.Cli
                 return new[] { new CliChange("ThreadPilot", "default power plan", before, plan.Name, ok ? CliChange.Applied : CliChange.Failed) };
             });
 
+            // The elevated app never opens a path the client names: tp sends the .pow bytes, the app writes them where only admins can.
+            dispatcher.RegisterWrite("powerplan.import", async (args, dryRun, _) =>
+            {
+                var name = Path.GetFileName(CliArgs.Required(args, "name"));
+                var bytes = DecodePlanFile(CliArgs.Required(args, "content"), name);
+                if (dryRun)
+                {
+                    return new[] { CliChange.Planned(name, "power plan", null, "imported") };
+                }
+
+                var before = (await powerPlans.GetPowerPlansAsync().ConfigureAwait(false)).Select(p => p.Guid).ToHashSet(StringComparer.OrdinalIgnoreCase);
+                var directory = AdminOnlyDirectory.Create(Path.Combine(ImportRoot, $"ThreadPilot-powerplan-{Guid.NewGuid():N}"));
+                try
+                {
+                    var file = Path.Combine(directory, "plan.pow");
+                    await File.WriteAllBytesAsync(file, bytes).ConfigureAwait(false);
+                    var ok = await powerPlans.ImportCustomPowerPlan(file).ConfigureAwait(false);
+                    var added = ok
+                        ? (await powerPlans.GetPowerPlansAsync().ConfigureAwait(false)).Where(p => !before.Contains(p.Guid)).Select(p => p.Name).ToList()
+                        : [];
+                    return new[] { new CliChange(name, "power plan", null, added.Count > 0 ? string.Join(", ", added) : (ok ? "imported" : null), ok ? CliChange.Applied : CliChange.Failed, ok ? null : "Windows could not import this power plan file.") };
+                }
+                finally
+                {
+                    TryDelete(directory);
+                }
+            });
+
+            dispatcher.RegisterWrite("powerplan.delete", async (args, dryRun, _) =>
+            {
+                var plan = await FindAsync(powerPlans, CliArgs.Required(args, "plan")).ConfigureAwait(false);
+                var active = await powerPlans.GetActivePowerPlan().ConfigureAwait(false);
+                if (plan.IsActive || string.Equals(plan.Guid, active?.Guid, StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new ArgumentException("Switch to another power plan before deleting the active plan ('tp powerplan set').");
+                }
+
+                if (dryRun)
+                {
+                    return new[] { CliChange.Planned(plan.Name, "power plan", "installed", "deleted") };
+                }
+
+                var ok = await powerPlans.DeletePowerPlanAsync(plan.Guid).ConfigureAwait(false);
+                return new[] { new CliChange(plan.Name, "power plan", "installed", ok ? "deleted" : null, ok ? CliChange.Applied : CliChange.Failed, ok ? null : "Windows may not allow this plan to be removed.") };
+            });
+
             dispatcher.RegisterWrite("monitor.start", (_, dryRun, _) => SetMonitoringAsync(monitor, true, dryRun));
             dispatcher.RegisterWrite("monitor.stop", (_, dryRun, _) => SetMonitoringAsync(monitor, false, dryRun));
+        }
+
+        /// <summary>Largest .pow file accepted (a real plan is a few KB).</summary>
+        internal const int MaxPlanFileBytes = 1024 * 1024;
+
+        /// <summary>Gets or sets where the import writes its temporary copy; tests point it at a plain temp folder.</summary>
+        internal static string ImportRoot { get; set; } = AdminOnlyDirectory.DefaultRoot;
+
+        /// <summary>The bytes of a .pow file sent as base64; a plan is a registry hive, so it starts with "regf".</summary>
+        internal static byte[] DecodePlanFile(string base64, string name)
+        {
+            if (!string.Equals(Path.GetExtension(name), ".pow", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException("Only .pow files are supported.");
+            }
+
+            var bytes = Convert.FromBase64String(base64);
+            if (bytes.Length == 0 || bytes.Length > MaxPlanFileBytes)
+            {
+                throw new ArgumentException($"A power plan file must be between 1 byte and {MaxPlanFileBytes / 1024} KB.");
+            }
+
+            return bytes.AsSpan().StartsWith("regf"u8) ? bytes : throw new ArgumentException($"'{name}' is not a Windows power plan file.");
+        }
+
+        private static void TryDelete(string directory)
+        {
+            try
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // Left in the admin-only temp folder; uninstall cleanup removes ThreadPilot-* leftovers.
+            }
         }
 
         /// <summary>A plan by GUID or by name, any case.</summary>

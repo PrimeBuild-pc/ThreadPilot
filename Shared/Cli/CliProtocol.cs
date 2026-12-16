@@ -13,8 +13,11 @@ namespace ThreadPilot.Cli.Protocol
         /// <summary>Bump on any breaking change to commands or DTOs; app and tp must match.</summary>
         public const int Version = 1;
 
-        /// <summary>Largest request the app accepts. Requests are small; anything bigger is a bug or an attack.</summary>
-        public const int MaxRequestBytes = 64 * 1024;
+        /// <summary>
+        /// Largest request the app accepts. Requests are small, except 'powerplan import' that carries the .pow file
+        /// (at most 1 MB, so 1.4 MB as base64); anything bigger is a bug or an attack.
+        /// </summary>
+        public const int MaxRequestBytes = 2 * 1024 * 1024;
 
         /// <summary>Largest response tp accepts (process lists, logs).</summary>
         public const int MaxResponseBytes = 16 * 1024 * 1024;

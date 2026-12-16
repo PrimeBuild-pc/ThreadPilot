@@ -141,6 +141,69 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task PowerPlanImport_WritesTheBytesToATempFileTheServiceReads_ThenDeletesIt_AndRefusesBadFiles()
+        {
+            var plans = new Mock<IPowerPlanService>();
+            var installed = new ObservableCollection<PowerPlanModel> { new() { Guid = "11111111-1111-1111-1111-111111111111", Name = "Balanced", IsActive = true } };
+            plans.Setup(p => p.GetPowerPlansAsync()).ReturnsAsync(() => installed);
+            string? importedFrom = null;
+            byte[]? importedBytes = null;
+            plans.Setup(p => p.ImportCustomPowerPlan(It.IsAny<string>())).Callback<string>(file =>
+            {
+                importedFrom = file;
+                importedBytes = File.ReadAllBytes(file);
+                installed.Add(new PowerPlanModel { Guid = "22222222-2222-2222-2222-222222222222", Name = "Gaming" });
+            }).ReturnsAsync(true);
+            var root = Path.Combine(Path.GetTempPath(), $"tp-import-{Guid.NewGuid():N}");
+            Directory.CreateDirectory(root);
+            PowerPlanCliCommands.ImportRoot = root;
+            try
+            {
+                var dispatcher = NewDispatcher();
+                PowerPlanCliCommands.Register(dispatcher, plans.Object, new Mock<IProcessPowerPlanAssociationService>().Object, new Mock<IProcessMonitorManagerService>().Object);
+                var content = Convert.ToBase64String("regf-plan"u8.ToArray());
+
+                await OkAsync(dispatcher, "powerplan.import", $$"""{"name":"C:\\x\\gaming.pow","content":"{{content}}","dryRun":true}""");
+                plans.Verify(p => p.ImportCustomPowerPlan(It.IsAny<string>()), Times.Never);
+
+                var change = (await OkAsync(dispatcher, "powerplan.import", $$"""{"name":"gaming.pow","content":"{{content}}"}"""))[0];
+                Assert.Equal((CliChange.Applied, "Gaming"), (Str(change, "status"), Str(change, "after")));
+                Assert.Equal("regf-plan"u8.ToArray(), importedBytes);
+                Assert.StartsWith(root, importedFrom);
+                Assert.Empty(Directory.GetFileSystemEntries(root));
+
+                Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "powerplan.import", """{"name":"a.pow","content":"!!"}""")).Error!.Code);
+                Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "powerplan.import", $$"""{"name":"a.pow","content":"{{Convert.ToBase64String("nope"u8.ToArray())}}"}""")).Error!.Code);
+                Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "powerplan.import", $$"""{"name":"a.exe","content":"{{content}}"}""")).Error!.Code);
+                Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "powerplan.import", """{"name":"a.pow","content":""}""")).Error!.Code);
+            }
+            finally
+            {
+                PowerPlanCliCommands.ImportRoot = AdminOnlyDirectory.DefaultRoot;
+                Directory.Delete(root, true);
+            }
+        }
+
+        [Fact]
+        public async Task PowerPlanDelete_RefusesTheActivePlan_DryRunKeepsIt()
+        {
+            var plans = new Mock<IPowerPlanService>();
+            var balanced = new PowerPlanModel { Guid = "11111111-1111-1111-1111-111111111111", Name = "Balanced", IsActive = true };
+            var gaming = new PowerPlanModel { Guid = "22222222-2222-2222-2222-222222222222", Name = "Gaming" };
+            plans.Setup(p => p.GetPowerPlansAsync()).ReturnsAsync(new ObservableCollection<PowerPlanModel> { balanced, gaming });
+            plans.Setup(p => p.GetActivePowerPlan()).ReturnsAsync(balanced);
+            plans.Setup(p => p.DeletePowerPlanAsync(gaming.Guid)).ReturnsAsync(true);
+            var dispatcher = NewDispatcher();
+            PowerPlanCliCommands.Register(dispatcher, plans.Object, new Mock<IProcessPowerPlanAssociationService>().Object, new Mock<IProcessMonitorManagerService>().Object);
+
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "powerplan.delete", """{"plan":"balanced"}""")).Error!.Code);
+            await OkAsync(dispatcher, "powerplan.delete", """{"plan":"gaming","dryRun":true}""");
+            plans.Verify(p => p.DeletePowerPlanAsync(It.IsAny<string>()), Times.Never);
+            Assert.Equal(CliChange.Applied, Str((await OkAsync(dispatcher, "powerplan.delete", """{"plan":"Gaming"}"""))[0], "status"));
+            Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(dispatcher, "powerplan.delete", """{"plan":"nope"}""")).Error!.Code);
+        }
+
+        [Fact]
         public async Task TweakSet_WritesAndReReads_GuidedTweaksOnlyOpenSettings_GameBoostEditsSettings()
         {
             var tweaks = new Mock<ISystemTweaksService>();
