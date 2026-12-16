@@ -11,7 +11,7 @@ namespace ThreadPilot.Services.Cli
 
     public sealed record CoreUsageDto(int Id, string Type, double Usage);
 
-    public sealed record TopProcessDto(int Pid, string Name, double Cpu, double MemoryMb);
+    public sealed record TopProcessDto(int Pid, string Name, double? Cpu, double MemoryMb);
 
     public sealed record PerfSnapshotDto(
         DateTime Time,
@@ -137,7 +137,7 @@ namespace ThreadPilot.Services.Cli
         }
 
         private static TopProcessDto? Top(ProcessPerformanceInfo? p) =>
-            p is null ? null : new TopProcessDto(p.ProcessId, p.ProcessName, Math.Round(p.CpuUsage, 1), Mb(p.MemoryUsage));
+            p is null ? null : new TopProcessDto(p.ProcessId, p.ProcessName, ProcessCliCommands.RoundCpu(p.CpuUsage), Mb(p.MemoryUsage));
 
         private static double Mb(long bytes) => Math.Round(bytes / (1024.0 * 1024.0), 1);
     }

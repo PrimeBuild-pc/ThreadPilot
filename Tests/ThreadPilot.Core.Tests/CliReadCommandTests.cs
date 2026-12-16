@@ -40,11 +40,13 @@ namespace ThreadPilot.Core.Tests
         [Fact]
         public async Task ProcessList_DefaultsToTopCpuAndRejectsUnknownSort()
         {
-            var processes = ProcessService(Process(1, "a", cpu: 1, mem: 1), Process(2, "b", cpu: 9, mem: 1));
+            var processes = ProcessService(Process(3, "c", cpu: null, mem: 1), Process(1, "a", cpu: 1, mem: 1), Process(2, "b", cpu: 9, mem: 1));
             var dispatcher = Dispatcher(d => ProcessCliCommands.Register(d, processes.Object));
 
             var data = await OkAsync(dispatcher, "process.list", "{}");
             Assert.Equal(2, data[0].GetProperty("pid").GetInt32());
+            Assert.Equal(3, data[2].GetProperty("pid").GetInt32());
+            Assert.Equal(JsonValueKind.Null, data[2].GetProperty("cpu").ValueKind);
 
             var bad = await DispatchAsync(dispatcher, "process.list", """{"sort":"color"}""");
             Assert.Equal(CliErrorCodes.InvalidArguments, bad.Error!.Code);
@@ -312,7 +314,7 @@ namespace ThreadPilot.Core.Tests
             return mock;
         }
 
-        private static ProcessModel Process(int pid, string name, double cpu, long mem, string path = "") => new()
+        private static ProcessModel Process(int pid, string name, double? cpu, long mem, string path = "") => new()
         {
             ProcessId = pid,
             Name = name,

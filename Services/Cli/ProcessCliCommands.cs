@@ -10,13 +10,13 @@ namespace ThreadPilot.Services.Cli
     using ThreadPilot.Models;
     using ThreadPilot.Platforms.Windows;
 
-    public sealed record ProcessRowDto(int Pid, string Name, double Cpu, double MemoryMb, string Priority, string Affinity, bool Window, bool Foreground);
+    public sealed record ProcessRowDto(int Pid, string Name, double? Cpu, double MemoryMb, string Priority, string Affinity, bool Window, bool Foreground);
 
     public sealed record ProcessDetailDto(
         int Pid,
         string Name,
         string Path,
-        double Cpu,
+        double? Cpu,
         double MemoryMb,
         string Priority,
         string Affinity,
@@ -47,7 +47,7 @@ namespace ThreadPilot.Services.Cli
                 var top = CliArgs.Bool(args, "all") ? int.MaxValue : CliArgs.Int(args, "top", 1, 100_000) ?? DefaultTop;
                 Func<ProcessModel, object> key = sort switch
                 {
-                    "cpu" => p => -p.CpuUsage,
+                    "cpu" => p => -(p.CpuUsage ?? double.NegativeInfinity),
                     "mem" => p => -p.MemoryUsage,
                     "name" => p => p.Name.ToLowerInvariant(),
                     "pid" => p => p.ProcessId,
@@ -61,7 +61,7 @@ namespace ThreadPilot.Services.Cli
                     .Where(p => string.IsNullOrEmpty(filter) || p.Name.Contains(filter, StringComparison.OrdinalIgnoreCase))
                     .OrderBy(key)
                     .Take(top)
-                    .Select(p => new ProcessRowDto(p.ProcessId, p.Name, Math.Round(p.CpuUsage, 1), Mb(p.MemoryUsage), p.Priority.ToString(), Hex(p.ProcessorAffinity), p.HasVisibleWindow, p.IsForeground))
+                    .Select(p => new ProcessRowDto(p.ProcessId, p.Name, RoundCpu(p.CpuUsage), Mb(p.MemoryUsage), p.Priority.ToString(), Hex(p.ProcessorAffinity), p.HasVisibleWindow, p.IsForeground))
                     .ToList();
             });
 
@@ -79,7 +79,7 @@ namespace ThreadPilot.Services.Cli
                         p.ProcessId,
                         p.Name,
                         p.ExecutablePath,
-                        Math.Round(p.CpuUsage, 1),
+                        RoundCpu(p.CpuUsage),
                         Mb(p.MemoryUsage),
                         p.Priority.ToString(),
                         Hex(p.ProcessorAffinity),
@@ -122,5 +122,8 @@ namespace ThreadPilot.Services.Cli
         internal static string Hex(long mask) => "0x" + mask.ToString("X", CultureInfo.InvariantCulture);
 
         private static double Mb(long bytes) => Math.Round(bytes / (1024.0 * 1024.0), 1);
+
+        // Null means the sample was unavailable (first read, access denied, exited): it stays null in the JSON, never 0.
+        internal static double? RoundCpu(double? cpu) => cpu.HasValue ? Math.Round(cpu.Value, 1) : null;
     }
 }
