@@ -431,12 +431,12 @@
     <sys:String x:Key="SettingsView_ShowTrayIcon">Mostrar icono de bandeja</sys:String>
     <sys:String x:Key="SettingsView_MinimizeToTray">Minimizar a bandeja</sys:String>
     <sys:String x:Key="SettingsView_CloseToTray">Cerca de la bandeja (en lugar de salir)</sys:String>
-    <sys:String x:Key="SettingsView_StartMinimized">Empezar minimizado</sys:String>
+    <sys:String x:Key="SettingsView_StartMinimized">Al iniciar Windows, empezar minimizado en la bandeja</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Restablecer cambios de procesos al salir</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Restaura las asignaciones de CPU y prioridades modificadas por ThreadPilot al cerrar la aplicación.</sys:String>
 
     <sys:String x:Key="SettingsView_BasicPreferences">Preferencias básicas</sys:String>
-    <sys:String x:Key="SettingsView_StartWithWindows">Comience con Windows</sys:String>
+    <sys:String x:Key="SettingsView_StartWithWindows">Iniciar con Windows</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">Iniciar automáticamente ThreadPilot cuando se inicia Windows</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">Modo de bajo impacto en segundo plano.</sys:String>
     <sys:String x:Key="SettingsView_LowImpactDescription">Reduzca la prioridad del proceso de ThreadPilot mientras está minimizado u oculto en la bandeja.</sys:String>

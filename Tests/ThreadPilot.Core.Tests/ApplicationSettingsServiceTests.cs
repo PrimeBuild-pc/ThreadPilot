@@ -38,14 +38,14 @@ namespace ThreadPilot.Core.Tests
             ApplicationSettingsModel? draftOutsideEdit = null;
             await service.EditSettingsAsync(draft =>
             {
-                draft.StartMinimized = false;
+                draft.StartMinimized = true;
                 draft.KeyboardShortcuts = [new KeyboardShortcut { ActionName = "Test", Key = Key.A }];
                 draftOutsideEdit = draft;
             });
 
-            draftOutsideEdit!.StartMinimized = true;
+            draftOutsideEdit!.StartMinimized = false;
             draftOutsideEdit.KeyboardShortcuts[0].Key = Key.B;
-            Assert.False(service.Settings.StartMinimized);
+            Assert.True(service.Settings.StartMinimized);
             Assert.Equal(Key.A, Assert.Single(service.Settings.KeyboardShortcuts).Key);
         }
 
@@ -57,16 +57,16 @@ namespace ThreadPilot.Core.Tests
             var changes = new List<ApplicationSettingsChangedEventArgs>();
             service.SettingsChanged += (_, args) => changes.Add(args);
 
-            await Assert.ThrowsAsync<IOException>(() => service.EditSettingsAsync(draft => draft.StartMinimized = true));
+            await Assert.ThrowsAsync<IOException>(() => service.EditSettingsAsync(draft => draft.StartMinimized = false));
 
-            Assert.False(service.Settings.StartMinimized);
+            Assert.True(service.Settings.StartMinimized);
             Assert.Empty(changes);
 
             storage.FailWrites = false;
-            await service.EditSettingsAsync(draft => draft.StartMinimized = true);
+            await service.EditSettingsAsync(draft => draft.StartMinimized = false);
 
-            Assert.True(service.Settings.StartMinimized);
-            Assert.True(Assert.Single(changes).NewSettings.StartMinimized);
+            Assert.False(service.Settings.StartMinimized);
+            Assert.False(Assert.Single(changes).NewSettings.StartMinimized);
         }
 
         [Fact]
@@ -89,13 +89,13 @@ namespace ThreadPilot.Core.Tests
             service.SettingsChanged += (_, args) => published.Add(args.NewSettings);
             var targetGameBoost = !service.Settings.GameBoostEnabled;
 
-            var first = service.EditSettingsAsync(draft => draft.StartMinimized = true);
+            var first = service.EditSettingsAsync(draft => draft.StartMinimized = false);
             try
             {
                 await writeStarted.Task.WaitAsync(TimeSpan.FromSeconds(5));
                 var second = service.EditSettingsAsync(draft => draft.GameBoostEnabled = targetGameBoost);
 
-                Assert.False(service.Settings.StartMinimized);
+                Assert.True(service.Settings.StartMinimized);
                 Assert.False(second.IsCompleted);
                 Assert.Empty(published);
                 releaseWrite.TrySetResult();
@@ -111,17 +111,17 @@ namespace ThreadPilot.Core.Tests
                 published,
                 firstSnapshot =>
                 {
-                    Assert.True(firstSnapshot.StartMinimized);
+                    Assert.False(firstSnapshot.StartMinimized);
                     Assert.Equal(!targetGameBoost, firstSnapshot.GameBoostEnabled);
                 },
                 secondSnapshot =>
                 {
-                    Assert.True(secondSnapshot.StartMinimized);
+                    Assert.False(secondSnapshot.StartMinimized);
                     Assert.Equal(targetGameBoost, secondSnapshot.GameBoostEnabled);
                 });
             var reloaded = CreateService(storage);
             await reloaded.LoadSettingsAsync();
-            Assert.True(reloaded.Settings.StartMinimized);
+            Assert.False(reloaded.Settings.StartMinimized);
             Assert.Equal(targetGameBoost, reloaded.Settings.GameBoostEnabled);
         }
 
@@ -140,7 +140,7 @@ namespace ThreadPilot.Core.Tests
             Assert.False(service.Settings.EnableSelfAffinityLimit);
             Assert.False(service.Settings.AutostartWithWindows);
             Assert.False(service.Settings.HasSeenAutostartOffNotice);
-            Assert.False(service.Settings.StartMinimized);
+            Assert.True(service.Settings.StartMinimized);
             Assert.Equal("en-US", service.Settings.Language);
         }
 
@@ -431,7 +431,7 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
-        public async Task LoadSettingsAsync_DefaultsStartMinimizedFalse_ForOlderAutostartSettingsJson()
+        public async Task LoadSettingsAsync_DefaultsStartMinimizedTrue_ForOlderAutostartSettingsJson()
         {
             var storage = new FakeSettingsStorage();
             storage.Files[TestPaths.SettingsFilePath] = """
@@ -444,7 +444,7 @@ namespace ThreadPilot.Core.Tests
             await service.LoadSettingsAsync();
 
             Assert.True(service.Settings.AutostartWithWindows);
-            Assert.False(service.Settings.StartMinimized);
+            Assert.True(service.Settings.StartMinimized);
         }
 
         [Fact]

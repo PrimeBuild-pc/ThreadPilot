@@ -431,12 +431,12 @@
     <sys:String x:Key="SettingsView_ShowTrayIcon">Taskleistensymbol anzeigen</sys:String>
     <sys:String x:Key="SettingsView_MinimizeToTray">Auf das Fach minimieren</sys:String>
     <sys:String x:Key="SettingsView_CloseToTray">In der Nähe des Fachs (anstelle des Ausgangs)</sys:String>
-    <sys:String x:Key="SettingsView_StartMinimized">Minimiert starten</sys:String>
+    <sys:String x:Key="SettingsView_StartMinimized">Beim Windows-Start minimiert im Infobereich starten</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Prozessänderungen beim Beenden zurücksetzen</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Stellt von ThreadPilot geänderte CPU-Zuweisungen und Prioritäten beim Beenden der App wieder her.</sys:String>
 
     <sys:String x:Key="SettingsView_BasicPreferences">Grundeinstellungen</sys:String>
-    <sys:String x:Key="SettingsView_StartWithWindows">Beginnen Sie mit Windows</sys:String>
+    <sys:String x:Key="SettingsView_StartWithWindows">Mit Windows starten</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">ThreadPilot automatisch starten, wenn Windows startet</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">Low-Impact-Modus im Hintergrund</sys:String>
     <sys:String x:Key="SettingsView_LowImpactDescription">Verringern Sie die Prozesspriorität von ThreadPilot, während es minimiert oder im Fach ausgeblendet ist.</sys:String>
