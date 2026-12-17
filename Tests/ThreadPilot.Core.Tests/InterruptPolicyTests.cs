@@ -107,6 +107,7 @@ namespace ThreadPilot.Core.Tests
                     Device("USB", working: false),
                     Device("Net", netConnected: false),
                     Device("Net", netConnected: true, id: @"PCI\ETH"),
+                    Device("Net", policy: InterruptDevice.SpreadMessagesPolicy, netConnected: true, id: @"PCI\SPREAD"),
                     Device("System"),
                 ],
                 0);

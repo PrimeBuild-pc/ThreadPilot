@@ -115,7 +115,8 @@ namespace ThreadPilot.Services
             var rows = new List<InterruptLayoutRow>();
             foreach (var device in devices)
             {
-                if (RoleOf(device) is not { } role)
+                // A spread policy from the INF is kept (CheckAffinity refuses it), so it never enters the layout.
+                if (RoleOf(device) is not { } role || device.Policy == InterruptDevice.SpreadMessagesPolicy)
                 {
                     continue;
                 }

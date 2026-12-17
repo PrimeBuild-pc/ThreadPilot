@@ -112,6 +112,26 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task ApplyLayout_AsksAgainBeforeReplacingAnotherToolsAffinity()
+        {
+            var harness = new Harness();
+            var viewModel = harness.CreateViewModel();
+            var prompts = new List<string>();
+            viewModel.ConfirmPrompt = (message, _) =>
+            {
+                prompts.Add(message);
+                return prompts.Count == 1; // yes to the layout, no to replacing the other tool's value
+            };
+            viewModel.SetLayoutPlan([new(Device("GPU", policy: InterruptDevice.SpecifiedProcessorsPolicy, mask: 1UL << 5), InterruptRole.Gpu, 3, 1UL << 3, AlreadySet: false)]);
+
+            await viewModel.ApplyLayoutAsync();
+
+            Assert.Equal(2, prompts.Count);
+            Assert.Contains("GPU", prompts[1]);
+            harness.Tweaks.Verify(service => service.ApplyAsync(It.IsAny<IReadOnlyList<InterruptChange>>()), Times.Never);
+        }
+
+        [Fact]
         public async Task ApplyLayout_AfterConfirmationWritesOnlyTheRowsThatChange()
         {
             var harness = new Harness();
@@ -180,13 +200,15 @@ namespace ThreadPilot.Core.Tests
         {
             var harness = new Harness();
             harness.Tweaks.SetupGet(service => service.RestartPending).Returns(true);
-            harness.Tweaks.Setup(service => service.GetResetByDriverInstanceIds()).Returns(["PCI\\VEN_10DE"]);
+            harness.Tweaks.Setup(service => service.GetResetByDriverInstanceIds()).Returns(["PCI\\VEN_10DE", "PCI\\REMOVED"]);
+            harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>())).ReturnsAsync([Device("VEN_10DE")]);
             var viewModel = harness.CreateViewModel();
 
             await viewModel.LoadAsync();
 
             Assert.True(viewModel.RestartPending);
-            Assert.Contains("PCI\\VEN_10DE", viewModel.ResetByDriverText);
+            Assert.Contains("VEN_10DE", viewModel.ResetByDriverText);
+            Assert.DoesNotContain("REMOVED", viewModel.ResetByDriverText);
             Assert.Equal(string.Empty, viewModel.GameConflictText);
             harness.Diagnostics.Verify(service => service.SampleLoadAsync(It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>()), Times.Once);
         }

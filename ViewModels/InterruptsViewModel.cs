@@ -349,13 +349,18 @@ namespace ThreadPilot.ViewModels
             }
 
             this.RestartPending = this.tweaks.RestartPending;
-            var reset = this.tweaks.GetResetByDriverInstanceIds();
+            // Only present devices: a removed card also reads as "back to the original", but no driver reset it.
+            var present = this.devices.Select(device => (device.InstanceId, device.Name))
+                .Concat(this.adapters.Select(adapter => (adapter.InstanceId, Name: adapter.AdapterName)))
+                .GroupBy(item => item.InstanceId, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(group => group.Key, group => group.First().Name, StringComparer.OrdinalIgnoreCase);
+            var reset = this.tweaks.GetResetByDriverInstanceIds().Where(present.ContainsKey).ToList();
             this.ResetByDriverText = reset.Count == 0
                 ? string.Empty
                 : this.Localize(
                     "Interrupts_BannerResetFormat",
                     "A driver update removed ThreadPilot's interrupt settings for: {0}.",
-                    string.Join(", ", reset.Select(id => this.devices.FirstOrDefault(d => string.Equals(d.InstanceId, id, StringComparison.OrdinalIgnoreCase))?.Name ?? id)));
+                    string.Join(", ", reset.Select(id => present[id])));
             this.GameConflictText = this.gameMask == 0
                 ? string.Empty
                 : string.Join(
@@ -430,6 +435,18 @@ namespace ThreadPilot.ViewModels
                     "Interrupts_ConfirmLayoutFormat",
                     "ThreadPilot will set the interrupt core of {0} devices. Windows must restart for the change to take effect. If a device stops working, use Restore on this page, also in Safe Mode. Continue?",
                     changes.Count),
+                this.Localize("InterruptsView_LayoutTitle", "Suggested layout")))
+            {
+                return false;
+            }
+
+            // Values written by another tool are replaced only after the user says so, as on a single device.
+            var managed = this.tweaks.GetManagedInstanceIds().ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var foreign = changes.Where(change => change.Device.HasAffinity && !managed.Contains(change.Device.InstanceId))
+                .Select(change => change.Device.Name)
+                .ToList();
+            if (foreign.Count > 0 && !this.ConfirmPrompt(
+                this.Localize("Interrupts_ConfirmOverwriteFormat", "{0} already has an interrupt affinity set by another tool. Replace it? Windows must restart for the change to take effect.", string.Join(", ", foreign)),
                 this.Localize("InterruptsView_LayoutTitle", "Suggested layout")))
             {
                 return false;
