@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## v1.11.0 - Interrupts and latency page
+
+- New Interrupts page: measure on demand which core carries driver work (interrupts and DPCs, per driver like LatencyMon), compare against a reference, and move device interrupts away from it with a suggested layout, per-device core, MSI, enable/disable and RSS.
+- Every value written can be restored per device or all at once; Restore all and uninstall enable again the devices ThreadPilot disabled.
+- `tp latency` shows the per-CPU driver load from the command line.
+- Installer and portable executable are unsigned. [Full release notes](releases/v1.11.0.md).
 ## v1.10.0 - Command line client (tp) and start with Windows by default
 
 - New `tp` command line client: every window action, live views (`tp top`, `tp dashboard`, `tp log tail -f`) and JSON output, over a local pipe ([docs/cli.md](cli.md)).
