@@ -26,13 +26,13 @@
 
 </div>
 
-<p align="center"><a href="assets/screenshots/overview-themes.png"><img src="assets/screenshots/overview-themes.png" alt="ThreadPilot v1.9.2: the Processes page in dark and light themes" width="900"></a></p>
+<p align="center"><a href="assets/screenshots/overview-themes.png"><img src="assets/screenshots/overview-themes.png" alt="ThreadPilot v1.11.0: the Processes page in dark and light themes" width="900"></a></p>
 
-<p align="center"><sub>ThreadPilot v1.9.2, real screenshot in dark and light themes. More in the <a href="#-screenshots">gallery</a>.</sub></p>
+<p align="center"><sub>ThreadPilot v1.11.0, real screenshot in dark and light themes. More in the <a href="#-screenshots">gallery</a>.</sub></p>
 
 ## What is ThreadPilot?
 
-A Windows 11 process control center: CPU Sets and affinity, CPU/memory/I/O priority, efficiency mode, power plans and saved rules that apply when a process starts. It applies the controls you choose and shows the result; it is not a performance overlay.
+A Windows 11 process control center: CPU Sets and affinity, CPU/memory/I/O priority, efficiency mode, power plans, device interrupt placement and saved rules that apply when a process starts. It applies the controls you choose and shows the result; it is not a performance overlay.
 
 ## ⚖️ How it compares
 
@@ -62,7 +62,7 @@ Releases are not code-signed yet: signing through SignPath Foundation is in prog
 - **CPU masks:** reusable core selections built from the real topology (Intel P/E-cores, AMD CCDs and L3 groups).
 - **Rules:** save a process setup and apply it automatically when the process starts; switch power plans when chosen apps start or stop.
 - **Game Boost** (off by default): keeps the game on the best cores, moves background apps away, and restores everything when the game closes. Validated on an [Intel i9-12900K](docs/validation/intel-hybrid-12900k.md); dual-CCD Ryzen testing is [ongoing](https://github.com/PrimeBuild-pc/ThreadPilot/issues/133). An **Intel APO mode** leaves listed games to Intel Application Optimization (not yet tested on APO hardware, [#149](https://github.com/PrimeBuild-pc/ThreadPilot/issues/149)).
-- **Interrupts and latency:** shows which core carries driver work (interrupts and DPCs, the "busy core" LatencyMon reports) and lets you move a device's interrupts to another core, switch MSI or set the network RSS base, with a suggested layout that avoids CPU 0 and the game's cores. Storage is never touched, every change is tracked and restorable (also from Safe Mode) and needs a restart. `tp latency` gives the same reading.
+- **Interrupts and latency:** press **Measure** to see which core carries driver work (interrupts and DPCs, the "busy core" LatencyMon reports) and which driver causes it, then compare every later run with the first one. Move a device's interrupts to another core, switch MSI, enable or disable a device, or set the network RSS base; the **suggested layout** previews one core per role (graphics, USB, network, audio), away from CPU 0 and the game's cores, and can restart the changed devices so it works without restarting Windows. Storage is never moved, and every change is tracked and restorable (also from Safe Mode). `tp latency` gives the same reading.
 - **Diagnostics:** a game settings report and **Compare two captures**, which records two 30 s runs with Intel PresentMon and compares FPS, 1% low, P99 and a smoothness score.
 - **Tray and shortcuts:** starts with Windows in the tray (installed copies, can be turned off), tray menu, global shortcuts; Activity log with export.
 - **Command line:** `tp` does everything the window does from any terminal, with `--json` for scripts and AI agents, a live `tp top` and a full-screen `tp dashboard`. Changes need an administrator terminal. See [docs/cli.md](docs/cli.md).
@@ -124,11 +124,11 @@ tp dashboard                                # full-screen view with keys
 
 ## 🖼️ Screenshots
 
-Real captures of ThreadPilot v1.7.9 ([details](assets/screenshots/README.md)). Click a thumbnail for the full-size image.
+Real captures of ThreadPilot v1.11.0 ([details](assets/screenshots/README.md)). Click a thumbnail for the full-size image.
 
 <table>
   <tr>
-    <td align="center" width="33%"><a href="docs/media/threadpilot-demo.gif"><img src="docs/media/threadpilot-demo.gif" alt="Demo: masks, rules, activity and tweaks" width="260"></a><br><sub>Demo</sub></td>
+    <td align="center" width="33%"><a href="assets/screenshots/interrupts-dark.png"><img src="assets/screenshots/interrupts-dark.png" alt="Interrupts and latency: driver load per CPU compared with the reference measurement, and the drivers list" width="260"></a><br><sub>Interrupts and latency</sub></td>
     <td align="center" width="33%"><a href="assets/screenshots/processes-dark.png"><img src="assets/screenshots/processes-dark.png" alt="Processes in dark theme with priority, efficiency mode and core selection" width="260"></a><br><sub>Processes · Dark</sub></td>
     <td align="center" width="33%"><a href="assets/screenshots/processes-light.png"><img src="assets/screenshots/processes-light.png" alt="Processes in light theme" width="260"></a><br><sub>Processes · Light</sub></td>
   </tr>
@@ -141,6 +141,11 @@ Real captures of ThreadPilot v1.7.9 ([details](assets/screenshots/README.md)). C
     <td align="center" width="33%"><a href="assets/screenshots/activity-light.png"><img src="assets/screenshots/activity-light.png" alt="Activity: changes and results with filters and export" width="260"></a><br><sub>Activity</sub></td>
     <td align="center" width="33%"><a href="assets/screenshots/game-boost-dark.png"><img src="assets/screenshots/game-boost-dark.png" alt="Tweaks with the Game Boost card, off by default" width="260"></a><br><sub>Game Boost · off by default</sub></td>
     <td align="center" width="33%"><a href="assets/screenshots/settings-dark.png"><img src="assets/screenshots/settings-dark.png" alt="Settings: startup, language, theme and automation" width="260"></a><br><sub>Settings</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="assets/screenshots/interrupts-layout-dark.png"><img src="assets/screenshots/interrupts-layout-dark.png" alt="Suggested layout: preview of each device's current and new interrupt core before applying" width="260"></a><br><sub>Suggested layout</sub></td>
+    <td align="center" width="33%"><a href="assets/screenshots/interrupts-devices-dark.png"><img src="assets/screenshots/interrupts-devices-dark.png" alt="Devices: interrupt core, MSI, enable or disable per device; storage in yellow, disabled devices in red" width="260"></a><br><sub>Devices</sub></td>
+    <td align="center" width="33%"></td>
   </tr>
 </table>
 

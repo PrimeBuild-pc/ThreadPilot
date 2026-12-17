@@ -44,7 +44,6 @@ ThreadPilot gives Windows 11 users precise control over how apps use the CPU. It
 
 | | |
 |---|---|
-| Demo GIF | [threadpilot-demo.gif](https://raw.githubusercontent.com/PrimeBuild-pc/ThreadPilot/main/docs/media/threadpilot-demo.gif) |
 | Overview, dark and light | [overview-themes.png](https://raw.githubusercontent.com/PrimeBuild-pc/ThreadPilot/main/assets/screenshots/overview-themes.png) |
 | Processes | [dark](https://raw.githubusercontent.com/PrimeBuild-pc/ThreadPilot/main/assets/screenshots/processes-dark.png) · [light](https://raw.githubusercontent.com/PrimeBuild-pc/ThreadPilot/main/assets/screenshots/processes-light.png) |
 | CPU masks | [cpu-masks-light.png](https://raw.githubusercontent.com/PrimeBuild-pc/ThreadPilot/main/assets/screenshots/cpu-masks-light.png) |
@@ -53,6 +52,7 @@ ThreadPilot gives Windows 11 users precise control over how apps use the CPU. It
 | Power plans | [power-plans-light.png](https://raw.githubusercontent.com/PrimeBuild-pc/ThreadPilot/main/assets/screenshots/power-plans-light.png) |
 | Game Boost (off by default) | [game-boost-dark.png](https://raw.githubusercontent.com/PrimeBuild-pc/ThreadPilot/main/assets/screenshots/game-boost-dark.png) |
 | Settings | [settings-dark.png](https://raw.githubusercontent.com/PrimeBuild-pc/ThreadPilot/main/assets/screenshots/settings-dark.png) |
+| Interrupts and latency | [measurement](https://raw.githubusercontent.com/PrimeBuild-pc/ThreadPilot/main/assets/screenshots/interrupts-dark.png) · [suggested layout](https://raw.githubusercontent.com/PrimeBuild-pc/ThreadPilot/main/assets/screenshots/interrupts-layout-dark.png) · [devices](https://raw.githubusercontent.com/PrimeBuild-pc/ThreadPilot/main/assets/screenshots/interrupts-devices-dark.png) |
 | App icon | [ico.ico](https://raw.githubusercontent.com/PrimeBuild-pc/ThreadPilot/main/assets/icons/ico.ico) |
 
 ## Contact
