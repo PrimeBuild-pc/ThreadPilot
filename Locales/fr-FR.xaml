@@ -943,6 +943,7 @@
     <sys:String x:Key="Interrupts_BannerResetFormat">Une mise à jour de pilote a supprimé les réglages d'interruptions de ThreadPilot pour : {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot va définir le cœur des interruptions de {0} périphériques. Windows doit redémarrer pour appliquer la modification. Si un périphérique cesse de fonctionner, utilisez Restaurer sur cette page, y compris en mode sans échec. Continuer ?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} a déjà une affinité d'interruptions définie par un autre outil. La remplacer ? Windows doit redémarrer pour appliquer la modification.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0} : {1} ? Windows doit redémarrer pour appliquer la modification. Si le périphérique ne fonctionne plus, utilisez Restaurer sur cette page, y compris en mode sans échec.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">Remettre les valeurs d'origine d'interruptions et RSS de tous les périphériques modifiés par ThreadPilot ? Windows doit redémarrer pour appliquer la modification.</sys:String>
     <sys:String x:Key="Interrupts_DriverDefault">Valeur par défaut du pilote</sys:String>
     <sys:String x:Key="Interrupts_GuardStorage">Contrôleur de stockage : Windows répartit ses interruptions exprès et les déplacer peut ralentir les disques.</sys:String>

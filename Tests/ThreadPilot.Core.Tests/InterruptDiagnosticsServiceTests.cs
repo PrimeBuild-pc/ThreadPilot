@@ -114,15 +114,7 @@ namespace ThreadPilot.Core.Tests
                 new CpuInterruptLoad(2, 2, 0.1, 20),
                 new CpuInterruptLoad(3, 2, 0.1, 20),
             };
-            InterruptHotCore? expectedHot;
-            try
-            {
-                expectedHot = InterruptPolicy.FindHotCore(loads);
-            }
-            catch (NotImplementedException)
-            {
-                return; // InterruptPolicy bodies land from another branch (#213); the command calls it on every run.
-            }
+            var expectedHot = InterruptPolicy.FindHotCore(loads);
 
             var gpu = new InterruptDevice("PCI\\VEN_1002&DEV_73A5\\X", "Radeon", "Display", true, true, true, 1, 4, 0x30, Bus: 48, Address: 0);
             var rss = new NetworkRssInfo("PCI\\VEN_8086&DEV_125C\\Y", "I226-V", InterruptDiagnosticsService.NetworkAdapterClassPath + "\\0001", true, true, 0, 4, 0, 15);

@@ -943,6 +943,7 @@
     <sys:String x:Key="Interrupts_BannerResetFormat">A driver update removed ThreadPilot's interrupt settings for: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot will set the interrupt core of {0} devices. Windows must restart for the change to take effect. If a device stops working, use Restore on this page, also in Safe Mode. Continue?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} already has an interrupt affinity set by another tool. Replace it? Windows must restart for the change to take effect.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? Windows must restart for the change to take effect. If the device stops working, use Restore on this page, also in Safe Mode.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">Put back the original interrupt and RSS values of every device ThreadPilot changed? Windows must restart for the change to take effect.</sys:String>
     <sys:String x:Key="Interrupts_DriverDefault">Driver default</sys:String>
     <sys:String x:Key="Interrupts_GuardStorage">Storage controller: Windows spreads its interrupts on purpose and moving them can slow the disks down.</sys:String>

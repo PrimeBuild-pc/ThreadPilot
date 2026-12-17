@@ -330,7 +330,8 @@ namespace ThreadPilot.ViewModels
             {
                 // Device-level guards do not depend on the core; probe with the last one, the core a user would pick.
                 var probe = 1UL << (Math.Clamp(count, 1, 64) - 1);
-                foreach (var device in this.devices)
+                // Bridges and root ports have no driver-level interrupt settings worth showing.
+                foreach (var device in this.devices.Where(device => device.MsiCapable || device.DeviceClass != "System"))
                 {
                     this.DeviceRows.Add(this.CreateDeviceRow(
                         device,
@@ -462,8 +463,22 @@ namespace ThreadPilot.ViewModels
             await this.WriteAsync("Interrupt affinity", row.Name, () => this.tweaks.ApplyAsync([new InterruptChange(row.Device, mask, null)]));
         }
 
-        private Task ToggleMsiAsync(InterruptDeviceRow row) =>
-            this.WriteAsync("MSI", row.Name, () => this.tweaks.ApplyAsync([new InterruptChange(row.Device, null, !row.Device.MsiEnabled)]));
+        private Task ToggleMsiAsync(InterruptDeviceRow row)
+        {
+            // A device that does not really handle the other mode may not start after the restart.
+            if (!this.ConfirmPrompt(
+                this.Localize(
+                    "Interrupts_ConfirmMsiFormat",
+                    "{0}: {1}? Windows must restart for the change to take effect. If the device stops working, use Restore on this page, also in Safe Mode.",
+                    row.Name,
+                    row.MsiToggleText),
+                row.Name))
+            {
+                return Task.CompletedTask;
+            }
+
+            return this.WriteAsync("MSI", row.Name, () => this.tweaks.ApplyAsync([new InterruptChange(row.Device, null, !row.Device.MsiEnabled)]));
+        }
 
         private Task RestoreAsync(string instanceId, string name) =>
             this.WriteAsync("Restore", name, () => this.tweaks.RestoreAsync([instanceId]));
@@ -478,7 +493,9 @@ namespace ThreadPilot.ViewModels
                 success = result.Success;
                 if (success)
                 {
-                    this.SetStatus(this.Localize("Interrupts_StatusDoneFormat", "{0}: done. Restart Windows for the change to take effect.", target), false);
+                    // On restore, Failures carries notes about later external changes that were kept.
+                    var done = this.Localize("Interrupts_StatusDoneFormat", "{0}: done. Restart Windows for the change to take effect.", target);
+                    this.SetStatus(result.Failures.Count == 0 ? done : done + " " + string.Join("; ", result.Failures), false);
                     await this.LogUserActionAsync("InterruptTweakApplied", $"{action}: {target}", "Interrupts");
                 }
                 else

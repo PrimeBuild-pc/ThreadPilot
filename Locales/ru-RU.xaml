@@ -943,6 +943,7 @@
     <sys:String x:Key="Interrupts_BannerResetFormat">Обновление драйвера удалило настройки прерываний ThreadPilot для: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot задаст ядро прерываний для устройств: {0}. Чтобы изменение вступило в силу, нужна перезагрузка Windows. Если устройство перестанет работать, нажмите «Восстановить» на этой странице, в том числе в безопасном режиме. Продолжить?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">У {0} уже есть привязка прерываний, заданная другой программой. Заменить её? Чтобы изменение вступило в силу, нужна перезагрузка Windows.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? Чтобы изменение вступило в силу, нужна перезагрузка Windows. Если устройство перестанет работать, нажмите «Восстановить» на этой странице, в том числе в безопасном режиме.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">Вернуть исходные значения прерываний и RSS всех устройств, изменённых ThreadPilot? Чтобы изменение вступило в силу, нужна перезагрузка Windows.</sys:String>
     <sys:String x:Key="Interrupts_DriverDefault">По умолчанию драйвера</sys:String>
     <sys:String x:Key="Interrupts_GuardStorage">Контроллер накопителей: Windows намеренно распределяет его прерывания, и их перенос может замедлить диски.</sys:String>

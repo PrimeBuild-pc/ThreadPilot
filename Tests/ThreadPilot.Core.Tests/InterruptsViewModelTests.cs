@@ -202,6 +202,19 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(string.Empty, viewModel.ResetByDriverText);
         }
 
+        [Fact]
+        public async Task Load_HidesBridgesAndRootPortsButKeepsRealDevices()
+        {
+            var harness = new Harness();
+            harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>()))
+                .ReturnsAsync([Device("GPU"), Device("Bridge", "System", msiCapable: false), Device("SMBus", "System")]);
+            var viewModel = harness.CreateViewModel();
+
+            await viewModel.LoadAsync();
+
+            Assert.Equal(["GPU", "SMBus"], viewModel.DeviceRows.Select(row => row.Name));
+        }
+
         private static InterruptDevice Device(
             string name,
             string deviceClass = "Display",

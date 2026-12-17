@@ -128,7 +128,7 @@ public sealed class InterruptTweakServiceTests : IDisposable
         Assert.False(service.RestartPending);
     }
 
-    [Fact(Skip = "Needs InterruptPolicy.CheckAffinity, implemented by the irq-policy session.")]
+    [Fact]
     public async Task AffinityWritesPolicyFourAndBinaryMaskAndRefusesStorage()
     {
         var service = this.Create();

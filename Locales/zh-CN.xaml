@@ -943,6 +943,7 @@
     <sys:String x:Key="Interrupts_BannerResetFormat">驱动程序更新移除了 ThreadPilot 为以下设备设置的中断：{0}。</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot 将设置 {0} 个设备的中断核心。Windows 必须重启才能使更改生效。如果某个设备停止工作，请在此页面使用“还原”，安全模式下同样可用。是否继续？</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} 已有其他工具设置的中断亲和性。要替换吗？Windows 必须重启才能使更改生效。</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}：{1}？Windows 必须重启才能使更改生效。如果设备停止工作，请在此页面使用“还原”，在安全模式下也可以。</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">要恢复 ThreadPilot 更改过的所有设备的原始中断和 RSS 值吗？Windows 必须重启才能使更改生效。</sys:String>
     <sys:String x:Key="Interrupts_DriverDefault">驱动程序默认</sys:String>
     <sys:String x:Key="Interrupts_GuardStorage">存储控制器：Windows 有意分散其中断，移动它们可能会降低磁盘速度。</sys:String>

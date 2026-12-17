@@ -943,6 +943,7 @@
     <sys:String x:Key="Interrupts_BannerResetFormat">Una actualización de controladores eliminó la configuración de interrupciones de ThreadPilot para: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot establecerá el núcleo de interrupciones de {0} dispositivos. Windows debe reiniciarse para que el cambio surta efecto. Si un dispositivo deja de funcionar, usa Restaurar en esta página, también en modo seguro. ¿Continuar?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} ya tiene una afinidad de interrupciones establecida por otra herramienta. ¿Reemplazarla? Windows debe reiniciarse para que el cambio surta efecto.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: ¿{1}? Windows debe reiniciarse para que el cambio surta efecto. Si el dispositivo deja de funcionar, usa Restaurar en esta página, también en modo seguro.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">¿Restablecer los valores originales de interrupciones y RSS de todos los dispositivos que cambió ThreadPilot? Windows debe reiniciarse para que el cambio surta efecto.</sys:String>
     <sys:String x:Key="Interrupts_DriverDefault">Predeterminado del controlador</sys:String>
     <sys:String x:Key="Interrupts_GuardStorage">Controlador de almacenamiento: Windows reparte sus interrupciones a propósito y moverlas puede ralentizar los discos.</sys:String>

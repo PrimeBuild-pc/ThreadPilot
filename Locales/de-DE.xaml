@@ -943,6 +943,7 @@
     <sys:String x:Key="Interrupts_BannerResetFormat">Ein Treiberupdate hat die Interrupt-Einstellungen von ThreadPilot entfernt für: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot legt den Interrupt-Kern von {0} Geräten fest. Windows muss neu starten, damit die Änderung wirksam wird. Funktioniert ein Gerät nicht mehr, nutzen Sie Wiederherstellen auf dieser Seite, auch im abgesicherten Modus. Fortfahren?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} hat bereits eine Interrupt-Affinität, die ein anderes Tool gesetzt hat. Ersetzen? Windows muss neu starten, damit die Änderung wirksam wird.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? Windows muss neu starten, damit die Änderung wirksam wird. Wenn das Gerät nicht mehr funktioniert, nutze Wiederherstellen auf dieser Seite, auch im abgesicherten Modus.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">Die ursprünglichen Interrupt- und RSS-Werte aller von ThreadPilot geänderten Geräte wiederherstellen? Windows muss neu starten, damit die Änderung wirksam wird.</sys:String>
     <sys:String x:Key="Interrupts_DriverDefault">Treibervorgabe</sys:String>
     <sys:String x:Key="Interrupts_GuardStorage">Speichercontroller: Windows verteilt seine Interrupts absichtlich, und sie zu verschieben kann die Laufwerke verlangsamen.</sys:String>

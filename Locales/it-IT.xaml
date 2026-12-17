@@ -943,6 +943,7 @@
     <sys:String x:Key="Interrupts_BannerResetFormat">Un aggiornamento dei driver ha rimosso le impostazioni degli interrupt di ThreadPilot per: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot imposterà il core degli interrupt di {0} dispositivi. Windows deve riavviarsi perché la modifica abbia effetto. Se un dispositivo smette di funzionare, usa Ripristina in questa pagina, anche in Modalità provvisoria. Continuare?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} ha già un'affinità degli interrupt impostata da un altro strumento. Sostituirla? Windows deve riavviarsi perché la modifica abbia effetto.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? Windows deve riavviarsi perché la modifica abbia effetto. Se il dispositivo smette di funzionare, usa Ripristina in questa pagina, anche in Modalità provvisoria.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">Rimettere i valori originali di interrupt e RSS di tutti i dispositivi modificati da ThreadPilot? Windows deve riavviarsi perché la modifica abbia effetto.</sys:String>
     <sys:String x:Key="Interrupts_DriverDefault">Predefinito del driver</sys:String>
     <sys:String x:Key="Interrupts_GuardStorage">Controller di archiviazione: Windows ne distribuisce gli interrupt di proposito e spostarli può rallentare i dischi.</sys:String>
