@@ -176,7 +176,8 @@ namespace ThreadPilot.Services
             }
         }
 
-        public IReadOnlyCollection<string> GetDisabledByThreadPilot()
+        /// <summary>Instance IDs ThreadPilot disabled that are still disabled (reads WMI synchronously).</summary>
+        internal IReadOnlyCollection<string> GetDisabledByThreadPilot()
         {
             this.gate.Wait();
             try

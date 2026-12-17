@@ -405,7 +405,7 @@ namespace ThreadPilot.Core.Tests
 
             await row.ToggleEnabledCommand!.ExecuteAsync(null);
 
-            Assert.Contains("USB devices", prompt);
+            Assert.Contains("another keyboard or mouse", prompt);
             harness.DeviceControl.Verify(service => service.SetEnabledAsync(It.Is<InterruptDevice>(device => device.Name == "USB"), false), Times.Once);
         }
 
@@ -420,6 +420,68 @@ namespace ThreadPilot.Core.Tests
             await row.ToggleEnabledCommand!.ExecuteAsync(null);
 
             harness.DeviceControl.Verify(service => service.SetEnabledAsync(It.IsAny<InterruptDevice>(), It.IsAny<bool>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task RestartBanner_StaysWhileAChangeOnAnotherDeviceStillWaitsForWindows()
+        {
+            var harness = new Harness();
+            var pending = false;
+            harness.Tweaks.SetupGet(service => service.RestartPending).Returns(() => pending);
+            harness.Tweaks.Setup(service => service.ApplyAsync(It.IsAny<IReadOnlyList<InterruptChange>>()))
+                .Callback(() => pending = true)
+                .ReturnsAsync(InterruptWriteResult.Ok);
+            harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>())).ReturnsAsync([Device("GPU"), Device("NIC", deviceClass: "Net")]);
+            var viewModel = harness.CreateViewModel();
+            await viewModel.LoadAsync();
+            var prompts = 0;
+            viewModel.ConfirmPrompt = (_, _) => ++prompts == 1; // yes to the MSI change, no to restarting the NIC
+            var nic = viewModel.DeviceRows.Single(row => row.Name == "NIC");
+            await nic.ToggleMsiCommand!.ExecuteAsync(null);
+            Assert.True(viewModel.RestartPending);
+
+            viewModel.ShowLayoutDialog = _ => true; // layout moves only the GPU and restarts it
+            viewModel.SetLayoutPlan([new(Device("GPU"), InterruptRole.Gpu, 3, 1UL << 3, AlreadySet: false)]);
+            await viewModel.ApplyLayoutAsync(restartDevices: true);
+
+            Assert.True(viewModel.RestartPending);
+        }
+
+        [Fact]
+        public async Task RestartBanner_HidesWhenEveryChangedDeviceWasRestarted()
+        {
+            var harness = new Harness();
+            var pending = false;
+            harness.Tweaks.SetupGet(service => service.RestartPending).Returns(() => pending);
+            harness.Tweaks.Setup(service => service.ApplyAsync(It.IsAny<IReadOnlyList<InterruptChange>>()))
+                .Callback(() => pending = true)
+                .ReturnsAsync(InterruptWriteResult.Ok);
+            harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>())).ReturnsAsync([Device("GPU")]);
+            var viewModel = harness.CreateViewModel();
+            await viewModel.LoadAsync();
+            viewModel.SetLayoutPlan([new(Device("GPU"), InterruptRole.Gpu, 3, 1UL << 3, AlreadySet: false)]);
+
+            await viewModel.ApplyLayoutAsync(restartDevices: true);
+
+            Assert.False(viewModel.RestartPending);
+        }
+
+        [Fact]
+        public async Task SharedWindowsDrivers_AreNamedAndTheGraphicsOneGoesToTheGpu()
+        {
+            var harness = new Harness();
+            harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>())).ReturnsAsync([Device("GPU")]);
+            harness.Diagnostics.Setup(service => service.SampleLoadAsync(It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>())).ReturnsAsync([Load(0, 1.0)]);
+            harness.Tracer.Setup(service => service.TraceAsync(It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new DriverTraceResult(TimeSpan.FromSeconds(5), [new("dxgkrnl.sys", [], 10, 10, 20, 20, 50, 2), new("Wdf01000.sys", [], 10, 10, 5, 5, 50, 0)], null));
+            var viewModel = harness.CreateViewModel();
+            await viewModel.LoadAsync();
+
+            await viewModel.MeasureAsync();
+
+            Assert.Equal("GPU", viewModel.DriverRows[0].DevicesText);
+            Assert.StartsWith("Shared Windows driver", viewModel.DriverRows[1].DevicesText);
+            Assert.Contains("dxgkrnl.sys", Assert.Single(viewModel.DeviceRows).DriverLoadText);
         }
 
         private static CpuInterruptLoad Load(int cpu, double driverPercent) => new(cpu, driverPercent + 5, driverPercent, 100);

@@ -57,9 +57,6 @@ namespace ThreadPilot.Services
         /// <summary>Restarts the devices so new interrupt settings apply without rebooting Windows.</summary>
         Task<DeviceControlResult> RestartAsync(IReadOnlyList<InterruptDevice> devices);
 
-        /// <summary>Instance IDs ThreadPilot disabled that are still disabled.</summary>
-        IReadOnlyCollection<string> GetDisabledByThreadPilot();
-
         /// <summary>Enables again every device ThreadPilot disabled.</summary>
         Task<DeviceControlResult> EnableAllDisabledByThreadPilotAsync();
     }

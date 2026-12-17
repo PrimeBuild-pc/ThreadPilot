@@ -1032,5 +1032,11 @@
     <sys:String x:Key="Interrupts_EffectNetwork">La rete cade per qualche secondo.</sys:String>
     <sys:String x:Key="Interrupts_EffectAudio">L'audio si ferma per un attimo.</sys:String>
     <sys:String x:Key="Interrupts_StatusDeviceDoneFormat">{0}: fatto.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectGpu">Lo schermo può restare nero: se è la tua unica scheda video, potresti non vedere più questa finestra per riabilitarla.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectUsb">Tastiera e mouse su questo controller smettono di funzionare: tieni a portata di mano un'altra tastiera o un altro mouse, altrimenti potresti non riuscire a riabilitarlo fino al riavvio di Windows.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectNetwork">Questo PC perde la rete su questa scheda.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectAudio">L'audio su questo dispositivo si ferma.</sys:String>
+    <sys:String x:Key="Interrupts_SharedDriver">Driver condiviso di Windows usato da più dispositivi (USB e altri)</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutRecovery">Se un dispositivo smette di funzionare, usa Ripristina nella pagina Interrupt, anche in Modalità provvisoria.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;dispositivo&gt;\Device Parameters\Interrupt Management</sys:String>
 </ResourceDictionary>

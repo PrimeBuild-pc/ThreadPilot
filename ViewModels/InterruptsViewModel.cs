@@ -69,7 +69,9 @@ namespace ThreadPilot.ViewModels
         private IReadOnlyList<InterruptDevice> devices = [];
         private IReadOnlyList<NetworkRssInfo> adapters = [];
         private IReadOnlyList<InterruptLayoutRow>? layoutPlan;
-        private bool devicesRestartedAfterWrite;
+        private readonly HashSet<string> writtenSinceOpen = new(StringComparer.OrdinalIgnoreCase);
+        private readonly HashSet<string> restartedSinceOpen = new(StringComparer.OrdinalIgnoreCase);
+        private bool? restartPendingAtOpen;
 
         [ObservableProperty]
         private bool isSampling;
@@ -241,8 +243,16 @@ namespace ThreadPilot.ViewModels
                 this.ClearError();
                 var cpuTask = this.diagnostics.SampleLoadAsync(MeasureDuration);
                 var traceTask = this.TraceSafelyAsync();
-                this.loads = await cpuTask;
-                this.trace = await traceTask;
+                try
+                {
+                    this.loads = await cpuTask;
+                }
+                finally
+                {
+                    // Even when the CPU sample fails, wait for the trace so the next Measure does not find it still running.
+                    this.trace = await traceTask;
+                }
+
                 this.HasMeasurement = this.loads.Count > 0;
                 if (this.baseline == null && this.HasMeasurement)
                 {
@@ -252,7 +262,12 @@ namespace ThreadPilot.ViewModels
 
                 this.BuildLoadRows();
                 this.BuildDriverRows();
-                this.BuildDeviceRows();
+
+                // Rebuilding the device cards resets an unapplied core choice, so only when there is driver load to show.
+                if (this.trace?.Drivers.Count > 0)
+                {
+                    this.BuildDeviceRows();
+                }
             }
             catch (Exception ex)
             {
@@ -629,7 +644,7 @@ namespace ThreadPilot.ViewModels
                 var total = driver.IsrMilliseconds + driver.DpcMilliseconds;
                 this.DriverRows.Add(new DriverLoadRow(
                     driver.Driver,
-                    this.DeviceNames(driver.InstanceIds),
+                    this.DevicesText(driver),
                     this.Localize("Interrupts_DriverTimeFormat", "{0:F2} ms/s", total / seconds),
                     this.Localize(
                         "Interrupts_DriverDetailFormat",
@@ -652,6 +667,20 @@ namespace ThreadPilot.ViewModels
             this.TopDriverDetail = this.DriverRows[0].TimeText + (this.DriverRows[0].DevicesText.Length > 0 ? " · " + this.DriverRows[0].DevicesText : string.Empty);
         }
 
+        /// <summary>Devices a driver serves: its own (by service name), or for Windows' shared graphics driver the display adapters.</summary>
+        private IReadOnlyList<string> DeviceIdsOf(DriverInterruptLoad driver) =>
+            driver.InstanceIds.Count > 0 || !string.Equals(driver.Driver, "dxgkrnl.sys", StringComparison.OrdinalIgnoreCase)
+                ? driver.InstanceIds
+                : this.devices.Where(device => InterruptPolicy.RoleOf(device) == InterruptRole.Gpu).Select(device => device.InstanceId).ToList();
+
+        private string DevicesText(DriverInterruptLoad driver)
+        {
+            var names = this.DeviceNames(this.DeviceIdsOf(driver));
+            return string.Equals(driver.Driver, "Wdf01000.sys", StringComparison.OrdinalIgnoreCase)
+                ? this.Localize("Interrupts_SharedDriver", "Shared Windows driver used by several devices (USB and others)") + (names.Length > 0 ? ": " + names : string.Empty)
+                : names;
+        }
+
         private string DeviceNames(IReadOnlyList<string> instanceIds) => string.Join(
             ", ",
             instanceIds.Select(id => this.devices.FirstOrDefault(device => string.Equals(device.InstanceId, id, StringComparison.OrdinalIgnoreCase))?.Name)
@@ -660,7 +689,7 @@ namespace ThreadPilot.ViewModels
 
         private string DescribeDeviceDriverLoad(InterruptDevice device)
         {
-            var drivers = (this.trace?.Drivers ?? []).Where(driver => driver.InstanceIds.Contains(device.InstanceId, StringComparer.OrdinalIgnoreCase)).ToList();
+            var drivers = (this.trace?.Drivers ?? []).Where(driver => this.DeviceIdsOf(driver).Contains(device.InstanceId, StringComparer.OrdinalIgnoreCase)).ToList();
             if (drivers.Count == 0)
             {
                 return string.Empty;
@@ -704,7 +733,10 @@ namespace ThreadPilot.ViewModels
                 }
             }
 
-            this.RestartPending = this.tweaks.RestartPending && !this.devicesRestartedAfterWrite;
+            // Restarted devices already use their new values; the banner stays while any other change waits for Windows.
+            var pending = this.tweaks.RestartPending;
+            this.restartPendingAtOpen ??= pending;
+            this.RestartPending = pending && (this.restartPendingAtOpen == true || !this.restartedSinceOpen.IsSupersetOf(this.writtenSinceOpen));
 
             // Only present devices: a removed card also reads as "back to the original", but no driver reset it.
             var present = this.devices.Select(device => (device.InstanceId, device.Name))
@@ -805,7 +837,7 @@ namespace ThreadPilot.ViewModels
                 return false;
             }
 
-            return await this.WriteAsync(action, string.Join(", ", changes.Select(change => change.Device.Name)), () => this.tweaks.ApplyAsync(changes));
+            return await this.WriteAsync(action, string.Join(", ", changes.Select(change => change.Device.Name)), () => this.tweaks.ApplyAsync(changes), changes.Select(change => change.Device.InstanceId));
         }
 
         private async Task ApplyDeviceAffinityAsync(InterruptDeviceRow row)
@@ -830,7 +862,7 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
-            if (await this.WriteAsync("Interrupt affinity", row.Name, () => this.tweaks.ApplyAsync([new InterruptChange(row.Device, mask, null)])))
+            if (await this.WriteAsync("Interrupt affinity", row.Name, () => this.tweaks.ApplyAsync([new InterruptChange(row.Device, mask, null)]), [row.Device.InstanceId]))
             {
                 await this.OfferRestartAsync([row.Device]);
             }
@@ -850,7 +882,7 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
-            if (await this.WriteAsync("MSI", row.Name, () => this.tweaks.ApplyAsync([new InterruptChange(row.Device, null, !row.Device.MsiEnabled)])))
+            if (await this.WriteAsync("MSI", row.Name, () => this.tweaks.ApplyAsync([new InterruptChange(row.Device, null, !row.Device.MsiEnabled)]), [row.Device.InstanceId]))
             {
                 await this.OfferRestartAsync([row.Device]);
             }
@@ -860,7 +892,7 @@ namespace ThreadPilot.ViewModels
         {
             var enable = row.Device.IsDisabled;
             if (!enable && !this.ConfirmPrompt(
-                this.Localize("Interrupts_ConfirmDisableFormat", "Disable {0}? It stops working until you enable it again here or in Device Manager. {1}", row.Name, this.DescribeRestartEffects([row.Device])),
+                this.Localize("Interrupts_ConfirmDisableFormat", "Disable {0}? It stops working until you enable it again here or in Device Manager. {1}", row.Name, this.DescribeDisableEffects(row.Device)),
                 row.Name))
             {
                 return;
@@ -906,8 +938,15 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
+            if (this.IsSampling)
+            {
+                return;
+            }
+
             try
             {
+                // Measure stays off while devices restart: a sample taken meanwhile would be meaningless.
+                this.IsSampling = true;
                 this.SetStatus(this.Localize("Interrupts_StatusRestarting", "Restarting devices..."));
                 var result = await this.deviceControl.RestartAsync(restartable);
                 if (!await this.ReportDeviceControlAsync("Restart devices", string.Join(", ", restartable.Select(device => device.Name)), result))
@@ -915,12 +954,19 @@ namespace ThreadPilot.ViewModels
                     return;
                 }
 
-                this.devicesRestartedAfterWrite = !result.RestartRequired;
+                if (!result.RestartRequired)
+                {
+                    this.restartedSinceOpen.UnionWith(restartable.Select(device => device.InstanceId));
+                }
             }
             catch (Exception ex)
             {
                 this.SetError(this.Localize("Interrupts_StatusFailedFormat", "{0}: not applied. {1}", string.Join(", ", restartable.Select(device => device.Name)), ex.Message), ex);
                 return;
+            }
+            finally
+            {
+                this.IsSampling = false;
             }
 
             await this.RefreshDevicesAsync();
@@ -954,6 +1000,15 @@ namespace ThreadPilot.ViewModels
             return string.Join(" ", effects);
         }
 
+        private string DescribeDisableEffects(InterruptDevice device) => InterruptPolicy.RoleOf(device) switch
+        {
+            InterruptRole.Gpu => this.Localize("Interrupts_DisableEffectGpu", "The screen can stay black: if this is your only graphics card, you may not see this window to enable it again."),
+            InterruptRole.Usb => this.Localize("Interrupts_DisableEffectUsb", "Keyboard and mouse on this controller stop working: keep another keyboard or mouse at hand, or you may be unable to enable it again until Windows restarts."),
+            InterruptRole.Network => this.Localize("Interrupts_DisableEffectNetwork", "This PC loses the network on this adapter."),
+            InterruptRole.Audio => this.Localize("Interrupts_DisableEffectAudio", "Sound on this device stops."),
+            _ => string.Empty,
+        };
+
         private async Task<bool> ReportDeviceControlAsync(string action, string target, DeviceControlResult result)
         {
             if (!result.Success)
@@ -974,10 +1029,10 @@ namespace ThreadPilot.ViewModels
 
         private async Task RestoreAsync(string instanceId, string name)
         {
-            await this.WriteAsync("Restore", name, () => this.tweaks.RestoreAsync([instanceId]));
+            await this.WriteAsync("Restore", name, () => this.tweaks.RestoreAsync([instanceId]), [instanceId]);
         }
 
-        private async Task<bool> WriteAsync(string action, string target, Func<Task<InterruptWriteResult>> write)
+        private async Task<bool> WriteAsync(string action, string target, Func<Task<InterruptWriteResult>> write, IEnumerable<string>? instanceIds = null)
         {
             bool success;
             try
@@ -990,7 +1045,8 @@ namespace ThreadPilot.ViewModels
                     // On restore, Failures carries notes about later external changes that were kept.
                     var done = this.Localize("Interrupts_StatusDoneFormat", "{0}: done. Restart Windows for the change to take effect.", target);
                     this.SetStatus(result.Failures.Count == 0 ? done : done + " " + string.Join("; ", result.Failures), false);
-                    this.devicesRestartedAfterWrite = false;
+                    // Without the ids (restore all) every device counts as waiting for Windows.
+                    this.writtenSinceOpen.UnionWith(instanceIds ?? ["*"]);
                     await this.LogUserActionAsync("InterruptTweakApplied", $"{action}: {target}", "Interrupts");
                 }
                 else

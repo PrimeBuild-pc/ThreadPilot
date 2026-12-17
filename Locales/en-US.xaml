@@ -1032,5 +1032,11 @@
     <sys:String x:Key="Interrupts_EffectNetwork">The network drops for a few seconds.</sys:String>
     <sys:String x:Key="Interrupts_EffectAudio">Audio stops for a moment.</sys:String>
     <sys:String x:Key="Interrupts_StatusDeviceDoneFormat">{0}: done.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectGpu">The screen can stay black: if this is your only graphics card, you may not see this window to enable it again.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectUsb">Keyboard and mouse on this controller stop working: keep another keyboard or mouse at hand, or you may be unable to enable it again until Windows restarts.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectNetwork">This PC loses the network on this adapter.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectAudio">Sound on this device stops.</sys:String>
+    <sys:String x:Key="Interrupts_SharedDriver">Shared Windows driver used by several devices (USB and others)</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutRecovery">If a device stops working, use Restore on the Interrupts page, also in Safe Mode.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
 </ResourceDictionary>

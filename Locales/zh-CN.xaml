@@ -1032,5 +1032,11 @@
     <sys:String x:Key="Interrupts_EffectNetwork">网络会断开几秒钟。</sys:String>
     <sys:String x:Key="Interrupts_EffectAudio">音频会短暂停止。</sys:String>
     <sys:String x:Key="Interrupts_StatusDeviceDoneFormat">{0}：完成。</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectGpu">屏幕可能一直黑屏：如果这是你唯一的显卡，你可能无法再看到此窗口来重新启用它。</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectUsb">此控制器上的键盘和鼠标将停止工作：请准备另一套键盘或鼠标，否则在 Windows 重启前你可能无法重新启用它。</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectNetwork">此电脑将失去此适配器上的网络。</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectAudio">此设备上的声音将停止。</sys:String>
+    <sys:String x:Key="Interrupts_SharedDriver">多个设备共用的 Windows 驱动（USB 等）</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutRecovery">如果设备停止工作，请在中断页面使用“还原”，在安全模式下也可以。</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;设备&gt;\Device Parameters\Interrupt Management</sys:String>
 </ResourceDictionary>

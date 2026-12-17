@@ -1032,5 +1032,11 @@
     <sys:String x:Key="Interrupts_EffectNetwork">Das Netzwerk fällt einige Sekunden aus.</sys:String>
     <sys:String x:Key="Interrupts_EffectAudio">Der Ton setzt kurz aus.</sys:String>
     <sys:String x:Key="Interrupts_StatusDeviceDoneFormat">{0}: erledigt.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectGpu">Der Bildschirm kann schwarz bleiben: Ist das deine einzige Grafikkarte, siehst du dieses Fenster zum Wiederaktivieren eventuell nicht mehr.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectUsb">Tastatur und Maus an diesem Controller funktionieren nicht mehr: Halte eine andere Tastatur oder Maus bereit, sonst kannst du ihn eventuell erst nach einem Windows-Neustart wieder aktivieren.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectNetwork">Dieser PC verliert das Netzwerk über diesen Adapter.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectAudio">Der Ton auf diesem Gerät verstummt.</sys:String>
+    <sys:String x:Key="Interrupts_SharedDriver">Gemeinsamer Windows-Treiber mehrerer Geräte (USB und andere)</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutRecovery">Wenn ein Gerät nicht mehr funktioniert, nutze Wiederherstellen auf der Seite Interrupts, auch im abgesicherten Modus.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;Gerät&gt;\Device Parameters\Interrupt Management</sys:String>
 </ResourceDictionary>

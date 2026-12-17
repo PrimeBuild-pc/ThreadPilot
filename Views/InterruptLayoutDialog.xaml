@@ -43,7 +43,9 @@
                 <CheckBox x:Name="RestartBox" IsChecked="True" Content="{DynamicResource InterruptsView_LayoutRestartDevices}"
                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                 <TextBlock Text="{DynamicResource [REDACTED-SECRET-2d9a6f2c]}" TextWrapping="Wrap" FontSize="12"
-                           Foreground="{DynamicResource WarningTextBrush}" Margin="24,4,0,16"/>
+                           Foreground="{DynamicResource WarningTextBrush}" Margin="24,4,0,8"/>
+                <TextBlock Text="{DynamicResource InterruptsView_LayoutRecovery}" TextWrapping="Wrap" FontSize="12"
+                           Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,16"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button Content="{DynamicResource InterruptsView_Cancel}" Click="Cancel_Click" IsCancel="True"
                             Background="{DynamicResource ControlFillColorDefaultBrush}" Foreground="{DynamicResource TextFillColorPrimaryBrush}"

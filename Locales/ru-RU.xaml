@@ -1032,5 +1032,11 @@
     <sys:String x:Key="Interrupts_EffectNetwork">Сеть пропадёт на несколько секунд.</sys:String>
     <sys:String x:Key="Interrupts_EffectAudio">Звук ненадолго пропадёт.</sys:String>
     <sys:String x:Key="Interrupts_StatusDeviceDoneFormat">{0}: готово.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectGpu">Экран может остаться чёрным: если это ваша единственная видеокарта, вы можете не увидеть это окно, чтобы включить её снова.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectUsb">Клавиатура и мышь на этом контроллере перестанут работать: держите под рукой другую клавиатуру или мышь, иначе включить его снова можно будет только после перезагрузки Windows.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectNetwork">Этот ПК потеряет сеть через этот адаптер.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectAudio">Звук на этом устройстве пропадёт.</sys:String>
+    <sys:String x:Key="Interrupts_SharedDriver">Общий драйвер Windows для нескольких устройств (USB и другие)</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutRecovery">Если устройство перестанет работать, нажмите «Восстановить» на странице прерываний, в том числе в безопасном режиме.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;устройство&gt;\Device Parameters\Interrupt Management</sys:String>
 </ResourceDictionary>

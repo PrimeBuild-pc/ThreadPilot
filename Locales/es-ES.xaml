@@ -1032,5 +1032,11 @@
     <sys:String x:Key="Interrupts_EffectNetwork">La red se corta unos segundos.</sys:String>
     <sys:String x:Key="Interrupts_EffectAudio">El audio se detiene un momento.</sys:String>
     <sys:String x:Key="Interrupts_StatusDeviceDoneFormat">{0}: hecho.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectGpu">La pantalla puede quedarse en negro: si es tu única tarjeta gráfica, quizá no veas esta ventana para volver a habilitarla.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectUsb">El teclado y el ratón de este controlador dejan de funcionar: ten a mano otro teclado o ratón, o puede que no logres volver a habilitarlo hasta reiniciar Windows.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectNetwork">Este PC pierde la red en este adaptador.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectAudio">El sonido de este dispositivo se detiene.</sys:String>
+    <sys:String x:Key="Interrupts_SharedDriver">Controlador compartido de Windows usado por varios dispositivos (USB y otros)</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutRecovery">Si un dispositivo deja de funcionar, usa Restaurar en la página Interrupciones, también en modo seguro.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;dispositivo&gt;\Device Parameters\Interrupt Management</sys:String>
 </ResourceDictionary>

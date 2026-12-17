@@ -1032,5 +1032,11 @@
     <sys:String x:Key="Interrupts_EffectNetwork">Le réseau se coupe quelques secondes.</sys:String>
     <sys:String x:Key="Interrupts_EffectAudio">Le son s'arrête un instant.</sys:String>
     <sys:String x:Key="Interrupts_StatusDeviceDoneFormat">{0} : terminé.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectGpu">L'écran peut rester noir : si c'est votre seule carte graphique, vous risquez de ne plus voir cette fenêtre pour la réactiver.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectUsb">Le clavier et la souris de ce contrôleur cessent de fonctionner : gardez un autre clavier ou une autre souris à portée de main, sinon vous ne pourrez peut-être pas le réactiver avant de redémarrer Windows.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectNetwork">Ce PC perd le réseau sur cet adaptateur.</sys:String>
+    <sys:String x:Key="Interrupts_DisableEffectAudio">Le son de ce périphérique s'arrête.</sys:String>
+    <sys:String x:Key="Interrupts_SharedDriver">Pilote Windows partagé par plusieurs périphériques (USB et autres)</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutRecovery">Si un périphérique ne fonctionne plus, utilisez Restaurer sur la page Interruptions, y compris en mode sans échec.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;périphérique&gt;\Device Parameters\Interrupt Management</sys:String>
 </ResourceDictionary>
