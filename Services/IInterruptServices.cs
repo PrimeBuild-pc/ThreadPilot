@@ -37,4 +37,30 @@ namespace ThreadPilot.Services
         /// <summary>Instance IDs whose ThreadPilot values were removed by someone else, typically a driver update.</summary>
         IReadOnlyCollection<string> GetResetByDriverInstanceIds();
     }
+
+    /// <summary>
+    /// Kernel ETW trace of ISR and DPC events over a short window, attributed to drivers (what LatencyMon shows).
+    /// Runs only when the user asks for a measurement; needs administrator rights.
+    /// </summary>
+    public interface IDriverInterruptTracer
+    {
+        Task<DriverTraceResult> TraceAsync(TimeSpan duration, CancellationToken cancellationToken = default);
+    }
+
+    /// <summary>Enable, disable and restart PCI devices; devices disabled by ThreadPilot are remembered for Restore all.</summary>
+    public interface IDeviceControlService
+    {
+        DeviceControlGuard Check(InterruptDevice device, DeviceControlAction action);
+
+        Task<DeviceControlResult> SetEnabledAsync(InterruptDevice device, bool enabled);
+
+        /// <summary>Restarts the devices so new interrupt settings apply without rebooting Windows.</summary>
+        Task<DeviceControlResult> RestartAsync(IReadOnlyList<InterruptDevice> devices);
+
+        /// <summary>Instance IDs ThreadPilot disabled that are still disabled.</summary>
+        IReadOnlyCollection<string> GetDisabledByThreadPilot();
+
+        /// <summary>Enables again every device ThreadPilot disabled.</summary>
+        Task<DeviceControlResult> EnableAllDisabledByThreadPilotAsync();
+    }
 }

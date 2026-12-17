@@ -31,10 +31,17 @@ namespace ThreadPilot.Models
         int? Bus = null,
         int? Address = null,
         bool? NetConnected = null,
-        bool AudioInUse = true)
+        bool AudioInUse = true,
+        int ProblemCode = 0,
+        string? Service = null)
     {
         /// <summary>IrqPolicySpecifiedProcessors: interrupts go only to the CPUs in AssignmentSetOverride.</summary>
         public const int SpecifiedProcessorsPolicy = 4;
+
+        /// <summary>CM_PROB_DISABLED: the device was disabled (Device Manager, pnputil or ThreadPilot).</summary>
+        public const int DisabledProblemCode = 22;
+
+        public bool IsDisabled => this.ProblemCode == DisabledProblemCode;
 
         /// <summary>IrqPolicySpreadMessagesAcrossAllProcessors, set by storage INFs; never overridden.</summary>
         public const int SpreadMessagesPolicy = 5;
@@ -97,5 +104,44 @@ namespace ThreadPilot.Models
     public sealed record InterruptWriteResult(bool Success, IReadOnlyList<string> Failures)
     {
         public static InterruptWriteResult Ok { get; } = new(true, []);
+    }
+
+    /// <summary>
+    /// Interrupt and DPC work of one kernel driver over a trace. Driver is the module base name (e.g. "amdkmdag.sys");
+    /// InstanceIds are the present PCI devices whose service is that driver (empty for non-PCI drivers such as ndis.sys).
+    /// </summary>
+    public sealed record DriverInterruptLoad(
+        string Driver,
+        IReadOnlyList<string> InstanceIds,
+        long IsrCount,
+        long DpcCount,
+        double IsrMilliseconds,
+        double DpcMilliseconds,
+        double HighestExecutionMicroseconds,
+        int BusiestCpu);
+
+    /// <summary>Result of a driver trace: per-driver totals, or why the trace could not run (Drivers is then empty).</summary>
+    public sealed record DriverTraceResult(TimeSpan Duration, IReadOnlyList<DriverInterruptLoad> Drivers, string? Error);
+
+    public enum DeviceControlAction
+    {
+        Enable,
+        Disable,
+        Restart,
+    }
+
+    /// <summary>Why a device control action is refused; Allowed when it may proceed.</summary>
+    public enum DeviceControlGuard
+    {
+        Allowed,
+        StorageController,
+        SystemDevice,
+        AlreadyInState,
+    }
+
+    /// <summary>RestartRequired: Windows applied the change only after a reboot (pnputil exit code 3010).</summary>
+    public sealed record DeviceControlResult(bool Success, bool RestartRequired, string? Error)
+    {
+        public static DeviceControlResult Ok { get; } = new(true, false, null);
     }
 }

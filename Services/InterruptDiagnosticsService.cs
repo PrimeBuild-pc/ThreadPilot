@@ -154,7 +154,7 @@ namespace ThreadPilot.Services
 
         private List<InterruptDevice> ReadDevices()
         {
-            var entities = new List<(string Id, string Name, string Class, bool Working, string[] Compatible)>();
+            var entities = new List<(string Id, string Name, string Class, int Problem, string[] Compatible)>();
             try
             {
                 using var searcher = new ManagementObjectSearcher(
@@ -173,7 +173,7 @@ namespace ThreadPilot.Services
                             id,
                             device["Name"] as string ?? id,
                             device["PNPClass"] as string ?? string.Empty,
-                            Convert.ToUInt32(device["ConfigManagerErrorCode"] ?? 0u, CultureInfo.InvariantCulture) == 0,
+                            (int)Convert.ToUInt32(device["ConfigManagerErrorCode"] ?? 0u, CultureInfo.InvariantCulture),
                             device["CompatibleID"] as string[] ?? []));
                     }
                 }
@@ -186,7 +186,7 @@ namespace ThreadPilot.Services
 
             // Controllers with at least one working HD Audio function behind them.
             var audioParents = entities
-                .Where(e => e.Working && e.Id.StartsWith(@"HDAUDIO\", StringComparison.OrdinalIgnoreCase))
+                .Where(e => e.Problem == 0 && e.Id.StartsWith(@"HDAUDIO\", StringComparison.OrdinalIgnoreCase))
                 .Select(e => ParentId(e.Id))
                 .OfType<string>()
                 .ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -194,12 +194,12 @@ namespace ThreadPilot.Services
 
             return entities
                 .Where(e => e.Id.StartsWith(@"PCI\", StringComparison.OrdinalIgnoreCase))
-                .Select(e => ReadDevice(e.Id, e.Name, e.Class, e.Working, e.Compatible, audioParents, up))
+                .Select(e => ReadDevice(e.Id, e.Name, e.Class, e.Problem, e.Compatible, audioParents, up))
                 .OfType<InterruptDevice>()
                 .ToList();
         }
 
-        private static InterruptDevice? ReadDevice(string id, string name, string deviceClass, bool working, string[] compatible, HashSet<string> audioParents, HashSet<string> up)
+        private static InterruptDevice? ReadDevice(string id, string name, string deviceClass, int problem, string[] compatible, HashSet<string> audioParents, HashSet<string> up)
         {
             try
             {
@@ -214,7 +214,7 @@ namespace ThreadPilot.Services
                     id,
                     name,
                     deviceClass,
-                    working,
+                    problem == 0,
                     MsiCapable: msi is not null,
                     MsiEnabled: ParseInt(msi?.GetValue("MSISupported")) == 1,
                     MessageLimit: ParseInt(msi?.GetValue("MessageNumberLimit")),
@@ -224,7 +224,9 @@ namespace ThreadPilot.Services
                     Bus: location?.Bus,
                     Address: location?.Address,
                     NetConnected: NetConnected(enumKey, up),
-                    AudioInUse: !hd || audioParents.Contains(id));
+                    AudioInUse: !hd || audioParents.Contains(id),
+                    ProblemCode: problem,
+                    Service: enumKey?.GetValue("Service") as string);
             }
             catch (Exception ex) when (ex is SecurityException or UnauthorizedAccessException or IOException)
             {
