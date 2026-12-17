@@ -1,0 +1,425 @@
+namespace ThreadPilot.Services
+{
+    using System;
+    using System.Buffers.Binary;
+    using System.Collections.Generic;
+    using System.Globalization;
+    using System.IO;
+    using System.Linq;
+    using System.Text.Json;
+    using System.Threading;
+    using System.Threading.Tasks;
+    using Microsoft.Extensions.Logging;
+    using Microsoft.Win32;
+    using ThreadPilot.Models;
+
+    /// <summary>HKLM access of InterruptTweakService, behind a seam so its rules are tested without touching the registry.</summary>
+    internal interface IInterruptRegistry
+    {
+        DateTime LastBootUtc { get; }
+
+        bool KeyExists(string path);
+
+        RegistryValueKind? GetValueKind(string path, string name);
+
+        RegistryTweakHistory.RegistryValue Read(string path, string name);
+
+        /// <summary>Tracked write (RegistryTweakHistory.Write); a null value deletes.</summary>
+        void Write(string path, string name, object? value, RegistryValueKind kind);
+
+        IReadOnlyList<RegistryTweakHistory.TrackedEntry> GetTracked(Func<string, string, bool> filter);
+
+        void Restore(Func<string, string, bool> filter, List<string> residuals, List<string> failures);
+    }
+
+    internal sealed class WindowsInterruptRegistry : IInterruptRegistry
+    {
+        public DateTime LastBootUtc => DateTime.UtcNow - TimeSpan.FromMilliseconds(Environment.TickCount64);
+
+        public bool KeyExists(string path)
+        {
+            using var key = Registry.LocalMachine.OpenSubKey(path);
+            return key != null;
+        }
+
+        public RegistryValueKind? GetValueKind(string path, string name)
+        {
+            using var key = Registry.LocalMachine.OpenSubKey(path);
+            return key?.GetValue(name) == null ? null : key.GetValueKind(name);
+        }
+
+        public RegistryTweakHistory.RegistryValue Read(string path, string name) =>
+            RegistryTweakHistory.Read(Registry.LocalMachine, path, name);
+
+        public void Write(string path, string name, object? value, RegistryValueKind kind) =>
+            RegistryTweakHistory.Write(Registry.LocalMachine, path, name, value, kind);
+
+        public IReadOnlyList<RegistryTweakHistory.TrackedEntry> GetTracked(Func<string, string, bool> filter) =>
+            RegistryTweakHistory.GetTracked(filter);
+
+        public void Restore(Func<string, string, bool> filter, List<string> residuals, List<string> failures) =>
+            RegistryTweakHistory.Restore(residuals, failures, filter);
+    }
+
+    /// <summary>Per-device interrupt affinity, MSI and network RSS writes, all tracked by RegistryTweakHistory.</summary>
+    public sealed class InterruptTweakService : IInterruptTweakService
+    {
+        internal const string EnumPath = @"SYSTEM\CurrentControlSet\Enum\";
+        internal const string InterruptManagement = @"\Device Parameters\Interrupt Management\";
+        internal const string ClassPath = @"SYSTEM\CurrentControlSet\Control\Class\";
+        internal const string RssBaseName = "*RssBaseProcNumber";
+        internal const string RssMaxName = "*MaxRssProcessors";
+
+        private readonly ILogger<InterruptTweakService> logger;
+        private readonly IElevationService elevationService;
+        private readonly ICpuTopologyProvider topologyProvider;
+        private readonly IInterruptRegistry registry;
+        private readonly string statePath;
+        private readonly SemaphoreSlim gate = new(1, 1);
+
+        public InterruptTweakService(
+            ILogger<InterruptTweakService> logger,
+            IElevationService elevationService,
+            ICpuTopologyProvider topologyProvider)
+            : this(logger, elevationService, topologyProvider, new WindowsInterruptRegistry(),
+                Path.Combine(StoragePaths.AppDataRoot, "interrupt_tweaks.json"))
+        {
+        }
+
+        internal InterruptTweakService(
+            ILogger<InterruptTweakService> logger,
+            IElevationService elevationService,
+            ICpuTopologyProvider topologyProvider,
+            IInterruptRegistry registry,
+            string statePath)
+        {
+            this.logger = logger;
+            this.elevationService = elevationService;
+            this.topologyProvider = topologyProvider;
+            this.registry = registry;
+            this.statePath = statePath;
+        }
+
+        public bool RestartPending => IsRestartPending(this.LoadState().LastWriteUtc, this.registry.LastBootUtc);
+
+        internal static bool IsRestartPending(DateTime? lastWriteUtc, DateTime lastBootUtc) => lastWriteUtc > lastBootUtc;
+
+        /// <summary>KAFFINITY as AssignmentSetOverride expects it: 8 bytes, little endian.</summary>
+        internal static byte[] MaskToBytes(ulong mask)
+        {
+            var bytes = new byte[8];
+            BinaryPrimitives.WriteUInt64LittleEndian(bytes, mask);
+            return bytes;
+        }
+
+        internal static string AffinityPolicyPath(string instanceId) => EnumPath + instanceId + InterruptManagement + "Affinity Policy";
+
+        internal static string MsiPath(string instanceId) => EnumPath + instanceId + InterruptManagement + "MessageSignaledInterruptProperties";
+
+        public async Task<InterruptWriteResult> ApplyAsync(IReadOnlyList<InterruptChange> changes)
+        {
+            if (!this.elevationService.IsRunningAsAdministrator())
+            {
+                return NotAdministrator();
+            }
+
+            var topology = changes.Any(change => change.AffinityMask is > 0)
+                ? await this.topologyProvider.GetTopologySnapshotAsync().ConfigureAwait(false)
+                : null;
+            var failures = new List<string>();
+            var writes = new List<PendingWrite>();
+            foreach (var change in changes)
+            {
+                var device = change.Device;
+                if (change.AffinityMask is ulong mask)
+                {
+                    var path = AffinityPolicyPath(device.InstanceId);
+                    if (mask == 0)
+                    {
+                        // Reset puts back what ThreadPilot replaced; values set by others are not ours to delete.
+                        var mine = this.registry.GetTracked((p, _) => p.Equals(path, StringComparison.OrdinalIgnoreCase))
+                            .Where(entry => entry.Current == entry.Written && entry.Original != entry.Written)
+                            .ToList();
+                        if (mine.Count == 0 && device.HasAffinity)
+                        {
+                            failures.Add($"{device.Name}: the affinity was set outside ThreadPilot and was left as is.");
+                        }
+
+                        writes.AddRange(mine.Select(entry => new PendingWrite(path, entry.Name, entry.Original.ToObject(), entry.Original.Kind)));
+                    }
+                    else if (InterruptPolicy.CheckAffinity(device, mask, topology!) is var guard and not InterruptGuardResult.Allowed)
+                    {
+                        failures.Add($"{device.Name}: {Describe(guard)}");
+                    }
+                    else
+                    {
+                        writes.Add(new PendingWrite(path, "DevicePolicy", InterruptDevice.SpecifiedProcessorsPolicy, RegistryValueKind.DWord));
+                        writes.Add(new PendingWrite(path, "AssignmentSetOverride", MaskToBytes(mask), RegistryValueKind.Binary));
+                    }
+                }
+
+                if (change.EnableMsi is bool enable)
+                {
+                    var path = MsiPath(device.InstanceId);
+                    var guard = InterruptPolicy.CheckMsi(device);
+                    if (guard == InterruptGuardResult.Allowed && !this.registry.KeyExists(path))
+                    {
+                        guard = InterruptGuardResult.MsiNotExposedByDriver;
+                    }
+
+                    if (guard != InterruptGuardResult.Allowed)
+                    {
+                        failures.Add($"{device.Name}: {Describe(guard)}");
+                    }
+                    else
+                    {
+                        writes.Add(new PendingWrite(path, "MSISupported", enable ? 1 : 0, RegistryValueKind.DWord));
+                    }
+                }
+            }
+
+            return failures.Count > 0 ? new InterruptWriteResult(false, failures) : await this.WriteAllAsync(writes, null).ConfigureAwait(false);
+        }
+
+        public async Task<InterruptWriteResult> ApplyRssAsync(IReadOnlyList<RssChange> changes)
+        {
+            if (!this.elevationService.IsRunningAsAdministrator())
+            {
+                return NotAdministrator();
+            }
+
+            var failures = new List<string>();
+            var writes = new List<PendingWrite>();
+            foreach (var (adapter, baseProcessor, maxProcessors) in changes)
+            {
+                if (!adapter.Connected)
+                {
+                    failures.Add($"{adapter.AdapterName}: {Describe(InterruptGuardResult.NetworkWithoutLink)}");
+                    continue;
+                }
+
+                if (baseProcessor < (adapter.BaseProcessorMin ?? 0) || baseProcessor > (adapter.BaseProcessorMax ?? int.MaxValue))
+                {
+                    failures.Add($"{adapter.AdapterName}: CPU {baseProcessor} is outside the range the driver accepts.");
+                    continue;
+                }
+
+                if (maxProcessors is < 1)
+                {
+                    failures.Add($"{adapter.AdapterName}: at least one RSS processor is needed.");
+                    continue;
+                }
+
+                AddRssWrite(adapter, RssBaseName, baseProcessor);
+                if (maxProcessors is int max)
+                {
+                    AddRssWrite(adapter, RssMaxName, max);
+                }
+            }
+
+            if (failures.Count > 0)
+            {
+                return new InterruptWriteResult(false, failures);
+            }
+
+            return await this.WriteAllAsync(writes, changes.Select(change => change.Adapter).ToList()).ConfigureAwait(false);
+
+            void AddRssWrite(NetworkRssInfo adapter, string name, int value)
+            {
+                // Keep the driver's own value type: many NICs store RSS keywords as REG_SZ.
+                object? data = this.registry.GetValueKind(adapter.ClassKeyPath, name) switch
+                {
+                    RegistryValueKind.String => value.ToString(CultureInfo.InvariantCulture),
+                    RegistryValueKind.DWord => value,
+                    RegistryValueKind.QWord => (long)value,
+                    _ => null,
+                };
+                if (data == null)
+                {
+                    failures.Add($"{adapter.AdapterName}: the driver does not expose {name}.");
+                    return;
+                }
+
+                writes.Add(new PendingWrite(adapter.ClassKeyPath, name, data, this.registry.GetValueKind(adapter.ClassKeyPath, name)!.Value));
+            }
+        }
+
+        public Task<InterruptWriteResult> RestoreAsync(IReadOnlyCollection<string> instanceIds)
+        {
+            var ids = new HashSet<string>(instanceIds, StringComparer.OrdinalIgnoreCase);
+            var rss = this.LoadState().RssAdapters;
+            return this.RestoreAsync((path, name) => this.InstanceIdOf(path, name, rss) is string id && ids.Contains(id));
+        }
+
+        public Task<InterruptWriteResult> RestoreAllAsync() => this.RestoreAsync(IsManagedEntry);
+
+        public IReadOnlyCollection<string> GetManagedInstanceIds() =>
+            this.InstanceIds(entry => entry.Current == entry.Written);
+
+        /// <summary>Any value ThreadPilot wrote that is back to its original marks the device as reset.</summary>
+        public IReadOnlyCollection<string> GetResetByDriverInstanceIds() =>
+            this.InstanceIds(entry => entry.Current == entry.Original);
+
+        internal static bool IsManagedEntry(string path, string name) =>
+            (path.StartsWith(EnumPath, StringComparison.OrdinalIgnoreCase) && path.Contains(InterruptManagement, StringComparison.OrdinalIgnoreCase))
+            || (path.StartsWith(ClassPath, StringComparison.OrdinalIgnoreCase) && (name == RssBaseName || name == RssMaxName));
+
+        private static InterruptWriteResult NotAdministrator() =>
+            new(false, ["ThreadPilot must run as administrator to change interrupt settings."]);
+
+        private static string Describe(InterruptGuardResult guard) => guard switch
+        {
+            InterruptGuardResult.StorageController => "storage controllers are never changed.",
+            InterruptGuardResult.SpreadPolicyFromDriver => "the driver spreads interrupts across all CPUs; that policy is kept.",
+            InterruptGuardResult.EmptyMask => "choose at least one CPU.",
+            InterruptGuardResult.MaskOutsideProcessors => "the selected CPUs are not all present on this PC.",
+            InterruptGuardResult.MultipleProcessorGroups => "PCs with more than 64 logical processors are not supported.",
+            InterruptGuardResult.DeviceNotWorking => "the device is not working or not present.",
+            InterruptGuardResult.NetworkWithoutLink => "the network adapter has no link.",
+            InterruptGuardResult.MsiNotExposedByDriver => "the driver does not declare MSI support.",
+            _ => guard.ToString(),
+        };
+
+        private string? InstanceIdOf(string path, string name, IReadOnlyDictionary<string, string> rssAdapters)
+        {
+            if (path.StartsWith(EnumPath, StringComparison.OrdinalIgnoreCase))
+            {
+                var end = path.IndexOf(InterruptManagement, StringComparison.OrdinalIgnoreCase);
+                return end > EnumPath.Length ? path[EnumPath.Length..end] : null;
+            }
+
+            return IsManagedEntry(path, name)
+                ? rssAdapters.FirstOrDefault(pair => pair.Value.Equals(path, StringComparison.OrdinalIgnoreCase)).Key
+                : null;
+        }
+
+        private IReadOnlyCollection<string> InstanceIds(Func<RegistryTweakHistory.TrackedEntry, bool> state)
+        {
+            var rss = this.LoadState().RssAdapters;
+            return this.registry.GetTracked(IsManagedEntry)
+                .Where(entry => entry.Original != entry.Written && state(entry))
+                .Select(entry => this.InstanceIdOf(entry.Path, entry.Name, rss))
+                .OfType<string>()
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+        }
+
+        private async Task<InterruptWriteResult> RestoreAsync(Func<string, string, bool> filter)
+        {
+            if (!this.elevationService.IsRunningAsAdministrator())
+            {
+                return NotAdministrator();
+            }
+
+            await this.gate.WaitAsync().ConfigureAwait(false);
+            try
+            {
+                var touched = this.registry.GetTracked(filter).Any(entry => entry.Current != entry.Original);
+                var residuals = new List<string>();
+                var failures = new List<string>();
+                this.registry.Restore(filter, residuals, failures);
+                if (touched)
+                {
+                    this.SaveState(this.LoadState() with { LastWriteUtc = DateTime.UtcNow });
+                }
+
+                // Residuals (later external changes kept) are reported but are not failures.
+                return new InterruptWriteResult(failures.Count == 0, [.. failures, .. residuals]);
+            }
+            finally
+            {
+                this.gate.Release();
+            }
+        }
+
+        private async Task<InterruptWriteResult> WriteAllAsync(IReadOnlyList<PendingWrite> writes, IReadOnlyList<NetworkRssInfo>? rssAdapters)
+        {
+            if (writes.Count == 0)
+            {
+                return InterruptWriteResult.Ok;
+            }
+
+            await this.gate.WaitAsync().ConfigureAwait(false);
+            var done = new List<(string Path, string Name, RegistryTweakHistory.RegistryValue Previous)>();
+            try
+            {
+                foreach (var write in writes)
+                {
+                    var previous = this.registry.Read(write.Path, write.Name);
+                    this.registry.Write(write.Path, write.Name, write.Value, write.Kind);
+                    done.Add((write.Path, write.Name, previous));
+                }
+
+                var state = this.LoadState();
+                var adapters = new Dictionary<string, string>(state.RssAdapters, StringComparer.OrdinalIgnoreCase);
+                foreach (var adapter in rssAdapters ?? [])
+                {
+                    adapters[adapter.InstanceId] = adapter.ClassKeyPath;
+                }
+
+                this.SaveState(new InterruptTweakState(DateTime.UtcNow, adapters));
+                return InterruptWriteResult.Ok;
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogWarning(ex, "Interrupt write failed; rolling back {Count} value(s)", done.Count);
+                foreach (var (path, name, previous) in Enumerable.Reverse(done))
+                {
+                    try
+                    {
+                        this.registry.Write(path, name, previous.ToObject(), previous.Kind);
+                    }
+                    catch (Exception rollbackError)
+                    {
+                        this.logger.LogWarning(rollbackError, "Could not roll back {Path}\\{Name}", path, name);
+                    }
+                }
+
+                return new InterruptWriteResult(false, [$"Windows refused the change ({ex.Message}). Values written in this step were put back."]);
+            }
+            finally
+            {
+                this.gate.Release();
+            }
+        }
+
+        private InterruptTweakState LoadState()
+        {
+            try
+            {
+                if (File.Exists(this.statePath))
+                {
+                    var state = JsonSerializer.Deserialize<InterruptTweakState>(File.ReadAllText(this.statePath));
+                    if (state != null)
+                    {
+                        return state with { RssAdapters = state.RssAdapters ?? new Dictionary<string, string>() };
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogWarning(ex, "Could not read interrupt tweak state");
+            }
+
+            return new InterruptTweakState(null, new Dictionary<string, string>());
+        }
+
+        private void SaveState(InterruptTweakState state)
+        {
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(this.statePath)!);
+                File.WriteAllText(this.statePath, JsonSerializer.Serialize(state));
+            }
+            catch (Exception ex)
+            {
+                // The registry change already happened; only the restart reminder is lost.
+                this.logger.LogWarning(ex, "Could not save interrupt tweak state");
+            }
+        }
+
+        private sealed record PendingWrite(string Path, string Name, object? Value, RegistryValueKind Kind);
+
+        private sealed record InterruptTweakState(DateTime? LastWriteUtc, Dictionary<string, string> RssAdapters);
+    }
+}
