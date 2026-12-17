@@ -150,6 +150,7 @@ namespace ThreadPilot.Services
             services.AddSingleton<IElevatedTaskService, ElevatedTaskService>();
 
             // System tweaks service
+            services.AddSingleton<IInterruptTweakService, InterruptTweakService>();
             services.AddSingleton<ISystemTweaksService, SystemTweaksService>();
 
             // Keyboard shortcut service

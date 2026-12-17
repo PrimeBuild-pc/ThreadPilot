@@ -52,7 +52,43 @@ internal static class RegistryTweakHistory
         }
     }
 
-    internal static void Restore(List<string> residuals, List<string> failures)
+    /// <summary>Tracked changes whose path and value name match the filter, with the value now in the registry.</summary>
+    internal static IReadOnlyList<TrackedEntry> GetTracked(Func<string, string, bool> filter)
+    {
+        lock (Gate)
+        {
+            using var history = Registry.LocalMachine.OpenSubKey(HistoryPath + "\\" + CurrentUserSid);
+            if (history == null)
+            {
+                return [];
+            }
+
+            var entries = new List<TrackedEntry>();
+            foreach (var id in history.GetValueNames())
+            {
+                try
+                {
+                    var change = ReadChange(history, id);
+                    if (change != null && filter(change.Path, change.Name))
+                    {
+                        entries.Add(new TrackedEntry(change.Path, change.Name, change.Original, change.Written,
+                            Read(RootOf(change.Root), change.Path, change.Name)));
+                    }
+                }
+                catch (Exception)
+                {
+                    // An unreadable entry stays for the global Restore, which reports it.
+                }
+            }
+
+            return entries;
+        }
+    }
+
+    internal static void Restore(List<string> residuals, List<string> failures) => Restore(residuals, failures, (_, _) => true);
+
+    /// <summary>Restores only the tracked changes whose path and value name match the filter; the rest stay tracked.</summary>
+    internal static void Restore(List<string> residuals, List<string> failures, Func<string, string, bool> filter)
     {
         lock (Gate)
         {
@@ -69,12 +105,12 @@ internal static class RegistryTweakHistory
                     try
                     {
                         var change = ReadChange(history, id) ?? throw new InvalidOperationException();
-                        var root = change.Root switch
+                        if (!filter(change.Path, change.Name))
                         {
-                            "HKEY_LOCAL_MACHINE" => Registry.LocalMachine,
-                            "HKEY_CURRENT_USER" => Registry.CurrentUser,
-                            _ => throw new InvalidOperationException(),
-                        };
+                            continue;
+                        }
+
+                        var root = RootOf(change.Root);
                         var current = Read(root, change.Path, change.Name);
                         if (ShouldRestore(current, change.Original, change.Written)
                             || (current != change.Original && change.PreviousWritten == current))
@@ -128,7 +164,7 @@ internal static class RegistryTweakHistory
     private static RegistryChange? ReadChange(RegistryKey history, string name) =>
         history.GetValue(name) is string json ? JsonSerializer.Deserialize<RegistryChange>(json) : null;
 
-    private static RegistryValue Read(RegistryKey root, string path, string name)
+    internal static RegistryValue Read(RegistryKey root, string path, string name)
     {
         using var key = root.OpenSubKey(path);
         var value = key?.GetValue(name, null, RegistryValueOptions.DoNotExpandEnvironmentNames);
@@ -145,27 +181,41 @@ internal static class RegistryTweakHistory
         }
 
         using var key = root.CreateSubKey(path);
-        object data = value.Kind switch
-        {
-            RegistryValueKind.DWord => int.Parse(value.Text, CultureInfo.InvariantCulture),
-            RegistryValueKind.QWord => long.Parse(value.Text, CultureInfo.InvariantCulture),
-            RegistryValueKind.String or RegistryValueKind.ExpandString => value.Text,
-            _ => throw new InvalidOperationException("Unsupported registry value type."),
-        };
-        key.SetValue(name, data, value.Kind);
+        key.SetValue(name, value.ToObject()!, value.Kind);
     }
+
+    private static RegistryKey RootOf(string name) => name switch
+    {
+        "HKEY_LOCAL_MACHINE" => Registry.LocalMachine,
+        "HKEY_CURRENT_USER" => Registry.CurrentUser,
+        _ => throw new InvalidOperationException(),
+    };
 
     internal readonly record struct RegistryValue(string? Text, RegistryValueKind Kind)
     {
+        // REG_BINARY is kept as lowercase hex so record equality and the JSON history stay stable.
         internal static RegistryValue From(object? value, RegistryValueKind kind) => value switch
         {
             null => default,
             int dword when kind == RegistryValueKind.DWord => new(dword.ToString(CultureInfo.InvariantCulture), kind),
             long qword when kind == RegistryValueKind.QWord => new(qword.ToString(CultureInfo.InvariantCulture), kind),
             string text when kind is RegistryValueKind.String or RegistryValueKind.ExpandString => new(text, kind),
+            byte[] bytes when kind == RegistryValueKind.Binary => new(Convert.ToHexString(bytes).ToLowerInvariant(), kind),
+            _ => throw new InvalidOperationException("Unsupported registry value type."),
+        };
+
+        /// <summary>The value as RegistryKey.SetValue expects it; null when the value is absent.</summary>
+        internal object? ToObject() => this.Text == null ? null : this.Kind switch
+        {
+            RegistryValueKind.DWord => int.Parse(this.Text, CultureInfo.InvariantCulture),
+            RegistryValueKind.QWord => long.Parse(this.Text, CultureInfo.InvariantCulture),
+            RegistryValueKind.String or RegistryValueKind.ExpandString => this.Text,
+            RegistryValueKind.Binary => Convert.FromHexString(this.Text),
             _ => throw new InvalidOperationException("Unsupported registry value type."),
         };
     }
+
+    internal sealed record TrackedEntry(string Path, string Name, RegistryValue Original, RegistryValue Written, RegistryValue Current);
 
     private sealed record RegistryChange(string Root, string Path, string Name, RegistryValue Original, RegistryValue Written, RegistryValue? PreviousWritten);
 }
