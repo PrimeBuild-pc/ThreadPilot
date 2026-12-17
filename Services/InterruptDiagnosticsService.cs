@@ -207,9 +207,8 @@ namespace ThreadPilot.Services
                 using var msi = Registry.LocalMachine.OpenSubKey($@"{EnumPath}\{id}\{InterruptManagement}\MessageSignaledInterruptProperties");
                 using var affinity = Registry.LocalMachine.OpenSubKey($@"{EnumPath}\{id}\{InterruptManagement}\Affinity Policy");
                 var hd = IsHdAudio(compatible);
-                var location = hd || deviceClass.Equals("Display", StringComparison.OrdinalIgnoreCase)
-                    ? ParseLocation(enumKey?.GetValue("LocationInformation", null, RegistryValueOptions.DoNotExpandEnvironmentNames) as string)
-                    : null;
+                // Every device: GPU audio pairing, and telling apart devices with the same name (several USB controllers).
+                var location = ParseLocation(enumKey?.GetValue("LocationInformation", null, RegistryValueOptions.DoNotExpandEnvironmentNames) as string);
                 return new InterruptDevice(
                     id,
                     name,

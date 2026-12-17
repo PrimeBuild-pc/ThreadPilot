@@ -467,6 +467,33 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task Restore_OffersARestartAndBringsTheBannerBackAfterAnEarlierRestart()
+        {
+            var harness = new Harness();
+            var pending = false;
+            harness.Tweaks.SetupGet(service => service.RestartPending).Returns(() => pending);
+            harness.Tweaks.Setup(service => service.ApplyAsync(It.IsAny<IReadOnlyList<InterruptChange>>()))
+                .Callback(() => pending = true)
+                .ReturnsAsync(InterruptWriteResult.Ok);
+            harness.Tweaks.Setup(service => service.RestoreAsync(It.IsAny<IReadOnlyList<string>>()))
+                .ReturnsAsync(InterruptWriteResult.Ok);
+            harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>())).ReturnsAsync([Device("NIC", deviceClass: "Net")]);
+            var viewModel = harness.CreateViewModel();
+            await viewModel.LoadAsync();
+            var answers = new Queue<bool>([true, true, false]); // MSI yes, restart yes; after Restore: restart no
+            var prompts = new List<string>();
+            viewModel.ConfirmPrompt = (message, _) => { prompts.Add(message); return answers.Dequeue(); };
+            var nic = viewModel.DeviceRows.Single(row => row.Name == "NIC");
+            await nic.ToggleMsiCommand!.ExecuteAsync(null);
+            Assert.False(viewModel.RestartPending);
+
+            await viewModel.DeviceRows.Single(row => row.Name == "NIC").RestoreCommand!.ExecuteAsync(null);
+
+            Assert.Equal(3, prompts.Count);
+            Assert.True(viewModel.RestartPending);
+        }
+
+        [Fact]
         public async Task SharedWindowsDrivers_AreNamedAndTheGraphicsOneGoesToTheGpu()
         {
             var harness = new Harness();

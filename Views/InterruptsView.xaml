@@ -8,6 +8,14 @@
              d:DesignHeight="700" d:DesignWidth="1000">
 
     <UserControl.Resources>
+        <!-- The house button style draws disabled buttons like enabled ones; on this page many are disabled on purpose. -->
+        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.4"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
         <Style x:Key="InterruptCardStyle" TargetType="Border">
             <Setter Property="Background" Value="{DynamicResource CardSurfaceBrush}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
@@ -18,7 +26,7 @@
         </Style>
         <Style x:Key="InterruptBannerStyle" TargetType="Border" BasedOn="{StaticResource InterruptCardStyle}">
             <Setter Property="Background" Value="{DynamicResource WarningBackgroundBrush}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource WarningBorderBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource WarningTextBrush}"/>
         </Style>
         <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -149,7 +157,7 @@
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding HotCoreIsAlert}" Value="True">
                                         <Setter Property="Background" Value="{DynamicResource ErrorBackgroundBrush}"/>
-                                        <Setter Property="BorderBrush" Value="{DynamicResource ErrorBorderBrush}"/>
+                                        <Setter Property="BorderBrush" Value="{DynamicResource ErrorTextBrush}"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
@@ -399,11 +407,11 @@
                                                 <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding IsReadOnly}" Value="True">
-                                                        <Setter Property="BorderBrush" Value="{DynamicResource WarningBorderBrush}"/>
+                                                        <Setter Property="BorderBrush" Value="{DynamicResource WarningTextBrush}"/>
                                                         <Setter Property="Background" Value="{DynamicResource WarningBackgroundBrush}"/>
                                                     </DataTrigger>
                                                     <DataTrigger Binding="{Binding StatusKind}" Value="Error">
-                                                        <Setter Property="BorderBrush" Value="{DynamicResource ErrorBorderBrush}"/>
+                                                        <Setter Property="BorderBrush" Value="{DynamicResource ErrorTextBrush}"/>
                                                         <Setter Property="Background" Value="{DynamicResource ErrorBackgroundBrush}"/>
                                                     </DataTrigger>
                                                 </Style.Triggers>
@@ -415,11 +423,11 @@
                                                     <Border.Style>
                                                         <Style TargetType="Border" BasedOn="{StaticResource ChipStyle}">
                                                             <Setter Property="Background" Value="{DynamicResource SuccessBackgroundBrush}"/>
-                                                            <Setter Property="BorderBrush" Value="{DynamicResource SuccessBorderBrush}"/>
+                                                            <Setter Property="BorderBrush" Value="{DynamicResource SuccessTextBrush}"/>
                                                             <Style.Triggers>
                                                                 <DataTrigger Binding="{Binding StatusKind}" Value="Error">
                                                                     <Setter Property="Background" Value="{DynamicResource ErrorBackgroundBrush}"/>
-                                                                    <Setter Property="BorderBrush" Value="{DynamicResource ErrorBorderBrush}"/>
+                                                                    <Setter Property="BorderBrush" Value="{DynamicResource ErrorTextBrush}"/>
                                                                 </DataTrigger>
                                                             </Style.Triggers>
                                                         </Style>
@@ -451,7 +459,7 @@
                                                 <Run Text=" · "/>
                                                 <Run Text="{Binding AffinityText, Mode=OneWay}" FontWeight="SemiBold"/>
                                             </TextBlock>
-                                            <TextBlock Text="{Binding DriverLoadText}" Style="{StaticResource HintTextStyle}" Foreground="{DynamicResource WarningTextBrush}" Margin="0,2,0,0"
+                                            <TextBlock Text="{Binding DriverLoadText}" Style="{StaticResource HintTextStyle}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,2,0,0"
                                                        Visibility="{Binding DriverLoadText, Converter={StaticResource StringToVisibilityConverter}}"/>
                                             <TextBlock Text="{Binding AffinityBlockedReason}" Style="{StaticResource ReasonTextStyle}" Margin="0,4,0,0"/>
                                             <TextBlock Text="{Binding MsiBlockedReason}" Style="{StaticResource ReasonTextStyle}"/>

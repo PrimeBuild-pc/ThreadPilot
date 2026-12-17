@@ -435,7 +435,7 @@ namespace ThreadPilot.ViewModels
             var row = new InterruptDeviceRow
             {
                 Device = device,
-                Name = device.Name,
+                Name = this.DisplayName(device),
                 RoleText = role switch
                 {
                     InterruptRole.Gpu => this.Localize("Interrupts_RoleGpu", "Graphics"),
@@ -474,7 +474,7 @@ namespace ThreadPilot.ViewModels
             row.ApplyCommand = new AsyncRelayCommand(() => this.ApplyDeviceAffinityAsync(row));
             row.ToggleMsiCommand = new AsyncRelayCommand(() => this.ToggleMsiAsync(row));
             row.ToggleEnabledCommand = new AsyncRelayCommand(() => this.ToggleEnabledAsync(row));
-            row.RestoreCommand = new AsyncRelayCommand(() => this.RestoreAsync(row.Device.InstanceId, row.Name));
+            row.RestoreCommand = new AsyncRelayCommand(() => this.RestoreAsync(row.Device.InstanceId, row.Name, row.Device));
             return row;
         }
 
@@ -489,6 +489,12 @@ namespace ThreadPilot.ViewModels
             this.localizationService.LanguageChanged -= this.OnLanguageChanged;
             base.OnDispose();
         }
+
+        /// <summary>The device name, plus its PCI location when another device has the same name (several USB controllers).</summary>
+        private string DisplayName(InterruptDevice device) =>
+            device.Bus is int bus && this.devices.Count(other => other.Name == device.Name) > 1
+                ? $"{device.Name} (PCI {bus}:{(device.Address ?? 0) >> 16}.{(device.Address ?? 0) & 0xFFFF})"
+                : device.Name;
 
         private static string FormatCpus(ulong mask) =>
             "CPU " + string.Join(", ", Enumerable.Range(0, 64).Where(cpu => (mask & (1UL << cpu)) != 0));
@@ -778,7 +784,7 @@ namespace ThreadPilot.ViewModels
                     false => this.Localize("Interrupts_RssOff", "RSS off: all receive work lands on one core"),
                     null => this.Localize("Interrupts_ModeNotExposed", "Not exposed"),
                 },
-                SuggestedText = suggested == null ? string.Empty : this.Localize("Interrupts_RssSuggestedFormat", "Suggested first CPU: {0}", suggested.Value),
+                SuggestedText = suggested == null || blocked.Length > 0 ? string.Empty : this.Localize("Interrupts_RssSuggestedFormat", "Suggested first CPU: {0}", suggested.Value),
                 CanApply = blocked.Length == 0,
                 BlockedReason = blocked,
                 IsManaged = managed,
@@ -807,9 +813,9 @@ namespace ThreadPilot.ViewModels
                     _ => this.Localize("Interrupts_LayoutWillSet", "Will be set"),
                 };
                 this.LayoutRows.Add(new InterruptLayoutPreviewRow(
-                    row.Device.Name,
+                    this.DisplayName(row.Device),
                     row.Device.HasAffinity ? FormatCpus(row.Device.AffinityMask) : driverDefault,
-                    "CPU " + row.Cpu.ToString(CultureInfo.InvariantCulture),
+                    row.Skip == null ? "CPU " + row.Cpu.ToString(CultureInfo.InvariantCulture) : "–",
                     status,
                     row.Skip == null && !row.AlreadySet));
             }
@@ -1027,9 +1033,12 @@ namespace ThreadPilot.ViewModels
             return true;
         }
 
-        private async Task RestoreAsync(string instanceId, string name)
+        private async Task RestoreAsync(string instanceId, string name, InterruptDevice? device = null)
         {
-            await this.WriteAsync("Restore", name, () => this.tweaks.RestoreAsync([instanceId]), [instanceId]);
+            if (await this.WriteAsync("Restore", name, () => this.tweaks.RestoreAsync([instanceId]), [instanceId]) && device != null)
+            {
+                await this.OfferRestartAsync([device]);
+            }
         }
 
         private async Task<bool> WriteAsync(string action, string target, Func<Task<InterruptWriteResult>> write, IEnumerable<string>? instanceIds = null)
@@ -1047,6 +1056,8 @@ namespace ThreadPilot.ViewModels
                     this.SetStatus(result.Failures.Count == 0 ? done : done + " " + string.Join("; ", result.Failures), false);
                     // Without the ids (restore all) every device counts as waiting for Windows.
                     this.writtenSinceOpen.UnionWith(instanceIds ?? ["*"]);
+                    // A device restarted earlier runs the old values again until its next restart.
+                    this.restartedSinceOpen.ExceptWith(instanceIds ?? []);
                     await this.LogUserActionAsync("InterruptTweakApplied", $"{action}: {target}", "Interrupts");
                 }
                 else
