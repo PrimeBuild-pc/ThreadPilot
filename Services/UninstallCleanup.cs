@@ -141,6 +141,7 @@ internal static partial class UninstallCleanup
                         });
                     }
 
+                    Attempt("Devices disabled by ThreadPilot", failures, () => DeviceControlService.EnableAllForUninstall(failures));
                     Attempt("Windows registry recovery", failures, () => RegistryTweakHistory.Restore(residuals, failures));
                     Attempt("Power plan and SysMain recovery", failures, () => WindowsTweakHistory.Restore(residuals, failures));
                     if (failures.Count != 0)
