@@ -1,0 +1,261 @@
+<UserControl x:Class="ThreadPilot.Views.InterruptsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <Style x:Key="InterruptCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource CardSurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="16,12"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+        <Style x:Key="InterruptBannerStyle" TargetType="Border" BasedOn="{StaticResource InterruptCardStyle}">
+            <Setter Property="BorderBrush" Value="{DynamicResource WarningTextBrush}"/>
+        </Style>
+        <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+        </Style>
+        <Style x:Key="HintTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style x:Key="ReasonTextStyle" TargetType="TextBlock" BasedOn="{StaticResource HintTextStyle}">
+            <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}"/>
+            <Setter Property="Visibility" Value="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource StringToVisibilityConverter}}"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="{DynamicResource InterruptsView_Title}" Style="{StaticResource PageTitleTextStyle}" Margin="0,0,0,4"/>
+                <TextBlock Text="{DynamicResource InterruptsView_Subtitle}" Style="{StaticResource PageSubtitleTextStyle}"/>
+                <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource HintTextStyle}" Margin="0,6,0,0"
+                           Visibility="{Binding StatusMessage, Converter={StaticResource StringToVisibilityConverter}}"/>
+                <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource ReasonTextStyle}" Margin="0,6,0,0"/>
+            </StackPanel>
+            <ui:Button Grid.Column="1"
+                       VerticalAlignment="Top"
+                       Icon="{ui:SymbolIcon ArrowClockwise24}"
+                       Content="{DynamicResource InterruptsView_Refresh}"
+                       Command="{Binding LoadCommand}"
+                       IsEnabled="{Binding IsSampling, Converter={StaticResource InverseBooleanConverter}}"/>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel MaxWidth="980" HorizontalAlignment="Stretch" Margin="0,0,12,12">
+
+                <!-- Banners -->
+                <Border Style="{StaticResource InterruptBannerStyle}"
+                        Visibility="{Binding RestartPending, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <TextBlock Text="{DynamicResource InterruptsView_RestartPending}" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                </Border>
+                <Border Style="{StaticResource InterruptBannerStyle}"
+                        Visibility="{Binding ResetByDriverText, Converter={StaticResource StringToVisibilityConverter}}">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="{DynamicResource InterruptsView_ApplyAgain}" Command="{Binding ApplyAgainCommand}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding ResetByDriverText}" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    </DockPanel>
+                </Border>
+                <Border Style="{StaticResource InterruptBannerStyle}"
+                        Visibility="{Binding GameConflictText, Converter={StaticResource StringToVisibilityConverter}}">
+                    <TextBlock Text="{Binding GameConflictText}" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                </Border>
+
+                <!-- 1. Driver load per CPU -->
+                <Border Style="{StaticResource InterruptCardStyle}">
+                    <StackPanel>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource InterruptsView_Measure}" Command="{Binding SampleLoadCommand}"
+                                    IsEnabled="{Binding IsSampling, Converter={StaticResource InverseBooleanConverter}}"/>
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource InterruptsView_LoadTitle}" Style="{StaticResource SectionTitleStyle}"/>
+                                <TextBlock Text="{DynamicResource InterruptsView_LoadDescription}" Style="{StaticResource HintTextStyle}" Margin="0,2,12,0"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <ProgressBar Height="4" Margin="0,8,0,0" IsIndeterminate="{Binding IsSampling}"
+                                     Visibility="{Binding IsSampling, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,4">
+                            <Rectangle Width="10" Height="10" Fill="{DynamicResource AccentFillColorDefaultBrush}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource InterruptsView_LegendPrograms}" Style="{StaticResource HintTextStyle}" Margin="4,0,12,0"/>
+                            <Rectangle Width="10" Height="10" Fill="{DynamicResource WarningTextBrush}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{DynamicResource InterruptsView_LegendDrivers}" Style="{StaticResource HintTextStyle}" Margin="4,0,0,0"/>
+                        </StackPanel>
+                        <ItemsControl ItemsSource="{Binding CpuLoads}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="60"/>
+                                            <ColumnDefinition Width="250"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding CpuText}" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Rectangle Height="10" Width="{Binding ProgramsWidth}" Fill="{DynamicResource AccentFillColorDefaultBrush}"/>
+                                            <Rectangle Height="10" Width="{Binding DriverWidth}" Fill="{DynamicResource WarningTextBrush}"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="2" Text="{Binding DetailText}" Style="{StaticResource HintTextStyle}" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{Binding VerdictText}" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{DynamicResource TextPrimaryBrush}"
+                                   Visibility="{Binding VerdictText, Converter={StaticResource StringToVisibilityConverter}}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 2. Devices -->
+                <Border Style="{StaticResource InterruptCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource InterruptsView_DevicesTitle}" Style="{StaticResource SectionTitleStyle}"/>
+                        <TextBlock Text="{DynamicResource InterruptsView_DevicesDescription}" Style="{StaticResource HintTextStyle}" Margin="0,2,0,8"/>
+                        <ItemsControl ItemsSource="{Binding DeviceRows}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="0,8">
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                <Border Background="{DynamicResource SoftSelectionBackgroundBrush}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0"
+                                                        Visibility="{Binding IsManaged, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                    <TextBlock Text="{DynamicResource InterruptsView_ManagedBadge}" FontSize="11" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Style="{StaticResource HintTextStyle}" Margin="0,2,0,0">
+                                                <Run Text="{Binding RoleText, Mode=OneWay}"/>
+                                                <Run Text=" · "/>
+                                                <Run Text="{Binding ModeText, Mode=OneWay}"/>
+                                                <Run Text=" · "/>
+                                                <Run Text="{Binding AffinityText, Mode=OneWay}"/>
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding AffinityBlockedReason}" Style="{StaticResource ReasonTextStyle}" Margin="0,4,0,0"/>
+                                            <StackPanel>
+                                                <StackPanel.Style>
+                                                    <Style TargetType="StackPanel">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsReadOnly}" Value="True">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </StackPanel.Style>
+                                                <WrapPanel Margin="0,6,0,0">
+                                                    <ComboBox ItemsSource="{Binding CpuChoices}" SelectedItem="{Binding SelectedCpu}" DisplayMemberPath="Label" MinWidth="160"
+                                                              IsEnabled="{Binding CanSetAffinity}" AutomationProperties.Name="{DynamicResource InterruptsView_CoreChoice}" Margin="0,0,8,4"/>
+                                                    <Button Content="{DynamicResource InterruptsView_Apply}" Command="{Binding ApplyCommand}" IsEnabled="{Binding CanSetAffinity}" Margin="0,0,8,4"/>
+                                                    <Button Content="{Binding MsiToggleText}" Command="{Binding ToggleMsiCommand}" IsEnabled="{Binding CanToggleMsi}" Margin="0,0,8,4"/>
+                                                    <Button Content="{DynamicResource InterruptsView_Restore}" Command="{Binding RestoreCommand}" IsEnabled="{Binding IsManaged}" Margin="0,0,8,4"/>
+                                                </WrapPanel>
+                                                <TextBlock Text="{Binding MsiBlockedReason}" Style="{StaticResource ReasonTextStyle}"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- 3. Suggested layout -->
+                <Border Style="{StaticResource InterruptCardStyle}">
+                    <StackPanel>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource InterruptsView_ShowLayout}" Command="{Binding PreviewLayoutCommand}"/>
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource InterruptsView_LayoutTitle}" Style="{StaticResource SectionTitleStyle}"/>
+                                <TextBlock Text="{DynamicResource InterruptsView_LayoutDescription}" Style="{StaticResource HintTextStyle}" Margin="0,2,12,0"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <StackPanel Margin="0,8,0,0" Visibility="{Binding HasLayoutPreview, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <ItemsControl ItemsSource="{Binding LayoutRows}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="70"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding DeviceName}" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding CpuText}" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                            <TextBlock Grid.Column="2" Text="{Binding StatusText}" Style="{StaticResource HintTextStyle}"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Button Content="{DynamicResource InterruptsView_ApplyLayout}" Command="{Binding ApplyLayoutCommand}" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- 4. Network RSS -->
+                <Border Style="{StaticResource InterruptCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource InterruptsView_RssTitle}" Style="{StaticResource SectionTitleStyle}"/>
+                        <TextBlock Text="{DynamicResource InterruptsView_RssDescription}" Style="{StaticResource HintTextStyle}" Margin="0,2,0,8"/>
+                        <ItemsControl ItemsSource="{Binding RssRows}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="0,8">
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                <Border Background="{DynamicResource SoftSelectionBackgroundBrush}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0"
+                                                        Visibility="{Binding IsManaged, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                    <TextBlock Text="{DynamicResource InterruptsView_ManagedBadge}" FontSize="11" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding StateText}" Style="{StaticResource HintTextStyle}" Margin="0,2,0,0"/>
+                                            <TextBlock Text="{Binding SuggestedText}" Style="{StaticResource HintTextStyle}"
+                                                       Visibility="{Binding SuggestedText, Converter={StaticResource StringToVisibilityConverter}}"/>
+                                            <TextBlock Text="{Binding BlockedReason}" Style="{StaticResource ReasonTextStyle}"/>
+                                            <WrapPanel Margin="0,6,0,0">
+                                                <Button Content="{DynamicResource InterruptsView_ApplySuggested}" Command="{Binding ApplyCommand}" IsEnabled="{Binding CanApply}" Margin="0,0,8,0"/>
+                                                <Button Content="{DynamicResource InterruptsView_Restore}" Command="{Binding RestoreCommand}" IsEnabled="{Binding IsManaged}"/>
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- 6. Restore all and recovery -->
+                <Border Style="{StaticResource InterruptCardStyle}">
+                    <StackPanel>
+                        <ui:Button Icon="{ui:SymbolIcon ArrowUndo24}" Content="{DynamicResource InterruptsView_RestoreAll}" Command="{Binding RestoreAllCommand}" HorizontalAlignment="Left"/>
+                        <Expander Header="{DynamicResource InterruptsView_RecoveryTitle}" Margin="0,12,0,0">
+                            <StackPanel Margin="0,6,0,0">
+                                <TextBlock Text="{DynamicResource InterruptsView_RecoveryStep1}" Style="{StaticResource HintTextStyle}" Margin="0,0,0,4"/>
+                                <TextBlock Text="{DynamicResource InterruptsView_RecoveryStep2}" Style="{StaticResource HintTextStyle}" Margin="0,0,0,4"/>
+                                <TextBlock Text="{DynamicResource InterruptsView_RecoveryStep3}" Style="{StaticResource HintTextStyle}" Margin="0,0,0,4"/>
+                                <TextBox Text="{DynamicResource InterruptsView_RecoveryKey}" IsReadOnly="True" TextWrapping="Wrap"
+                                         AutomationProperties.Name="{DynamicResource InterruptsView_RecoveryStep3}"/>
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
