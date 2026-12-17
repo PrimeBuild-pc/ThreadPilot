@@ -721,6 +721,7 @@
             Services.Cli.TweakCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<ISystemTweaksService>(), this.serviceProvider.GetRequiredService<IGameSessionService>(), this.serviceProvider.GetRequiredService<IApplicationSettingsService>(), this.serviceProvider.GetRequiredService<IPowerPlanService>());
             Services.Cli.SettingsCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IApplicationSettingsService>(), this.serviceProvider.GetRequiredService<ConfigurationBackupService>(), this.serviceProvider.GetRequiredService<IUpdateService>());
             Services.Cli.DiagnosticsCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IPerformanceMonitoringService>(), this.serviceProvider.GetRequiredService<IEnhancedLoggingService>(), this.serviceProvider.GetRequiredService<IApplicationSettingsService>(), this.serviceProvider.GetRequiredService<IActivityAuditService>());
+            Services.Cli.InterruptCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IInterruptDiagnosticsService>());
             Services.Cli.LiveCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IPerformanceMonitoringService>(), this.serviceProvider.GetRequiredService<IEnhancedLoggingService>());
 
             this.ApplyCommandLineControl(this.settingsService.Settings.EnableCommandLineControl);
@@ -2218,6 +2219,7 @@
             this.PerformanceViewControl.Visibility = tag == "Performance" ? Visibility.Visible : Visibility.Collapsed;
             this.LogViewerViewControl.Visibility = tag == "Logs" ? Visibility.Visible : Visibility.Collapsed;
             this.SystemTweaksView.Visibility = tag == "Tweaks" ? Visibility.Visible : Visibility.Collapsed;
+            this.InterruptsViewControl.Visibility = tag == "Interrupts" ? Visibility.Visible : Visibility.Collapsed;
             this.SettingsView.Visibility = tag == "Settings" ? Visibility.Visible : Visibility.Collapsed;
 
             if (string.Equals(tag, "Rules", StringComparison.Ordinal))
@@ -2239,6 +2241,7 @@
             this.NavPerf.IsActive = tag == "Performance";
             this.NavLogs.IsActive = tag == "Logs";
             this.NavTweaks.IsActive = tag == "Tweaks";
+            this.NavInterrupts.IsActive = tag == "Interrupts";
             this.NavSettings.IsActive = tag == "Settings";
 
             if (!this.IsVisible)
@@ -2280,6 +2283,12 @@
                         break;
                     case "Tweaks":
                         await this.systemTweaksViewModel.LoadAsync();
+                        break;
+                    case "Interrupts":
+                        // Resolved on first visit: the page samples the driver load once here, then only on demand.
+                        var interrupts = this.serviceProvider.GetRequiredService<InterruptsViewModel>();
+                        this.InterruptsViewControl.DataContext = interrupts;
+                        await interrupts.LoadAsync();
                         break;
                     case "Settings":
                         await this.settingsViewModel.InitializeAsync();

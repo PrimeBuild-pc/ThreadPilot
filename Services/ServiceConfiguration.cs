@@ -150,7 +150,11 @@ namespace ThreadPilot.Services
             services.AddSingleton<IElevatedTaskService, ElevatedTaskService>();
 
             // System tweaks service
+            services.AddSingleton<IInterruptTweakService, InterruptTweakService>();
+            services.AddSingleton<IDeviceControlService, DeviceControlService>();
             services.AddSingleton<ISystemTweaksService, SystemTweaksService>();
+            services.AddSingleton<IInterruptDiagnosticsService, InterruptDiagnosticsService>();
+            services.AddSingleton<IDriverInterruptTracer, DriverInterruptTracer>();
 
             // Keyboard shortcut service
             services.AddSingleton<IKeyboardShortcutService, KeyboardShortcutService>();
@@ -176,6 +180,7 @@ namespace ThreadPilot.Services
                 () => sp.GetRequiredService<PerformanceViewModel>()));
             services.AddTransient<LogViewerViewModel>();
             services.AddTransient<SystemTweaksViewModel>();
+            services.AddTransient<InterruptsViewModel>();
 
             // Views - Transient for proper lifecycle management
             services.AddTransient<MainWindow>();

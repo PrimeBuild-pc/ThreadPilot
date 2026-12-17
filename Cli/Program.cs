@@ -30,6 +30,7 @@ namespace ThreadPilot.Cli
             root.Subcommands.Add(TweakCommands.GameBoost());
             root.Subcommands.Add(LiveCommands.Top());
             root.Subcommands.Add(DiagnosticsCommands.Perf());
+            root.Subcommands.Add(LatencyCommand.Create());
             root.Subcommands.Add(DiagnosticsCommands.Log());
             root.Subcommands.Add(DiagnosticsCommands.Settings());
             root.Subcommands.Add(DiagnosticsCommands.Update());

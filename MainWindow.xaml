@@ -142,6 +142,11 @@
                             <ui:SymbolIcon Symbol="Wrench24"/>
                         </ui:NavigationViewItem.Icon>
                     </ui:NavigationViewItem>
+                    <ui:NavigationViewItem x:Name="NavInterrupts" Content="{DynamicResource MainWindow_NavInterrupts}" Tag="Interrupts" TargetPageTag="Interrupts" Click="NavMenuItem_Click">
+                        <ui:NavigationViewItem.Icon>
+                            <ui:SymbolIcon Symbol="Flash24"/>
+                        </ui:NavigationViewItem.Icon>
+                    </ui:NavigationViewItem>
                 </ui:NavigationView.MenuItems>
                 
                 <ui:NavigationView.FooterMenuItems>
@@ -260,6 +265,7 @@
                         <views:PerformanceView x:Name="PerformanceViewControl" Visibility="Collapsed"/>
                         <views:LogViewerView x:Name="LogViewerViewControl" Visibility="Collapsed"/>
                         <views:SystemTweaksView x:Name="SystemTweaksView" Visibility="Collapsed"/>
+                        <views:InterruptsView x:Name="InterruptsViewControl" Visibility="Collapsed"/>
                         <views:SettingsView x:Name="SettingsView" Visibility="Collapsed"/>
                     </Grid>
                 </Grid>

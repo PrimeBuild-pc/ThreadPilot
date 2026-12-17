@@ -37,6 +37,7 @@ Run `tp --help` or `tp <command> --help` for every option.
 | `tweak` | `list`, `get <name>`, `set <name> on\|off` |
 | `gameboost` | `status`, `inspect`, `on`, `off`, `lists show\|add\|remove` |
 | `perf` | `snapshot`, `history`, `live`, `clear-history` |
+| `latency` | per-CPU interrupt + DPC load and hot core, PCI device interrupt settings (MSI, affinity), network RSS `[--seconds N]` (read only) |
 | `log` | `show [--level --since --count]`, `tail [-f]`, `path`, `clear [--older-than]`, `export <file>` |
 | `settings` | `get [key]`, `set <key> <value>`, `export <file>`, `import <file>`, `reset` |
 | `update` | `check`, `install` (Store builds: updates come from the Store) |
