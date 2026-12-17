@@ -151,6 +151,7 @@ namespace ThreadPilot.Services
 
             // System tweaks service
             services.AddSingleton<ISystemTweaksService, SystemTweaksService>();
+            services.AddSingleton<IInterruptDiagnosticsService, InterruptDiagnosticsService>();
 
             // Keyboard shortcut service
             services.AddSingleton<IKeyboardShortcutService, KeyboardShortcutService>();
