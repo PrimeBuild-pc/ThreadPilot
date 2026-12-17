@@ -176,6 +176,7 @@ namespace ThreadPilot.Services
                 () => sp.GetRequiredService<PerformanceViewModel>()));
             services.AddTransient<LogViewerViewModel>();
             services.AddTransient<SystemTweaksViewModel>();
+            services.AddTransient<InterruptsViewModel>();
 
             // Views - Transient for proper lifecycle management
             services.AddTransient<MainWindow>();

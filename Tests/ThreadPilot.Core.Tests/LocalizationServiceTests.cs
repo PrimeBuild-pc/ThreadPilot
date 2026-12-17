@@ -279,6 +279,7 @@ namespace ThreadPilot.Core.Tests
                 Path.Combine("Views", "PerformanceView.xaml"),
                 Path.Combine("Views", "LogViewerView.xaml"),
                 Path.Combine("Views", "SystemTweaksView.xaml"),
+                Path.Combine("Views", "InterruptsView.xaml"),
                 Path.Combine("Views", "SettingsView.xaml"),
                 Path.Combine("Views", "SettingsWindow.xaml"),
             };
