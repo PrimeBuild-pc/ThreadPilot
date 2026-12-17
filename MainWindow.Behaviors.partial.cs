@@ -721,6 +721,7 @@
             Services.Cli.TweakCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<ISystemTweaksService>(), this.serviceProvider.GetRequiredService<IGameSessionService>(), this.serviceProvider.GetRequiredService<IApplicationSettingsService>(), this.serviceProvider.GetRequiredService<IPowerPlanService>());
             Services.Cli.SettingsCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IApplicationSettingsService>(), this.serviceProvider.GetRequiredService<ConfigurationBackupService>(), this.serviceProvider.GetRequiredService<IUpdateService>());
             Services.Cli.DiagnosticsCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IPerformanceMonitoringService>(), this.serviceProvider.GetRequiredService<IEnhancedLoggingService>(), this.serviceProvider.GetRequiredService<IApplicationSettingsService>(), this.serviceProvider.GetRequiredService<IActivityAuditService>());
+            Services.Cli.InterruptCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IInterruptDiagnosticsService>());
             Services.Cli.LiveCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IPerformanceMonitoringService>(), this.serviceProvider.GetRequiredService<IEnhancedLoggingService>());
 
             this.ApplyCommandLineControl(this.settingsService.Settings.EnableCommandLineControl);
