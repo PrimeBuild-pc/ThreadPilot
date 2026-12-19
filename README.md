@@ -200,7 +200,7 @@ Release packages: `./build/build-release.ps1`.
 
 ## 🧩 How it works
 
-The window, the tray and the `tp` command line are separate front ends over the same services. `tp` reaches the running app through a local named pipe, so both apply changes the same way. A rule matches a process when it starts, then the services apply the CPU set, power plan and memory priority through Windows APIs.
+The window, the tray and the `tp` command line are separate front ends over the same services. `tp` reaches the running app through a local named pipe, so both apply changes the same way. When a process starts, persistent rules apply its CPU set and memory priority. Power plans follow separate per-process associations. All of it goes through Windows APIs.
 
 ```mermaid
 flowchart LR
@@ -220,8 +220,9 @@ flowchart LR
         Topo["CPU topology"]
     end
     Mon -- "process started" --> Rules
+    Mon -- "process started" --> Assoc["Power plan associations"]
     Rules --> Aff
-    Rules --> Pow
+    Assoc --> Pow
     Rules --> Mem
     Topo --> Aff
     Rules <--> Store[("Rules and settings on disk")]
