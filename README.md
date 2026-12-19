@@ -198,6 +198,39 @@ dotnet run --project ThreadPilot.csproj --configuration Release
 
 Release packages: `./build/build-release.ps1`.
 
+## 🧩 How it works
+
+The window, the tray and the `tp` command line are separate front ends over the same services. `tp` reaches the running app through a local named pipe, so both apply changes the same way. When a process starts, persistent rules apply its CPU set and memory priority. Power plans follow separate per-process associations. All of it goes through Windows APIs.
+
+```mermaid
+flowchart LR
+    subgraph Front["Front ends"]
+        UI["WPF window and tray"]
+        CLI["tp command line"]
+    end
+    CLI -- "local named pipe" --> Disp["Command dispatcher"]
+    UI --> Svc
+    Disp --> Svc
+    subgraph Svc["Services"]
+        Mon["Process monitor"]
+        Rules["Persistent rules engine"]
+        Aff["Affinity and CPU sets"]
+        Pow["Power plans"]
+        Mem["Memory priority"]
+        Topo["CPU topology"]
+    end
+    Mon -- "process started" --> Rules
+    Mon -- "process started" --> Assoc["Power plan associations"]
+    Rules --> Aff
+    Assoc --> Pow
+    Rules --> Mem
+    Topo --> Aff
+    Rules <--> Store[("Rules and settings on disk")]
+    Aff --> Win["Windows APIs"]
+    Pow --> Win
+    Mem --> Win
+```
+
 ## 🧭 Documentation
 
 [Changelog](docs/CHANGELOG.md) · [Command line](docs/cli.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY.md) · [Contributing](docs/CONTRIBUTING.md) · [Code of conduct](docs/CODE_OF_CONDUCT.md) · [All docs](docs/README.md)
