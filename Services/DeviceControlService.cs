@@ -11,6 +11,7 @@ namespace ThreadPilot.Services
     using System.Threading.Tasks;
     using Microsoft.Extensions.Logging;
     using Microsoft.Extensions.Logging.Abstractions;
+    using Microsoft.Win32;
     using ThreadPilot.Models;
     using ThreadPilot.Services.Abstractions;
 
@@ -32,12 +33,19 @@ namespace ThreadPilot.Services
             {
                 using (device)
                 {
-                    return (int)Convert.ToUInt32(device["ConfigManagerErrorCode"] ?? 0u, CultureInfo.InvariantCulture);
+                    using var key = Registry.LocalMachine.OpenSubKey($@"SYSTEM\CurrentControlSet\Enum\{instanceId}");
+                    return EffectiveProblemCode(
+                        (int)Convert.ToUInt32(device["ConfigManagerErrorCode"] ?? 0u, CultureInfo.InvariantCulture),
+                        key?.GetValue("ConfigFlags"));
                 }
             }
 
             return null;
         }
+
+        /// <summary>A disable that waits for a restart does not report code 22 yet, but CONFIGFLAG_DISABLED (bit 0) is already set.</summary>
+        internal static int EffectiveProblemCode(int problemCode, object? configFlags) =>
+            configFlags is int flags && (flags & 1) != 0 ? InterruptDevice.DisabledProblemCode : problemCode;
     }
 
     /// <summary>Enables, disables and restarts devices through pnputil and remembers which ones ThreadPilot disabled.</summary>

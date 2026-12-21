@@ -64,6 +64,16 @@ public sealed class InterruptTweakServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task WriteThatFailsVerificationIsRolledBackToo()
+    {
+        this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)] = new("0", RegistryValueKind.DWord);
+        this.registry.FailAfterWriteOnce = true;
+
+        Assert.False((await this.Create().ApplyRssAsync([new RssChange(Nic(NicClass), 2, null)])).Success);
+        Assert.Equal(new RegValue("0", RegistryValueKind.DWord), this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)]);
+    }
+
+    [Fact]
     public async Task ManagedAndResetByDriverComeFromTrackedEntries()
     {
         var policy = InterruptTweakService.AffinityPolicyPath(GpuId);
@@ -166,6 +176,8 @@ public sealed class InterruptTweakServiceTests : IDisposable
 
         public (string, string)? FailOn { get; set; }
 
+        public bool FailAfterWriteOnce { get; set; }
+
         public DateTime LastBootUtc { get; set; } = DateTime.UtcNow.AddHours(-1);
 
         public bool KeyExists(string path) => this.Values.Keys.Any(key => key.Path == path);
@@ -192,6 +204,11 @@ public sealed class InterruptTweakServiceTests : IDisposable
             var original = this.history.TryGetValue((path, name), out var previous) && previous.Written == current ? previous.Original : current;
             this.history[(path, name)] = (original, written);
             this.Set(path, name, written);
+            if (this.FailAfterWriteOnce)
+            {
+                this.FailAfterWriteOnce = false;
+                throw new InvalidOperationException("Could not verify");
+            }
         }
 
         public IReadOnlyList<RegistryTweakHistory.TrackedEntry> GetTracked(Func<string, string, bool> filter) =>
