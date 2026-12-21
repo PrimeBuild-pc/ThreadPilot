@@ -15,6 +15,19 @@ namespace ThreadPilot.Services
         public const string GermanLanguage = "de-DE";
         public const string SpanishLanguage = "es-ES";
         public const string RussianLanguage = "ru-RU";
+        public const string VietnameseLanguage = "vi-VN";
+        public const string TraditionalChineseLanguage = "zh-TW";
+        public const string HebrewLanguage = "he-IL";
+        public const string KoreanLanguage = "ko-KR";
+        public const string JapaneseLanguage = "ja-JP";
+        public const string PolishLanguage = "pl-PL";
+        public const string PortugueseBrazilLanguage = "pt-BR";
+        public const string TurkishLanguage = "tr-TR";
+        public const string ArabicLanguage = "ar-SA";
+        public const string IndonesianLanguage = "id-ID";
+        public const string PersianLanguage = "fa-IR";
+        public const string HungarianLanguage = "hu-HU";
+        public const string UkrainianLanguage = "uk-UA";
 
         private static readonly Dictionary<string, string> LocaleDictionaryPaths =
             new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -26,6 +39,19 @@ namespace ThreadPilot.Services
                 [GermanLanguage] = "Locales/de-DE.xaml",
                 [SpanishLanguage] = "Locales/es-ES.xaml",
                 [RussianLanguage] = "Locales/ru-RU.xaml",
+                [VietnameseLanguage] = "Locales/vi-VN.xaml",
+                [TraditionalChineseLanguage] = "Locales/zh-TW.xaml",
+                [HebrewLanguage] = "Locales/he-IL.xaml",
+                [KoreanLanguage] = "Locales/ko-KR.xaml",
+                [JapaneseLanguage] = "Locales/ja-JP.xaml",
+                [PolishLanguage] = "Locales/pl-PL.xaml",
+                [PortugueseBrazilLanguage] = "Locales/pt-BR.xaml",
+                [TurkishLanguage] = "Locales/tr-TR.xaml",
+                [ArabicLanguage] = "Locales/ar-SA.xaml",
+                [IndonesianLanguage] = "Locales/id-ID.xaml",
+                [PersianLanguage] = "Locales/fa-IR.xaml",
+                [HungarianLanguage] = "Locales/hu-HU.xaml",
+                [UkrainianLanguage] = "Locales/uk-UA.xaml",
             };
 
         private readonly ILogger<LocalizationService> logger;

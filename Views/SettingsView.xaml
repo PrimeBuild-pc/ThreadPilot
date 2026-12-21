@@ -87,6 +87,19 @@
                             <ComboBoxItem Content="{DynamicResource SettingsView_LanguageDeDe}" Tag="de-DE"/>
                             <ComboBoxItem Content="{DynamicResource SettingsView_LanguageEsEs}" Tag="es-ES"/>
                             <ComboBoxItem Content="{DynamicResource SettingsView_LanguageRuRu}" Tag="ru-RU"/>
+                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageViVn}" Tag="vi-VN"/>
+                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageZhTw}" Tag="zh-TW"/>
+                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageHeIl}" Tag="he-IL"/>
+                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageKoKr}" Tag="ko-KR"/>
+                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageJaJp}" Tag="ja-JP"/>
+                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguagePlPl}" Tag="pl-PL"/>
+                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguagePtBr}" Tag="pt-BR"/>
+                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageTrTr}" Tag="tr-TR"/>
+                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageArSa}" Tag="ar-SA"/>
+                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageIdId}" Tag="id-ID"/>
+                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageFaIr}" Tag="fa-IR"/>
+                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageHuHu}" Tag="hu-HU"/>
+                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageUkUa}" Tag="uk-UA"/>
                         </ComboBox>
                         <StackPanel>
                             <TextBlock Text="{DynamicResource SettingsView_Language}" Style="{StaticResource SettingTitleStyle}"/>

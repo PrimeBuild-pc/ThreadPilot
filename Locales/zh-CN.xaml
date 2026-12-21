@@ -452,6 +452,19 @@
     <sys:String x:Key="SettingsView_LanguageDeDe">Deutsch (German)</sys:String>
     <sys:String x:Key="SettingsView_LanguageEsEs">Español (Spanish)</sys:String>
     <sys:String x:Key="SettingsView_LanguageRuRu">Русский (Russian)</sys:String>
+    <sys:String x:Key="SettingsView_LanguageViVn">Tiếng Việt (Vietnamese)</sys:String>
+    <sys:String x:Key="SettingsView_LanguageZhTw">繁體中文 (Traditional Chinese)</sys:String>
+    <sys:String x:Key="SettingsView_LanguageHeIl">עברית (Hebrew)</sys:String>
+    <sys:String x:Key="SettingsView_LanguageKoKr">한국어 (Korean)</sys:String>
+    <sys:String x:Key="SettingsView_LanguageJaJp">日本語 (Japanese)</sys:String>
+    <sys:String x:Key="SettingsView_LanguagePlPl">Polski (Polish)</sys:String>
+    <sys:String x:Key="SettingsView_LanguagePtBr">Português (Brasil) (Brazilian Portuguese)</sys:String>
+    <sys:String x:Key="SettingsView_LanguageTrTr">Türkçe (Turkish)</sys:String>
+    <sys:String x:Key="SettingsView_LanguageArSa">العربية (Arabic)</sys:String>
+    <sys:String x:Key="SettingsView_LanguageIdId">Bahasa Indonesia (Indonesian)</sys:String>
+    <sys:String x:Key="SettingsView_LanguageFaIr">فارسی (Persian)</sys:String>
+    <sys:String x:Key="SettingsView_LanguageHuHu">Magyar (Hungarian)</sys:String>
+    <sys:String x:Key="SettingsView_LanguageUkUa">Українська (Ukrainian)</sys:String>
     <sys:String x:Key="SettingsView_LanguageDescription">在整个应用程序界面应用全局的语言设置。</sys:String>
     
     <sys:String x:Key="SettingsView_RulesAutomation">规则与自动化</sys:String>
