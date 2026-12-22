@@ -319,8 +319,8 @@ namespace ThreadPilot.Services
 
                     rules[existingIndex] = updated;
 
-                    var processName = string.IsNullOrWhiteSpace(updated.ProcessName)
-                        ? "process"
+                    var processName = updated.AppliesToAllGames ? updated.Name
+                        : string.IsNullOrWhiteSpace(updated.ProcessName) ? "process"
                         : updated.ProcessName.Trim();
 
                     return new ProcessRuleCreationResult
@@ -382,7 +382,7 @@ namespace ThreadPilot.Services
                         rule.CpuSelection!,
                         rule.CpuSelection!.Metadata.TopologySignature,
                         topology))
-                .Select(rule => string.IsNullOrWhiteSpace(rule.ProcessName) ? "(unnamed)" : rule.ProcessName!)
+                .Select(rule => rule.AppliesToAllGames ? rule.Name : string.IsNullOrWhiteSpace(rule.ProcessName) ? "(unnamed)" : rule.ProcessName!)
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .ToList();
         }
@@ -411,7 +411,8 @@ namespace ThreadPilot.Services
                 return ProcessRuleCreationResult.Failed("NoSavedRuleToDelete", NoSavedRuleMessage);
             }
 
-            var processName = string.IsNullOrWhiteSpace(removed.ProcessName) ? "process" : removed.ProcessName.Trim();
+            var processName = removed.AppliesToAllGames ? removed.Name
+                : string.IsNullOrWhiteSpace(removed.ProcessName) ? "process" : removed.ProcessName.Trim();
             this.logger.LogInformation("Deleted saved rule {RuleId} for process {ProcessName}", removed.Id, processName);
             return new ProcessRuleCreationResult
             {

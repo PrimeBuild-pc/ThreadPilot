@@ -71,11 +71,18 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <TextBlock Grid.Row="0"
-                               Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRulesDescription}"
-                               Foreground="{DynamicResource TextSecondaryBrush}"
-                               TextWrapping="Wrap"
-                               Margin="0,0,0,10"/>
+                    <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                        <Button DockPanel.Dock="Right"
+                                Content="{DynamicResource ProcessPowerPlanAssociationView_AllGamesRuleAdd}"
+                                ToolTip="{DynamicResource ProcessPowerPlanAssociationView_AllGamesRuleHint}"
+                                Command="{Binding AddAllGamesRuleCommand}"
+                                VerticalAlignment="Top"
+                                Padding="10,4"
+                                Margin="10,0,0,0"/>
+                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRulesDescription}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   TextWrapping="Wrap"/>
+                    </DockPanel>
 
                     <Border Grid.Row="1"
                             Background="{DynamicResource CardSurfaceBrush}"
@@ -164,6 +171,12 @@
                                 <TextBlock Text="{Binding SelectedSavedProcessRule.ProcessName}"
                                            FontWeight="SemiBold"
                                            Margin="0,0,0,8"/>
+                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_AllGamesRuleHint}"
+                                           TextWrapping="Wrap"
+                                           FontSize="12"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           Margin="0,0,0,10"
+                                           Visibility="{Binding SelectedSavedProcessRule.Source.AppliesToAllGames, Converter={StaticResource BoolToVisibilityConverter}, FallbackValue=Collapsed}"/>
 
                                 <CheckBox Content="{DynamicResource MasksView_Enabled}"
                                           IsChecked="{Binding SavedRuleIsEnabled, Mode=TwoWay}"

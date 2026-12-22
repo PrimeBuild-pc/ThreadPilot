@@ -254,6 +254,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Energieplan-Wechsel</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Prozessregeln</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">Auf der Seite „Prozesse“ gespeichert. Werden bei jedem Prozessstart angewendet, solange die Überwachung läuft.</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Regel für alle Spiele hinzufügen</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Eine Regel für jedes Spiel, das ThreadPilot erkennt: Sie wird beim Start eines Spiels angewendet und beim Speichern auch auf bereits laufende Spiele. Eine Regel für ein bestimmtes Spiel hat je Einstellung Vorrang. Um ein Spiel auszunehmen, fügen Sie es unter Optimierungen &gt; Game Boost zu „Spiele, die nie geboostet werden“ hinzu; dort manuell hinzugefügte Spiele zählen ebenfalls. Intel-APO-Spiele behalten ihre CPU-Kerne.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">Prozess</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">Wendet an</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">Modus</sys:String>
@@ -826,6 +828,7 @@
     <sys:String x:Key="Rules_AppliesKeepAwake">hält den PC wach</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">nichts</sys:String>
     <sys:String x:Key="Rules_Unnamed">(ohne Namen)</sys:String>
+    <sys:String x:Key="Rules_AllGames">Alle Spiele</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Globale Tastenkürzel</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">ThreadPilot ein- oder ausblenden</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Automatische Überwachung ein- oder ausschalten</sys:String>

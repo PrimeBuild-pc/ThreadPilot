@@ -46,6 +46,20 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task AddAllGamesRule_AddsOneRuleAndOpensIt()
+        {
+            var store = new FakeRuleStore([]);
+            var viewModel = CreateViewModel(store, new Mock<IProcessRuleCreationService>().Object);
+
+            await viewModel.AddAllGamesRuleCommand.ExecuteAsync(null);
+            await viewModel.AddAllGamesRuleCommand.ExecuteAsync(null);
+
+            var rule = Assert.Single(store.Rules);
+            Assert.True(rule.AppliesToAllGames && rule.IsEnabled);
+            Assert.Equal(rule.Id, viewModel.SelectedSavedProcessRule?.Id);
+        }
+
+        [Fact]
         public async Task RefreshSavedProcessRulesAsync_ListsWhatEachRuleActuallyApplies()
         {
             var store = new FakeRuleStore(

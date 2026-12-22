@@ -49,6 +49,7 @@ namespace ThreadPilot.Cli
             var fromPid = new Option<int?>("--from-pid") { Description = "Take the process (name and path) from this running PID." };
             var process = new Option<string?>("--process") { Description = "Executable name (a rule can be saved for a process that is not running)." };
             var path = new Option<string?>("--path") { Description = "Only the instance started from this executable path." };
+            var allGames = new Option<bool>("--all-games") { Description = "The one rule for every recognized game; a rule for one game wins, setting by setting." };
             var name = new Option<string?>("--name") { Description = "Rule name (default '<process> rule')." };
             var priority = ProcessCommands.Choice("--priority", "CPU priority.", Priorities);
             var affinity = new Option<string?>("--affinity") { Description = "CPUs: a list (0-3,8), a hex mask (0xF0), a mask or preset name." };
@@ -57,15 +58,16 @@ namespace ThreadPilot.Cli
             var efficiency = ProcessCommands.Choice("--efficiency", "Efficiency mode (EcoQoS).", Efficiencies);
             var command = new Command("add", "Save a rule applied whenever the process starts (merges into the process's rule if it has one).")
             {
-                fromPid, process, path, name, priority, affinity, io, memory, efficiency, CliOutput.DryRunOption,
+                fromPid, process, allGames, path, name, priority, affinity, io, memory, efficiency, CliOutput.DryRunOption,
             };
             command.SetAction((parsed, ct) =>
             {
                 var pid = parsed.GetValue(fromPid);
                 var exe = parsed.GetValue(process);
-                if ((pid is null) == (exe is null))
+                var everyGame = parsed.GetValue(allGames);
+                if ((pid is null ? 0 : 1) + (exe is null ? 0 : 1) + (everyGame ? 1 : 0) != 1)
                 {
-                    return Task.FromResult(CliOutput.Fail(parsed, "InvalidArguments", "Give --from-pid or --process (one of them).", ThreadPilot.Cli.Protocol.CliExitCodes.Usage));
+                    return Task.FromResult(CliOutput.Fail(parsed, "InvalidArguments", "Give --from-pid, --process or --all-games (one of them).", ThreadPilot.Cli.Protocol.CliExitCodes.Usage));
                 }
 
                 return CliOutput.RunWriteAsync(
@@ -73,6 +75,7 @@ namespace ThreadPilot.Cli
                     "rule.add",
                     ct,
                     ("target", pid?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? exe),
+                    ("allGames", everyGame ? true : null),
                     ("path", parsed.GetValue(path)),
                     ("name", parsed.GetValue(name)),
                     ("priority", parsed.GetValue(priority)),
