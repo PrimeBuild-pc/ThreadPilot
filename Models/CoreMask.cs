@@ -17,7 +17,25 @@ namespace ThreadPilot.Models
         [ObservableProperty]
         private string description = string.Empty;
 
-        public ObservableCollection<bool> BoolMask { get; set; } = new();
+        private ObservableCollection<bool> boolMask = new();
+
+        public CoreMask()
+        {
+            this.boolMask.CollectionChanged += this.OnBoolMaskChanged;
+        }
+
+        public ObservableCollection<bool> BoolMask
+        {
+            get => this.boolMask;
+            set
+            {
+                this.boolMask.CollectionChanged -= this.OnBoolMaskChanged;
+                this.boolMask = value;
+                this.boolMask.CollectionChanged += this.OnBoolMaskChanged;
+                this.OnPropertyChanged();
+                this.OnBoolMaskChanged(value, null);
+            }
+        }
 
         public int ProfileSchemaVersion { get; set; } = CpuAffinityProfileSchemaVersions.Legacy;
 
@@ -40,6 +58,12 @@ namespace ThreadPilot.Models
         public bool IsNoMask => this.BoolMask.All(b => b);
 
         public int SelectedCoreCount => this.BoolMask.Count(b => b);
+
+        private void OnBoolMaskChanged(object? sender, EventArgs? e)
+        {
+            this.OnPropertyChanged(nameof(this.SelectedCoreCount));
+            this.OnPropertyChanged(nameof(this.IsNoMask));
+        }
 
         public long ToProcessorAffinity()
         {
