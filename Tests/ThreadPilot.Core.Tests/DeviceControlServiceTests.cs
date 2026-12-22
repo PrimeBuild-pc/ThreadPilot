@@ -124,12 +124,36 @@ public sealed class DeviceControlServiceTests : IDisposable
     {
         var service = this.Create();
         this.runner.ExitCodes[NicId] = 5;
+        this.states.Codes[NicId] = 0;
         Assert.False((await service.SetEnabledAsync(Device(NicId), enabled: false)).Success);
+        Assert.False(File.Exists(this.statePath));
 
         await service.SetEnabledAsync(Device(UsbId), enabled: false);
         Assert.Empty(service.GetDisabledByThreadPilot());
         this.states.Codes[UsbId] = 22;
         Assert.Equal([UsbId], service.GetDisabledByThreadPilot());
+    }
+
+    [Fact]
+    public async Task DeviceThatWentOffBeforeTheTimeoutIsRemembered()
+    {
+        this.runner.ExitCodes[NicId] = -1;
+        this.states.Codes[NicId] = 22;
+
+        Assert.False((await this.Create().SetEnabledAsync(Device(NicId), enabled: false)).Success);
+
+        Assert.Equal([NicId], this.Create().GetDisabledByThreadPilot());
+    }
+
+    [Fact]
+    public async Task DeviceIsRememberedBeforePnpUtilRuns()
+    {
+        var saved = false;
+        this.runner.OnRun = () => saved = File.Exists(this.statePath);
+
+        await this.Create().SetEnabledAsync(Device(NicId), enabled: false);
+
+        Assert.True(saved);
     }
 
     [Theory]
@@ -202,9 +226,12 @@ public sealed class DeviceControlServiceTests : IDisposable
 
         public Dictionary<string, int> ExitCodes { get; } = [];
 
+        public Action? OnRun { get; set; }
+
         public Task<ProcessRunResult> RunAsync(string fileName, IReadOnlyList<string> arguments, TimeSpan timeout)
         {
             this.Calls.Add(new Call(fileName, arguments.ToList()));
+            this.OnRun?.Invoke();
             return Task.FromResult(new ProcessRunResult(this.ExitCodes.GetValueOrDefault(arguments[1]), "pnputil output", string.Empty));
         }
     }

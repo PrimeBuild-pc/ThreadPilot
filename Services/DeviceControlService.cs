@@ -131,14 +131,21 @@ namespace ThreadPilot.Services
             await this.gate.WaitAsync().ConfigureAwait(false);
             try
             {
-                var result = await this.RunAsync(enabled ? "/enable-device" : "/disable-device", device.InstanceId, device.Name).ConfigureAwait(false);
-                if (result.Success)
+                // Remembered before pnputil runs: a crash or a timeout after the device went off must not lose it.
+                var remembered = this.LoadState();
+                if (!enabled && remembered.Add(device.InstanceId))
                 {
-                    var remembered = this.LoadState();
-                    if (enabled ? remembered.Remove(device.InstanceId) : remembered.Add(device.InstanceId))
-                    {
-                        this.SaveState(remembered);
-                    }
+                    this.SaveState(remembered);
+                }
+
+                var result = await this.RunAsync(enabled ? "/enable-device" : "/disable-device", device.InstanceId, device.Name).ConfigureAwait(false);
+                if (enabled && result.Success && remembered.Remove(device.InstanceId))
+                {
+                    this.SaveState(remembered);
+                }
+                else if (!enabled && !result.Success)
+                {
+                    this.StillDisabled(); // forgets the device if it is still enabled
                 }
 
                 return result;
@@ -360,12 +367,12 @@ namespace ThreadPilot.Services
                     return;
                 }
 
-                Directory.CreateDirectory(Path.GetDirectoryName(this.statePath)!);
-                File.WriteAllText(this.statePath, JsonSerializer.Serialize(ids.OrderBy(id => id, StringComparer.OrdinalIgnoreCase)));
+                var json = JsonSerializer.Serialize(ids.OrderBy(id => id, StringComparer.OrdinalIgnoreCase));
+                Task.Run(() => AtomicFileWriter.WriteAllTextAsync(this.statePath, json)).GetAwaiter().GetResult();
             }
             catch (Exception ex)
             {
-                // The device change already happened; only "Restore all" loses track of it.
+                // The device change goes on; only "Restore all" loses track of it.
                 this.logger.LogWarning(ex, "Could not save the list of devices disabled by ThreadPilot");
             }
         }
