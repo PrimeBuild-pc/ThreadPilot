@@ -12,6 +12,7 @@ namespace ThreadPilot.ViewModels
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
     using ThreadPilot.Services;
+    using ThreadPilot.Helpers;
 
     public partial class PerformanceViewModel : BaseViewModel
     {
@@ -42,7 +43,7 @@ namespace ThreadPilot.ViewModels
         private bool isMonitoring;
 
         [ObservableProperty]
-        private string monitoringStatusText = "Live metrics stopped";
+        private string monitoringStatusText = UiText.Text("Msg_Performance_LiveMetricsStopped", "Live metrics stopped");
 
         [ObservableProperty]
         private DateTime lastUpdateTime;
@@ -96,7 +97,7 @@ namespace ThreadPilot.ViewModels
         private string selectedProcessRuleStatus = "No linked rule";
 
         [ObservableProperty]
-        private string selectedProcessRuleSummary = "Create a rule from this process to automate affinity and priority behavior.";
+        private string selectedProcessRuleSummary = UiText.Text("Msg_Performance_CreateARuleFromThis", "Create a rule from this process to automate affinity and priority behavior.");
 
         [ObservableProperty]
         private string selectedProcessLastApplyText = "No recent automation event";
@@ -197,8 +198,8 @@ namespace ThreadPilot.ViewModels
         public override async Task InitializeAsync()
         {
             this.MonitoringStateText = "Stopped";
-            this.MonitoringStatusText = "Diagnostics inactive";
-            this.SetStatus("Diagnostics are inactive until opened.", false);
+            this.MonitoringStatusText = UiText.Text("Msg_Performance_DiagnosticsInactive", "Diagnostics inactive");
+            this.SetStatus(UiText.Text("Msg_Performance_DiagnosticsAreInactiveUntilOpened", "Diagnostics are inactive until opened."), false);
             await Task.CompletedTask;
         }
 
@@ -211,7 +212,7 @@ namespace ThreadPilot.ViewModels
         {
             try
             {
-                this.SetStatus("Loading optional diagnostics...");
+                this.SetStatus(UiText.Text("Msg_Performance_LoadingOptionalDiagnostics", "Loading optional diagnostics..."));
 
                 var snapshotLoaded = await this.RefreshMetricsSnapshotAsync(auditActivity);
                 await this.LoadHistoricalDataAsync();
@@ -220,17 +221,17 @@ namespace ThreadPilot.ViewModels
                 this.MonitoringStateText = this.IsMonitoring ? "Active" : "Stopped";
                 if (snapshotLoaded)
                 {
-                    this.MonitoringStatusText = this.IsMonitoring ? "Live metrics active" : "Diagnostics snapshot loaded";
-                    this.SetStatus("Optional diagnostics loaded", false);
+                    this.MonitoringStatusText = this.IsMonitoring ? UiText.Text("Msg_Performance_LiveMetricsActive", "Live metrics active") : UiText.Text("Msg_Performance_DiagnosticsSnapshotLoaded", "Diagnostics snapshot loaded");
+                    this.SetStatus(UiText.Text("Msg_Performance_OptionalDiagnosticsLoaded", "Optional diagnostics loaded"), false);
                 }
                 else
                 {
-                    this.MonitoringStatusText = "Diagnostics snapshot failed";
+                    this.MonitoringStatusText = UiText.Text("Msg_Performance_DiagnosticsSnapshotFailed", "Diagnostics snapshot failed");
                 }
             }
             catch (Exception ex)
             {
-                this.SetError("Failed to load optional diagnostics", ex);
+                this.SetError(UiText.Text("Msg_Performance_FailedToLoadOptionalDiagnostics", "Failed to load optional diagnostics"), ex);
                 this.logger.LogError(ex, "Error loading optional diagnostics");
             }
         }
@@ -246,8 +247,8 @@ namespace ThreadPilot.ViewModels
 
                 this.IsMonitoring = false;
                 this.MonitoringStatusText = this.diagnosticsActivated
-                    ? "Diagnostics inactive"
-                    : "Live metrics stopped";
+                    ? UiText.Text("Msg_Performance_DiagnosticsInactive", "Diagnostics inactive")
+                    : UiText.Text("Msg_Performance_LiveMetricsStopped", "Live metrics stopped");
                 this.MonitoringStateText = "Stopped";
             }
             catch (Exception ex)
@@ -266,20 +267,20 @@ namespace ThreadPilot.ViewModels
                     await this.ActivateDiagnosticsAsync();
                 }
 
-                this.SetStatus("Starting performance monitoring...");
+                this.SetStatus(UiText.Text("Msg_Performance_StartingPerformanceMonitoring", "Starting performance monitoring..."));
                 await this.performanceService.StartMonitoringAsync();
 
                 this.IsMonitoring = true;
-                this.MonitoringStatusText = "Live metrics active";
+                this.MonitoringStatusText = UiText.Text("Msg_Performance_LiveMetricsActive", "Live metrics active");
                 this.MonitoringStateText = "Active";
                 this.AddTimelineEvent("Live Metrics", "Live metrics started.", "Info");
 
-                this.SetStatus("Performance monitoring started", false);
+                this.SetStatus(UiText.Text("Msg_Performance_PerformanceMonitoringStarted", "Performance monitoring started"), false);
                 await this.LogUserActionAsync("OptimizationMonitoringStarted", "Performance monitoring started");
             }
             catch (Exception ex)
             {
-                this.SetError("Failed to start performance monitoring", ex);
+                this.SetError(UiText.Text("Msg_Performance_FailedToStartPerformanceMonitoring", "Failed to start performance monitoring"), ex);
                 await this.LogUserActionAsync("OptimizationActionFailed", $"Failed to start performance monitoring: {ex.Message}");
             }
         }
@@ -289,20 +290,20 @@ namespace ThreadPilot.ViewModels
         {
             try
             {
-                this.SetStatus("Stopping performance monitoring...");
+                this.SetStatus(UiText.Text("Msg_Performance_StoppingPerformanceMonitoring", "Stopping performance monitoring..."));
                 await this.performanceService.StopMonitoringAsync();
 
                 this.IsMonitoring = false;
-                this.MonitoringStatusText = "Live metrics stopped";
+                this.MonitoringStatusText = UiText.Text("Msg_Performance_LiveMetricsStopped", "Live metrics stopped");
                 this.MonitoringStateText = "Stopped";
                 this.AddTimelineEvent("Live Metrics", "Live metrics stopped.", "Warning");
 
-                this.SetStatus("Performance monitoring stopped", false);
+                this.SetStatus(UiText.Text("Msg_Performance_PerformanceMonitoringStopped", "Performance monitoring stopped"), false);
                 await this.LogUserActionAsync("OptimizationMonitoringStopped", "Performance monitoring stopped");
             }
             catch (Exception ex)
             {
-                this.SetError("Failed to stop performance monitoring", ex);
+                this.SetError(UiText.Text("Msg_Performance_FailedToStopPerformanceMonitoring", "Failed to stop performance monitoring"), ex);
                 await this.LogUserActionAsync("OptimizationActionFailed", $"Failed to stop performance monitoring: {ex.Message}");
             }
         }
@@ -340,7 +341,7 @@ namespace ThreadPilot.ViewModels
         {
             try
             {
-                this.SetStatus("Refreshing performance snapshot...");
+                this.SetStatus(UiText.Text("Msg_Performance_RefreshingPerformanceSnapshot", "Refreshing performance snapshot..."));
 
                 var metrics = await this.performanceService.GetSystemMetricsAsync();
                 await this.RefreshGlobalPowerPlanAsync();
@@ -348,7 +349,7 @@ namespace ThreadPilot.ViewModels
                 this.UpdateMetrics(metrics);
 
                 this.LastManualRefreshText = $"Refreshed at {DateTime.Now:HH:mm:ss}";
-                this.SetStatus("Performance snapshot refreshed", false);
+                this.SetStatus(UiText.Text("Msg_Performance_PerformanceSnapshotRefreshed", "Performance snapshot refreshed"), false);
                 if (auditActivity)
                 {
                     await this.LogUserActionAsync("OptimizationSnapshotRefreshed", "Performance snapshot refreshed");
@@ -357,7 +358,7 @@ namespace ThreadPilot.ViewModels
             }
             catch (Exception ex)
             {
-                this.SetError("Failed to refresh performance snapshot", ex);
+                this.SetError(UiText.Text("Msg_Performance_FailedToRefreshPerformanceSnapshot", "Failed to refresh performance snapshot"), ex);
                 if (auditActivity)
                 {
                     await this.LogUserActionAsync("OptimizationActionFailed", $"Failed to refresh performance snapshot: {ex.Message}");
@@ -375,12 +376,12 @@ namespace ThreadPilot.ViewModels
                 this.HistoricalData.Clear();
                 this.UpdateTimelineSummary();
                 this.AddTimelineEvent("History", "Historical metrics cleared.", "Info");
-                this.SetStatus("Historical data cleared", false);
+                this.SetStatus(UiText.Text("Msg_Performance_HistoricalDataCleared", "Historical data cleared"), false);
                 await this.LogUserActionAsync("OptimizationHistoryCleared", "Historical metrics cleared");
             }
             catch (Exception ex)
             {
-                this.SetError("Failed to clear historical data", ex);
+                this.SetError(UiText.Text("Msg_Performance_FailedToClearHistoricalData", "Failed to clear historical data"), ex);
                 await this.LogUserActionAsync("OptimizationActionFailed", $"Failed to clear historical data: {ex.Message}");
             }
         }
@@ -396,7 +397,7 @@ namespace ThreadPilot.ViewModels
             }
             catch (Exception ex)
             {
-                this.SetError("Failed to load historical data", ex);
+                this.SetError(UiText.Text("Msg_Performance_FailedToLoadHistoricalData", "Failed to load historical data"), ex);
             }
         }
 
@@ -419,14 +420,14 @@ namespace ThreadPilot.ViewModels
 
                 if (targetProcess == null)
                 {
-                    this.SetStatus("Selected hotspot process is no longer running", false);
+                    this.SetStatus(UiText.Text("Msg_Performance_SelectedHotspotProcessIsNo", "Selected hotspot process is no longer running"), false);
                     return;
                 }
 
                 var activePlan = await this.powerPlanService.GetActivePowerPlan();
                 if (activePlan == null)
                 {
-                    this.SetStatus("Could not resolve active global power plan", false);
+                    this.SetStatus(UiText.Text("Msg_Performance_CouldNotResolveActiveGlobal", "Could not resolve active global power plan"), false);
                     return;
                 }
 
@@ -452,12 +453,12 @@ namespace ThreadPilot.ViewModels
                     var added = await this.associationService.AddAssociationAsync(association);
                     if (!added)
                     {
-                        this.SetStatus("A rule already exists and could not be created", false);
+                        this.SetStatus(UiText.Text("Msg_Performance_ARuleAlreadyExistsAnd", "A rule already exists and could not be created"), false);
                         return;
                     }
 
                     this.AddTimelineEvent("Rule", $"Rule created for {executableName} from hotspot panel.", "Success");
-                    this.SetStatus($"Rule created for {executableName} and ready for automation.", false);
+                    this.SetStatus(UiText.Text("Msg_Performance_RuleCreatedForAndReady", "Rule created for {0} and ready for automation.", executableName), false);
                     await this.LogUserActionAsync("PersistentRuleSaved", $"Rule created for {executableName} from hotspot panel");
                 }
                 else
@@ -474,12 +475,12 @@ namespace ThreadPilot.ViewModels
                     var updated = await this.associationService.UpdateAssociationAsync(existing);
                     if (!updated)
                     {
-                        this.SetStatus("Failed to update existing rule from hotspot", false);
+                        this.SetStatus(UiText.Text("Msg_Performance_FailedToUpdateExistingRule", "Failed to update existing rule from hotspot"), false);
                         return;
                     }
 
                     this.AddTimelineEvent("Rule", $"Rule updated for {executableName} from hotspot panel.", "Success");
-                    this.SetStatus($"Rule updated for {executableName} from hotspot panel.", false);
+                    this.SetStatus(UiText.Text("Msg_Performance_RuleUpdatedForFromHotspot", "Rule updated for {0} from hotspot panel.", executableName), false);
                     await this.LogUserActionAsync("PersistentRuleUpdated", $"Rule updated for {executableName} from hotspot panel");
                 }
 
@@ -489,7 +490,7 @@ namespace ThreadPilot.ViewModels
             catch (Exception ex)
             {
                 this.logger.LogError(ex, "Failed to create or update rule from performance hotspot");
-                this.SetError("Failed to create rule from selected hotspot", ex);
+                this.SetError(UiText.Text("Msg_Performance_FailedToCreateRuleFrom", "Failed to create rule from selected hotspot"), ex);
                 await this.LogUserActionAsync("PersistentRuleSaveFailed", $"Failed to create rule from selected hotspot: {ex.Message}");
             }
             finally
@@ -578,7 +579,7 @@ namespace ThreadPilot.ViewModels
                     this.SelectedProcessCpuText = "-";
                     this.SelectedProcessMemoryText = "-";
                     this.SelectedProcessRuleStatus = "No linked rule";
-                    this.SelectedProcessRuleSummary = "Create a rule from this process to automate affinity and priority behavior.";
+                    this.SelectedProcessRuleSummary = UiText.Text("Msg_Performance_CreateARuleFromThis", "Create a rule from this process to automate affinity and priority behavior.");
                     this.SelectedProcessLastApplyText = "No recent automation event";
                     return;
                 }
@@ -598,7 +599,7 @@ namespace ThreadPilot.ViewModels
                 if (association == null)
                 {
                     this.SelectedProcessRuleStatus = "No linked rule";
-                    this.SelectedProcessRuleSummary = "No automation rule matches this executable yet.";
+                    this.SelectedProcessRuleSummary = UiText.Text("Msg_Performance_NoAutomationRuleMatchesThis", "No automation rule matches this executable yet.");
                 }
                 else
                 {

@@ -15,6 +15,7 @@ namespace ThreadPilot.ViewModels
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
     using ThreadPilot.Services;
+    using ThreadPilot.Helpers;
 
     public partial class ProcessViewModel : BaseViewModel
     {
@@ -47,7 +48,7 @@ namespace ThreadPilot.ViewModels
                 // Update status on UI thread
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.SetStatus("Initializing CPU topology and power plans...");
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_InitializingCpuTopologyAndPower", "Initializing CPU topology and power plans..."));
                 });
                 System.Diagnostics.Debug.WriteLine("ProcessViewModel.InitializeAsync: Starting initialization");
 
@@ -97,7 +98,7 @@ namespace ThreadPilot.ViewModels
                 // Update status on UI thread
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.SetStatus($"Failed to initialize: {ex.Message}", false);
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_FailedToInitialize", "Failed to initialize: {0}", ex.Message), false);
                 });
             }
         }
@@ -125,7 +126,7 @@ namespace ThreadPilot.ViewModels
             {
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.SetStatus($"Failed to load power plans: {ex.Message}", false);
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_FailedToLoadPowerPlans", "Failed to load power plans: {0}", ex.Message), false);
                 });
             }
         }
@@ -218,7 +219,7 @@ namespace ThreadPilot.ViewModels
                 {
                     System.Windows.Application.Current.Dispatcher.Invoke(() =>
                     {
-                        this.SetStatus($"Process {value.Name} (PID: {value.ProcessId}) has terminated", false);
+                        this.SetStatus(Helpers.UiText.Text("Msg_Process_ProcessPidHasTerminated", "Process {0} (PID: {1}) has terminated", value.Name, value.ProcessId), false);
                         this.SelectedProcess = null;
                         this.ClearProcessSelection();
                     });
@@ -286,8 +287,8 @@ namespace ThreadPilot.ViewModels
 
                     // BUG FIX: Update status without setting busy state for process selection
                     this.SetStatus(
-                        $"Selected process: {value.Name} (PID: {value.ProcessId}) - " +
-                            $"Priority: {value.Priority}, Affinity: 0x{value.ProcessorAffinity:X}", false);
+                        Helpers.UiText.Text("Msg_Process_SelectedProcessPid", "Selected process: {0} (PID: {1}) -", value.Name, value.ProcessId) + " " +
+                            Helpers.UiText.Text("Msg_Process_PriorityAffinityX", "Priority: {0}, Affinity: 0x{1:X}", value.Priority, value.ProcessorAffinity), false);
                 });
                 if (ReferenceEquals(this.SelectedProcess, value))
                 {
@@ -304,7 +305,7 @@ namespace ThreadPilot.ViewModels
                 this.Logger.LogInformation("Process {ProcessName} (PID: {ProcessId}) has terminated", value.Name, value.ProcessId);
                 System.Windows.Application.Current.Dispatcher.Invoke(() =>
                 {
-                    this.SetStatus($"Process {value.Name} (PID: {value.ProcessId}) has terminated", false);
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_ProcessPidHasTerminated", "Process {0} (PID: {1}) has terminated", value.Name, value.ProcessId), false);
                     this.SelectedProcess = null;
                     this.ClearProcessSelection();
                 });
@@ -314,7 +315,7 @@ namespace ThreadPilot.ViewModels
                 this.Logger.LogWarning(ex, "Failed to refresh process info for {ProcessName}", value.Name);
                 System.Windows.Application.Current.Dispatcher.Invoke(() =>
                 {
-                    this.SetStatus($"Warning: Could not access process {value.Name} - it may have terminated or require elevated privileges", false);
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_WarningCouldNotAccessProcess", "Warning: Could not access process {0} - it may have terminated or require elevated privileges", value.Name), false);
                 });
                 if (ReferenceEquals(this.SelectedProcess, value))
                 {
@@ -341,7 +342,7 @@ namespace ThreadPilot.ViewModels
                     await this.QuickApplyAffinityAndPowerPlanCommand.ExecuteAsync(null);
                     this.systemTrayService.ShowBalloonTip(
                         "ThreadPilot",
-                        $"Pending settings applied to {this.SelectedProcess?.Name ?? "selected process"}", 2000);
+                        Helpers.UiText.Text("Msg_Process_PendingSettingsAppliedTo", "Pending settings applied to {0}", this.SelectedProcess?.Name ?? "selected process"), 2000);
                 });
             }
             catch (Exception ex)
@@ -350,8 +351,8 @@ namespace ThreadPilot.ViewModels
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
                     this.systemTrayService.ShowBalloonTip(
-                        "ThreadPilot Error",
-                        $"Failed to apply pending settings: {ex.Message}", 3000);
+                        Helpers.UiText.Text("Msg_Process_ThreadpilotError", "ThreadPilot Error"),
+                        Helpers.UiText.Text("Msg_Process_FailedToApplyPendingSettings", "Failed to apply pending settings: {0}", ex.Message), 3000);
                 });
             }
         }
@@ -415,7 +416,7 @@ namespace ThreadPilot.ViewModels
         {
             if (this.CpuTopology == null)
             {
-                this.HyperThreadingStatusText = "Multi-Threading: Unknown";
+                this.HyperThreadingStatusText = Helpers.UiText.Text("Msg_Process_MultiThreadingUnknown", "Multi-Threading: Unknown");
                 this.IsHyperThreadingActive = false;
                 return;
             }
@@ -612,7 +613,7 @@ namespace ThreadPilot.ViewModels
             {
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.SetStatus($"Loading more processes (batch {this.CurrentBatchIndex + 2})...");
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_LoadingMoreProcessesBatch", "Loading more processes (batch {0})...", this.CurrentBatchIndex + 2));
                 });
 
                 var nextBatchIndex = this.CurrentBatchIndex + 1;
@@ -646,7 +647,7 @@ namespace ThreadPilot.ViewModels
                 {
                     // BUG FIX: Ensure loading state is cleared even on error
                     this.LoadingStatusText = string.Empty;
-                    this.SetStatus($"Error loading more processes: {ex.Message}", false);
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_ErrorLoadingMoreProcesses", "Error loading more processes: {0}", ex.Message), false);
                 });
             }
         }
@@ -666,7 +667,7 @@ namespace ThreadPilot.ViewModels
                 // PERFORMANCE IMPROVEMENT: Progressive loading with status updates
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.LoadingStatusText = this.ShowActiveApplicationsOnly ? "Loading active applications..." : "Loading processes...";
+                    this.LoadingStatusText = this.ShowActiveApplicationsOnly ? Helpers.UiText.Text("Msg_Process_LoadingActiveApplications", "Loading active applications...") : Helpers.UiText.Text("Msg_Process_LoadingProcesses", "Loading processes...");
                     this.SetStatus(this.LoadingStatusText);
                 });
 
@@ -741,7 +742,7 @@ namespace ThreadPilot.ViewModels
                 {
                     // BUG FIX: Ensure loading state is cleared even on error
                     this.LoadingStatusText = string.Empty;
-                    this.SetStatus($"Error loading processes: {ex.Message}", false);
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_ErrorLoadingProcesses", "Error loading processes: {0}", ex.Message), false);
                 });
             }
         }
@@ -796,7 +797,7 @@ namespace ThreadPilot.ViewModels
             {
                 await InvokeOnUiAsync(() =>
                 {
-                    this.SetStatus($"Error refreshing processes: {ex.Message}", false);
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_ErrorRefreshingProcesses", "Error refreshing processes: {0}", ex.Message), false);
                 });
             }
             finally
@@ -1007,7 +1008,7 @@ namespace ThreadPilot.ViewModels
 
                 await InvokeOnUiAsync(() =>
                 {
-                    this.SetStatus($"Setting affinity for {selectedProcess.Name}...");
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_SettingAffinityFor", "Setting affinity for {0}...", selectedProcess.Name));
                 });
 
                 var result = await this.processAffinityApplyCoordinator.ApplyCoreSelectionAsync(
@@ -1038,37 +1039,37 @@ namespace ThreadPilot.ViewModels
 
                         this.HasPendingAffinityEdits = false;
                         this.UpdateAffinityDisplayState();
-                        this.SetStatus($"CPU assignment applied successfully to {selectedProcess.Name} using {result.EffectiveMode}.", false);
-                        _ = this.notificationService.ShowNotificationAsync("CPU assignment applied", $"{selectedProcess.Name}: {result.EffectiveMode}", NotificationType.Success);
+                        this.SetStatus(Helpers.UiText.Text("Msg_Process_CpuAssignmentAppliedSuccessfullyTo", "CPU assignment applied successfully to {0} using {1}.", selectedProcess.Name, result.EffectiveMode), false);
+                        _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_CpuAssignmentApplied", "CPU assignment applied"), $"{selectedProcess.Name}: {result.EffectiveMode}", NotificationType.Success);
                     }
                     else if (result.FailureReason == AffinityApplyFailureReason.VerificationMismatch)
                     {
                         this.HasPendingAffinityEdits = false;
                         this.UpdateAffinityDisplayState();
                         this.SetStatus(result.Message, false);
-                        _ = this.notificationService.ShowNotificationAsync("CPU assignment adjusted", result.Message, NotificationType.Warning);
+                        _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_CpuAssignmentAdjusted", "CPU assignment adjusted"), result.Message, NotificationType.Warning);
                     }
                     else if (result.FailureReason == AffinityApplyFailureReason.ProcessTerminated)
                     {
                         this.SelectedProcess = null;
                         this.ClearProcessSelection();
                         this.SetCriticalStatus(result.Message);
-                        _ = this.notificationService.ShowNotificationAsync("CPU assignment failed", result.Message, NotificationType.Warning);
+                        _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_CpuAssignmentFailed", "CPU assignment failed"), result.Message, NotificationType.Warning);
                     }
                     else if (result.FailureReason == AffinityApplyFailureReason.AccessDenied)
                     {
                         this.SetCriticalStatus(result.Message);
-                        _ = this.notificationService.ShowNotificationAsync("CPU assignment blocked", result.Message, NotificationType.Warning);
+                        _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_CpuAssignmentBlocked", "CPU assignment blocked"), result.Message, NotificationType.Warning);
                     }
                     else if (result.IsInvalidTopology || result.IsLegacyFallbackBlocked)
                     {
                         this.SetCriticalStatus(result.Message);
-                        _ = this.notificationService.ShowNotificationAsync("CPU assignment blocked", result.Message, NotificationType.Warning);
+                        _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_CpuAssignmentBlocked", "CPU assignment blocked"), result.Message, NotificationType.Warning);
                     }
                     else
                     {
                         this.SetStatus(result.Message, false);
-                        _ = this.notificationService.ShowNotificationAsync("CPU assignment error", result.Message, NotificationType.Error);
+                        _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_CpuAssignmentError", "CPU assignment error"), result.Message, NotificationType.Error);
                     }
                 });
 
@@ -1081,7 +1082,7 @@ namespace ThreadPilot.ViewModels
             catch (Exception ex)
             {
                 var friendly = ex.Message;
-                _ = this.notificationService.ShowNotificationAsync("CPU assignment error", friendly, NotificationType.Error);
+                _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_CpuAssignmentError", "CPU assignment error"), friendly, NotificationType.Error);
                 await this.LogUserActionAsync(
                     "ProcessCpuAssignmentFailed",
                     friendly,
@@ -1169,7 +1170,7 @@ namespace ThreadPilot.ViewModels
 
                     // Notify UI of changes
                     this.OnPropertyChanged(nameof(this.CpuCores));
-                    this.SetStatus($"Applied preset: {preset.Name}");
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_AppliedPreset", "Applied preset: {0}", preset.Name));
                 }
                 finally
                 {
@@ -1314,7 +1315,7 @@ namespace ThreadPilot.ViewModels
 
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.SetStatus($"Applying pending settings to {selectedProcess.Name}...");
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_ApplyingPendingSettingsTo", "Applying pending settings to {0}...", selectedProcess.Name));
                 });
 
                 // Apply CPU affinity
@@ -1380,14 +1381,14 @@ namespace ThreadPilot.ViewModels
 
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.SetStatus($"Pending settings applied to {selectedProcess.Name}.", false);
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_PendingSettingsAppliedTo2", "Pending settings applied to {0}.", selectedProcess.Name), false);
                 });
             }
             catch (Exception ex)
             {
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.SetStatus($"Error applying pending settings: {ex.Message}", false);
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_ErrorApplyingPendingSettings", "Error applying pending settings: {0}", ex.Message), false);
                 });
             }
         }
@@ -1399,7 +1400,7 @@ namespace ThreadPilot.ViewModels
             {
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.SetStatus("Refreshing CPU topology...");
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_RefreshingCpuTopology", "Refreshing CPU topology..."));
                 });
                 await this.cpuTopologyService.RefreshTopologyAsync();
             }
@@ -1407,7 +1408,7 @@ namespace ThreadPilot.ViewModels
             {
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.SetStatus($"Error refreshing topology: {ex.Message}", false);
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_ErrorRefreshingTopology", "Error refreshing topology: {0}", ex.Message), false);
                 });
             }
         }
@@ -1424,7 +1425,7 @@ namespace ThreadPilot.ViewModels
             {
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.SetStatus($"Setting power plan to {this.SelectedPowerPlan.Name}...");
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_SettingPowerPlanTo", "Setting power plan to {0}...", this.SelectedPowerPlan.Name));
                 });
 
                 var success = await this.powerPlanService.SetActivePowerPlan(this.SelectedPowerPlan);
@@ -1436,11 +1437,11 @@ namespace ThreadPilot.ViewModels
                     var activePlan = this.PowerPlans.FirstOrDefault(p => p.IsActive);
                     if (success && activePlan?.Guid == this.SelectedPowerPlan.Guid)
                     {
-                        this.SetStatus($"Power plan set successfully to {this.SelectedPowerPlan.Name}", false);
+                        this.SetStatus(Helpers.UiText.Text("Msg_Process_PowerPlanSetSuccessfullyTo", "Power plan set successfully to {0}", this.SelectedPowerPlan.Name), false);
                     }
                     else
                     {
-                        this.SetStatus($"Power plan change attempted - current plan: {activePlan?.Name ?? "Unknown"}", false);
+                        this.SetStatus(Helpers.UiText.Text("Msg_Process_PowerPlanChangeAttemptedCurrent", "Power plan change attempted - current plan: {0}", activePlan?.Name ?? "Unknown"), false);
                     }
                 });
             }
@@ -1448,7 +1449,7 @@ namespace ThreadPilot.ViewModels
             {
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.SetStatus($"Error setting power plan: {ex.Message}", false);
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_ErrorSettingPowerPlan", "Error setting power plan: {0}", ex.Message), false);
                 });
 
                 try
@@ -1482,7 +1483,7 @@ namespace ThreadPilot.ViewModels
                 {
                     this.SetCriticalStatus(message);
                 });
-                _ = this.notificationService.ShowNotificationAsync("Priority blocked", message, NotificationType.Warning);
+                _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_PriorityBlocked", "Priority blocked"), message, NotificationType.Warning);
                 await this.LogUserActionAsync(
                     "ProcessPriorityBlocked",
                     message,
@@ -1494,7 +1495,7 @@ namespace ThreadPilot.ViewModels
             {
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.SetStatus($"Setting priority for {selectedProcess.Name} to {priority}...");
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_SettingPriorityForTo", "Setting priority for {0} to {1}...", selectedProcess.Name, priority));
                 });
 
                 // Apply the priority change
@@ -1515,18 +1516,18 @@ namespace ThreadPilot.ViewModels
                         if (!string.IsNullOrWhiteSpace(warning))
                         {
                             this.SetCriticalStatus(warning);
-                            _ = this.notificationService.ShowNotificationAsync("Priority warning", warning, NotificationType.Warning);
+                            _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_PriorityWarning", "Priority warning"), warning, NotificationType.Warning);
                         }
                         else
                         {
-                            this.SetStatus($"Priority applied successfully to {selectedProcess.Name}: {priority}.", false);
-                            _ = this.notificationService.ShowNotificationAsync("Priority applied", $"{selectedProcess.Name}: {priority}", NotificationType.Success);
+                            this.SetStatus(Helpers.UiText.Text("Msg_Process_PriorityAppliedSuccessfullyTo", "Priority applied successfully to {0}: {1}.", selectedProcess.Name, priority), false);
+                            _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_PriorityApplied", "Priority applied"), $"{selectedProcess.Name}: {priority}", NotificationType.Success);
                         }
                     }
                     else
                     {
-                        this.SetStatus($"Priority adjusted by system for {selectedProcess.Name} to {selectedProcess.Priority}.", false);
-                        _ = this.notificationService.ShowNotificationAsync("Priority adjusted", $"{selectedProcess.Name}: {selectedProcess.Priority}", NotificationType.Warning);
+                        this.SetStatus(Helpers.UiText.Text("Msg_Process_PriorityAdjustedBySystemFor", "Priority adjusted by system for {0} to {1}.", selectedProcess.Name, selectedProcess.Priority), false);
+                        _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_PriorityAdjusted", "Priority adjusted"), $"{selectedProcess.Name}: {selectedProcess.Priority}", NotificationType.Warning);
                     }
                 });
                 await this.LogUserActionAsync(
@@ -1540,17 +1541,17 @@ namespace ThreadPilot.ViewModels
                 if (message.Contains("Realtime priority is blocked", StringComparison.OrdinalIgnoreCase))
                 {
                     message = ProcessOperationUserMessages.RealtimePriorityBlocked;
-                    _ = this.notificationService.ShowNotificationAsync("Priority blocked", message, NotificationType.Warning);
+                    _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_PriorityBlocked", "Priority blocked"), message, NotificationType.Warning);
                 }
                 else if (message.Contains("Access denied", StringComparison.OrdinalIgnoreCase) ||
                     message.Contains("anti-cheat", StringComparison.OrdinalIgnoreCase))
                 {
                     message = ProcessOperationUserMessages.AccessDenied;
-                    _ = this.notificationService.ShowNotificationAsync("Priority blocked", message, NotificationType.Warning);
+                    _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_PriorityBlocked", "Priority blocked"), message, NotificationType.Warning);
                 }
                 else
                 {
-                    _ = this.notificationService.ShowNotificationAsync("Priority error", message, NotificationType.Error);
+                    _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_PriorityError", "Priority error"), message, NotificationType.Error);
                 }
 
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
@@ -1666,7 +1667,7 @@ namespace ThreadPilot.ViewModels
                     this.UpdateAffinityDisplayState();
                 }
 
-                this.SetStatus($"CPU Sets cleared for {process.Name}.", false);
+                this.SetStatus(Helpers.UiText.Text("Msg_Process_CpuSetsClearedFor", "CPU Sets cleared for {0}.", process.Name), false);
                 await this.LogUserActionAsync(
                     "CpuSetsCleared",
                     $"CPU Sets cleared for {process.Name}",
@@ -1696,7 +1697,7 @@ namespace ThreadPilot.ViewModels
             try
             {
                 await this.processService.RefreshProcessInfo(process);
-                this.SetStatus($"Process info refreshed for {process.Name}.", false);
+                this.SetStatus(Helpers.UiText.Text("Msg_Process_ProcessInfoRefreshedFor", "Process info refreshed for {0}.", process.Name), false);
                 await this.LogUserActionAsync(
                     "ProcessInfoRefreshed",
                     $"Process info refreshed for {process.Name}.",
@@ -1739,7 +1740,7 @@ namespace ThreadPilot.ViewModels
             try
             {
                 this.executableLocationOpener(path);
-                this.SetStatus($"Opened executable location for {process.Name}.", false);
+                this.SetStatus(Helpers.UiText.Text("Msg_Process_OpenedExecutableLocationFor", "Opened executable location for {0}.", process.Name), false);
                 await this.LogUserActionAsync(
                     "ProcessExecutableLocationOpened",
                     $"Opened executable location for {process.Name}.",
@@ -1785,7 +1786,7 @@ namespace ThreadPilot.ViewModels
             try
             {
                 this.clipboardSetter(builder.ToString().TrimEnd());
-                this.SetStatus($"Copied process info for {process.Name}.", false);
+                this.SetStatus(Helpers.UiText.Text("Msg_Process_CopiedProcessInfoFor", "Copied process info for {0}.", process.Name), false);
                 await this.LogUserActionAsync(
                     "ProcessInfoCopied",
                     $"Copied process info for {process.Name}.",
@@ -1833,12 +1834,12 @@ namespace ThreadPilot.ViewModels
                 if (!string.IsNullOrWhiteSpace(warning))
                 {
                     this.SetCriticalStatus(warning);
-                    _ = this.notificationService.ShowNotificationAsync("Priority warning", warning, NotificationType.Warning);
+                    _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_PriorityWarning", "Priority warning"), warning, NotificationType.Warning);
                 }
                 else
                 {
-                    this.SetStatus($"Priority applied successfully to {process.Name}: {priority}.", false);
-                    _ = this.notificationService.ShowNotificationAsync("Priority applied", $"{process.Name}: {priority}", NotificationType.Success);
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_PriorityAppliedSuccessfullyTo", "Priority applied successfully to {0}: {1}.", process.Name, priority), false);
+                    _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_PriorityApplied", "Priority applied"), $"{process.Name}: {priority}", NotificationType.Success);
                 }
 
                 await this.LogUserActionAsync(
@@ -1851,7 +1852,7 @@ namespace ThreadPilot.ViewModels
             {
                 var message = MapProcessOperationException(ex);
                 this.SetContextError(message);
-                _ = this.notificationService.ShowNotificationAsync("Priority blocked", message, NotificationType.Warning);
+                _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_PriorityBlocked", "Priority blocked"), message, NotificationType.Warning);
                 await this.LogUserActionAsync(
                     "ProcessPriorityChangeFailed",
                     message,
@@ -1894,7 +1895,7 @@ namespace ThreadPilot.ViewModels
                 }
 
                 this.RememberPriority(undo);
-                this.SetStatus($"Memory priority applied successfully to {process.Name}: {priority}.", false);
+                this.SetStatus(Helpers.UiText.Text("Msg_Process_MemoryPriorityAppliedSuccessfullyTo", "Memory priority applied successfully to {0}: {1}.", process.Name, priority), false);
                 await this.LogUserActionAsync(
                     "ProcessMemoryPriorityChanged",
                     $"Memory priority changed for {process.Name}: {priority}",
@@ -1935,7 +1936,7 @@ namespace ThreadPilot.ViewModels
             }
 
             this.RememberPriority(undo);
-            this.SetStatus($"I/O priority applied successfully to {process.Name}: {priority}.", false);
+            this.SetStatus(Helpers.UiText.Text("Msg_Process_IOPriorityAppliedSuccessfully", "I/O priority applied successfully to {0}: {1}.", process.Name, priority), false);
             await this.LogUserActionAsync(
                 "ProcessIoPriorityChanged",
                 $"I/O priority changed for {process.Name}: {priority}",
@@ -2006,7 +2007,7 @@ namespace ThreadPilot.ViewModels
             {
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.SetStatus($"Saving profile {this.ProfileName}...");
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_SavingProfile", "Saving profile {0}...", this.ProfileName));
                 });
                 await this.processService.SaveProcessProfile(this.ProfileName, this.SelectedProcess);
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
@@ -2018,7 +2019,7 @@ namespace ThreadPilot.ViewModels
             {
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.SetStatus($"Error saving profile: {ex.Message}", false);
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_ErrorSavingProfile", "Error saving profile: {0}", ex.Message), false);
                 });
             }
         }
@@ -2035,7 +2036,7 @@ namespace ThreadPilot.ViewModels
             {
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.SetStatus($"Loading profile {this.ProfileName}...");
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_LoadingProfile", "Loading profile {0}...", this.ProfileName));
                 });
                 var success = await this.processService.LoadProcessProfile(this.ProfileName, this.SelectedProcess);
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
@@ -2368,14 +2369,14 @@ namespace ThreadPilot.ViewModels
                 this.OnPropertyChanged(nameof(this.CpuCores));
 
                 // BUG FIX: Clear status without setting busy state and auto-clear after delay
-                this.SetStatus("Process selection cleared", false);
+                this.SetStatus(Helpers.UiText.Text("Msg_Process_ProcessSelectionCleared", "Process selection cleared"), false);
 
                 // Clear the status after a short delay
                 _ = Task.Delay(2000).ContinueWith(_ =>
                 {
                     System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                     {
-                        if (this.StatusMessage == "Process selection cleared")
+                        if (this.StatusMessage == Helpers.UiText.Text("Msg_Process_ProcessSelectionCleared", "Process selection cleared"))
                         {
                             this.ClearStatus();
                         }
@@ -2393,14 +2394,18 @@ namespace ThreadPilot.ViewModels
 
             try
             {
-                this.SetStatus($"{(disable ? "Enabling" : "Disabling")} sleep prevention for {this.SelectedProcess.Name}...");
+                this.SetStatus(disable
+                    ? Helpers.UiText.Text("Msg_Process_SleepEnabling", "Enabling sleep prevention for {0}...", this.SelectedProcess.Name)
+                    : Helpers.UiText.Text("Msg_Process_SleepDisabling", "Disabling sleep prevention for {0}...", this.SelectedProcess.Name));
                 var success = this.powerRequestService != null &&
                     await this.powerRequestService.SetPreventSleepAsync(this.SelectedProcess, disable);
 
                 if (success)
                 {
                     this.SelectedProcess.IsIdleServerDisabled = disable;
-                    this.SetStatus($"Sleep prevention {(disable ? "enabled" : "disabled")} for {this.SelectedProcess.Name}");
+                    this.SetStatus(disable
+                    ? Helpers.UiText.Text("Msg_Process_SleepEnabled", "Sleep prevention enabled for {0}", this.SelectedProcess.Name)
+                    : Helpers.UiText.Text("Msg_Process_SleepDisabled", "Sleep prevention disabled for {0}", this.SelectedProcess.Name));
 
                     await this.LogUserActionAsync(
                         "ProcessSleepPrevention",
@@ -2409,7 +2414,9 @@ namespace ThreadPilot.ViewModels
                 }
                 else
                 {
-                    this.SetStatus($"Failed to {(disable ? "enable" : "disable")} sleep prevention for {this.SelectedProcess.Name}", false);
+                    this.SetStatus(disable
+                    ? Helpers.UiText.Text("Msg_Process_SleepEnableFailed", "Failed to enable sleep prevention for {0}", this.SelectedProcess.Name)
+                    : Helpers.UiText.Text("Msg_Process_SleepDisableFailed", "Failed to disable sleep prevention for {0}", this.SelectedProcess.Name), false);
                     // Revert the UI state
                     this.IsIdleServerDisabled = !disable;
                 }
@@ -2417,7 +2424,7 @@ namespace ThreadPilot.ViewModels
             catch (Exception ex)
             {
                 this.Logger.LogError(ex, "Error toggling sleep prevention for process {ProcessName}", this.SelectedProcess.Name);
-                this.SetStatus($"Error: {ex.Message}", false);
+                this.SetStatus(Helpers.UiText.Text("Msg_LogViewer_Error", "Error: {0}", ex.Message), false);
                 // Revert the UI state
                 this.IsIdleServerDisabled = !disable;
             }
@@ -2432,7 +2439,9 @@ namespace ThreadPilot.ViewModels
 
             try
             {
-                this.SetStatus($"{(enable ? "Enabling" : "Disabling")} registry priority enforcement for {this.SelectedProcess.Name}...");
+                this.SetStatus(enable
+                    ? Helpers.UiText.Text("Msg_Process_RegistryEnabling", "Enabling registry priority enforcement for {0}...", this.SelectedProcess.Name)
+                    : Helpers.UiText.Text("Msg_Process_RegistryDisabling", "Disabling registry priority enforcement for {0}...", this.SelectedProcess.Name));
 
                 // Implementation for registry-based priority setting
                 var success = await this.processService.SetRegistryPriorityAsync(this.SelectedProcess, enable, this.SelectedProcess.Priority);
@@ -2443,24 +2452,24 @@ namespace ThreadPilot.ViewModels
 
                     if (enable)
                     {
-                        this.SetStatus($"Registry priority enforcement enabled for {this.SelectedProcess.Name}. Process restart required for changes to take effect.");
+                        this.SetStatus(Helpers.UiText.Text("Msg_Process_RegistryPriorityEnforcementEnabledFor", "Registry priority enforcement enabled for {0}. Process restart required for changes to take effect.", this.SelectedProcess.Name));
 
                         // Show notification about restart requirement
                         await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                         {
                             ThreadPilot.Helpers.AppMessageBox.Show(
-                                $"Registry priority has been set for {this.SelectedProcess.Name}.\n\n" +
-                                "The process must be restarted for the registry changes to take effect.\n\n" +
+                                Helpers.UiText.Text("Msg_Process_RegistryPriorityHasBeenSet", "Registry priority has been set for {0}.", this.SelectedProcess.Name) + "\n\n" +
+                                Helpers.UiText.Text("Msg_Process_TheProcessMustBeRestarted", "The process must be restarted for the registry changes to take effect.") + "\n\n" +
                                 $"{ProcessOperationUserMessages.PersistentLaunchTimePriorityNotice}\n\n" +
-                                "This setting will persist across system reboots and will automatically apply the selected priority when the process starts.",
-                                "Registry Priority Set - Restart Required",
+                                Helpers.UiText.Text("Msg_Process_ThisSettingWillPersistAcross", "This setting will persist across system reboots and will automatically apply the selected priority when the process starts."),
+                                Helpers.UiText.Text("Msg_Process_RegistryPrioritySetRestartRequired", "Registry Priority Set - Restart Required"),
                                 System.Windows.MessageBoxButton.OK,
                                 System.Windows.MessageBoxImage.Information);
                         });
                     }
                     else
                     {
-                        this.SetStatus($"Registry priority enforcement disabled for {this.SelectedProcess.Name}");
+                        this.SetStatus(Helpers.UiText.Text("Msg_Process_RegistryPriorityEnforcementDisabledFor", "Registry priority enforcement disabled for {0}", this.SelectedProcess.Name));
                     }
 
                     await this.LogUserActionAsync(
@@ -2470,7 +2479,9 @@ namespace ThreadPilot.ViewModels
                 }
                 else
                 {
-                    this.SetStatus($"Failed to {(enable ? "enable" : "disable")} registry priority enforcement for {this.SelectedProcess.Name}", false);
+                    this.SetStatus(enable
+                    ? Helpers.UiText.Text("Msg_Process_RegistryEnableFailed", "Failed to enable registry priority enforcement for {0}", this.SelectedProcess.Name)
+                    : Helpers.UiText.Text("Msg_Process_RegistryDisableFailed", "Failed to disable registry priority enforcement for {0}", this.SelectedProcess.Name), false);
                     // Revert the UI state
                     this.IsRegistryPriorityEnabled = !enable;
                 }
@@ -2478,7 +2489,7 @@ namespace ThreadPilot.ViewModels
             catch (Exception ex)
             {
                 this.Logger.LogError(ex, "Error toggling registry priority for process {ProcessName}", this.SelectedProcess.Name);
-                this.SetStatus($"Error: {ex.Message}", false);
+                this.SetStatus(Helpers.UiText.Text("Msg_LogViewer_Error", "Error: {0}", ex.Message), false);
                 // Revert the UI state
                 this.IsRegistryPriorityEnabled = !enable;
             }
@@ -2497,13 +2508,13 @@ namespace ThreadPilot.ViewModels
             {
                 await this.notificationService.ShowNotificationAsync(
                     "No Process Selected",
-                    "Please select a process to save as an association", NotificationType.Warning);
+                    Helpers.UiText.Text("Msg_Process_PleaseSelectAProcessTo", "Please select a process to save as an association"), NotificationType.Warning);
                 return;
             }
 
             try
             {
-                this.SetStatus($"Saving rule for {this.SelectedProcess.Name}...");
+                this.SetStatus(Helpers.UiText.Text("Msg_Process_SavingRuleFor", "Saving rule for {0}...", this.SelectedProcess.Name));
 
                 // Get current power plan
                 var currentPowerPlan = await this.powerPlanService.GetActivePowerPlan();
@@ -2529,10 +2540,10 @@ namespace ThreadPilot.ViewModels
 
                 if (success)
                 {
-                    this.SetStatus($"Rule created for {this.SelectedProcess.Name} and ready for auto-apply.", false);
+                    this.SetStatus(Helpers.UiText.Text("Msg_Process_RuleCreatedForAndReady", "Rule created for {0} and ready for auto-apply.", this.SelectedProcess.Name), false);
                     await this.notificationService.ShowNotificationAsync(
-                        "Rule Saved",
-                        $"Settings for {this.SelectedProcess.Name} saved successfully", NotificationType.Success);
+                        Helpers.UiText.Text("Msg_Process_RuleSaved", "Rule Saved"),
+                        Helpers.UiText.Text("Msg_Process_SettingsForSavedSuccessfully", "Settings for {0} saved successfully", this.SelectedProcess.Name), NotificationType.Success);
 
                     await this.LogUserActionAsync(
                         "SaveAssociation",
@@ -2559,35 +2570,35 @@ namespace ThreadPilot.ViewModels
                         var updated = await this.associationService.UpdateAssociationAsync(existingAssociation);
                         if (updated)
                         {
-                            this.SetStatus($"Existing rule updated for {this.SelectedProcess.Name}.", false);
+                            this.SetStatus(Helpers.UiText.Text("Msg_Process_ExistingRuleUpdatedFor", "Existing rule updated for {0}.", this.SelectedProcess.Name), false);
                             await this.notificationService.ShowNotificationAsync(
-                                "Rule Updated",
-                                $"Existing rule for {this.SelectedProcess.Name} was updated", NotificationType.Information);
+                                Helpers.UiText.Text("Msg_Process_RuleUpdated", "Rule Updated"),
+                                Helpers.UiText.Text("Msg_Process_ExistingRuleForWasUpdated", "Existing rule for {0} was updated", this.SelectedProcess.Name), NotificationType.Information);
                         }
                         else
                         {
-                            this.SetStatus($"Failed to update existing rule for {this.SelectedProcess.Name}", false);
+                            this.SetStatus(Helpers.UiText.Text("Msg_Process_FailedToUpdateExistingRule", "Failed to update existing rule for {0}", this.SelectedProcess.Name), false);
                             await this.notificationService.ShowNotificationAsync(
-                                "Rule Update Failed",
-                                $"Could not update existing rule for {this.SelectedProcess.Name}", NotificationType.Warning);
+                                Helpers.UiText.Text("Msg_Process_RuleUpdateFailed", "Rule Update Failed"),
+                                Helpers.UiText.Text("Msg_Process_CouldNotUpdateExistingRule", "Could not update existing rule for {0}", this.SelectedProcess.Name), NotificationType.Warning);
                         }
                     }
                     else
                     {
-                        this.SetStatus($"Rule already exists for {this.SelectedProcess.Name}", false);
+                        this.SetStatus(Helpers.UiText.Text("Msg_Process_RuleAlreadyExistsFor", "Rule already exists for {0}", this.SelectedProcess.Name), false);
                         await this.notificationService.ShowNotificationAsync(
-                            "Rule Exists",
-                            $"A rule for {this.SelectedProcess.Name} already exists", NotificationType.Warning);
+                            Helpers.UiText.Text("Msg_Process_RuleExists", "Rule Exists"),
+                            Helpers.UiText.Text("Msg_Process_ARuleForAlreadyExists", "A rule for {0} already exists", this.SelectedProcess.Name), NotificationType.Warning);
                     }
                 }
             }
             catch (Exception ex)
             {
                 this.Logger.LogError(ex, "Error saving association for process {ProcessName}", this.SelectedProcess.Name);
-                this.SetStatus($"Error saving rule: {ex.Message}", false);
+                this.SetStatus(Helpers.UiText.Text("Msg_Process_ErrorSavingRule", "Error saving rule: {0}", ex.Message), false);
                 await this.notificationService.ShowNotificationAsync(
-                    "Error",
-                    $"Failed to save rule: {ex.Message}", NotificationType.Error);
+                    Helpers.UiText.Text("Msg_Masks_Error", "Error"),
+                    Helpers.UiText.Text("Msg_Process_FailedToSaveRule", "Failed to save rule: {0}", ex.Message), NotificationType.Error);
             }
         }
 

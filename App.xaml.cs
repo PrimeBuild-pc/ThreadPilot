@@ -175,8 +175,8 @@ namespace ThreadPilot
             if (!createdNew)
             {
                 ThreadPilot.Helpers.AppMessageBox.Show(
-                    "ThreadPilot is already running.",
-                    "Instance already open",
+                    UiText.Text("Msg_App_ThreadpilotIsAlreadyRunning", "ThreadPilot is already running."),
+                    UiText.Text("Msg_App_InstanceAlreadyOpen", "Instance already open"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
 
@@ -319,7 +319,7 @@ namespace ThreadPilot
 
                 // Show error message and exit gracefully
                 var errorMessage = $"ThreadPilot failed to start:\n\n{ex.Message}\n\nStack Trace:\n{ex.StackTrace}";
-                ThreadPilot.Helpers.AppMessageBox.Show(errorMessage, "ThreadPilot Startup Error",
+                ThreadPilot.Helpers.AppMessageBox.Show(errorMessage, UiText.Text("Msg_App_ThreadpilotStartupError", "ThreadPilot Startup Error"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
 
                 // Exit the application
@@ -480,10 +480,10 @@ namespace ThreadPilot
             }
 
             ThreadPilot.Helpers.AppMessageBox.Show(
-                "ThreadPilot requires administrator privileges to start.\n\n" +
-                "Please relaunch the application and approve the UAC prompt.\n\n" +
-                "This instance will now close.",
-                "Administrator Privileges Required",
+                UiText.Text("Msg_App_ThreadpilotRequiresAdministratorPrivilegesTo", "ThreadPilot requires administrator privileges to start.") + "\n\n" +
+                UiText.Text("Msg_App_PleaseRelaunchTheApplicationAnd", "Please relaunch the application and approve the UAC prompt.") + "\n\n" +
+                UiText.Text("Msg_App_ThisInstanceWillNowClose", "This instance will now close."),
+                UiText.Text("Msg_Elevation_AdministratorPrivilegesRequired", "Administrator Privileges Required"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
         }
@@ -494,7 +494,7 @@ namespace ThreadPilot
             this.ReportUnhandledException(exception, "AppDomain.CurrentDomain.UnhandledException", LogLevel.Critical);
 
             var errorMessage = $"A critical error occurred:\n\n{exception?.Message}\n\nThe application will now exit.";
-            ThreadPilot.Helpers.AppMessageBox.Show(errorMessage, "Critical Error",
+            ThreadPilot.Helpers.AppMessageBox.Show(errorMessage, UiText.Text("Msg_App_CriticalError", "Critical Error"),
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
 

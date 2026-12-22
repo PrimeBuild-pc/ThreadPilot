@@ -19,6 +19,19 @@ namespace ThreadPilot.Core.Tests
             "de-DE",
             "es-ES",
             "ru-RU",
+            "vi-VN",
+            "zh-TW",
+            "he-IL",
+            "ko-KR",
+            "ja-JP",
+            "pl-PL",
+            "pt-BR",
+            "tr-TR",
+            "ar-SA",
+            "id-ID",
+            "fa-IR",
+            "hu-HU",
+            "uk-UA",
         ];
 
         [Fact]
@@ -37,6 +50,19 @@ namespace ThreadPilot.Core.Tests
         [InlineData("de-DE")]
         [InlineData("es-ES")]
         [InlineData("ru-RU")]
+        [InlineData("vi-VN")]
+        [InlineData("zh-TW")]
+        [InlineData("he-IL")]
+        [InlineData("ko-KR")]
+        [InlineData("ja-JP")]
+        [InlineData("pl-PL")]
+        [InlineData("pt-BR")]
+        [InlineData("tr-TR")]
+        [InlineData("ar-SA")]
+        [InlineData("id-ID")]
+        [InlineData("fa-IR")]
+        [InlineData("hu-HU")]
+        [InlineData("uk-UA")]
         public void ApplyLanguage_AppliesLanguage_WhenSupported(string language)
         {
             var service = CreateService();
@@ -54,6 +80,19 @@ namespace ThreadPilot.Core.Tests
         [InlineData("DE-de", "de-DE")]
         [InlineData("ES-es", "es-ES")]
         [InlineData("RU-ru", "ru-RU")]
+        [InlineData("vi-vn", "vi-VN")]
+        [InlineData("zh-tw", "zh-TW")]
+        [InlineData("he-il", "he-IL")]
+        [InlineData("ko-kr", "ko-KR")]
+        [InlineData("ja-jp", "ja-JP")]
+        [InlineData("pl-pl", "pl-PL")]
+        [InlineData("pt-br", "pt-BR")]
+        [InlineData("tr-tr", "tr-TR")]
+        [InlineData("ar-sa", "ar-SA")]
+        [InlineData("id-id", "id-ID")]
+        [InlineData("fa-ir", "fa-IR")]
+        [InlineData("hu-hu", "hu-HU")]
+        [InlineData("uk-ua", "uk-UA")]
         public void NormalizeLanguage_ReturnsCanonicalSupportedCode(string input, string expected)
         {
             Assert.Equal(expected, LocalizationService.NormalizeLanguage(input));
@@ -69,12 +108,37 @@ namespace ThreadPilot.Core.Tests
         [InlineData("zh-CN", "zh-CN")]
         [InlineData("zh-SG", "zh-CN")]
         [InlineData("zh-Hans", "zh-CN")]
-        [InlineData("zh-TW", "en-US")]
-        [InlineData("zh-Hant", "en-US")]
-        [InlineData("pt-BR", "en-US")]
+        [InlineData("zh-TW", "zh-TW")]
+        [InlineData("zh-Hant", "zh-TW")]
+        [InlineData("zh-HK", "zh-TW")]
+        [InlineData("pt-BR", "pt-BR")]
+        [InlineData("pt-PT", "pt-BR")]
+        [InlineData("vi-VN", "vi-VN")]
+        [InlineData("he-IL", "he-IL")]
+        [InlineData("ko-KR", "ko-KR")]
+        [InlineData("ja-JP", "ja-JP")]
+        [InlineData("pl-PL", "pl-PL")]
+        [InlineData("tr-TR", "tr-TR")]
+        [InlineData("ar-EG", "ar-SA")]
+        [InlineData("id-ID", "id-ID")]
+        [InlineData("fa-IR", "fa-IR")]
+        [InlineData("hu-HU", "hu-HU")]
+        [InlineData("uk-UA", "uk-UA")]
+        [InlineData("sv-SE", "en-US")]
         public void ResolveSystemLanguage_MapsSupportedLanguageFamilies(string cultureName, string expected)
         {
             Assert.Equal(expected, LocalizationService.ResolveSystemLanguage(new CultureInfo(cultureName)));
+        }
+
+        [Theory]
+        [InlineData("he-IL", true)]
+        [InlineData("ar-SA", true)]
+        [InlineData("fa-IR", true)]
+        [InlineData("en-US", false)]
+        [InlineData("zh-TW", false)]
+        public void IsRightToLeft_IsTrueOnlyForRtlLanguages(string language, bool expected)
+        {
+            Assert.Equal(expected, LocalizationService.IsRightToLeft(language));
         }
 
         [Fact]
@@ -136,7 +200,7 @@ namespace ThreadPilot.Core.Tests
         [InlineData(null)]
         [InlineData("")]
         [InlineData("   ")]
-        [InlineData("pt-BR")]
+        [InlineData("sv-SE")]
         [InlineData("zh")]
         public void ApplyLanguage_FallsBackToEnglish_WhenLanguageIsInvalid(string? language)
         {

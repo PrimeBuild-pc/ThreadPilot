@@ -148,8 +148,8 @@ namespace ThreadPilot
             {
                 System.Diagnostics.Debug.WriteLine($"Error in MainWindow constructor: {ex}");
                 ThreadPilot.Helpers.AppMessageBox.Show(
-                    $"Error initializing MainWindow:\n\n{ex.Message}\n\nStack Trace:\n{ex.StackTrace}",
-                    "MainWindow Initialization Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    UiText.Text("Msg_MainWindow_ErrorInitializingMainwindowStackTrace", "Error initializing MainWindow:\n\n{0}\n\nStack Trace:\n{1}", ex.Message, ex.StackTrace),
+                    UiText.Text("Msg_MainWindow_MainwindowInitializationError", "MainWindow Initialization Error"), MessageBoxButton.OK, MessageBoxImage.Error);
                 throw;
             }
         }

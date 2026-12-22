@@ -6,6 +6,7 @@ namespace ThreadPilot.ViewModels
     using CommunityToolkit.Mvvm.Input;
     using ThreadPilot.Models;
     using ThreadPilot.Services;
+    using ThreadPilot.Helpers;
 
     public partial class ProcessViewModel
     {
@@ -93,7 +94,7 @@ namespace ThreadPilot.ViewModels
             }
 
             this.RememberPriority(undo);
-            this.SetStatus($"Efficiency mode applied to {process.Name}: {mode}.", false);
+            this.SetStatus(Helpers.UiText.Text("Msg_Process_EfficiencyModeAppliedTo", "Efficiency mode applied to {0}: {1}.", process.Name, mode), false);
             await this.LogUserActionAsync(
                 "ProcessEfficiencyModeChanged",
                 $"Efficiency mode changed for {process.Name}: {mode}",
@@ -133,7 +134,7 @@ namespace ThreadPilot.ViewModels
                 }
 
                 this.RememberPriority(null);
-                this.SetStatus(this.UiText("ProcessView_PriorityRestored", "Previous priority restored."), false);
+                this.SetStatus(this.UiText("ProcessView_PriorityRestored", Helpers.UiText.Text("Msg_Process_PreviousPriorityRestored", "Previous priority restored.")), false);
                 await this.LogUserActionAsync("ProcessPriorityRestored", $"Previous priority restored for {undo.Name}", $"PID: {undo.ProcessId}");
                 if (this.SelectedProcess?.ProcessId == undo.ProcessId)
                 {

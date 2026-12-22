@@ -9,6 +9,7 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 using ThreadPilot.Models;
 using ThreadPilot.Services;
+using ThreadPilot.Helpers;
 
 namespace ThreadPilot.ViewModels
 {
@@ -144,17 +145,17 @@ namespace ThreadPilot.ViewModels
             try
             {
                 this.IsLoading = true;
-                this.StatusMessage = "Loading activity...";
+                this.StatusMessage = UiText.Text("Msg_LogViewer_LoadingActivity", "Loading activity...");
 
                 await this.RefreshLogsAsync();
                 await this.RefreshStatisticsAsync();
 
-                this.StatusMessage = "Ready";
+                this.StatusMessage = UiText.Text("Msg_LogViewer_Ready", "Ready");
             }
             catch (Exception ex)
             {
                 this.logger.LogError(ex, "Failed to initialize log viewer");
-                this.StatusMessage = $"Error: {ex.Message}";
+                this.StatusMessage = UiText.Text("Msg_LogViewer_Error", "Error: {0}", ex.Message);
             }
             finally
             {
@@ -167,7 +168,7 @@ namespace ThreadPilot.ViewModels
             try
             {
                 this.IsLoading = true;
-                this.StatusMessage = "Refreshing activity...";
+                this.StatusMessage = UiText.Text("Msg_LogViewer_RefreshingActivity", "Refreshing activity...");
 
                 var logEntries = await this.activityAuditService.GetEntriesAsync(this.FromDate, this.ToDate);
 
@@ -182,13 +183,13 @@ namespace ThreadPilot.ViewModels
                 await InvokeOnUiAsync(() =>
                 {
                     this.LogEntries = new ObservableCollection<LogEntryDisplayModel>(displayModels);
-                    this.StatusMessage = $"Loaded {this.LogEntries.Count} log entries";
+                    this.StatusMessage = UiText.Text("Msg_LogViewer_LoadedLogEntries", "Loaded {0} log entries", this.LogEntries.Count);
                 });
             }
             catch (Exception ex)
             {
                 this.logger.LogError(ex, "Failed to refresh logs");
-                this.StatusMessage = $"Error refreshing activity: {ex.Message}";
+                this.StatusMessage = UiText.Text("Msg_LogViewer_ErrorRefreshingActivity", "Error refreshing activity: {0}", ex.Message);
             }
             finally
             {
@@ -213,12 +214,12 @@ namespace ThreadPilot.ViewModels
             try
             {
                 this.LogEntries.Clear();
-                this.StatusMessage = "Activity display cleared";
+                this.StatusMessage = UiText.Text("Msg_LogViewer_ActivityDisplayCleared", "Activity display cleared");
             }
             catch (Exception ex)
             {
                 this.logger.LogError(ex, "Failed to clear logs");
-                this.StatusMessage = $"Error clearing logs: {ex.Message}";
+                this.StatusMessage = UiText.Text("Msg_LogViewer_ErrorClearingLogs", "Error clearing logs: {0}", ex.Message);
             }
         }
 
@@ -227,7 +228,7 @@ namespace ThreadPilot.ViewModels
             try
             {
                 this.IsLoading = true;
-                this.StatusMessage = "Exporting activity...";
+                this.StatusMessage = UiText.Text("Msg_LogViewer_ExportingActivity", "Exporting activity...");
 
                 var entries = await this.activityAuditService.GetEntriesAsync(this.FromDate, this.ToDate);
                 var exportPath = Path.Combine(
@@ -237,7 +238,7 @@ namespace ThreadPilot.ViewModels
                     $"{e.Timestamp:yyyy-MM-dd HH:mm:ss.fff} [{e.Severity}] {e.Category}: {e.Message}" +
                     (string.IsNullOrWhiteSpace(e.Details) ? string.Empty : $" ({e.Details})"));
                 await File.WriteAllLinesAsync(exportPath, exportLines);
-                this.StatusMessage = $"Activity exported to: {exportPath}";
+                this.StatusMessage = UiText.Text("Msg_LogViewer_ActivityExportedTo", "Activity exported to: {0}", exportPath);
 
                 await this.activityAuditService.LogInfoAsync(
                     "Diagnostics",
@@ -247,7 +248,7 @@ namespace ThreadPilot.ViewModels
             catch (Exception ex)
             {
                 this.logger.LogError(ex, "Failed to export logs");
-                this.StatusMessage = $"Error exporting logs: {ex.Message}";
+                this.StatusMessage = UiText.Text("Msg_LogViewer_ErrorExportingLogs", "Error exporting logs: {0}", ex.Message);
             }
             finally
             {
@@ -260,17 +261,17 @@ namespace ThreadPilot.ViewModels
             try
             {
                 this.IsLoading = true;
-                this.StatusMessage = "Cleaning up old logs...";
+                this.StatusMessage = UiText.Text("Msg_LogViewer_CleaningUpOldLogs", "Cleaning up old logs...");
 
                 await this.loggingService.CleanupOldLogsAsync();
                 await this.RefreshStatisticsAsync();
 
-                this.StatusMessage = "Old diagnostic log files cleaned up successfully";
+                this.StatusMessage = UiText.Text("Msg_LogViewer_OldDiagnosticLogFilesCleaned", "Old diagnostic log files cleaned up successfully");
             }
             catch (Exception ex)
             {
                 this.logger.LogError(ex, "Failed to cleanup old logs");
-                this.StatusMessage = $"Error cleaning up logs: {ex.Message}";
+                this.StatusMessage = UiText.Text("Msg_LogViewer_ErrorCleaningUpLogs", "Error cleaning up logs: {0}", ex.Message);
             }
             finally
             {
@@ -284,7 +285,7 @@ namespace ThreadPilot.ViewModels
             {
                 await this.loggingService.UpdateConfigurationAsync(this.EnableDebugLogging, this.MaxLogFileSizeMb, this.LogRetentionDays);
 
-                this.StatusMessage = "Diagnostic logging settings saved successfully";
+                this.StatusMessage = UiText.Text("Msg_LogViewer_DiagnosticLoggingSettingsSavedSuccessfully", "Diagnostic logging settings saved successfully");
                 await this.activityAuditService.LogInfoAsync(
                     "Diagnostics",
                     "Diagnostic logging settings saved",
@@ -293,7 +294,7 @@ namespace ThreadPilot.ViewModels
             catch (Exception ex)
             {
                 this.logger.LogError(ex, "Failed to save logging settings");
-                this.StatusMessage = $"Error saving settings: {ex.Message}";
+                this.StatusMessage = UiText.Text("Msg_LogViewer_ErrorSavingSettings", "Error saving settings: {0}", ex.Message);
             }
         }
 
@@ -310,13 +311,13 @@ namespace ThreadPilot.ViewModels
                 }
                 else
                 {
-                    this.StatusMessage = "Log directory not found";
+                    this.StatusMessage = UiText.Text("Msg_LogViewer_LogDirectoryNotFound", "Log directory not found");
                 }
             }
             catch (Exception ex)
             {
                 this.logger.LogError(ex, "Failed to open log directory");
-                this.StatusMessage = $"Error opening log directory: {ex.Message}";
+                this.StatusMessage = UiText.Text("Msg_LogViewer_ErrorOpeningLogDirectory", "Error opening log directory: {0}", ex.Message);
             }
         }
 
@@ -336,12 +337,12 @@ namespace ThreadPilot.ViewModels
                 }
 
                 System.Windows.Clipboard.SetText(logText);
-                this.StatusMessage = "Log entry copied to clipboard";
+                this.StatusMessage = UiText.Text("Msg_LogViewer_LogEntryCopiedToClipboard", "Log entry copied to clipboard");
             }
             catch (Exception ex)
             {
                 this.logger.LogError(ex, "Failed to copy log entry to clipboard");
-                this.StatusMessage = "Failed to copy log entry";
+                this.StatusMessage = UiText.Text("Msg_LogViewer_FailedToCopyLogEntry", "Failed to copy log entry");
             }
         }
 
@@ -386,7 +387,7 @@ namespace ThreadPilot.ViewModels
                     this.LogEntries.RemoveAt(this.LogEntries.Count - 1);
                 }
 
-                this.StatusMessage = $"Loaded {this.LogEntries.Count} activity entries";
+                this.StatusMessage = UiText.Text("Msg_LogViewer_LoadedActivityEntries", "Loaded {0} activity entries", this.LogEntries.Count);
             });
         }
 

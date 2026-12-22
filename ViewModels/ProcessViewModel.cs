@@ -14,6 +14,7 @@ namespace ThreadPilot.ViewModels
     using Microsoft.Extensions.Logging.Abstractions;
     using ThreadPilot.Models;
     using ThreadPilot.Services;
+    using ThreadPilot.Helpers;
 
     public partial class ProcessViewModel : BaseViewModel
     {
@@ -146,7 +147,7 @@ namespace ThreadPilot.ViewModels
 
         // Hyperthreading/SMT Status Properties
         [ObservableProperty]
-        private string hyperThreadingStatusText = "Multi-Threading: Unknown";
+        private string hyperThreadingStatusText = Helpers.UiText.Text("Msg_Process_MultiThreadingUnknown", "Multi-Threading: Unknown");
 
         [ObservableProperty]
         private bool isHyperThreadingActive = false;

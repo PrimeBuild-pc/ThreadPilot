@@ -8,6 +8,7 @@ namespace ThreadPilot.ViewModels
     using CommunityToolkit.Mvvm.ComponentModel;
     using ThreadPilot.Models;
     using ThreadPilot.Services;
+    using ThreadPilot.Helpers;
 
     public sealed class SelectedProcessSummaryViewModel : ObservableObject
     {
@@ -30,14 +31,14 @@ namespace ThreadPilot.ViewModels
         private string efficiencyModeText = "Efficiency mode unavailable";
         private bool isEfficiencyModeVoided;
         private string processTitle = "No process selected";
-        private string currentProcessStatusText = "No process selected";
+        private string currentProcessStatusText = UiText.Text("Msg_SelectedProcessSummary_NoProcessSelected", "No process selected");
         private string cpuUsageText = "CPU: unavailable";
         private string memoryUsageText = "Memory: unavailable";
         private string cpuPriorityText = "CPU priority: unavailable";
         private string memoryPriorityText = "Memory priority unavailable";
         private string ioPriorityText = "I/O priority unavailable";
         private string affinityText = "Affinity: unavailable";
-        private string ruleStatusText = "No saved rule";
+        private string ruleStatusText = UiText.Text("Msg_SelectedProcessSummary_NoSavedRule", "No saved rule");
         private string lastOperationMessage = "No recent ThreadPilot action";
         private string lastOperationSeverity = "Information";
         private bool isProtectedOrAccessDenied;
@@ -238,8 +239,8 @@ namespace ThreadPilot.ViewModels
             this.IsProtectedOrAccessDenied = process.Classification == ProcessClassification.ProtectedOrAccessDenied;
             this.ProcessTitle = this.L("ProcessSummary_SelectedProcessFormat", "Selected process: {0} (PID {1})", this.ProcessName, this.ProcessId);
             this.CurrentProcessStatusText = this.IsProtectedOrAccessDenied
-                ? this.L("ProcessSummary_StatusProtected", "Current process status: protected or access denied")
-                : this.L("ProcessSummary_StatusSelected", "Current process status: selected");
+                ? this.L("ProcessSummary_StatusProtected", UiText.Text("Msg_SelectedProcessSummary_CurrentProcessStatusProtectedOr", "Current process status: protected or access denied"))
+                : this.L("ProcessSummary_StatusSelected", UiText.Text("Msg_SelectedProcessSummary_CurrentProcessStatusSelected", "Current process status: selected"));
             this.CpuUsageText = this.CpuUsage.HasValue
                 ? this.L("ProcessSummary_CpuFormat", "CPU: {0}%", ThreadPilot.Converters.CpuUsageDisplayConverter.FormatValue(this.CpuUsage, System.Globalization.CultureInfo.CurrentCulture))
                 : this.L("ProcessSummary_CpuUnavailable", "CPU: unavailable");
@@ -302,7 +303,7 @@ namespace ThreadPilot.ViewModels
             this.IsProtectedOrAccessDenied = false;
             this.HasThreadPilotRule = false;
             this.ProcessTitle = this.L("ProcessView_NoProcessSelected", "No process selected");
-            this.CurrentProcessStatusText = this.L("ProcessView_NoProcessSelected", "No process selected");
+            this.CurrentProcessStatusText = this.L("ProcessView_NoProcessSelected", UiText.Text("Msg_SelectedProcessSummary_NoProcessSelected", "No process selected"));
             this.CpuUsageText = this.L("ProcessSummary_CpuUnavailable", "CPU: unavailable");
             this.MemoryUsageText = this.L("ProcessSummary_MemoryUnavailable", "Memory: unavailable");
             this.CpuPriorityText = this.L("ProcessSummary_CpuPriorityUnavailable", "CPU priority: unavailable");
@@ -310,7 +311,7 @@ namespace ThreadPilot.ViewModels
             this.IoPriorityText = this.L("ProcessSummary_IoPriorityUnavailable", "I/O priority unavailable");
             this.EfficiencyModeText = this.L("ProcessSummary_EfficiencyUnavailable", "Efficiency mode unavailable");
             this.AffinityText = this.L("ProcessSummary_AffinityUnavailable", "Affinity: unavailable");
-            this.RuleStatusText = this.L("ProcessSummary_NoSavedRule", "No saved rule");
+            this.RuleStatusText = this.L("ProcessSummary_NoSavedRule", UiText.Text("Msg_SelectedProcessSummary_NoSavedRule", "No saved rule"));
             this.UpdateLastOperation(lastOperationMessage, lastOperationIsError);
         }
 
@@ -412,7 +413,7 @@ namespace ThreadPilot.ViewModels
         private async Task UpdateRuleStatusAsync(ProcessModel process, int version)
         {
             this.HasThreadPilotRule = false;
-            this.RuleStatusText = this.L("ProcessSummary_NoSavedRule", "No saved rule");
+            this.RuleStatusText = this.L("ProcessSummary_NoSavedRule", UiText.Text("Msg_SelectedProcessSummary_NoSavedRule", "No saved rule"));
 
             if (this.persistentRuleStore == null || this.persistentRuleMatcher == null)
             {
@@ -452,7 +453,7 @@ namespace ThreadPilot.ViewModels
                 }
 
                 this.HasThreadPilotRule = false;
-                this.RuleStatusText = this.L("ProcessSummary_NoSavedRule", "No saved rule");
+                this.RuleStatusText = this.L("ProcessSummary_NoSavedRule", UiText.Text("Msg_SelectedProcessSummary_NoSavedRule", "No saved rule"));
             }
         }
 

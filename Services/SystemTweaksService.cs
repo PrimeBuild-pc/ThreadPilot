@@ -16,6 +16,7 @@ namespace ThreadPilot.Services
     using System.Threading.Tasks;
     using Microsoft.Extensions.Logging;
     using Microsoft.Win32;
+    using ThreadPilot.Helpers;
 
     public class SystemTweaksService : ISystemTweaksService
     {
@@ -236,7 +237,7 @@ namespace ThreadPilot.Services
             {
                 IsEnabled = value == 1,
                 IsAvailable = value.HasValue,
-                ErrorMessage = value.HasValue ? null : "Memory Integrity state is not exposed by Windows.",
+                ErrorMessage = value.HasValue ? null : UiText.Text("Msg_SystemTweaks_MemoryIntegrityStateIsNot", "Memory Integrity state is not exposed by Windows."),
             });
         }
 
@@ -275,7 +276,7 @@ namespace ThreadPilot.Services
         {
             if (running == null)
             {
-                return new TweakStatus { IsAvailable = false, ErrorMessage = "No display adapter reports HAGS support." };
+                return new TweakStatus { IsAvailable = false, ErrorMessage = UiText.Text("Msg_SystemTweaks_NoDisplayAdapterReportsHags", "No display adapter reports HAGS support.") };
             }
 
             bool? preferred = preference switch { 2 => true, 1 => false, _ => null };
@@ -536,13 +537,13 @@ namespace ThreadPilot.Services
                 using var key = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\PrefetchParameters");
                 if (key == null)
                 {
-                    return Task.FromResult(new TweakStatus { IsAvailable = false, ErrorMessage = "Prefetch registry key not found" });
+                    return Task.FromResult(new TweakStatus { IsAvailable = false, ErrorMessage = UiText.Text("Msg_SystemTweaks_PrefetchRegistryKeyNotFound", "Prefetch registry key not found") });
                 }
 
                 var enablePrefetcher = ReadRegistryIntValue(key, "EnablePrefetcher");
                 if (enablePrefetcher is < 0 or > 3 || !enablePrefetcher.HasValue)
                 {
-                    return Task.FromResult(new TweakStatus { IsAvailable = false, ErrorMessage = "Prefetch registry value is missing or invalid" });
+                    return Task.FromResult(new TweakStatus { IsAvailable = false, ErrorMessage = UiText.Text("Msg_SystemTweaks_PrefetchRegistryValueIsMissing", "Prefetch registry value is missing or invalid") });
                 }
 
                 return Task.FromResult(new TweakStatus
@@ -667,13 +668,13 @@ namespace ThreadPilot.Services
                 using var key = Registry.LocalMachine.OpenSubKey(GamesSchedulingKeyPath);
                 if (key == null)
                 {
-                    return Task.FromResult(new TweakStatus { IsAvailable = false, ErrorMessage = "MMCSS Games registry key not found" });
+                    return Task.FromResult(new TweakStatus { IsAvailable = false, ErrorMessage = UiText.Text("Msg_SystemTweaks_MmcssGamesRegistryKeyNot", "MMCSS Games registry key not found") });
                 }
 
                 var category = key.GetValue(SchedulingCategoryValueName) as string;
                 if (string.IsNullOrWhiteSpace(category))
                 {
-                    return Task.FromResult(new TweakStatus { IsAvailable = false, ErrorMessage = "MMCSS Games scheduling category is missing" });
+                    return Task.FromResult(new TweakStatus { IsAvailable = false, ErrorMessage = UiText.Text("Msg_SystemTweaks_MmcssGamesSchedulingCategoryIs", "MMCSS Games scheduling category is missing") });
                 }
 
                 return Task.FromResult(new TweakStatus
@@ -848,7 +849,7 @@ namespace ThreadPilot.Services
         {
             IsAvailable = targets.Count > 0,
             IsEnabled = targets.Count > 0 && targets.All(target => target.Value == enabledValue),
-            ErrorMessage = targets.Count == 0 ? "No supported driver property was found." : null,
+            ErrorMessage = targets.Count == 0 ? UiText.Text("Msg_SystemTweaks_NoSupportedDriverPropertyWas", "No supported driver property was found.") : null,
         };
 
         private async Task<bool> SetRegistryTargetsAsync(
@@ -1242,14 +1243,14 @@ namespace ThreadPilot.Services
                 using var key = Registry.CurrentUser.OpenSubKey(@"Control Panel\Desktop");
                 if (key == null)
                 {
-                    return Task.FromResult(new TweakStatus { IsAvailable = false, ErrorMessage = "Desktop registry key not found" });
+                    return Task.FromResult(new TweakStatus { IsAvailable = false, ErrorMessage = UiText.Text("Msg_SystemTweaks_DesktopRegistryKeyNotFound", "Desktop registry key not found") });
                 }
 
                 var rawDelay = key.GetValue("MenuShowDelay")?.ToString();
                 var parsedDelay = 400;
                 if (rawDelay != null && (!int.TryParse(rawDelay, out parsedDelay) || parsedDelay < 0))
                 {
-                    return Task.FromResult(new TweakStatus { IsAvailable = false, ErrorMessage = "MenuShowDelay registry value is invalid" });
+                    return Task.FromResult(new TweakStatus { IsAvailable = false, ErrorMessage = UiText.Text("Msg_SystemTweaks_MenushowdelayRegistryValueIsInvalid", "MenuShowDelay registry value is invalid") });
                 }
 
                 return Task.FromResult(new TweakStatus

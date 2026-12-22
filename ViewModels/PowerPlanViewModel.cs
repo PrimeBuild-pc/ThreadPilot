@@ -13,6 +13,7 @@ namespace ThreadPilot.ViewModels
     using ThreadPilot.Models;
     using ThreadPilot.Services;
     using ThreadPilot.ViewModels;
+    using ThreadPilot.Helpers;
 
     public partial class PowerPlanViewModel : BaseViewModel
     {
@@ -142,9 +143,9 @@ namespace ThreadPilot.ViewModels
         {
             try
             {
-                this.SetStatus("Loading power plans...");
+                this.SetStatus(UiText.Text("Msg_PowerPlan_LoadingPowerPlans", "Loading power plans..."));
                 await this.RefreshPowerPlansCoreAsync(reportStatus: false);
-                this.SetStatus("Power plans loaded.", false);
+                this.SetStatus(UiText.Text("Msg_PowerPlan_PowerPlansLoaded", "Power plans loaded."), false);
             }
             catch (Exception ex)
             {
@@ -181,14 +182,14 @@ namespace ThreadPilot.ViewModels
             try
             {
                 var targetPlan = this.SelectedPowerPlan;
-                this.SetStatus($"Setting active power plan to {targetPlan.Name}...");
+                this.SetStatus(UiText.Text("Msg_PowerPlan_SettingActivePowerPlanTo", "Setting active power plan to {0}...", targetPlan.Name));
                 var success = await this.powerPlanService.SetActivePowerPlan(targetPlan);
 
                 if (success)
                 {
                     this.ActivePowerPlan = targetPlan;
                     await this.RefreshPowerPlansCoreAsync(reportStatus: false);
-                    this.SetStatus($"Power plan applied: {targetPlan.Name}.", false);
+                    this.SetStatus(UiText.Text("Msg_PowerPlan_PowerPlanApplied", "Power plan applied: {0}.", targetPlan.Name), false);
                     await this.LogUserActionAsync("PowerPlanApplied", $"Applied power plan {targetPlan.Name}", $"Guid: {targetPlan.Guid}");
                 }
                 else
@@ -213,13 +214,13 @@ namespace ThreadPilot.ViewModels
             try
             {
                 var customPlan = this.SelectedCustomPlan;
-                this.SetStatus($"Importing custom power plan {customPlan.Name}...");
+                this.SetStatus(UiText.Text("Msg_PowerPlan_ImportingCustomPowerPlan", "Importing custom power plan {0}...", customPlan.Name));
                 var success = await this.powerPlanService.ImportCustomPowerPlan(customPlan.FilePath);
 
                 if (success)
                 {
                     await this.RefreshPowerPlansCoreAsync(reportStatus: false);
-                    this.SetStatus($"Power plan imported: {customPlan.Name}.", false);
+                    this.SetStatus(UiText.Text("Msg_PowerPlan_PowerPlanImported", "Power plan imported: {0}.", customPlan.Name), false);
                     await this.LogUserActionAsync("PowerPlanImported", $"Imported power plan {customPlan.Name}", customPlan.FilePath);
                 }
                 else
@@ -240,7 +241,7 @@ namespace ThreadPilot.ViewModels
             {
                 var dialog = new OpenFileDialog
                 {
-                    Title = "Select custom power plan",
+                    Title = UiText.Text("Msg_PowerPlan_SelectCustomPowerPlan", "Select custom power plan"),
                     Filter = "Power Plan Files (*.pow)|*.pow|All Files (*.*)|*.*",
                     FilterIndex = 1,
                     CheckFileExists = true,
@@ -253,13 +254,13 @@ namespace ThreadPilot.ViewModels
                     return;
                 }
 
-                this.SetStatus("Adding custom power plan file...");
+                this.SetStatus(UiText.Text("Msg_PowerPlan_AddingCustomPowerPlanFile", "Adding custom power plan file..."));
                 var success = await this.powerPlanService.AddCustomPowerPlanFileAsync(dialog.FileName);
 
                 if (success)
                 {
                     await this.RefreshPowerPlansCoreAsync(reportStatus: false);
-                    this.SetStatus("Custom power plan added to library.", false);
+                    this.SetStatus(UiText.Text("Msg_PowerPlan_CustomPowerPlanAddedTo", "Custom power plan added to library."), false);
                     await this.LogUserActionAsync("PowerPlanAdded", "Added custom power plan file", dialog.FileName);
                 }
                 else
@@ -291,7 +292,7 @@ namespace ThreadPilot.ViewModels
 
             try
             {
-                this.SetStatus($"Deleting power plan {targetPlan.Name}...");
+                this.SetStatus(UiText.Text("Msg_PowerPlan_DeletingPowerPlan", "Deleting power plan {0}...", targetPlan.Name));
                 var success = await this.powerPlanService.DeletePowerPlanAsync(targetPlan.Guid);
                 if (!success)
                 {
@@ -302,7 +303,7 @@ namespace ThreadPilot.ViewModels
                 }
 
                 await this.RefreshPowerPlansCoreAsync(reportStatus: false);
-                this.SetStatus($"Power plan deleted: {targetPlan.Name}.", false);
+                this.SetStatus(UiText.Text("Msg_PowerPlan_PowerPlanDeleted", "Power plan deleted: {0}.", targetPlan.Name), false);
                 await this.LogUserActionAsync("PowerPlanDeleted", $"Deleted power plan {targetPlan.Name}", $"Guid: {targetPlan.Guid}");
             }
             catch (Exception ex)
@@ -327,7 +328,7 @@ namespace ThreadPilot.ViewModels
 
             if (reportStatus)
             {
-                this.SetStatus("Power plans refreshed.", false);
+                this.SetStatus(UiText.Text("Msg_PowerPlan_PowerPlansRefreshed", "Power plans refreshed."), false);
                 await this.LogUserActionAsync("PowerPlansRefreshed", "Refreshed power plan list");
             }
         }

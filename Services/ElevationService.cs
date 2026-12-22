@@ -9,6 +9,7 @@ namespace ThreadPilot.Services
     using System.Threading.Tasks;
     using System.Windows;
     using Microsoft.Extensions.Logging;
+    using ThreadPilot.Helpers;
 
     public partial class ElevationService : IElevationService
     {
@@ -52,9 +53,9 @@ namespace ThreadPilot.Services
 
             // Show elevation prompt to user
             var result = ThreadPilot.Helpers.AppMessageBox.Show(
-                "ThreadPilot requires administrator privileges to manage process affinity and power plans.\n\n" +
-                "Would you like to restart the application with administrator privileges?",
-                "Administrator Privileges Required",
+                UiText.Text("Msg_Elevation_ThreadpilotRequiresAdministratorPrivilegesTo", "ThreadPilot requires administrator privileges to manage process affinity and power plans.") + "\n\n" +
+                UiText.Text("Msg_Elevation_WouldYouLikeToRestart", "Would you like to restart the application with administrator privileges?"),
+                UiText.Text("Msg_Elevation_AdministratorPrivilegesRequired", "Administrator Privileges Required"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
 
@@ -128,8 +129,8 @@ namespace ThreadPilot.Services
 
                 // Show user-friendly error message
                 ThreadPilot.Helpers.AppMessageBox.Show(
-                    "Failed to restart with administrator privileges. Please manually run ThreadPilot as administrator.",
-                    "Elevation Failed",
+                    UiText.Text("Msg_Elevation_FailedToRestartWithAdministrator", "Failed to restart with administrator privileges. Please manually run ThreadPilot as administrator."),
+                    UiText.Text("Msg_Elevation_ElevationFailed", "Elevation Failed"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Warning);
 

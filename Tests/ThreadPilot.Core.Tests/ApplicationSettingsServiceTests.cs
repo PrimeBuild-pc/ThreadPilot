@@ -507,6 +507,19 @@ namespace ThreadPilot.Core.Tests
         [InlineData("de-DE")]
         [InlineData("es-ES")]
         [InlineData("ru-RU")]
+        [InlineData("vi-VN")]
+        [InlineData("zh-TW")]
+        [InlineData("he-IL")]
+        [InlineData("ko-KR")]
+        [InlineData("ja-JP")]
+        [InlineData("pl-PL")]
+        [InlineData("pt-BR")]
+        [InlineData("tr-TR")]
+        [InlineData("ar-SA")]
+        [InlineData("id-ID")]
+        [InlineData("fa-IR")]
+        [InlineData("hu-HU")]
+        [InlineData("uk-UA")]
         public async Task LoadSettingsAsync_PreservesSupportedLanguage(string language)
         {
             var storage = new FakeSettingsStorage();
@@ -525,7 +538,7 @@ namespace ThreadPilot.Core.Tests
         [Theory]
         [InlineData("")]
         [InlineData("   ")]
-        [InlineData("pt-BR")]
+        [InlineData("sv-SE")]
         [InlineData("zh")]
         public async Task LoadSettingsAsync_UsesAndPersistsWindowsLanguage_WhenLanguageIsInvalid(string language)
         {
