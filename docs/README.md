@@ -7,6 +7,7 @@
 
 ## Users
 - [Command line (tp)](cli.md)
+- [CPU placement recipes](cpu-assignment.md): Intel P/E-cores and AMD X3D
 - [Troubleshooting](TROUBLESHOOTING.md)
 - [In-app updates](UPDATES.md)
 - [Privacy](PRIVACY.md)

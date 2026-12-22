@@ -40,4 +40,5 @@ if ($LASTEXITCODE -ne 0) {
     throw "ThreadPilot publish failed (exit code $LASTEXITCODE)."
 }
 
+& (Join-Path $PSScriptRoot "publish-tp.ps1") -Destination $publishDir -Configuration $Configuration
 & (Join-Path $PSScriptRoot "package-release-zips.ps1") -Version $Version -PublishDirectory $publishDir -OutputDirectory $outputRoot

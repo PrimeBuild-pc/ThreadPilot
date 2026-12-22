@@ -19,6 +19,12 @@ if (-not $SkipPublish)
 {
     Write-Host "Publishing ThreadPilot ($Configuration) to fresh single-file output..."
     dotnet publish "ThreadPilot.csproj" --configuration $Configuration -p:PublishProfile=WinX64-SingleFile
+    if ($LASTEXITCODE -ne 0)
+    {
+        throw "ThreadPilot publish failed (exit code $LASTEXITCODE)."
+    }
+
+    & (Join-Path $scriptRoot "publish-tp.ps1") -Destination $publishDir -Configuration $Configuration
 }
 
 if (-not (Test-Path -LiteralPath $publishedExe))
