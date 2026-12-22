@@ -133,6 +133,7 @@
     <sys:String x:Key="PerformanceView_Tip2">2. Esamina gli hotspot solo come suggerimento prima di creare regole di automazione.</sys:String>
     <sys:String x:Key="PerformanceView_Tip3">3. Interrompi le metriche in tempo reale una volta terminata la risoluzione dei problemi.</sys:String>
     <sys:String x:Key="PerformanceView_Continue">Continuare con Diagnostica</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">Caricamento della diagnostica…</sys:String>
 
     <sys:String x:Key="PerformanceView_ActiveProcesses">Processi attivi</sys:String>
     <sys:String x:Key="PerformanceView_TopConsumersDesc">Principali CPU e consumatori di memoria con la creazione di regole con un clic.</sys:String>

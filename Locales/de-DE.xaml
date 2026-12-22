@@ -133,6 +133,7 @@
     <sys:String x:Key="PerformanceView_Tip2">2. Überprüfen Sie Hotspots nur als Hinweis, bevor Sie Automatisierungsregeln erstellen.</sys:String>
     <sys:String x:Key="PerformanceView_Tip3">3. Stoppen Sie Live-Metriken, wenn Sie mit der Fehlerbehebung fertig sind.</sys:String>
     <sys:String x:Key="PerformanceView_Continue">Weiter zur Diagnose</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">Diagnose wird geladen…</sys:String>
 
     <sys:String x:Key="PerformanceView_ActiveProcesses">Aktive Prozesse</sys:String>
     <sys:String x:Key="PerformanceView_TopConsumersDesc">Top-CPU- und Speicherverbraucher mit Regelerstellung mit einem Klick.</sys:String>

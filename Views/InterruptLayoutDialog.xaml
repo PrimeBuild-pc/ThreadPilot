@@ -1,6 +1,7 @@
 <Window x:Class="ThreadPilot.Views.InterruptLayoutDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         Title="{DynamicResource InterruptsView_LayoutTitle}"
         Width="640"
         SizeToContent="Height"
@@ -50,8 +51,8 @@
                     <Button Content="{DynamicResource InterruptsView_Cancel}" Click="Cancel_Click" IsCancel="True"
                             Background="{DynamicResource ControlFillColorDefaultBrush}" Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                             Padding="16,8" Margin="0,0,10,0"/>
-                    <Button x:Name="ApplyButton" Content="{DynamicResource InterruptsView_ApplyLayout}" Click="Apply_Click" IsDefault="True"
-                            Background="{DynamicResource AccentFillColorDefaultBrush}" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                    <ui:Button x:Name="ApplyButton" Content="{DynamicResource InterruptsView_ApplyLayout}" Click="Apply_Click" IsDefault="True"
+                            Appearance="Primary"
                             Padding="16,8"/>
                 </StackPanel>
             </StackPanel>

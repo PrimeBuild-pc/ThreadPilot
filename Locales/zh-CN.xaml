@@ -133,6 +133,7 @@
     <sys:String x:Key="PerformanceView_Tip2">2. 在创建自动化规则之前，仅将热点查看作为提示。</sys:String>
     <sys:String x:Key="PerformanceView_Tip3">3. 故障排除完成后，停止实时指标收集。</sys:String>
     <sys:String x:Key="PerformanceView_Continue">继续前往诊断</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">正在加载诊断信息…</sys:String>
     
     <sys:String x:Key="PerformanceView_ActiveProcesses">活动进程</sys:String>
     <sys:String x:Key="PerformanceView_TopConsumersDesc">通过一键规则创建来监控 CPU 和内存的占用大户。</sys:String>

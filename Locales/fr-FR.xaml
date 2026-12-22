@@ -133,6 +133,7 @@
     <sys:String x:Key="PerformanceView_Tip2">2. Examinez les hotspots uniquement à titre indicatif avant de créer des règles d'automatisation.</sys:String>
     <sys:String x:Key="PerformanceView_Tip3">3. Arrêtez les métriques en direct lorsque vous avez terminé le dépannage.</sys:String>
     <sys:String x:Key="PerformanceView_Continue">Continuer vers Diagnostics</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">Chargement des diagnostics…</sys:String>
 
     <sys:String x:Key="PerformanceView_ActiveProcesses">Processus actifs</sys:String>
     <sys:String x:Key="PerformanceView_TopConsumersDesc">Principaux consommateurs de CPU et de mémoire avec création de règles en un clic.</sys:String>

@@ -133,6 +133,7 @@
     <sys:String x:Key="PerformanceView_Tip2">2. Revise los puntos de acceso solo como sugerencia antes de crear reglas de automatización.</sys:String>
     <sys:String x:Key="PerformanceView_Tip3">3. Detenga las métricas en vivo cuando haya terminado de solucionar el problema.</sys:String>
     <sys:String x:Key="PerformanceView_Continue">Continuar a Diagnóstico</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">Cargando diagnósticos…</sys:String>
 
     <sys:String x:Key="PerformanceView_ActiveProcesses">Procesos activos</sys:String>
     <sys:String x:Key="PerformanceView_TopConsumersDesc">Principales consumidores de memoria y CPU con creación de reglas con un solo clic.</sys:String>

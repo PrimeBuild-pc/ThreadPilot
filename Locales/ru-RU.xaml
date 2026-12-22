@@ -133,6 +133,7 @@
     <sys:String x:Key="PerformanceView_Tip2">2. Просмотрите горячие точки только в качестве подсказки перед созданием правил автоматизации.</sys:String>
     <sys:String x:Key="PerformanceView_Tip3">3. Остановите оперативные показатели после завершения устранения неполадок.</sys:String>
     <sys:String x:Key="PerformanceView_Continue">Перейти к диагностике</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">Загрузка диагностики…</sys:String>
 
     <sys:String x:Key="PerformanceView_ActiveProcesses">Активные процессы</sys:String>
     <sys:String x:Key="PerformanceView_TopConsumersDesc">Лучшие потребители CPU и памяти с созданием правил в один клик.</sys:String>
