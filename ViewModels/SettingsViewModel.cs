@@ -284,7 +284,9 @@ namespace ThreadPilot.ViewModels
                     LocalizationService.GermanLanguage => ("Settings_LanguageGerman", "German"),
                     LocalizationService.SpanishLanguage => ("Settings_LanguageSpanish", "Spanish"),
                     LocalizationService.RussianLanguage => ("Settings_LanguageRussian", "Russian"),
-                    _ => ("Settings_LanguageEnglish", "English"),
+                    LocalizationService.DefaultLanguage => ("Settings_LanguageEnglish", "English"),
+                    // Every later language reuses the native name shown in the language list.
+                    _ => ("SettingsView_Language" + char.ToUpperInvariant(normalizedLanguage[0]) + normalizedLanguage[1] + normalizedLanguage[3] + char.ToLowerInvariant(normalizedLanguage[4]), normalizedLanguage),
                 };
                 var languageName = this.GetLocalizedString(languageNameKey, languageNameFallback);
                 this.StatusMessage = this.GetLocalizedString("Settings_StatusLanguageChangedFormat", "Language changed to {0}.", languageName);
