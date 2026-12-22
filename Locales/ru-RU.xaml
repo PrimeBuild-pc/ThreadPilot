@@ -133,6 +133,7 @@
     <sys:String x:Key="PerformanceView_Tip2">2. Просмотрите горячие точки только в качестве подсказки перед созданием правил автоматизации.</sys:String>
     <sys:String x:Key="PerformanceView_Tip3">3. Остановите оперативные показатели после завершения устранения неполадок.</sys:String>
     <sys:String x:Key="PerformanceView_Continue">Перейти к диагностике</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">Загрузка диагностики…</sys:String>
 
     <sys:String x:Key="PerformanceView_ActiveProcesses">Активные процессы</sys:String>
     <sys:String x:Key="PerformanceView_TopConsumersDesc">Лучшие потребители CPU и памяти с созданием правил в один клик.</sys:String>
@@ -288,7 +289,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">Скрыть системные процессы</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">Скрыть процессы с очень низким использованием CPU</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">Скрыть простаивающие процессы</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Показывать только приложения с видимым windows</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Показывать приложения с открытым окном, а в Windows 11 также приложения, работающие в области уведомлений (трее)</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">Только активные приложения</sys:String>
     <sys:String x:Key="ProcessView_LockList">Блокировать список процессов</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">Приостановите обновление списка процессов и сортировку обновлений во время работы с текущим списком. Фоновый мониторинг и автоматическое применение сохраненных правил продолжаются, пока работает ThreadPilot.</sys:String>
@@ -821,7 +822,6 @@
     <sys:String x:Key="ProcessView_RowMemory">Память</sys:String>
     <sys:String x:Key="ProcessView_RowIo">Ввод-вывод</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Эффективность</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">Выберите процесс, чтобы увидеть и изменить приоритет, ядра и правило.</sys:String>
     <sys:String x:Key="Rules_NotSet">Не задано</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">Правило изменено из командной строки: сохранение перезапишет его.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Списки Game Boost изменены из командной строки: сохранение перезапишет их.</sys:String>

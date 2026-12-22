@@ -133,6 +133,7 @@
     <sys:String x:Key="PerformanceView_Tip2">2. Examinez les hotspots uniquement à titre indicatif avant de créer des règles d'automatisation.</sys:String>
     <sys:String x:Key="PerformanceView_Tip3">3. Arrêtez les métriques en direct lorsque vous avez terminé le dépannage.</sys:String>
     <sys:String x:Key="PerformanceView_Continue">Continuer vers Diagnostics</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">Chargement des diagnostics…</sys:String>
 
     <sys:String x:Key="PerformanceView_ActiveProcesses">Processus actifs</sys:String>
     <sys:String x:Key="PerformanceView_TopConsumersDesc">Principaux consommateurs de CPU et de mémoire avec création de règles en un clic.</sys:String>
@@ -288,7 +289,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">Masquer les processus système</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">Masquer les processus avec une très faible utilisation de CPU</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">Masquer les processus inactifs</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Afficher uniquement les applications avec windows visible</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Affiche les applications ayant une fenêtre ouverte et, sous Windows 11, celles actives dans la zone de notification</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">Applications actives uniquement</sys:String>
     <sys:String x:Key="ProcessView_LockList">Liste des processus de verrouillage</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">Suspendez le processus d'actualisation de la liste et de tri des mises à jour pendant que vous travaillez avec la liste actuelle. La surveillance en arrière-plan et l'application automatique des règles enregistrées se poursuivent pendant l'exécution de ThreadPilot.</sys:String>
@@ -821,7 +822,6 @@
     <sys:String x:Key="ProcessView_RowMemory">Mémoire</sys:String>
     <sys:String x:Key="ProcessView_RowIo">E/S</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Efficacité</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">Sélectionnez un processus pour voir et modifier sa priorité, ses cœurs et sa règle.</sys:String>
     <sys:String x:Key="Rules_NotSet">Non défini</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">Règle modifiée en ligne de commande : l&apos;enregistrement l&apos;écrasera.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Listes Game Boost modifiées en ligne de commande : l&apos;enregistrement les écrasera.</sys:String>

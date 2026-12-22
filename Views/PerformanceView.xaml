@@ -1,6 +1,7 @@
 <UserControl x:Class="ThreadPilot.Views.PerformanceView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              xmlns:converters="clr-namespace:ThreadPilot.Converters"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -54,6 +55,9 @@
                                     <BlurEffect Radius="8" KernelType="Gaussian" />
                                 </Setter.Value>
                             </Setter>
+                            <Setter Property="IsEnabled" Value="False" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IsLoading}" Value="True">
                             <Setter Property="IsEnabled" Value="False" />
                         </DataTrigger>
                     </Style.Triggers>
@@ -413,6 +417,17 @@
             </Grid>
         </ScrollViewer>
         </Grid>
+
+        <StackPanel x:Name="LoadingIndicator"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Panel.ZIndex="50"
+                    Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <ui:ProgressRing IsIndeterminate="{Binding IsLoading}" HorizontalAlignment="Center"/>
+            <TextBlock Text="{DynamicResource PerformanceView_Loading}"
+                       Foreground="{DynamicResource TextPrimaryBrush}"
+                       Margin="0,8,0,0"/>
+        </StackPanel>
 
         <Grid x:Name="PopupOverlay"
               Visibility="{Binding IsPopupVisible, Converter={StaticResource BooleanToVisibilityConverter}}"
