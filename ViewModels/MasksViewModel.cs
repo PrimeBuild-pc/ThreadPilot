@@ -21,6 +21,8 @@ namespace ThreadPilot.ViewModels
 
         public int Index => this.index;
 
+        public string Label { get; }
+
         public bool IsSelected
         {
             get => this.index < this.boolMask.Count && this.boolMask[this.index];
@@ -34,10 +36,11 @@ namespace ThreadPilot.ViewModels
             }
         }
 
-        public CoreBitViewModel(ObservableCollection<bool> boolMask, int index)
+        public CoreBitViewModel(ObservableCollection<bool> boolMask, int index, string? label = null)
         {
             this.boolMask = boolMask;
             this.index = index;
+            this.Label = string.IsNullOrEmpty(label) ? $"CPU {index}" : label;
         }
     }
 
@@ -86,6 +89,9 @@ namespace ThreadPilot.ViewModels
             try
             {
                 await this.coreMaskService.InitializeAsync();
+
+                // The CPU labels come from the topology, which may not be detected yet (cached afterwards).
+                await this.cpuTopologyService.DetectTopologyAsync();
 
                 // Link to the service's collection
                 this.CoreMasks = this.coreMaskService.AvailableMasks;
@@ -313,6 +319,7 @@ namespace ThreadPilot.ViewModels
                 CoreBits.Clear();
             }
 
+            this.UpdateSelectionStatus();
             RefreshCommandStates();
         }
 
@@ -325,10 +332,19 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
+            var cores = this.cpuTopologyService.CurrentTopology?.LogicalCores;
             for (int i = 0; i < this.SelectedCoreMask.BoolMask.Count; i++)
             {
-                this.CoreBits.Add(new CoreBitViewModel(this.SelectedCoreMask.BoolMask, i));
+                var label = cores?.FirstOrDefault(c => c.LogicalCoreId == i)?.Label;
+                this.CoreBits.Add(new CoreBitViewModel(this.SelectedCoreMask.BoolMask, i, label));
             }
+        }
+
+        private void UpdateSelectionStatus()
+        {
+            this.StatusMessage = this.SelectedCoreMask == null
+                ? string.Empty
+                : $"{this.SelectedCoreMask.SelectedCoreCount} of {this.SelectedCoreMask.BoolMask.Count} cores selected";
         }
 
         private void OnBoolMaskCollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
@@ -345,10 +361,7 @@ namespace ThreadPilot.ViewModels
             await this.SaveCurrentMaskAsync();
 
             // Update status to show real-time changes
-            if (this.SelectedCoreMask != null)
-            {
-                this.StatusMessage = $"{this.SelectedCoreMask.SelectedCoreCount} of {this.SelectedCoreMask.BoolMask.Count} cores selected";
-            }
+            this.UpdateSelectionStatus();
         }
 
         private void OnMaskPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
