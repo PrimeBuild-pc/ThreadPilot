@@ -14,7 +14,7 @@
     public partial class SystemTweaksViewModel
     {
         // shortcut: kept in memory, so Undo is gone once ThreadPilot closes; persist it if users ask.
-        private readonly List<(SystemTweakItem Item, bool Previous)> undoStates = new();
+        private readonly List<(SystemTweakItem Item, bool Previous, bool WasUnset)> undoStates = new();
         private bool isApplyingSuggested;
 
         internal Func<string, string, bool> ConfirmChanges { get; set; } = (message, title) =>
@@ -55,16 +55,17 @@
                     return;
                 }
 
-                var changed = new List<(SystemTweakItem Item, bool Previous)>();
+                var changed = new List<(SystemTweakItem Item, bool Previous, bool WasUnset)>();
                 var failed = new List<string>();
                 foreach (var (item, target) in changes)
                 {
+                    var wasUnset = item.IsUnset;
                     var success = await this.TrySetAsync(item, target);
 
                     // A failed change can still have written something: undo covers it unless the state is unchanged.
                     if (success || !item.IsAvailable || item.IsEnabled == target)
                     {
-                        changed.Add((item, !target));
+                        changed.Add((item, !target, wasUnset));
                     }
 
                     if (!success)
@@ -102,7 +103,7 @@
                 foreach (var state in this.undoStates.ToList())
                 {
                     // What could not be restored stays in the list, so Undo can be tried again.
-                    if (await this.TrySetAsync(state.Item, state.Previous))
+                    if (await this.TrySetAsync(state.Item, state.Previous, state.WasUnset))
                     {
                         this.undoStates.Remove(state);
                     }
@@ -124,12 +125,15 @@
             }
         }
 
-        private async Task<bool> TrySetAsync(SystemTweakItem item, bool enabled)
+        // reset removes the stored value instead of writing one; only windowed optimizations report IsUnset.
+        private async Task<bool> TrySetAsync(SystemTweakItem item, bool enabled, bool reset = false)
         {
             var success = false;
             try
             {
-                success = await this.systemTweaksService.SetAsync(item.TweakType, enabled);
+                success = reset
+                    ? await this.systemTweaksService.ResetWindowedOptimizationsAsync()
+                    : await this.systemTweaksService.SetAsync(item.TweakType, enabled);
             }
             catch (Exception ex)
             {

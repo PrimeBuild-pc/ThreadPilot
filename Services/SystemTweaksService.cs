@@ -1300,9 +1300,11 @@ namespace ThreadPilot.Services
                 using var key = Registry.CurrentUser.OpenSubKey(DirectXUserGpuPreferencesPath);
 
                 // shortcut: a missing pair shows as off although Windows decides the default; a toggle writes an explicit value.
+                var settings = key?.GetValue(DirectXGlobalSettingsName) as string;
                 return Task.FromResult(new TweakStatus
                 {
-                    IsEnabled = IsSwapEffectUpgradeEnabled(key?.GetValue(DirectXGlobalSettingsName) as string),
+                    IsEnabled = IsSwapEffectUpgradeEnabled(settings),
+                    IsUnset = !HasSwapEffectUpgrade(settings),
                     IsAvailable = true,
                 });
             }
@@ -1313,7 +1315,11 @@ namespace ThreadPilot.Services
             }
         }
 
-        public async Task<bool> SetWindowedOptimizationsAsync(bool enabled)
+        public Task<bool> SetWindowedOptimizationsAsync(bool enabled) => this.WriteSwapEffectUpgradeAsync(enabled);
+
+        public Task<bool> ResetWindowedOptimizationsAsync() => this.WriteSwapEffectUpgradeAsync(null);
+
+        private async Task<bool> WriteSwapEffectUpgradeAsync(bool? enabled)
         {
             try
             {
@@ -1329,7 +1335,7 @@ namespace ThreadPilot.Services
 
                 var status = await this.GetWindowedOptimizationsStatusAsync();
                 this.TweakStatusChanged?.Invoke(this, new TweakStatusChangedEventArgs("WindowedOptimizations", status));
-                return status.IsAvailable && status.IsEnabled == enabled;
+                return status.IsAvailable && (enabled == null ? status.IsUnset : status.IsEnabled == enabled);
             }
             catch (Exception ex)
             {
@@ -1341,12 +1347,25 @@ namespace ThreadPilot.Services
         internal static bool IsSwapEffectUpgradeEnabled(string? settings) =>
             (settings ?? string.Empty).Split(';').Any(pair => pair.Trim() == SwapEffectUpgradeKey + "=1");
 
-        internal static string WithSwapEffectUpgrade(string? settings, bool enabled)
+        internal static bool HasSwapEffectUpgrade(string? settings) =>
+            (settings ?? string.Empty).Split(';').Any(IsSwapEffectUpgradePair);
+
+        /// <summary>Null removes the pair; the result is null (delete the value) when nothing else is left.</summary>
+        [return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(enabled))]
+        internal static string? WithSwapEffectUpgrade(string? settings, bool? enabled)
         {
             var pairs = (settings ?? string.Empty).Split(';', StringSplitOptions.RemoveEmptyEntries).ToList();
-            var value = $"{SwapEffectUpgradeKey}={(enabled ? 1 : 0)}";
-            var index = pairs.FindIndex(pair => pair.Trim().StartsWith(SwapEffectUpgradeKey + "=", StringComparison.Ordinal));
-            if (index >= 0)
+            var index = pairs.FindIndex(IsSwapEffectUpgradePair);
+            var value = $"{SwapEffectUpgradeKey}={(enabled == true ? 1 : 0)}";
+            if (enabled == null)
+            {
+                pairs.RemoveAll(IsSwapEffectUpgradePair);
+                if (pairs.Count == 0)
+                {
+                    return null;
+                }
+            }
+            else if (index >= 0)
             {
                 pairs[index] = value;
             }
@@ -1357,6 +1376,9 @@ namespace ThreadPilot.Services
 
             return string.Join(";", pairs) + ";";
         }
+
+        private static bool IsSwapEffectUpgradePair(string pair) =>
+            pair.Trim().StartsWith(SwapEffectUpgradeKey + "=", StringComparison.Ordinal);
 
         private static class NativeMethods
         {

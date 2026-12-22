@@ -245,6 +245,40 @@ namespace ThreadPilot.Core.Tests
             Assert.False(viewModel.UndoSuggestedCommand.CanExecute(null));
         }
 
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task UndoSuggested_PutsWindowedOptimizationsBackAsStored(bool wasUnset)
+        {
+            var harness = new Harness();
+            var (enabled, unset) = (false, wasUnset);
+            harness.Tweaks.Setup(service => service.GetWindowedOptimizationsStatusAsync())
+                .ReturnsAsync(() => new TweakStatus { IsAvailable = true, IsEnabled = enabled, IsUnset = unset });
+            harness.Tweaks.Setup(service => service.SetWindowedOptimizationsAsync(It.IsAny<bool>()))
+                .ReturnsAsync((bool value) =>
+                {
+                    (enabled, unset) = (value, false);
+                    return true;
+                });
+            harness.Tweaks.Setup(service => service.ResetWindowedOptimizationsAsync())
+                .ReturnsAsync(() =>
+                {
+                    (enabled, unset) = (false, true);
+                    return true;
+                });
+            var viewModel = harness.CreateViewModel();
+            viewModel.ConfirmChanges = (_, _) => true;
+
+            await viewModel.ApplySuggestedCommand.ExecuteAsync(null);
+            Assert.True(enabled);
+            await viewModel.UndoSuggestedCommand.ExecuteAsync(null);
+
+            Assert.False(enabled);
+            Assert.Equal(wasUnset, unset);
+            harness.Tweaks.Verify(service => service.ResetWindowedOptimizationsAsync(), wasUnset ? Times.Once() : Times.Never());
+            harness.Tweaks.Verify(service => service.SetWindowedOptimizationsAsync(false), wasUnset ? Times.Never() : Times.Once());
+        }
+
         [Fact]
         public void TweaksViewNamesTheStateDotAndOffersApplyAndUndo()
         {

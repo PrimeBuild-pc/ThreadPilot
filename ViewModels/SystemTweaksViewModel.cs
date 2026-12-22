@@ -152,6 +152,7 @@ namespace ThreadPilot.ViewModels
                     _ => new TweakStatus { IsAvailable = false, ErrorMessage = "Unknown tweak type" },
                 };
 
+                item.IsUnset = status.IsUnset;
                 item.IsEnabled = status.IsEnabled;
                 item.IsAvailable = status.IsAvailable;
                 item.ErrorMessage = status.ErrorMessage;
@@ -340,6 +341,7 @@ namespace ThreadPilot.ViewModels
                 var item = this.TweakItems.FirstOrDefault(t => t.TweakType.ToString() == e.TweakName);
                 if (item != null)
                 {
+                    item.IsUnset = e.Status.IsUnset;
                     item.IsEnabled = e.Status.IsEnabled;
                     item.IsAvailable = e.Status.IsAvailable;
                     item.ErrorMessage = e.Status.ErrorMessage;
@@ -392,6 +394,8 @@ namespace ThreadPilot.ViewModels
 
         [ObservableProperty]
         private bool isGuidedAction;
+
+        public bool IsUnset { get; set; }
 
         [ObservableProperty]
         private TweakSuggestion suggestion;

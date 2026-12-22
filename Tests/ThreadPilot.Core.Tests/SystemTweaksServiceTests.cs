@@ -90,6 +90,19 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Theory]
+        [InlineData("SwapEffectUpgradeEnable=1;VRROptimizeEnable=0;AutoHDREnable=0;", "VRROptimizeEnable=0;AutoHDREnable=0;")]
+        [InlineData("AutoHDREnable=1;SwapEffectUpgradeEnable=1;", "AutoHDREnable=1;")]
+        [InlineData("SwapEffectUpgradeEnable=1;", null)]
+        [InlineData(null, null)]
+        public void WithSwapEffectUpgrade_Null_RemovesOnlyThatPair(string? settings, string? expected)
+        {
+            var written = SystemTweaksService.WithSwapEffectUpgrade(settings, null);
+
+            Assert.Equal(expected, written);
+            Assert.False(SystemTweaksService.HasSwapEffectUpgrade(written));
+        }
+
+        [Theory]
         [InlineData(null, false)]
         [InlineData("AutoHDREnable=1;", false)]
         [InlineData("AutoHDREnable=1;SwapEffectUpgradeEnable=1;", true)]
