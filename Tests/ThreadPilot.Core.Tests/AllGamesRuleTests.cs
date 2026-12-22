@@ -26,6 +26,15 @@ namespace ThreadPilot.Core.Tests
             ApplyMemoryPriorityOnStart = true,
         };
 
+        private static readonly PersistentProcessRule NameOnly = new()
+        {
+            Id = "own",
+            ProcessName = "foo",
+            IsEnabled = true,
+            Priority = ProcessPriorityClass.AboveNormal,
+            ApplyPriorityOnStart = true,
+        };
+
         [Theory]
         [InlineData("foo", LibraryPath, true)]
         [InlineData("mine", @"D:\Other\mine.exe", true)] // added by hand
@@ -81,6 +90,63 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task NameOnlyRule_IsAppliedBeforeAnyWaitForTheAllGamesRule()
+        {
+            var process = new ProcessModel { ProcessId = Environment.ProcessId, Name = "foo" };
+            var refreshes = 0;
+            var processes = new Mock<IProcessService>();
+            processes.Setup(x => x.RefreshProcessInfo(process)).Returns(() =>
+            {
+                refreshes++;
+                return Task.CompletedTask;
+            });
+            var (service, engine) = AutoApply(new ApplicationSettingsModel(), processes.Object, NameOnly);
+            var refreshesAtApply = new List<int>();
+            engine
+                .Setup(x => x.ApplyMatchingRulesAsync(process, It.IsAny<Predicate<PersistentProcessRule>?>(), It.IsAny<CancellationToken>()))
+                .Callback(() => refreshesAtApply.Add(refreshes))
+                .ReturnsAsync([new PersistentRuleApplyResult { Success = true, RuleId = NameOnly.Id, ProcessId = process.ProcessId }]);
+
+            Assert.Single(await service.ApplyForProcessStartAsync(process));
+
+            Assert.Equal([0], refreshesAtApply);
+        }
+
+        [Fact]
+        public async Task GameRecoveredByALaterRetry_GetsTheRuleAfterItsOwnOne()
+        {
+            var process = new ProcessModel { ProcessId = Environment.ProcessId, Name = "foo" };
+            var refreshes = 0;
+            var processes = new Mock<IProcessService>();
+            processes.Setup(x => x.RefreshProcessInfo(process)).Returns(() =>
+            {
+                if (++refreshes == 3)
+                {
+                    process.ExecutablePath = LibraryPath;
+                }
+
+                return Task.CompletedTask;
+            });
+            var (service, _) = AutoApply(new ApplicationSettingsModel(), processes.Object, NameOnly);
+
+            Assert.Equal(2, (await service.ApplyForProcessStartAsync(process)).Count);
+            Assert.Equal(3, refreshes);
+        }
+
+        [Theory]
+        [InlineData("GameLauncher")]
+        [InlineData("skipped")]
+        public async Task ProcessThatCannotBeAGame_IsNotWaitedFor(string name)
+        {
+            var process = new ProcessModel { ProcessId = Environment.ProcessId, Name = name };
+            var processes = new Mock<IProcessService>();
+            var (service, _) = AutoApply(new ApplicationSettingsModel { GameBoostExcludedGames = ["skipped"] }, processes.Object);
+
+            Assert.Empty(await service.ApplyForProcessStartAsync(process));
+            processes.Verify(x => x.RefreshProcessInfo(It.IsAny<ProcessModel>()), Times.Never);
+        }
+
+        [Fact]
         public async Task RunningProcesses_GetTheRule_WithoutWaitingForUnreadablePaths()
         {
             var processes = new Mock<IProcessService>(MockBehavior.Strict);
@@ -131,11 +197,12 @@ namespace ThreadPilot.Core.Tests
 
         private static (PersistentRuleAutoApplyService Service, Mock<IPersistentRulesEngine> Engine) AutoApply(
             ApplicationSettingsModel settings,
-            IProcessService processService)
+            IProcessService processService,
+            params PersistentProcessRule[] otherRules)
         {
             settings.ApplyPersistentRulesOnProcessStart = true;
             var store = new Mock<IPersistentProcessRuleStore>();
-            store.Setup(x => x.LoadAsync()).ReturnsAsync([AllGames]);
+            store.Setup(x => x.LoadAsync()).ReturnsAsync([AllGames, .. otherRules]);
             var engine = new Mock<IPersistentRulesEngine>();
             Task<IReadOnlyList<PersistentRuleApplyResult>> Applied(ProcessModel process) =>
                 Task.FromResult<IReadOnlyList<PersistentRuleApplyResult>>(
