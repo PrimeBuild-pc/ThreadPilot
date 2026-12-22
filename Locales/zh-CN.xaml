@@ -286,7 +286,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">隐藏系统进程</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">隐藏 CPU 使用率极低的进程</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">隐藏空闲进程</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">仅显示具有可见窗口的应用程序</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">显示有打开窗口的应用；在 Windows 11 上还显示在通知区域（托盘）中运行的应用</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">仅限活动应用</sys:String>
     <sys:String x:Key="ProcessView_LockList">锁定进程列表</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">在您处理当前列表时暂停进程列表刷新和排序更新。ThreadPilot 运行时，后台监控和保存的规则自动应用仍将继续。</sys:String>

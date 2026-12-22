@@ -286,7 +286,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">Masquer les processus système</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">Masquer les processus avec une très faible utilisation de CPU</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">Masquer les processus inactifs</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Afficher uniquement les applications avec windows visible</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Affiche les applications ayant une fenêtre ouverte et, sous Windows 11, celles actives dans la zone de notification</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">Applications actives uniquement</sys:String>
     <sys:String x:Key="ProcessView_LockList">Liste des processus de verrouillage</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">Suspendez le processus d'actualisation de la liste et de tri des mises à jour pendant que vous travaillez avec la liste actuelle. La surveillance en arrière-plan et l'application automatique des règles enregistrées se poursuivent pendant l'exécution de ThreadPilot.</sys:String>

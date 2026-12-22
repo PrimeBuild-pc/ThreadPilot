@@ -286,7 +286,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">Скрыть системные процессы</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">Скрыть процессы с очень низким использованием CPU</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">Скрыть простаивающие процессы</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Показывать только приложения с видимым windows</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Показывать приложения с открытым окном, а в Windows 11 также приложения, работающие в области уведомлений (трее)</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">Только активные приложения</sys:String>
     <sys:String x:Key="ProcessView_LockList">Блокировать список процессов</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">Приостановите обновление списка процессов и сортировку обновлений во время работы с текущим списком. Фоновый мониторинг и автоматическое применение сохраненных правил продолжаются, пока работает ThreadPilot.</sys:String>

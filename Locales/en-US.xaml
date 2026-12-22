@@ -286,7 +286,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">Hide System Processes</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">Hide processes with very low CPU usage</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">Hide Idle Processes</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Show only applications with visible windows</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Show apps with an open window, plus apps running in the notification area (tray) on Windows 11</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">Active Apps Only</sys:String>
     <sys:String x:Key="ProcessView_LockList">Lock process list</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">Pause process list refresh and sorting updates while you work with the current list. Background monitoring and saved-rule auto-apply continue while ThreadPilot is running.</sys:String>
