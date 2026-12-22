@@ -133,6 +133,7 @@
     <sys:String x:Key="PerformanceView_Tip2">2. Review hotspots only as a hint before creating automation rules.</sys:String>
     <sys:String x:Key="PerformanceView_Tip3">3. Stop live metrics when you are done troubleshooting.</sys:String>
     <sys:String x:Key="PerformanceView_Continue">Continue to Diagnostics</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">Loading diagnostics…</sys:String>
     
     <sys:String x:Key="PerformanceView_ActiveProcesses">Active Processes</sys:String>
     <sys:String x:Key="PerformanceView_TopConsumersDesc">Top CPU and memory consumers with one-click rule creation.</sys:String>

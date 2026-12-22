@@ -44,6 +44,28 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(1, tickField.GetValue(service));
         }
 
+        [Theory]
+        [InlineData(nameof(PerformanceMonitoringService.GetSystemMetricsAsync))]
+        [InlineData(nameof(PerformanceMonitoringService.GetCpuCoreUsageAsync))]
+        [InlineData(nameof(PerformanceMonitoringService.GetMemoryUsageAsync))]
+        public void CounterReads_DoNotBlockTheCallingThread(string method)
+        {
+            using var service = CreateService();
+            var gate = typeof(PerformanceMonitoringService).GetField(
+                "counterInitializationLock",
+                BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(service)!;
+            var info = typeof(PerformanceMonitoringService).GetMethod(method)!;
+            var args = info.GetParameters().Select(p => p.DefaultValue).ToArray();
+            var caller = new Thread(() => info.Invoke(service, args));
+
+            // While the counter lock is held, only work moved off the caller can let the call return.
+            lock (gate)
+            {
+                caller.Start();
+                Assert.True(caller.Join(TimeSpan.FromSeconds(5)), $"{method} blocked its caller");
+            }
+        }
+
         private static PerformanceMonitoringService CreateService() =>
             new(
                 NullLogger<PerformanceMonitoringService>.Instance,
