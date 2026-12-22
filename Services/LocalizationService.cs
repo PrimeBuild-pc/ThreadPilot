@@ -135,9 +135,26 @@ namespace ThreadPilot.Services
                 "de" => GermanLanguage,
                 "es" => SpanishLanguage,
                 "ru" => RussianLanguage,
-                "zh" when IsSimplifiedChineseCulture(systemUiCulture) => SimplifiedChineseLanguage,
+                "vi" => VietnameseLanguage,
+                "he" or "iw" => HebrewLanguage,
+                "ko" => KoreanLanguage,
+                "ja" => JapaneseLanguage,
+                "pl" => PolishLanguage,
+                "pt" => PortugueseBrazilLanguage,
+                "tr" => TurkishLanguage,
+                "ar" => ArabicLanguage,
+                "id" or "in" => IndonesianLanguage,
+                "fa" => PersianLanguage,
+                "hu" => HungarianLanguage,
+                "uk" => UkrainianLanguage,
+                "zh" => IsTraditionalChineseCulture(systemUiCulture) ? TraditionalChineseLanguage : SimplifiedChineseLanguage,
                 _ => DefaultLanguage,
             };
+        }
+
+        internal static bool IsRightToLeft(string? language)
+        {
+            return NormalizeLanguage(language) is HebrewLanguage or ArabicLanguage or PersianLanguage;
         }
 
         public void ApplyLanguage(string? language)
@@ -157,6 +174,7 @@ namespace ThreadPilot.Services
             try
             {
                 this.ApplyLanguageDictionary(appResources, targetUri);
+                ApplyTextDirection(appResources, normalizedLanguage);
                 this.CurrentLanguage = normalizedLanguage;
                 this.activeLocaleUri = targetUri;
                 this.logger.LogInformation("Applied display language {Language}", normalizedLanguage);
@@ -354,13 +372,28 @@ namespace ThreadPilot.Services
             }
         }
 
-        private static bool IsSimplifiedChineseCulture(CultureInfo culture)
+        private static bool IsTraditionalChineseCulture(CultureInfo culture)
         {
             var name = culture.Name;
-            return name.Contains("Hans", StringComparison.OrdinalIgnoreCase) ||
-                name.Contains("CHS", StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(name, "zh-CN", StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(name, "zh-SG", StringComparison.OrdinalIgnoreCase);
+            if (name.Contains("Hans", StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
+
+            return name.Contains("Hant", StringComparison.OrdinalIgnoreCase) ||
+                name.Contains("CHT", StringComparison.OrdinalIgnoreCase) ||
+                name.EndsWith("-TW", StringComparison.OrdinalIgnoreCase) ||
+                name.EndsWith("-HK", StringComparison.OrdinalIgnoreCase) ||
+                name.EndsWith("-MO", StringComparison.OrdinalIgnoreCase);
+        }
+
+        // Windows bind these with DynamicResource: mirroring for RTL languages, and xml:lang for CJK glyph selection.
+        private static void ApplyTextDirection(ResourceDictionary appResources, string language)
+        {
+            appResources["AppFlowDirection"] = IsRightToLeft(language)
+                ? System.Windows.FlowDirection.RightToLeft
+                : System.Windows.FlowDirection.LeftToRight;
+            appResources["AppXmlLanguage"] = System.Windows.Markup.XmlLanguage.GetLanguage(language);
         }
 
         private void ApplyEnglishFallback(ResourceDictionary appResources, string failedLanguage)
@@ -372,6 +405,8 @@ namespace ThreadPilot.Services
                 {
                     this.ApplyLanguageDictionary(appResources, fallbackUri);
                 }
+
+                ApplyTextDirection(appResources, DefaultLanguage);
 
                 this.CurrentLanguage = DefaultLanguage;
                 this.activeLocaleUri = fallbackUri;

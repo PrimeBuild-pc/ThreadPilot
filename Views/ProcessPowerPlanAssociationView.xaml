@@ -397,7 +397,7 @@
                                      <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SelectedExecutable}" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,2"/>
                                      <TextBlock Text="{Binding SelectedExecutableDisplayName}"
                                                FontWeight="SemiBold" Margin="0,0,0,2"/>
-                                     <TextBlock Text="{Binding SelectedExecutableFullPath}"
+                                     <TextBlock FlowDirection="LeftToRight" Text="{Binding SelectedExecutableFullPath}"
                                                FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
                                  </StackPanel>
                              </Border>
