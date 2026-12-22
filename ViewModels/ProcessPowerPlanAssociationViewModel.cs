@@ -174,10 +174,22 @@ namespace ThreadPilot.ViewModels
             try
             {
                 var rules = await this.persistentRuleStore.LoadAsync().ConfigureAwait(true);
+
+                // The rows are rebuilt, so the open rule and what the user changed in it are put back afterwards.
+                var selectedId = this.SelectedSavedProcessRule?.Id;
+                var pending = this.HasPendingRuleChanges;
+                var edit = (this.SavedRuleIsEnabled, this.SavedRulePreventSleep, this.SavedRulePriority, this.SavedRuleMemoryPriority, this.SavedRuleIoPriority, this.SavedRuleEfficiencyMode, this.SavedRuleCpuAssignmentMode, this.SavedRuleCoreMask);
+
                 this.SavedProcessRules.Clear();
                 foreach (var rule in rules.OrderBy(rule => rule.ProcessName, StringComparer.OrdinalIgnoreCase))
                 {
                     this.SavedProcessRules.Add(SavedProcessRule.From(rule, this.Localize));
+                }
+
+                this.SelectedSavedProcessRule = this.SavedProcessRules.FirstOrDefault(row => string.Equals(row.Id, selectedId, StringComparison.Ordinal));
+                if (pending && this.SelectedSavedProcessRule != null)
+                {
+                    (this.SavedRuleIsEnabled, this.SavedRulePreventSleep, this.SavedRulePriority, this.SavedRuleMemoryPriority, this.SavedRuleIoPriority, this.SavedRuleEfficiencyMode, this.SavedRuleCpuAssignmentMode, this.SavedRuleCoreMask) = edit;
                 }
 
                 this.HasSavedProcessRules = this.SavedProcessRules.Count > 0;
@@ -244,31 +256,18 @@ namespace ThreadPilot.ViewModels
 
         internal async Task ReloadSavedRulesAfterExternalChangeAsync()
         {
-            var selectedId = this.SelectedSavedProcessRule?.Id;
-            var pending = this.HasPendingRuleChanges;
-            var edit = (this.SavedRuleIsEnabled, this.SavedRulePreventSleep, this.SavedRulePriority, this.SavedRuleMemoryPriority, this.SavedRuleIoPriority, this.SavedRuleEfficiencyMode, this.SavedRuleCpuAssignmentMode, this.SavedRuleCoreMask);
-
             await this.RefreshSavedProcessRulesAsync().ConfigureAwait(true);
-            if (selectedId == null)
+            if (this.HasPendingRuleChanges)
             {
-                return;
+                this.SetStatus(this.Localize("Rules_ChangedExternally", "Rule changed from the command line: saving will overwrite it."), false);
             }
-
-            this.SelectedSavedProcessRule = this.SavedProcessRules.FirstOrDefault(row => string.Equals(row.Id, selectedId, StringComparison.Ordinal));
-            if (!pending || this.SelectedSavedProcessRule == null)
-            {
-                return;
-            }
-
-            // Selecting reset the editor to the stored rule: put back what the user had typed.
-            (this.SavedRuleIsEnabled, this.SavedRulePreventSleep, this.SavedRulePriority, this.SavedRuleMemoryPriority, this.SavedRuleIoPriority, this.SavedRuleEfficiencyMode, this.SavedRuleCpuAssignmentMode, this.SavedRuleCoreMask) = edit;
-            this.SetStatus(this.Localize("Rules_ChangedExternally", "Rule changed from the command line: saving will overwrite it."), false);
         }
 
         // Editing a saved rule in place. Everything except the core selection is editable here;
         // that one needs the picker in the Process tab, so it is shown but not editable, and
         // carried through untouched by the update.
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasPendingRuleChanges))]
         private SavedProcessRule? selectedSavedProcessRule;
 
         [ObservableProperty]
@@ -325,7 +324,8 @@ namespace ThreadPilot.ViewModels
             this.Options("EfficiencyMode_", [NoneOption, .. Enum.GetNames<ProcessEfficiencyMode>()]);
 
         public IReadOnlyList<RuleOption> SavedRuleCpuAssignmentModeOptions =>
-            this.Options("CpuAssignmentMode_", [.. Enum.GetNames<CpuAssignmentMode>()]);
+            [.. this.Options("CpuAssignmentMode_", [.. Enum.GetNames<CpuAssignmentMode>()])
+                .Select(option => option with { Help = this.Localize($"CpuAssignmentMode_{option.Value}Tooltip", option.Label) })];
 
         private RuleOption[] Options(string labelPrefix, IReadOnlyList<string> values) =>
             values.Select(value => new RuleOption(
@@ -336,7 +336,11 @@ namespace ThreadPilot.ViewModels
                     : this.Localize(labelPrefix + value, value)))
                 .ToArray();
 
-        public sealed record RuleOption(string Value, string Label);
+        public sealed record RuleOption(string Value, string Label, string? Help = null)
+        {
+            // Screen readers name list items with ToString, not with DisplayMemberPath.
+            public override string ToString() => this.Label;
+        }
 
         partial void OnSelectedSavedProcessRuleChanged(SavedProcessRule? value)
         {
@@ -402,6 +406,12 @@ namespace ThreadPilot.ViewModels
                     ? await this.ruleCreationService.UpdateRuleAsync(updated).ConfigureAwait(true)
                     : await this.ruleCreationService.UpdateRuleWithCoreSelectionAsync(updated, this.SavedRuleCoreMask.BoolMask).ConfigureAwait(true);
                 this.SetStatus(result.UserMessage, false);
+                if (result.Success)
+                {
+                    // Deselected so the reload shows what was stored instead of keeping the edits; a failed save keeps them.
+                    this.SelectedSavedProcessRule = null;
+                }
+
                 await this.RefreshSavedProcessRulesAsync().ConfigureAwait(true);
                 this.SelectedSavedProcessRule = this.SavedProcessRules
                     .FirstOrDefault(row => string.Equals(row.Id, selected.Id, StringComparison.Ordinal));
@@ -428,6 +438,9 @@ namespace ThreadPilot.ViewModels
             string Cores,
             PersistentProcessRule Source)
         {
+            // The row name screen readers announce.
+            public override string ToString() => this.ProcessName;
+
             // text(key, fallback) resolves a localized string; the fallbacks keep the list readable without one.
             public static SavedProcessRule From(PersistentProcessRule rule, Func<string, string, string> text)
             {

@@ -9,6 +9,9 @@ namespace ThreadPilot.Models
 
     public partial class ProcessPowerPlanAssociation : ObservableObject
     {
+        // The name a screen reader gives to this rule's row.
+        public override string ToString() => this.ExecutableName;
+
         [ObservableProperty]
         private string id = Guid.NewGuid().ToString();
 

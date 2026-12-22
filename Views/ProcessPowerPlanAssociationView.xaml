@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:converters="clr-namespace:ThreadPilot.Converters"
              xmlns:local="clr-namespace:ThreadPilot.Views"
+             xmlns:helpers="clr-namespace:ThreadPilot.Helpers"
              mc:Ignorable="d"
              d:DesignHeight="800" d:DesignWidth="1200">
 
@@ -105,19 +106,27 @@
                         <DataGrid Grid.Column="0"
                                   ItemsSource="{Binding SavedProcessRules}"
                                   SelectedItem="{Binding SelectedSavedProcessRule, Mode=TwoWay}"
+                                  KeyboardNavigation.TabNavigation="Once"
                                   AutoGenerateColumns="False"
                                   CanUserAddRows="False"
                                   IsReadOnly="True"
                                   GridLinesVisibility="Horizontal"
                                   HeadersVisibility="Column"
                                   BorderThickness="1">
+                            <!-- Tab leaves the table at once: walking through the rows would select, and so edit, another rule. -->
+                            <DataGrid.InputBindings>
+                                <KeyBinding Key="Delete"
+                                            Command="{Binding DeleteSavedProcessRuleCommand}"
+                                            CommandParameter="{Binding SelectedSavedProcessRule}"/>
+                            </DataGrid.InputBindings>
                             <DataGrid.Columns>
                                 <DataGridCheckBoxColumn Header="{DynamicResource MasksView_Enabled}"
                                                        Binding="{Binding IsEnabled}"
                                                        Width="60"/>
                                 <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleProcess}"
                                                    Binding="{Binding ProcessName}"
-                                                   Width="150"/>
+                                                   Width="150"
+                                                   CellStyle="{StaticResource TabStopCellStyle}"/>
                                 <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleApplies}"
                                                    Binding="{Binding Applies}"
                                                    Width="*"
@@ -150,6 +159,7 @@
                             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                             <StackPanel IsEnabled="{Binding SelectedSavedProcessRule, Converter={StaticResource NullToBoolConverter}}">
                                 <TextBlock Text="{DynamicResource Rules_PendingChanges}" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,0,0,10"
+                                           helpers:LiveRegion.Announce="{Binding HasPendingRuleChanges}"
                                            Visibility="{Binding HasPendingRuleChanges, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 <TextBlock Text="{Binding SelectedSavedProcessRule.ProcessName}"
                                            FontWeight="SemiBold"
@@ -164,6 +174,7 @@
                                           SelectedValuePath="Value"
                                           DisplayMemberPath="Label"
                                           SelectedValue="{Binding SavedRulePriority, Mode=TwoWay}"
+                                          AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuPriority}"
                                           Margin="0,0,0,10"/>
 
                                 <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMemoryPriority}" Margin="0,0,0,3"/>
@@ -171,6 +182,7 @@
                                           SelectedValuePath="Value"
                                           DisplayMemberPath="Label"
                                           SelectedValue="{Binding SavedRuleMemoryPriority, Mode=TwoWay}"
+                                          AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMemoryPriority}"
                                           Margin="0,0,0,10"/>
 
                                 <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleIoPriority}" Margin="0,0,0,3"/>
@@ -178,6 +190,7 @@
                                           SelectedValuePath="Value"
                                           DisplayMemberPath="Label"
                                           SelectedValue="{Binding SavedRuleIoPriority, Mode=TwoWay}"
+                                          AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleIoPriority}"
                                           Margin="0,0,0,10"/>
 
                                 <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode}" Margin="0,0,0,3"
@@ -186,6 +199,7 @@
                                           SelectedValuePath="Value"
                                           DisplayMemberPath="Label"
                                           SelectedValue="{Binding SavedRuleEfficiencyMode, Mode=TwoWay}"
+                                          AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode}"
                                           ToolTip="{DynamicResource ProcessView_EfficiencyModeTooltip}"
                                           Margin="0,0,0,10"/>
 
@@ -194,7 +208,16 @@
                                           SelectedValuePath="Value"
                                           DisplayMemberPath="Label"
                                           SelectedValue="{Binding SavedRuleCpuAssignmentMode, Mode=TwoWay}"
-                                          Margin="0,0,0,10"/>
+                                          ToolTip="{Binding SelectedItem.Help, RelativeSource={RelativeSource Self}}"
+                                          AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleModeLabel}"
+                                          AutomationProperties.HelpText="{Binding SelectedItem.Help, RelativeSource={RelativeSource Self}}"
+                                          Margin="0,0,0,10">
+                                    <ComboBox.ItemContainerStyle>
+                                        <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+                                            <Setter Property="ToolTip" Value="{Binding Help}"/>
+                                        </Style>
+                                    </ComboBox.ItemContainerStyle>
+                                </ComboBox>
 
                                 <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCores}" Margin="0,0,0,3"/>
                                 <TextBlock Text="{Binding SelectedSavedProcessRule.Cores}"
@@ -306,7 +329,8 @@
                                     </DataGridTemplateColumn>
                                     <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_Executable}"
                                                        Binding="{Binding ExecutableName}"
-                                                       Width="150"/>
+                                                       Width="150"
+                                                       CellStyle="{StaticResource TabStopCellStyle}"/>
                                     <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_PowerPlan}"
                                                        Binding="{Binding PowerPlanName}"
                                                        Width="120"/>
@@ -436,6 +460,7 @@
                                      SelectedItem="{Binding SelectedCoreMask}"
                                      DisplayMemberPath="Name"
                                      Padding="5" Margin="0,0,0,10"
+                                     AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_RuleCpuMask}"
                                      ToolTip="{DynamicResource ProcessPowerPlanAssociationView_RuleCpuMaskHelp}"/>
 
                             <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_ProcessPriority}" Margin="0,0,0,5"/>

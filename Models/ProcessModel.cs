@@ -17,6 +17,9 @@ namespace ThreadPilot.Models
 
     public partial class ProcessModel : ObservableObject
     {
+        // The name a screen reader gives to this process's row.
+        public override string ToString() => this.Name;
+
         [ObservableProperty]
         private int processId;
 

@@ -415,6 +415,18 @@ namespace ThreadPilot
             }
         }
 
+        // Arrow keys select the row they move to, but nothing selected the row Tab lands on: Space does.
+        private void TabStopCell_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (e.Key == System.Windows.Input.Key.Space
+                && System.Windows.Input.Keyboard.Modifiers == System.Windows.Input.ModifierKeys.None
+                && System.Windows.Controls.DataGridRow.GetRowContainingElement((FrameworkElement)sender) is { } row)
+            {
+                row.IsSelected = true;
+                e.Handled = true;
+            }
+        }
+
         protected override void OnExit(ExitEventArgs e)
         {
             AppDomain.CurrentDomain.UnhandledException -= this.OnUnhandledException;

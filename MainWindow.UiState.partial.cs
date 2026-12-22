@@ -1,6 +1,7 @@
 namespace ThreadPilot
 {
     using System.Windows;
+    using System.Windows.Automation;
     using ThreadPilot.Services;
 
     public partial class MainWindow
@@ -11,6 +12,11 @@ namespace ThreadPilot
         {
             var state = UiStateStore.Current;
             this.RootNavigation.IsPaneOpen = state.NavigationPaneOpen;
+
+            // WPF-UI leaves its menu button without a name, so a screen reader says only "button".
+            this.RootNavigation.Loaded += (_, _) =>
+                (this.RootNavigation.Template.FindName("PART_ToggleButton", this.RootNavigation) as FrameworkElement)
+                    ?.SetResourceReference(AutomationProperties.NameProperty, "MainWindow_PrimaryNavigation");
             this.RootNavigation.PaneOpened += (_, _) => UiStateStore.Update(s => s with { NavigationPaneOpen = true });
             this.RootNavigation.PaneClosed += (_, _) => UiStateStore.Update(s => s with { NavigationPaneOpen = false });
 
