@@ -253,6 +253,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">电源计划切换</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">进程规则</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">从“进程”页面保存。监控开启时，每次进程启动都会应用。</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">添加适用于所有游戏的规则</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">一条适用于 ThreadPilot 识别出的所有游戏的规则：在游戏启动时应用，保存时也会应用到正在运行的游戏。针对某个游戏的规则按单项设置优先。如需排除某个游戏，请将其添加到“系统微调 &gt; 游戏加速”中的“从不加速的游戏”；在那里手动添加的游戏也包括在内。Intel APO 游戏保留其 CPU 核心设置。</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">进程</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">应用</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">模式</sys:String>
@@ -826,6 +828,7 @@
     <sys:String x:Key="Rules_AppliesKeepAwake">保持电脑唤醒</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">无</sys:String>
     <sys:String x:Key="Rules_Unnamed">（未命名）</sys:String>
+    <sys:String x:Key="Rules_AllGames">所有游戏</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">全局快捷键</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">显示或隐藏 ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">开启或关闭自动监控</sys:String>

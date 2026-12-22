@@ -295,6 +295,12 @@ namespace ThreadPilot.Services
         {
             cancellationToken.ThrowIfCancellationRequested();
             var now = this.nowProvider();
+
+            // The all-games rule needs the path too, but only a process that just started is worth waiting for:
+            // a snapshot holds many processes whose path is never readable.
+            var justStarted = source == "ProcessStarted";
+            bool NeedsPath(PersistentProcessRule rule) =>
+                !string.IsNullOrWhiteSpace(rule.ExecutablePath) || (justStarted && rule.AppliesToAllGames);
             var potentialRules = rules
                 .Where(rule => rule.IsEnabled && IsPotentialNameMatch(rule, process.Name))
                 .ToList();
@@ -306,7 +312,7 @@ namespace ThreadPilot.Services
 
             if (this.processService != null &&
                 string.IsNullOrWhiteSpace(process.ExecutablePath) &&
-                potentialRules.Any(rule => !string.IsNullOrWhiteSpace(rule.ExecutablePath)))
+                potentialRules.Any(NeedsPath))
             {
                 // Capture creation time with query-only access so a reused PID cannot receive this retry.
                 var identity = TryGetProcessStartTime(process.ProcessId);
@@ -334,7 +340,7 @@ namespace ThreadPilot.Services
 
                             rules = await this.ruleStore.LoadAsync().ConfigureAwait(false);
                             potentialRules = rules.Where(rule => rule.IsEnabled && IsPotentialNameMatch(rule, process.Name)).ToList();
-                            if (!potentialRules.Any(rule => !string.IsNullOrWhiteSpace(rule.ExecutablePath)))
+                            if (!potentialRules.Any(NeedsPath))
                             {
                                 break;
                             }
@@ -672,6 +678,11 @@ namespace ThreadPilot.Services
 
         private static bool IsPotentialNameMatch(PersistentProcessRule rule, string processName)
         {
+            if (rule.AppliesToAllGames)
+            {
+                return true;
+            }
+
             var candidateName = !string.IsNullOrWhiteSpace(rule.ProcessName)
                 ? rule.ProcessName
                 : Path.GetFileNameWithoutExtension(rule.ExecutablePath);

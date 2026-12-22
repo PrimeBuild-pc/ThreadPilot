@@ -29,6 +29,7 @@ tp powerplan list --json ; tp powerplan set "<name>" --dry-run
 tp gameboost status --json ; tp gameboost on
 tp tweak list --json ; tp tweak set <name> on --dry-run
 tp rule list --json ; tp rule add --from-pid <pid> --priority high --dry-run
+tp rule add --all-games --priority high --dry-run  # one rule for every recognized game
 tp perf snapshot --json
 tp log show --level warning --since 1h --json
 ```

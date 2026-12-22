@@ -253,6 +253,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Смена схемы питания</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Правила процессов</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">Сохраняются на странице «Процессы». Применяются при каждом запуске процесса, пока включён мониторинг.</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Добавить правило для всех игр</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Одно правило для всех игр, которые распознаёт ThreadPilot: применяется при запуске игры, а при сохранении — и к уже запущенным играм. Правило для конкретной игры имеет приоритет по каждому параметру. Чтобы исключить игру, добавьте её в список «Игры, которые никогда не ускоряются» (Тонкая настройка &gt; Game Boost); игры, добавленные там вручную, тоже учитываются. Игры с Intel APO сохраняют свои ядра CPU.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">Процесс</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">Применяет</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">Режим</sys:String>
@@ -826,6 +828,7 @@
     <sys:String x:Key="Rules_AppliesKeepAwake">не даёт ПК уснуть</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">ничего</sys:String>
     <sys:String x:Key="Rules_Unnamed">(без имени)</sys:String>
+    <sys:String x:Key="Rules_AllGames">Все игры</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Глобальные сочетания клавиш</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Показать или скрыть ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Включить или выключить автоматический мониторинг</sys:String>

@@ -67,7 +67,7 @@ namespace ThreadPilot.Services
             foreach (var rule in backup.PersistentProcessRules ?? [])
             {
                 if (rule == null || string.IsNullOrWhiteSpace(rule.Id) || !ids.Add(rule.Id) ||
-                    (string.IsNullOrWhiteSpace(rule.ProcessName) && string.IsNullOrWhiteSpace(rule.ExecutablePath)) ||
+                    (!rule.AppliesToAllGames && string.IsNullOrWhiteSpace(rule.ProcessName) && string.IsNullOrWhiteSpace(rule.ExecutablePath)) ||
                     !Enum.IsDefined(rule.CpuAssignmentMode) ||
                     (rule.Priority.HasValue && (!Enum.IsDefined(rule.Priority.Value) || rule.Priority == ProcessPriorityClass.RealTime)) ||
                     (rule.MemoryPriority.HasValue && !Enum.IsDefined(rule.MemoryPriority.Value)) ||

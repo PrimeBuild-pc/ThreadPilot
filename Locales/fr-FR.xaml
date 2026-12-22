@@ -253,6 +253,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Changement de mode d'alimentation</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Règles de processus</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">Enregistrées depuis la page Processus. Appliquées à chaque démarrage du processus, quand la surveillance est active.</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Ajouter une règle pour tous les jeux</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Une seule règle pour chaque jeu reconnu par ThreadPilot, appliquée au lancement d'un jeu et, à l'enregistrement, aux jeux déjà lancés. La règle d'un jeu précis l'emporte, réglage par réglage. Pour écarter un jeu, ajoutez-le à « Jeux jamais optimisés » dans Optimisations &gt; Game Boost ; les jeux ajoutés à la main à cet endroit comptent aussi. Les jeux Intel APO conservent leurs cœurs CPU.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">Processus</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">Applique</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">Mode</sys:String>
@@ -826,6 +828,7 @@
     <sys:String x:Key="Rules_AppliesKeepAwake">garde le PC éveillé</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">rien</sys:String>
     <sys:String x:Key="Rules_Unnamed">(sans nom)</sys:String>
+    <sys:String x:Key="Rules_AllGames">Tous les jeux</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Raccourcis globaux</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Afficher ou masquer ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Activer ou désactiver la surveillance automatique</sys:String>
