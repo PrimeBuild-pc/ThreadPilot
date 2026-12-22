@@ -15,6 +15,12 @@ namespace ThreadPilot.Services
 
     public sealed class PersistentProcessRuleMatcher : IPersistentProcessRuleMatcher
     {
+        private readonly IApplicationSettingsService? settingsService;
+
+        // The settings carry the user's own game and never-a-game lists, which the all-games rule follows.
+        public PersistentProcessRuleMatcher(IApplicationSettingsService? settingsService = null) =>
+            this.settingsService = settingsService;
+
         public bool IsMatch(PersistentProcessRule rule, ProcessModel process)
         {
             ArgumentNullException.ThrowIfNull(rule);
@@ -23,6 +29,11 @@ namespace ThreadPilot.Services
             if (!rule.IsEnabled)
             {
                 return false;
+            }
+
+            if (rule.AppliesToAllGames)
+            {
+                return this.IsGame(process);
             }
 
             var rulePath = NormalizePath(rule.ExecutablePath);
@@ -35,6 +46,14 @@ namespace ThreadPilot.Services
 
             return !string.IsNullOrWhiteSpace(rule.ProcessName) &&
                 string.Equals(rule.ProcessName.Trim(), process.Name?.Trim(), StringComparison.OrdinalIgnoreCase);
+        }
+
+        // Same answer as Game Boost: a game listed for Intel APO counts even outside the game libraries.
+        private bool IsGame(ProcessModel process)
+        {
+            var settings = this.settingsService?.Settings;
+            return (settings != null && GameBoostProcessLists.IsApoGame(settings, process.Name, process.ExecutablePath))
+                || GameBoostProcessLists.IsGame(process.Name, process.ExecutablePath, settings?.GameBoostManualGames, settings?.GameBoostExcludedGames);
         }
 
         private static string? NormalizePath(string? path)

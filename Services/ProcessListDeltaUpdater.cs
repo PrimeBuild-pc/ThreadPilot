@@ -135,6 +135,7 @@ namespace ThreadPilot.Services
             target.MainWindowHandle = source.MainWindowHandle;
             target.MainWindowTitle = source.MainWindowTitle;
             target.HasVisibleWindow = source.HasVisibleWindow;
+            target.IsTrayApp = source.IsTrayApp;
             target.IsForeground = source.IsForeground;
             target.Classification = source.Classification;
             target.IsIdleServerDisabled = source.IsIdleServerDisabled;

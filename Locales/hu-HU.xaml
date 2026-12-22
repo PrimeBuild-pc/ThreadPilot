@@ -286,7 +286,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">Rendszerfolyamatok elrejtése</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">A nagyon alacsony CPU-használatú folyamatok elrejtése</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">Tétlen folyamatok elrejtése</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Csak a látható ablakkal rendelkező alkalmazások megjelenítése</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">A nyitott ablakkal rendelkező alkalmazások, valamint Windows 11 rendszeren az értesítési területen (tálcán) futók megjelenítése</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">Csak aktív alkalmazások</sys:String>
     <sys:String x:Key="ProcessView_LockList">Folyamatlista zárolása</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">A folyamatlista frissítésének és rendezésének szüneteltetése, amíg a jelenlegi listával dolgozik. A háttérfigyelés és a mentett szabályok automatikus alkalmazása folytatódik, amíg a ThreadPilot fut.</sys:String>
@@ -832,7 +832,6 @@
     <sys:String x:Key="ProcessView_RowMemory">Memória</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Hatékonyság</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">Jelöljön ki egy folyamatot a prioritása, magjai és szabálya megtekintéséhez és módosításához.</sys:String>
     <sys:String x:Key="Rules_NotSet">Nincs beállítva</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">A szabály módosult a parancssorból: a mentés felülírja.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">A Game Boost listái módosultak a parancssorból: a mentés felülírja őket.</sys:String>
@@ -1575,4 +1574,8 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">Aktív</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">Leállítva</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} minta</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">Diagnosztika betöltése…</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Szabály hozzáadása minden játékhoz</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Egyetlen szabály a ThreadPilot által felismert összes játékhoz: a játék indulásakor, mentéskor pedig a már futó játékokra is érvényes. Az adott játékra vonatkozó szabály beállításonként elsőbbséget élvez. Ha egy játékot ki szeretne hagyni, adja hozzá a(z) „Soha nem gyorsítandó játékok” listához itt: Finomhangolás &gt; Game Boost; az ott kézzel hozzáadott játékok is számítanak. Az Intel APO játékok megtartják CPU-magjaikat.</sys:String>
+    <sys:String x:Key="Rules_AllGames">Minden játék</sys:String>
 </ResourceDictionary>

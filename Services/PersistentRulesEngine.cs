@@ -109,10 +109,12 @@ namespace ThreadPilot.Services
                         ApplyAffinityOnStart = rule.ApplyAffinityOnStart && !preserveAffinity,
                         ApplyPriorityOnStart = rule.ApplyPriorityOnStart && !preservePriority,
                     };
-                    if (!HasActions(remaining))
-                    {
-                        continue;
-                    }
+                }
+
+                // An all-games rule that is fully overridden (or still empty) is not a broken rule.
+                if ((preserveAffinity || preservePriority || rule.AppliesToAllGames) && !HasActions(remaining))
+                {
+                    continue;
                 }
 
                 results.Add(await this.ApplyRuleAsync(remaining, process, cancellationToken).ConfigureAwait(false));

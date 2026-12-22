@@ -286,7 +286,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">시스템 프로세스 숨기기</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">CPU 사용량이 매우 낮은 프로세스 숨기기</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">유휴 프로세스 숨기기</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">창이 보이는 앱만 표시</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">창이 열려 있는 앱과 Windows 11의 알림 영역(트레이)에서 실행 중인 앱 표시</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">활성 앱만</sys:String>
     <sys:String x:Key="ProcessView_LockList">프로세스 목록 고정</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">현재 목록에서 작업하는 동안 목록 새로 고침과 정렬 업데이트를 일시 중지합니다. ThreadPilot이 실행되는 동안 백그라운드 모니터링과 저장된 규칙의 자동 적용은 계속됩니다.</sys:String>
@@ -832,7 +832,6 @@
     <sys:String x:Key="ProcessView_RowMemory">메모리</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">효율성</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">우선 순위, 코어, 규칙을 보고 변경하려면 프로세스를 선택하세요.</sys:String>
     <sys:String x:Key="Rules_NotSet">설정 안 됨</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">명령줄에서 규칙이 변경되었습니다. 저장하면 덮어씁니다.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">명령줄에서 Game Boost 목록이 수정되었습니다. 저장하면 덮어씁니다.</sys:String>
@@ -1575,4 +1574,8 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">실행 중</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">중지됨</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">샘플 {0}개</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">진단 정보를 불러오는 중…</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">모든 게임용 규칙 추가</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">ThreadPilot이 인식하는 모든 게임에 적용되는 하나의 규칙입니다. 게임이 시작될 때 적용되며, 저장하면 이미 실행 중인 게임에도 적용됩니다. 특정 게임의 규칙이 설정 항목별로 우선합니다. 게임을 제외하려면 조정 &gt; Game Boost의 “절대 부스트하지 않는 게임”에 추가하세요. 그곳에 직접 추가한 게임도 포함됩니다. Intel APO 게임은 CPU 코어를 그대로 유지합니다.</sys:String>
+    <sys:String x:Key="Rules_AllGames">모든 게임</sys:String>
 </ResourceDictionary>

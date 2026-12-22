@@ -286,7 +286,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">Приховати системні процеси</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">Приховати процеси з дуже низьким навантаженням CPU</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">Приховати неактивні процеси</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Показувати лише програми з видимими вікнами</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Показувати програми з відкритим вікном, а у Windows 11 також програми, що працюють в області сповіщень (треї)</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">Лише активні програми</sys:String>
     <sys:String x:Key="ProcessView_LockList">Заблокувати список процесів</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">Призупиняє оновлення й сортування списку процесів, поки ви працюєте з поточним списком. Фоновий моніторинг і автоматичне застосування збережених правил тривають, поки працює ThreadPilot.</sys:String>
@@ -832,7 +832,6 @@
     <sys:String x:Key="ProcessView_RowMemory">Пам'ять</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Ефективність</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">Виберіть процес, щоб переглянути та змінити його пріоритет, ядра й правило.</sys:String>
     <sys:String x:Key="Rules_NotSet">Не задано</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">Правило змінено з командного рядка: збереження перезапише його.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Списки Game Boost змінено з командного рядка: збереження перезапише їх.</sys:String>
@@ -1575,4 +1574,8 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">Активні</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">Зупинені</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">Вибірок: {0}</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">Завантаження діагностики…</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Додати правило для всіх ігор</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Одне правило для кожної гри, яку розпізнає ThreadPilot: застосовується під час запуску гри, а після збереження також до вже запущених ігор. Правило для конкретної гри має перевагу, параметр за параметром. Щоб не застосовувати його до гри, додайте її до списку «Ігри, які ніколи не прискорювати» у Твіки &gt; Game Boost; ігри, додані туди вручну, також враховуються. Ігри з Intel APO зберігають свої ядра CPU.</sys:String>
+    <sys:String x:Key="Rules_AllGames">Усі ігри</sys:String>
 </ResourceDictionary>

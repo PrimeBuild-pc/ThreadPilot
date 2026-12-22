@@ -286,7 +286,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">Ocultar processos do sistema</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">Ocultar processos com uso de CPU muito baixo</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">Ocultar processos ociosos</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Mostrar somente aplicativos com janelas visíveis</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Mostrar aplicativos com uma janela aberta e, no Windows 11, também os que rodam na área de notificação (bandeja)</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">Somente aplicativos ativos</sys:String>
     <sys:String x:Key="ProcessView_LockList">Bloquear lista de processos</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">Pausa a atualização e a ordenação da lista de processos enquanto você trabalha com a lista atual. O monitoramento em segundo plano e a aplicação automática das regras salvas continuam enquanto o ThreadPilot estiver em execução.</sys:String>
@@ -832,7 +832,6 @@
     <sys:String x:Key="ProcessView_RowMemory">Memória</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Eficiência</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">Selecione um processo para ver e alterar sua prioridade, núcleos e regra.</sys:String>
     <sys:String x:Key="Rules_NotSet">Não definido</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">Regra alterada pela linha de comando: salvar vai sobrescrevê-la.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Listas do Game Boost modificadas pela linha de comando: salvar vai sobrescrevê-las.</sys:String>
@@ -1575,4 +1574,8 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">Ativas</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">Paradas</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} amostras</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">Carregando diagnóstico…</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Adicionar regra para todos os jogos</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Uma única regra para todos os jogos que o ThreadPilot reconhece, aplicada quando um jogo inicia e, ao salvar, aos jogos já em execução. A regra de um jogo específico prevalece, configuração por configuração. Para deixar um jogo de fora, adicione-o a “Jogos que nunca recebem boost” em Ajustes &gt; Game Boost; os jogos adicionados ali manualmente também contam. Jogos com Intel APO mantêm seus núcleos de CPU.</sys:String>
+    <sys:String x:Key="Rules_AllGames">Todos os jogos</sys:String>
 </ResourceDictionary>

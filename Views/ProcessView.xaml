@@ -236,7 +236,8 @@
                                 </ContextMenu>
                             </ui:DropDownButton.Flyout>
                         </ui:DropDownButton>
-                        <ComboBox Margin="8,0,0,0" MinWidth="140"
+                        <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" Text="{DynamicResource ProcessView_SortBy}"/>
+                        <ComboBox Margin="6,0,0,0" MinWidth="140"
                                   SelectedValue="{Binding SortMode}"
                                   SelectedValuePath="Tag"
                                   ToolTip="{DynamicResource ProcessView_SortByTooltip}"
@@ -264,6 +265,7 @@
                 <Grid Grid.Row="1">
                     <DataGrid x:Name="ProcessList" ItemsSource="{Binding FilteredProcesses}"
                               SelectedItem="{Binding SelectedProcess}"
+                              SelectionChanged="ProcessList_SelectionChanged"
                               AutoGenerateColumns="False"
                               IsReadOnly="True"
                               SelectionMode="Single"
@@ -438,7 +440,17 @@
                             </Style>
                         </DataGrid.RowStyle>
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="{DynamicResource ProcessView_Name}" Binding="{Binding Name}" Width="160" CellStyle="{StaticResource TabStopCellStyle}"/>
+                            <DataGridTemplateColumn Header="{DynamicResource ProcessView_Name}" Width="184" CellStyle="{StaticResource TabStopCellStyle}"
+                                                    SortMemberPath="Name" ClipboardContentBinding="{Binding Name}">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <DockPanel>
+                                            <Image helpers:ProcessIcon.Path="{Binding ExecutablePath}" Width="16" Height="16" Margin="0,0,6,0"/>
+                                            <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
                             <DataGridTextColumn Header="{DynamicResource ProcessView_ID}" Binding="{Binding ProcessId}" Width="70" Visibility="{Binding IsChecked, Source={x:Reference ShowPidColumn}, Converter={StaticResource BoolToVisibilityConverter}}"/>
                             <DataGridTextColumn Header="{DynamicResource ProcessView_ColWindowTitle}" Binding="{Binding MainWindowTitle}" Width="220" Visibility="{Binding IsChecked, Source={x:Reference ShowWindowColumn}, Converter={StaticResource BoolToVisibilityConverter}}"/>
                             <DataGridCheckBoxColumn Header="{DynamicResource ProcessView_HasWindow}" Binding="{Binding HasVisibleWindow}" Width="90" Visibility="{Binding IsChecked, Source={x:Reference ShowHasWindowColumn}, Converter={StaticResource BoolToVisibilityConverter}}"/>
@@ -477,17 +489,6 @@
                 <ScrollViewer x:Name="ProcessDetails" Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="380"
                               SizeChanged="ProcessDetails_SizeChanged">
                 <Grid>
-                    <!-- Nothing selected: in the wide layout the hint sits in the middle of the free panel. -->
-                    <Border x:Name="SelectProcessHint" Style="{StaticResource ProcessDetailCardStyle}" VerticalAlignment="Top"
-                            Visibility="{Binding SelectedProcessSummary.HasSelection, Converter={StaticResource InverseBoolToVisibilityConverter}}">
-                        <DockPanel>
-                            <ui:SymbolIcon Symbol="AppsListDetail24" FontSize="24" Margin="0,0,12,0" VerticalAlignment="Center"
-                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
-                            <TextBlock Text="{DynamicResource ProcessView_SelectProcessHint}" TextWrapping="Wrap" VerticalAlignment="Center"
-                                       Foreground="{DynamicResource TextSecondaryBrush}"/>
-                        </DockPanel>
-                    </Border>
-
                     <Grid Visibility="{Binding SelectedProcessSummary.HasSelection, Converter={StaticResource BoolToVisibilityConverter}}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -640,7 +641,8 @@
                                       VerticalScrollBarVisibility="Auto"
                                       HorizontalScrollBarVisibility="Disabled"
                                       ToolTip="{DynamicResource ProcessView_CpuCoresReadOnlyHint}">
-                            <ItemsControl ItemsSource="{Binding CpuCores}" AutomationProperties.Name="{DynamicResource ProcessView_CpuCoresReadOnlyHint}">
+                            <ItemsControl ItemsSource="{Binding CpuCores}" Grid.IsSharedSizeScope="True"
+                                          AutomationProperties.Name="{DynamicResource ProcessView_CpuCoresReadOnlyHint}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
                                         <WrapPanel Orientation="Horizontal"/>
@@ -676,20 +678,26 @@
                                                     </Style.Triggers>
                                                 </Style>
                                             </Border.Style>
-                                            <TextBlock Text="{Binding Label}"
-                                                       FontSize="{StaticResource ProcessFontSmall}">
-                                                <TextBlock.Style>
-                                                    <Style TargetType="TextBlock">
-                                                        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                                                                <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
-                                                                <Setter Property="FontWeight" Value="SemiBold"/>
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
+                                            <Grid>
+                                                <!-- Every button takes the width of the widest label, so they line up in columns. -->
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" SharedSizeGroup="CpuCore"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock FlowDirection="LeftToRight" Text="{Binding Label}"
+                                                           FontSize="{StaticResource ProcessFontSmall}">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </Grid>
                                         </Border>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>

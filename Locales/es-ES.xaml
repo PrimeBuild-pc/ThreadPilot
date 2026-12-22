@@ -133,6 +133,7 @@
     <sys:String x:Key="PerformanceView_Tip2">2. Revise los puntos de acceso solo como sugerencia antes de crear reglas de automatización.</sys:String>
     <sys:String x:Key="PerformanceView_Tip3">3. Detenga las métricas en vivo cuando haya terminado de solucionar el problema.</sys:String>
     <sys:String x:Key="PerformanceView_Continue">Continuar a Diagnóstico</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">Cargando diagnósticos…</sys:String>
 
     <sys:String x:Key="PerformanceView_ActiveProcesses">Procesos activos</sys:String>
     <sys:String x:Key="PerformanceView_TopConsumersDesc">Principales consumidores de memoria y CPU con creación de reglas con un solo clic.</sys:String>
@@ -253,6 +254,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Cambio de plan de energía</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Reglas de procesos</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">Guardadas desde la página Procesos. Se aplican cada vez que el proceso se inicia, con la supervisión activa.</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Añadir regla para todos los juegos</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Una sola regla para cada juego que ThreadPilot reconoce, aplicada al iniciar un juego y, al guardarla, a los juegos que ya se estén ejecutando. La regla de un juego concreto prevalece, ajuste por ajuste. Para dejar fuera un juego, añádelo a «Juegos que nunca se optimizan» en Ajustes &gt; Game Boost; los juegos añadidos allí a mano también cuentan. Los juegos Intel APO conservan sus núcleos de CPU.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">Proceso</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">Aplica</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">Modo</sys:String>
@@ -286,7 +289,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">Ocultar procesos del sistema</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">Ocultar procesos con muy bajo uso de CPU</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">Ocultar procesos inactivos</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Mostrar solo aplicaciones con windows visible</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Muestra las aplicaciones con una ventana abierta y, en Windows 11, también las que están en el área de notificación (bandeja)</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">Sólo aplicaciones activas</sys:String>
     <sys:String x:Key="ProcessView_LockList">Lista de procesos de bloqueo</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">Pause el proceso de actualización de la lista y ordene las actualizaciones mientras trabaja con la lista actual. La supervisión en segundo plano y la aplicación automática de reglas guardadas continúan mientras se ejecuta ThreadPilot.</sys:String>
@@ -832,13 +835,13 @@
     <sys:String x:Key="ProcessView_RowMemory">Memoria</sys:String>
     <sys:String x:Key="ProcessView_RowIo">E/S</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Eficiencia</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">Selecciona un proceso para ver y cambiar su prioridad, núcleos y regla.</sys:String>
     <sys:String x:Key="Rules_NotSet">Sin definir</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">Regla modificada desde la línea de comandos: al guardar se sobrescribirá.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Listas de Game Boost modificadas desde la línea de comandos: al guardar se sobrescribirán.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">mantiene el PC activo</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">nada</sys:String>
     <sys:String x:Key="Rules_Unnamed">(sin nombre)</sys:String>
+    <sys:String x:Key="Rules_AllGames">Todos los juegos</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Atajos globales</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Mostrar u ocultar ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Activar o desactivar la supervisión automática</sys:String>

@@ -18,6 +18,16 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task AllGamesRule_HasNoNameOrPathAndStillImports()
+        {
+            var harness = new Harness();
+            var backup = await harness.Service.CaptureAsync(harness.Settings.Object.Settings);
+            backup.PersistentProcessRules = [new() { Id = "all", AppliesToAllGames = true }];
+            await harness.Service.ApplyAsync(ConfigurationBackupService.Parse(ConfigurationBackupService.Serialize(backup))!);
+            Assert.True(Assert.Single(Assert.Single(harness.Rules.Writes)).AppliesToAllGames);
+        }
+
+        [Fact]
         public async Task LegacyBundle_KeepsPersistentRules()
         {
             var harness = new Harness();

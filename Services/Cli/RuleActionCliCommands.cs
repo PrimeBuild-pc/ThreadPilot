@@ -46,6 +46,60 @@ namespace ThreadPilot.Services.Cli
 
                 EnsureAllowed(priority);
                 var cpus = await ResolveCoresAsync(affinityText, masks, topology, onUi).ConfigureAwait(false);
+                if (CliArgs.Bool(args, "allGames"))
+                {
+                    var saved_ = await rules.LoadAsync().ConfigureAwait(false);
+                    var existing = saved_.FirstOrDefault(r => r.AppliesToAllGames);
+                    EnsureRuleNameFree(saved_, name, r => r.AppliesToAllGames);
+                    var label = name is { Length: > 0 } ? name : existing?.Name ?? "All games";
+                    var changes = new[] { ("priority", priority?.ToString()), ("memory", memory?.ToString()), ("io", io?.ToString()), ("efficiency", efficiency?.ToString()), ("affinity", cpus?.Label) }
+                        .Where(change => change.Item2 is not null)
+                        .ToList();
+                    if (dryRun)
+                    {
+                        return changes.Select(change => CliChange.Planned(label, change.Item1, null, change.Item2!)).ToList();
+                    }
+
+                    var id = string.Empty;
+                    await rules.EditAsync(
+                        list =>
+                        {
+                            var rule = list.FirstOrDefault(r => r.AppliesToAllGames);
+                            if (rule is null)
+                            {
+                                rule = new PersistentProcessRule { Name = label, AppliesToAllGames = true, IsEnabled = true };
+                                list.Add(rule);
+                            }
+
+                            id = rule.Id;
+                            return Task.FromResult(true);
+                        },
+                        ct).ConfigureAwait(false);
+                    var result = await creation.EditRuleAsync(
+                        id,
+                        rule => rule with
+                        {
+                            IsEnabled = true,
+                            Priority = priority ?? rule.Priority,
+                            MemoryPriority = memory ?? rule.MemoryPriority,
+                            IoPriority = io ?? rule.IoPriority,
+                            EfficiencyMode = efficiency ?? rule.EfficiencyMode,
+                        },
+                        cpus?.Selection,
+                        ct).ConfigureAwait(false);
+                    if (!result.Success)
+                    {
+                        return new[] { new CliChange(label, "rule", null, null, CliChange.Failed, result.UserMessage) };
+                    }
+
+                    if (existing is not null && label != existing.Name)
+                    {
+                        await RenameAsync(rules, id, label, ct).ConfigureAwait(false);
+                    }
+
+                    return changes.Select(change => new CliChange(label, change.Item1, null, change.Item2!, CliChange.Applied)).ToList();
+                }
+
                 var process = await FindProcessAsync(processes, CliArgs.Required(args, "target"), CliArgs.String(args, "path")).ConfigureAwait(false);
                 var all = await rules.LoadAsync().ConfigureAwait(false);
                 EnsureRuleNameFree(all, name, r => string.Equals(r.ProcessName, process.Name, StringComparison.OrdinalIgnoreCase));

@@ -286,7 +286,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">پنهان کردن پردازش‌های سیستم</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">پنهان کردن پردازش‌های با مصرف پردازنده بسیار کم</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">پنهان کردن پردازش‌های بیکار</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">نمایش فقط برنامه‌های دارای پنجره قابل مشاهده</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">نمایش برنامه‌های دارای پنجره باز و در Windows 11 همچنین برنامه‌های در حال اجرا در ناحیه اعلان (سینی سیستم)</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">فقط برنامه‌های فعال</sys:String>
     <sys:String x:Key="ProcessView_LockList">قفل فهرست پردازش‌ها</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">به‌روزرسانی و مرتب‌سازی فهرست پردازش‌ها را هنگام کار با فهرست فعلی متوقف می‌کند. پایش پس‌زمینه و اعمال خودکار قوانین ذخیره‌شده تا زمان اجرای ThreadPilot ادامه دارد.</sys:String>
@@ -832,7 +832,6 @@
     <sys:String x:Key="ProcessView_RowMemory">حافظه</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">کارایی</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">برای دیدن و تغییر اولویت، هسته‌ها و قانون، یک پردازش انتخاب کنید.</sys:String>
     <sys:String x:Key="Rules_NotSet">تعیین نشده</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">قانون از خط فرمان تغییر کرده است: ذخیره کردن آن را بازنویسی می‌کند.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">فهرست‌های Game Boost از خط فرمان تغییر کرده‌اند: ذخیره کردن آن‌ها را بازنویسی می‌کند.</sys:String>
@@ -1575,4 +1574,8 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">فعال</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">متوقف</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} نمونه</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">در حال بارگذاری عیب‌یابی…</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">افزودن قاعده برای همه بازی‌ها</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">یک قاعده برای همه بازی‌هایی که ThreadPilot می‌شناسد؛ هنگام شروع بازی و، وقتی آن را ذخیره می‌کنید، روی بازی‌های در حال اجرا هم اعمال می‌شود. قاعده یک بازی خاص، تنظیم به تنظیم، اولویت دارد. برای کنار گذاشتن یک بازی، آن را در ترفندها &gt; Game Boost به «بازی‌هایی که هرگز تقویت نمی‌شوند» اضافه کنید؛ بازی‌هایی که دستی آنجا افزوده شده‌اند نیز حساب می‌شوند. بازی‌های Intel APO هسته‌های CPU خود را حفظ می‌کنند.</sys:String>
+    <sys:String x:Key="Rules_AllGames">همه بازی‌ها</sys:String>
 </ResourceDictionary>

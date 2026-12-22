@@ -286,7 +286,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">Sistem işlemlerini gizle</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">CPU kullanımı çok düşük işlemleri gizle</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">Boştaki işlemleri gizle</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Yalnızca görünür penceresi olan uygulamaları göster</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Açık penceresi olan uygulamaları ve Windows 11'de bildirim alanında (tepsi) çalışanları göster</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">Yalnızca etkin uygulamalar</sys:String>
     <sys:String x:Key="ProcessView_LockList">İşlem listesini kilitle</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">Geçerli listeyle çalışırken işlem listesinin yenilenmesini ve sıralanmasını duraklatır. ThreadPilot çalıştığı sürece arka plan izleme ve kayıtlı kuralların otomatik uygulanması devam eder.</sys:String>
@@ -832,7 +832,6 @@
     <sys:String x:Key="ProcessView_RowMemory">Bellek</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Verimlilik</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">Önceliğini, çekirdeklerini ve kuralını görüp değiştirmek için bir işlem seçin.</sys:String>
     <sys:String x:Key="Rules_NotSet">Ayarlanmadı</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">Kural komut satırından değiştirildi: kaydetmek üzerine yazacaktır.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Game Boost listeleri komut satırından değiştirildi: kaydetmek üzerlerine yazacaktır.</sys:String>
@@ -1575,4 +1574,8 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">Etkin</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">Durduruldu</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} örnek</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">Tanılama yükleniyor…</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Tüm oyunlar için kural ekle</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">ThreadPilot'un tanıdığı tüm oyunlar için tek bir kural: oyun başladığında, kaydettiğinizde ise zaten çalışan oyunlara da uygulanır. Belirli bir oyunun kuralı, ayar ayar önceliklidir. Bir oyunu dışarıda bırakmak için İnce ayarlar &gt; Game Boost altındaki “Asla hızlandırılmayacak oyunlar” listesine ekleyin; oraya elle eklenen oyunlar da sayılır. Intel APO oyunları CPU çekirdeklerini korur.</sys:String>
+    <sys:String x:Key="Rules_AllGames">Tüm oyunlar</sys:String>
 </ResourceDictionary>

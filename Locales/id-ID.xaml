@@ -286,7 +286,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">Sembunyikan proses sistem</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">Sembunyikan proses dengan penggunaan CPU sangat rendah</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">Sembunyikan proses menganggur</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Tampilkan hanya aplikasi dengan jendela terlihat</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Tampilkan aplikasi dengan jendela terbuka, serta di Windows 11 juga aplikasi yang berjalan di area notifikasi (tray)</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">Hanya aplikasi aktif</sys:String>
     <sys:String x:Key="ProcessView_LockList">Kunci daftar proses</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">Menjeda penyegaran dan pengurutan daftar proses saat Anda bekerja dengan daftar saat ini. Pemantauan latar belakang dan penerapan otomatis aturan tersimpan berlanjut selama ThreadPilot berjalan.</sys:String>
@@ -832,7 +832,6 @@
     <sys:String x:Key="ProcessView_RowMemory">Memori</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Efisiensi</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">Pilih proses untuk melihat dan mengubah prioritas, inti, dan aturannya.</sys:String>
     <sys:String x:Key="Rules_NotSet">Belum ditetapkan</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">Aturan diubah dari baris perintah: menyimpan akan menimpanya.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Daftar Game Boost diubah dari baris perintah: menyimpan akan menimpanya.</sys:String>
@@ -1575,4 +1574,8 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">Aktif</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">Berhenti</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} sampel</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">Memuat diagnostik…</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Tambahkan aturan untuk semua game</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Satu aturan untuk setiap game yang dikenali ThreadPilot, diterapkan saat game dimulai dan, saat Anda menyimpannya, ke game yang sudah berjalan. Aturan untuk game tertentu diutamakan, pengaturan demi pengaturan. Untuk mengecualikan game, tambahkan ke “Game yang tidak pernah di-boost” di Penyesuaian &gt; Game Boost; game yang ditambahkan manual di sana juga dihitung. Game Intel APO mempertahankan inti CPU-nya.</sys:String>
+    <sys:String x:Key="Rules_AllGames">Semua game</sys:String>
 </ResourceDictionary>

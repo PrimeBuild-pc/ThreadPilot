@@ -286,7 +286,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">הסתר תהליכי מערכת</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">הסתר תהליכים עם שימוש נמוך מאוד במעבד</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">הסתר תהליכים במנוחה</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">הצג רק יישומים עם חלונות גלויים</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">הצג יישומים עם חלון פתוח, וב-Windows 11 גם יישומים שפועלים באזור ההודעות (מגש המערכת)</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">יישומים פעילים בלבד</sys:String>
     <sys:String x:Key="ProcessView_LockList">נעל את רשימת התהליכים</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">השהיית רענון הרשימה ועדכוני המיון בזמן שאתה עובד עליה. הניטור ברקע וההחלה האוטומטית של כללים שמורים ממשיכים כל עוד ThreadPilot פועל.</sys:String>
@@ -832,7 +832,6 @@
     <sys:String x:Key="ProcessView_RowMemory">זיכרון</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">יעילות</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">בחר תהליך כדי לראות ולשנות את העדיפות, הליבות והכלל שלו.</sys:String>
     <sys:String x:Key="Rules_NotSet">לא הוגדר</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">הכלל שונה משורת הפקודה: שמירה תדרוס אותו.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">רשימות Game Boost שונו משורת הפקודה: שמירה תדרוס אותן.</sys:String>
@@ -1575,4 +1574,8 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">פעילים</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">עצורים</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} דגימות</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">טוען נתוני אבחון…</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">הוסף כלל לכל המשחקים</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">כלל אחד לכל משחק ש-ThreadPilot מזהה, שמוחל כשמשחק מתחיל, ובעת השמירה גם על משחקים שכבר פועלים. כלל של משחק מסוים גובר, הגדרה אחר הגדרה. כדי להשאיר משחק מחוץ לכלל, הוסף אותו אל „משחקים שלעולם לא יואצו” תחת התאמות &gt; Game Boost; גם משחקים שנוספו שם ידנית נחשבים. משחקים עם Intel APO שומרים על ליבות ה-CPU שלהם.</sys:String>
+    <sys:String x:Key="Rules_AllGames">כל המשחקים</sys:String>
 </ResourceDictionary>

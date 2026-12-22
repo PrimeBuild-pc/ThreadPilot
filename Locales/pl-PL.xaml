@@ -286,7 +286,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">Ukryj procesy systemowe</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">Ukryj procesy o bardzo niskim zużyciu CPU</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">Ukryj bezczynne procesy</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Pokaż tylko aplikacje z widocznymi oknami</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Pokazuj aplikacje z otwartym oknem, a w Windows 11 także działające w obszarze powiadomień (zasobniku)</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">Tylko aktywne aplikacje</sys:String>
     <sys:String x:Key="ProcessView_LockList">Zablokuj listę procesów</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">Wstrzymaj odświeżanie i sortowanie listy procesów na czas pracy z bieżącą listą. Monitorowanie w tle i automatyczne stosowanie zapisanych reguł działają nadal, dopóki ThreadPilot jest uruchomiony.</sys:String>
@@ -832,7 +832,6 @@
     <sys:String x:Key="ProcessView_RowMemory">Pamięć</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Wydajność energetyczna</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">Wybierz proces, aby zobaczyć i zmienić jego priorytet, rdzenie i regułę.</sys:String>
     <sys:String x:Key="Rules_NotSet">Nie ustawiono</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">Regułę zmieniono z wiersza polecenia: zapis ją nadpisze.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Listy Game Boost zmieniono z wiersza polecenia: zapis je nadpisze.</sys:String>
@@ -1575,4 +1574,8 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">Aktywne</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">Zatrzymane</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">Próbki: {0}</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">Wczytywanie diagnostyki…</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Dodaj regułę dla wszystkich gier</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Jedna reguła dla każdej gry rozpoznawanej przez ThreadPilot, stosowana przy uruchomieniu gry, a po zapisaniu także do już uruchomionych gier. Reguła dla konkretnej gry ma pierwszeństwo, ustawienie po ustawieniu. Aby pominąć grę, dodaj ją do „Gry, które nigdy nie są przyspieszane” w sekcji Poprawki &gt; Game Boost; liczą się także gry dodane tam ręcznie. Gry z Intel APO zachowują swoje rdzenie CPU.</sys:String>
+    <sys:String x:Key="Rules_AllGames">Wszystkie gry</sys:String>
 </ResourceDictionary>

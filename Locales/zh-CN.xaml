@@ -133,6 +133,7 @@
     <sys:String x:Key="PerformanceView_Tip2">2. 在创建自动化规则之前，仅将热点查看作为提示。</sys:String>
     <sys:String x:Key="PerformanceView_Tip3">3. 故障排除完成后，停止实时指标收集。</sys:String>
     <sys:String x:Key="PerformanceView_Continue">继续前往诊断</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">正在加载诊断信息…</sys:String>
     
     <sys:String x:Key="PerformanceView_ActiveProcesses">活动进程</sys:String>
     <sys:String x:Key="PerformanceView_TopConsumersDesc">通过一键规则创建来监控 CPU 和内存的占用大户。</sys:String>
@@ -253,6 +254,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">电源计划切换</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">进程规则</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">从“进程”页面保存。监控开启时，每次进程启动都会应用。</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">添加适用于所有游戏的规则</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">一条适用于 ThreadPilot 识别出的所有游戏的规则：在游戏启动时应用，保存时也会应用到正在运行的游戏。针对某个游戏的规则按单项设置优先。如需排除某个游戏，请将其添加到“系统微调 &gt; 游戏加速”中的“从不加速的游戏”；在那里手动添加的游戏也包括在内。Intel APO 游戏保留其 CPU 核心设置。</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">进程</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">应用</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">模式</sys:String>
@@ -286,7 +289,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">隐藏系统进程</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">隐藏 CPU 使用率极低的进程</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">隐藏空闲进程</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">仅显示具有可见窗口的应用程序</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">显示有打开窗口的应用；在 Windows 11 上还显示在通知区域（托盘）中运行的应用</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">仅限活动应用</sys:String>
     <sys:String x:Key="ProcessView_LockList">锁定进程列表</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">在您处理当前列表时暂停进程列表刷新和排序更新。ThreadPilot 运行时，后台监控和保存的规则自动应用仍将继续。</sys:String>
@@ -832,13 +835,13 @@
     <sys:String x:Key="ProcessView_RowMemory">内存</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">效率</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">选择一个进程以查看和更改其优先级、核心和规则。</sys:String>
     <sys:String x:Key="Rules_NotSet">未设置</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">该规则已通过命令行修改：保存将覆盖它。</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Game Boost 列表已通过命令行修改：保存将覆盖它们。</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">保持电脑唤醒</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">无</sys:String>
     <sys:String x:Key="Rules_Unnamed">（未命名）</sys:String>
+    <sys:String x:Key="Rules_AllGames">所有游戏</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">全局快捷键</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">显示或隐藏 ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">开启或关闭自动监控</sys:String>

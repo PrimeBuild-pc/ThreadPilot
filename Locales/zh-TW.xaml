@@ -286,7 +286,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">隱藏系統處理程序</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">隱藏 CPU 用量極低的處理程序</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">隱藏閒置處理程序</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">僅顯示有可見視窗的應用程式</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">顯示有開啟視窗的應用程式，在 Windows 11 上也包含在通知區域（系統匣）執行的應用程式</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">僅使用中的應用程式</sys:String>
     <sys:String x:Key="ProcessView_LockList">鎖定處理程序清單</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">在您處理目前清單時暫停清單的重新整理與排序更新。ThreadPilot 執行期間，背景監控與已儲存規則的自動套用仍會繼續。</sys:String>
@@ -832,7 +832,6 @@
     <sys:String x:Key="ProcessView_RowMemory">記憶體</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">效率</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">選取處理程序以檢視及變更其優先順序、核心與規則。</sys:String>
     <sys:String x:Key="Rules_NotSet">未設定</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">規則已從命令列變更：儲存將覆寫它。</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Game Boost 清單已從命令列修改：儲存將覆寫它們。</sys:String>
@@ -1575,4 +1574,8 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">執行中</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">已停止</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} 個樣本</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">正在載入診斷資料…</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">新增適用所有遊戲的規則</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">一條規則套用到 ThreadPilot 辨識出的所有遊戲：遊戲啟動時套用，儲存時也會套用到已在執行的遊戲。個別遊戲的規則會逐項優先。若要排除某個遊戲，請將它加入 調整 &gt; Game Boost 中的「永不加速的遊戲」；手動加入該清單的遊戲也算在內。使用 Intel APO 的遊戲會保留原本的 CPU 核心。</sys:String>
+    <sys:String x:Key="Rules_AllGames">所有遊戲</sys:String>
 </ResourceDictionary>

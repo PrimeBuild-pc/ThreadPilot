@@ -154,6 +154,10 @@ namespace ThreadPilot.ViewModels
         private readonly SemaphoreSlim topProcessRefreshGate = new(1, 1);
         private bool pendingTopProcessRefresh;
         private bool diagnosticsActivated;
+        private Task? activationTask;
+
+        [ObservableProperty]
+        private bool isLoading;
 
         public PerformanceViewModel(
             IPerformanceMonitoringService performanceService,
@@ -208,10 +212,22 @@ namespace ThreadPilot.ViewModels
             await this.ActivateDiagnosticsCoreAsync(auditActivity: false);
         }
 
-        private async Task ActivateDiagnosticsCoreAsync(bool auditActivity)
+        private Task ActivateDiagnosticsCoreAsync(bool auditActivity)
+        {
+            // Reopening the tab while a load runs joins it instead of loading twice.
+            if (this.activationTask is not { IsCompleted: false })
+            {
+                this.activationTask = this.LoadDiagnosticsAsync(auditActivity);
+            }
+
+            return this.activationTask;
+        }
+
+        private async Task LoadDiagnosticsAsync(bool auditActivity)
         {
             try
             {
+                this.IsLoading = !this.diagnosticsActivated;
                 this.SetStatus(UiText.Text("Msg_Performance_LoadingOptionalDiagnostics", "Loading optional diagnostics..."));
 
                 var snapshotLoaded = await this.RefreshMetricsSnapshotAsync(auditActivity);
@@ -233,6 +249,10 @@ namespace ThreadPilot.ViewModels
             {
                 this.SetError(UiText.Text("Msg_Performance_FailedToLoadOptionalDiagnostics", "Failed to load optional diagnostics"), ex);
                 this.logger.LogError(ex, "Error loading optional diagnostics");
+            }
+            finally
+            {
+                this.IsLoading = false;
             }
         }
 

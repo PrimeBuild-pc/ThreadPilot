@@ -286,7 +286,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">إخفاء عمليات النظام</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">إخفاء العمليات ذات استخدام المعالج المنخفض جدًا</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">إخفاء العمليات الخاملة</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">عرض التطبيقات ذات النوافذ المرئية فقط</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">عرض التطبيقات ذات النوافذ المفتوحة، وكذلك التطبيقات العاملة في منطقة الإعلامات (علبة النظام) على Windows 11</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">التطبيقات النشطة فقط</sys:String>
     <sys:String x:Key="ProcessView_LockList">قفل قائمة العمليات</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">إيقاف تحديث قائمة العمليات وفرزها مؤقتًا أثناء عملك على القائمة الحالية. تستمر المراقبة في الخلفية والتطبيق التلقائي للقواعد المحفوظة ما دام ThreadPilot يعمل.</sys:String>
@@ -832,7 +832,6 @@
     <sys:String x:Key="ProcessView_RowMemory">الذاكرة</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">الكفاءة</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">حدد عملية لعرض أولويتها وأنويتها وقاعدتها وتغييرها.</sys:String>
     <sys:String x:Key="Rules_NotSet">غير معين</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">تغيرت القاعدة من سطر الأوامر: سيؤدي الحفظ إلى الكتابة فوقها.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">عُدِّلت قوائم Game Boost من سطر الأوامر: سيؤدي الحفظ إلى الكتابة فوقها.</sys:String>
@@ -1575,4 +1574,8 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">نشطة</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">متوقفة</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">العينات: {0}</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">جارٍ تحميل بيانات التشخيص…</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">إضافة قاعدة لجميع الألعاب</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">قاعدة واحدة لكل لعبة يتعرّف عليها ThreadPilot، تُطبَّق عند بدء اللعبة، وعند حفظها على الألعاب العاملة بالفعل أيضًا. تتقدّم قاعدة اللعبة المحددة، إعدادًا بإعداد. لاستثناء لعبة، أضفها إلى «ألعاب لا تُعزَّز أبدًا» ضمن التعديلات &gt; Game Boost؛ وتُحتسب كذلك الألعاب المضافة هناك يدويًا. تحتفظ ألعاب Intel APO بأنوية المعالج الخاصة بها.</sys:String>
+    <sys:String x:Key="Rules_AllGames">جميع الألعاب</sys:String>
 </ResourceDictionary>

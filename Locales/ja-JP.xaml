@@ -286,7 +286,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">システム プロセスを非表示</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">CPU 使用率がごく低いプロセスを非表示</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">アイドル状態のプロセスを非表示</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">ウィンドウが表示されているアプリのみ表示</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">ウィンドウを開いているアプリと、Windows 11 では通知領域（トレイ）で実行中のアプリを表示</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">アクティブなアプリのみ</sys:String>
     <sys:String x:Key="ProcessView_LockList">プロセス一覧を固定</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">現在の一覧を操作している間、一覧の更新と並べ替えを一時停止します。ThreadPilot の実行中は、バックグラウンド監視と保存済みルールの自動適用は継続されます。</sys:String>
@@ -832,7 +832,6 @@
     <sys:String x:Key="ProcessView_RowMemory">メモリ</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">効率</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">プロセスを選択すると、優先度、コア、ルールを確認・変更できます。</sys:String>
     <sys:String x:Key="Rules_NotSet">未設定</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">ルールがコマンド ラインから変更されました。保存すると上書きされます。</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Game Boost の一覧がコマンド ラインから変更されました。保存すると上書きされます。</sys:String>
@@ -1575,4 +1574,8 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">実行中</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">停止</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} サンプル</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">診断情報を読み込んでいます…</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">すべてのゲーム用のルールを追加</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">ThreadPilot が認識するすべてのゲームに使う 1 つのルールです。ゲームの起動時に適用され、保存すると実行中のゲームにも適用されます。特定のゲームのルールが、設定項目ごとに優先されます。ゲームを対象外にするには、調整 &gt; Game Boost の「ブーストしないゲーム」に追加してください。そこに手動で追加したゲームも対象です。Intel APO 対応ゲームの CPU コアは変更されません。</sys:String>
+    <sys:String x:Key="Rules_AllGames">すべてのゲーム</sys:String>
 </ResourceDictionary>

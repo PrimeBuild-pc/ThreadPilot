@@ -182,7 +182,7 @@ namespace ThreadPilot.ViewModels
                 var edit = (this.SavedRuleIsEnabled, this.SavedRulePreventSleep, this.SavedRulePriority, this.SavedRuleMemoryPriority, this.SavedRuleIoPriority, this.SavedRuleEfficiencyMode, this.SavedRuleCpuAssignmentMode, this.SavedRuleCoreMask);
 
                 this.SavedProcessRules.Clear();
-                foreach (var rule in rules.OrderBy(rule => rule.ProcessName, StringComparer.OrdinalIgnoreCase))
+                foreach (var rule in rules.OrderByDescending(rule => rule.AppliesToAllGames).ThenBy(rule => rule.ProcessName, StringComparer.OrdinalIgnoreCase))
                 {
                     this.SavedProcessRules.Add(SavedProcessRule.From(rule, this.Localize));
                 }
@@ -210,6 +210,49 @@ namespace ThreadPilot.ViewModels
             catch (Exception ex)
             {
                 this.Logger.LogWarning(ex, "Could not load saved process rules for the Rules tab");
+            }
+        }
+
+        // One all-games rule is enough: pressing again opens the one that is there.
+        [RelayCommand]
+        private async Task AddAllGamesRuleAsync()
+        {
+            if (this.persistentRuleStore == null)
+            {
+                return;
+            }
+
+            this.ownRuleWrites++;
+            try
+            {
+                var rule = await this.persistentRuleStore.EditAsync(rules =>
+                {
+                    var existing = rules.FirstOrDefault(candidate => candidate.AppliesToAllGames);
+                    if (existing == null)
+                    {
+                        existing = new PersistentProcessRule
+                        {
+                            Name = this.Localize("Rules_AllGames", "All games"),
+                            AppliesToAllGames = true,
+                            IsEnabled = true,
+                        };
+                        rules.Add(existing);
+                    }
+
+                    return Task.FromResult(existing);
+                }).ConfigureAwait(true);
+
+                await this.RefreshSavedProcessRulesAsync().ConfigureAwait(true);
+                this.SelectedSavedProcessRule = this.SavedProcessRules.FirstOrDefault(row => string.Equals(row.Id, rule.Id, StringComparison.Ordinal));
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogWarning(ex, "Could not add the all-games rule");
+                this.SetStatus(ex.Message, false);
+            }
+            finally
+            {
+                this.ownRuleWrites--;
             }
         }
 
@@ -411,6 +454,12 @@ namespace ThreadPilot.ViewModels
                 {
                     // Deselected so the reload shows what was stored instead of keeping the edits; a failed save keeps them.
                     this.SelectedSavedProcessRule = null;
+
+                    // Games already running get the rule now, not at their next start.
+                    if (updated is { AppliesToAllGames: true, IsEnabled: true })
+                    {
+                        await this.monitorManagerService.EvaluateCurrentProcessesAsync().ConfigureAwait(true);
+                    }
                 }
 
                 await this.RefreshSavedProcessRulesAsync().ConfigureAwait(true);
@@ -482,7 +531,8 @@ namespace ThreadPilot.ViewModels
 
                 return new SavedProcessRule(
                     rule.Id,
-                    string.IsNullOrWhiteSpace(rule.ProcessName) ? text("Rules_Unnamed", "(unnamed)") : rule.ProcessName,
+                    rule.AppliesToAllGames ? text("Rules_AllGames", "All games")
+                        : string.IsNullOrWhiteSpace(rule.ProcessName) ? text("Rules_Unnamed", "(unnamed)") : rule.ProcessName,
                     applies.Count == 0 ? text("Rules_AppliesNothing", "nothing") : string.Join(", ", applies),
                     rule.ApplyAffinityOnStart ? text("CpuAssignmentMode_" + rule.CpuAssignmentMode, rule.CpuAssignmentMode.ToString()) : "-",
                     rule.IsEnabled,

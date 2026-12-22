@@ -84,6 +84,16 @@ namespace ThreadPilot.Services
                 && !NonGameNameFragments.Any(fragment => name.Contains(fragment, StringComparison.OrdinalIgnoreCase));
         }
 
+        /// <summary>False when the name alone already rules out <see cref="IsGame"/>, whatever the path turns out to be.</summary>
+        public static bool CouldBeGame(string? processName, IReadOnlyCollection<string>? manualGames, IReadOnlyCollection<string>? excludedGames)
+        {
+            var name = Normalize(processName);
+            return name.Length > 0
+                && !Matches(excludedGames, name, executablePath: null)
+                && ((manualGames ?? []).Any(entry => Normalize(entry).Equals(name, StringComparison.OrdinalIgnoreCase))
+                    || !NonGameNameFragments.Any(fragment => name.Contains(fragment, StringComparison.OrdinalIgnoreCase)));
+        }
+
         public static bool IsListedBackground(string? processName, string? executablePath, GameBoostMode mode, IReadOnlyCollection<string>? userBackground)
         {
             var name = Normalize(processName);

@@ -133,6 +133,7 @@
     <sys:String x:Key="PerformanceView_Tip2">2. Просмотрите горячие точки только в качестве подсказки перед созданием правил автоматизации.</sys:String>
     <sys:String x:Key="PerformanceView_Tip3">3. Остановите оперативные показатели после завершения устранения неполадок.</sys:String>
     <sys:String x:Key="PerformanceView_Continue">Перейти к диагностике</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">Загрузка диагностики…</sys:String>
 
     <sys:String x:Key="PerformanceView_ActiveProcesses">Активные процессы</sys:String>
     <sys:String x:Key="PerformanceView_TopConsumersDesc">Лучшие потребители CPU и памяти с созданием правил в один клик.</sys:String>
@@ -253,6 +254,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Смена схемы питания</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Правила процессов</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">Сохраняются на странице «Процессы». Применяются при каждом запуске процесса, пока включён мониторинг.</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Добавить правило для всех игр</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Одно правило для всех игр, которые распознаёт ThreadPilot: применяется при запуске игры, а при сохранении — и к уже запущенным играм. Правило для конкретной игры имеет приоритет по каждому параметру. Чтобы исключить игру, добавьте её в список «Игры, которые никогда не ускоряются» (Тонкая настройка &gt; Game Boost); игры, добавленные там вручную, тоже учитываются. Игры с Intel APO сохраняют свои ядра CPU.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">Процесс</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">Применяет</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">Режим</sys:String>
@@ -286,7 +289,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">Скрыть системные процессы</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">Скрыть процессы с очень низким использованием CPU</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">Скрыть простаивающие процессы</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Показывать только приложения с видимым windows</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Показывать приложения с открытым окном, а в Windows 11 также приложения, работающие в области уведомлений (трее)</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">Только активные приложения</sys:String>
     <sys:String x:Key="ProcessView_LockList">Блокировать список процессов</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">Приостановите обновление списка процессов и сортировку обновлений во время работы с текущим списком. Фоновый мониторинг и автоматическое применение сохраненных правил продолжаются, пока работает ThreadPilot.</sys:String>
@@ -832,13 +835,13 @@
     <sys:String x:Key="ProcessView_RowMemory">Память</sys:String>
     <sys:String x:Key="ProcessView_RowIo">Ввод-вывод</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Эффективность</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">Выберите процесс, чтобы увидеть и изменить приоритет, ядра и правило.</sys:String>
     <sys:String x:Key="Rules_NotSet">Не задано</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">Правило изменено из командной строки: сохранение перезапишет его.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Списки Game Boost изменены из командной строки: сохранение перезапишет их.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">не даёт ПК уснуть</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">ничего</sys:String>
     <sys:String x:Key="Rules_Unnamed">(без имени)</sys:String>
+    <sys:String x:Key="Rules_AllGames">Все игры</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Глобальные сочетания клавиш</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Показать или скрыть ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Включить или выключить автоматический мониторинг</sys:String>

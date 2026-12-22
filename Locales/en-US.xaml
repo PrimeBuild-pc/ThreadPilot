@@ -133,6 +133,7 @@
     <sys:String x:Key="PerformanceView_Tip2">2. Review hotspots only as a hint before creating automation rules.</sys:String>
     <sys:String x:Key="PerformanceView_Tip3">3. Stop live metrics when you are done troubleshooting.</sys:String>
     <sys:String x:Key="PerformanceView_Continue">Continue to Diagnostics</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">Loading diagnostics…</sys:String>
     
     <sys:String x:Key="PerformanceView_ActiveProcesses">Active Processes</sys:String>
     <sys:String x:Key="PerformanceView_TopConsumersDesc">Top CPU and memory consumers with one-click rule creation.</sys:String>
@@ -253,6 +254,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Power plan switching</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Process rules</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">Saved from the Processes page. Applied every time the process starts, while monitoring is on.</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Add rule for all games</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">One rule for every game ThreadPilot recognizes, applied when a game starts and, when you save it, to games already running. A rule for a specific game wins, setting by setting. To leave a game out, add it to “Games never boosted” in Tweaks &gt; Game Boost; games added by hand there count too. Intel APO games keep their CPU cores.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">Process</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">Applies</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">Mode</sys:String>
@@ -286,7 +289,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">Hide System Processes</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">Hide processes with very low CPU usage</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">Hide Idle Processes</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Show only applications with visible windows</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Show apps with an open window, plus apps running in the notification area (tray) on Windows 11</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">Active Apps Only</sys:String>
     <sys:String x:Key="ProcessView_LockList">Lock process list</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">Pause process list refresh and sorting updates while you work with the current list. Background monitoring and saved-rule auto-apply continue while ThreadPilot is running.</sys:String>
@@ -832,13 +835,13 @@
     <sys:String x:Key="ProcessView_RowMemory">Memory</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Efficiency</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">Select a process to see and change its priority, cores and rule.</sys:String>
     <sys:String x:Key="Rules_NotSet">Not set</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">Rule changed from the command line: saving will overwrite it.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Game Boost lists modified from the command line: saving will overwrite them.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">keeps the PC awake</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">nothing</sys:String>
     <sys:String x:Key="Rules_Unnamed">(unnamed)</sys:String>
+    <sys:String x:Key="Rules_AllGames">All games</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Global shortcuts</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Show or hide ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Turn automation monitoring on or off</sys:String>

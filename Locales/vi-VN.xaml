@@ -286,7 +286,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">Ẩn tiến trình hệ thống</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">Ẩn tiến trình dùng CPU rất thấp</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">Ẩn tiến trình nhàn rỗi</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Chỉ hiện ứng dụng có cửa sổ hiển thị</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Hiện ứng dụng có cửa sổ đang mở, và trên Windows 11 cả ứng dụng đang chạy ở khay hệ thống (tray)</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">Chỉ ứng dụng đang mở</sys:String>
     <sys:String x:Key="ProcessView_LockList">Khóa danh sách tiến trình</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">Tạm dừng làm mới và sắp xếp danh sách trong khi bạn thao tác. Giám sát nền và tự áp dụng quy tắc đã lưu vẫn tiếp tục khi ThreadPilot đang chạy.</sys:String>
@@ -832,7 +832,6 @@
     <sys:String x:Key="ProcessView_RowMemory">Bộ nhớ</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Hiệu quả</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">Chọn một tiến trình để xem và đổi độ ưu tiên, lõi và quy tắc của nó.</sys:String>
     <sys:String x:Key="Rules_NotSet">Chưa đặt</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">Quy tắc đã bị đổi từ dòng lệnh: lưu sẽ ghi đè.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Danh sách Game Boost đã bị sửa từ dòng lệnh: lưu sẽ ghi đè.</sys:String>
@@ -1575,4 +1574,8 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">Đang chạy</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">Đã dừng</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} mẫu</sys:String>
+    <sys:String x:Key="PerformanceView_Loading">Đang tải dữ liệu chẩn đoán…</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Thêm quy tắc cho mọi game</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Một quy tắc cho mọi game mà ThreadPilot nhận diện, được áp dụng khi game khởi động và, khi bạn lưu, cho cả các game đang chạy. Quy tắc riêng cho một game được ưu tiên, theo từng thiết lập. Để loại một game, hãy thêm nó vào “Game không bao giờ tăng tốc” trong Tinh chỉnh &gt; Game Boost; các game thêm thủ công ở đó cũng được tính. Game dùng Intel APO giữ nguyên các lõi CPU.</sys:String>
+    <sys:String x:Key="Rules_AllGames">Tất cả game</sys:String>
 </ResourceDictionary>
