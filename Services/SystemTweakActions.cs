@@ -14,6 +14,22 @@ namespace ThreadPilot.Services
             // HAGS lives in HKLM and needs a restart, so the Store build keeps opening Windows Settings.
             || (tweak is SystemTweak.Hags or SystemTweak.WindowedOptimizations && StoreDistribution.IsStoreBuild);
 
+        /// <summary>
+        /// The state ThreadPilot suggests for gaming, or null when no state is right for every computer
+        /// (hardware-dependent, power or personal trade-off, security, or changed in Windows Settings).
+        /// </summary>
+        public static bool? Suggested(SystemTweak tweak) => IsGuided(tweak) ? null : tweak switch
+        {
+            SystemTweak.GameMode => true,
+            SystemTweak.PointerPrecision => false,
+            SystemTweak.WindowedOptimizations => true,
+            SystemTweak.Prefetch => true,
+            _ => null,
+        };
+
+        /// <summary>Whether a change to a suggested tweak only takes effect after a restart.</summary>
+        public static bool NeedsRestart(SystemTweak tweak) => tweak == SystemTweak.Prefetch;
+
         /// <summary>Turns a tweak on or off; false for a guided tweak or when the change failed.</summary>
         public static Task<bool> SetAsync(this ISystemTweaksService service, SystemTweak tweak, bool enabled) =>
             IsGuided(tweak) ? Task.FromResult(false) : tweak switch

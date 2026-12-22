@@ -68,6 +68,11 @@ namespace ThreadPilot.ViewModels
                     ToggleCommand = new AsyncRelayCommand<SystemTweakItem>(this.ToggleTweakAsync),
                     ActionCommand = new AsyncRelayCommand<SystemTweakItem>(this.OpenTweakSettingsAsync),
                 }));
+            foreach (var item in this.TweakItems)
+            {
+                item.PropertyChanged += this.OnTweakItemChanged;
+            }
+
             this.ApplyLocalizedTweakText();
         }
 
@@ -355,6 +360,13 @@ namespace ThreadPilot.ViewModels
         }
     }
 
+    public enum TweakSuggestion
+    {
+        None,
+        Matches,
+        Differs,
+    }
+
     public partial class SystemTweakItem : ObservableObject
     {
         [ObservableProperty]
@@ -380,6 +392,13 @@ namespace ThreadPilot.ViewModels
 
         [ObservableProperty]
         private bool isGuidedAction;
+
+        [ObservableProperty]
+        private TweakSuggestion suggestion;
+
+        /// <summary>Tooltip and accessible name of the state dot.</summary>
+        [ObservableProperty]
+        private string suggestionText = string.Empty;
 
         public IAsyncRelayCommand<SystemTweakItem>? ToggleCommand { get; set; }
 

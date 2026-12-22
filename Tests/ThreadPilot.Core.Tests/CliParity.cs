@@ -118,6 +118,7 @@ namespace ThreadPilot.Core.Tests
             ["NetworkRssRow.RestoreCommand"] = "excluded: interrupt writes need a restart and confirmation, GUI only (#213)",
             ["SystemTweakItem.ActionCommand"] = "tweak set <name> (guided tweaks open their Windows Settings page)",
             ["SystemTweakItem.ToggleCommand"] = "tweak set <name> on|off",
+            ["SystemTweaksViewModel.ApplySuggestedCommand"] = "tweak set, one per suggested tweak",
             ["SystemTweaksViewModel.InspectGameCommand"] = "gameboost inspect",
             ["SystemTweaksViewModel.LoadCommand"] = "tweak list",
             ["SystemTweaksViewModel.OpenIntelApoCommand"] = "excluded: opens a web page",
@@ -125,6 +126,7 @@ namespace ThreadPilot.Core.Tests
             ["SystemTweaksViewModel.OpenIntelDttDriverCommand"] = "excluded: opens a web page",
             ["SystemTweaksViewModel.RefreshAllTweaksCommand"] = "tweak list (reads every tweak live)",
             ["SystemTweaksViewModel.SaveGameBoostListsCommand"] = "gameboost lists add/remove",
+            ["SystemTweaksViewModel.UndoSuggestedCommand"] = "tweak set, back to the earlier state",
         };
     }
 }
