@@ -19,6 +19,8 @@ internal static partial class UninstallCleanup
     private const string InstanceMutex = @"Global\ThreadPilot_SingleInstance";
     private const string PackageFamily = "LorenzoMassafra.ThreadPilot_2j208vxf88tt6";
     private const string InstallKey = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{E8F7A3B2-5C4D-4E6F-8A9B-1C2D3E4F5A6B}_is1";
+    private const int TokenElevationTypeClass = 18;
+    private const int TokenElevationTypeDefault = 1;
     private const string RunKey = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run";
 
     internal static EventWaitHandle RegisterShutdown(Action request)
@@ -357,10 +359,15 @@ internal static partial class UninstallCleanup
             }
 
             using (token)
-            using (var shellIdentity = new WindowsIdentity(token.DangerousGetHandle()))
             {
+                if (!GetTokenInformation(token, TokenElevationTypeClass, out var elevationType, sizeof(int), out _))
+                {
+                    throw new Win32Exception(Marshal.GetLastWin32Error());
+                }
+
+                using var shellIdentity = new WindowsIdentity(token.DangerousGetHandle());
                 if (shellIdentity.User != identity.User
-                    || new WindowsPrincipal(shellIdentity).IsInRole(WindowsBuiltInRole.Administrator))
+                    || !IsSafeShellToken(new WindowsPrincipal(shellIdentity).IsInRole(WindowsBuiltInRole.Administrator), elevationType))
                 {
                     throw new InvalidOperationException("The shell does not have a limited token for this user.");
                 }
@@ -396,9 +403,14 @@ internal static partial class UninstallCleanup
 
     }
 
+    // With UAC off (or the built-in Administrator) the token has no limited half: every process of the user is already
+    // elevated, so there is no lower privilege to protect from. An elevated shell with UAC on stays refused.
+    internal static bool IsSafeShellToken(bool administrator, int elevationType) =>
+        !administrator || elevationType == TokenElevationTypeDefault;
+
     internal static void RemoveUserData(string root, string local, string temp, List<string> residuals)
     {
-        string[] rootFiles = ["settings.json", "core_masks.json", "persistent_rules.json", "ui-state.json", "ui-state.json.tmp", "interrupt_baseline.json", "interrupt_tweaks.json"];
+        string[] rootFiles = ["settings.json", "core_masks.json", "persistent_rules.json", "ui-state.json", "ui-state.json.tmp", "interrupt_baseline.json", "interrupt_tweaks.json", "toast-icon.png"];
         RemoveFrom(root, name => MatchesDataArtifact(name, candidate => rootFiles.Contains(candidate, StringComparer.OrdinalIgnoreCase)));
         RemoveFrom(Path.Combine(root, "Configuration"), name => MatchesDataArtifact(name, candidate => candidate.Equals("ProcessPowerPlanAssociations.json", StringComparison.OrdinalIgnoreCase)));
         RemoveFrom(Path.Combine(root, "Profiles"), name => MatchesDataArtifact(name, candidate => candidate.EndsWith(".json", StringComparison.OrdinalIgnoreCase)),
@@ -410,6 +422,7 @@ internal static partial class UninstallCleanup
         // Existing .pow files have no ownership record that distinguishes app copies from user exports.
         RemoveFrom(Path.Combine(root, "Powerplans"), _ => false);
         RemoveFrom(Path.Combine(local, "Logs"), name => AppLogName().IsMatch(name));
+        RemoveFrom(local, name => name.Equals(Path.GetFileName(ThreadPilot.Cli.Protocol.CliStartMarker.FilePath), StringComparison.OrdinalIgnoreCase));
         RemoveFrom(temp, name => name.Equals("ThreadPilot_Debug.log", StringComparison.OrdinalIgnoreCase), removeDirectory: false);
 
         foreach (var path in new[] { root, local })
@@ -621,6 +634,10 @@ internal static partial class UninstallCleanup
     [DllImport("advapi32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool OpenProcessToken(SafeProcessHandle process, uint access, out SafeAccessTokenHandle token);
+
+    [DllImport("advapi32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool GetTokenInformation(SafeAccessTokenHandle token, int infoClass, out int info, int length, out int returned);
 
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
     private static extern int GetPackagesByPackageFamily(string family, ref uint count, IntPtr fullNames, ref uint bufferLength, IntPtr buffer);
