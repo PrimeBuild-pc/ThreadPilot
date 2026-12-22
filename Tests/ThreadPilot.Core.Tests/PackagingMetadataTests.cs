@@ -68,6 +68,8 @@ namespace ThreadPilot.Core.Tests
             AssertFileContains(Path.Combine(root, "build", "portable-uninstall.ps1"), "uninstall-files.json");
             AssertFileContains(Path.Combine(root, "build", "package-release-zips.ps1"), "portable-uninstall.bat");
             AssertFileContains(Path.Combine(root, "build", "build-release.ps1"), "package-release-zips.ps1");
+            AssertFileContains(Path.Combine(root, "build", "build-release.ps1"), "publish-tp.ps1");
+            AssertFileContains(Path.Combine(root, "build", "build-installer.ps1"), "publish-tp.ps1");
             AssertFileContains(Path.Combine(root, ".github", "workflows", "release.yml"), "package-release-zips.ps1");
         }
 
