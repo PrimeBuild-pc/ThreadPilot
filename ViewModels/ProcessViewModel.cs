@@ -99,13 +99,13 @@ namespace ThreadPilot.ViewModels
         private bool hasPendingAffinityEdits;
 
         [ObservableProperty]
-        private string currentAffinityText = "Current OS affinity: no process selected";
+        private string currentAffinityText = Helpers.UiText.Text("Msg_Process_CurrentOsAffinityNoProcess", "Current OS affinity: no process selected");
 
         [ObservableProperty]
-        private string pendingAffinityText = "Pending core mask: none";
+        private string pendingAffinityText = Helpers.UiText.Text("Msg_Process_PendingCoreMaskNone", "Pending core mask: none");
 
         [ObservableProperty]
-        private string affinityEditStateText = "Select a process to view its current Windows affinity.";
+        private string affinityEditStateText = Helpers.UiText.Text("Msg_Process_SelectAProcessToView", "Select a process to view its current Windows affinity.");
 
         [ObservableProperty]
         private string coreMaskPickerHint = string.Empty;

@@ -9,6 +9,7 @@ namespace ThreadPilot.Services
     using System.Threading.Tasks;
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
+    using ThreadPilot.Helpers;
 
     public class ProcessMonitorService : IProcessMonitorService
     {
@@ -128,8 +129,8 @@ namespace ThreadPilot.Services
                 else if (!wmiStarted && !this.enableFallbackPolling)
                 {
                     var reason = this.enableWmiMonitoring
-                        ? "WMI monitoring unavailable and fallback polling is disabled"
-                        : "Both WMI monitoring and fallback polling are disabled";
+                        ? UiText.Text("Msg_ProcessMonitor_WmiMonitoringUnavailableAndFallback", "WMI monitoring unavailable and fallback polling is disabled")
+                        : UiText.Text("Msg_ProcessMonitor_BothWmiMonitoringAndFallback", "Both WMI monitoring and fallback polling are disabled");
 
                     this.OnMonitoringStatusChanged(reason);
                 }

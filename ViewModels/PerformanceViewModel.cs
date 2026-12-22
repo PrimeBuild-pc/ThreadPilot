@@ -82,7 +82,7 @@ namespace ThreadPilot.ViewModels
         private string monitoringStateText = "Stopped";
 
         [ObservableProperty]
-        private string selectedProcessName = "No hotspot selected";
+        private string selectedProcessName = UiText.Text("Msg_Performance_NoHotspotSelected", "No hotspot selected");
 
         [ObservableProperty]
         private string selectedProcessExecutable = "-";
@@ -94,13 +94,13 @@ namespace ThreadPilot.ViewModels
         private string selectedProcessMemoryText = "-";
 
         [ObservableProperty]
-        private string selectedProcessRuleStatus = "No linked rule";
+        private string selectedProcessRuleStatus = UiText.Text("Msg_Performance_NoLinkedRule", "No linked rule");
 
         [ObservableProperty]
         private string selectedProcessRuleSummary = UiText.Text("Msg_Performance_CreateARuleFromThis", "Create a rule from this process to automate affinity and priority behavior.");
 
         [ObservableProperty]
-        private string selectedProcessLastApplyText = "No recent automation event";
+        private string selectedProcessLastApplyText = UiText.Text("Msg_Performance_NoRecentAutomationEvent", "No recent automation event");
 
         [ObservableProperty]
         private bool canCreateRuleFromSelectedProcess;
@@ -109,7 +109,7 @@ namespace ThreadPilot.ViewModels
         private string timelineSampleCountText = "0 samples";
 
         [ObservableProperty]
-        private string lastTimelineEventText = "No events yet";
+        private string lastTimelineEventText = UiText.Text("Msg_Performance_NoEventsYet", "No events yet");
 
         [ObservableProperty]
         private int updateInterval = 2000;
@@ -130,7 +130,7 @@ namespace ThreadPilot.ViewModels
         private string sortMode = "Cpu";
 
         [ObservableProperty]
-        private string lastManualRefreshText = "Not refreshed yet";
+        private string lastManualRefreshText = UiText.Text("Msg_Performance_NotRefreshedYet", "Not refreshed yet");
 
         [ObservableProperty]
         private string processSearchText = string.Empty;
@@ -273,7 +273,7 @@ namespace ThreadPilot.ViewModels
                 this.IsMonitoring = true;
                 this.MonitoringStatusText = UiText.Text("Msg_Performance_LiveMetricsActive", "Live metrics active");
                 this.MonitoringStateText = "Active";
-                this.AddTimelineEvent("Live Metrics", "Live metrics started.", "Info");
+                this.AddTimelineEvent(UiText.Text("Msg_Performance_LiveMetrics", "Live Metrics"), UiText.Text("Msg_Performance_LiveMetricsStarted", "Live metrics started."), "Info");
 
                 this.SetStatus(UiText.Text("Msg_Performance_PerformanceMonitoringStarted", "Performance monitoring started"), false);
                 await this.LogUserActionAsync("OptimizationMonitoringStarted", "Performance monitoring started");
@@ -296,7 +296,7 @@ namespace ThreadPilot.ViewModels
                 this.IsMonitoring = false;
                 this.MonitoringStatusText = UiText.Text("Msg_Performance_LiveMetricsStopped", "Live metrics stopped");
                 this.MonitoringStateText = "Stopped";
-                this.AddTimelineEvent("Live Metrics", "Live metrics stopped.", "Warning");
+                this.AddTimelineEvent(UiText.Text("Msg_Performance_LiveMetrics", "Live Metrics"), UiText.Text("Msg_Performance_LiveMetricsStopped2", "Live metrics stopped."), "Warning");
 
                 this.SetStatus(UiText.Text("Msg_Performance_PerformanceMonitoringStopped", "Performance monitoring stopped"), false);
                 await this.LogUserActionAsync("OptimizationMonitoringStopped", "Performance monitoring stopped");
@@ -375,7 +375,7 @@ namespace ThreadPilot.ViewModels
                 await this.performanceService.ClearHistoricalDataAsync();
                 this.HistoricalData.Clear();
                 this.UpdateTimelineSummary();
-                this.AddTimelineEvent("History", "Historical metrics cleared.", "Info");
+                this.AddTimelineEvent("History", UiText.Text("Msg_Performance_HistoricalMetricsCleared", "Historical metrics cleared."), "Info");
                 this.SetStatus(UiText.Text("Msg_Performance_HistoricalDataCleared", "Historical data cleared"), false);
                 await this.LogUserActionAsync("OptimizationHistoryCleared", "Historical metrics cleared");
             }
@@ -457,7 +457,7 @@ namespace ThreadPilot.ViewModels
                         return;
                     }
 
-                    this.AddTimelineEvent("Rule", $"Rule created for {executableName} from hotspot panel.", "Success");
+                    this.AddTimelineEvent("Rule", UiText.Text("Msg_Performance_RuleCreatedForFromHotspot", "Rule created for {0} from hotspot panel.", executableName), "Success");
                     this.SetStatus(UiText.Text("Msg_Performance_RuleCreatedForAndReady", "Rule created for {0} and ready for automation.", executableName), false);
                     await this.LogUserActionAsync("PersistentRuleSaved", $"Rule created for {executableName} from hotspot panel");
                 }
@@ -479,7 +479,7 @@ namespace ThreadPilot.ViewModels
                         return;
                     }
 
-                    this.AddTimelineEvent("Rule", $"Rule updated for {executableName} from hotspot panel.", "Success");
+                    this.AddTimelineEvent("Rule", UiText.Text("Msg_Performance_RuleUpdatedForFromHotspot", "Rule updated for {0} from hotspot panel.", executableName), "Success");
                     this.SetStatus(UiText.Text("Msg_Performance_RuleUpdatedForFromHotspot", "Rule updated for {0} from hotspot panel.", executableName), false);
                     await this.LogUserActionAsync("PersistentRuleUpdated", $"Rule updated for {executableName} from hotspot panel");
                 }
@@ -574,13 +574,13 @@ namespace ThreadPilot.ViewModels
             {
                 if (this.SelectedHotspotProcess == null)
                 {
-                    this.SelectedProcessName = "No hotspot selected";
+                    this.SelectedProcessName = UiText.Text("Msg_Performance_NoHotspotSelected", "No hotspot selected");
                     this.SelectedProcessExecutable = "-";
                     this.SelectedProcessCpuText = "-";
                     this.SelectedProcessMemoryText = "-";
-                    this.SelectedProcessRuleStatus = "No linked rule";
+                    this.SelectedProcessRuleStatus = UiText.Text("Msg_Performance_NoLinkedRule", "No linked rule");
                     this.SelectedProcessRuleSummary = UiText.Text("Msg_Performance_CreateARuleFromThis", "Create a rule from this process to automate affinity and priority behavior.");
-                    this.SelectedProcessLastApplyText = "No recent automation event";
+                    this.SelectedProcessLastApplyText = UiText.Text("Msg_Performance_NoRecentAutomationEvent", "No recent automation event");
                     return;
                 }
 
@@ -598,22 +598,22 @@ namespace ThreadPilot.ViewModels
 
                 if (association == null)
                 {
-                    this.SelectedProcessRuleStatus = "No linked rule";
+                    this.SelectedProcessRuleStatus = UiText.Text("Msg_Performance_NoLinkedRule", "No linked rule");
                     this.SelectedProcessRuleSummary = UiText.Text("Msg_Performance_NoAutomationRuleMatchesThis", "No automation rule matches this executable yet.");
                 }
                 else
                 {
-                    this.SelectedProcessRuleStatus = association.IsEnabled ? "Linked rule is active" : "Linked rule is disabled";
+                    this.SelectedProcessRuleStatus = association.IsEnabled ? UiText.Text("Msg_Performance_LinkedRuleIsActive", "Linked rule is active") : "Linked rule is disabled";
                     this.SelectedProcessRuleSummary = BuildRuleSummary(association);
                 }
 
                 if (this.lastRuleApplyByExecutable.TryGetValue(executableName, out var appliedAt))
                 {
-                    this.SelectedProcessLastApplyText = $"Last rule application: {appliedAt:HH:mm:ss}";
+                    this.SelectedProcessLastApplyText = UiText.Text("Msg_Performance_LastRuleApplication", "Last rule application: {0:HH:mm:ss}", appliedAt);
                 }
                 else
                 {
-                    this.SelectedProcessLastApplyText = "No recent automation event";
+                    this.SelectedProcessLastApplyText = UiText.Text("Msg_Performance_NoRecentAutomationEvent", "No recent automation event");
                 }
             }
             catch (Exception ex)
@@ -808,7 +808,7 @@ namespace ThreadPilot.ViewModels
 
         private void OnPowerPlanChanged(object? sender, PowerPlanChangedEventArgs e)
         {
-            var detail = $"Global plan changed to {e.NewPowerPlan?.Name ?? "Unknown"}";
+            var detail = UiText.Text("Msg_Performance_GlobalPlanChangedTo", "Global plan changed to {0}", e.NewPowerPlan?.Name ?? "Unknown");
             this.AddTimelineEvent("Power Plan", detail, "Info");
             this.CurrentGlobalPowerPlanText = e.NewPowerPlan?.Name ?? "Unknown";
         }
@@ -856,7 +856,7 @@ namespace ThreadPilot.ViewModels
             this.TimelineSampleCountText = $"{this.HistoricalData.Count} samples";
             if (this.TimelineEvents.Count == 0)
             {
-                this.LastTimelineEventText = "No events yet";
+                this.LastTimelineEventText = UiText.Text("Msg_Performance_NoEventsYet", "No events yet");
                 return;
             }
 
@@ -883,7 +883,7 @@ namespace ThreadPilot.ViewModels
             }
 
             return parts.Count == 0
-                ? "Rule exists but has no advanced affinity/priority settings."
+                ? UiText.Text("Msg_Performance_RuleExistsButHasNo", "Rule exists but has no advanced affinity/priority settings.")
                 : string.Join(" | ", parts);
         }
 

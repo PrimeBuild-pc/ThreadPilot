@@ -5,6 +5,7 @@ namespace ThreadPilot.Services
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
     using ThreadPilot.Platforms.Windows;
+    using ThreadPilot.Helpers;
 
     public enum AffinityApplyFailureReason
     {
@@ -77,7 +78,7 @@ namespace ThreadPilot.Services
                 VerifiedMask = verifiedMask,
                 FailureReason = AffinityApplyFailureReason.None,
                 ErrorCode = AffinityApplyErrorCodes.None,
-                UserMessage = "Affinity applied successfully.",
+                UserMessage = UiText.Text("Msg_AffinityApply_AffinityAppliedSuccessfully", "Affinity applied successfully."),
                 TechnicalMessage = $"Affinity 0x{requestedMask:X} applied and verified as 0x{verifiedMask:X}.",
                 EffectiveMode = CpuAssignmentMode.AffinityMask,
             };
@@ -172,16 +173,16 @@ namespace ThreadPilot.Services
 
     internal sealed class CpuSelectionAffinityApplier
     {
-        internal const string AccessDeniedUserMessage =
+        internal static string AccessDeniedUserMessage =>
             ProcessOperationUserMessages.AccessDenied;
 
-        internal const string AntiCheatUserMessage =
+        internal static string AntiCheatUserMessage =>
             ProcessOperationUserMessages.AntiCheatProtectedLikely;
 
-        internal const string LegacyFallbackBlockedUserMessage =
+        internal static string LegacyFallbackBlockedUserMessage =>
             ProcessOperationUserMessages.LegacyFallbackBlocked;
 
-        internal const string InvalidSelectionUserMessage =
+        internal static string InvalidSelectionUserMessage =>
             ProcessOperationUserMessages.InvalidTopology;
 
         private readonly Func<ProcessModel, IProcessCpuSetHandler> cpuSetHandlerFactory;
@@ -208,7 +209,7 @@ namespace ThreadPilot.Services
         {
             if (process == null || process.ProcessId <= 0)
             {
-                return ProcessExited("Process is no longer running.", process);
+                return ProcessExited(UiText.Text("Msg_AffinityApply_ProcessIsNoLongerRunning", "Process is no longer running."), process);
             }
 
             if (selection == null || (selection.CpuSetIds.Count == 0 && selection.LogicalProcessors.Count == 0))
@@ -259,7 +260,7 @@ namespace ThreadPilot.Services
             }
             catch (Exception ex) when (AffinityApplyExceptionClassifier.IsProcessExited(ex))
             {
-                return ProcessExited("Process exited before legacy affinity fallback could be applied.", process, legacyMask.Value);
+                return ProcessExited(UiText.Text("Msg_AffinityApply_ProcessExitedBeforeLegacyAffinity", "Process exited before legacy affinity fallback could be applied."), process, legacyMask.Value);
             }
             catch (Exception ex)
             {
@@ -271,7 +272,7 @@ namespace ThreadPilot.Services
 
                 return AffinityApplyResult.Failed(
                     AffinityApplyErrorCodes.NativeApplyFailed,
-                    "ThreadPilot could not apply this CPU selection.",
+                    UiText.Text("Msg_AffinityApply_ThreadpilotCouldNotApplyThis", "ThreadPilot could not apply this CPU selection."),
                     ex.Message,
                     requestedMask: legacyMask.Value,
                     verifiedMask: process.ProcessorAffinity);
@@ -344,7 +345,7 @@ namespace ThreadPilot.Services
             catch (Exception ex) when (AffinityApplyExceptionClassifier.IsProcessExited(ex))
             {
                 this.Audit(process, success: false);
-                return ProcessExited("Process exited before CPU Sets could be applied.", process);
+                return ProcessExited(UiText.Text("Msg_AffinityApply_ProcessExitedBeforeCpuSets", "Process exited before CPU Sets could be applied."), process);
             }
             catch (Exception ex)
             {
@@ -628,7 +629,7 @@ namespace ThreadPilot.Services
                         requestedMask,
                         observed,
                         AffinityApplyFailureReason.VerificationMismatch,
-                        $"Windows reported affinity 0x{observed:X} after requesting 0x{requestedMask:X}.") with
+                        UiText.Text("Msg_AffinityApply_WindowsReportedAffinityXAfter", "Windows reported affinity 0x{0:X} after requesting 0x{1:X}.", observed, requestedMask)) with
                     {
                         RequestedMode = CpuAssignmentMode.AffinityMask,
                         EffectiveMode = CpuAssignmentMode.AffinityMask,
@@ -667,7 +668,7 @@ namespace ThreadPilot.Services
                 ? new AffinityApplyResult
                 {
                     Success = true,
-                    UserMessage = "CPU assignment applied successfully.",
+                    UserMessage = UiText.Text("Msg_AffinityApply_CpuAssignmentAppliedSuccessfully", "CPU assignment applied successfully."),
                     TechnicalMessage = $"{mode} applied and verified for {result.AppliedThreadCount} thread(s).",
                     RequestedMode = mode,
                     EffectiveMode = mode,
@@ -677,7 +678,7 @@ namespace ThreadPilot.Services
                 }
                 : AffinityApplyResult.Failed(
                     result.IsAccessDenied ? AffinityApplyErrorCodes.AccessDenied : AffinityApplyErrorCodes.NativeApplyFailed,
-                    result.IsAccessDenied ? ProcessOperationUserMessages.AccessDenied : "ThreadPilot could not apply the CPU assignment to every live thread.",
+                    result.IsAccessDenied ? ProcessOperationUserMessages.AccessDenied : UiText.Text("Msg_AffinityApply_ThreadpilotCouldNotApplyThe", "ThreadPilot could not apply the CPU assignment to every live thread."),
                     result.Error,
                     isAccessDenied: result.IsAccessDenied,
                     failureReason: result.IsAccessDenied ? AffinityApplyFailureReason.AccessDenied : AffinityApplyFailureReason.ApplyFailed) with
@@ -709,7 +710,7 @@ namespace ThreadPilot.Services
             AffinityApplyResult.Failed(
                 AffinityApplyErrorCodes.ProcessRestartRequired,
                 ProcessOperationUserMessages.ProcessRestartRequired,
-                "An existing hard affinity conflicts with the selected soft CPU assignment.") with
+                UiText.Text("Msg_AffinityApply_AnExistingHardAffinityConflicts", "An existing hard affinity conflicts with the selected soft CPU assignment.")) with
             {
                 RequestedMode = mode,
                 EffectiveMode = mode,
@@ -719,7 +720,7 @@ namespace ThreadPilot.Services
             AffinityApplyResult.Failed(
                 AffinityApplyErrorCodes.InvalidSelection,
                 ProcessOperationUserMessages.InvalidTopology,
-                $"{mode} requires logical processor coordinates.",
+                UiText.Text("Msg_AffinityApply_RequiresLogicalProcessorCoordinates", "{0} requires logical processor coordinates.", mode),
                 isInvalidTopology: true,
                 failureReason: AffinityApplyFailureReason.InvalidMask) with
             {
@@ -747,7 +748,7 @@ namespace ThreadPilot.Services
                 return AffinityApplyResult.Failed(
                     AffinityApplyErrorCodes.InvalidTopology,
                     ProcessOperationUserMessages.InvalidTopology,
-                    $"Affinity mask 0x{requestedMask:X} is not valid for this CPU topology.",
+                    UiText.Text("Msg_AffinityApply_AffinityMaskXIsNot", "Affinity mask 0x{0:X} is not valid for this CPU topology.", requestedMask),
                     isInvalidTopology: true,
                     requestedMask: requestedMask,
                     verifiedMask: startingMask,
@@ -805,7 +806,7 @@ namespace ThreadPilot.Services
                     requestedMask,
                     process.ProcessorAffinity,
                     AffinityApplyFailureReason.ApplyFailed,
-                    "ThreadPilot could not apply this affinity change.");
+                    UiText.Text("Msg_AffinityApply_ThreadpilotCouldNotApplyThis2", "ThreadPilot could not apply this affinity change."));
             }
 
             if (!await this.TryRefreshProcessInfoAsync(process).ConfigureAwait(false))
@@ -824,7 +825,7 @@ namespace ThreadPilot.Services
                     requestedMask,
                     verifiedMask,
                     AffinityApplyFailureReason.VerificationMismatch,
-                    $"Windows reported affinity 0x{verifiedMask:X} after requesting 0x{requestedMask:X}.");
+                    UiText.Text("Msg_AffinityApply_WindowsReportedAffinityXAfter", "Windows reported affinity 0x{0:X} after requesting 0x{1:X}.", verifiedMask, requestedMask));
             }
 
             return AffinityApplyResult.Succeeded(requestedMask, verifiedMask);

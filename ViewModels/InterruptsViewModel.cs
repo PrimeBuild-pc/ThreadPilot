@@ -14,6 +14,7 @@ namespace ThreadPilot.ViewModels
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
     using ThreadPilot.Services;
+    using ThreadPilot.Helpers;
 
     public enum CpuSortOrder
     {
@@ -371,7 +372,7 @@ namespace ThreadPilot.ViewModels
                     changes.Count),
                 this.Localize("InterruptsView_LayoutTitle", "Suggested layout")))
             {
-                await this.ApplyChangesAsync(changes, "Apply again after driver reset");
+                await this.ApplyChangesAsync(changes, UiText.Text("Msg_Interrupts_ApplyAgainAfterDriverReset", "Apply again after driver reset"));
             }
         }
 

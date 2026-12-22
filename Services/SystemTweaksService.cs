@@ -91,7 +91,7 @@ namespace ThreadPilot.Services
 
         public async Task<bool> SetUsbSelectiveSuspendAsync(bool enabled)
         {
-            string? error = "Administrator privileges are required.";
+            string? error = UiText.Text("Msg_SystemTweaks_AdministratorPrivilegesAreRequired", "Administrator privileges are required.");
             if (!this.elevationService.IsRunningAsAdministrator() ||
                 !TryWriteAcPowerSetting(
                     UsbSettingsSubgroupGuid,
@@ -320,7 +320,7 @@ namespace ThreadPilot.Services
                 var restriction = policy?.GetValue("AllowGameDVR");
                 if (restriction is 0 || !WindowsSessionUser.IsCurrent())
                     return Task.FromResult(new TweakStatus { IsAvailable = true, StatusText = restriction is 0
-                        ? "Disabled by Windows policy" : "Unknown (different or unavailable session user)" });
+                        ? UiText.Text("Msg_SystemTweaks_DisabledByWindowsPolicy", "Disabled by Windows policy") : UiText.Text("Msg_SystemTweaks_UnknownDifferentOrUnavailableSession", "Unknown (different or unavailable session user)") });
 
                 using var settings = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\GameDVR");
                 using var store = Registry.CurrentUser.OpenSubKey(@"System\GameConfigStore");
@@ -339,7 +339,7 @@ namespace ThreadPilot.Services
 
         internal static string DescribeRecording(object? policy, object? capture, object? gameDvr, object? history)
         {
-            if (policy is 0) return "Disabled by Windows policy";
+            if (policy is 0) return UiText.Text("Msg_SystemTweaks_DisabledByWindowsPolicy", "Disabled by Windows policy");
             if (policy is not (null or 1)) return "Unknown Windows policy";
             if (capture is 0 || gameDvr is 0 || history is 0) return "Disabled";
             return capture is 1 && gameDvr is 1 && history is 1 ? "Enabled" : "Unknown (check Windows Captures)";

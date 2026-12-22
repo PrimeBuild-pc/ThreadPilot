@@ -111,17 +111,17 @@ namespace ThreadPilot.Models
 
             if (string.IsNullOrWhiteSpace(this.ExecutableName))
             {
-                errors.Add("Executable name is required");
+                errors.Add(UiText.Text("Msg_ProcessPowerPlanAssociation_ExecutableNameIsRequired", "Executable name is required"));
             }
 
             if (string.IsNullOrWhiteSpace(this.PowerPlanGuid))
             {
-                errors.Add("Power plan GUID is required");
+                errors.Add(UiText.Text("Msg_ProcessPowerPlanAssociation_PowerPlanGuidIsRequired", "Power plan GUID is required"));
             }
 
             if (string.IsNullOrWhiteSpace(this.PowerPlanName))
             {
-                errors.Add("Power plan name is required");
+                errors.Add(UiText.Text("Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired", "Power plan name is required"));
             }
 
             return errors.Count == 0 ? ValidationResult.Success() : ValidationResult.Failure(errors.ToArray());

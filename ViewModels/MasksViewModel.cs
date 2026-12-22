@@ -101,7 +101,7 @@ namespace ThreadPilot.ViewModels
                 var needingReview = this.coreMaskService.MasksNeedingTopologyReview;
                 this.TopologyReviewMessage = needingReview.Count == 0
                     ? string.Empty
-                    : $"This CPU has a different number of logical processors than when these custom masks were made, and ThreadPilot did not change them on its own - either an automation rule is using them, or they would be left selecting no CPU that still exists: {string.Join(", ", needingReview)}. Open each one, check the cores, and save it again.";
+                    : UiText.Text("Msg_Masks_ThisCpuHasADifferent", "This CPU has a different number of logical processors than when these custom masks were made, and ThreadPilot did not change them on its own - either an automation rule is using them, or they would be left selecting no CPU that still exists: {0}. Open each one, check the cores, and save it again.", string.Join(", ", needingReview));
 
                 this.logger.LogInformation("MasksViewModel initialized with {Count} masks", this.CoreMasks.Count);
             }

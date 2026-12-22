@@ -7,6 +7,7 @@ namespace ThreadPilot.Models
     using CommunityToolkit.Mvvm.ComponentModel;
     using ThreadPilot.Models.Core;
     using ThreadPilot.Services;
+    using ThreadPilot.Helpers;
 
     public partial class ApplicationSettingsModel : ObservableObject
     {
@@ -312,22 +313,22 @@ namespace ThreadPilot.Models
 
             if (this.NotificationDisplayDurationMs < 1000 || this.NotificationDisplayDurationMs > 30000)
             {
-                errors.Add("Notification display duration must be between 1 and 30 seconds");
+                errors.Add(UiText.Text("Msg_ApplicationSettingsModel_NotificationDisplayDurationMustBe", "Notification display duration must be between 1 and 30 seconds"));
             }
 
             if (this.PollingIntervalMs < 1000 || this.PollingIntervalMs > 60000)
             {
-                errors.Add("Process polling interval must be between 1 and 60 seconds");
+                errors.Add(UiText.Text("Msg_ApplicationSettingsModel_ProcessPollingIntervalMustBe", "Process polling interval must be between 1 and 60 seconds"));
             }
 
             if (this.FallbackPollingIntervalMs < 1000 || this.FallbackPollingIntervalMs > 60000)
             {
-                errors.Add("Fallback polling interval must be between 1 and 60 seconds");
+                errors.Add(UiText.Text("Msg_ApplicationSettingsModel_FallbackPollingIntervalMustBe", "Fallback polling interval must be between 1 and 60 seconds"));
             }
 
             if (!Enum.IsDefined(this.DefaultCpuAssignmentMode))
             {
-                errors.Add("Default CPU assignment mode is invalid");
+                errors.Add(UiText.Text("Msg_ApplicationSettingsModel_DefaultCpuAssignmentModeIs", "Default CPU assignment mode is invalid"));
             }
 
             return errors.Count == 0 ? ValidationResult.Success() : ValidationResult.Failure(errors.ToArray());

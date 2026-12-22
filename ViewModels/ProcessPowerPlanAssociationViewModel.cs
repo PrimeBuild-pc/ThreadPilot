@@ -75,7 +75,7 @@ namespace ThreadPilot.ViewModels
 
         // Properties for the selected executable (read-only display)
         [ObservableProperty]
-        private string selectedExecutableDisplayName = "No executable selected";
+        private string selectedExecutableDisplayName = UiText.Text("Msg_ProcessPowerPlanAssociation_NoExecutableSelected", "No executable selected");
 
         [ObservableProperty]
         private string selectedExecutableFullPath = string.Empty;
@@ -667,7 +667,7 @@ namespace ThreadPilot.ViewModels
                 }
                 else
                 {
-                    this.ShowConfigurationError("Failed to add rule - it may already exist");
+                    this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_FailedToAddRuleIt", "Failed to add rule - it may already exist"));
                 }
             }
             catch (Exception ex)
@@ -706,7 +706,7 @@ namespace ThreadPilot.ViewModels
                 }
                 else
                 {
-                    this.ShowConfigurationError("Failed to update rule");
+                    this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_FailedToUpdateRule", "Failed to update rule"));
                 }
             }
             catch (Exception ex)
@@ -732,7 +732,7 @@ namespace ThreadPilot.ViewModels
             if (!await this.associationService.UpdateAssociationAsync(updated))
             {
                 await this.RefreshAssociationsAsync();
-                this.ShowConfigurationError("Failed to update rule");
+                this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_FailedToUpdateRule", "Failed to update rule"));
                 return;
             }
 
@@ -773,7 +773,7 @@ namespace ThreadPilot.ViewModels
                 }
                 else
                 {
-                    this.ShowConfigurationError("Failed to remove rule");
+                    this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_FailedToRemoveRule", "Failed to remove rule"));
                 }
             }
             catch (Exception ex)
@@ -802,7 +802,7 @@ namespace ThreadPilot.ViewModels
                 }
                 else
                 {
-                    this.ShowConfigurationError("Failed to set default power plan");
+                    this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_FailedToSetDefaultPower", "Failed to set default power plan"));
                 }
             }
             catch (Exception ex)
@@ -861,7 +861,7 @@ namespace ThreadPilot.ViewModels
                 }
                 else
                 {
-                    this.ShowConfigurationError("Failed to save configuration");
+                    this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_FailedToSaveConfiguration", "Failed to save configuration"));
                 }
             }
             catch (Exception ex)
@@ -933,7 +933,7 @@ namespace ThreadPilot.ViewModels
         {
             this.NewExecutableName = string.Empty;
             this.NewExecutablePath = string.Empty;
-            this.SelectedExecutableDisplayName = "No executable selected";
+            this.SelectedExecutableDisplayName = UiText.Text("Msg_ProcessPowerPlanAssociation_NoExecutableSelected", "No executable selected");
             this.SelectedExecutableFullPath = string.Empty;
             this.HasSelectedExecutable = false;
             this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_ExecutableSelectionCleared", "Executable selection cleared"));
@@ -979,7 +979,7 @@ namespace ThreadPilot.ViewModels
         {
             if (string.IsNullOrWhiteSpace(fullPath))
             {
-                this.SelectedExecutableDisplayName = "No executable selected";
+                this.SelectedExecutableDisplayName = UiText.Text("Msg_ProcessPowerPlanAssociation_NoExecutableSelected", "No executable selected");
                 this.SelectedExecutableFullPath = string.Empty;
                 this.HasSelectedExecutable = false;
             }

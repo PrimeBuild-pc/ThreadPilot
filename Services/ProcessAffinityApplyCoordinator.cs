@@ -5,6 +5,7 @@ namespace ThreadPilot.Services
 {
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
+    using ThreadPilot.Helpers;
 
     public interface IProcessAffinityApplyCoordinator
     {
@@ -95,7 +96,7 @@ namespace ThreadPilot.Services
                 return AffinityApplyResult.Failed(
                     AffinityApplyErrorCodes.InvalidSelection,
                     ProcessOperationUserMessages.InvalidTopology,
-                    "Manual CPU selection is empty.",
+                    UiText.Text("Msg_ProcessAffinityApplyCoordinator_ManualCpuSelectionIsEmpty", "Manual CPU selection is empty."),
                     isInvalidTopology: true,
                     failureReason: AffinityApplyFailureReason.InvalidMask);
             }
@@ -183,7 +184,7 @@ namespace ThreadPilot.Services
                 failure = AffinityApplyResult.Failed(
                     AffinityApplyErrorCodes.LegacyFallbackUnsafe,
                     ProcessOperationUserMessages.LegacyFallbackBlocked,
-                    "Manual CPU selection exceeds the legacy single-group 64-bit affinity mask.",
+                    UiText.Text("Msg_ProcessAffinityApplyCoordinator_ManualCpuSelectionExceedsThe", "Manual CPU selection exceeds the legacy single-group 64-bit affinity mask."),
                     isLegacyFallbackBlocked: true,
                     failureReason: AffinityApplyFailureReason.InvalidMask);
                 return false;
@@ -202,7 +203,7 @@ namespace ThreadPilot.Services
                 failure = AffinityApplyResult.Failed(
                     AffinityApplyErrorCodes.InvalidSelection,
                     ProcessOperationUserMessages.InvalidTopology,
-                    "Manual CPU selection does not contain any enabled CPUs.",
+                    UiText.Text("Msg_ProcessAffinityApplyCoordinator_ManualCpuSelectionDoesNot", "Manual CPU selection does not contain any enabled CPUs."),
                     isInvalidTopology: true,
                     failureReason: AffinityApplyFailureReason.InvalidMask);
                 return false;

@@ -157,8 +157,8 @@ namespace ThreadPilot.Services
         public string GetElevationStatus()
         {
             return this.IsRunningAsAdministrator()
-                ? "Running with Administrator privileges"
-                : "Running with limited privileges";
+                ? UiText.Text("Msg_Elevation_RunningWithAdministratorPrivileges", "Running with Administrator privileges")
+                : UiText.Text("Msg_Elevation_RunningWithLimitedPrivileges", "Running with limited privileges");
         }
 
         [LoggerMessage(EventId = 4100, Level = LogLevel.Debug, Message = "Administrator privilege check: {IsAdmin}")]

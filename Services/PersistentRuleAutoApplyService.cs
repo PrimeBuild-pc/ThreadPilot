@@ -8,6 +8,7 @@ namespace ThreadPilot.Services
     using System.IO;
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
+    using ThreadPilot.Helpers;
 
     public interface IPersistentRuleAutoApplyService
     {
@@ -463,7 +464,7 @@ namespace ThreadPilot.Services
                         RuleId = rule.Id,
                         ProcessId = process.ProcessId,
                         ProcessName = process.Name,
-                        UserMessage = "ThreadPilot could not apply the saved rule.",
+                        UserMessage = UiText.Text("Msg_PersistentRuleAutoApply_ThreadpilotCouldNotApplyThe", "ThreadPilot could not apply the saved rule."),
                         TechnicalMessage = ex.Message,
                     })
                     .ToList();
@@ -649,22 +650,22 @@ namespace ThreadPilot.Services
         {
             if (result.PriorityVerified)
             {
-                return $"Saved rule priority verified immediately for {result.ProcessName} as {result.ObservedPriority}.";
+                return UiText.Text("Msg_PersistentRuleAutoApply_SavedRulePriorityVerifiedImmediately", "Saved rule priority verified immediately for {0} as {1}.", result.ProcessName, result.ObservedPriority);
             }
 
             if (result.RequestedPriority.HasValue && result.ObservedPriority.HasValue)
             {
-                return $"Saved rule priority requested for {result.ProcessName}, but observed {result.ObservedPriority} instead of {result.RequestedPriority}.";
+                return UiText.Text("Msg_PersistentRuleAutoApply_SavedRulePriorityRequestedFor", "Saved rule priority requested for {0}, but observed {1} instead of {2}.", result.ProcessName, result.ObservedPriority, result.RequestedPriority);
             }
 
             if (result.RequestedPriority.HasValue && result.PriorityVerificationUnavailable)
             {
-                return $"Saved rule priority requested for {result.ProcessName}, but verification was unavailable: {result.UserMessage}";
+                return UiText.Text("Msg_PersistentRuleAutoApply_SavedRulePriorityRequestedFor2", "Saved rule priority requested for {0}, but verification was unavailable: {1}", result.ProcessName, result.UserMessage);
             }
 
             return result.Success
-                ? $"Auto-applied saved rule for {result.ProcessName}."
-                : $"Failed to auto-apply saved rule for {result.ProcessName}: {result.UserMessage}";
+                ? UiText.Text("Msg_PersistentRuleAutoApply_AutoAppliedSavedRuleFor", "Auto-applied saved rule for {0}.", result.ProcessName)
+                : UiText.Text("Msg_PersistentRuleAutoApply_FailedToAutoApplySaved", "Failed to auto-apply saved rule for {0}: {1}", result.ProcessName, result.UserMessage);
         }
 
         private bool IsEnabled() =>

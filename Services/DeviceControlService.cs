@@ -14,6 +14,7 @@ namespace ThreadPilot.Services
     using Microsoft.Win32;
     using ThreadPilot.Models;
     using ThreadPilot.Services.Abstractions;
+    using ThreadPilot.Helpers;
 
     /// <summary>Current Configuration Manager problem code of a device, behind a seam so the service is tested without touching devices.</summary>
     internal interface IDeviceStateReader
@@ -168,7 +169,7 @@ namespace ThreadPilot.Services
                         : Refused(device, DeviceControlAction.Restart, guard);
                     if (!result.Success)
                     {
-                        var done = restarted.Count == 0 ? "No device was restarted." : $"Restarted: {string.Join(", ", restarted)}.";
+                        var done = restarted.Count == 0 ? UiText.Text("Msg_DeviceControl_NoDeviceWasRestarted", "No device was restarted.") : UiText.Text("Msg_DeviceControl_Restarted", "Restarted: {0}.", string.Join(", ", restarted));
                         return new DeviceControlResult(false, restartRequired, $"{done} Stopped at {device.Name}: {result.Error}");
                     }
 
@@ -251,7 +252,7 @@ namespace ThreadPilot.Services
             var result = Task.Run(service.EnableAllDisabledByThreadPilotAsync).GetAwaiter().GetResult();
             if (!result.Success)
             {
-                failures.Add($"Devices disabled by ThreadPilot: {result.Error}");
+                failures.Add(UiText.Text("Msg_DeviceControl_DevicesDisabledByThreadpilot", "Devices disabled by ThreadPilot: {0}", result.Error));
             }
         }
 
@@ -270,15 +271,15 @@ namespace ThreadPilot.Services
         }
 
         private static DeviceControlResult NotAdministrator() =>
-            new(false, false, "ThreadPilot must run as administrator to enable, disable or restart devices.");
+            new(false, false, UiText.Text("Msg_DeviceControl_ThreadpilotMustRunAsAdministrator", "ThreadPilot must run as administrator to enable, disable or restart devices."));
 
         private static DeviceControlResult Refused(InterruptDevice device, DeviceControlAction action, DeviceControlGuard guard) =>
             new(false, false, guard switch
             {
-                DeviceControlGuard.StorageController => $"{device.Name} is a storage controller: the system disk may depend on it.",
-                DeviceControlGuard.SystemDevice => $"{device.Name} is a system device (bridge, root port or bus controller).",
-                _ when action == DeviceControlAction.Restart => $"{device.Name} can be restarted only while it is enabled and working.",
-                _ => $"{device.Name} is already {(action == DeviceControlAction.Enable ? "enabled" : "disabled")}.",
+                DeviceControlGuard.StorageController => UiText.Text("Msg_DeviceControl_IsAStorageControllerThe", "{0} is a storage controller: the system disk may depend on it.", device.Name),
+                DeviceControlGuard.SystemDevice => UiText.Text("Msg_DeviceControl_IsASystemDeviceBridge", "{0} is a system device (bridge, root port or bus controller).", device.Name),
+                _ when action == DeviceControlAction.Restart => UiText.Text("Msg_DeviceControl_CanBeRestartedOnlyWhile", "{0} can be restarted only while it is enabled and working.", device.Name),
+                _ => UiText.Text("Msg_DeviceControl_IsAlready", "{0} is already {1}.", device.Name, (action == DeviceControlAction.Enable ? "enabled" : "disabled")),
             });
 
         private async Task<DeviceControlResult> RunAsync(string action, string instanceId, string deviceName)

@@ -73,7 +73,7 @@ namespace ThreadPilot.Helpers
                 }
                 else if (isProbablyPhysicalCoresOnly && selectedIndices[0] == 0)
                 {
-                    label = $"Physical cores ({indicesStr}) - {selectedCount} cores";
+                    label = UiText.Text("Msg_Converters_PhysicalCoresCores", "Physical cores ({0}) - {1} cores", indicesStr, selectedCount);
                 }
                 else
                 {

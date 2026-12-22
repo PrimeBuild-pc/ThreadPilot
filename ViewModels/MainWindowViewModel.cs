@@ -37,7 +37,7 @@ namespace ThreadPilot
         private string initializationStage = "Starting ThreadPilot...";
 
         [ObservableProperty]
-        private string initializationDetails = "Preparing startup sequence.";
+        private string initializationDetails = UiText.Text("Msg_MainWindow_PreparingStartupSequence", "Preparing startup sequence.");
 
         [ObservableProperty]
         private bool isDarkTheme = false;
@@ -78,7 +78,7 @@ namespace ThreadPilot
                 this.UpdateElevationStatus();
 
                 await this.LogUserActionAsync("MainWindow", "Initialized main window", "Application startup");
-            }, "Initializing main window...");
+            }, UiText.Text("Msg_MainWindow_InitializingMainWindow", "Initializing main window..."));
         }
 
         [RelayCommand]
@@ -102,7 +102,7 @@ namespace ThreadPilot
                     await this.processMonitorManagerService.SetAutomationMonitoringEnabledAsync(true);
                     await this.LogUserActionAsync("ProcessMonitoring", "Started automation monitoring", "User action");
                 }
-            }, this.IsProcessMonitoringActive ? "Stopping automation monitoring..." : "Starting automation monitoring...");
+            }, this.IsProcessMonitoringActive ? UiText.Text("Msg_MainWindow_StoppingAutomationMonitoring", "Stopping automation monitoring...") : UiText.Text("Msg_MainWindow_StartingAutomationMonitoring", "Starting automation monitoring..."));
         }
 
         [RelayCommand]

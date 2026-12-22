@@ -576,29 +576,29 @@ namespace ThreadPilot.ViewModels
             var currentMask = this.SelectedProcess?.ProcessorAffinity;
             this.CurrentAffinityText = this.currentSoftCpuAssignmentText ?? (currentMask.HasValue
                 ? (this.currentAffinityNote == null ? $"Current OS affinity: 0x{currentMask.Value:X}" : $"Current OS affinity: 0x{currentMask.Value:X} ({this.currentAffinityNote})")
-                : "Current OS affinity: no process selected");
+                : Helpers.UiText.Text("Msg_Process_CurrentOsAffinityNoProcess", "Current OS affinity: no process selected"));
 
             if (this.SelectedProcess == null)
             {
-                this.PendingAffinityText = "Pending core mask: none";
-                this.AffinityEditStateText = "Select a process to view its current Windows affinity.";
+                this.PendingAffinityText = Helpers.UiText.Text("Msg_Process_PendingCoreMaskNone", "Pending core mask: none");
+                this.AffinityEditStateText = Helpers.UiText.Text("Msg_Process_SelectAProcessToView", "Select a process to view its current Windows affinity.");
                 return;
             }
 
             if (!this.HasPendingAffinityEdits)
             {
-                this.PendingAffinityText = "Pending core mask: none";
+                this.PendingAffinityText = Helpers.UiText.Text("Msg_Process_PendingCoreMaskNone", "Pending core mask: none");
                 this.AffinityEditStateText = this.currentSoftCpuAssignmentText == null
-                    ? "Current OS affinity is displayed. Select a core mask to stage a change."
-                    : "Current soft CPU assignment is displayed. Select a core mask to stage a change.";
+                    ? Helpers.UiText.Text("Msg_Process_CurrentOsAffinityIsDisplayed", "Current OS affinity is displayed. Select a core mask to stage a change.")
+                    : Helpers.UiText.Text("Msg_Process_CurrentSoftCpuAssignmentIs", "Current soft CPU assignment is displayed. Select a core mask to stage a change.");
                 return;
             }
 
             var pendingMask = this.CalculateAffinityMask();
             this.PendingAffinityText = pendingMask > 0
-                ? $"Pending core mask: 0x{pendingMask:X}"
-                : "Pending core mask: no cores selected";
-            this.AffinityEditStateText = "CPU selection staged. Use Apply CPU Assignment to apply it.";
+                ? Helpers.UiText.Text("Msg_Process_PendingCoreMaskX", "Pending core mask: 0x{0:X}", pendingMask)
+                : Helpers.UiText.Text("Msg_Process_PendingCoreMaskNoCores", "Pending core mask: no cores selected");
+            this.AffinityEditStateText = Helpers.UiText.Text("Msg_Process_CpuSelectionStagedUseApply", "CPU selection staged. Use Apply CPU Assignment to apply it.");
         }
 
         [RelayCommand]
@@ -845,7 +845,7 @@ namespace ThreadPilot.ViewModels
 
             if (this.processRuleCreationService == null)
             {
-                this.SetContextError("Persistent rules are unavailable.");
+                this.SetContextError(Helpers.UiText.Text("Msg_Process_PersistentRulesAreUnavailable", "Persistent rules are unavailable."));
                 await this.UpdateSelectedProcessSummaryAsync(targetProcess);
                 return;
             }
@@ -890,7 +890,7 @@ namespace ThreadPilot.ViewModels
 
             if (this.processRuleCreationService == null)
             {
-                this.SetContextError("Persistent rules are unavailable.");
+                this.SetContextError(Helpers.UiText.Text("Msg_Process_PersistentRulesAreUnavailable", "Persistent rules are unavailable."));
                 await this.UpdateSelectedProcessSummaryAsync(process);
                 return;
             }
@@ -968,7 +968,7 @@ namespace ThreadPilot.ViewModels
 
             if (this.processRuleCreationService == null)
             {
-                this.SetContextError("Persistent rules are unavailable.");
+                this.SetContextError(Helpers.UiText.Text("Msg_Process_PersistentRulesAreUnavailable", "Persistent rules are unavailable."));
                 return;
             }
 
@@ -1090,7 +1090,7 @@ namespace ThreadPilot.ViewModels
 
                 await InvokeOnUiAsync(() =>
                 {
-                    this.SetCriticalStatus($"Error applying CPU assignment: {friendly}");
+                    this.SetCriticalStatus(Helpers.UiText.Text("Msg_Process_ErrorApplyingCpuAssignment", "Error applying CPU assignment: {0}", friendly));
                 });
 
                 // Try to refresh process info even if setting failed, to show current state
@@ -1538,7 +1538,7 @@ namespace ThreadPilot.ViewModels
             catch (Exception ex)
             {
                 var message = ex.Message;
-                if (message.Contains("Realtime priority is blocked", StringComparison.OrdinalIgnoreCase))
+                if (message.Contains(Helpers.UiText.Text("Msg_Process_RealtimePriorityIsBlocked", "Realtime priority is blocked"), StringComparison.OrdinalIgnoreCase))
                 {
                     message = ProcessOperationUserMessages.RealtimePriorityBlocked;
                     _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_PriorityBlocked", "Priority blocked"), message, NotificationType.Warning);
@@ -1556,7 +1556,7 @@ namespace ThreadPilot.ViewModels
 
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.SetCriticalStatus($"Error setting priority: {message}");
+                    this.SetCriticalStatus(Helpers.UiText.Text("Msg_Process_ErrorSettingPriority", "Error setting priority: {0}", message));
                 });
                 await this.LogUserActionAsync(
                     message == ProcessOperationUserMessages.RealtimePriorityBlocked ? "ProcessPriorityBlocked" : "ProcessPriorityChangeFailed",
@@ -1727,7 +1727,7 @@ namespace ThreadPilot.ViewModels
             var path = process.ExecutablePath;
             if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
             {
-                var message = $"Executable path is unavailable for {process.Name}.";
+                var message = Helpers.UiText.Text("Msg_Process_ExecutablePathIsUnavailableFor", "Executable path is unavailable for {0}.", process.Name);
                 this.SetContextError(message);
                 await this.LogUserActionAsync(
                     "ProcessExecutableOpenFailed",
@@ -1749,7 +1749,7 @@ namespace ThreadPilot.ViewModels
             }
             catch (Exception ex)
             {
-                var message = $"Could not open executable location: {ex.Message}";
+                var message = Helpers.UiText.Text("Msg_Process_CouldNotOpenExecutableLocation", "Could not open executable location: {0}", ex.Message);
                 this.SetContextError(message);
                 await this.LogUserActionAsync(
                     "ProcessExecutableOpenFailed",
@@ -1795,7 +1795,7 @@ namespace ThreadPilot.ViewModels
             }
             catch (Exception ex)
             {
-                var message = $"Could not copy process info: {ex.Message}";
+                var message = Helpers.UiText.Text("Msg_Process_CouldNotCopyProcessInfo", "Could not copy process info: {0}", ex.Message);
                 this.SetContextError(message);
                 await this.LogUserActionAsync(
                     "ProcessInfoCopyFailed",
@@ -1870,7 +1870,7 @@ namespace ThreadPilot.ViewModels
 
             if (this.memoryPriorityService == null)
             {
-                this.SetContextError("Memory priority is unavailable on this system.");
+                this.SetContextError(Helpers.UiText.Text("Msg_Process_MemoryPriorityIsUnavailableOn", "Memory priority is unavailable on this system."));
                 await this.UpdateSelectedProcessSummaryAsync(process);
                 return;
             }
@@ -2047,7 +2047,7 @@ namespace ThreadPilot.ViewModels
                     }
                     else
                     {
-                        this.SetCriticalStatus($"Profile {this.ProfileName} could not be fully applied.");
+                        this.SetCriticalStatus(Helpers.UiText.Text("Msg_Process_ProfileCouldNotBeFully", "Profile {0} could not be fully applied.", this.ProfileName));
                     }
                 });
             }
@@ -2055,7 +2055,7 @@ namespace ThreadPilot.ViewModels
             {
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.SetCriticalStatus($"Error loading profile: {ex.Message}");
+                    this.SetCriticalStatus(Helpers.UiText.Text("Msg_Process_ErrorLoadingProfile", "Error loading profile: {0}", ex.Message));
                 });
             }
         }
@@ -2086,7 +2086,7 @@ namespace ThreadPilot.ViewModels
                 }
                 catch (Exception ex)
                 {
-                    System.Diagnostics.Debug.WriteLine($"Timer refresh error: {ex.Message}");
+                    System.Diagnostics.Debug.WriteLine(Helpers.UiText.Text("Msg_Process_TimerRefreshError", "Timer refresh error: {0}", ex.Message));
                 }
             };
             // Don't start automatically - only start when needed

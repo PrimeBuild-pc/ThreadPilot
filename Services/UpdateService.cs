@@ -7,6 +7,7 @@ namespace ThreadPilot.Services
     using System.Threading;
     using System.Threading.Tasks;
     using Microsoft.Extensions.Logging;
+    using ThreadPilot.Helpers;
 
     public sealed class UpdateService : IUpdateService
     {
@@ -57,7 +58,7 @@ namespace ThreadPilot.Services
             if (StoreDistribution.IsStoreBuild)
             {
                 return new UpdateCheckResult(UpdateCheckStatus.Skipped, currentVersion, null,
-                    "Updates for this installation are managed by Microsoft Store.");
+                    UiText.Text("Msg_Update_UpdatesForThisInstallationAre", "Updates for this installation are managed by Microsoft Store."));
             }
 
             var settings = this.settingsService.Settings;
@@ -66,7 +67,7 @@ namespace ThreadPilot.Services
             {
                 if (!settings.EnableAutomaticUpdateChecks)
                 {
-                    return new UpdateCheckResult(UpdateCheckStatus.Skipped, currentVersion, null, "Automatic update checks are disabled.");
+                    return new UpdateCheckResult(UpdateCheckStatus.Skipped, currentVersion, null, UiText.Text("Msg_Update_AutomaticUpdateChecksAreDisabled", "Automatic update checks are disabled."));
                 }
             }
 
@@ -83,7 +84,7 @@ namespace ThreadPilot.Services
 
                 if (release == null)
                 {
-                    return new UpdateCheckResult(UpdateCheckStatus.Failed, currentVersion, null, "Unable to determine the latest ThreadPilot release.");
+                    return new UpdateCheckResult(UpdateCheckStatus.Failed, currentVersion, null, UiText.Text("Msg_Update_UnableToDetermineTheLatest", "Unable to determine the latest ThreadPilot release."));
                 }
 
                 this.AvailableRelease = release.Version > currentVersion ? release : null;
@@ -95,10 +96,10 @@ namespace ThreadPilot.Services
                         "ThreadPilot update available: current {CurrentVersion}, latest {LatestVersion}",
                         currentVersion,
                         release.Version);
-                    return new UpdateCheckResult(UpdateCheckStatus.UpdateAvailable, currentVersion, release, "A newer ThreadPilot version is available.");
+                    return new UpdateCheckResult(UpdateCheckStatus.UpdateAvailable, currentVersion, release, UiText.Text("Msg_Update_ANewerThreadpilotVersionIs", "A newer ThreadPilot version is available."));
                 }
 
-                return new UpdateCheckResult(UpdateCheckStatus.UpToDate, currentVersion, release, "ThreadPilot is up to date.");
+                return new UpdateCheckResult(UpdateCheckStatus.UpToDate, currentVersion, release, UiText.Text("Msg_Update_ThreadpilotIsUpToDate", "ThreadPilot is up to date."));
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
@@ -116,19 +117,19 @@ namespace ThreadPilot.Services
             if (StoreDistribution.IsStoreBuild)
             {
                 return new UpdateInstallResult(UpdateInstallStatus.Failed,
-                    "Updates for this installation are managed by Microsoft Store.");
+                    UiText.Text("Msg_Update_UpdatesForThisInstallationAre", "Updates for this installation are managed by Microsoft Store."));
             }
 
             if (release.Version <= this.versionProvider.CurrentVersion)
             {
                 return new UpdateInstallResult(
                     UpdateInstallStatus.Failed,
-                    "Refusing to install an update that is not newer than the installed version.");
+                    UiText.Text("Msg_Update_RefusingToInstallAnUpdate", "Refusing to install an update that is not newer than the installed version."));
             }
 
             if (!await this.installGate.WaitAsync(0, cancellationToken).ConfigureAwait(false))
             {
-                return new UpdateInstallResult(UpdateInstallStatus.Failed, "Another update is already in progress.");
+                return new UpdateInstallResult(UpdateInstallStatus.Failed, UiText.Text("Msg_Update_AnotherUpdateIsAlreadyIn", "Another update is already in progress."));
             }
 
             UpdateDownloadResult? download = null;
@@ -137,7 +138,7 @@ namespace ThreadPilot.Services
                 download = await this.downloadService.DownloadInstallerAsync(release, cancellationToken).ConfigureAwait(false);
                 await this.installerService.LaunchInstallerElevatedAsync(download.InstallerPath, cancellationToken).ConfigureAwait(false);
                 this.shutdownService.RequestShutdownForUpdate();
-                return new UpdateInstallResult(UpdateInstallStatus.Started, "Update installer started.");
+                return new UpdateInstallResult(UpdateInstallStatus.Started, UiText.Text("Msg_Update_UpdateInstallerStarted", "Update installer started."));
             }
             catch (OperationCanceledException)
             {

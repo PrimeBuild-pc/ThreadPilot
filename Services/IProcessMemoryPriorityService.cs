@@ -4,6 +4,7 @@
 namespace ThreadPilot.Services
 {
     using ThreadPilot.Models;
+    using ThreadPilot.Helpers;
 
     public interface IProcessMemoryPriorityService
     {
@@ -17,7 +18,7 @@ namespace ThreadPilot.Services
         Task<ProcessOperationResult> SetIoPriorityAsync(ProcessModel process, ProcessIoPriority priority) =>
             Task.FromResult(ProcessOperationResult.Failed(
                 "Unsupported",
-                "I/O priority is unavailable on this system.",
+                UiText.Text("Msg_IProcessMemoryPriority_IOPriorityIsUnavailable", "I/O priority is unavailable on this system."),
                 "The configured priority service does not support I/O priority."));
 
         Task<ProcessEfficiencyMode?> GetEfficiencyModeAsync(ProcessModel process) =>
@@ -26,7 +27,7 @@ namespace ThreadPilot.Services
         Task<ProcessOperationResult> SetEfficiencyModeAsync(ProcessModel process, ProcessEfficiencyMode mode) =>
             Task.FromResult(ProcessOperationResult.Failed(
                 "Unsupported",
-                "Efficiency mode is unavailable on this system.",
+                UiText.Text("Msg_IProcessMemoryPriority_EfficiencyModeIsUnavailableOn", "Efficiency mode is unavailable on this system."),
                 "The configured priority service does not support efficiency mode."));
     }
 }
