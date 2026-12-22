@@ -819,7 +819,6 @@
     <sys:String x:Key="ProcessView_RowMemory">Memory</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Efficiency</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">Select a process to see and change its priority, cores and rule.</sys:String>
     <sys:String x:Key="Rules_NotSet">Not set</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">Rule changed from the command line: saving will overwrite it.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Game Boost lists modified from the command line: saving will overwrite them.</sys:String>

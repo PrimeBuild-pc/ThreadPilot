@@ -345,7 +345,7 @@ namespace ThreadPilot.Core.Tests
             // infinite width on every list refresh and doubled the CPU with the window open.
             var codeBehind = File.ReadAllText(ProcessViewPath + ".cs");
             Assert.DoesNotContain("GridLength.Auto", codeBehind, StringComparison.Ordinal);
-            Assert.Contains("Math.Min(columns + chrome, this.workspaceWidth - DetailMinWidth)", codeBehind, StringComparison.Ordinal);
+            Assert.Contains("Math.Min(columns + chrome, this.workspaceSize.Width - DetailMinWidth)", codeBehind, StringComparison.Ordinal);
             Assert.Contains("private const double DetailMinWidth = 400;", codeBehind, StringComparison.Ordinal);
         }
 

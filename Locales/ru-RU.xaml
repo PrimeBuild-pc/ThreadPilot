@@ -819,7 +819,6 @@
     <sys:String x:Key="ProcessView_RowMemory">Память</sys:String>
     <sys:String x:Key="ProcessView_RowIo">Ввод-вывод</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Эффективность</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">Выберите процесс, чтобы увидеть и изменить приоритет, ядра и правило.</sys:String>
     <sys:String x:Key="Rules_NotSet">Не задано</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">Правило изменено из командной строки: сохранение перезапишет его.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Списки Game Boost изменены из командной строки: сохранение перезапишет их.</sys:String>

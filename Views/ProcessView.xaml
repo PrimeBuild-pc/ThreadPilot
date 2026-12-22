@@ -264,6 +264,7 @@
                 <Grid Grid.Row="1">
                     <DataGrid x:Name="ProcessList" ItemsSource="{Binding FilteredProcesses}"
                               SelectedItem="{Binding SelectedProcess}"
+                              SelectionChanged="ProcessList_SelectionChanged"
                               AutoGenerateColumns="False"
                               IsReadOnly="True"
                               SelectionMode="Single"
@@ -477,17 +478,6 @@
                 <ScrollViewer x:Name="ProcessDetails" Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="380"
                               SizeChanged="ProcessDetails_SizeChanged">
                 <Grid>
-                    <!-- Nothing selected: in the wide layout the hint sits in the middle of the free panel. -->
-                    <Border x:Name="SelectProcessHint" Style="{StaticResource ProcessDetailCardStyle}" VerticalAlignment="Top"
-                            Visibility="{Binding SelectedProcessSummary.HasSelection, Converter={StaticResource InverseBoolToVisibilityConverter}}">
-                        <StackPanel Orientation="Horizontal">
-                            <ui:SymbolIcon Symbol="AppsListDetail24" FontSize="24" Margin="0,0,12,0" VerticalAlignment="Center"
-                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
-                            <TextBlock Text="{DynamicResource ProcessView_SelectProcessHint}" TextWrapping="Wrap" VerticalAlignment="Center"
-                                       Foreground="{DynamicResource TextSecondaryBrush}"/>
-                        </StackPanel>
-                    </Border>
-
                     <Grid Visibility="{Binding SelectedProcessSummary.HasSelection, Converter={StaticResource BoolToVisibilityConverter}}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>

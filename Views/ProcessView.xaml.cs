@@ -46,26 +46,13 @@ namespace ThreadPilot.Views
 
         private const double DetailMinWidth = 400;
 
-        private bool wideLayout;
-        private double workspaceWidth;
+        private bool splitLayout;
+        private System.Windows.Size workspaceSize;
 
         private void ProcessWorkspace_SizeChanged(object sender, System.Windows.SizeChangedEventArgs e)
         {
-            var wide = e.NewSize.Width >= 960;
-            this.wideLayout = wide;
-            this.workspaceWidth = e.NewSize.Width;
-
-            // Wide: the table is only as wide as its visible columns and the details panel takes the rest.
-            // Narrow: the table fills the width (Priority stretches) and the details go below it.
-            this.SizeTable();
-            this.DetailColumn.Width = wide ? new System.Windows.GridLength(1, System.Windows.GridUnitType.Star) : new System.Windows.GridLength(0);
-            this.PriorityColumn.Width = wide ? new DataGridLength(120) : new DataGridLength(1, DataGridLengthUnitType.Star);
-            this.SelectProcessHint.HorizontalAlignment = wide ? System.Windows.HorizontalAlignment.Center : System.Windows.HorizontalAlignment.Stretch;
-            this.SelectProcessHint.VerticalAlignment = wide ? System.Windows.VerticalAlignment.Center : System.Windows.VerticalAlignment.Top;
-            Grid.SetRow(this.ProcessDetails, wide ? 1 : 2);
-            Grid.SetColumn(this.ProcessDetails, wide ? 1 : 0);
-            this.ProcessDetails.MaxHeight = wide ? double.PositiveInfinity : Math.Max(160, e.NewSize.Height * 0.48);
-            this.ProcessDetails.Padding = wide ? new System.Windows.Thickness(12, 0, 12, 0) : new System.Windows.Thickness(0, 12, 12, 0);
+            this.workspaceSize = e.NewSize;
+            this.ArrangeDetails();
 
             // Below ~820 px the buttons would squeeze the search box to a few letters: give it its own row.
             var stacked = e.NewSize.Width < 820;
@@ -74,11 +61,31 @@ namespace ThreadPilot.Views
             this.ToolbarActions.Margin = stacked ? new System.Windows.Thickness(-8, 8, 0, 0) : default;
         }
 
+        private void ProcessList_SelectionChanged(object sender, SelectionChangedEventArgs e) => this.ArrangeDetails();
+
+        private void ArrangeDetails()
+        {
+            var wide = this.workspaceSize.Width >= 960;
+            var open = this.ProcessList.SelectedItem != null;
+
+            // The details panel exists only with a selection: beside the table when wide, below it when narrow.
+            // Beside it, the table is only as wide as its visible columns; otherwise it fills the width (Priority stretches).
+            this.splitLayout = wide && open;
+            this.SizeTable();
+            this.DetailColumn.Width = this.splitLayout ? new System.Windows.GridLength(1, System.Windows.GridUnitType.Star) : new System.Windows.GridLength(0);
+            this.PriorityColumn.Width = this.splitLayout ? new DataGridLength(120) : new DataGridLength(1, DataGridLengthUnitType.Star);
+            this.ProcessDetails.Visibility = open ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+            Grid.SetRow(this.ProcessDetails, wide ? 1 : 2);
+            Grid.SetColumn(this.ProcessDetails, wide ? 1 : 0);
+            this.ProcessDetails.MaxHeight = wide ? double.PositiveInfinity : Math.Max(160, this.workspaceSize.Height * 0.48);
+            this.ProcessDetails.Padding = wide ? new System.Windows.Thickness(12, 0, 12, 0) : new System.Windows.Thickness(0, 12, 12, 0);
+        }
+
         // A pixel width, not Auto: an Auto column re-measured the DataGrid at infinite width on every list
         // refresh, which doubled the CPU with the window open (~2.5% -> ~5% of a core).
         private void SizeTable()
         {
-            if (!this.wideLayout)
+            if (!this.splitLayout)
             {
                 this.TableColumn.Width = new System.Windows.GridLength(1, System.Windows.GridUnitType.Star);
                 return;
@@ -86,7 +93,7 @@ namespace ThreadPilot.Views
 
             var columns = this.ProcessList.Columns.Where(c => c.Visibility == System.Windows.Visibility.Visible).Sum(c => c.ActualWidth);
             var chrome = System.Windows.SystemParameters.VerticalScrollBarWidth + this.ProcessList.BorderThickness.Left + this.ProcessList.BorderThickness.Right + 4;
-            this.TableColumn.Width = new System.Windows.GridLength(Math.Max(0, Math.Min(columns + chrome, this.workspaceWidth - DetailMinWidth)));
+            this.TableColumn.Width = new System.Windows.GridLength(Math.Max(0, Math.Min(columns + chrome, this.workspaceSize.Width - DetailMinWidth)));
         }
 
         private void ProcessDetails_SizeChanged(object sender, System.Windows.SizeChangedEventArgs e)
