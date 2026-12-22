@@ -15,7 +15,7 @@
     <sys:String x:Key="MainWindow_RequestElevation">Запитати підвищення прав</sys:String>
     
     <!-- MainWindow Navigation -->
-    <sys:String x:Key="MainWindow_NavProcess">Процес</sys:String>
+    <sys:String x:Key="MainWindow_NavProcess">Процеси</sys:String>
     <sys:String x:Key="MainWindow_NavMasks">Маски CPU</sys:String>
     <sys:String x:Key="MainWindow_NavPower">Схеми живлення</sys:String>
     <sys:String x:Key="MainWindow_NavRules">Правила</sys:String>

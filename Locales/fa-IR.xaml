@@ -15,7 +15,7 @@
     <sys:String x:Key="MainWindow_RequestElevation">درخواست ارتقای دسترسی</sys:String>
     
     <!-- MainWindow Navigation -->
-    <sys:String x:Key="MainWindow_NavProcess">پردازش</sys:String>
+    <sys:String x:Key="MainWindow_NavProcess">پردازش‌ها</sys:String>
     <sys:String x:Key="MainWindow_NavMasks">ماسک‌های پردازنده</sys:String>
     <sys:String x:Key="MainWindow_NavPower">طرح‌های توان</sys:String>
     <sys:String x:Key="MainWindow_NavRules">قوانین</sys:String>
