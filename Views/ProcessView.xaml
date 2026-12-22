@@ -627,6 +627,7 @@
                                         Margin="8,0,0,0"
                                         Command="{Binding CreateCustomMaskCommand}"
                                         Padding="8,5"
+                                        AutomationProperties.Name="{DynamicResource ProcessView_PriorityCustom}"
                                         ToolTip="{DynamicResource ProcessView_OpenMasksTabTooltip}">
                                     <StackPanel Orientation="Horizontal">
                                         <ui:SymbolIcon Symbol="Add12" Margin="0,0,6,0" VerticalAlignment="Center"/>
@@ -639,7 +640,7 @@
                                       VerticalScrollBarVisibility="Auto"
                                       HorizontalScrollBarVisibility="Disabled"
                                       ToolTip="{DynamicResource ProcessView_CpuCoresReadOnlyHint}">
-                            <ItemsControl ItemsSource="{Binding CpuCores}">
+                            <ItemsControl ItemsSource="{Binding CpuCores}" AutomationProperties.Name="{DynamicResource ProcessView_CpuCoresReadOnlyHint}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
                                         <WrapPanel Orientation="Horizontal"/>

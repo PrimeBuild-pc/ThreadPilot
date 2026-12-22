@@ -106,12 +106,19 @@
                         <DataGrid Grid.Column="0"
                                   ItemsSource="{Binding SavedProcessRules}"
                                   SelectedItem="{Binding SelectedSavedProcessRule, Mode=TwoWay}"
+                                  KeyboardNavigation.TabNavigation="Once"
                                   AutoGenerateColumns="False"
                                   CanUserAddRows="False"
                                   IsReadOnly="True"
                                   GridLinesVisibility="Horizontal"
                                   HeadersVisibility="Column"
                                   BorderThickness="1">
+                            <!-- Tab leaves the table at once: walking through the rows would select, and so edit, another rule. -->
+                            <DataGrid.InputBindings>
+                                <KeyBinding Key="Delete"
+                                            Command="{Binding DeleteSavedProcessRuleCommand}"
+                                            CommandParameter="{Binding SelectedSavedProcessRule}"/>
+                            </DataGrid.InputBindings>
                             <DataGrid.Columns>
                                 <DataGridCheckBoxColumn Header="{DynamicResource MasksView_Enabled}"
                                                        Binding="{Binding IsEnabled}"

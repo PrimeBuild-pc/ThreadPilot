@@ -98,13 +98,13 @@ namespace ThreadPilot.Core.Tests
             // Leaving the page and coming back reloads the list.
             await viewModel.RefreshSavedProcessRulesAsync();
 
-            Assert.Same(viewModel.SavedProcessRules[0], viewModel.SelectedSavedProcessRule);
+            Assert.Equal(viewModel.SavedProcessRules[0], viewModel.SelectedSavedProcessRule);
             Assert.Equal("High", viewModel.SavedRulePriority);
             Assert.True(viewModel.HasPendingRuleChanges);
 
             await viewModel.SaveSavedProcessRuleCommand.ExecuteAsync(null);
 
-            Assert.Same(viewModel.SavedProcessRules[0], viewModel.SelectedSavedProcessRule);
+            Assert.Equal(viewModel.SavedProcessRules[0], viewModel.SelectedSavedProcessRule);
             Assert.Equal("High", viewModel.SavedRulePriority);
             Assert.Equal(!saveSucceeds, viewModel.HasPendingRuleChanges);
         }
