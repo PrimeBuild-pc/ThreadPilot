@@ -4,6 +4,7 @@ namespace ThreadPilot.Platforms.Windows
     using System.Collections.Generic;
     using System.IO;
     using System.Linq;
+    using System.Security;
     using Microsoft.Win32;
     using ThreadPilot.Models;
 
@@ -22,9 +23,41 @@ namespace ThreadPilot.Platforms.Windows
         // They host other things or are the shell itself: an icon once shown says nothing about them.
         private static readonly string[] Hosts = { "explorer.exe", "rundll32.exe", "dotnet.exe" };
 
-        public static HashSet<string> ReadExecutablePaths()
+        private const long CacheMilliseconds = 30_000;
+
+        // Replaced as a whole and never mutated, so overlapping enumerations can share it.
+        private static volatile Snapshot? cache;
+
+        /// <summary>Gets the programs on record, read again at most every 30 seconds.</summary>
+        public static IReadOnlySet<string> ReadExecutablePaths()
+        {
+            var current = cache;
+            if (current == null || Environment.TickCount64 - current.ReadAt >= CacheMilliseconds)
+            {
+                cache = current = new Snapshot(ReadSafely(ReadRegistry), Environment.TickCount64);
+            }
+
+            return current.Paths;
+        }
+
+        // The filter is optional: a record that cannot be read must not fail the process list.
+        internal static HashSet<string> ReadSafely(Action<HashSet<string>> read)
         {
             var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                read(paths);
+            }
+            catch (Exception ex) when (ex is SecurityException or UnauthorizedAccessException or IOException)
+            {
+                // Keep what was read so far.
+            }
+
+            return paths;
+        }
+
+        private static void ReadRegistry(HashSet<string> paths)
+        {
             using var settings = Registry.CurrentUser.OpenSubKey(SettingsKey);
             foreach (var name in settings?.GetSubKeyNames() ?? Array.Empty<string>())
             {
@@ -34,8 +67,6 @@ namespace ThreadPilot.Platforms.Windows
                     paths.Add(ExpandKnownFolder(path));
                 }
             }
-
-            return paths;
         }
 
         /// <summary>Marks one process, the oldest, of each tray program that shows no window.</summary>
@@ -72,5 +103,7 @@ namespace ThreadPilot.Platforms.Windows
             };
             return folder == null ? path : folder + path[(end + 1)..];
         }
+
+        private sealed record Snapshot(HashSet<string> Paths, long ReadAt);
     }
 }

@@ -27,6 +27,18 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public void ReadSafely_KeepsWhatWasReadWhenTheRegistryFails()
+        {
+            var paths = TrayIconApps.ReadSafely(found =>
+            {
+                found.Add("a.exe");
+                throw new IOException("key marked for deletion");
+            });
+
+            Assert.Equal("a.exe", Assert.Single(paths));
+        }
+
+        [Fact]
         public void ExpandKnownFolder_ResolvesTheFolderId()
         {
             var windows = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
