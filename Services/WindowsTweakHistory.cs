@@ -55,20 +55,35 @@ internal static class WindowsTweakHistory
         var id = Guid.NewGuid().ToString("D");
         using var history = Open("ImportedPlans");
         Store(history, id, new ImportedPlan(null));
-        var import = await PowerCfg(runner, "/import", file, id).ConfigureAwait(false);
-        if (import.ExitCode != 0)
+        string? fingerprint = null;
+        try
         {
-            if (!PowerPlanExists(id))
+            var import = await PowerCfg(runner, "/import", file, id).ConfigureAwait(false);
+            if (import.ExitCode != 0)
             {
-                history.DeleteValue(id);
+                return false;
             }
 
-            return false;
+            fingerprint = await FingerprintAsync(id, runner).ConfigureAwait(false);
+            Store(history, id, new ImportedPlan(fingerprint));
+            return true;
         }
+        finally
+        {
+            // Without a fingerprint the uninstaller could never remove this plan.
+            if (fingerprint == null)
+            {
+                if (PowerPlanExists(id))
+                {
+                    await PowerCfg(runner, "/delete", id).ConfigureAwait(false);
+                }
 
-        var fingerprint = await FingerprintAsync(id, runner).ConfigureAwait(false);
-        Store(history, id, new ImportedPlan(fingerprint));
-        return true;
+                if (!PowerPlanExists(id))
+                {
+                    history.DeleteValue(id);
+                }
+            }
+        }
     }
 
     internal static async Task SetSysMainAsync(bool enabled)

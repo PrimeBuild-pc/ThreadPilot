@@ -205,7 +205,8 @@
                                        TextWrapping="Wrap"
                                        Margin="0,0,0,10"/>
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
-                                <ItemsControl x:Name="CoreItemsControl" ItemsSource="{Binding CoreBits}">
+                                <!-- Shared size: every cell takes the widest label's width, so the wrapped rows form columns. -->
+                                <ItemsControl x:Name="CoreItemsControl" ItemsSource="{Binding CoreBits}" Grid.IsSharedSizeScope="True">
                                     <ItemsControl.ItemsPanel>
                                         <ItemsPanelTemplate>
                                             <WrapPanel Orientation="Horizontal"/>
@@ -213,34 +214,36 @@
                                     </ItemsControl.ItemsPanel>
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <Border BorderBrush="{DynamicResource BorderSubtleBrush}"
-                                                    Margin="2" Padding="4" CornerRadius="4">
-                                                <Border.Style>
-                                                    <Style TargetType="Border">
-                                                        <Setter Property="Background" Value="{DynamicResource QuietRowBackgroundBrush}"/>
-                                                        <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
-                                                        <Setter Property="BorderThickness" Value="1"/>
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                                                                <Setter Property="Background" Value="{DynamicResource MaskSelectedBackgroundBrush}"/>
-                                                                <Setter Property="BorderBrush" Value="{DynamicResource MaskSelectedBorderBrush}"/>
-                                                                <Setter Property="BorderThickness" Value="1"/>
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Border.Style>
-                                                <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                          FontSize="11"
-                                                          Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                                                          MinWidth="60">
-                                                    <CheckBox.Content>
-                                                        <TextBlock>
-                                                            <Run Text="{DynamicResource MasksView_Cpu}"/>
-                                                            <Run Text="{Binding Index, Mode=OneWay}"/>
-                                                        </TextBlock>
-                                                    </CheckBox.Content>
-                                                </CheckBox>
-                                            </Border>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" SharedSizeGroup="CpuCell"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Border BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                                        Margin="2" Padding="4" CornerRadius="4">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Setter Property="Background" Value="{DynamicResource QuietRowBackgroundBrush}"/>
+                                                            <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
+                                                            <Setter Property="BorderThickness" Value="1"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                    <Setter Property="Background" Value="{DynamicResource MaskSelectedBackgroundBrush}"/>
+                                                                    <Setter Property="BorderBrush" Value="{DynamicResource MaskSelectedBorderBrush}"/>
+                                                                    <Setter Property="BorderThickness" Value="1"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                    <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                              FontSize="11"
+                                                              Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                                              MinWidth="60"
+                                                              AutomationProperties.Name="{Binding Label}">
+                                                        <!-- Kept left-to-right so RTL languages do not mirror the parentheses. -->
+                                                        <TextBlock Text="{Binding Label}" FlowDirection="LeftToRight"/>
+                                                    </CheckBox>
+                                                </Border>
+                                            </Grid>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>

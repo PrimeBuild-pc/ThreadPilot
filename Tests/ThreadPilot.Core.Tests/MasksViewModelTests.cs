@@ -1,9 +1,12 @@
 namespace ThreadPilot.Core.Tests
 {
+    using System.Collections.ObjectModel;
     using System.Reflection;
     using System.Text.RegularExpressions;
     using System.Xml.Linq;
+    using Microsoft.Extensions.Logging.Abstractions;
     using Moq;
+    using ThreadPilot.Models;
     using ThreadPilot.Services;
     using ThreadPilot.ViewModels;
 
@@ -127,6 +130,66 @@ namespace ThreadPilot.Core.Tests
 
             Assert.Contains("MasksView_SelectCpusTip", serialized, StringComparison.Ordinal);
             Assert.Contains("All Cores is the protected default preset", locale, StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void CoreMask_NotifiesSelectedCountOnEditAndReplacement()
+        {
+            var mask = CoreMask.CreateAllCoresMask(4);
+            var notified = new List<string?>();
+            mask.PropertyChanged += (_, e) => notified.Add(e.PropertyName);
+
+            mask.BoolMask[1] = false;
+            Assert.Contains(nameof(CoreMask.SelectedCoreCount), notified);
+            Assert.Equal(3, mask.SelectedCoreCount);
+
+            var replaced = mask.BoolMask;
+            mask.BoolMask = new ObservableCollection<bool> { true };
+            notified.Clear();
+            replaced[0] = false;
+            Assert.Empty(notified);
+            mask.BoolMask[0] = false;
+            Assert.Contains(nameof(CoreMask.SelectedCoreCount), notified);
+        }
+
+        [Fact]
+        public void MasksViewModel_StatusFollowsSelectedMask()
+        {
+            var viewModel = CreateViewModel(null);
+            var mask = CoreMask.CreateAllCoresMask(4);
+            mask.BoolMask[0] = false;
+
+            viewModel.SelectedCoreMask = mask;
+            Assert.Equal("3 of 4 cores selected", viewModel.StatusMessage);
+
+            viewModel.SelectedCoreMask = CoreMask.CreateAllCoresMask(4);
+            Assert.Equal("4 of 4 cores selected", viewModel.StatusMessage);
+
+            viewModel.SelectedCoreMask = null;
+            Assert.Empty(viewModel.StatusMessage);
+        }
+
+        [Fact]
+        public void MasksViewModel_LabelsCpusFromTopology_WithFallback()
+        {
+            var topology = new CpuTopologyModel
+            {
+                LogicalCores = [new CpuCoreModel { LogicalCoreId = 1, Label = "CPU 1 (L1/PH0)" }],
+            };
+            var viewModel = CreateViewModel(topology);
+
+            viewModel.SelectedCoreMask = CoreMask.CreateAllCoresMask(2);
+
+            Assert.Equal(["CPU 0", "CPU 1 (L1/PH0)"], viewModel.CoreBits.Select(b => b.Label));
+        }
+
+        private static MasksViewModel CreateViewModel(CpuTopologyModel? topology)
+        {
+            var masks = new Mock<ICoreMaskService>();
+            masks.Setup(m => m.AvailableMasks).Returns([]);
+            var cpu = new Mock<ICpuTopologyService>();
+            cpu.Setup(c => c.CurrentTopology).Returns(topology);
+            return new MasksViewModel(masks.Object, cpu.Object, NullLogger<MasksViewModel>.Instance);
         }
 
         private static XDocument LoadMasksViewXaml()
