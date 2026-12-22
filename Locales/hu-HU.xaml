@@ -1569,4 +1569,11 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">Az energiaséma neve kötelező</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Fizikai magok ({0}) - {1} mag</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">ThreadPilot megtisztítása eltávolítás előtt</sys:String>
+    <sys:String x:Key="MasksView_PresetEditHint">Ha itt kiválaszt egy maszkot, azzal csak a sablont szerkeszti. A CPU-affinitás addig nem változik, amíg nem alkalmazza egy folyamatra, vagy nem menti egy folyamatszabályba.</sys:String>
+    <sys:String x:Key="PerformanceView_MemoryUtilized">kihasználva</sys:String>
+    <sys:String x:Key="PerformanceView_LiveMetrics">Élő mérőszámok:</sys:String>
+    <sys:String x:Key="PerformanceView_LastMetricUpdate">Mérőszámok utolsó frissítése:</sys:String>
+    <sys:String x:Key="Msg_Performance_MetricsActive">Aktív</sys:String>
+    <sys:String x:Key="Msg_Performance_MetricsStopped">Leállítva</sys:String>
+    <sys:String x:Key="Msg_Performance_Samples">{0} minta</sys:String>
 </ResourceDictionary>

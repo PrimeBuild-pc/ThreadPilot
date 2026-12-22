@@ -76,10 +76,10 @@ namespace ThreadPilot.ViewModels
         private string processCountText = "0";
 
         [ObservableProperty]
-        private string currentGlobalPowerPlanText = "Unknown";
+        private string currentGlobalPowerPlanText = UiText.Text("Msg_ProcessMonitorManager_Unknown", "Unknown");
 
         [ObservableProperty]
-        private string monitoringStateText = "Stopped";
+        private string monitoringStateText = UiText.Text("Msg_Performance_MetricsStopped", "Stopped");
 
         [ObservableProperty]
         private string selectedProcessName = UiText.Text("Msg_Performance_NoHotspotSelected", "No hotspot selected");
@@ -106,7 +106,7 @@ namespace ThreadPilot.ViewModels
         private bool canCreateRuleFromSelectedProcess;
 
         [ObservableProperty]
-        private string timelineSampleCountText = "0 samples";
+        private string timelineSampleCountText = UiText.Text("Msg_Performance_Samples", "{0} samples", 0);
 
         [ObservableProperty]
         private string lastTimelineEventText = UiText.Text("Msg_Performance_NoEventsYet", "No events yet");
@@ -197,7 +197,7 @@ namespace ThreadPilot.ViewModels
 
         public override async Task InitializeAsync()
         {
-            this.MonitoringStateText = "Stopped";
+            this.MonitoringStateText = UiText.Text("Msg_Performance_MetricsStopped", "Stopped");
             this.MonitoringStatusText = UiText.Text("Msg_Performance_DiagnosticsInactive", "Diagnostics inactive");
             this.SetStatus(UiText.Text("Msg_Performance_DiagnosticsAreInactiveUntilOpened", "Diagnostics are inactive until opened."), false);
             await Task.CompletedTask;
@@ -218,7 +218,7 @@ namespace ThreadPilot.ViewModels
                 await this.LoadHistoricalDataAsync();
 
                 this.diagnosticsActivated = true;
-                this.MonitoringStateText = this.IsMonitoring ? "Active" : "Stopped";
+                this.MonitoringStateText = this.IsMonitoring ? UiText.Text("Msg_Performance_MetricsActive", "Active") : UiText.Text("Msg_Performance_MetricsStopped", "Stopped");
                 if (snapshotLoaded)
                 {
                     this.MonitoringStatusText = this.IsMonitoring ? UiText.Text("Msg_Performance_LiveMetricsActive", "Live metrics active") : UiText.Text("Msg_Performance_DiagnosticsSnapshotLoaded", "Diagnostics snapshot loaded");
@@ -249,7 +249,7 @@ namespace ThreadPilot.ViewModels
                 this.MonitoringStatusText = this.diagnosticsActivated
                     ? UiText.Text("Msg_Performance_DiagnosticsInactive", "Diagnostics inactive")
                     : UiText.Text("Msg_Performance_LiveMetricsStopped", "Live metrics stopped");
-                this.MonitoringStateText = "Stopped";
+                this.MonitoringStateText = UiText.Text("Msg_Performance_MetricsStopped", "Stopped");
             }
             catch (Exception ex)
             {
@@ -272,7 +272,7 @@ namespace ThreadPilot.ViewModels
 
                 this.IsMonitoring = true;
                 this.MonitoringStatusText = UiText.Text("Msg_Performance_LiveMetricsActive", "Live metrics active");
-                this.MonitoringStateText = "Active";
+                this.MonitoringStateText = UiText.Text("Msg_Performance_MetricsActive", "Active");
                 this.AddTimelineEvent(UiText.Text("Msg_Performance_LiveMetrics", "Live Metrics"), UiText.Text("Msg_Performance_LiveMetricsStarted", "Live metrics started."), "Info");
 
                 this.SetStatus(UiText.Text("Msg_Performance_PerformanceMonitoringStarted", "Performance monitoring started"), false);
@@ -295,7 +295,7 @@ namespace ThreadPilot.ViewModels
 
                 this.IsMonitoring = false;
                 this.MonitoringStatusText = UiText.Text("Msg_Performance_LiveMetricsStopped", "Live metrics stopped");
-                this.MonitoringStateText = "Stopped";
+                this.MonitoringStateText = UiText.Text("Msg_Performance_MetricsStopped", "Stopped");
                 this.AddTimelineEvent(UiText.Text("Msg_Performance_LiveMetrics", "Live Metrics"), UiText.Text("Msg_Performance_LiveMetricsStopped2", "Live metrics stopped."), "Warning");
 
                 this.SetStatus(UiText.Text("Msg_Performance_PerformanceMonitoringStopped", "Performance monitoring stopped"), false);
@@ -722,12 +722,12 @@ namespace ThreadPilot.ViewModels
             try
             {
                 var activePlan = await this.powerPlanService.GetActivePowerPlan();
-                this.CurrentGlobalPowerPlanText = activePlan?.Name ?? "Unknown";
+                this.CurrentGlobalPowerPlanText = activePlan?.Name ?? UiText.Text("Msg_ProcessMonitorManager_Unknown", "Unknown");
             }
             catch (Exception ex)
             {
                 this.logger.LogWarning(ex, "Failed to refresh global power plan text");
-                this.CurrentGlobalPowerPlanText = "Unknown";
+                this.CurrentGlobalPowerPlanText = UiText.Text("Msg_ProcessMonitorManager_Unknown", "Unknown");
             }
         }
 
@@ -795,7 +795,7 @@ namespace ThreadPilot.ViewModels
                 var executable = NormalizeExecutableName(e.Process.Name);
                 this.lastRuleApplyByExecutable[executable] = e.Timestamp;
 
-                var detail = $"{e.Action}: {e.Process.Name} -> {e.NewPowerPlan?.Name ?? "Unknown"}";
+                var detail = $"{e.Action}: {e.Process.Name} -> {e.NewPowerPlan?.Name ?? UiText.Text("Msg_ProcessMonitorManager_Unknown", "Unknown")}";
                 this.AddTimelineEvent("Rule Applied", detail, "Success");
 
                 _ = this.RefreshSelectedProcessRuleImpactAsync();
@@ -808,9 +808,9 @@ namespace ThreadPilot.ViewModels
 
         private void OnPowerPlanChanged(object? sender, PowerPlanChangedEventArgs e)
         {
-            var detail = UiText.Text("Msg_Performance_GlobalPlanChangedTo", "Global plan changed to {0}", e.NewPowerPlan?.Name ?? "Unknown");
+            var detail = UiText.Text("Msg_Performance_GlobalPlanChangedTo", "Global plan changed to {0}", e.NewPowerPlan?.Name ?? UiText.Text("Msg_ProcessMonitorManager_Unknown", "Unknown"));
             this.AddTimelineEvent("Power Plan", detail, "Info");
-            this.CurrentGlobalPowerPlanText = e.NewPowerPlan?.Name ?? "Unknown";
+            this.CurrentGlobalPowerPlanText = e.NewPowerPlan?.Name ?? UiText.Text("Msg_ProcessMonitorManager_Unknown", "Unknown");
         }
 
         private void OnTweakStatusChanged(object? sender, TweakStatusChangedEventArgs e)
@@ -853,7 +853,7 @@ namespace ThreadPilot.ViewModels
 
         private void UpdateTimelineSummary()
         {
-            this.TimelineSampleCountText = $"{this.HistoricalData.Count} samples";
+            this.TimelineSampleCountText = UiText.Text("Msg_Performance_Samples", "{0} samples", this.HistoricalData.Count);
             if (this.TimelineEvents.Count == 0)
             {
                 this.LastTimelineEventText = UiText.Text("Msg_Performance_NoEventsYet", "No events yet");

@@ -1569,4 +1569,11 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">È necessario il nome del piano di alimentazione</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Core fisici ({0}) - {1} core</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Pulisci ThreadPilot prima della disinstallazione</sys:String>
+    <sys:String x:Key="MasksView_PresetEditHint">Selezionando una maschera qui si modifica solo la preimpostazione. L'affinità CPU non cambia finché non la applichi a un processo o la salvi in una regola di processo.</sys:String>
+    <sys:String x:Key="PerformanceView_MemoryUtilized">in uso</sys:String>
+    <sys:String x:Key="PerformanceView_LiveMetrics">Metriche in tempo reale:</sys:String>
+    <sys:String x:Key="PerformanceView_LastMetricUpdate">Ultimo aggiornamento metriche:</sys:String>
+    <sys:String x:Key="Msg_Performance_MetricsActive">Attive</sys:String>
+    <sys:String x:Key="Msg_Performance_MetricsStopped">Ferme</sys:String>
+    <sys:String x:Key="Msg_Performance_Samples">{0} campioni</sys:String>
 </ResourceDictionary>

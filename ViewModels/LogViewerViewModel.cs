@@ -47,7 +47,7 @@ namespace ThreadPilot.ViewModels
         private bool isLoading;
 
         [ObservableProperty]
-        private string statusMessage = "Ready";
+        private string statusMessage = UiText.Text("Msg_LogViewer_Ready", "Ready");
 
         [ObservableProperty]
         private LogFileStatistics? logStatistics;

@@ -1569,4 +1569,11 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">Power plan name is required</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Physical cores ({0}) - {1} cores</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Clean up ThreadPilot before uninstalling</sys:String>
+    <sys:String x:Key="MasksView_PresetEditHint">Selecting a mask here only edits the preset. It does not change CPU affinity until you apply it to a process or save it in a process rule.</sys:String>
+    <sys:String x:Key="PerformanceView_MemoryUtilized">utilized</sys:String>
+    <sys:String x:Key="PerformanceView_LiveMetrics">Live metrics:</sys:String>
+    <sys:String x:Key="PerformanceView_LastMetricUpdate">Last metric update:</sys:String>
+    <sys:String x:Key="Msg_Performance_MetricsActive">Active</sys:String>
+    <sys:String x:Key="Msg_Performance_MetricsStopped">Stopped</sys:String>
+    <sys:String x:Key="Msg_Performance_Samples">{0} samples</sys:String>
 </ResourceDictionary>

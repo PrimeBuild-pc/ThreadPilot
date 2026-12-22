@@ -1569,4 +1569,11 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">Der Name des Energiesparplans ist erforderlich</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Physische Kerne ({0}) - {1} Kerne</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">ThreadPilot vor der Deinstallation bereinigen</sys:String>
+    <sys:String x:Key="MasksView_PresetEditHint">Wenn Sie hier eine Maske auswählen, wird nur die Vorlage bearbeitet. Die CPU-Affinität ändert sich erst, wenn Sie die Maske auf einen Prozess anwenden oder in einer Prozessregel speichern.</sys:String>
+    <sys:String x:Key="PerformanceView_MemoryUtilized">belegt</sys:String>
+    <sys:String x:Key="PerformanceView_LiveMetrics">Live-Metriken:</sys:String>
+    <sys:String x:Key="PerformanceView_LastMetricUpdate">Letzte Aktualisierung der Metriken:</sys:String>
+    <sys:String x:Key="Msg_Performance_MetricsActive">Aktiv</sys:String>
+    <sys:String x:Key="Msg_Performance_MetricsStopped">Angehalten</sys:String>
+    <sys:String x:Key="Msg_Performance_Samples">{0} Messwerte</sys:String>
 </ResourceDictionary>

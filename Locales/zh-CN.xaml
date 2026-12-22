@@ -1569,4 +1569,11 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">必须填写电源计划名称</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">物理核心 ({0}) - {1} 个核心</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">卸载前清理 ThreadPilot</sys:String>
+    <sys:String x:Key="MasksView_PresetEditHint">在此选择掩码只会编辑预设。只有将其应用到进程或保存到进程规则后，CPU 关联性才会改变。</sys:String>
+    <sys:String x:Key="PerformanceView_MemoryUtilized">已使用</sys:String>
+    <sys:String x:Key="PerformanceView_LiveMetrics">实时指标：</sys:String>
+    <sys:String x:Key="PerformanceView_LastMetricUpdate">指标上次更新：</sys:String>
+    <sys:String x:Key="Msg_Performance_MetricsActive">运行中</sys:String>
+    <sys:String x:Key="Msg_Performance_MetricsStopped">已停止</sys:String>
+    <sys:String x:Key="Msg_Performance_Samples">{0} 个样本</sys:String>
 </ResourceDictionary>

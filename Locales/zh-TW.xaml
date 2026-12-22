@@ -1569,4 +1569,11 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">必須填寫電源計劃名稱</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">實體核心 ({0}) - {1} 個核心</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">解除安裝前清理 ThreadPilot</sys:String>
+    <sys:String x:Key="MasksView_PresetEditHint">在此選取遮罩只會編輯預設集。將其套用到處理程序或儲存到處理程序規則之後，CPU 親和性才會變更。</sys:String>
+    <sys:String x:Key="PerformanceView_MemoryUtilized">已使用</sys:String>
+    <sys:String x:Key="PerformanceView_LiveMetrics">即時指標：</sys:String>
+    <sys:String x:Key="PerformanceView_LastMetricUpdate">指標上次更新：</sys:String>
+    <sys:String x:Key="Msg_Performance_MetricsActive">執行中</sys:String>
+    <sys:String x:Key="Msg_Performance_MetricsStopped">已停止</sys:String>
+    <sys:String x:Key="Msg_Performance_Samples">{0} 個樣本</sys:String>
 </ResourceDictionary>

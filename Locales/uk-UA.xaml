@@ -1569,4 +1569,11 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">Потрібна назва схеми живлення</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Фізичні ядра ({0}) - ядер: {1}</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Очистити ThreadPilot перед видаленням</sys:String>
+    <sys:String x:Key="MasksView_PresetEditHint">Вибір маски тут лише редагує шаблон. Прив’язка до ЦП не змінюється, доки ви не застосуєте маску до процесу або не збережете її в правилі процесу.</sys:String>
+    <sys:String x:Key="PerformanceView_MemoryUtilized">використано</sys:String>
+    <sys:String x:Key="PerformanceView_LiveMetrics">Метрики в реальному часі:</sys:String>
+    <sys:String x:Key="PerformanceView_LastMetricUpdate">Останнє оновлення метрик:</sys:String>
+    <sys:String x:Key="Msg_Performance_MetricsActive">Активні</sys:String>
+    <sys:String x:Key="Msg_Performance_MetricsStopped">Зупинені</sys:String>
+    <sys:String x:Key="Msg_Performance_Samples">Вибірок: {0}</sys:String>
 </ResourceDictionary>

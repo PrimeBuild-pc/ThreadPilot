@@ -1569,4 +1569,11 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">電源プラン名が必要です</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">物理コア ({0}) - {1} コア</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">アンインストール前に ThreadPilot をクリーンアップ</sys:String>
+    <sys:String x:Key="MasksView_PresetEditHint">ここでマスクを選択しても、プリセットが編集されるだけです。プロセスに適用するか、プロセス ルールに保存するまで、CPU アフィニティは変わりません。</sys:String>
+    <sys:String x:Key="PerformanceView_MemoryUtilized">使用中</sys:String>
+    <sys:String x:Key="PerformanceView_LiveMetrics">リアルタイム指標:</sys:String>
+    <sys:String x:Key="PerformanceView_LastMetricUpdate">指標の最終更新:</sys:String>
+    <sys:String x:Key="Msg_Performance_MetricsActive">実行中</sys:String>
+    <sys:String x:Key="Msg_Performance_MetricsStopped">停止</sys:String>
+    <sys:String x:Key="Msg_Performance_Samples">{0} サンプル</sys:String>
 </ResourceDictionary>

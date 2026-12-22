@@ -58,9 +58,8 @@
         <StackPanel Grid.Row="0" Margin="0,0,0,16">
             <TextBlock Text="{DynamicResource MasksView_Title}" Style="{StaticResource PageTitleTextStyle}" Margin="0,0,0,4"/>
             <TextBlock Text="{DynamicResource MasksView_Subtitle}" Style="{StaticResource PageSubtitleTextStyle}"/>
-            <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,6,0,0">
-                Selecting a mask here only edits the preset. It does not change CPU affinity until you apply it to a process or save it in a process rule.
-            </TextBlock>
+            <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,6,0,0"
+                       Text="{DynamicResource MasksView_PresetEditHint}"/>
         </StackPanel>
 
         <Border Grid.Row="1"

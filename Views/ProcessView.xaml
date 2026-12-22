@@ -440,8 +440,8 @@
                             <DataGridTextColumn Header="{DynamicResource ProcessView_ID}" Binding="{Binding ProcessId}" Width="70" Visibility="{Binding IsChecked, Source={x:Reference ShowPidColumn}, Converter={StaticResource BoolToVisibilityConverter}}"/>
                             <DataGridTextColumn Header="{DynamicResource ProcessView_ColWindowTitle}" Binding="{Binding MainWindowTitle}" Width="220" Visibility="{Binding IsChecked, Source={x:Reference ShowWindowColumn}, Converter={StaticResource BoolToVisibilityConverter}}"/>
                             <DataGridCheckBoxColumn Header="{DynamicResource ProcessView_HasWindow}" Binding="{Binding HasVisibleWindow}" Width="90" Visibility="{Binding IsChecked, Source={x:Reference ShowHasWindowColumn}, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                            <DataGridTextColumn Header="{DynamicResource ProcessView_ColCpuUsage}" Binding="{Binding CpuUsage, Converter={StaticResource CpuUsageDisplayConverter}}" Width="90"/>
-                            <DataGridTextColumn Header="{DynamicResource ProcessView_MemoryMb}" Width="110"
+                            <DataGridTextColumn Header="{DynamicResource ProcessView_ColCpuUsage}" Binding="{Binding CpuUsage, Converter={StaticResource CpuUsageDisplayConverter}}" Width="Auto" MinWidth="90"/>
+                            <DataGridTextColumn Header="{DynamicResource ProcessView_MemoryMb}" Width="Auto" MinWidth="110"
                                                 Binding="{Binding MemoryUsage, Converter={StaticResource BytesToMbConverter}}"/>
                             <DataGridTextColumn x:Name="PriorityColumn" Header="{DynamicResource ProcessView_Priority}" Binding="{Binding Priority}" Width="120"/>
                         </DataGrid.Columns>
@@ -478,12 +478,12 @@
                     <!-- Nothing selected: in the wide layout the hint sits in the middle of the free panel. -->
                     <Border x:Name="SelectProcessHint" Style="{StaticResource ProcessDetailCardStyle}" VerticalAlignment="Top"
                             Visibility="{Binding SelectedProcessSummary.HasSelection, Converter={StaticResource InverseBoolToVisibilityConverter}}">
-                        <StackPanel Orientation="Horizontal">
+                        <DockPanel>
                             <ui:SymbolIcon Symbol="AppsListDetail24" FontSize="24" Margin="0,0,12,0" VerticalAlignment="Center"
                                            Foreground="{DynamicResource TextSecondaryBrush}"/>
                             <TextBlock Text="{DynamicResource ProcessView_SelectProcessHint}" TextWrapping="Wrap" VerticalAlignment="Center"
                                        Foreground="{DynamicResource TextSecondaryBrush}"/>
-                        </StackPanel>
+                        </DockPanel>
                     </Border>
 
                     <Grid Visibility="{Binding SelectedProcessSummary.HasSelection, Converter={StaticResource BoolToVisibilityConverter}}">
