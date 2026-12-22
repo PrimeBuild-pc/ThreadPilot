@@ -28,9 +28,11 @@ namespace ThreadPilot.Core.Tests
         {
             var document = LoadMasksViewXaml();
             var serialized = document.ToString(SaveOptions.DisableFormatting);
+            var locale = LoadEnglishLocale();
 
-            Assert.Contains("does not change CPU affinity", serialized, StringComparison.Ordinal);
-            Assert.Contains("until you apply it to a process", serialized, StringComparison.Ordinal);
+            Assert.Contains("MasksView_PresetOnlyHelp", serialized, StringComparison.Ordinal);
+            Assert.Contains("does not change CPU affinity", locale, StringComparison.Ordinal);
+            Assert.Contains("until you apply it to a process", locale, StringComparison.Ordinal);
         }
 
         [Fact]

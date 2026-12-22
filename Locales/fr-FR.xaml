@@ -98,6 +98,7 @@
     <!-- MasksView -->
     <sys:String x:Key="MasksView_Title">Masques CPU</sys:String>
     <sys:String x:Key="MasksView_Subtitle">Sélections de cœurs réutilisables pour les processus et les règles.</sys:String>
+    <sys:String x:Key="MasksView_PresetOnlyHelp">Sélectionner un masque ici modifie seulement le préréglage. L’affinité CPU ne change pas tant que vous ne l’appliquez pas à un processus ou ne l’enregistrez pas dans une règle de processus.</sys:String>
     <sys:String x:Key="MasksView_New">Nouveau</sys:String>
     <sys:String x:Key="MasksView_Delete">Supprimer</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Dupliquer le masque</sys:String>
