@@ -98,6 +98,7 @@
     <!-- MasksView -->
     <sys:String x:Key="MasksView_Title">Маски CPU</sys:String>
     <sys:String x:Key="MasksView_Subtitle">Наборы ядер для процессов и правил.</sys:String>
+    <sys:String x:Key="MasksView_PresetOnlyHelp">Выбор маски здесь изменяет только предустановку. Привязка к ЦП не меняется, пока вы не примените маску к процессу или не сохраните её в правиле процесса.</sys:String>
     <sys:String x:Key="MasksView_New">Новый</sys:String>
     <sys:String x:Key="MasksView_Delete">Удалить</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Дублировать маску</sys:String>

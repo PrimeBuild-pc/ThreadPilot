@@ -98,6 +98,7 @@
     <!-- MasksView -->
     <sys:String x:Key="MasksView_Title">CPU 掩码</sys:String>
     <sys:String x:Key="MasksView_Subtitle">可复用于进程和规则的核心选择。</sys:String>
+    <sys:String x:Key="MasksView_PresetOnlyHelp">在此选择掩码只会编辑预设。只有将其应用到进程或保存到进程规则后，CPU 相关性才会改变。</sys:String>
     <sys:String x:Key="MasksView_New">新建</sys:String>
     <sys:String x:Key="MasksView_Delete">删除</sys:String>
     <sys:String x:Key="MasksView_Duplicate">复制掩码</sys:String>

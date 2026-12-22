@@ -25,6 +25,24 @@
             <local:BoolToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
             <converters:StringToVisibilityConverter x:Key="StringToVisibilityConverter"/>
             <!-- WPF-UI takes every table cell out of the Tab order: this style on a table's name column lets the keyboard reach its rows. -->
+            <!-- Focusable so the moved help text is reachable by keyboard and screen reader. -->
+            <Style x:Key="InfoIconStyle" TargetType="Label">
+                <Setter Property="Focusable" Value="True"/>
+                <Setter Property="IsTabStop" Value="True"/>
+                <Setter Property="Padding" Value="2"/>
+                <Setter Property="Margin" Value="6,0,0,0"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="FocusVisualStyle" Value="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"/>
+                <Setter Property="ToolTip" Value="{Binding (AutomationProperties.HelpText), RelativeSource={RelativeSource Self}}"/>
+                <Setter Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <ui:SymbolIcon Symbol="Info16" FontSize="14"/>
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
             <Style x:Key="TabStopCellStyle" TargetType="DataGridCell" BasedOn="{StaticResource DefaultDataGridCellStyle}">
                 <Setter Property="IsTabStop" Value="True"/>
                 <EventSetter Event="KeyDown" Handler="TabStopCell_KeyDown"/>

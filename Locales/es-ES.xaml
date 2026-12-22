@@ -98,6 +98,7 @@
     <!-- MasksView -->
     <sys:String x:Key="MasksView_Title">Máscaras de CPU</sys:String>
     <sys:String x:Key="MasksView_Subtitle">Selecciones de núcleos reutilizables para procesos y reglas.</sys:String>
+    <sys:String x:Key="MasksView_PresetOnlyHelp">Seleccionar una máscara aquí solo edita el ajuste predefinido. No cambia la afinidad de CPU hasta que la aplique a un proceso o la guarde en una regla de proceso.</sys:String>
     <sys:String x:Key="MasksView_New">Nuevo</sys:String>
     <sys:String x:Key="MasksView_Delete">Eliminar</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Duplicar máscara</sys:String>

@@ -190,8 +190,12 @@
                                          IsChecked="{Binding Settings.ApplyPersistentRulesOnProcessStart}"
                                          AutomationProperties.Name="{DynamicResource SettingsView_RuleAutoApply}"/>
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource SettingsView_ApplyOnStart}" TextWrapping="Wrap"/>
-                            <TextBlock Text="{DynamicResource SettingsView_ApplyOnStartDescription}" Style="{StaticResource DescriptionStyle}"/>
+                            <WrapPanel>
+                                <TextBlock Text="{DynamicResource SettingsView_ApplyOnStart}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                <Label Style="{StaticResource InfoIconStyle}"
+                                       AutomationProperties.Name="{DynamicResource SettingsView_ApplyOnStart}"
+                                       AutomationProperties.HelpText="{DynamicResource SettingsView_ApplyOnStartDescription}"/>
+                            </WrapPanel>
                         </StackPanel>
                     </DockPanel>
                 </Border>

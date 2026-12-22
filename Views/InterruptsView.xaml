@@ -353,8 +353,12 @@
                         </Style>
                     </Border.Style>
                     <StackPanel>
-                        <TextBlock Text="{DynamicResource InterruptsView_RssTitle}" Style="{StaticResource SectionTitleStyle}"/>
-                        <TextBlock Text="{DynamicResource InterruptsView_RssDescription}" Style="{StaticResource HintTextStyle}" Margin="0,2,0,8"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="{DynamicResource InterruptsView_RssTitle}" Style="{StaticResource SectionTitleStyle}"/>
+                            <Label Style="{StaticResource InfoIconStyle}"
+                                   AutomationProperties.Name="{DynamicResource InterruptsView_RssTitle}"
+                                   AutomationProperties.HelpText="{DynamicResource InterruptsView_RssDescription}"/>
+                        </StackPanel>
                         <ItemsControl ItemsSource="{Binding RssRows}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
@@ -391,8 +395,12 @@
                 <!-- Devices -->
                 <Border Style="{StaticResource InterruptCardStyle}">
                     <StackPanel>
-                        <TextBlock Text="{DynamicResource InterruptsView_DevicesTitle}" Style="{StaticResource SectionTitleStyle}"/>
-                        <TextBlock Text="{DynamicResource InterruptsView_DevicesDescription}" Style="{StaticResource HintTextStyle}" Margin="0,2,0,8"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="{DynamicResource InterruptsView_DevicesTitle}" Style="{StaticResource SectionTitleStyle}"/>
+                            <Label Style="{StaticResource InfoIconStyle}"
+                                   AutomationProperties.Name="{DynamicResource InterruptsView_DevicesTitle}"
+                                   AutomationProperties.HelpText="{DynamicResource InterruptsView_DevicesDescription}"/>
+                        </StackPanel>
                         <ItemsControl ItemsSource="{Binding DeviceRows}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
