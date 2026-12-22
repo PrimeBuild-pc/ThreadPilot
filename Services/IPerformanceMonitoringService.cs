@@ -131,6 +131,9 @@ namespace ThreadPilot.Services
 
     public class ProcessPerformanceInfo
     {
+        // The name a screen reader gives to this process's row.
+        public override string ToString() => this.ProcessName;
+
         public int ProcessId { get; set; }
 
         public string ProcessName { get; set; } = string.Empty;

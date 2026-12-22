@@ -249,10 +249,11 @@
                                        IsReadOnly="True"
                                        HeadersVisibility="Column"
                                        GridLinesVisibility="Horizontal"
+                                       KeyboardNavigation.TabNavigation="Once"
                                        MinHeight="220"
                                        MaxHeight="380">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="{DynamicResource PerformanceView_Process}" Binding="{Binding ProcessName}" Width="2*"/>
+                                    <DataGridTextColumn Header="{DynamicResource PerformanceView_Process}" Binding="{Binding ProcessName}" Width="2*" CellStyle="{StaticResource TabStopCellStyle}"/>
                                     <DataGridTextColumn Header="{DynamicResource PerformanceView_CpuPercent}" Binding="{Binding CpuUsage, Converter={StaticResource CpuUsageDisplayConverter}, ConverterParameter=NoPercent}" Width="90"/>
                                     <DataGridTextColumn Header="{DynamicResource PerformanceView_Memory}" Binding="{Binding MemoryUsage, Converter={StaticResource BytesToStringConverter}}" Width="110"/>
                                     <DataGridTextColumn Header="{DynamicResource PerformanceView_Threads}" Binding="{Binding ThreadCount}" Width="80"/>
