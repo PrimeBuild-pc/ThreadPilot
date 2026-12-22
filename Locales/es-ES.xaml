@@ -287,7 +287,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">Ocultar procesos del sistema</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">Ocultar procesos con muy bajo uso de CPU</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">Ocultar procesos inactivos</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Mostrar solo aplicaciones con windows visible</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Muestra las aplicaciones con una ventana abierta y, en Windows 11, también las que están en el área de notificación (bandeja)</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">Sólo aplicaciones activas</sys:String>
     <sys:String x:Key="ProcessView_LockList">Lista de procesos de bloqueo</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">Pause el proceso de actualización de la lista y ordene las actualizaciones mientras trabaja con la lista actual. La supervisión en segundo plano y la aplicación automática de reglas guardadas continúan mientras se ejecuta ThreadPilot.</sys:String>
@@ -820,7 +820,6 @@
     <sys:String x:Key="ProcessView_RowMemory">Memoria</sys:String>
     <sys:String x:Key="ProcessView_RowIo">E/S</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Eficiencia</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">Selecciona un proceso para ver y cambiar su prioridad, núcleos y regla.</sys:String>
     <sys:String x:Key="Rules_NotSet">Sin definir</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">Regla modificada desde la línea de comandos: al guardar se sobrescribirá.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Listas de Game Boost modificadas desde la línea de comandos: al guardar se sobrescribirán.</sys:String>

@@ -287,7 +287,7 @@
     <sys:String x:Key="ProcessView_HideSystemShort">Systemprozesse ausblenden</sys:String>
     <sys:String x:Key="ProcessView_HideLowCpu">Prozesse mit sehr geringer CPU-Nutzung ausblenden</sys:String>
     <sys:String x:Key="ProcessView_HideIdle">Leerlaufprozesse ausblenden</sys:String>
-    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Nur Anwendungen mit sichtbarem windows anzeigen</sys:String>
+    <sys:String x:Key="ProcessView_VisibleWindowsOnly">Zeigt Apps mit geöffnetem Fenster und unter Windows 11 auch Apps, die im Infobereich (Tray) laufen</sys:String>
     <sys:String x:Key="ProcessView_ActiveAppsOnly">Nur aktive Apps</sys:String>
     <sys:String x:Key="ProcessView_LockList">Prozessliste sperren</sys:String>
     <sys:String x:Key="ProcessView_LockListTooltip">Unterbrechen Sie die Aktualisierung der Prozessliste und Sortieraktualisierungen, während Sie mit der aktuellen Liste arbeiten. Die Hintergrundüberwachung und die automatische Anwendung gespeicherter Regeln werden fortgesetzt, während ThreadPilot ausgeführt wird.</sys:String>
@@ -820,7 +820,6 @@
     <sys:String x:Key="ProcessView_RowMemory">Speicher</sys:String>
     <sys:String x:Key="ProcessView_RowIo">E/A</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Effizienz</sys:String>
-    <sys:String x:Key="ProcessView_SelectProcessHint">Wählen Sie einen Prozess, um Priorität, Kerne und Regel zu sehen und zu ändern.</sys:String>
     <sys:String x:Key="Rules_NotSet">Nicht festgelegt</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">Regel wurde über die Befehlszeile geändert: Speichern überschreibt sie.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Game-Boost-Listen wurden über die Befehlszeile geändert: Speichern überschreibt sie.</sys:String>

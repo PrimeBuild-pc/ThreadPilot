@@ -51,7 +51,7 @@ namespace ThreadPilot.Services
 
             if (activeApplicationsOnly)
             {
-                return this.allProcesses?.Count(p => p.HasVisibleWindow) ?? 0;
+                return this.allProcesses?.Count(p => p.IsActiveApplication) ?? 0;
             }
 
             return this.allProcesses?.Count ?? 0;
@@ -72,7 +72,7 @@ namespace ThreadPilot.Services
             await this.EnsureProcessesLoadedAsync(activeApplicationsOnly);
 
             var filteredProcesses = activeApplicationsOnly
-                ? this.allProcesses?.Where(p => p.HasVisibleWindow).ToList() ?? new List<ProcessModel>()
+                ? this.allProcesses?.Where(p => p.IsActiveApplication).ToList() ?? new List<ProcessModel>()
                 : this.allProcesses ?? new List<ProcessModel>();
 
             var totalCount = filteredProcesses.Count;
