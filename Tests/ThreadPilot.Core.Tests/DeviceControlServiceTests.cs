@@ -132,6 +132,14 @@ public sealed class DeviceControlServiceTests : IDisposable
         Assert.Equal([UsbId], service.GetDisabledByThreadPilot());
     }
 
+    [Theory]
+    [InlineData(14, 1, 22)] // disabled, but Windows completes it at the next restart
+    [InlineData(0, 0x401, 22)]
+    [InlineData(14, 0, 14)]
+    [InlineData(0, null, 0)]
+    public void DisableWaitingForARestartCountsAsDisabled(int problemCode, object? configFlags, int expected) =>
+        Assert.Equal(expected, WmiDeviceStateReader.EffectiveProblemCode(problemCode, configFlags));
+
     [Fact]
     public async Task EnableAllKeepsTheEntriesThatFailed()
     {

@@ -395,9 +395,9 @@ internal static partial class UninstallCleanup
 
     }
 
-    private static void RemoveUserData(string root, string local, string temp, List<string> residuals)
+    internal static void RemoveUserData(string root, string local, string temp, List<string> residuals)
     {
-        string[] rootFiles = ["settings.json", "core_masks.json", "persistent_rules.json", "ui-state.json", "ui-state.json.tmp"];
+        string[] rootFiles = ["settings.json", "core_masks.json", "persistent_rules.json", "ui-state.json", "ui-state.json.tmp", "interrupt_baseline.json", "interrupt_tweaks.json"];
         RemoveFrom(root, name => MatchesDataArtifact(name, candidate => rootFiles.Contains(candidate, StringComparer.OrdinalIgnoreCase)));
         RemoveFrom(Path.Combine(root, "Configuration"), name => MatchesDataArtifact(name, candidate => candidate.Equals("ProcessPowerPlanAssociations.json", StringComparison.OrdinalIgnoreCase)));
         RemoveFrom(Path.Combine(root, "Profiles"), name => MatchesDataArtifact(name, candidate => candidate.EndsWith(".json", StringComparison.OrdinalIgnoreCase)),

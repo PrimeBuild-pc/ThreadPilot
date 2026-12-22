@@ -346,8 +346,10 @@ namespace ThreadPilot.Services
                 foreach (var write in writes)
                 {
                     var previous = this.registry.Read(write.Path, write.Name);
-                    this.registry.Write(write.Path, write.Name, write.Value, write.Kind);
+
+                    // Before the write: Write can throw after it changed the value, when its check fails.
                     done.Add((write.Path, write.Name, previous));
+                    this.registry.Write(write.Path, write.Name, write.Value, write.Kind);
                 }
 
                 var state = this.LoadState();

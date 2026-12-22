@@ -31,7 +31,9 @@ namespace ThreadPilot.Cli
             AnsiConsole.Write(cpus);
             AnsiConsole.MarkupLine(data.GetProperty("hotCore") is { ValueKind: JsonValueKind.Object } hot
                 ? $"[yellow]CPU {Number(hot, "cpu")} carries most driver work: {Number(hot, "interruptDpcPercent")}% interrupt+DPC vs {Number(hot, "averageInterruptDpcPercent")}% average.[/]"
-                : "[green]No core stands out for interrupt + DPC load.[/]");
+                : cpus.Rows.Count == 0
+                    ? "[yellow]Could not measure the CPU load.[/]"
+                    : "[green]No core stands out for interrupt + DPC load.[/]");
             AnsiConsole.WriteLine();
 
             var devices = new Table().Border(TableBorder.Simple).AddColumns("Device", "Class", "State", "Interrupts", "Limit", "Policy", "Affinity");

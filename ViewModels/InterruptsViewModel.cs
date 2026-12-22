@@ -254,6 +254,11 @@ namespace ThreadPilot.ViewModels
                 }
 
                 this.HasMeasurement = this.loads.Count > 0;
+                if (!this.HasMeasurement)
+                {
+                    this.SetError(this.Localize("Interrupts_StatusSampleFailed", "Could not measure the driver load."));
+                }
+
                 if (this.baseline == null && this.HasMeasurement)
                 {
                     this.baseline = new InterruptBaseline(DateTime.Now, this.loads.ToList());
@@ -353,7 +358,13 @@ namespace ThreadPilot.ViewModels
                 .Where(row => row.Skip == null && !row.AlreadySet && reset.Contains(row.Device.InstanceId))
                 .Select(row => new InterruptChange(row.Device, row.Mask, null))
                 .ToList();
-            if (changes.Count > 0 && this.ConfirmPrompt(
+            if (changes.Count == 0)
+            {
+                this.SetStatus(this.Localize("Interrupts_StatusNothingToChange", "Nothing to change: every device is already set."), false);
+                return;
+            }
+
+            if (this.ConfirmPrompt(
                 this.Localize(
                     "Interrupts_ConfirmLayoutFormat",
                     "ThreadPilot will set the interrupt core of {0} devices. Windows must restart for the change to take effect. If a device stops working, use Restore on this page, also in Safe Mode. Continue?",
@@ -770,7 +781,7 @@ namespace ThreadPilot.ViewModels
         private NetworkRssRow CreateRssRow(NetworkRssInfo adapter, int? suggested, bool managed)
         {
             var blocked = !adapter.Connected ? this.DescribeGuard(InterruptGuardResult.NetworkWithoutLink)
-                : adapter.Enabled == null ? this.Localize("Interrupts_RssNotExposed", "The driver does not expose RSS settings.")
+                : adapter.Enabled == null || adapter.BaseProcessor == null ? this.Localize("Interrupts_RssNotExposed", "The driver does not expose RSS settings.")
                 : suggested == null ? this.Localize("Interrupts_RssNoCore", "No suitable core in the range the driver accepts.")
                 : suggested == adapter.BaseProcessor ? this.Localize("Interrupts_RssAlreadySet", "Already on the suggested core.")
                 : string.Empty;
