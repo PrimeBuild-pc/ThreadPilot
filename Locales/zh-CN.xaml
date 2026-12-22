@@ -1408,7 +1408,6 @@
     <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU 选择已暂存。请使用“应用 CPU 分配”使其生效。</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">持久规则不可用。</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">应用 CPU 分配时出错：{0}</sys:String>
-    <sys:String x:Key="Msg_Process_RealtimePriorityIsBlocked">已阻止实时优先级</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">设置优先级时出错：{0}</sys:String>
     <sys:String x:Key="Msg_Process_ExecutablePathIsUnavailableFor">{0} 的可执行文件路径不可用。</sys:String>
     <sys:String x:Key="Msg_Process_CouldNotOpenExecutableLocation">无法打开可执行文件位置：{0}</sys:String>

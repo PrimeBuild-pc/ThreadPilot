@@ -862,7 +862,7 @@ namespace ThreadPilot.Services
                         }
                         catch (Exception ex)
                         {
-                            var blockedReason = BuildAffinityOrPriorityBlockedMessage(ex, process.Name, "affinity");
+                            var blockedReason = BuildAffinityOrPriorityBlockedMessage(ex);
                             if (!string.IsNullOrEmpty(blockedReason))
                             {
                                 await this.notificationService.ShowNotificationAsync(
@@ -937,7 +937,7 @@ namespace ThreadPilot.Services
                         }
                         catch (Exception ex)
                         {
-                            var blockedReason = BuildAffinityOrPriorityBlockedMessage(ex, process.Name, "priority");
+                            var blockedReason = BuildAffinityOrPriorityBlockedMessage(ex);
                             if (!string.IsNullOrEmpty(blockedReason))
                             {
                                 await this.notificationService.ShowNotificationAsync(
@@ -994,29 +994,22 @@ namespace ThreadPilot.Services
             public PersistentRuleApplyOptions PreservedSettings { get; set; }
         }
 
-        private static string BuildAffinityOrPriorityBlockedMessage(Exception ex, string processName, string operation)
+        // Exception messages are localized: classify by exception chain and by our own messages, not by English words only.
+        internal static string BuildAffinityOrPriorityBlockedMessage(Exception ex)
         {
-            var message = ex.Message ?? string.Empty;
-            var lowered = message.ToLowerInvariant();
-
-            if (lowered.Contains("access denied") ||
-                lowered.Contains("anti-cheat") ||
-                lowered.Contains("anti cheat") ||
-                lowered.Contains("protected") ||
-                lowered.Contains("insufficient privileges") ||
-                ex is UnauthorizedAccessException)
-            {
-                return lowered.Contains("anti-cheat") || lowered.Contains("anti cheat") || lowered.Contains("protected")
-                    ? ProcessOperationUserMessages.AntiCheatProtectedLikely
-                    : ProcessOperationUserMessages.AccessDenied;
-            }
-
-            if (lowered.Contains("realtime priority is blocked"))
+            if (ex.Message == ProcessOperationUserMessages.RealtimePriorityBlocked)
             {
                 return ProcessOperationUserMessages.RealtimePriorityBlocked;
             }
 
-            return string.Empty;
+            if (!AffinityApplyExceptionClassifier.IsAccessDenied(ex))
+            {
+                return string.Empty;
+            }
+
+            return ex.Message != ProcessOperationUserMessages.AccessDenied && AffinityApplyExceptionClassifier.IsAntiCheatLikely(ex)
+                ? ProcessOperationUserMessages.AntiCheatProtectedLikely
+                : ProcessOperationUserMessages.AccessDenied;
         }
 
         public void Dispose()

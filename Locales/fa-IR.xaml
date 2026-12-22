@@ -1408,7 +1408,6 @@
     <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">انتخاب CPU آماده شد. برای اعمال، از «اعمال تخصیص CPU» استفاده کنید.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">قانون‌های ماندگار در دسترس نیستند.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">خطا در اعمال تخصیص CPU: {0}</sys:String>
-    <sys:String x:Key="Msg_Process_RealtimePriorityIsBlocked">اولویت بلادرنگ مسدود است</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">خطا در تنظیم اولویت: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ExecutablePathIsUnavailableFor">مسیر فایل اجرایی برای {0} در دسترس نیست.</sys:String>
     <sys:String x:Key="Msg_Process_CouldNotOpenExecutableLocation">مکان فایل اجرایی باز نشد: {0}</sys:String>

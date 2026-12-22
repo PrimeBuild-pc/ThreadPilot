@@ -1408,7 +1408,6 @@
     <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">A CPU-kijelölés előkészítve. Az alkalmazásához használja a CPU-hozzárendelés alkalmazása parancsot.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Az állandó szabályok nem érhetők el.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Hiba a CPU-hozzárendelés alkalmazásakor: {0}</sys:String>
-    <sys:String x:Key="Msg_Process_RealtimePriorityIsBlocked">A Valós idejű prioritás le van tiltva</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Hiba a prioritás beállításakor: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ExecutablePathIsUnavailableFor">A végrehajtható fájl elérési útja nem érhető el ehhez: {0}.</sys:String>
     <sys:String x:Key="Msg_Process_CouldNotOpenExecutableLocation">Nem sikerült megnyitni a végrehajtható fájl helyét: {0}</sys:String>

@@ -768,7 +768,7 @@ namespace ThreadPilot.Services
             {
                 await this.processService.SetProcessorAffinity(process, requestedMask).ConfigureAwait(false);
             }
-            catch (Exception ex) when (IsAccessDenied(ex))
+            catch (Exception ex) when (AffinityApplyExceptionClassifier.IsAccessDenied(ex))
             {
                 this.logger.LogWarning(
                     ex,
@@ -849,17 +849,6 @@ namespace ThreadPilot.Services
                 failureReason: AffinityApplyFailureReason.AccessDenied);
         }
 
-        private static bool IsAccessDenied(Exception ex)
-        {
-            var message = ex.Message ?? string.Empty;
-            return ex is UnauthorizedAccessException ||
-                message.Contains("access denied", StringComparison.OrdinalIgnoreCase) ||
-                message.Contains("anti-cheat", StringComparison.OrdinalIgnoreCase) ||
-                message.Contains("anti cheat", StringComparison.OrdinalIgnoreCase) ||
-                message.Contains("protected", StringComparison.OrdinalIgnoreCase) ||
-                message.Contains("insufficient privileges", StringComparison.OrdinalIgnoreCase);
-        }
-
         private static bool IsProcessTerminated(Exception ex)
         {
             var message = ex.Message ?? string.Empty;
@@ -877,7 +866,7 @@ namespace ThreadPilot.Services
             {
                 return await this.processService.IsProcessStillRunning(process).ConfigureAwait(false);
             }
-            catch (Exception ex) when (IsAccessDenied(ex))
+            catch (Exception ex) when (AffinityApplyExceptionClassifier.IsAccessDenied(ex))
             {
                 this.logger.LogDebug(
                     ex,
@@ -904,7 +893,7 @@ namespace ThreadPilot.Services
                 await this.processService.RefreshProcessInfo(process).ConfigureAwait(false);
                 return true;
             }
-            catch (Exception ex) when (IsAccessDenied(ex))
+            catch (Exception ex) when (AffinityApplyExceptionClassifier.IsAccessDenied(ex))
             {
                 this.logger.LogDebug(
                     ex,

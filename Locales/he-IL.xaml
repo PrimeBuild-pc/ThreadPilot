@@ -1408,7 +1408,6 @@
     <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">בחירת המעבדים מוכנה. השתמשו ב"החל הקצאת מעבדים" כדי להחיל אותה.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">כללים קבועים אינם זמינים.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">שגיאה בהחלת הקצאת המעבדים: {0}</sys:String>
-    <sys:String x:Key="Msg_Process_RealtimePriorityIsBlocked">עדיפות זמן אמת חסומה</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">שגיאה בהגדרת העדיפות: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ExecutablePathIsUnavailableFor">נתיב קובץ ההפעלה אינו זמין עבור {0}.</sys:String>
     <sys:String x:Key="Msg_Process_CouldNotOpenExecutableLocation">לא ניתן לפתוח את מיקום קובץ ההפעלה: {0}</sys:String>

@@ -1408,7 +1408,6 @@
     <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Sélection de processeurs préparée. Utilisez Appliquer l'affectation processeur pour l'appliquer.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Les règles persistantes ne sont pas disponibles.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Erreur lors de l'application de l'affectation processeur : {0}</sys:String>
-    <sys:String x:Key="Msg_Process_RealtimePriorityIsBlocked">La priorité Temps réel est bloquée</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Erreur lors de la définition de la priorité : {0}</sys:String>
     <sys:String x:Key="Msg_Process_ExecutablePathIsUnavailableFor">Le chemin de l'exécutable n'est pas disponible pour {0}.</sys:String>
     <sys:String x:Key="Msg_Process_CouldNotOpenExecutableLocation">Impossible d'ouvrir l'emplacement de l'exécutable : {0}</sys:String>

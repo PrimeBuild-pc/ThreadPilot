@@ -1408,7 +1408,6 @@
     <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Đã chuẩn bị lựa chọn CPU. Dùng Áp dụng gán CPU để áp dụng.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Quy tắc cố định không khả dụng.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Lỗi khi áp dụng gán CPU: {0}</sys:String>
-    <sys:String x:Key="Msg_Process_RealtimePriorityIsBlocked">Ưu tiên Thời gian thực bị chặn</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Lỗi khi đặt mức ưu tiên: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ExecutablePathIsUnavailableFor">Không có đường dẫn tệp thực thi cho {0}.</sys:String>
     <sys:String x:Key="Msg_Process_CouldNotOpenExecutableLocation">Không mở được vị trí tệp thực thi: {0}</sys:String>

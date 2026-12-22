@@ -1408,7 +1408,6 @@
     <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Wybór procesorów przygotowany. Użyj polecenia Zastosuj przypisanie procesorów.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Trwałe reguły są niedostępne.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Błąd stosowania przypisania procesorów: {0}</sys:String>
-    <sys:String x:Key="Msg_Process_RealtimePriorityIsBlocked">Priorytet czasu rzeczywistego jest zablokowany</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Błąd ustawiania priorytetu: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ExecutablePathIsUnavailableFor">Ścieżka pliku wykonywalnego dla {0} jest niedostępna.</sys:String>
     <sys:String x:Key="Msg_Process_CouldNotOpenExecutableLocation">Nie udało się otworzyć lokalizacji pliku wykonywalnego: {0}</sys:String>

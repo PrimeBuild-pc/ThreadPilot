@@ -1408,7 +1408,6 @@
     <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Pilihan CPU sudah disiapkan. Gunakan Terapkan Penetapan CPU untuk menerapkannya.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Aturan permanen tidak tersedia.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Kesalahan saat menerapkan penetapan CPU: {0}</sys:String>
-    <sys:String x:Key="Msg_Process_RealtimePriorityIsBlocked">Prioritas Realtime diblokir</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Kesalahan saat mengatur prioritas: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ExecutablePathIsUnavailableFor">Path file eksekusi tidak tersedia untuk {0}.</sys:String>
     <sys:String x:Key="Msg_Process_CouldNotOpenExecutableLocation">Tidak dapat membuka lokasi file eksekusi: {0}</sys:String>

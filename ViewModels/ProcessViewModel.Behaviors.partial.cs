@@ -1538,13 +1538,11 @@ namespace ThreadPilot.ViewModels
             catch (Exception ex)
             {
                 var message = ex.Message;
-                if (message.Contains(Helpers.UiText.Text("Msg_Process_RealtimePriorityIsBlocked", "Realtime priority is blocked"), StringComparison.OrdinalIgnoreCase))
+                if (message == ProcessOperationUserMessages.RealtimePriorityBlocked)
                 {
-                    message = ProcessOperationUserMessages.RealtimePriorityBlocked;
                     _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_PriorityBlocked", "Priority blocked"), message, NotificationType.Warning);
                 }
-                else if (message.Contains("Access denied", StringComparison.OrdinalIgnoreCase) ||
-                    message.Contains("anti-cheat", StringComparison.OrdinalIgnoreCase))
+                else if (AffinityApplyExceptionClassifier.IsAccessDenied(ex))
                 {
                     message = ProcessOperationUserMessages.AccessDenied;
                     _ = this.notificationService.ShowNotificationAsync(Helpers.UiText.Text("Msg_Process_PriorityBlocked", "Priority blocked"), message, NotificationType.Warning);

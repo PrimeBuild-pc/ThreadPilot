@@ -1408,7 +1408,6 @@
     <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Selezione CPU pronta. Usa Applica assegnazione CPU per applicarla.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Le regole persistenti non sono disponibili.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Errore nell'applicazione dell'assegnazione CPU: {0}</sys:String>
-    <sys:String x:Key="Msg_Process_RealtimePriorityIsBlocked">La priorità Tempo reale è bloccata</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Errore nell'impostazione della priorità: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ExecutablePathIsUnavailableFor">Il percorso dell'eseguibile non è disponibile per {0}.</sys:String>
     <sys:String x:Key="Msg_Process_CouldNotOpenExecutableLocation">Impossibile aprire il percorso dell'eseguibile: {0}</sys:String>

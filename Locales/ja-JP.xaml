@@ -1408,7 +1408,6 @@
     <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU の選択を準備しました。「CPU 割り当てを適用」で反映します。</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">永続ルールは利用できません。</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">CPU 割り当ての適用エラー: {0}</sys:String>
-    <sys:String x:Key="Msg_Process_RealtimePriorityIsBlocked">リアルタイム優先度はブロックされています</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">優先度の設定エラー: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ExecutablePathIsUnavailableFor">{0} の実行ファイルのパスを取得できません。</sys:String>
     <sys:String x:Key="Msg_Process_CouldNotOpenExecutableLocation">実行ファイルの場所を開けませんでした: {0}</sys:String>

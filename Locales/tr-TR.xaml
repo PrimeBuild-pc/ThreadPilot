@@ -1408,7 +1408,6 @@
     <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU seçimi hazırlandı. Uygulamak için CPU Atamasını Uygula'yı kullanın.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Kalıcı kurallar kullanılamıyor.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">CPU ataması uygulanırken hata: {0}</sys:String>
-    <sys:String x:Key="Msg_Process_RealtimePriorityIsBlocked">Gerçek zamanlı öncelik engellendi</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Öncelik ayarlanırken hata: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ExecutablePathIsUnavailableFor">{0} için yürütülebilir dosya yolu kullanılamıyor.</sys:String>
     <sys:String x:Key="Msg_Process_CouldNotOpenExecutableLocation">Yürütülebilir dosya konumu açılamadı: {0}</sys:String>

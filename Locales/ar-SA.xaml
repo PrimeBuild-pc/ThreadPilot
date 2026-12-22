@@ -1408,7 +1408,6 @@
     <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">تم تحضير تحديد المعالجات. استخدم «تطبيق تعيين المعالج» لتطبيقه.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">القواعد الدائمة غير متاحة.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">خطأ أثناء تطبيق تعيين المعالج: {0}</sys:String>
-    <sys:String x:Key="Msg_Process_RealtimePriorityIsBlocked">أولوية الوقت الحقيقي محظورة</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">خطأ أثناء تعيين الأولوية: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ExecutablePathIsUnavailableFor">مسار الملف التنفيذي غير متاح لـ {0}.</sys:String>
     <sys:String x:Key="Msg_Process_CouldNotOpenExecutableLocation">تعذر فتح موقع الملف التنفيذي: {0}</sys:String>

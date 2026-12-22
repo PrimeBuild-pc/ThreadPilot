@@ -1408,7 +1408,6 @@
     <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU 선택이 준비되었습니다. 'CPU 할당 적용'을 눌러 적용하세요.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">영구 규칙을 사용할 수 없습니다.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">CPU 할당 적용 오류: {0}</sys:String>
-    <sys:String x:Key="Msg_Process_RealtimePriorityIsBlocked">실시간 우선 순위는 차단되어 있습니다</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">우선 순위 설정 오류: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ExecutablePathIsUnavailableFor">{0}의 실행 파일 경로를 확인할 수 없습니다.</sys:String>
     <sys:String x:Key="Msg_Process_CouldNotOpenExecutableLocation">실행 파일 위치를 열 수 없습니다: {0}</sys:String>

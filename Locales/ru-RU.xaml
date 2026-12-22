@@ -1408,7 +1408,6 @@
     <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Выбор процессоров подготовлен. Нажмите «Применить назначение процессоров».</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Постоянные правила недоступны.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Ошибка применения назначения процессоров: {0}</sys:String>
-    <sys:String x:Key="Msg_Process_RealtimePriorityIsBlocked">Приоритет реального времени заблокирован</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Ошибка установки приоритета: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ExecutablePathIsUnavailableFor">Путь к исполняемому файлу для {0} недоступен.</sys:String>
     <sys:String x:Key="Msg_Process_CouldNotOpenExecutableLocation">Не удалось открыть расположение исполняемого файла: {0}</sys:String>

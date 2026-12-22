@@ -1408,7 +1408,6 @@
     <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Вибір ЦП підготовлено. Щоб застосувати його, скористайтеся командою «Застосувати призначення ЦП».</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Постійні правила недоступні.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Помилка застосування призначення ЦП: {0}</sys:String>
-    <sys:String x:Key="Msg_Process_RealtimePriorityIsBlocked">Пріоритет реального часу заблоковано</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Помилка встановлення пріоритету: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ExecutablePathIsUnavailableFor">Шлях до виконуваного файлу для {0} недоступний.</sys:String>
     <sys:String x:Key="Msg_Process_CouldNotOpenExecutableLocation">Не вдалося відкрити розташування виконуваного файлу: {0}</sys:String>

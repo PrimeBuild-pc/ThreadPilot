@@ -1408,7 +1408,6 @@
     <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU selection staged. Use Apply CPU Assignment to apply it.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Persistent rules are unavailable.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Error applying CPU assignment: {0}</sys:String>
-    <sys:String x:Key="Msg_Process_RealtimePriorityIsBlocked">Realtime priority is blocked</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Error setting priority: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ExecutablePathIsUnavailableFor">Executable path is unavailable for {0}.</sys:String>
     <sys:String x:Key="Msg_Process_CouldNotOpenExecutableLocation">Could not open executable location: {0}</sys:String>

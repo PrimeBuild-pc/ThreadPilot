@@ -1408,7 +1408,6 @@
     <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU 選取已暫存。請使用「套用 CPU 指派」使其生效。</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">無法使用持續性規則。</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">套用 CPU 指派時發生錯誤：{0}</sys:String>
-    <sys:String x:Key="Msg_Process_RealtimePriorityIsBlocked">已封鎖即時優先順序</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">設定優先順序時發生錯誤：{0}</sys:String>
     <sys:String x:Key="Msg_Process_ExecutablePathIsUnavailableFor">無法取得 {0} 的可執行檔路徑。</sys:String>
     <sys:String x:Key="Msg_Process_CouldNotOpenExecutableLocation">無法開啟可執行檔位置：{0}</sys:String>
