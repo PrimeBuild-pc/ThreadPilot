@@ -16,6 +16,35 @@ public sealed class UninstallCleanupTests
         Assert.Equal(expected, UninstallCleanup.IsProcessProfile(stream));
     }
 
+    [Fact]
+    public void CleanupRemovesInterruptFilesButKeepsTheDisabledDeviceList()
+    {
+        var folder = Directory.CreateTempSubdirectory("tp-uninstall-").FullName;
+        try
+        {
+            var root = Directory.CreateDirectory(Path.Combine(folder, "roaming")).FullName;
+            var temp = Directory.CreateDirectory(Path.Combine(folder, "temp")).FullName;
+            File.WriteAllText(Path.Combine(root, "interrupt_baseline.json"), "{}");
+            File.WriteAllText(Path.Combine(root, "interrupt_tweaks.json"), "{}");
+            var disabled = Path.Combine(root, "disabled_devices.json");
+            File.WriteAllText(disabled, "[]");
+
+            UninstallCleanup.RemoveUserData(root, Path.Combine(folder, "local"), temp, []);
+            Assert.Equal([disabled], Directory.GetFiles(root));
+
+            File.Delete(disabled);
+            var residuals = new List<string>();
+            File.WriteAllText(Path.Combine(root, "interrupt_baseline.json"), "{}");
+            UninstallCleanup.RemoveUserData(root, Path.Combine(folder, "local"), temp, residuals);
+            Assert.Empty(residuals);
+            Assert.False(Directory.Exists(root));
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
     [Theory]
     [InlineData("SETTINGS.JSON", true)]
     [InlineData("settings.json.bak", true)]

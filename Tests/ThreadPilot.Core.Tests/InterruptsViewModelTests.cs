@@ -511,6 +511,46 @@ namespace ThreadPilot.Core.Tests
             Assert.Contains("dxgkrnl.sys", Assert.Single(viewModel.DeviceRows).DriverLoadText);
         }
 
+        [Theory]
+        [InlineData(0, true)]
+        [InlineData(null, false)]
+        public async Task RssRow_CanApplyOnlyWhenTheDriverExposesTheFirstCpu(int? baseProcessor, bool canApply)
+        {
+            var harness = new Harness();
+            harness.Diagnostics.Setup(service => service.GetNetworkRssAsync(It.IsAny<CancellationToken>()))
+                .ReturnsAsync([new NetworkRssInfo("nic", "NIC", "key", Connected: true, Enabled: true, baseProcessor, null, null, null)]);
+            var viewModel = harness.CreateViewModel();
+
+            await viewModel.LoadAsync();
+
+            var row = Assert.Single(viewModel.RssRows);
+            Assert.Equal(canApply, row.CanApply);
+            Assert.Equal(canApply, row.BlockedReason.Length == 0);
+        }
+
+        [Fact]
+        public async Task ApplyAgain_SaysSoWhenThereIsNothingToChange()
+        {
+            var viewModel = new Harness().CreateViewModel();
+            await viewModel.LoadAsync();
+
+            await viewModel.ApplyAgainAsync();
+
+            Assert.StartsWith("Nothing to change", viewModel.StatusMessage);
+        }
+
+        [Fact]
+        public async Task Measure_WithoutSamplesShowsAnError()
+        {
+            var viewModel = new Harness().CreateViewModel();
+            await viewModel.LoadAsync();
+
+            await viewModel.MeasureAsync();
+
+            Assert.False(viewModel.HasMeasurement);
+            Assert.True(viewModel.HasError);
+        }
+
         private static CpuInterruptLoad Load(int cpu, double driverPercent) => new(cpu, driverPercent + 5, driverPercent, 100);
 
         private static InterruptDevice Device(
