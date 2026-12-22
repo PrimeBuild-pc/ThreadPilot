@@ -34,6 +34,18 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public void CpuAssignmentModeOptions_AreAnnouncedByLabelAndExplainThemselves()
+        {
+            var viewModel = CreateViewModel(new FakeRuleStore([]), new Mock<IProcessRuleCreationService>().Object);
+
+            Assert.All(viewModel.SavedRuleCpuAssignmentModeOptions, option =>
+            {
+                Assert.Equal(option.Label, option.ToString());
+                Assert.False(string.IsNullOrWhiteSpace(option.Help));
+            });
+        }
+
+        [Fact]
         public async Task RefreshSavedProcessRulesAsync_ListsWhatEachRuleActuallyApplies()
         {
             var store = new FakeRuleStore(
@@ -59,6 +71,42 @@ namespace ThreadPilot.Core.Tests
             Assert.Contains("Memory Low", row.Applies);
             Assert.Equal("AffinityMask", row.Mode);
             Assert.True(viewModel.HasSavedProcessRules);
+        }
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task RefreshSavedProcessRulesAsync_KeepsTheOpenRuleAndItsUnsavedChanges(bool saveSucceeds)
+        {
+            var store = new FakeRuleStore(
+            [
+                new PersistentProcessRule { Id = "rule-1", ProcessName = "cs2", IsEnabled = true },
+            ]);
+            var ruleService = new Mock<IProcessRuleCreationService>();
+            ruleService
+                .Setup(service => service.UpdateRuleAsync(It.IsAny<PersistentProcessRule>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync((PersistentProcessRule rule, CancellationToken _) =>
+                {
+                    store.Rules = saveSucceeds ? [rule] : store.Rules;
+                    return new ProcessRuleCreationResult { Success = saveSucceeds, UserMessage = "result" };
+                });
+            var viewModel = CreateViewModel(store, ruleService.Object);
+            await viewModel.RefreshSavedProcessRulesAsync();
+            viewModel.SelectedSavedProcessRule = viewModel.SavedProcessRules[0];
+            viewModel.SavedRulePriority = "High";
+
+            // Leaving the page and coming back reloads the list.
+            await viewModel.RefreshSavedProcessRulesAsync();
+
+            Assert.Equal(viewModel.SavedProcessRules[0], viewModel.SelectedSavedProcessRule);
+            Assert.Equal("High", viewModel.SavedRulePriority);
+            Assert.True(viewModel.HasPendingRuleChanges);
+
+            await viewModel.SaveSavedProcessRuleCommand.ExecuteAsync(null);
+
+            Assert.Equal(viewModel.SavedProcessRules[0], viewModel.SelectedSavedProcessRule);
+            Assert.Equal("High", viewModel.SavedRulePriority);
+            Assert.Equal(!saveSucceeds, viewModel.HasPendingRuleChanges);
         }
 
         [Fact]
