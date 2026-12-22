@@ -5,8 +5,49 @@ This document describes the current production packaging and distribution contra
 ## Prerequisites
 
 - Windows 11 build machine (or GitHub Actions `windows-latest`)
-- .NET SDK 8.x
+- .NET SDK 8.0.400 or a later 8.0 version (`global.json`)
+- Visual Studio C++ build tools, for `tp.exe` (Native AOT)
+- [Inno Setup 6](https://jrsoftware.org/isinfo.php) with `iscc.exe` in the PATH, for the installer
 - SignPath production access and protected workflow configuration when signing a public release
+
+## Validating packages
+
+None of the local checks needs a tag, a secret or a publication.
+
+### On your PC
+
+Replace `<version>` with the version in `ThreadPilot.csproj`.
+
+| Check | Command | It worked when |
+|---|---|---|
+| Installer | `build/build-installer.ps1 -Version <version>` | `artifacts/release/installer/ThreadPilot_v<version>_Setup.exe` exists |
+| Portable ZIP | `build/build-release.ps1 -Version <version>` | `Installer/Output/v<version>/ThreadPilot_v<version>_Portable.zip` contains `ThreadPilot.exe`, `tp.exe` and `uninstall.bat` |
+| WinGet manifests | [below](#winget-manifest-generation) | three YAML files with the right version, URL and SHA-256 |
+| Chocolatey package | [below](#chocolatey-validation-and-publish), with `-DryRun` | `threadpilot.<version>.nupkg` exists and the output says "without push" |
+| Store MSIX | [`packaging/msix/README.md`](../../packaging/msix/README.md) | the script ends without errors; needs the exact SDK versions in `packaging/msix/identity.json` |
+
+Test the installer in Windows Sandbox or a virtual machine, not on your everyday system.
+
+### On GitHub
+
+| Workflow | Who | How |
+|---|---|---|
+| [`ci-devsecops.yml`](../../.github/workflows/ci-devsecops.yml) | everyone | runs on each pull request: formatting, build, tests, dependency audit, secret scan |
+| [`release.yml`](../../.github/workflows/release.yml), dry run | maintainer | **Run workflow** with `dry_run_publish` = `true` (the default). It publishes nothing, but it signs with the SignPath test certificate and stops without the `SIGNPATH_API_TOKEN` secret, so it does not work on a fork |
+| [`store-package-preview.yml`](../../.github/workflows/store-package-preview.yml) | maintainer | runs only for the owner, on `main` of this repository |
+| Release tag, SignPath production signing, WinGet, Chocolatey push, Store submission | maintainer | need protected credentials |
+
+After a `release.yml` dry run, inspect these **CI artifacts** on the run page:
+
+- `release-installer`, `release-portable` and `release-checksums`: the hashes in `SHA256SUMS.txt` must match the two files.
+- `winget-manifests`: version, URL and SHA-256.
+- `release-packages` and `sbom`: internal build output and dependency list.
+
+The run is good when `build` and `smoke-test` are green and the `release` job is skipped. For the Store preview, the artifact `store-preview-<commit>` holds one `*-Store.msix` and its matching `SHA256SUMS.txt`.
+
+CI artifacts expire and are for checking only. What users download is listed in [Release Asset Contract](#release-asset-contract).
+
+Checks that need a person (Store installation, updates, uninstall) are tracked in [#163](https://github.com/PrimeBuild-pc/ThreadPilot/issues/163).
 
 ## Publish Profiles
 
@@ -38,18 +79,14 @@ Output folder:
 ### 2) Inno Setup Installer (primary)
 
 ```powershell
-iscc /DMyAppVersion=<version> /DMyAppSourceDir="..\\artifacts\\release\\singlefile" Installer/setup.iss
-```
-
-Recommended local command (prevents stale publish output by forcing a fresh publish before ISCC):
-
-```powershell
 powershell -ExecutionPolicy Bypass -File build/build-installer.ps1 -Version <version>
 ```
 
+The script publishes `ThreadPilot.exe` and `tp.exe` again before it calls ISCC, so the installer never contains stale files.
+
 The installer now uses Inno Setup native dynamic theming (`WizardStyle=modern dynamic windows11`) and follows the current Windows light/dark preference at startup.
 
-Optional override for QA/troubleshooting:
+Optional override for QA/troubleshooting (run the script above first: ISCC needs both executables in `singlefile`):
 
 ```powershell
 iscc /DMyWizardStyle="modern dark windows11" /DMyAppVersion=<version> /DMyAppSourceDir="..\\artifacts\\release\\singlefile" Installer/setup.iss
@@ -75,27 +112,17 @@ The release workflow submits application executables and the installer to SignPa
 
 The workflow generates the public portable archive and `SHA256SUMS.txt` after the signing stage. The manifest contains hashes for the final public installer and portable ZIP, but it is not detached-signed. See the [release signing guide](../RELEASE_SIGNING.md) for the updater's current limitations and the maintainer prerequisites for enforcing the production publisher identity.
 
-## Classic Installer
-
-Use Inno Setup script (`Installer/setup.iss`) for primary end-user installer packaging.
-
-```powershell
-iscc Installer/setup.iss
-```
-
 ## Recommended Release Sequence
 
 1. `dotnet restore`
 2. `dotnet build ThreadPilot_1.sln --configuration Release`
 3. `dotnet test Tests/ThreadPilot.Core.Tests/ThreadPilot.Core.Tests.csproj --configuration Release --collect:"XPlat Code Coverage" --settings "Tests/ThreadPilot.Core.Tests/coverlet.runsettings" --results-directory TestResults`
-4. Publish Single-file and ReadyToRun profiles
+4. Publish Single-file and ReadyToRun profiles, and `tp.exe` (`build/publish-tp.ps1`)
 5. Build Inno Setup installer from Single-file output
 6. Sign the application executables and installer through SignPath when the release policy requires it
 7. Build the public portable archive from the final signed executable
 8. Generate SHA-256 checksums from the final installer and portable archive
 9. Generate winget manifests and upload release artifacts
-
-## Release Asset Contract
 
 ## Release Asset Contract
 

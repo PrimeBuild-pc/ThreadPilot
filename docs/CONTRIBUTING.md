@@ -8,13 +8,33 @@ Thanks for helping improve ThreadPilot.
 - For security issues, do not open a public issue. Follow the process in [SECURITY.md](SECURITY.md).
 
 ## Development Setup
-1. Install .NET 8 SDK.
-2. Clone the repository.
-3. Restore and build:
-   - dotnet restore ThreadPilot_1.sln
-   - dotnet build ThreadPilot_1.sln --configuration Release
-4. Run application:
-   - dotnet run --project ThreadPilot.csproj --configuration Release
+You need Windows 11, Git and the **.NET 8 SDK, 8.0.400 or a later 8.0 version** ([global.json](../global.json) selects it even when newer major versions are installed). No secrets or credentials are needed.
+
+Restore, build and test a clean checkout, with the same solution and test project as CI:
+
+```powershell
+git clone https://github.com/PrimeBuild-pc/ThreadPilot.git
+cd ThreadPilot
+dotnet restore ThreadPilot_1.sln
+dotnet build ThreadPilot_1.sln --configuration Release
+dotnet test Tests/ThreadPilot.Core.Tests/ThreadPilot.Core.Tests.csproj --configuration Release
+```
+
+It worked when the build ends with 0 errors and no test fails. CI also builds Debug.
+
+The formatting check is only advisory in CI, because older files still have differences. Check just the files you changed:
+
+```powershell
+dotnet format ThreadPilot_1.sln --verify-no-changes --include path/to/YourFile.cs
+```
+
+Run the application (it asks for administrator rights):
+
+```powershell
+dotnet run --project ThreadPilot.csproj --configuration Release
+```
+
+Changing the installer, the portable ZIP or a package? See [Validating packages](release/PACKAGING.md#validating-packages).
 
 ## Branch and Commit Guidelines
 - Use short-lived feature branches.
