@@ -41,7 +41,7 @@
                     <DropShadowEffect BlurRadius="12" ShadowDepth="0" Opacity="0.18"/>
                 </Border.Effect>
                 <StackPanel>
-                    <TextBlock Text="{DynamicResource SettingsWindow_UnsavedTitle}"
+                    <TextBlock Text="{DynamicResource SettingsWindow_UnsavedTitle}" TextWrapping="Wrap"
                                FontSize="22"
                                FontWeight="SemiBold"
                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"

@@ -22,7 +22,7 @@
             <DropShadowEffect BlurRadius="12" ShadowDepth="0" Opacity="0.18"/>
         </Border.Effect>
         <StackPanel>
-            <TextBlock Text="{DynamicResource MonitoringDisableDialog_Title}"
+            <TextBlock Text="{DynamicResource MonitoringDisableDialog_Title}" TextWrapping="Wrap"
                        FontSize="22"
                        FontWeight="SemiBold"
                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"

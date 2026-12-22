@@ -24,7 +24,7 @@
         </Border.Effect>
         <DockPanel>
             <StackPanel DockPanel.Dock="Top">
-                <TextBlock Text="{DynamicResource InterruptsView_LayoutTitle}" FontSize="22" FontWeight="SemiBold"
+                <TextBlock Text="{DynamicResource InterruptsView_LayoutTitle}" TextWrapping="Wrap" FontSize="22" FontWeight="SemiBold"
                            Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,0,0,8"/>
                 <TextBlock Text="{DynamicResource InterruptsView_LayoutDescription}" TextWrapping="Wrap"
                            Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,12"/>
