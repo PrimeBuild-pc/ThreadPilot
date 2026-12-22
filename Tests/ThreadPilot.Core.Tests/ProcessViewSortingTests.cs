@@ -55,6 +55,8 @@ namespace ThreadPilot.Core.Tests
                 window.UpdateLayout();
             }
 
+            Click("Name");
+            Assert.Equal("abc", Order());
             Click("ProcessId");
             Assert.Equal("abc", Order());
             Click("CpuUsage");
@@ -90,7 +92,9 @@ namespace ThreadPilot.Core.Tests
                 "xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' " +
                 "xmlns:c='clr-namespace:ThreadPilot.Converters;assembly=ThreadPilot' AutoGenerateColumns='False' CanUserSortColumns='True'>" +
                 "<DataGrid.Resources><c:BytesToMbConverter x:Key='BytesToMbConverter'/><c:CpuUsageDisplayConverter x:Key='CpuUsageDisplayConverter'/></DataGrid.Resources>" +
-                columns.ToString().Replace("xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\"", string.Empty) +
+                columns.ToString()
+                    .Replace("xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\"", string.Empty)
+                    .Replace("clr-namespace:ThreadPilot.Helpers", "clr-namespace:ThreadPilot.Helpers;assembly=ThreadPilot") +
                 "</DataGrid>";
             return (DataGrid)XamlReader.Parse(xaml);
         }
