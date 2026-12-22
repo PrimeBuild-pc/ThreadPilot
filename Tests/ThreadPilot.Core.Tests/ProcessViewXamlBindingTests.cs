@@ -169,7 +169,9 @@ namespace ThreadPilot.Core.Tests
             Assert.Contains("BorderSubtleBrush", serialized, StringComparison.Ordinal);
             Assert.Contains("TextPrimaryBrush", serialized, StringComparison.Ordinal);
             Assert.Contains("TextDisabledBrush", serialized, StringComparison.Ordinal);
-            Assert.DoesNotContain("Grid.IsSharedSizeScope", serialized, StringComparison.Ordinal);
+            // The menu templates live in the view's resources; the CPU buttons use a shared size on purpose.
+            var resources = document.Root!.Elements().First(element => element.Name.LocalName == "UserControl.Resources");
+            Assert.DoesNotContain("Grid.IsSharedSizeScope", resources.ToString(), StringComparison.Ordinal);
             Assert.DoesNotContain("IconPresenter", serialized, StringComparison.Ordinal);
             Assert.DoesNotContain("GlyphPanel", serialized, StringComparison.Ordinal);
             Assert.DoesNotContain("Checkmark", serialized, StringComparison.Ordinal);
