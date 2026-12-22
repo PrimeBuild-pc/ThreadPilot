@@ -960,18 +960,15 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
+            var restarted = false;
             try
             {
                 // Measure stays off while devices restart: a sample taken meanwhile would be meaningless.
                 this.IsSampling = true;
                 this.SetStatus(this.Localize("Interrupts_StatusRestarting", "Restarting devices..."));
                 var result = await this.deviceControl.RestartAsync(restartable);
-                if (!await this.ReportDeviceControlAsync("Restart devices", string.Join(", ", restartable.Select(device => device.Name)), result))
-                {
-                    return;
-                }
-
-                if (!result.RestartRequired)
+                restarted = await this.ReportDeviceControlAsync("Restart devices", string.Join(", ", restartable.Select(device => device.Name)), result);
+                if (restarted && !result.RestartRequired)
                 {
                     this.restartedSinceOpen.UnionWith(restartable.Select(device => device.InstanceId));
                 }
@@ -979,15 +976,18 @@ namespace ThreadPilot.ViewModels
             catch (Exception ex)
             {
                 this.SetError(this.Localize("Interrupts_StatusFailedFormat", "{0}: not applied. {1}", string.Join(", ", restartable.Select(device => device.Name)), ex.Message), ex);
-                return;
             }
             finally
             {
                 this.IsSampling = false;
             }
 
+            // Also after a failure: some devices may have restarted, and the failed one may be stopped.
             await this.RefreshDevicesAsync();
-            await this.MeasureAsync();
+            if (restarted)
+            {
+                await this.MeasureAsync();
+            }
         }
 
         private string DescribeRestartEffects(IReadOnlyList<InterruptDevice> affected)

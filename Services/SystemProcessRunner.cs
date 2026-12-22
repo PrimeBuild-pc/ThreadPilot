@@ -41,11 +41,17 @@ namespace ThreadPilot.Services
 
             var outputTask = process.StandardOutput.ReadToEndAsync();
             var errorTask = process.StandardError.ReadToEndAsync();
-            var exitTask = process.WaitForExitAsync();
-            var completedTask = await Task.WhenAny(exitTask, Task.Delay(timeout)).ConfigureAwait(false);
+            var finished = Task.WhenAll(process.WaitForExitAsync(), outputTask, errorTask);
 
-            if (completedTask != exitTask)
+            // The timeout also covers the output: a child can keep the pipes open after the process ends,
+            // and a process stuck in a driver survives Kill.
+            if (await Task.WhenAny(finished, Task.Delay(timeout)).ConfigureAwait(false) != finished)
             {
+                if (process.HasExited)
+                {
+                    return new ProcessRunResult(process.ExitCode, Completed(outputTask), Completed(errorTask));
+                }
+
                 try
                 {
                     process.Kill(entireProcessTree: true);
@@ -55,11 +61,14 @@ namespace ThreadPilot.Services
                     // Best-effort kill for timed-out processes.
                 }
 
-                return new ProcessRunResult(-1, await outputTask.ConfigureAwait(false), $"Process timeout after {timeout.TotalSeconds} seconds");
+                await Task.WhenAny(outputTask, Task.Delay(TimeSpan.FromSeconds(1))).ConfigureAwait(false);
+                return new ProcessRunResult(-1, Completed(outputTask), $"Process timeout after {timeout.TotalSeconds} seconds");
             }
 
-            await exitTask.ConfigureAwait(false);
+            await finished.ConfigureAwait(false);
             return new ProcessRunResult(process.ExitCode, await outputTask.ConfigureAwait(false), await errorTask.ConfigureAwait(false));
         }
+
+        private static string Completed(Task<string> output) => output.IsCompletedSuccessfully ? output.Result : string.Empty;
     }
 }
