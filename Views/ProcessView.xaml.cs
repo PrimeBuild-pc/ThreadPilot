@@ -28,6 +28,8 @@ namespace ThreadPilot.Views
                 item.Unchecked += save;
             }
 
+            KeepHeaderSortLive(this.ProcessList);
+
             // The table follows its columns when one is shown, hidden or resized by the user.
             foreach (var column in this.ProcessList.Columns)
             {
@@ -38,6 +40,9 @@ namespace ThreadPilot.Views
                 }
             }
         }
+
+        // The list is updated in place, so without live sorting a column sort kept the order it had when clicked.
+        internal static void KeepHeaderSortLive(DataGrid grid) => grid.Items.IsLiveSorting = true;
 
         private const double DetailMinWidth = 400;
 
