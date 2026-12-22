@@ -1568,6 +1568,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">هسته‌های فیزیکی ({0}) - {1} هسته</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">پاک‌سازی ThreadPilot پیش از حذف نصب</sys:String>
     <sys:String x:Key="MasksView_PresetEditHint">انتخاب ماسک در اینجا فقط پیش‌تنظیم را ویرایش می‌کند. تا وقتی آن را روی یک فرایند اعمال نکنید یا در قانون فرایند ذخیره نکنید، وابستگی CPU تغییر نمی‌کند.</sys:String>
+    <sys:String x:Key="MasksView_PresetOnlyHelp">انتخاب ماسک در اینجا فقط پیش‌تنظیم را ویرایش می‌کند. تا وقتی آن را روی یک فرایند اعمال نکنید یا در قانون فرایند ذخیره نکنید، وابستگی CPU تغییر نمی‌کند.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">استفاده‌شده</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">سنجه‌های زنده:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">آخرین به‌روزرسانی سنجه‌ها:</sys:String>

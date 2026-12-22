@@ -1568,6 +1568,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">ליבות פיזיות ({0}) - {1} ליבות</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">ניקוי ThreadPilot לפני הסרת ההתקנה</sys:String>
     <sys:String x:Key="MasksView_PresetEditHint">בחירת מסכה כאן רק עורכת את ההגדרה הקבועה מראש. זיקת המעבד לא משתנה עד שתחיל אותה על תהליך או תשמור אותה בכלל תהליך.</sys:String>
+    <sys:String x:Key="MasksView_PresetOnlyHelp">בחירת מסכה כאן רק עורכת את ההגדרה הקבועה מראש. זיקת המעבד לא משתנה עד שתחיל אותה על תהליך או תשמור אותה בכלל תהליך.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">בשימוש</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">מדדים חיים:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">עדכון מדדים אחרון:</sys:String>

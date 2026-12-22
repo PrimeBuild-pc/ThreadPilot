@@ -1568,6 +1568,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Núcleos físicos ({0}) - {1} núcleos</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Limpar o ThreadPilot antes de desinstalar</sys:String>
     <sys:String x:Key="MasksView_PresetEditHint">Selecionar uma máscara aqui apenas edita a predefinição. A afinidade de CPU não muda até que você a aplique a um processo ou a salve em uma regra de processo.</sys:String>
+    <sys:String x:Key="MasksView_PresetOnlyHelp">Selecionar uma máscara aqui apenas edita a predefinição. A afinidade de CPU não muda até que você a aplique a um processo ou a salve em uma regra de processo.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">em uso</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Métricas em tempo real:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Última atualização das métricas:</sys:String>

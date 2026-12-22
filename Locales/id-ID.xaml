@@ -1568,6 +1568,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Core Fisik ({0}) - {1} core</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Bersihkan ThreadPilot sebelum dicopot</sys:String>
     <sys:String x:Key="MasksView_PresetEditHint">Memilih mask di sini hanya mengedit preset. Afinitas CPU tidak berubah sampai Anda menerapkannya ke proses atau menyimpannya dalam aturan proses.</sys:String>
+    <sys:String x:Key="MasksView_PresetOnlyHelp">Memilih mask di sini hanya mengedit preset. Afinitas CPU tidak berubah sampai Anda menerapkannya ke proses atau menyimpannya dalam aturan proses.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">terpakai</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Metrik langsung:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Pembaruan metrik terakhir:</sys:String>

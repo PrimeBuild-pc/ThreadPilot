@@ -1568,6 +1568,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">물리 코어({0}) - 코어 {1}개</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">제거하기 전에 ThreadPilot 정리</sys:String>
     <sys:String x:Key="MasksView_PresetEditHint">여기에서 마스크를 선택하면 프리셋만 편집됩니다. 프로세스에 적용하거나 프로세스 규칙에 저장하기 전까지는 CPU 선호도가 바뀌지 않습니다.</sys:String>
+    <sys:String x:Key="MasksView_PresetOnlyHelp">여기에서 마스크를 선택하면 프리셋만 편집됩니다. 프로세스에 적용하거나 프로세스 규칙에 저장하기 전까지는 CPU 선호도가 바뀌지 않습니다.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">사용 중</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">실시간 메트릭:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">마지막 메트릭 업데이트:</sys:String>

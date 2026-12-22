@@ -1568,6 +1568,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Rdzenie fizyczne ({0}) - rdzenie: {1}</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Wyczyść ThreadPilot przed odinstalowaniem</sys:String>
     <sys:String x:Key="MasksView_PresetEditHint">Wybranie maski w tym miejscu edytuje tylko ustawienie wstępne. Koligacja procesora nie zmieni się, dopóki nie zastosujesz maski do procesu lub nie zapiszesz jej w regule procesu.</sys:String>
+    <sys:String x:Key="MasksView_PresetOnlyHelp">Wybranie maski w tym miejscu edytuje tylko ustawienie wstępne. Koligacja procesora nie zmieni się, dopóki nie zastosujesz maski do procesu lub nie zapiszesz jej w regule procesu.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">w użyciu</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Metryki na żywo:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Ostatnia aktualizacja metryk:</sys:String>

@@ -1568,6 +1568,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">الأنوية الفعلية ({0}) - {1} من الأنوية</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">تنظيف ThreadPilot قبل إلغاء التثبيت</sys:String>
     <sys:String x:Key="MasksView_PresetEditHint">اختيار قناع هنا يعدّل الإعداد المسبق فقط. لا يتغير ارتباط المعالج حتى تطبّق القناع على عملية أو تحفظه في قاعدة عملية.</sys:String>
+    <sys:String x:Key="MasksView_PresetOnlyHelp">اختيار قناع هنا يعدّل الإعداد المسبق فقط. لا يتغير ارتباط المعالج حتى تطبّق القناع على عملية أو تحفظه في قاعدة عملية.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">مستخدمة</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">المقاييس المباشرة:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">آخر تحديث للمقاييس:</sys:String>

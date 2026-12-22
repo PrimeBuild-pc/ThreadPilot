@@ -1568,6 +1568,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Lõi vật lý ({0}) - {1} lõi</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Dọn dẹp ThreadPilot trước khi gỡ cài đặt</sys:String>
     <sys:String x:Key="MasksView_PresetEditHint">Chọn mặt nạ ở đây chỉ chỉnh sửa mẫu đặt sẵn. CPU affinity không thay đổi cho đến khi bạn áp dụng mặt nạ cho một tiến trình hoặc lưu vào quy tắc tiến trình.</sys:String>
+    <sys:String x:Key="MasksView_PresetOnlyHelp">Chọn mặt nạ ở đây chỉ chỉnh sửa mẫu đặt sẵn. CPU affinity không thay đổi cho đến khi bạn áp dụng mặt nạ cho một tiến trình hoặc lưu vào quy tắc tiến trình.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">đã dùng</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Số liệu trực tiếp:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Lần cập nhật số liệu gần nhất:</sys:String>

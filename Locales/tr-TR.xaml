@@ -1568,6 +1568,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Fiziksel çekirdekler ({0}) - {1} çekirdek</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Kaldırmadan önce ThreadPilot'ı temizle</sys:String>
     <sys:String x:Key="MasksView_PresetEditHint">Burada bir maske seçmek yalnızca ön ayarı düzenler. Maskeyi bir işleme uygulamadıkça veya bir işlem kuralına kaydetmedikçe CPU benzeşimi değişmez.</sys:String>
+    <sys:String x:Key="MasksView_PresetOnlyHelp">Burada bir maske seçmek yalnızca ön ayarı düzenler. Maskeyi bir işleme uygulamadıkça veya bir işlem kuralına kaydetmedikçe CPU benzeşimi değişmez.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">kullanılıyor</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Canlı ölçümler:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Son ölçüm güncellemesi:</sys:String>

@@ -80,10 +80,14 @@
                         </Grid.RowDefinitions>
 
                         <StackPanel Grid.Column="0">
-                            <TextBlock Text="{DynamicResource PerformanceView_OptionalDiagnostics}" Style="{StaticResource TitleTextStyle}"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{DynamicResource PerformanceView_OptionalDiagnostics}" Style="{StaticResource TitleTextStyle}"/>
+                                <Label Style="{StaticResource InfoIconStyle}"
+                                       AutomationProperties.Name="{DynamicResource PerformanceView_OptionalDiagnostics}"
+                                       AutomationProperties.HelpText="{DynamicResource PerformanceView_DiagnosticsDesc2}"/>
+                            </StackPanel>
                             <TextBlock Text="{DynamicResource PerformanceView_DiagnosticsDesc1}" Style="{StaticResource LabelTextStyle}" Margin="0,4,0,0"/>
                             <Button HorizontalAlignment="Left" Margin="0,4" Padding="8,3" Content="{DynamicResource GameDiagnostics_Compare}" Click="CompareCaptures"/>
-                            <TextBlock Text="{DynamicResource PerformanceView_DiagnosticsDesc2}" Style="{StaticResource LabelTextStyle}" Margin="0,2,0,0"/>
                         </StackPanel>
 
                         <WrapPanel Grid.Row="1" HorizontalAlignment="Right" ItemHeight="32" Margin="0,8,0,0">

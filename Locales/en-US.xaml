@@ -98,6 +98,7 @@
     <!-- MasksView -->
     <sys:String x:Key="MasksView_Title">CPU Masks</sys:String>
     <sys:String x:Key="MasksView_Subtitle">Reusable core selections for processes and rules.</sys:String>
+    <sys:String x:Key="MasksView_PresetOnlyHelp">Selecting a mask here only edits the preset. It does not change CPU affinity until you apply it to a process or save it in a process rule.</sys:String>
     <sys:String x:Key="MasksView_New">New</sys:String>
     <sys:String x:Key="MasksView_Delete">Delete</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Duplicate Mask</sys:String>
