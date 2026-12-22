@@ -236,7 +236,8 @@
                                 </ContextMenu>
                             </ui:DropDownButton.Flyout>
                         </ui:DropDownButton>
-                        <ComboBox Margin="8,0,0,0" MinWidth="140"
+                        <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" Text="{DynamicResource ProcessView_SortBy}"/>
+                        <ComboBox Margin="6,0,0,0" MinWidth="140"
                                   SelectedValue="{Binding SortMode}"
                                   SelectedValuePath="Tag"
                                   ToolTip="{DynamicResource ProcessView_SortByTooltip}"

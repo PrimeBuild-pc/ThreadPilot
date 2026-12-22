@@ -54,8 +54,8 @@ namespace ThreadPilot.Views
             this.workspaceSize = e.NewSize;
             this.ArrangeDetails();
 
-            // Below ~820 px the buttons would squeeze the search box to a few letters: give it its own row.
-            var stacked = e.NewSize.Width < 820;
+            // Below ~900 px the buttons would squeeze the search box to a few letters: give it its own row.
+            var stacked = e.NewSize.Width < 900;
             Grid.SetRow(this.ToolbarActions, stacked ? 1 : 0);
             Grid.SetColumn(this.ToolbarActions, stacked ? 0 : 1);
             this.ToolbarActions.Margin = stacked ? new System.Windows.Thickness(-8, 8, 0, 0) : default;
