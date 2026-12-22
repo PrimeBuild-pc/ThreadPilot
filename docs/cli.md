@@ -85,6 +85,8 @@ tp log tail -f --level warning
 tp settings export .\threadpilot-backup.json
 ```
 
+Choosing CPUs for a game, step by step: [CPU placement recipes](cpu-assignment.md).
+
 ## Tab completion (PowerShell)
 
 ```powershell
