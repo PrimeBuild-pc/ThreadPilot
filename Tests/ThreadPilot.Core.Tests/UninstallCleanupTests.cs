@@ -35,15 +35,27 @@ public sealed class UninstallCleanupTests
             File.Delete(disabled);
             var residuals = new List<string>();
             File.WriteAllText(Path.Combine(root, "interrupt_baseline.json"), "{}");
-            UninstallCleanup.RemoveUserData(root, Path.Combine(folder, "local"), temp, residuals);
+            File.WriteAllText(Path.Combine(root, "toast-icon.png"), string.Empty);
+            var local = Directory.CreateDirectory(Path.Combine(folder, "local")).FullName;
+            File.WriteAllText(Path.Combine(local, "cli-start-tray"), string.Empty);
+            UninstallCleanup.RemoveUserData(root, local, temp, residuals);
             Assert.Empty(residuals);
             Assert.False(Directory.Exists(root));
+            Assert.False(Directory.Exists(local));
         }
         finally
         {
             Directory.Delete(folder, recursive: true);
         }
     }
+
+    [Theory]
+    [InlineData(false, 3, true)] // UAC on, normal Explorer
+    [InlineData(false, 1, true)] // standard user
+    [InlineData(true, 1, true)] // UAC off
+    [InlineData(true, 2, false)] // UAC on, Explorer run as administrator
+    public void CleanupRefusesOnlyAnElevatedShellWithALimitedHalf(bool administrator, int elevationType, bool expected) =>
+        Assert.Equal(expected, UninstallCleanup.IsSafeShellToken(administrator, elevationType));
 
     [Theory]
     [InlineData("SETTINGS.JSON", true)]
