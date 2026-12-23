@@ -339,7 +339,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">Mentett szabály törlése</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">Eltávolítja a folyamat mentett szabályát, így a ThreadPilot a folyamat indulásakor nem alkalmazza újra.</sys:String>
     
-    <sys:String x:Key="ProcessView_LastAction">A ThreadPilot utolsó művelete:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">A ThreadPilot utolsó művelete</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">Folyamatlista frissítése</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">Továbbiak betöltése</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">További folyamatok betöltése</sys:String>
@@ -1423,7 +1423,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">A jelenlegi laza CPU-hozzárendelés látható. Módosítás előkészítéséhez válasszon magmaszkot.</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">Függőben lévő magmaszk: 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">Függőben lévő magmaszk: nincs kijelölt mag</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">A CPU-kijelölés előkészítve. Az alkalmazásához használja a CPU-hozzárendelés alkalmazása parancsot.</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU-kijelölés előkészítve. Az Alkalmazás gombbal léptetheti életbe.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Az állandó szabályok nem érhetők el.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Hiba a CPU-hozzárendelés alkalmazásakor: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Hiba a prioritás beállításakor: {0}</sys:String>
@@ -1603,4 +1603,28 @@
     <sys:String x:Key="Rules_StatusFailedFormat">Sikertelen: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">hozzáférés megtagadva</sys:String>
     <sys:String x:Key="Rules_StatusProtected">folyamatvédelem blokkolta</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">Alkalmazások</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">Háttérfolyamatok</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Windows-folyamatok</sys:String>
+    <sys:String x:Key="ProcessView_Summary">Fut: {0} · Szabállyal: {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost be</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost ki</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">Alkalmazás ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">Alkalmazva: {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">Nem alkalmazva: {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">Elvetés</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">Előbeállítás vagy mentett maszk szabályként</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">CPU-előbeállítás vagy mentett maszk</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">Szabály mentése</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">Mentés és alkalmazás most</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">CPU részletei</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">64 logikai CPU felett nem érhető el, használjon mentett maszkot</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">Program: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">Logikai CPU-k ({0}): {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">Hozzárendelési mód: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">Még nincs szabály: új jön létre.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">Frissíti a(z) "{0}" szabályt: csak a CPU-hozzárendelés változik.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">A szabály most ki van kapcsolva, és be lesz kapcsolva.</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">Alkalmazva a futó folyamatra.</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">Nincs alkalmazva a futó folyamatra: {0}</sys:String>
 </ResourceDictionary>

@@ -71,6 +71,22 @@ namespace ThreadPilot.Core.Tests
 
             Click("MemoryUsage");
             Assert.Equal("cba", Order());
+
+            // Grouped (#259): the header sort holds inside each group, and a closed group stays closed.
+            grid.CanUserAddRows = false;
+            ThreadPilot.Views.ProcessView.GroupProcesses(grid);
+            processes.Single(p => p.Name == "b").HasVisibleWindow = true;
+            window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+            Assert.Equal("bca", Order());
+            Assert.Equal(
+                new object[] { ProcessGroup.Apps, ProcessGroup.Background },
+                grid.Items.Groups.Cast<System.Windows.Data.CollectionViewGroup>().Where(g => g.ItemCount > 0).Select(g => g.Name).ToArray());
+            ProcessGroup.Background.IsExpanded = false;
+            processes.Single(p => p.Name == "a").HasVisibleWindow = true;
+            window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+            Assert.False(ProcessGroup.Background.IsExpanded);
+            Assert.Equal("bac", Order());
+            ProcessGroup.Background.IsExpanded = true;
             window.Close();
         }
 

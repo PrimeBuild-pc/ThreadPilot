@@ -29,6 +29,7 @@ namespace ThreadPilot.Views
             }
 
             KeepHeaderSortLive(this.ProcessList);
+            GroupProcesses(this.ProcessList);
 
             // The table follows its columns when one is shown, hidden or resized by the user.
             foreach (var column in this.ProcessList.Columns)
@@ -43,6 +44,30 @@ namespace ThreadPilot.Views
 
         // The list is updated in place, so without live sorting a column sort kept the order it had when clicked.
         internal static void KeepHeaderSortLive(DataGrid grid) => grid.Items.IsLiveSorting = true;
+
+        // Predefined group names fix the group order whatever column the rows are sorted by.
+        internal static void GroupProcesses(DataGrid grid)
+        {
+            var groups = new System.Windows.Data.PropertyGroupDescription(
+                nameof(Models.ProcessModel.ListGroup), new ProcessGroupConverter());
+            foreach (var group in Models.ProcessGroup.All)
+            {
+                groups.GroupNames.Add(group);
+            }
+
+            grid.Items.GroupDescriptions.Add(groups);
+            grid.Items.LiveGroupingProperties.Add(nameof(Models.ProcessModel.ListGroup));
+            grid.Items.IsLiveGrouping = true;
+        }
+
+        private sealed class ProcessGroupConverter : System.Windows.Data.IValueConverter
+        {
+            public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture) =>
+                Models.ProcessGroup.All[(int)(Models.ProcessListGroup)value];
+
+            public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture) =>
+                System.Windows.Data.Binding.DoNothing;
+        }
 
         private const double DetailMinWidth = 400;
 

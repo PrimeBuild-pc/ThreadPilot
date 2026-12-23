@@ -343,7 +343,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">删除已保存的规则</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">删除此进程的已保存规则，ThreadPilot 将不再在该进程启动时应用它。</sys:String>
     
-    <sys:String x:Key="ProcessView_LastAction">最后一次 ThreadPilot 操作:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">最后一次 ThreadPilot 操作</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">刷新进程列表</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">加载更多</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">加载更多进程</sys:String>
@@ -1433,7 +1433,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">当前显示的是软性 CPU 分配。选择核心掩码以暂存更改。</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">待应用的核心掩码：0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">待应用的核心掩码：未选择核心</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU 选择已暂存。请使用“应用 CPU 分配”使其生效。</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU 选择待应用。点击“应用”使其生效。</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">持久规则不可用。</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">应用 CPU 分配时出错：{0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">设置优先级时出错：{0}</sys:String>
@@ -1603,4 +1603,28 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">运行中</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">已停止</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} 个样本</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">应用</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">后台进程</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Windows 进程</sys:String>
+    <sys:String x:Key="ProcessView_Summary">运行中：{0} · 有规则：{1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost 已开启</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost 已关闭</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">应用 ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">已应用：{0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">未应用：{0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">放弃</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">将预设或已保存的掩码设为规则</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">CPU 预设或已保存的掩码</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">保存规则</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">保存并立即应用</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">CPU 详情</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">超过 64 个逻辑 CPU 时不可用，请使用已保存的掩码</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">程序：{0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">逻辑 CPU（{0}）：{1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">分配模式：{0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">尚无规则：将新建一条。</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">更新规则“{0}”：仅更改其 CPU 分配。</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">该规则当前已停用，将被启用。</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">已应用到正在运行的进程。</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">未能应用到正在运行的进程：{0}</sys:String>
 </ResourceDictionary>

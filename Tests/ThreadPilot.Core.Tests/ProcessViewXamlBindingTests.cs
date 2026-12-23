@@ -369,7 +369,7 @@ namespace ThreadPilot.Core.Tests
 
             Assert.DoesNotContain(picker.AncestorsAndSelf(), element => element.Name.LocalName == "Expander");
             Assert.Contains("SelectedCpuAssignmentMode", pickerXml, StringComparison.Ordinal);
-            Assert.Contains("SetAffinityCommand", pickerXml, StringComparison.Ordinal);
+            Assert.Contains("ApplyPendingChangesCommand", document.ToString(), StringComparison.Ordinal);
             Assert.Contains("ProcessView_CpuCoresReadOnlyHint", pickerXml, StringComparison.Ordinal);
 
             // No control a user clicks may be parked in a statically collapsed container again.

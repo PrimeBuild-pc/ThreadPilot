@@ -61,6 +61,8 @@ namespace ThreadPilot.ViewModels
                     this.PendingEfficiencyMode = summary.EfficiencyMode;
                     break;
             }
+
+            this.UpdatePendingChanges();
         }
 
         [RelayCommand]
@@ -72,11 +74,11 @@ namespace ThreadPilot.ViewModels
         [RelayCommand]
         private Task SetContextEfficiencySystemManaged(ProcessModel? process) => this.SetContextEfficiencyModeAsync(process, ProcessEfficiencyMode.SystemManaged);
 
-        private async Task SetContextEfficiencyModeAsync(ProcessModel? process, ProcessEfficiencyMode mode)
+        private async Task<bool> SetContextEfficiencyModeAsync(ProcessModel? process, ProcessEfficiencyMode mode)
         {
             if (process == null || this.memoryPriorityService == null)
             {
-                return;
+                return false;
             }
 
             var previous = await this.memoryPriorityService.GetEfficiencyModeAsync(process);
@@ -90,7 +92,7 @@ namespace ThreadPilot.ViewModels
                     result.UserMessage,
                     $"Process: {process.Name}, PID: {process.ProcessId}, Mode: {mode}");
                 await this.UpdateSelectedProcessSummaryAsync(process);
-                return;
+                return false;
             }
 
             this.RememberPriority(undo);
@@ -100,6 +102,7 @@ namespace ThreadPilot.ViewModels
                 $"Efficiency mode changed for {process.Name}: {mode}",
                 $"PID: {process.ProcessId}");
             await this.UpdateSelectedProcessSummaryAsync(process);
+            return true;
         }
 
         private bool CanUndoPriority() => this.priorityUndo != null;

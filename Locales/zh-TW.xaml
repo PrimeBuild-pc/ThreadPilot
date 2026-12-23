@@ -339,7 +339,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">刪除已儲存的規則</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">移除此處理程序的已儲存規則，ThreadPilot 便不會在其啟動時重新套用。</sys:String>
     
-    <sys:String x:Key="ProcessView_LastAction">ThreadPilot 上次動作：</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">ThreadPilot 上次動作</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">重新整理處理程序清單</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">載入更多</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">載入更多處理程序</sys:String>
@@ -1423,7 +1423,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">目前顯示的是軟性 CPU 指派。選取核心遮罩以暫存變更。</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">待套用的核心遮罩：0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">待套用的核心遮罩：未選取核心</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU 選取已暫存。請使用「套用 CPU 指派」使其生效。</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU 選取待套用。按「套用」使其生效。</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">無法使用持續性規則。</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">套用 CPU 指派時發生錯誤：{0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">設定優先順序時發生錯誤：{0}</sys:String>
@@ -1603,4 +1603,28 @@
     <sys:String x:Key="Rules_StatusFailedFormat">失敗：{0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">存取被拒</sys:String>
     <sys:String x:Key="Rules_StatusProtected">遭處理程序保護封鎖</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">應用程式</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">背景處理程序</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Windows 處理程序</sys:String>
+    <sys:String x:Key="ProcessView_Summary">執行中：{0} · 有規則：{1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost 已開啟</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost 已關閉</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">套用 ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">已套用：{0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">未套用：{0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">捨棄</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">將預設組合或已儲存的遮罩設為規則</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">CPU 預設組合或已儲存的遮罩</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">儲存規則</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">儲存並立即套用</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">CPU 詳細資料</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">超過 64 個邏輯 CPU 時無法使用，請使用已儲存的遮罩</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">程式：{0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">邏輯 CPU（{0}）：{1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">指派模式：{0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">尚無規則：將建立新規則。</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">更新規則「{0}」：僅變更其 CPU 指派。</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">此規則目前已停用，將會啟用。</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">已套用至執行中的處理程序。</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">未能套用至執行中的處理程序：{0}</sys:String>
 </ResourceDictionary>

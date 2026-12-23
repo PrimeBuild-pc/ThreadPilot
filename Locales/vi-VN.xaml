@@ -339,7 +339,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">Xóa quy tắc đã lưu</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">Xóa quy tắc đã lưu của tiến trình này, để ThreadPilot không áp dụng lại khi tiến trình khởi động.</sys:String>
     
-    <sys:String x:Key="ProcessView_LastAction">Thao tác gần nhất của ThreadPilot:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">Thao tác gần nhất của ThreadPilot</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">Làm mới danh sách tiến trình</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">Tải thêm</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">Tải thêm tiến trình</sys:String>
@@ -1423,7 +1423,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">Đang hiển thị việc gán CPU mềm hiện tại. Chọn một mặt nạ lõi để chuẩn bị thay đổi.</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">Mặt nạ lõi đang chờ: 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">Mặt nạ lõi đang chờ: chưa chọn lõi nào</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Đã chuẩn bị lựa chọn CPU. Dùng Áp dụng gán CPU để áp dụng.</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Lựa chọn CPU đang chờ. Dùng Áp dụng để thực hiện.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Quy tắc cố định không khả dụng.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Lỗi khi áp dụng gán CPU: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Lỗi khi đặt mức ưu tiên: {0}</sys:String>
@@ -1603,4 +1603,28 @@
     <sys:String x:Key="Rules_StatusFailedFormat">Thất bại: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">truy cập bị từ chối</sys:String>
     <sys:String x:Key="Rules_StatusProtected">bị cơ chế bảo vệ tiến trình chặn</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">Ứng dụng</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">Tiến trình nền</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Tiến trình Windows</sys:String>
+    <sys:String x:Key="ProcessView_Summary">Đang chạy: {0} · Có quy tắc: {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost đang bật</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost đang tắt</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">Áp dụng ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">Đã áp dụng: {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">Chưa áp dụng: {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">Hủy bỏ</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">Cấu hình sẵn hoặc mặt nạ đã lưu làm quy tắc</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">Cấu hình CPU hoặc mặt nạ đã lưu</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">Lưu quy tắc</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">Lưu và áp dụng ngay</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">Chi tiết CPU</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">không khả dụng khi có hơn 64 CPU logic, hãy dùng mặt nạ đã lưu</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">Chương trình: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">CPU logic ({0}): {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">Chế độ gán: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">Chưa có quy tắc: một quy tắc mới sẽ được tạo.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">Cập nhật quy tắc "{0}": chỉ việc gán CPU thay đổi.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">Quy tắc đang tắt và sẽ được bật.</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">Đã áp dụng cho tiến trình đang chạy.</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">Chưa áp dụng cho tiến trình đang chạy: {0}</sys:String>
 </ResourceDictionary>

@@ -343,7 +343,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">Удалить сохранённое правило</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">Удаляет сохранённое правило для этого процесса, чтобы ThreadPilot больше не применял его при запуске процесса.</sys:String>
 
-    <sys:String x:Key="ProcessView_LastAction">Последнее действие ThreadPilot:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">Последнее действие ThreadPilot</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">Обновить список процессов</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">Загрузить больше</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">Загрузить больше процессов</sys:String>
@@ -1433,7 +1433,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">Показано текущее мягкое назначение процессоров. Выберите маску ядер, чтобы подготовить изменение.</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">Ожидающая маска ядер: 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">Ожидающая маска ядер: ядра не выбраны</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Выбор процессоров подготовлен. Нажмите «Применить назначение процессоров».</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Выбор ЦП ожидает. Нажмите «Применить».</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Постоянные правила недоступны.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Ошибка применения назначения процессоров: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Ошибка установки приоритета: {0}</sys:String>
@@ -1603,4 +1603,28 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">Активны</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">Остановлены</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">Замеров: {0}</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">Приложения</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">Фоновые процессы</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Процессы Windows</sys:String>
+    <sys:String x:Key="ProcessView_Summary">Запущено: {0} · С правилами: {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost включён</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost выключен</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">Применить ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">Применено: {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">Не применено: {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">Отменить</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">Пресет или сохранённая маска как правило</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">Пресет ЦП или сохранённая маска</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">Сохранить правило</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">Сохранить и применить сейчас</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">Сведения о ЦП</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">недоступно при более чем 64 логических процессорах, используйте сохранённую маску</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">Программа: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">Логические процессоры ({0}): {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">Режим назначения: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">Правила ещё нет: будет создано новое.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">Обновляет правило «{0}»: меняется только назначение ЦП.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">Правило сейчас отключено и будет включено.</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">Применено к запущенному процессу.</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">Не применено к запущенному процессу: {0}</sys:String>
 </ResourceDictionary>

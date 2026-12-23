@@ -343,7 +343,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">Delete Saved Rule</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">Removes the saved rule for this process, so ThreadPilot stops re-applying it when the process starts.</sys:String>
     
-    <sys:String x:Key="ProcessView_LastAction">Last ThreadPilot action:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">Last ThreadPilot action</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">Refresh the process list</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">Load More</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">Load more processes</sys:String>
@@ -1433,7 +1433,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">Current soft CPU assignment is displayed. Select a core mask to stage a change.</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">Pending core mask: 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">Pending core mask: no cores selected</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU selection staged. Use Apply CPU Assignment to apply it.</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU selection staged. Use Apply to apply it.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Persistent rules are unavailable.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Error applying CPU assignment: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Error setting priority: {0}</sys:String>
@@ -1603,4 +1603,28 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">Active</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">Stopped</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} samples</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">Apps</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">Background processes</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Windows processes</sys:String>
+    <sys:String x:Key="ProcessView_Summary">Running: {0} · With rules: {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost on</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost off</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">Apply ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">Applied: {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">Not applied: {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">Discard</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">Preset or saved mask as a rule</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">CPU preset or saved mask</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">Save rule</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">Save and apply now</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">CPU details</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">not available above 64 logical CPUs, use a saved mask</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">Program: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">Logical CPUs ({0}): {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">Assignment mode: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">No rule exists yet: a new one is created.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">Updates the rule "{0}": only its CPU assignment changes.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">The rule is disabled now and will be turned on.</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">Applied to the running process.</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">Not applied to the running process: {0}</sys:String>
 </ResourceDictionary>

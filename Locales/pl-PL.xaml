@@ -339,7 +339,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">Usuń zapisaną regułę</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">Usuwa zapisaną regułę tego procesu, więc ThreadPilot przestaje ją stosować przy jego uruchomieniu.</sys:String>
     
-    <sys:String x:Key="ProcessView_LastAction">Ostatnie działanie ThreadPilot:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">Ostatnie działanie ThreadPilot</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">Odśwież listę procesów</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">Wczytaj więcej</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">Wczytaj więcej procesów</sys:String>
@@ -1423,7 +1423,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">Wyświetlane jest bieżące miękkie przypisanie procesorów. Wybierz maskę rdzeni, aby przygotować zmianę.</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">Oczekująca maska rdzeni: 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">Oczekująca maska rdzeni: nie wybrano rdzeni</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Wybór procesorów przygotowany. Użyj polecenia Zastosuj przypisanie procesorów.</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Wybór CPU czeka. Użyj przycisku Zastosuj, aby go wprowadzić.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Trwałe reguły są niedostępne.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Błąd stosowania przypisania procesorów: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Błąd ustawiania priorytetu: {0}</sys:String>
@@ -1603,4 +1603,28 @@
     <sys:String x:Key="Rules_StatusFailedFormat">Niepowodzenie: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">odmowa dostępu</sys:String>
     <sys:String x:Key="Rules_StatusProtected">zablokowane przez ochronę procesu</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">Aplikacje</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">Procesy w tle</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Procesy systemu Windows</sys:String>
+    <sys:String x:Key="ProcessView_Summary">Uruchomione: {0} · Z regułami: {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost włączony</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost wyłączony</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">Zastosuj ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">Zastosowano: {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">Nie zastosowano: {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">Odrzuć</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">Ustawienie lub zapisana maska jako reguła</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">Ustawienie CPU lub zapisana maska</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">Zapisz regułę</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">Zapisz i zastosuj teraz</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">Szczegóły procesora</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">niedostępne powyżej 64 procesorów logicznych, użyj zapisanej maski</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">Program: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">Procesory logiczne ({0}): {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">Tryb przypisania: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">Nie ma jeszcze reguły: zostanie utworzona nowa.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">Aktualizuje regułę "{0}": zmienia się tylko przypisanie CPU.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">Reguła jest wyłączona i zostanie włączona.</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">Zastosowano do działającego procesu.</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">Nie zastosowano do działającego procesu: {0}</sys:String>
 </ResourceDictionary>

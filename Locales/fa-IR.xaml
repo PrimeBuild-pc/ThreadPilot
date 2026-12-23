@@ -339,7 +339,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">حذف قانون ذخیره‌شده</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">قانون ذخیره‌شده این پردازش را حذف می‌کند تا ThreadPilot دیگر هنگام شروع آن را اعمال نکند.</sys:String>
     
-    <sys:String x:Key="ProcessView_LastAction">آخرین اقدام ThreadPilot:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">آخرین اقدام ThreadPilot</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">تازه‌سازی فهرست پردازش‌ها</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">بارگذاری بیشتر</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">بارگذاری پردازش‌های بیشتر</sys:String>
@@ -1423,7 +1423,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">تخصیص نرم فعلی CPU نمایش داده می‌شود. برای آماده کردن تغییر، یک ماسک هسته انتخاب کنید.</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">ماسک هسته در انتظار: 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">ماسک هسته در انتظار: هسته‌ای انتخاب نشده</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">انتخاب CPU آماده شد. برای اعمال، از «اعمال تخصیص CPU» استفاده کنید.</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">انتخاب CPU در انتظار است. برای اعمال، «اعمال» را بزنید.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">قانون‌های ماندگار در دسترس نیستند.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">خطا در اعمال تخصیص CPU: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">خطا در تنظیم اولویت: {0}</sys:String>
@@ -1603,4 +1603,28 @@
     <sys:String x:Key="Rules_StatusFailedFormat">ناموفق: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">دسترسی رد شد</sys:String>
     <sys:String x:Key="Rules_StatusProtected">محافظت فرایند آن را مسدود کرد</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">برنامه‌ها</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">فرایندهای پس‌زمینه</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">فرایندهای Windows</sys:String>
+    <sys:String x:Key="ProcessView_Summary">در حال اجرا: {0} · دارای قانون: {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">‏Game Boost روشن</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">‏Game Boost خاموش</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">اعمال ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">اعمال شد: {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">اعمال نشد: {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">صرف‌نظر</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">پیش‌تنظیم یا ماسک ذخیره‌شده به‌عنوان قانون</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">پیش‌تنظیم CPU یا ماسک ذخیره‌شده</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">ذخیره قانون</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">ذخیره و اعمال اکنون</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">جزئیات CPU</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">با بیش از ۶۴ پردازنده منطقی در دسترس نیست؛ از ماسک ذخیره‌شده استفاده کنید</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">برنامه: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">پردازنده‌های منطقی ({0}): {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">حالت تخصیص: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">هنوز قانونی وجود ندارد: یک قانون جدید ساخته می‌شود.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">قانون «{0}» را به‌روزرسانی می‌کند: فقط تخصیص CPU تغییر می‌کند.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">این قانون اکنون غیرفعال است و روشن می‌شود.</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">روی فرایند در حال اجرا اعمال شد.</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">روی فرایند در حال اجرا اعمال نشد: {0}</sys:String>
 </ResourceDictionary>
