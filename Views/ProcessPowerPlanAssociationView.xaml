@@ -166,7 +166,7 @@
                                 </DataGridTextColumn>
                                 <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleApplies}"
                                                    Binding="{Binding Applies}"
-                                                   Width="3*"
+                                                   Width="2*"
                                                    MinWidth="80">
                                     <DataGridTextColumn.ElementStyle>
                                         <Style TargetType="TextBlock">
@@ -176,10 +176,14 @@
                                 </DataGridTextColumn>
                                 <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMode}"
                                                    Binding="{Binding Mode}"
-                                                   Width="72">
+                                                   Width="*"
+                                                   MinWidth="72">
                                     <DataGridTextColumn.ElementStyle>
                                         <Style TargetType="TextBlock">
-                                            <Setter Property="TextWrapping" Value="Wrap"/>
+                                            <!-- Breaks between words only; a word that does not fit ends in an ellipsis. -->
+                                            <Setter Property="TextWrapping" Value="WrapWithOverflow"/>
+                                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                            <Setter Property="ToolTip" Value="{Binding Mode}"/>
                                         </Style>
                                     </DataGridTextColumn.ElementStyle>
                                 </DataGridTextColumn>
