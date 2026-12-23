@@ -255,7 +255,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">נשמרו מדף התהליכים. מוחלים בכל הפעלה של התהליך כשהניטור פועל.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">תהליך</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">מה מוחל</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">מצב</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">אופן</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleUpdated">עודכן</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleDelete">מחק</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditor">ערוך כלל</sys:String>

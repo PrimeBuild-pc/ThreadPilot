@@ -132,16 +132,20 @@
                                                        Width="60"/>
                                 <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleProcess}"
                                                    Binding="{Binding ProcessName}"
-                                                   Width="120"
+                                                   Width="110"
                                                    CellStyle="{StaticResource TabStopCellStyle}"/>
                                 <DataGridTextColumn Header="{DynamicResource LogViewerView_HeaderStatus}"
                                                    Binding="{Binding Status.Text, Mode=OneWay}"
-                                                   Width="110">
+                                                   Width="*"
+                                                   MinWidth="120">
                                     <DataGridTextColumn.ElementStyle>
                                         <Style TargetType="TextBlock">
                                             <Setter Property="TextWrapping" Value="Wrap"/>
                                             <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
-                                            <Setter Property="MaxHeight" Value="36"/>
+                                            <!-- Exactly two lines, whatever the font: a lower cap leaves room for one and stops the wrapping. -->
+                                            <Setter Property="LineHeight" Value="19"/>
+                                            <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+                                            <Setter Property="MaxHeight" Value="38"/>
                                             <Setter Property="ToolTip" Value="{Binding Status.Details}"/>
                                         </Style>
                                     </DataGridTextColumn.ElementStyle>
@@ -154,15 +158,28 @@
                                 </DataGridTextColumn>
                                 <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleApplies}"
                                                    Binding="{Binding Applies}"
-                                                   Width="*"
-                                                   MinWidth="110"/>
+                                                   Width="2*"
+                                                   MinWidth="80">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="TextWrapping" Value="Wrap"/>
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
                                 <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMode}"
                                                    Binding="{Binding Mode}"
-                                                   Width="90"/>
+                                                   Width="80"/>
                                 <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleUpdated}"
-                                                   Binding="{Binding UpdatedAt}"
-                                                   Width="140"/>
-                                <DataGridTemplateColumn Width="80">
+                                                   Binding="{Binding UpdatedAt, StringFormat=g}"
+                                                   Width="92">
+                                    <!-- Date over time: the table has no room for both side by side at the default window size. -->
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="TextWrapping" Value="Wrap"/>
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+                                <DataGridTemplateColumn Width="Auto">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <Button Content="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleDelete}"
