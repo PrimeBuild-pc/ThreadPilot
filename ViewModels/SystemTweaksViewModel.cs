@@ -333,6 +333,7 @@ namespace ThreadPilot.ViewModels
         {
             this.ApplyLocalizedTweakText();
             this.OnPropertyChanged(nameof(this.ApplySuggestedText));
+            this.OnPropertyChanged(nameof(this.PageSummary));
             TaskSafety.FireAndForget(this.RefreshGameBoostDecisionTextAsync(), ex => this.Logger.LogDebug(ex, "Game Boost text refresh failed"));
         }
 

@@ -151,6 +151,60 @@
                     </ui:NavigationViewItem>
                 </ui:NavigationView.MenuItems>
                 
+                <ui:NavigationView.PaneFooter>
+                    <StackPanel DataContext="{Binding DataContext, ElementName=RootNavigation}"
+                                ToolTip="{Binding CpuToolTip}">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasCpuSummary}" Value="False">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{Binding CpuSummary}"
+                                   AutomationProperties.HelpText="{Binding CpuToolTip}"
+                                   Margin="12,8"
+                                   FontSize="12"
+                                   TextWrapping="Wrap"
+                                   Foreground="{DynamicResource TextSecondaryBrush}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsPaneOpen, ElementName=RootNavigation}" Value="False">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <!-- Narrow sidebar: only an icon; the text moves to its tooltip. -->
+                        <Label AutomationProperties.Name="{Binding CpuToolTip}"
+                               Focusable="True"
+                               HorizontalAlignment="Center"
+                               Padding="4,8">
+                            <Label.Style>
+                                <Style TargetType="Label">
+                                    <Setter Property="ContentTemplate">
+                                        <Setter.Value>
+                                            <DataTemplate>
+                                                <ui:SymbolIcon Symbol="DeveloperBoard24" FontSize="18"/>
+                                            </DataTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsPaneOpen, ElementName=RootNavigation}" Value="False">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Label.Style>
+                        </Label>
+                    </StackPanel>
+                </ui:NavigationView.PaneFooter>
+
                 <ui:NavigationView.FooterMenuItems>
                     <ui:NavigationViewItem x:Name="NavSettings" TargetPageTag="Settings" Content="{DynamicResource MainWindow_NavSettings}" Tag="Settings" Click="NavMenuItem_Click">
                         <ui:NavigationViewItem.Icon>

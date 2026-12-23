@@ -169,6 +169,18 @@ namespace ThreadPilot.ViewModels
         [ObservableProperty]
         private bool hasSavedProcessRules;
 
+        private int appliedRules;
+        private int failedRules;
+
+        public string PageSummary => this.SavedProcessRules.Count == 0
+            ? this.Localize("ProcessPowerPlanAssociationView_RulesDescription", "What ThreadPilot applies automatically when a process starts.")
+            : string.Format(
+                System.Globalization.CultureInfo.CurrentCulture,
+                this.Localize("ProcessPowerPlanAssociationView_SummaryFormat", "Rules: {0} · Applied: {1} · Failed: {2}"),
+                this.SavedProcessRules.Count,
+                this.appliedRules,
+                this.failedRules);
+
         [ObservableProperty]
         private string savedRulesReviewMessage = string.Empty;
 
@@ -242,10 +254,20 @@ namespace ThreadPilot.ViewModels
                 ? System.Globalization.CultureInfo.GetCultureInfo(language)
                 : System.Globalization.CultureInfo.CurrentCulture;
 
+            this.appliedRules = 0;
+            this.failedRules = 0;
             foreach (var row in this.SavedProcessRules)
             {
-                row.Status.Show(this.ruleAutoApplyService?.GetLastResult(row.Source), this.Localize, culture);
+                var last = this.ruleAutoApplyService?.GetLastResult(row.Source);
+                row.Status.Show(last, this.Localize, culture);
+                if (last != null)
+                {
+                    this.appliedRules += last.Result.Success ? 1 : 0;
+                    this.failedRules += last.Result.Success ? 0 : 1;
+                }
             }
+
+            this.OnPropertyChanged(nameof(this.PageSummary));
         }
 
         // One all-games rule is enough: pressing again opens the one that is there.

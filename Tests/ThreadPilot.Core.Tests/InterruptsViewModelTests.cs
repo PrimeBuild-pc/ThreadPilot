@@ -551,6 +551,109 @@ namespace ThreadPilot.Core.Tests
             Assert.True(viewModel.HasError);
         }
 
+        [Fact]
+        public async Task Placement_ListsAMultiCpuMaskOnEveryCpuAndKeepsUnboundDevicesOffThem()
+        {
+            var harness = new Harness();
+            harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>())).ReturnsAsync(
+            [
+                Device("GPU", policy: InterruptDevice.SpecifiedProcessorsPolicy, mask: 0b1010),
+                Device("NVMe", deviceClass: "SCSIAdapter", policy: InterruptDevice.SpecifiedProcessorsPolicy, mask: 0b0010),
+                Device("Disk", deviceClass: "SCSIAdapter", policy: InterruptDevice.SpreadMessagesPolicy),
+                Device("USB"),
+                Device("Audio", policy: 1),
+            ]);
+            harness.Diagnostics.Setup(service => service.GetNetworkRssAsync(It.IsAny<CancellationToken>()))
+                .ReturnsAsync([new NetworkRssInfo("nic", "NIC", "key", Connected: true, Enabled: true, 2, 4, null, null)]);
+            var viewModel = harness.CreateViewModel();
+
+            await viewModel.LoadAsync();
+
+            Assert.Equal(8, viewModel.CpuLoads.Count);
+            Assert.Equal(["Graphics · GPU", "Other · NVMe (read-only)"], viewModel.CpuLoads[1].Devices.Select(device => device.Name));
+            Assert.Equal("Graphics · GPU", Assert.Single(viewModel.CpuLoads[3].Devices).Name);
+            Assert.All(viewModel.CpuLoads.Where((_, cpu) => cpu is not (1 or 3)), row => Assert.Empty(row.Devices));
+            var notes = viewModel.PlacementNotes.Split(Environment.NewLine);
+            Assert.Contains("Driver default (Windows chooses, not tied to a CPU): Graphics · USB", notes);
+            Assert.Contains("Spread across CPUs by the driver, not tied to one: Other · Disk (read-only)", notes);
+            Assert.Contains("Another Windows placement policy, not tied to a chosen CPU: Graphics · Audio", notes);
+            Assert.Contains(notes, line => line.StartsWith("Network RSS, separate from interrupt affinity: NIC: RSS on · first CPU 2", StringComparison.Ordinal));
+        }
+
+        [Fact]
+        public async Task Placement_SaysWhenTheMeasurementOrTheTraceIsMissing()
+        {
+            var harness = new Harness();
+            var viewModel = harness.CreateViewModel();
+            await viewModel.LoadAsync();
+
+            Assert.Equal("Measured ISR/DPC load: not available", viewModel.CpuLoads[0].MeasuredText);
+            Assert.Contains("Driver attribution is not available", viewModel.PlacementNotes);
+
+            harness.Diagnostics.Setup(service => service.SampleLoadAsync(It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>())).ReturnsAsync([Load(0, 1.0)]);
+            harness.Tracer.Setup(service => service.TraceAsync(It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new DriverTraceResult(TimeSpan.FromSeconds(5), [], "access denied"));
+            await viewModel.MeasureAsync();
+
+            Assert.StartsWith("Measured ISR/DPC load: ", viewModel.CpuLoads[0].MeasuredText);
+            Assert.EndsWith("100 interrupts/s", viewModel.CpuLoads[0].MeasuredText);
+            Assert.Empty(viewModel.CpuLoads[0].DriversText);
+            Assert.Contains("Driver attribution is not available", viewModel.PlacementNotes);
+        }
+
+        [Fact]
+        public async Task Placement_MarksDriverAttributionAsAmbiguousAndKeepsTheTopDriverTile()
+        {
+            var harness = new Harness();
+            harness.Tracer.Setup(service => service.TraceAsync(It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new DriverTraceResult(TimeSpan.FromSeconds(5), [new("ndis.sys", [], 10, 10, 20, 20, 50, 2)], null));
+            var viewModel = harness.CreateViewModel();
+            await viewModel.LoadAsync();
+
+            await viewModel.MeasureAsync();
+
+            Assert.Equal("Drivers that ran mostly here (ambiguous): ndis.sys", viewModel.CpuLoads[2].DriversText);
+            Assert.Empty(viewModel.CpuLoads[0].DriversText);
+            Assert.Contains("Driver attribution is ambiguous", viewModel.PlacementNotes);
+
+            // No load sample here: rebuilding the rows must keep the driver the trace found.
+            harness.Localization.Raise(service => service.LanguageChanged += null, harness.Localization.Object, "it-IT");
+            Assert.Equal("ndis.sys", viewModel.TopDriverText);
+        }
+
+        [Fact]
+        public async Task Placement_FollowsApplyAndRestoreAndOpeningOrSortingWritesNothing()
+        {
+            var harness = new Harness();
+            var current = Device("GPU");
+            harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>())).ReturnsAsync(() => [current]);
+            harness.Tweaks.Setup(service => service.ApplyAsync(It.IsAny<IReadOnlyList<InterruptChange>>()))
+                .Callback(() => current = Device("GPU", policy: InterruptDevice.SpecifiedProcessorsPolicy, mask: 1UL << 5))
+                .ReturnsAsync(InterruptWriteResult.Ok);
+            harness.Tweaks.Setup(service => service.RestoreAsync(It.IsAny<IReadOnlyList<string>>()))
+                .Callback(() => current = Device("GPU"))
+                .ReturnsAsync(InterruptWriteResult.Ok);
+            var viewModel = harness.CreateViewModel();
+            await viewModel.LoadAsync();
+            viewModel.ConfirmPrompt = (_, _) => false;
+
+            viewModel.ShowPlacement = true;
+            viewModel.SelectedSort = viewModel.SortOptions.Last();
+
+            Assert.DoesNotContain(harness.Tweaks.Invocations, call => call.Method.Name.StartsWith("Apply", StringComparison.Ordinal)
+                || call.Method.Name.StartsWith("Restore", StringComparison.Ordinal));
+
+            var row = viewModel.DeviceRows.Single();
+            row.SelectedCpu = row.CpuChoices.Single(choice => choice.Cpu == 5);
+            await row.ApplyCommand!.ExecuteAsync(null);
+
+            Assert.Equal("Graphics · GPU", Assert.Single(viewModel.CpuLoads[5].Devices).Name);
+
+            await viewModel.DeviceRows.Single().RestoreCommand!.ExecuteAsync(null);
+
+            Assert.All(viewModel.CpuLoads, load => Assert.Empty(load.Devices));
+        }
+
         private static CpuInterruptLoad Load(int cpu, double driverPercent) => new(cpu, driverPercent + 5, driverPercent, 100);
 
         private static InterruptDevice Device(

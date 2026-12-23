@@ -91,6 +91,18 @@
     </StackPanel>
    </Border>
 
+   <!-- Context saved with each guided capture -->
+   <Border x:Name="ContextPanel" Style="{StaticResource Card}" Visibility="Collapsed">
+    <StackPanel>
+     <TextBlock Text="{DynamicResource CaptureComparison_ContextHeading}" Style="{StaticResource SectionTitleTextStyle}"/>
+     <TextBlock Text="{DynamicResource CaptureComparison_ContextNote}" Style="{StaticResource Hint}" Margin="0,4,0,8"/>
+     <TextBlock x:Name="ContextProblems" Style="{StaticResource Status}" Margin="0,0,0,8"/>
+     <Grid x:Name="ContextGrid">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="0.6*"/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+     </Grid>
+    </StackPanel>
+   </Border>
+
    <!-- 3 · Confirm with pairs -->
    <Border Style="{StaticResource Card}">
     <StackPanel>
@@ -105,6 +117,13 @@
      <TextBlock x:Name="PairResult" Style="{StaticResource Status}" FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,0"/>
     </StackPanel>
    </Border>
+
+   <!-- Companion measurements for ISR/DPC trouble -->
+   <TextBlock Text="{DynamicResource CaptureComparison_CompanionText}" Style="{StaticResource Hint}" Margin="0,0,0,8"/>
+   <WrapPanel Margin="0,0,0,12">
+    <Button Content="{DynamicResource CaptureComparison_OpenInterrupts}" Click="OpenInterrupts" Margin="0,0,8,4"/>
+    <Button Content="{DynamicResource CaptureComparison_OpenLatencyMon}" Click="OpenLatencyMon" Margin="0,0,8,4"/>
+   </WrapPanel>
 
    <Expander Header="{DynamicResource CaptureComparison_Activity}" Expanded="ReadActivity" Margin="0,0,0,8">
     <TextBox x:Name="Activity" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="160" VerticalScrollBarVisibility="Auto" Margin="0,8,0,0"/>
