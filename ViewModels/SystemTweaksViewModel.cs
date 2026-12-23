@@ -332,6 +332,7 @@ namespace ThreadPilot.ViewModels
         private void OnLanguageChanged(object? sender, string language)
         {
             this.ApplyLocalizedTweakText();
+            this.OnPropertyChanged(nameof(this.ApplySuggestedText));
             TaskSafety.FireAndForget(this.RefreshGameBoostDecisionTextAsync(), ex => this.Logger.LogDebug(ex, "Game Boost text refresh failed"));
         }
 

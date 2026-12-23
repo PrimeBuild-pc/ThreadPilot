@@ -21,7 +21,19 @@
             ThreadPilot.Helpers.AppMessageBox.Show(message, title, MessageBoxButton.OKCancel, MessageBoxImage.Question)
                 == MessageBoxResult.OK;
 
-        private bool CanApplySuggested() => !this.isApplyingSuggested;
+        /// <summary>Label of the apply button, with the number of settings it would change.</summary>
+        public string ApplySuggestedText
+        {
+            get
+            {
+                var label = this.Localize("SystemTweaksView_ApplySuggested", "Apply suggested");
+                var count = this.TweakItems.Count(item => item.Suggestion == TweakSuggestion.Differs);
+                return count == 0 ? label : $"{label} ({count})";
+            }
+        }
+
+        private bool CanApplySuggested() =>
+            !this.isApplyingSuggested && this.TweakItems.Any(item => item.Suggestion == TweakSuggestion.Differs);
 
         private bool CanUndoSuggested() => !this.isApplyingSuggested && this.undoStates.Count > 0;
 
@@ -191,9 +203,15 @@
             // An empty status means the setting has not been read yet.
             var suggested = SystemTweakActions.Suggested(item.TweakType);
             var readable = item.IsAvailable && item.StatusText.Length > 0;
+            var previous = item.Suggestion;
             item.Suggestion = suggested == null || !readable ? TweakSuggestion.None
                 : suggested == item.IsEnabled ? TweakSuggestion.Matches
                 : TweakSuggestion.Differs;
+            if (item.Suggestion != previous)
+            {
+                this.OnPropertyChanged(nameof(this.ApplySuggestedText));
+                this.ApplySuggestedCommand.NotifyCanExecuteChanged();
+            }
 
             var advice = item.Suggestion switch
             {

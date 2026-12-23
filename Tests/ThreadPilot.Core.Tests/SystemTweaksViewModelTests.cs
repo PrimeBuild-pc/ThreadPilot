@@ -204,6 +204,30 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task ApplySuggestedButtonCountsTheSettingsThatDiffer()
+        {
+            var viewModel = SuggestionHarness(out _).CreateViewModel();
+            Assert.Equal("Apply suggested", viewModel.ApplySuggestedText);
+            Assert.False(viewModel.ApplySuggestedCommand.CanExecute(null));
+            var notified = 0;
+            viewModel.ApplySuggestedCommand.CanExecuteChanged += (_, _) => notified++;
+
+            await viewModel.RefreshAllTweaksAsync();
+
+            var differing = viewModel.TweakItems.Where(item => item.Suggestion == TweakSuggestion.Differs).ToList();
+            Assert.Equal($"Apply suggested ({differing.Count})", viewModel.ApplySuggestedText);
+            Assert.True(viewModel.ApplySuggestedCommand.CanExecute(null));
+            Assert.True(notified > 0);
+
+            differing[0].IsEnabled = !differing[0].IsEnabled;
+            Assert.Equal($"Apply suggested ({differing.Count - 1})", viewModel.ApplySuggestedText);
+
+            differing.Skip(1).ToList().ForEach(item => item.IsEnabled = !item.IsEnabled);
+            Assert.Equal("Apply suggested", viewModel.ApplySuggestedText);
+            Assert.False(viewModel.ApplySuggestedCommand.CanExecute(null));
+        }
+
+        [Fact]
         public async Task ApplySuggested_WhenCancelled_ListsTheChangesAndWritesNothing()
         {
             var harness = SuggestionHarness(out var writes);
@@ -293,6 +317,7 @@ namespace ThreadPilot.Core.Tests
             Assert.Contains("ToolTip=\"{Binding SuggestionText}\"", view);
             Assert.Contains("AutomationProperties.Name=\"{Binding SuggestionText}\"", view);
             Assert.Contains("{Binding ApplySuggestedCommand}", view);
+            Assert.Contains("Content=\"{Binding ApplySuggestedText}\"", view);
             Assert.Contains("{Binding UndoSuggestedCommand}", view);
             Assert.True(Enum.IsDefined(typeof(Wpf.Ui.Controls.SymbolRegular), "CheckmarkCircle24"));
             Assert.True(Enum.IsDefined(typeof(Wpf.Ui.Controls.SymbolRegular), "ArrowUndo24"));
