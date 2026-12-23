@@ -2,12 +2,19 @@
 
 All notable changes to this project are documented in this file.
 
-## Unreleased
+## v1.12.0 - One rule for all games, suggested tweaks and 20 languages
 
+- One saved rule for every recognized game, and a Status column with the last result of each saved rule.
+- Tweaks show whether each one matches the suggested state, with Apply suggested and Undo apply.
+- Processes page: app icons, full-width list, tray apps in "Active apps only", sorting and layout fixes. CPU Masks: correct counts and physical core labels.
+- Diagnostics no longer freezes on first open and shows local times; accent buttons are readable; page headers are shorter.
 - 13 new interface languages (20 in total): Vietnamese, Traditional Chinese, Hebrew, Korean, Japanese, Polish, Brazilian Portuguese, Turkish, Arabic, Indonesian, Persian, Hungarian and Ukrainian.
 - Hebrew, Arabic and Persian use a right-to-left layout; paths, commands and graphs stay left to right.
 - The Windows display language now selects the matching interface language, including Traditional or Simplified Chinese.
-- Messages that were only in English are now translated in every language.
+- Many messages that were only in English are now translated.
+- Processes and Rules work with the keyboard and a screen reader.
+- Fixes to uninstall, power plan import, tool timeouts and the Interrupts page.
+- Installer and portable executable are unsigned. [Full release notes](releases/v1.12.0.md).
 
 ## v1.11.0 - Interrupts and latency page
 
