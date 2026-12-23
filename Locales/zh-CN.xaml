@@ -857,6 +857,11 @@
     <sys:String x:Key="Rules_AppliesNothing">无</sys:String>
     <sys:String x:Key="Rules_Unnamed">（未命名）</sys:String>
     <sys:String x:Key="Rules_AllGames">所有游戏</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">尚未应用</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">已应用</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">失败：{0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">访问被拒绝</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">被进程保护阻止</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">全局快捷键</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">显示或隐藏 ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">开启或关闭自动监控</sys:String>

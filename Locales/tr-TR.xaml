@@ -1598,4 +1598,9 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Tüm oyunlar için kural ekle</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">ThreadPilot'un tanıdığı tüm oyunlar için tek bir kural: oyun başladığında, kaydettiğinizde ise zaten çalışan oyunlara da uygulanır. Belirli bir oyunun kuralı, ayar ayar önceliklidir. Bir oyunu dışarıda bırakmak için İnce ayarlar &gt; Game Boost altındaki “Asla hızlandırılmayacak oyunlar” listesine ekleyin; oraya elle eklenen oyunlar da sayılır. Intel APO oyunları CPU çekirdeklerini korur.</sys:String>
     <sys:String x:Key="Rules_AllGames">Tüm oyunlar</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">Henüz uygulanmadı</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">Uygulandı</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">Başarısız: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">erişim engellendi</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">işlem koruması engelledi</sys:String>
 </ResourceDictionary>

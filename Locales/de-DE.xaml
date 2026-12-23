@@ -857,6 +857,11 @@
     <sys:String x:Key="Rules_AppliesNothing">nichts</sys:String>
     <sys:String x:Key="Rules_Unnamed">(ohne Namen)</sys:String>
     <sys:String x:Key="Rules_AllGames">Alle Spiele</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">Noch nicht angewendet</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">Angewendet</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">Fehlgeschlagen: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">Zugriff verweigert</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">durch Prozessschutz blockiert</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Globale Tastenkürzel</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">ThreadPilot ein- oder ausblenden</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Automatische Überwachung ein- oder ausschalten</sys:String>

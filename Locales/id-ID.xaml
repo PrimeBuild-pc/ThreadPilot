@@ -1598,4 +1598,9 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Tambahkan aturan untuk semua game</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Satu aturan untuk setiap game yang dikenali ThreadPilot, diterapkan saat game dimulai dan, saat Anda menyimpannya, ke game yang sudah berjalan. Aturan untuk game tertentu diutamakan, pengaturan demi pengaturan. Untuk mengecualikan game, tambahkan ke “Game yang tidak pernah di-boost” di Penyesuaian &gt; Game Boost; game yang ditambahkan manual di sana juga dihitung. Game Intel APO mempertahankan inti CPU-nya.</sys:String>
     <sys:String x:Key="Rules_AllGames">Semua game</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">Belum diterapkan</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">Diterapkan</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">Gagal: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">akses ditolak</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">diblokir oleh perlindungan proses</sys:String>
 </ResourceDictionary>

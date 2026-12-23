@@ -1598,4 +1598,9 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Додати правило для всіх ігор</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Одне правило для кожної гри, яку розпізнає ThreadPilot: застосовується під час запуску гри, а після збереження також до вже запущених ігор. Правило для конкретної гри має перевагу, параметр за параметром. Щоб не застосовувати його до гри, додайте її до списку «Ігри, які ніколи не прискорювати» у Твіки &gt; Game Boost; ігри, додані туди вручну, також враховуються. Ігри з Intel APO зберігають свої ядра CPU.</sys:String>
     <sys:String x:Key="Rules_AllGames">Усі ігри</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">Ще не застосовано</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">Застосовано</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">Помилка: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">доступ заборонено</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">заблоковано захистом процесу</sys:String>
 </ResourceDictionary>

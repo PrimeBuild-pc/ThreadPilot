@@ -1598,4 +1598,9 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Thêm quy tắc cho mọi game</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Một quy tắc cho mọi game mà ThreadPilot nhận diện, được áp dụng khi game khởi động và, khi bạn lưu, cho cả các game đang chạy. Quy tắc riêng cho một game được ưu tiên, theo từng thiết lập. Để loại một game, hãy thêm nó vào “Game không bao giờ tăng tốc” trong Tinh chỉnh &gt; Game Boost; các game thêm thủ công ở đó cũng được tính. Game dùng Intel APO giữ nguyên các lõi CPU.</sys:String>
     <sys:String x:Key="Rules_AllGames">Tất cả game</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">Chưa áp dụng</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">Đã áp dụng</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">Thất bại: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">truy cập bị từ chối</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">bị cơ chế bảo vệ tiến trình chặn</sys:String>
 </ResourceDictionary>
