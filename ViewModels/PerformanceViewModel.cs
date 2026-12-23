@@ -775,7 +775,7 @@ namespace ThreadPilot.ViewModels
             this.TotalMemory = metrics.TotalMemory;
             this.MemoryUsagePercentage = metrics.MemoryUsagePercentage;
             this.ActiveProcessCount = metrics.ActiveProcessCount;
-            this.LastUpdateTime = metrics.Timestamp;
+            this.LastUpdateTime = metrics.LocalTimestamp;
 
             this.CpuUsageText = $"{this.TotalCpuUsage:F1}%";
             this.MemoryUsageText = $"{FormatBytes(this.TotalMemoryUsage)} / {FormatBytes(this.TotalMemory)}";
