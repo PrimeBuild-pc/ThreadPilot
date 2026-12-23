@@ -338,6 +338,14 @@ namespace ThreadPilot.ViewModels
 
         private void OnTweakStatusChanged(object? sender, TweakStatusChangedEventArgs e)
         {
+            // CLI writes raise this on a pool thread, and WPF does not marshal CanExecuteChanged.
+            TaskSafety.FireAndForget(
+                InvokeOnUiAsync(() => this.ApplyTweakStatus(e)),
+                ex => this.Logger.LogError(ex, "Error dispatching tweak status change for {TweakName}", e.TweakName));
+        }
+
+        private void ApplyTweakStatus(TweakStatusChangedEventArgs e)
+        {
             try
             {
                 var item = this.TweakItems.FirstOrDefault(t => t.TweakType.ToString() == e.TweakName);
