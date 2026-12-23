@@ -43,6 +43,9 @@ namespace ThreadPilot.Services
 
         Task<bool> SetWindowedOptimizationsAsync(bool enabled);
 
+        /// <summary>Removes the pair, so Windows decides the default again.</summary>
+        Task<bool> ResetWindowedOptimizationsAsync();
+
         Task<TweakStatus> GetUsbSelectiveSuspendStatusAsync();
 
         Task<bool> SetUsbSelectiveSuspendAsync(bool enabled);
@@ -81,6 +84,9 @@ namespace ThreadPilot.Services
         public bool IsEnabled { get; set; }
 
         public bool IsAvailable { get; set; }
+
+        /// <summary>Nothing is stored: IsEnabled is not a value the user or Windows wrote.</summary>
+        public bool IsUnset { get; set; }
 
         public string? ErrorMessage { get; set; }
 

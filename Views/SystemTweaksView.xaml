@@ -118,6 +118,15 @@
                                  IsIndeterminate="{Binding IsRefreshing}"
                                  Visibility="{Binding IsRefreshing, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                 </StackPanel>
+                <WrapPanel Margin="0,10,0,0">
+                    <ui:Button Icon="{ui:SymbolIcon CheckmarkCircle24}"
+                               Content="{DynamicResource SystemTweaksView_ApplySuggested}"
+                               Command="{Binding ApplySuggestedCommand}"
+                               Margin="0,0,8,0"/>
+                    <ui:Button Icon="{ui:SymbolIcon ArrowUndo24}"
+                               Content="{DynamicResource SystemTweaksView_UndoSuggested}"
+                               Command="{Binding UndoSuggestedCommand}"/>
+                </WrapPanel>
             </StackPanel>
             <ui:Button Grid.Column="1"
                        VerticalAlignment="Top"
@@ -276,22 +285,28 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
 
-                                <Ellipse Grid.Column="0" Width="8" Height="8" VerticalAlignment="Center" Margin="0,0,14,0"
-                                         ToolTip="{Binding StatusText}">
-                                    <Ellipse.Style>
-                                        <Style TargetType="Ellipse">
-                                            <Setter Property="Fill" Value="{DynamicResource SuccessTextBrush}"/>
+                                <!-- A TextBlock, not a shape: screen readers see it, and the glyph differs as well as the colour. -->
+                                <TextBlock Grid.Column="0" Width="14" TextAlignment="Center" FontWeight="Bold"
+                                           VerticalAlignment="Center" Margin="0,0,10,0"
+                                           ToolTip="{Binding SuggestionText}"
+                                           AutomationProperties.Name="{Binding SuggestionText}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="●"/>
+                                            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
                                             <Style.Triggers>
-                                                <DataTrigger Binding="{Binding IsAvailable}" Value="False">
-                                                    <Setter Property="Fill" Value="{DynamicResource ErrorTextBrush}"/>
+                                                <DataTrigger Binding="{Binding Suggestion}" Value="Matches">
+                                                    <Setter Property="Text" Value="✓"/>
+                                                    <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}"/>
                                                 </DataTrigger>
-                                                <DataTrigger Binding="{Binding IsEnabled}" Value="False">
-                                                    <Setter Property="Fill" Value="{DynamicResource TextSecondaryBrush}"/>
+                                                <DataTrigger Binding="{Binding Suggestion}" Value="Differs">
+                                                    <Setter Property="Text" Value="!"/>
+                                                    <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}"/>
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
-                                    </Ellipse.Style>
-                                </Ellipse>
+                                    </TextBlock.Style>
+                                </TextBlock>
 
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                     <TextBlock Text="{Binding Name}" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}"/>
