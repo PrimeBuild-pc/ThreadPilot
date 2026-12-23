@@ -1603,4 +1603,9 @@
     <sys:String x:Key="Rules_StatusFailedFormat">ناموفق: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">دسترسی رد شد</sys:String>
     <sys:String x:Key="Rules_StatusProtected">محافظت فرایند آن را مسدود کرد</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">هسته‌ها: {0} · رشته‌ها: {1} · SMT روشن</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">هسته‌ها: {0} · رشته‌ها: {1} · SMT خاموش</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">قوانین: {0} · اعمال‌شده: {1} · ناموفق: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">فعال: {0} · طرح‌ها: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">مطابق پیشنهاد: {0} از {1}</sys:String>
 </ResourceDictionary>

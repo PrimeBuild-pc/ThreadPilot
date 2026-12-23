@@ -1603,4 +1603,9 @@
     <sys:String x:Key="Rules_StatusFailedFormat">נכשל: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">הגישה נדחתה</sys:String>
     <sys:String x:Key="Rules_StatusProtected">נחסם על ידי הגנת התהליך</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">ליבות: {0} · תהליכונים: {1} · SMT פעיל</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">ליבות: {0} · תהליכונים: {1} · SMT כבוי</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">כללים: {0} · הוחלו: {1} · נכשלו: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">פעילה: {0} · תוכניות: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">לפי ההמלצה: {0} מתוך {1}</sys:String>
 </ResourceDictionary>

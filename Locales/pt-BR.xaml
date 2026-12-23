@@ -1603,4 +1603,9 @@
     <sys:String x:Key="Rules_StatusFailedFormat">Falhou: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">acesso negado</sys:String>
     <sys:String x:Key="Rules_StatusProtected">bloqueada pela proteção do processo</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Núcleos: {0} · Threads: {1} · SMT ativado</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Núcleos: {0} · Threads: {1} · SMT desativado</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Regras: {0} · Aplicadas: {1} · Com falha: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">Ativo: {0} · Planos: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">Como sugerido: {0} de {1}</sys:String>
 </ResourceDictionary>

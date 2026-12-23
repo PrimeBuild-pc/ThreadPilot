@@ -1603,4 +1603,9 @@
     <sys:String x:Key="Rules_StatusFailedFormat">失敗: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">アクセス拒否</sys:String>
     <sys:String x:Key="Rules_StatusProtected">プロセス保護によりブロック</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">コア: {0} · スレッド: {1} · SMT オン</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">コア: {0} · スレッド: {1} · SMT オフ</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">ルール: {0} · 適用済み: {1} · 失敗: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">使用中: {0} · プラン数: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">推奨どおり: {0}/{1}</sys:String>
 </ResourceDictionary>

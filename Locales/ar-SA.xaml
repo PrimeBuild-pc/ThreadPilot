@@ -1603,4 +1603,9 @@
     <sys:String x:Key="Rules_StatusFailedFormat">فشل: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">تم رفض الوصول</sys:String>
     <sys:String x:Key="Rules_StatusProtected">حظرتها حماية العملية</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">الأنوية: {0} · الخيوط: {1} · SMT مفعّل</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">الأنوية: {0} · الخيوط: {1} · SMT معطّل</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">القواعد: {0} · المطبّقة: {1} · الفاشلة: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">النشطة: {0} · الخطط: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">مطابقة للمقترح: {0} من {1}</sys:String>
 </ResourceDictionary>

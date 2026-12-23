@@ -1603,4 +1603,9 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">Активны</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">Остановлены</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">Замеров: {0}</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Ядра: {0} · Потоки: {1} · SMT включён</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Ядра: {0} · Потоки: {1} · SMT выключен</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Правила: {0} · Применено: {1} · С ошибкой: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">Активна: {0} · Схемы: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">Как рекомендуется: {0} из {1}</sys:String>
 </ResourceDictionary>

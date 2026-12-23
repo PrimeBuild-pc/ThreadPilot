@@ -1603,4 +1603,9 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">Aktiv</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">Angehalten</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} Messwerte</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Kerne: {0} · Threads: {1} · SMT an</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Kerne: {0} · Threads: {1} · SMT aus</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Regeln: {0} · Angewendet: {1} · Fehlgeschlagen: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">Aktiv: {0} · Pläne: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">Wie empfohlen: {0} von {1}</sys:String>
 </ResourceDictionary>

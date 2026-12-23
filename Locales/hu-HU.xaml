@@ -1603,4 +1603,9 @@
     <sys:String x:Key="Rules_StatusFailedFormat">Sikertelen: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">hozzáférés megtagadva</sys:String>
     <sys:String x:Key="Rules_StatusProtected">folyamatvédelem blokkolta</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Magok: {0} · Szálak: {1} · SMT bekapcsolva</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Magok: {0} · Szálak: {1} · SMT kikapcsolva</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Szabályok: {0} · Alkalmazva: {1} · Sikertelen: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">Aktív: {0} · Sémák: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">A javaslat szerint: {0} / {1}</sys:String>
 </ResourceDictionary>

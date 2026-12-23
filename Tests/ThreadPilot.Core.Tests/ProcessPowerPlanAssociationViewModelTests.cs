@@ -179,6 +179,7 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal("Failed: access denied", row.Status.Text);
             Assert.Contains("Windows denied this change.", row.Status.FullText);
             Assert.Contains("cs2.exe", row.Status.FullText);
+            Assert.Equal("Rules: 1 · Applied: 0 · Failed: 1", viewModel.PageSummary);
 
             await viewModel.RefreshSavedProcessRulesAsync();
 
@@ -208,6 +209,7 @@ namespace ThreadPilot.Core.Tests
             await viewModel.RefreshSavedProcessRulesAsync();
 
             Assert.Equal(expected, viewModel.SavedProcessRules[0].Status.FullText);
+            Assert.Equal(success ? "Rules: 1 · Applied: 1 · Failed: 0" : "Rules: 1 · Applied: 0 · Failed: 1", viewModel.PageSummary);
         }
 
         private static ProcessPowerPlanAssociationViewModel CreateViewModel(
