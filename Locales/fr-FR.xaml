@@ -652,6 +652,7 @@
     <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} → {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">Pendant qu'un jeu tourne, définit les CPU Sets par défaut du jeu et des applications d'arrière-plan sélectionnées pour qu'ils s'exécutent sur des cœurs séparés, et demande à Windows de ne pas brider le jeu pour économiser l'énergie. Windows planifie toujours chaque thread : si le jeu occupe tous ses cœurs, Game Boost le laisse utiliser tous les cœurs jusqu'à ce que la charge baisse. Tout est restauré à la fermeture du jeu.</sys:String>
+    <sys:String x:Key="GameBoost_Summary">Place le jeu et les applications en arrière-plan sur des cœurs distincts pendant que vous jouez.</sys:String>
     <sys:String x:Key="GameBoost_Mode">Mode</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">Automatique</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">Isolation</sys:String>

@@ -648,6 +648,7 @@
     <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} ← {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">أثناء تشغيل لعبة، يضبط مجموعات CPU Sets الافتراضية للعبة ولتطبيقات الخلفية المحددة لتعمل على أنوية منفصلة، ويطلب من Windows عدم تقييد طاقة اللعبة. يظل Windows يجدول كل خيط: وإذا أشغلت اللعبة كل أنويتها، يسمح لها Game Boost باستخدام جميع الأنوية حتى ينخفض الحمل. يُستعاد كل شيء عند إغلاق اللعبة.</sys:String>
+    <sys:String x:Key="GameBoost_Summary">يُبقي اللعبة وتطبيقات الخلفية على أنوية منفصلة أثناء اللعب.</sys:String>
     <sys:String x:Key="GameBoost_Mode">الوضع</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">تلقائي</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">العزل</sys:String>

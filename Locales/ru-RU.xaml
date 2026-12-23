@@ -652,6 +652,7 @@
     <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} → {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">Пока запущена игра, задаёт наборы ЦП (CPU Sets) по умолчанию для игры и выбранных фоновых приложений, чтобы они работали на разных ядрах, и просит Windows не ограничивать игру ради энергосбережения. Windows по-прежнему распределяет каждый поток: если игра загружает все свои ядра, Game Boost разрешает ей использовать все ядра, пока нагрузка не снизится. После закрытия игры всё восстанавливается.</sys:String>
+    <sys:String x:Key="GameBoost_Summary">Во время игры держит игру и фоновые приложения на разных ядрах.</sys:String>
     <sys:String x:Key="GameBoost_Mode">Режим</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">Автоматически</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">Изоляция</sys:String>

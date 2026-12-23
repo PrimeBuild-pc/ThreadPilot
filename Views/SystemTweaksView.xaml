@@ -157,8 +157,13 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="{DynamicResource GameBoost_Title}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock Text="{DynamicResource GameBoost_Description}"
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{DynamicResource GameBoost_Title}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <Label Style="{StaticResource InfoIconStyle}"
+                                       AutomationProperties.Name="{DynamicResource GameBoost_Title}"
+                                       AutomationProperties.HelpText="{DynamicResource GameBoost_Description}"/>
+                            </StackPanel>
+                            <TextBlock Text="{DynamicResource GameBoost_Summary}"
                                        FontSize="12"
                                        Foreground="{DynamicResource TextSecondaryBrush}"
                                        TextWrapping="Wrap"
@@ -182,89 +187,91 @@
                                       AutomationProperties.Name="{DynamicResource GameBoost_Title}"/>
                     </Grid>
 
-                    <StackPanel Margin="0,12,0,0" IsEnabled="{Binding GameBoostEnabled}">
-                        <TextBlock Text="{DynamicResource GameBoost_Mode}" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                            <RadioButton GroupName="GameBoostMode"
-                                         Content="{DynamicResource GameBoost_Mode_Automatic}"
-                                         IsChecked="{Binding GameBoostAutomatic, Mode=TwoWay}"
-                                         Margin="0,0,16,0"/>
-                            <RadioButton GroupName="GameBoostMode"
-                                         Content="{DynamicResource GameBoost_Mode_Isolation}"
-                                         IsChecked="{Binding GameBoostIsolation, Mode=TwoWay}"
-                                         Margin="0,0,16,0"/>
-                            <RadioButton GroupName="GameBoostMode"
-                                         Content="{DynamicResource GameBoost_Mode_IntelApo}"
-                                         IsChecked="{Binding GameBoostIntelApo, Mode=TwoWay}"
-                                         Visibility="{Binding IsIntelApoAvailable, Converter={StaticResource BooleanToVisibilityConverter}}"
-                                         Click="IntelApoChosen"/>
+                    <StackPanel Margin="0,12,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{DynamicResource GameBoost_Mode}" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <Label Style="{StaticResource InfoIconStyle}"
+                                   AutomationProperties.Name="{DynamicResource GameBoost_Mode}"
+                                   AutomationProperties.HelpText="{Binding GameBoostIsolationDescription}"/>
                         </StackPanel>
-                        <TextBlock Text="{Binding GameBoostIsolationDescription}"
-                                   FontSize="12"
-                                   Foreground="{DynamicResource TextSecondaryBrush}"
-                                   TextWrapping="Wrap"
-                                   Margin="0,2,0,0"/>
-
-                        <Border Margin="0,10,0,0" Padding="12" CornerRadius="6"
-                                Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}"
-                                Visibility="{Binding GameBoostIntelApo, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <StackPanel>
-                                <TextBlock Text="{Binding IntelApoStatusText}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
-                                <TextBlock Text="{DynamicResource GameBoost_IntelApo_Games}" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" Margin="0,8,0,0"/>
-                                <TextBox Text="{Binding GameBoostApoGamesText, UpdateSourceTrigger=PropertyChanged}"
-                                         AcceptsReturn="True" TextWrapping="NoWrap" Height="72" VerticalScrollBarVisibility="Auto" Margin="0,4,0,8"
-                                         AutomationProperties.Name="{DynamicResource GameBoost_IntelApo_Games}"/>
-                                <WrapPanel>
-                                    <Button Content="{DynamicResource GameBoost_SaveLists}" Command="{Binding SaveGameBoostListsCommand}" Padding="10,4" Margin="0,0,8,4"/>
-                                    <Button Content="{DynamicResource GameBoost_IntelApo_Open}" Command="{Binding OpenIntelApoCommand}" Padding="10,4" Margin="0,0,8,4"/>
-                                    <Button Content="{DynamicResource GameBoost_IntelApo_SupportedGames}" Command="{Binding OpenIntelApoGamesCommand}" Padding="10,4" Margin="0,0,8,4"/>
-                                    <Button Content="{DynamicResource GameBoost_IntelApo_Driver}" Command="{Binding OpenIntelDttDriverCommand}" Padding="10,4" Margin="0,0,8,4"
-                                            Visibility="{Binding IntelApoDriverMissing, Converter={StaticResource BooleanToVisibilityConverter}}"/>
-                                </WrapPanel>
+                        <StackPanel IsEnabled="{Binding GameBoostEnabled}">
+                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                <RadioButton GroupName="GameBoostMode"
+                                             Content="{DynamicResource GameBoost_Mode_Automatic}"
+                                             IsChecked="{Binding GameBoostAutomatic, Mode=TwoWay}"
+                                             Margin="0,0,16,0"/>
+                                <RadioButton GroupName="GameBoostMode"
+                                             Content="{DynamicResource GameBoost_Mode_Isolation}"
+                                             IsChecked="{Binding GameBoostIsolation, Mode=TwoWay}"
+                                             Margin="0,0,16,0"/>
+                                <RadioButton GroupName="GameBoostMode"
+                                             Content="{DynamicResource GameBoost_Mode_IntelApo}"
+                                             IsChecked="{Binding GameBoostIntelApo, Mode=TwoWay}"
+                                             Visibility="{Binding IsIntelApoAvailable, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                             Click="IntelApoChosen"/>
                             </StackPanel>
-                        </Border>
 
-                        <Grid Margin="0,12,0,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="{DynamicResource GameBoost_AboveNormal_Name}" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
-                                <TextBlock Text="{DynamicResource GameBoost_AboveNormal_Description}"
-                                           FontSize="12"
-                                           Foreground="{DynamicResource TextSecondaryBrush}"
-                                           TextWrapping="Wrap"
-                                           Margin="0,2,0,0"/>
-                            </StackPanel>
-                            <ToggleButton Grid.Column="1"
-                                          Style="{StaticResource Win11ToggleSwitchStyle}"
-                                          IsChecked="{Binding GameBoostAboveNormal, Mode=TwoWay}"
-                                          VerticalAlignment="Center"
-                                          Margin="10,0,0,0"
-                                          AutomationProperties.Name="{DynamicResource GameBoost_AboveNormal_Name}"/>
-                        </Grid>
+                            <Border Margin="0,10,0,0" Padding="12" CornerRadius="6"
+                                    Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}"
+                                    Visibility="{Binding GameBoostIntelApo, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding IntelApoStatusText}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{DynamicResource GameBoost_IntelApo_Games}" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                    <TextBox Text="{Binding GameBoostApoGamesText, UpdateSourceTrigger=PropertyChanged}"
+                                             AcceptsReturn="True" TextWrapping="NoWrap" Height="72" VerticalScrollBarVisibility="Auto" Margin="0,4,0,8"
+                                             AutomationProperties.Name="{DynamicResource GameBoost_IntelApo_Games}"/>
+                                    <WrapPanel>
+                                        <Button Content="{DynamicResource GameBoost_SaveLists}" Command="{Binding SaveGameBoostListsCommand}" Padding="10,4" Margin="0,0,8,4"/>
+                                        <Button Content="{DynamicResource GameBoost_IntelApo_Open}" Command="{Binding OpenIntelApoCommand}" Padding="10,4" Margin="0,0,8,4"/>
+                                        <Button Content="{DynamicResource GameBoost_IntelApo_SupportedGames}" Command="{Binding OpenIntelApoGamesCommand}" Padding="10,4" Margin="0,0,8,4"/>
+                                        <Button Content="{DynamicResource GameBoost_IntelApo_Driver}" Command="{Binding OpenIntelDttDriverCommand}" Padding="10,4" Margin="0,0,8,4"
+                                                Visibility="{Binding IntelApoDriverMissing, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
 
-                        <Expander Header="{DynamicResource GameBoost_Lists}" Margin="0,12,0,0">
-                            <StackPanel Margin="0,8,0,0">
-                                <TextBlock Text="{DynamicResource GameBoost_ManualGames}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
-                                <TextBox Text="{Binding GameBoostManualGamesText, UpdateSourceTrigger=PropertyChanged}"
-                                         AcceptsReturn="True" TextWrapping="NoWrap" Height="72" VerticalScrollBarVisibility="Auto" Margin="0,4,0,8"
-                                         AutomationProperties.Name="{DynamicResource GameBoost_ManualGames}"/>
-                                <TextBlock Text="{DynamicResource GameBoost_ExcludedGames}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
-                                <TextBox Text="{Binding GameBoostExcludedGamesText, UpdateSourceTrigger=PropertyChanged}"
-                                         AcceptsReturn="True" TextWrapping="NoWrap" Height="72" VerticalScrollBarVisibility="Auto" Margin="0,4,0,8"
-                                         AutomationProperties.Name="{DynamicResource GameBoost_ExcludedGames}"/>
-                                <TextBlock Text="{DynamicResource GameBoost_Background}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
-                                <TextBox Text="{Binding GameBoostBackgroundText, UpdateSourceTrigger=PropertyChanged}"
-                                         AcceptsReturn="True" TextWrapping="NoWrap" Height="96" VerticalScrollBarVisibility="Auto" Margin="0,4,0,8"
-                                         AutomationProperties.Name="{DynamicResource GameBoost_Background}"/>
-                                <Button Content="{DynamicResource GameBoost_SaveLists}"
-                                        Command="{Binding SaveGameBoostListsCommand}"
-                                        HorizontalAlignment="Left"
-                                        Padding="10,4"/>
-                            </StackPanel>
-                        </Expander>
+                            <Grid Margin="0,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource GameBoost_AboveNormal_Name}" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{DynamicResource GameBoost_AboveNormal_Description}"
+                                               FontSize="12"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1"
+                                              Style="{StaticResource Win11ToggleSwitchStyle}"
+                                              IsChecked="{Binding GameBoostAboveNormal, Mode=TwoWay}"
+                                              VerticalAlignment="Center"
+                                              Margin="10,0,0,0"
+                                              AutomationProperties.Name="{DynamicResource GameBoost_AboveNormal_Name}"/>
+                            </Grid>
+
+                            <Expander Header="{DynamicResource GameBoost_Lists}" Margin="0,12,0,0">
+                                <StackPanel Margin="0,8,0,0">
+                                    <TextBlock Text="{DynamicResource GameBoost_ManualGames}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                                    <TextBox Text="{Binding GameBoostManualGamesText, UpdateSourceTrigger=PropertyChanged}"
+                                             AcceptsReturn="True" TextWrapping="NoWrap" Height="72" VerticalScrollBarVisibility="Auto" Margin="0,4,0,8"
+                                             AutomationProperties.Name="{DynamicResource GameBoost_ManualGames}"/>
+                                    <TextBlock Text="{DynamicResource GameBoost_ExcludedGames}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                                    <TextBox Text="{Binding GameBoostExcludedGamesText, UpdateSourceTrigger=PropertyChanged}"
+                                             AcceptsReturn="True" TextWrapping="NoWrap" Height="72" VerticalScrollBarVisibility="Auto" Margin="0,4,0,8"
+                                             AutomationProperties.Name="{DynamicResource GameBoost_ExcludedGames}"/>
+                                    <TextBlock Text="{DynamicResource GameBoost_Background}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                                    <TextBox Text="{Binding GameBoostBackgroundText, UpdateSourceTrigger=PropertyChanged}"
+                                             AcceptsReturn="True" TextWrapping="NoWrap" Height="96" VerticalScrollBarVisibility="Auto" Margin="0,4,0,8"
+                                             AutomationProperties.Name="{DynamicResource GameBoost_Background}"/>
+                                    <Button Content="{DynamicResource GameBoost_SaveLists}"
+                                            Command="{Binding SaveGameBoostListsCommand}"
+                                            HorizontalAlignment="Left"
+                                            Padding="10,4"/>
+                                </StackPanel>
+                            </Expander>
+                        </StackPanel>
                     </StackPanel>
                 </StackPanel>
             </Border>

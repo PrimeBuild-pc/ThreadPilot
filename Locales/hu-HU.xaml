@@ -648,6 +648,7 @@
     <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} → {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">Amíg egy játék fut, beállítja a játék és a kiválasztott háttéralkalmazások alapértelmezett CPU Sets készleteit, hogy külön magokon fussanak, és kéri a Windowst, hogy ne korlátozza a játékot energiatakarékosságból. A Windows továbbra is minden szálat ütemez: ha a játék minden magját leterheli, a Game Boost minden magot engedélyez neki, amíg a terhelés csökken. A játék bezárásakor minden visszaáll.</sys:String>
+    <sys:String x:Key="GameBoost_Summary">Játék közben külön magokon tartja a játékot és a háttéralkalmazásokat.</sys:String>
     <sys:String x:Key="GameBoost_Mode">Mód</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">Automatikus</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">Elkülönítés</sys:String>

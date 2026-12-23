@@ -652,6 +652,7 @@
     <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} → {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">游戏加速</sys:String>
     <sys:String x:Key="GameBoost_Description">游戏运行时，为游戏和选定的后台应用设置默认 CPU 集，使它们运行在不同的核心上，并请求 Windows 不对游戏进行节能限速。Windows 仍调度每个线程：如果游戏持续占满它的所有核心，游戏加速会让它使用全部核心，直到负载下降。游戏关闭后一切都会恢复。</sys:String>
+    <sys:String x:Key="GameBoost_Summary">游戏时让游戏和后台应用在不同的核心上运行。</sys:String>
     <sys:String x:Key="GameBoost_Mode">模式</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">自动</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">隔离</sys:String>
