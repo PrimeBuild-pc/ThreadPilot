@@ -181,6 +181,8 @@ namespace ThreadPilot
             this.processViewModel.SearchText = System.IO.Path.GetFileNameWithoutExtension(executable);
         }
 
+        internal Task OpenInterruptsAsync() => this.NavMenuItem_ClickAsync(this.NavInterrupts, new RoutedEventArgs());
+
         private PerformanceViewModel GetPerformanceViewModel()
         {
             if (this.performanceViewModel != null)
