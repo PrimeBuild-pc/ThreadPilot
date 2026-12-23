@@ -1643,4 +1643,9 @@
     <sys:String x:Key="Interrupts_PlacementSpreadFormat">Được trình điều khiển phân bổ trên nhiều CPU, không gắn với CPU nào: {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">Chính sách phân bổ khác của Windows, không gắn với CPU được chọn: {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementRssFormat">RSS mạng, tách biệt với ái lực ngắt: {0}</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Nhân: {0} · Luồng: {1} · SMT bật</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Nhân: {0} · Luồng: {1} · SMT tắt</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Quy tắc: {0} · Đã áp dụng: {1} · Thất bại: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">Đang dùng: {0} · Gói nguồn: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">Đúng như đề xuất: {0}/{1}</sys:String>
 </ResourceDictionary>

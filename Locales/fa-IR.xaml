@@ -1643,4 +1643,9 @@
     <sys:String x:Key="Interrupts_PlacementSpreadFormat">توسط درایور میان پردازنده‌ها پخش می‌شود، بدون پردازنده ثابت: {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">سیاست تخصیص دیگری در Windows، بدون پردازنده انتخابی: {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementRssFormat">RSS شبکه، جدا از وابستگی وقفه: {0}</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">هسته‌ها: {0} · رشته‌ها: {1} · SMT روشن</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">هسته‌ها: {0} · رشته‌ها: {1} · SMT خاموش</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">قوانین: {0} · اعمال‌شده: {1} · ناموفق: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">فعال: {0} · طرح‌ها: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">مطابق پیشنهاد: {0} از {1}</sys:String>
 </ResourceDictionary>

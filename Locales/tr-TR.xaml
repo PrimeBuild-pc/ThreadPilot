@@ -1643,4 +1643,9 @@
     <sys:String x:Key="Interrupts_PlacementSpreadFormat">Sürücü tarafından CPU'lara dağıtılır, sabit CPU yok: {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">Seçili CPU'su olmayan başka bir Windows atama ilkesi: {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementRssFormat">Ağ RSS'si, kesme benzeşiminden ayrıdır: {0}</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Çekirdek: {0} · İş parçacığı: {1} · SMT açık</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Çekirdek: {0} · İş parçacığı: {1} · SMT kapalı</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Kural: {0} · Uygulanan: {1} · Başarısız: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">Etkin: {0} · Plan: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">Önerildiği gibi: {0} / {1}</sys:String>
 </ResourceDictionary>

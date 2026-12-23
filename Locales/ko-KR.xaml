@@ -1643,4 +1643,9 @@
     <sys:String x:Key="Interrupts_PlacementSpreadFormat">드라이버가 여러 CPU에 분산(고정되지 않음): {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">CPU를 지정하지 않는 다른 Windows 배치 정책: {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementRssFormat">네트워크 RSS(인터럽트 선호도와 별개): {0}</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">코어: {0} · 스레드: {1} · SMT 켜짐</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">코어: {0} · 스레드: {1} · SMT 꺼짐</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">규칙: {0} · 적용됨: {1} · 실패: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">활성: {0} · 전원 관리 옵션: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">권장 상태와 일치: {0}/{1}</sys:String>
 </ResourceDictionary>

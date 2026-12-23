@@ -1643,4 +1643,9 @@
     <sys:String x:Key="Interrupts_PlacementSpreadFormat">ドライバーが複数の CPU に分散 (固定されません): {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">CPU を指定しない別の Windows 割り当てポリシー: {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementRssFormat">ネットワーク RSS (割り込みアフィニティとは別): {0}</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">コア: {0} · スレッド: {1} · SMT オン</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">コア: {0} · スレッド: {1} · SMT オフ</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">ルール: {0} · 適用済み: {1} · 失敗: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">使用中: {0} · プラン数: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">推奨どおり: {0}/{1}</sys:String>
 </ResourceDictionary>

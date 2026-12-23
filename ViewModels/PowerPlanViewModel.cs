@@ -24,6 +24,7 @@ namespace ThreadPilot.ViewModels
         private int isRefreshInProgress;
 
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(PageSummary))]
         private ObservableCollection<PowerPlanModel> powerPlans = new();
 
         [ObservableProperty]
@@ -36,16 +37,27 @@ namespace ThreadPilot.ViewModels
         private PowerPlanModel? selectedCustomPlan;
 
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(PageSummary))]
         private PowerPlanModel? activePowerPlan;
+
+        public string PageSummary => this.ActivePowerPlan == null
+            ? UiText.Text("PowerPlanView_Subtitle", "Switch the active Windows plan or import .pow files.")
+            : UiText.Text("PowerPlanView_SummaryFormat", "Active: {0} · Plans: {1}", this.ActivePowerPlan.Name, this.PowerPlans.Count);
 
         public PowerPlanViewModel(
             ILogger<PowerPlanViewModel> logger,
             IPowerPlanService powerPlanService,
             IEnhancedLoggingService? enhancedLoggingService = null,
-            IActivityAuditService? activityAuditService = null)
+            IActivityAuditService? activityAuditService = null,
+            ILocalizationService? localizationService = null)
             : base(logger, enhancedLoggingService, activityAuditService)
         {
             this.powerPlanService = powerPlanService;
+            if (localizationService != null)
+            {
+                localizationService.LanguageChanged += (_, _) => this.OnPropertyChanged(nameof(this.PageSummary));
+            }
+
             this.SetupRefreshTimer();
         }
 

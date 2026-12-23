@@ -1643,4 +1643,9 @@
     <sys:String x:Key="Interrupts_PlacementSpreadFormat">Répartis sur les processeurs par le pilote, aucun processeur fixe : {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">Autre stratégie d'affectation de Windows, sans processeur choisi : {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementRssFormat">RSS réseau, distinct de l'affinité des interruptions : {0}</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Cœurs: {0} · Threads: {1} · SMT activé</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Cœurs: {0} · Threads: {1} · SMT désactivé</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Règles : {0} · Appliquées : {1} · En échec : {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">Actif : {0} · Modes : {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">Conformes à la suggestion : {0} sur {1}</sys:String>
 </ResourceDictionary>

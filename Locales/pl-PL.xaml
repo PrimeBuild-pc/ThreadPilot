@@ -1643,4 +1643,9 @@
     <sys:String x:Key="Interrupts_PlacementSpreadFormat">Rozdzielane między procesory przez sterownik, bez stałego procesora: {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">Inna zasada przydziału systemu Windows, bez wybranego procesora: {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementRssFormat">RSS sieci, niezależne od koligacji przerwań: {0}</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Rdzenie: {0} · Wątki: {1} · SMT włączone</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Rdzenie: {0} · Wątki: {1} · SMT wyłączone</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Reguły: {0} · Zastosowane: {1} · Nieudane: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">Aktywny: {0} · Plany: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">Zgodne z sugestią: {0} z {1}</sys:String>
 </ResourceDictionary>

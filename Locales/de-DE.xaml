@@ -1643,4 +1643,9 @@
     <sys:String x:Key="Interrupts_PlacementSpreadFormat">Vom Treiber auf mehrere CPUs verteilt, an keine gebunden: {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">Andere Windows-Zuweisungsrichtlinie ohne gewählte CPU: {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementRssFormat">Netzwerk-RSS, getrennt von der Interrupt-Affinität: {0}</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Kerne: {0} · Threads: {1} · SMT an</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Kerne: {0} · Threads: {1} · SMT aus</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Regeln: {0} · Angewendet: {1} · Fehlgeschlagen: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">Aktiv: {0} · Pläne: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">Wie empfohlen: {0} von {1}</sys:String>
 </ResourceDictionary>

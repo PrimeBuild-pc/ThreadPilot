@@ -21,6 +21,22 @@
             ThreadPilot.Helpers.AppMessageBox.Show(message, title, MessageBoxButton.OKCancel, MessageBoxImage.Question)
                 == MessageBoxResult.OK;
 
+        public string PageSummary
+        {
+            get
+            {
+                // Settings not read yet, or without a suggestion, are not counted.
+                var compared = this.TweakItems.Count(item => item.Suggestion != TweakSuggestion.None);
+                return compared == 0
+                    ? this.Localize("SystemTweaksView_Subtitle", "Windows settings that affect performance.")
+                    : this.Localize(
+                        "SystemTweaksView_SummaryFormat",
+                        "As suggested: {0} of {1}",
+                        this.TweakItems.Count(item => item.Suggestion == TweakSuggestion.Matches),
+                        compared);
+            }
+        }
+
         /// <summary>Label of the apply button, with the number of settings it would change.</summary>
         public string ApplySuggestedText
         {
@@ -209,6 +225,7 @@
                 : TweakSuggestion.Differs;
             if (item.Suggestion != previous)
             {
+                this.OnPropertyChanged(nameof(this.PageSummary));
                 this.OnPropertyChanged(nameof(this.ApplySuggestedText));
                 this.ApplySuggestedCommand.NotifyCanExecuteChanged();
             }

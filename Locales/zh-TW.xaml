@@ -1643,4 +1643,9 @@
     <sys:String x:Key="Interrupts_PlacementSpreadFormat">由驅動程式分散到多個 CPU，不固定於某一個：{0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">其他 Windows 指派原則，未指定 CPU：{0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementRssFormat">網路 RSS（與中斷親和性分開）：{0}</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">核心: {0} · 執行緒: {1} · SMT 已開啟</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">核心: {0} · 執行緒: {1} · SMT 已關閉</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">規則: {0} · 已套用: {1} · 失敗: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">使用中: {0} · 計劃數: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">符合建議: {0}/{1}</sys:String>
 </ResourceDictionary>
