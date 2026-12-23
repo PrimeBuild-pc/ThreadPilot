@@ -188,7 +188,7 @@ namespace ThreadPilot.Services
                 : null;
         }
 
-        private static bool IsStorage(InterruptDevice device) =>
+        internal static bool IsStorage(InterruptDevice device) =>
             device.DeviceClass.Equals("SCSIAdapter", StringComparison.OrdinalIgnoreCase)
             || device.DeviceClass.Equals("HDC", StringComparison.OrdinalIgnoreCase);
 

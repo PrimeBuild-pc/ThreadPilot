@@ -1627,4 +1627,20 @@
     <sys:String x:Key="Rules_StatusFailedFormat">فشل: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">تم رفض الوصول</sys:String>
     <sys:String x:Key="Rules_StatusProtected">حظرتها حماية العملية</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">إظهار الأجهزة المهيأة على كل معالج</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">إظهار تفاصيل الجهاز: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">حمل ISR/DPC المقاس: غير متوفر</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">حمل ISR/DPC المقاس: {0:F2}% · {1:N0} مقاطعة/ث</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">المهيأة على هذا المعالج:</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">الإعداد: لا يوجد جهاز معيَّن لهذا المعالج</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">التعريفات التي عملت هنا في الغالب (نسبة غير مؤكدة): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0} (للقراءة فقط)</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">يعرض {0} من {1} من المعالجات المنطقية (مجموعة المعالجات 0). الحمل مأخوذ من عينة واحدة مدتها {2} ثوانٍ.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">الإعداد هو ما ضُبط Windows على استخدامه: يسري التغيير بعد إعادة تشغيل الجهاز أو Windows.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">نسبة الحمل إلى التعريفات غير مؤكدة: يُدرج التعريف فقط عند المعالج الذي عمل عليه أكثر، وقد يعمل على غيره أيضًا.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">نسبة التعريفات غير متوفرة: تحتاج إلى قياس نجح فيه تتبّع التعريفات.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">افتراضي التعريف (يختار Windows، دون معالج ثابت): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">يوزعها التعريف على المعالجات، دون معالج ثابت: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">سياسة توزيع أخرى في Windows، دون معالج محدد: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">RSS للشبكة، منفصل عن تقارب المقاطعات: {0}</sys:String>
 </ResourceDictionary>

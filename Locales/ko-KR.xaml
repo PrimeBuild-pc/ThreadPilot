@@ -1627,4 +1627,20 @@
     <sys:String x:Key="Rules_StatusFailedFormat">실패: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">액세스 거부</sys:String>
     <sys:String x:Key="Rules_StatusProtected">프로세스 보호에 의해 차단됨</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">CPU별로 구성된 장치 표시</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">장치 세부 정보 표시: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">측정된 ISR/DPC 부하: 사용할 수 없음</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">측정된 ISR/DPC 부하: {0:F2}% · 초당 인터럽트 {1:N0}회</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">이 CPU에 구성됨:</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">구성: 이 CPU에 지정된 장치가 없습니다</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">주로 여기에서 실행된 드라이버(불확실): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0}(읽기 전용)</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">논리 CPU {1}개 중 {0}개를 표시합니다(프로세서 그룹 0). 부하는 {2}초 샘플 한 번의 값입니다.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">구성은 Windows가 사용하도록 설정된 값입니다. 변경 사항은 장치 또는 Windows를 다시 시작한 후 적용됩니다.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">드라이버 연결은 불확실합니다. 드라이버는 가장 많이 실행된 CPU에만 표시되며 다른 CPU에서도 실행될 수 있습니다.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">드라이버 연결을 사용할 수 없습니다. 드라이버 추적에 성공한 측정이 필요합니다.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">드라이버 기본값(Windows가 선택하며 CPU가 고정되지 않음): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">드라이버가 여러 CPU에 분산(고정되지 않음): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">CPU를 지정하지 않는 다른 Windows 배치 정책: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">네트워크 RSS(인터럽트 선호도와 별개): {0}</sys:String>
 </ResourceDictionary>

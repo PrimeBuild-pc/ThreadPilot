@@ -1627,4 +1627,20 @@
     <sys:String x:Key="Rules_StatusFailedFormat">失敗：{0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">存取被拒</sys:String>
     <sys:String x:Key="Rules_StatusProtected">遭處理程序保護封鎖</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">顯示每個 CPU 上設定的裝置</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">顯示裝置詳細資料：{0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">實測 ISR/DPC 負載：無法取得</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">實測 ISR/DPC 負載：{0:F2}% · {1:N0} 次中斷/秒</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">設定到此 CPU：</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">設定：沒有裝置指定到此 CPU</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">主要在此執行的驅動程式（歸屬不確定）：{0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0}（唯讀）</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">顯示 {1} 個邏輯 CPU 中的 {0} 個（處理器群組 0）。負載來自一次 {2} 秒的取樣。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">「設定」是 Windows 設定要使用的值：變更在重新啟動裝置或 Windows 後生效。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">驅動程式歸屬不確定：驅動程式只列在它執行最多的 CPU 上，也可能在其他 CPU 上執行。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">無法提供驅動程式歸屬：需要一次成功追蹤驅動程式的量測。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">驅動程式預設值（由 Windows 選擇，不固定於某個 CPU）：{0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">由驅動程式分散到多個 CPU，不固定於某一個：{0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">其他 Windows 指派原則，未指定 CPU：{0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">網路 RSS（與中斷親和性分開）：{0}</sys:String>
 </ResourceDictionary>

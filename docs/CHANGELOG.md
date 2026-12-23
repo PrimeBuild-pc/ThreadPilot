@@ -8,6 +8,7 @@ All notable changes to this project are documented in this file.
 - Hebrew, Arabic and Persian use a right-to-left layout; paths, commands and graphs stay left to right.
 - The Windows display language now selects the matching interface language, including Traditional or Simplified Chinese.
 - Messages that were only in English are now translated in every language.
+- Interrupts page: an optional view under the core load shows, per CPU, the devices configured on it next to the measured interrupt load (read-only).
 
 ## v1.11.0 - Interrupts and latency page
 
