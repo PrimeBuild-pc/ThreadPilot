@@ -132,11 +132,19 @@
                                                        Width="60"/>
                                 <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleProcess}"
                                                    Binding="{Binding ProcessName}"
-                                                   Width="110"
-                                                   CellStyle="{StaticResource TabStopCellStyle}"/>
+                                                   Width="*"
+                                                   MinWidth="120"
+                                                   CellStyle="{StaticResource TabStopCellStyle}">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                            <Setter Property="ToolTip" Value="{Binding ProcessName}"/>
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
                                 <DataGridTextColumn Header="{DynamicResource LogViewerView_HeaderStatus}"
                                                    Binding="{Binding Status.Text, Mode=OneWay}"
-                                                   Width="*"
+                                                   Width="2*"
                                                    MinWidth="120">
                                     <DataGridTextColumn.ElementStyle>
                                         <Style TargetType="TextBlock">
@@ -158,7 +166,7 @@
                                 </DataGridTextColumn>
                                 <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleApplies}"
                                                    Binding="{Binding Applies}"
-                                                   Width="2*"
+                                                   Width="3*"
                                                    MinWidth="80">
                                     <DataGridTextColumn.ElementStyle>
                                         <Style TargetType="TextBlock">
@@ -168,7 +176,13 @@
                                 </DataGridTextColumn>
                                 <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMode}"
                                                    Binding="{Binding Mode}"
-                                                   Width="80"/>
+                                                   Width="72">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="TextWrapping" Value="Wrap"/>
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
                                 <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleUpdated}"
                                                    Binding="{Binding UpdatedAt, StringFormat=g}"
                                                    Width="92">
