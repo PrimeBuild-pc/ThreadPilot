@@ -1603,4 +1603,20 @@
     <sys:String x:Key="Rules_StatusFailedFormat">נכשל: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">הגישה נדחתה</sys:String>
     <sys:String x:Key="Rules_StatusProtected">נחסם על ידי הגנת התהליך</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">הצגת ההתקנים המוגדרים בכל מעבד</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">הצגת פרטי ההתקן: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">עומס ISR/DPC שנמדד: לא זמין</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">עומס ISR/DPC שנמדד: {0:F2}% · {1:N0} פסיקות/שנ'</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">מוגדרים במעבד זה:</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">הגדרה: אין התקן שהוקצה למעבד זה</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">מנהלי התקנים שרצו בעיקר כאן (שיוך לא ודאי): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0} (לקריאה בלבד)</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">מוצגים {0} מתוך {1} מעבדים לוגיים (קבוצת מעבדים 0). העומס נלקח מדגימה אחת של {2} שניות.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">ההגדרה היא מה ש-Windows הוגדר להשתמש בו: שינוי נכנס לתוקף אחרי הפעלה מחדש של ההתקן או של Windows.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">השיוך למנהלי התקנים אינו ודאי: מנהל התקן מופיע רק ליד המעבד שבו רץ הכי הרבה, והוא יכול לרוץ גם באחרים.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">השיוך למנהלי התקנים אינו זמין: נדרשת מדידה שבה המעקב אחר מנהלי ההתקנים הצליח.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">ברירת המחדל של מנהל ההתקן (Windows בוחר, ללא מעבד קבוע): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">מפוזרים בין המעבדים על ידי מנהל ההתקן, ללא מעבד קבוע: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">מדיניות הקצאה אחרת של Windows, ללא מעבד נבחר: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">RSS של הרשת, בנפרד מזיקת הפסיקות: {0}</sys:String>
 </ResourceDictionary>

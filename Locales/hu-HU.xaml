@@ -1603,4 +1603,20 @@
     <sys:String x:Key="Rules_StatusFailedFormat">Sikertelen: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">hozzáférés megtagadva</sys:String>
     <sys:String x:Key="Rules_StatusProtected">folyamatvédelem blokkolta</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">Az egyes CPU-kra beállított eszközök megjelenítése</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">Eszköz részleteinek megjelenítése: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">Mért ISR/DPC terhelés: nem érhető el</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">Mért ISR/DPC terhelés: {0:F2}% · {1:N0} megszakítás/s</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">Erre a CPU-ra beállítva:</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">Beállítás: ehhez a CPU-hoz nincs eszköz rendelve</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">Főként itt futó illesztőprogramok (nem egyértelmű): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0} (csak olvasható)</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">{1} logikai CPU közül {0} látható (0. processzorcsoport). A terhelés egyetlen {2} másodperces mintából származik.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">A beállítás az, amit a Windowsnak használnia kell: a módosítás az eszköz vagy a Windows újraindítása után lép érvénybe.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">Az illesztőprogramok hozzárendelése nem egyértelmű: egy illesztőprogram csak annál a CPU-nál szerepel, ahol a legtöbbet futott, de máshol is futhat.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">Az illesztőprogramok hozzárendelése nem érhető el: sikeres illesztőprogram-nyomkövetéssel végzett mérés kell hozzá.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">Illesztőprogram alapértéke (a Windows választ, nincs rögzített CPU): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">Az illesztőprogram több CPU között osztja el, nincs rögzített CPU: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">Más Windows-hozzárendelési házirend, kiválasztott CPU nélkül: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">Hálózati RSS, a megszakítás-affinitástól függetlenül: {0}</sys:String>
 </ResourceDictionary>

@@ -1603,4 +1603,20 @@
     <sys:String x:Key="Rules_StatusFailedFormat">失敗: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">アクセス拒否</sys:String>
     <sys:String x:Key="Rules_StatusProtected">プロセス保護によりブロック</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">各 CPU に構成されたデバイスを表示</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">デバイスの詳細を表示: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">測定した ISR/DPC 負荷: 利用できません</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">測定した ISR/DPC 負荷: {0:F2}% · {1:N0} 割り込み/秒</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">この CPU に構成:</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">構成: この CPU に割り当てられたデバイスはありません</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">主にこの CPU で実行されたドライバー (特定は不確実): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0} (読み取り専用)</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">論理 CPU {1} 個中 {0} 個を表示しています (プロセッサ グループ 0)。負荷は {2} 秒間の 1 回のサンプルによるものです。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">構成は Windows が使用するように設定された値です。変更はデバイスまたは Windows の再起動後に反映されます。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">ドライバーの対応付けは不確実です。ドライバーは最も多く実行された CPU にのみ表示され、他の CPU でも実行されることがあります。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">ドライバーの対応付けは利用できません。ドライバーのトレースに成功した測定が必要です。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">ドライバーの既定値 (Windows が選択、CPU は固定されません): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">ドライバーが複数の CPU に分散 (固定されません): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">CPU を指定しない別の Windows 割り当てポリシー: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">ネットワーク RSS (割り込みアフィニティとは別): {0}</sys:String>
 </ResourceDictionary>
