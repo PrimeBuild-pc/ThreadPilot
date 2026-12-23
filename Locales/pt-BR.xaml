@@ -637,8 +637,22 @@
     <sys:String x:Key="SystemTweaks_OpenSettings">Abrir configurações</sys:String>
     <sys:String x:Key="SystemTweaks_ToggleOn">Ligado</sys:String>
     <sys:String x:Key="SystemTweaks_ToggleOff">Desligado</sys:String>
+    <sys:String x:Key="SystemTweaksView_ApplySuggested">Aplicar sugeridos</sys:String>
+    <sys:String x:Key="SystemTweaksView_UndoSuggested">Desfazer aplicação</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionMatchesFormat">Corresponde ao estado sugerido ({0})</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionDiffersFormat">Difere do estado sugerido ({0})</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionNone">Sem estado sugerido</sys:String>
+    <sys:String x:Key="SystemTweaks_ConfirmApplyTitle">Aplicar configurações sugeridas</sys:String>
+    <sys:String x:Key="SystemTweaks_ConfirmApplyIntro">Estas configurações serão alteradas:</sys:String>
+    <sys:String x:Key="SystemTweaks_NothingToApply">Todas as configurações com sugestão já correspondem a ela.</sys:String>
+    <sys:String x:Key="SystemTweaks_AppliedFormat">Configurações alteradas: {0}.</sys:String>
+    <sys:String x:Key="SystemTweaks_ApplyFailedFormat">Configurações alteradas: {0}. Falha: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_UndoneFormat">Configurações restauradas: {0}.</sys:String>
+    <sys:String x:Key="SystemTweaks_UndoFailedFormat">Configurações restauradas: {0}. Falha: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} → {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">Enquanto um jogo está em execução, define os CPU Sets padrão do jogo e dos aplicativos em segundo plano selecionados para que rodem em núcleos separados, e pede ao Windows que não limite a energia do jogo. O Windows ainda agenda cada thread: se o jogo mantiver todos os seus núcleos ocupados, o Game Boost permite que ele use todos os núcleos até a carga cair. Tudo é restaurado quando o jogo fecha.</sys:String>
+    <sys:String x:Key="GameBoost_Summary">Mantém o jogo e os apps em segundo plano em núcleos separados enquanto você joga.</sys:String>
     <sys:String x:Key="GameBoost_Mode">Modo</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">Automático</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">Isolamento</sys:String>
@@ -1588,4 +1602,9 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Adicionar regra para todos os jogos</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Uma única regra para todos os jogos que o ThreadPilot reconhece, aplicada quando um jogo inicia e, ao salvar, aos jogos já em execução. A regra de um jogo específico prevalece, configuração por configuração. Para deixar um jogo de fora, adicione-o a “Jogos que nunca recebem boost” em Ajustes &gt; Game Boost; os jogos adicionados ali manualmente também contam. Jogos com Intel APO mantêm seus núcleos de CPU.</sys:String>
     <sys:String x:Key="Rules_AllGames">Todos os jogos</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">Ainda não aplicada</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">Aplicada</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">Falhou: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">acesso negado</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">bloqueada pela proteção do processo</sys:String>
 </ResourceDictionary>

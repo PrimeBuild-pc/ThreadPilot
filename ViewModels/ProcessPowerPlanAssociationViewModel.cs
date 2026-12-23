@@ -27,6 +27,7 @@ namespace ThreadPilot.ViewModels
         private readonly ICoreMaskService coreMaskService;
         private readonly IPersistentProcessRuleStore? persistentRuleStore;
         private readonly IProcessRuleCreationService? ruleCreationService;
+        private readonly IPersistentRuleAutoApplyService? ruleAutoApplyService;
         private bool isInitialized;
         private readonly ILocalizationService? localizationService;
 
@@ -118,7 +119,8 @@ namespace ThreadPilot.ViewModels
             IEnhancedLoggingService? enhancedLoggingService = null,
             ILocalizationService? localizationService = null,
             IPersistentProcessRuleStore? persistentRuleStore = null,
-            IProcessRuleCreationService? ruleCreationService = null)
+            IProcessRuleCreationService? ruleCreationService = null,
+            IPersistentRuleAutoApplyService? ruleAutoApplyService = null)
             : base(logger, enhancedLoggingService)
         {
             this.associationService = associationService ?? throw new ArgumentNullException(nameof(associationService));
@@ -129,6 +131,11 @@ namespace ThreadPilot.ViewModels
             this.localizationService = localizationService;
             this.persistentRuleStore = persistentRuleStore;
             this.ruleCreationService = ruleCreationService;
+            this.ruleAutoApplyService = ruleAutoApplyService;
+            if (ruleAutoApplyService != null)
+            {
+                ruleAutoApplyService.LastResultChanged += this.OnRuleResultChanged;
+            }
 
             if (localizationService != null)
             {
@@ -189,6 +196,8 @@ namespace ThreadPilot.ViewModels
                     this.SavedProcessRules.Add(SavedProcessRule.From(rule, this.Localize));
                 }
 
+                this.ShowRuleStatuses();
+
                 this.SelectedSavedProcessRule = this.SavedProcessRules.FirstOrDefault(row => string.Equals(row.Id, selectedId, StringComparison.Ordinal));
                 if (pending && this.SelectedSavedProcessRule != null)
                 {
@@ -213,6 +222,32 @@ namespace ThreadPilot.ViewModels
             catch (Exception ex)
             {
                 this.Logger.LogWarning(ex, "Could not load saved process rules for the Rules tab");
+            }
+        }
+
+        // Results arrive on background threads; only the status cells change, so selection and edits stay as they are.
+        private void OnRuleResultChanged(object? sender, EventArgs e)
+        {
+            var dispatcher = System.Windows.Application.Current?.Dispatcher;
+            if (dispatcher == null)
+            {
+                this.ShowRuleStatuses();
+                return;
+            }
+
+            _ = dispatcher.InvokeAsync(this.ShowRuleStatuses);
+        }
+
+        private void ShowRuleStatuses()
+        {
+            // The app's language, as the table's own bindings use, not the Windows one.
+            var culture = this.localizationService?.CurrentLanguage is { Length: > 0 } language
+                ? System.Globalization.CultureInfo.GetCultureInfo(language)
+                : System.Globalization.CultureInfo.CurrentCulture;
+
+            foreach (var row in this.SavedProcessRules)
+            {
+                row.Status.Show(this.ruleAutoApplyService?.GetLastResult(row.Source), this.Localize, culture);
             }
         }
 
@@ -527,6 +562,8 @@ namespace ThreadPilot.ViewModels
             string Cores,
             PersistentProcessRule Source)
         {
+            public SavedRuleStatus Status { get; } = new();
+
             // The row name screen readers announce.
             public override string ToString() => this.ProcessName;
 
@@ -625,8 +662,61 @@ namespace ThreadPilot.ViewModels
             }
         }
 
+        // Changes in place: a new result must not rebuild the rows.
+        public sealed class SavedRuleStatus : ObservableObject
+        {
+            public string Text { get; private set; } = string.Empty;
+
+            // The tooltip; null shows none.
+            public string? Details { get; private set; }
+
+            // What a screen reader says: each thing once.
+            public string FullText { get; private set; } = string.Empty;
+
+            internal void Show(PersistentRuleLastResult? last, Func<string, string, string> text, System.Globalization.CultureInfo culture)
+            {
+                this.Details = null;
+                string[] spoken = [];
+                if (last == null)
+                {
+                    this.Text = text("Rules_StatusNotApplied", "Not applied yet");
+                }
+                else
+                {
+                    var result = last.Result;
+                    var when = string.Create(culture, $"{result.ProcessName}, {last.Time:g}");
+                    if (result.Success)
+                    {
+                        this.Text = text("Rules_StatusApplied", "Applied");
+                        this.Details = when;
+                        spoken = [when];
+                    }
+                    else
+                    {
+                        var reason = result.IsAntiCheatLikely ? text("Rules_StatusProtected", "blocked by process protection")
+                            : result.IsAccessDenied ? text("Rules_StatusAccessDenied", "access denied")
+                            : result.UserMessage;
+                        this.Text = string.Format(System.Globalization.CultureInfo.CurrentCulture, text("Rules_StatusFailedFormat", "Failed: {0}"), reason);
+                        this.Details = result.UserMessage + Environment.NewLine + when;
+                        spoken = reason == result.UserMessage ? [when] : [result.UserMessage, when];
+                    }
+                }
+
+                this.FullText = spoken.Aggregate(this.Text, (all, next) => $"{Sentence(all)} {next}");
+                this.OnPropertyChanged(string.Empty);
+            }
+
+            private static string Sentence(string value) =>
+                value.Length > 0 && ".!?。！？؟".Contains(value[^1]) ? value : value + ".";
+        }
+
         protected override void OnDispose()
         {
+            if (this.ruleAutoApplyService != null)
+            {
+                this.ruleAutoApplyService.LastResultChanged -= this.OnRuleResultChanged;
+            }
+
             foreach (var association in this.Associations)
             {
                 association.PropertyChanged -= this.OnAssociationPropertyChanged;

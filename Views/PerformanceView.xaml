@@ -405,7 +405,7 @@
                                                   MaxHeight="280"
                                                   MinHeight="220">
                                             <DataGrid.Columns>
-                                                <DataGridTextColumn Header="{DynamicResource PerformanceView_Time}" Binding="{Binding Timestamp, StringFormat={}{0:HH:mm:ss}}" Width="80"/>
+                                                <DataGridTextColumn Header="{DynamicResource PerformanceView_Time}" Binding="{Binding LocalTimestamp, StringFormat={}{0:HH:mm:ss}}" Width="80"/>
                                                 <DataGridTextColumn Header="{DynamicResource PerformanceView_CpuPercent}" Binding="{Binding TotalCpuUsage, StringFormat={}{0:F1}}" Width="70"/>
                                                 <DataGridTextColumn Header="{DynamicResource PerformanceView_MemPercent}" Binding="{Binding MemoryUsagePercentage, StringFormat={}{0:F1}}" Width="70"/>
                                                 <DataGridTextColumn Header="{DynamicResource PerformanceView_Processes}" Binding="{Binding ActiveProcessCount}" Width="90"/>

@@ -637,8 +637,22 @@
     <sys:String x:Key="SystemTweaks_OpenSettings">فتح الإعدادات</sys:String>
     <sys:String x:Key="SystemTweaks_ToggleOn">تشغيل</sys:String>
     <sys:String x:Key="SystemTweaks_ToggleOff">إيقاف</sys:String>
+    <sys:String x:Key="SystemTweaksView_ApplySuggested">تطبيق المقترح</sys:String>
+    <sys:String x:Key="SystemTweaksView_UndoSuggested">التراجع عن التطبيق</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionMatchesFormat">يطابق الحالة المقترحة ({0})</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionDiffersFormat">يختلف عن الحالة المقترحة ({0})</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionNone">لا توجد حالة مقترحة</sys:String>
+    <sys:String x:Key="SystemTweaks_ConfirmApplyTitle">تطبيق الإعدادات المقترحة</sys:String>
+    <sys:String x:Key="SystemTweaks_ConfirmApplyIntro">ستتغير هذه الإعدادات:</sys:String>
+    <sys:String x:Key="SystemTweaks_NothingToApply">كل الإعدادات التي لها اقتراح تطابقه بالفعل.</sys:String>
+    <sys:String x:Key="SystemTweaks_AppliedFormat">الإعدادات التي تم تغييرها: {0}.</sys:String>
+    <sys:String x:Key="SystemTweaks_ApplyFailedFormat">الإعدادات التي تم تغييرها: {0}. تعذر: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_UndoneFormat">الإعدادات التي تمت استعادتها: {0}.</sys:String>
+    <sys:String x:Key="SystemTweaks_UndoFailedFormat">الإعدادات التي تمت استعادتها: {0}. تعذر: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} ← {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">أثناء تشغيل لعبة، يضبط مجموعات CPU Sets الافتراضية للعبة ولتطبيقات الخلفية المحددة لتعمل على أنوية منفصلة، ويطلب من Windows عدم تقييد طاقة اللعبة. يظل Windows يجدول كل خيط: وإذا أشغلت اللعبة كل أنويتها، يسمح لها Game Boost باستخدام جميع الأنوية حتى ينخفض الحمل. يُستعاد كل شيء عند إغلاق اللعبة.</sys:String>
+    <sys:String x:Key="GameBoost_Summary">يُبقي اللعبة وتطبيقات الخلفية على أنوية منفصلة أثناء اللعب.</sys:String>
     <sys:String x:Key="GameBoost_Mode">الوضع</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">تلقائي</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">العزل</sys:String>
@@ -1588,4 +1602,9 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">إضافة قاعدة لجميع الألعاب</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">قاعدة واحدة لكل لعبة يتعرّف عليها ThreadPilot، تُطبَّق عند بدء اللعبة، وعند حفظها على الألعاب العاملة بالفعل أيضًا. تتقدّم قاعدة اللعبة المحددة، إعدادًا بإعداد. لاستثناء لعبة، أضفها إلى «ألعاب لا تُعزَّز أبدًا» ضمن التعديلات &gt; Game Boost؛ وتُحتسب كذلك الألعاب المضافة هناك يدويًا. تحتفظ ألعاب Intel APO بأنوية المعالج الخاصة بها.</sys:String>
     <sys:String x:Key="Rules_AllGames">جميع الألعاب</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">لم تُطبَّق بعد</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">مُطبَّقة</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">فشل: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">تم رفض الوصول</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">حظرتها حماية العملية</sys:String>
 </ResourceDictionary>

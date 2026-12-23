@@ -637,8 +637,22 @@
     <sys:String x:Key="SystemTweaks_OpenSettings">Beállítások megnyitása</sys:String>
     <sys:String x:Key="SystemTweaks_ToggleOn">Be</sys:String>
     <sys:String x:Key="SystemTweaks_ToggleOff">Ki</sys:String>
+    <sys:String x:Key="SystemTweaksView_ApplySuggested">Javasoltak alkalmazása</sys:String>
+    <sys:String x:Key="SystemTweaksView_UndoSuggested">Alkalmazás visszavonása</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionMatchesFormat">Megegyezik a javasolt állapottal ({0})</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionDiffersFormat">Eltér a javasolt állapottól ({0})</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionNone">Nincs javasolt állapot</sys:String>
+    <sys:String x:Key="SystemTweaks_ConfirmApplyTitle">Javasolt beállítások alkalmazása</sys:String>
+    <sys:String x:Key="SystemTweaks_ConfirmApplyIntro">Ezek a beállítások fognak megváltozni:</sys:String>
+    <sys:String x:Key="SystemTweaks_NothingToApply">Minden javaslattal rendelkező beállítás már megegyezik vele.</sys:String>
+    <sys:String x:Key="SystemTweaks_AppliedFormat">Módosított beállítások: {0}.</sys:String>
+    <sys:String x:Key="SystemTweaks_ApplyFailedFormat">Módosított beállítások: {0}. Sikertelen: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_UndoneFormat">Visszaállított beállítások: {0}.</sys:String>
+    <sys:String x:Key="SystemTweaks_UndoFailedFormat">Visszaállított beállítások: {0}. Sikertelen: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} → {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">Amíg egy játék fut, beállítja a játék és a kiválasztott háttéralkalmazások alapértelmezett CPU Sets készleteit, hogy külön magokon fussanak, és kéri a Windowst, hogy ne korlátozza a játékot energiatakarékosságból. A Windows továbbra is minden szálat ütemez: ha a játék minden magját leterheli, a Game Boost minden magot engedélyez neki, amíg a terhelés csökken. A játék bezárásakor minden visszaáll.</sys:String>
+    <sys:String x:Key="GameBoost_Summary">Játék közben külön magokon tartja a játékot és a háttéralkalmazásokat.</sys:String>
     <sys:String x:Key="GameBoost_Mode">Mód</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">Automatikus</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">Elkülönítés</sys:String>
@@ -1588,4 +1602,9 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Szabály hozzáadása minden játékhoz</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Egyetlen szabály a ThreadPilot által felismert összes játékhoz: a játék indulásakor, mentéskor pedig a már futó játékokra is érvényes. Az adott játékra vonatkozó szabály beállításonként elsőbbséget élvez. Ha egy játékot ki szeretne hagyni, adja hozzá a(z) „Soha nem gyorsítandó játékok” listához itt: Finomhangolás &gt; Game Boost; az ott kézzel hozzáadott játékok is számítanak. Az Intel APO játékok megtartják CPU-magjaikat.</sys:String>
     <sys:String x:Key="Rules_AllGames">Minden játék</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">Még nem lett alkalmazva</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">Alkalmazva</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">Sikertelen: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">hozzáférés megtagadva</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">folyamatvédelem blokkolta</sys:String>
 </ResourceDictionary>

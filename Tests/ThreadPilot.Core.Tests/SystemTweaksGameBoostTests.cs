@@ -138,7 +138,7 @@ namespace ThreadPilot.Core.Tests
         public void EveryLocale_HasTheGameBoostKeys()
         {
             var english = GameBoostKeys("en-US");
-            Assert.Equal(37, english.Count);
+            Assert.Equal(38, english.Count);
             foreach (var language in new[] { "it-IT", "de-DE", "es-ES", "fr-FR", "ru-RU", "zh-CN", "vi-VN", "zh-TW", "he-IL", "ko-KR", "ja-JP", "pl-PL", "pt-BR", "tr-TR", "ar-SA", "id-ID", "fa-IR", "hu-HU", "uk-UA" })
             {
                 Assert.Equal(english, GameBoostKeys(language));

@@ -168,6 +168,183 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal("Failed to toggle Prevent Core Parking", viewModel.ErrorMessage);
         }
 
+        [Fact]
+        public void SuggestedStatesNeverCoverSecurityOrHardwareDependentTweaks()
+        {
+            var suggested = Enum.GetValues<SystemTweak>()
+                .Where(tweak => SystemTweakActions.Suggested(tweak) != null)
+                .ToDictionary(tweak => tweak, tweak => SystemTweakActions.Suggested(tweak)!.Value);
+
+            Assert.Equal(
+                new Dictionary<SystemTweak, bool>
+                {
+                    [SystemTweak.GameMode] = true,
+                    [SystemTweak.PointerPrecision] = false,
+                    [SystemTweak.Prefetch] = true,
+                    [SystemTweak.WindowedOptimizations] = true,
+                },
+                suggested);
+        }
+
+        [Fact]
+        public async Task StateDotTellsWhetherTheStateMatchesTheSuggestion()
+        {
+            var harness = SuggestionHarness(out _);
+            var viewModel = harness.CreateViewModel();
+            Assert.All(viewModel.TweakItems, item => Assert.Equal(TweakSuggestion.None, item.Suggestion));
+
+            await viewModel.RefreshAllTweaksAsync();
+
+            TweakSuggestion Dot(SystemTweak tweak) => viewModel.TweakItems.Single(item => item.TweakType == tweak).Suggestion;
+            Assert.Equal(TweakSuggestion.Differs, Dot(SystemTweak.GameMode));
+            Assert.Equal(TweakSuggestion.Differs, Dot(SystemTweak.PointerPrecision));
+            Assert.Equal(TweakSuggestion.Matches, Dot(SystemTweak.Prefetch));
+            Assert.Equal(TweakSuggestion.None, Dot(SystemTweak.CStates));
+            Assert.Contains("suggested state (Off)", viewModel.TweakItems.Single(item => item.TweakType == SystemTweak.PointerPrecision).SuggestionText);
+        }
+
+        [Fact]
+        public async Task ApplySuggestedButtonCountsTheSettingsThatDiffer()
+        {
+            var viewModel = SuggestionHarness(out _).CreateViewModel();
+            Assert.Equal("Apply suggested", viewModel.ApplySuggestedText);
+            Assert.False(viewModel.ApplySuggestedCommand.CanExecute(null));
+            var notified = 0;
+            viewModel.ApplySuggestedCommand.CanExecuteChanged += (_, _) => notified++;
+
+            await viewModel.RefreshAllTweaksAsync();
+
+            var differing = viewModel.TweakItems.Where(item => item.Suggestion == TweakSuggestion.Differs).ToList();
+            Assert.Equal($"Apply suggested ({differing.Count})", viewModel.ApplySuggestedText);
+            Assert.True(viewModel.ApplySuggestedCommand.CanExecute(null));
+            Assert.True(notified > 0);
+
+            differing[0].IsEnabled = !differing[0].IsEnabled;
+            Assert.Equal($"Apply suggested ({differing.Count - 1})", viewModel.ApplySuggestedText);
+
+            differing.Skip(1).ToList().ForEach(item => item.IsEnabled = !item.IsEnabled);
+            Assert.Equal("Apply suggested", viewModel.ApplySuggestedText);
+            Assert.False(viewModel.ApplySuggestedCommand.CanExecute(null));
+        }
+
+        [Fact]
+        public async Task ApplySuggested_WhenCancelled_ListsTheChangesAndWritesNothing()
+        {
+            var harness = SuggestionHarness(out var writes);
+            var viewModel = harness.CreateViewModel();
+            var preview = string.Empty;
+            viewModel.ConfirmChanges = (message, _) =>
+            {
+                preview = message;
+                return false;
+            };
+
+            await viewModel.ApplySuggestedCommand.ExecuteAsync(null);
+
+            Assert.Contains("• Game Mode: Off → On", preview);
+            Assert.Contains("• Enhance pointer precision: On → Off", preview);
+            Assert.DoesNotContain("Prefetch", preview);
+            Assert.DoesNotContain("C-States", preview);
+            Assert.Empty(writes);
+            Assert.False(viewModel.UndoSuggestedCommand.CanExecute(null));
+        }
+
+        [Fact]
+        public async Task ApplySuggested_AfterAPartialFailure_UndoesOnlyWhatChanged()
+        {
+            var harness = SuggestionHarness(out var writes);
+            harness.Tweaks.Setup(service => service.SetPointerPrecisionAsync(false)).ReturnsAsync(false);
+            var viewModel = harness.CreateViewModel();
+            viewModel.ConfirmChanges = (_, _) => true;
+
+            await viewModel.ApplySuggestedCommand.ExecuteAsync(null);
+
+            Assert.Equal(new[] { "GameMode=True" }, writes);
+            Assert.Equal("Settings changed: 1. Failed: Enhance pointer precision", viewModel.RefreshStatusText);
+
+            await viewModel.UndoSuggestedCommand.ExecuteAsync(null);
+
+            Assert.Equal(new[] { "GameMode=True", "GameMode=False" }, writes);
+            harness.Tweaks.Verify(service => service.SetPointerPrecisionAsync(true), Times.Never);
+            Assert.False(viewModel.UndoSuggestedCommand.CanExecute(null));
+        }
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task UndoSuggested_PutsWindowedOptimizationsBackAsStored(bool wasUnset)
+        {
+            var harness = new Harness();
+            var (enabled, unset) = (false, wasUnset);
+            harness.Tweaks.Setup(service => service.GetWindowedOptimizationsStatusAsync())
+                .ReturnsAsync(() => new TweakStatus { IsAvailable = true, IsEnabled = enabled, IsUnset = unset });
+            harness.Tweaks.Setup(service => service.SetWindowedOptimizationsAsync(It.IsAny<bool>()))
+                .ReturnsAsync((bool value) =>
+                {
+                    (enabled, unset) = (value, false);
+                    return true;
+                });
+            harness.Tweaks.Setup(service => service.ResetWindowedOptimizationsAsync())
+                .ReturnsAsync(() =>
+                {
+                    (enabled, unset) = (false, true);
+                    return true;
+                });
+            var viewModel = harness.CreateViewModel();
+            viewModel.ConfirmChanges = (_, _) => true;
+
+            await viewModel.ApplySuggestedCommand.ExecuteAsync(null);
+            Assert.True(enabled);
+            await viewModel.UndoSuggestedCommand.ExecuteAsync(null);
+
+            Assert.False(enabled);
+            Assert.Equal(wasUnset, unset);
+            harness.Tweaks.Verify(service => service.ResetWindowedOptimizationsAsync(), wasUnset ? Times.Once() : Times.Never());
+            harness.Tweaks.Verify(service => service.SetWindowedOptimizationsAsync(false), wasUnset ? Times.Never() : Times.Once());
+        }
+
+        [Fact]
+        public void TweaksViewNamesTheStateDotAndOffersApplyAndUndo()
+        {
+            var directory = new DirectoryInfo(AppContext.BaseDirectory);
+            while (!File.Exists(Path.Combine(directory!.FullName, "ThreadPilot_1.sln")))
+            {
+                directory = directory.Parent;
+            }
+
+            var view = File.ReadAllText(Path.Combine(directory.FullName, "Views", "SystemTweaksView.xaml"));
+
+            Assert.Contains("ToolTip=\"{Binding SuggestionText}\"", view);
+            Assert.Contains("AutomationProperties.Name=\"{Binding SuggestionText}\"", view);
+            Assert.Contains("{Binding ApplySuggestedCommand}", view);
+            Assert.Contains("Content=\"{Binding ApplySuggestedText}\"", view);
+            Assert.Contains("{Binding UndoSuggestedCommand}", view);
+            Assert.True(Enum.IsDefined(typeof(Wpf.Ui.Controls.SymbolRegular), "CheckmarkCircle24"));
+            Assert.True(Enum.IsDefined(typeof(Wpf.Ui.Controls.SymbolRegular), "ArrowUndo24"));
+        }
+
+        /// <summary>Game Mode off and pointer precision on (both against the suggestion), Prefetch already on.</summary>
+        private static Harness SuggestionHarness(out List<string> writes)
+        {
+            var harness = new Harness();
+            var log = writes = new List<string>();
+            var gameMode = false;
+            harness.Tweaks.Setup(service => service.GetGameModeStatusAsync())
+                .ReturnsAsync(() => new TweakStatus { IsAvailable = true, IsEnabled = gameMode });
+            harness.Tweaks.Setup(service => service.SetGameModeAsync(It.IsAny<bool>()))
+                .ReturnsAsync((bool enabled) =>
+                {
+                    gameMode = enabled;
+                    log.Add($"GameMode={enabled}");
+                    return true;
+                });
+            var on = new TweakStatus { IsAvailable = true, IsEnabled = true };
+            harness.Tweaks.Setup(service => service.GetPointerPrecisionStatusAsync()).ReturnsAsync(on);
+            harness.Tweaks.Setup(service => service.GetPrefetchStatusAsync()).ReturnsAsync(on);
+            harness.Tweaks.Setup(service => service.GetCStatesStatusAsync()).ReturnsAsync(on);
+            return harness;
+        }
+
         private sealed class Harness
         {
             public Mock<ISystemTweaksService> Tweaks { get; } = new(MockBehavior.Loose);

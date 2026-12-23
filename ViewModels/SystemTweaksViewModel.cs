@@ -69,6 +69,11 @@ namespace ThreadPilot.ViewModels
                     ToggleCommand = new AsyncRelayCommand<SystemTweakItem>(this.ToggleTweakAsync),
                     ActionCommand = new AsyncRelayCommand<SystemTweakItem>(this.OpenTweakSettingsAsync),
                 }));
+            foreach (var item in this.TweakItems)
+            {
+                item.PropertyChanged += this.OnTweakItemChanged;
+            }
+
             this.ApplyLocalizedTweakText();
         }
 
@@ -148,6 +153,7 @@ namespace ThreadPilot.ViewModels
                     _ => new TweakStatus { IsAvailable = false, ErrorMessage = UiText.Text("Msg_SystemTweaks_UnknownTweakType", "Unknown tweak type") },
                 };
 
+                item.IsUnset = status.IsUnset;
                 item.IsEnabled = status.IsEnabled;
                 item.IsAvailable = status.IsAvailable;
                 item.ErrorMessage = status.ErrorMessage;
@@ -326,16 +332,26 @@ namespace ThreadPilot.ViewModels
         private void OnLanguageChanged(object? sender, string language)
         {
             this.ApplyLocalizedTweakText();
+            this.OnPropertyChanged(nameof(this.ApplySuggestedText));
             TaskSafety.FireAndForget(this.RefreshGameBoostDecisionTextAsync(), ex => this.Logger.LogDebug(ex, "Game Boost text refresh failed"));
         }
 
         private void OnTweakStatusChanged(object? sender, TweakStatusChangedEventArgs e)
+        {
+            // CLI writes raise this on a pool thread, and WPF does not marshal CanExecuteChanged.
+            TaskSafety.FireAndForget(
+                InvokeOnUiAsync(() => this.ApplyTweakStatus(e)),
+                ex => this.Logger.LogError(ex, "Error dispatching tweak status change for {TweakName}", e.TweakName));
+        }
+
+        private void ApplyTweakStatus(TweakStatusChangedEventArgs e)
         {
             try
             {
                 var item = this.TweakItems.FirstOrDefault(t => t.TweakType.ToString() == e.TweakName);
                 if (item != null)
                 {
+                    item.IsUnset = e.Status.IsUnset;
                     item.IsEnabled = e.Status.IsEnabled;
                     item.IsAvailable = e.Status.IsAvailable;
                     item.ErrorMessage = e.Status.ErrorMessage;
@@ -354,6 +370,13 @@ namespace ThreadPilot.ViewModels
             this.localizationService.LanguageChanged -= this.OnLanguageChanged;
             base.OnDispose();
         }
+    }
+
+    public enum TweakSuggestion
+    {
+        None,
+        Matches,
+        Differs,
     }
 
     public partial class SystemTweakItem : ObservableObject
@@ -381,6 +404,15 @@ namespace ThreadPilot.ViewModels
 
         [ObservableProperty]
         private bool isGuidedAction;
+
+        public bool IsUnset { get; set; }
+
+        [ObservableProperty]
+        private TweakSuggestion suggestion;
+
+        /// <summary>Tooltip and accessible name of the state dot.</summary>
+        [ObservableProperty]
+        private string suggestionText = string.Empty;
 
         public IAsyncRelayCommand<SystemTweakItem>? ToggleCommand { get; set; }
 

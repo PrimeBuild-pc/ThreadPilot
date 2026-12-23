@@ -64,6 +64,22 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task ActivateDiagnosticsAsync_ShowsUtcMetricTimesAsLocalTime()
+        {
+            var harness = new Harness();
+            var metrics = new SystemPerformanceMetrics { Timestamp = DateTime.UtcNow };
+            harness.Performance.Setup(x => x.GetSystemMetricsAsync(false)).ReturnsAsync(metrics);
+            var viewModel = harness.CreateViewModel();
+
+            await viewModel.ActivateDiagnosticsAsync();
+
+            // Kind, not the hour: on a UTC machine both times read the same.
+            Assert.Equal(DateTimeKind.Local, viewModel.LastUpdateTime.Kind);
+            Assert.Equal(DateTimeKind.Local, metrics.LocalTimestamp.Kind);
+            Assert.Equal(DateTimeKind.Utc, metrics.Timestamp.Kind);
+        }
+
+        [Fact]
         public async Task ActivateDiagnosticsAsync_WhenTheSnapshotFails_HidesIndicator()
         {
             var harness = new Harness(metricsThrows: true);

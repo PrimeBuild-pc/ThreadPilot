@@ -637,8 +637,22 @@
     <sys:String x:Key="SystemTweaks_OpenSettings">Buka pengaturan</sys:String>
     <sys:String x:Key="SystemTweaks_ToggleOn">Nyala</sys:String>
     <sys:String x:Key="SystemTweaks_ToggleOff">Mati</sys:String>
+    <sys:String x:Key="SystemTweaksView_ApplySuggested">Terapkan saran</sys:String>
+    <sys:String x:Key="SystemTweaksView_UndoSuggested">Urungkan penerapan</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionMatchesFormat">Sesuai dengan status yang disarankan ({0})</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionDiffersFormat">Berbeda dari status yang disarankan ({0})</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionNone">Tidak ada status yang disarankan</sys:String>
+    <sys:String x:Key="SystemTweaks_ConfirmApplyTitle">Terapkan pengaturan yang disarankan</sys:String>
+    <sys:String x:Key="SystemTweaks_ConfirmApplyIntro">Pengaturan berikut akan diubah:</sys:String>
+    <sys:String x:Key="SystemTweaks_NothingToApply">Semua pengaturan yang memiliki saran sudah sesuai.</sys:String>
+    <sys:String x:Key="SystemTweaks_AppliedFormat">Pengaturan diubah: {0}.</sys:String>
+    <sys:String x:Key="SystemTweaks_ApplyFailedFormat">Pengaturan diubah: {0}. Gagal: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_UndoneFormat">Pengaturan dipulihkan: {0}.</sys:String>
+    <sys:String x:Key="SystemTweaks_UndoFailedFormat">Pengaturan dipulihkan: {0}. Gagal: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} → {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">Selama game berjalan, menetapkan CPU Sets bawaan game dan aplikasi latar belakang terpilih agar berjalan di inti terpisah, serta meminta Windows tidak membatasi daya game. Windows tetap menjadwalkan setiap thread: jika game membuat semua intinya sibuk, Game Boost mengizinkannya memakai semua inti sampai beban turun. Semuanya dipulihkan saat game ditutup.</sys:String>
+    <sys:String x:Key="GameBoost_Summary">Menjaga game dan aplikasi latar belakang di inti terpisah saat Anda bermain.</sys:String>
     <sys:String x:Key="GameBoost_Mode">Mode</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">Otomatis</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">Isolasi</sys:String>
@@ -1588,4 +1602,9 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Tambahkan aturan untuk semua game</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Satu aturan untuk setiap game yang dikenali ThreadPilot, diterapkan saat game dimulai dan, saat Anda menyimpannya, ke game yang sudah berjalan. Aturan untuk game tertentu diutamakan, pengaturan demi pengaturan. Untuk mengecualikan game, tambahkan ke “Game yang tidak pernah di-boost” di Penyesuaian &gt; Game Boost; game yang ditambahkan manual di sana juga dihitung. Game Intel APO mempertahankan inti CPU-nya.</sys:String>
     <sys:String x:Key="Rules_AllGames">Semua game</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">Belum diterapkan</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">Diterapkan</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">Gagal: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">akses ditolak</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">diblokir oleh perlindungan proses</sys:String>
 </ResourceDictionary>

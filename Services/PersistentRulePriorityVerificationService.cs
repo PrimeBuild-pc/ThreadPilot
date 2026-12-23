@@ -10,6 +10,9 @@ namespace ThreadPilot.Services
         void ScheduleDelayedVerification(PersistentRuleAutoApplyResult result, ProcessModel process, string source);
 
         void MarkProcessExited(int processId);
+
+        /// <summary>False: the applied priority was changed back. True: the retry put it in place again.</summary>
+        event Action<PersistentRuleAutoApplyResult, bool>? PriorityChecked;
     }
 
     public sealed class PersistentRulePriorityVerificationService : IPersistentRulePriorityVerificationService
@@ -74,6 +77,8 @@ namespace ThreadPilot.Services
             this.delayAsync = delayAsync ?? Task.Delay;
             this.lateDelay = lateDelay > TimeSpan.Zero ? lateDelay : null;
         }
+
+        public event Action<PersistentRuleAutoApplyResult, bool>? PriorityChecked;
 
         public void ScheduleDelayedVerification(PersistentRuleAutoApplyResult result, ProcessModel process, string source)
         {
@@ -315,6 +320,7 @@ namespace ThreadPilot.Services
                     return;
                 }
 
+                this.PriorityChecked?.Invoke(result, false);
                 await this.LogActivityAsync(
                     "PersistentRulePriorityRetryReverted",
                     $"Priority retry for {result.ProcessName} reverted again: requested {requested}, observed {process.Priority}.",
@@ -381,11 +387,15 @@ namespace ThreadPilot.Services
             this.logger.LogWarning(
                 "Persistent rule priority reverted after apply for rule {RuleId} on process {ProcessName} (PID: {ProcessId}). Source: {Source}; requested: {RequestedPriority}; observed: {ObservedPriority}; phase: {Phase}; path: {ExecutablePath}",
                 result.RuleId, result.ProcessName, result.ProcessId, source, requested, observed, phase, process.ExecutablePath);
+            this.PriorityChecked?.Invoke(result, false);
             return this.LogActivityAsync("PersistentRulePriorityRevertedAfterApply", $"Saved priority for {result.ProcessName} was reverted: requested {requested}, observed {observed}.", result, process, source, phase, requested, observed, attempt: 0);
         }
 
-        private Task LogRetryVerifiedAsync(PersistentRuleAutoApplyResult result, ProcessModel process, string source, string phase, ProcessPriorityClass requested, ProcessPriorityClass observed) =>
-            this.LogActivityAsync("PersistentRulePriorityRetryVerified", $"Priority retry for {result.ProcessName} verified as {observed}.", result, process, source, phase, requested, observed, attempt: 1);
+        private Task LogRetryVerifiedAsync(PersistentRuleAutoApplyResult result, ProcessModel process, string source, string phase, ProcessPriorityClass requested, ProcessPriorityClass observed)
+        {
+            this.PriorityChecked?.Invoke(result, true);
+            return this.LogActivityAsync("PersistentRulePriorityRetryVerified", $"Priority retry for {result.ProcessName} verified as {observed}.", result, process, source, phase, requested, observed, attempt: 1);
+        }
 
         private Task LogRetrySkippedAsync(PersistentRuleAutoApplyResult result, ProcessModel process, string source, string reason, ProcessPriorityClass requested, ProcessPriorityClass? observed, string phase) =>
             this.LogActivityAsync("PersistentRulePriorityRetrySkipped", $"Priority retry for {result.ProcessName} skipped: {reason}.", result, process, source, phase, requested, observed, attempt: 1, reason: reason);

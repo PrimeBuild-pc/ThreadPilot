@@ -637,8 +637,22 @@
     <sys:String x:Key="SystemTweaks_OpenSettings">설정 열기</sys:String>
     <sys:String x:Key="SystemTweaks_ToggleOn">켜짐</sys:String>
     <sys:String x:Key="SystemTweaks_ToggleOff">꺼짐</sys:String>
+    <sys:String x:Key="SystemTweaksView_ApplySuggested">권장 설정 적용</sys:String>
+    <sys:String x:Key="SystemTweaksView_UndoSuggested">적용 되돌리기</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionMatchesFormat">권장 상태와 일치합니다({0})</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionDiffersFormat">권장 상태와 다릅니다({0})</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionNone">권장 상태 없음</sys:String>
+    <sys:String x:Key="SystemTweaks_ConfirmApplyTitle">권장 설정 적용</sys:String>
+    <sys:String x:Key="SystemTweaks_ConfirmApplyIntro">다음 설정이 변경됩니다:</sys:String>
+    <sys:String x:Key="SystemTweaks_NothingToApply">권장 상태가 있는 모든 설정이 이미 일치합니다.</sys:String>
+    <sys:String x:Key="SystemTweaks_AppliedFormat">변경된 설정: {0}.</sys:String>
+    <sys:String x:Key="SystemTweaks_ApplyFailedFormat">변경된 설정: {0}. 실패: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_UndoneFormat">복원된 설정: {0}.</sys:String>
+    <sys:String x:Key="SystemTweaks_UndoFailedFormat">복원된 설정: {0}. 실패: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} → {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">게임이 실행되는 동안 게임과 선택한 백그라운드 앱이 서로 다른 코어에서 실행되도록 기본 CPU Sets를 설정하고, Windows에 게임의 전원을 제한하지 않도록 요청합니다. 각 스레드의 예약은 여전히 Windows가 담당합니다. 게임이 자신의 코어를 모두 바쁘게 사용하면 부하가 내려갈 때까지 Game Boost가 모든 코어 사용을 허용합니다. 게임이 종료되면 모든 것이 복원됩니다.</sys:String>
+    <sys:String x:Key="GameBoost_Summary">플레이하는 동안 게임과 백그라운드 앱을 서로 다른 코어에서 실행합니다.</sys:String>
     <sys:String x:Key="GameBoost_Mode">모드</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">자동</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">격리</sys:String>
@@ -1588,4 +1602,9 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">모든 게임용 규칙 추가</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">ThreadPilot이 인식하는 모든 게임에 적용되는 하나의 규칙입니다. 게임이 시작될 때 적용되며, 저장하면 이미 실행 중인 게임에도 적용됩니다. 특정 게임의 규칙이 설정 항목별로 우선합니다. 게임을 제외하려면 조정 &gt; Game Boost의 “절대 부스트하지 않는 게임”에 추가하세요. 그곳에 직접 추가한 게임도 포함됩니다. Intel APO 게임은 CPU 코어를 그대로 유지합니다.</sys:String>
     <sys:String x:Key="Rules_AllGames">모든 게임</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">아직 적용되지 않음</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">적용됨</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">실패: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">액세스 거부</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">프로세스 보호에 의해 차단됨</sys:String>
 </ResourceDictionary>

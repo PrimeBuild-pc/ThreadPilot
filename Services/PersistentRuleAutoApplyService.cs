@@ -6,6 +6,7 @@ namespace ThreadPilot.Services
     using System.Collections.Concurrent;
     using System.Diagnostics;
     using System.IO;
+    using System.Text.Json;
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
     using ThreadPilot.Helpers;
@@ -33,6 +34,18 @@ namespace ThreadPilot.Services
             CancellationToken cancellationToken = default);
 
         void MarkProcessExited(int processId);
+
+        /// <summary>Raised, on any thread, after GetLastResult changes for some rule.</summary>
+        event EventHandler? LastResultChanged;
+
+        /// <summary>The last result of this rule since ThreadPilot started; null if none, or if the rule was edited since.</summary>
+        PersistentRuleLastResult? GetLastResult(PersistentProcessRule rule);
+    }
+
+    public sealed record PersistentRuleLastResult(PersistentRuleAutoApplyResult Result, DateTime Time, string RuleFingerprint)
+    {
+        // The application itself, kept while Result changes: a later check must be about this one.
+        internal PersistentRuleAutoApplyResult? Application { get; init; }
     }
 
     public sealed record PersistentRuleAutoApplyResult
@@ -109,6 +122,9 @@ namespace ThreadPilot.Services
         private readonly object attemptLock = new();
         private readonly Dictionary<int, CancellationTokenSource> activeApplications = new();
         private readonly ConcurrentDictionary<RuleAttemptKey, DateTimeOffset> recentAttempts = new();
+        private readonly ConcurrentDictionary<string, PersistentRuleLastResult> lastResults = new(StringComparer.Ordinal);
+
+        public event EventHandler? LastResultChanged;
 
         public PersistentRuleAutoApplyService(
             IPersistentProcessRuleStore ruleStore,
@@ -149,6 +165,10 @@ namespace ThreadPilot.Services
             this.activityAuditService = activityAuditService;
             this.priorityVerificationService = priorityVerificationService;
             this.affinityVerificationService = affinityVerificationService;
+            if (priorityVerificationService != null)
+            {
+                priorityVerificationService.PriorityChecked += this.OnPriorityChecked;
+            }
             this.processService = processService;
             this.enhancedLogger = enhancedLogger;
         }
@@ -202,6 +222,44 @@ namespace ThreadPilot.Services
 
             var rules = await this.ruleStore.LoadAsync().ConfigureAwait(false);
             return await this.ApplyForProcessAsync(process, rules, "ProcessStarted", getOptions, cancellationToken).ConfigureAwait(false);
+        }
+
+        public PersistentRuleLastResult? GetLastResult(PersistentProcessRule rule) =>
+            this.lastResults.TryGetValue(rule.Id, out var last) && last.RuleFingerprint == Fingerprint(rule) ? last : null;
+
+        // Every edit makes an earlier result stale, except switching the rule on or off.
+        private static string Fingerprint(PersistentProcessRule rule) =>
+            JsonSerializer.Serialize(rule with { IsEnabled = true, UpdatedAt = default });
+
+        private void Record(PersistentProcessRule? rule, PersistentRuleAutoApplyResult result)
+        {
+            if (rule == null || result.IsProcessExited)
+            {
+                return;
+            }
+
+            this.lastResults[rule.Id] = new PersistentRuleLastResult(result, this.nowProvider().LocalDateTime, Fingerprint(rule)) { Application = result };
+            this.LastResultChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        // A later priority check can contradict "applied". Checks of an application that was since replaced are ignored.
+        private void OnPriorityChecked(PersistentRuleAutoApplyResult applied, bool holds)
+        {
+            if (!this.lastResults.TryGetValue(applied.RuleId, out var last) ||
+                !ReferenceEquals(last.Application, applied))
+            {
+                return;
+            }
+
+            var result = holds ? applied : applied with
+            {
+                Success = false,
+                UserMessage = UiText.Text("Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority", "ThreadPilot requested the saved priority, but the process reported a different priority."),
+            };
+            if (this.lastResults.TryUpdate(applied.RuleId, last with { Result = result, Time = this.nowProvider().LocalDateTime }, last))
+            {
+                this.LastResultChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
 
         public void MarkProcessExited(int processId)
@@ -471,6 +529,7 @@ namespace ThreadPilot.Services
                 var results = applyResults.Select(PersistentRuleAutoApplyResult.FromApplyResult).ToList();
                 foreach (var result in results)
                 {
+                    this.Record(selectedRules.FirstOrDefault(rule => rule.Id == result.RuleId), result);
                     await this.LogResultAsync(result, process, source).ConfigureAwait(false);
                     if (!options.HasFlag(PersistentRuleApplyOptions.SkipDelayedPriorityVerification))
                     {
@@ -498,7 +557,7 @@ namespace ThreadPilot.Services
                     await LogRetryAsync($"apply failed: {ex.Message}").ConfigureAwait(false);
                 }
 
-                return selectedRules
+                var failures = selectedRules
                     .Select(rule => new PersistentRuleAutoApplyResult
                     {
                         Success = false,
@@ -509,6 +568,17 @@ namespace ThreadPilot.Services
                         TechnicalMessage = ex.Message,
                     })
                     .ToList();
+
+                // A process that closed first says nothing about the rule.
+                if (!AffinityApplyExceptionClassifier.IsProcessExited(ex))
+                {
+                    for (var i = 0; i < failures.Count; i++)
+                    {
+                        this.Record(selectedRules[i], failures[i]);
+                    }
+                }
+
+                return failures;
             }
         }
 

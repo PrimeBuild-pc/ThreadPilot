@@ -637,8 +637,22 @@
     <sys:String x:Key="SystemTweaks_OpenSettings">Ayarları aç</sys:String>
     <sys:String x:Key="SystemTweaks_ToggleOn">Açık</sys:String>
     <sys:String x:Key="SystemTweaks_ToggleOff">Kapalı</sys:String>
+    <sys:String x:Key="SystemTweaksView_ApplySuggested">Önerilenleri uygula</sys:String>
+    <sys:String x:Key="SystemTweaksView_UndoSuggested">Uygulamayı geri al</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionMatchesFormat">Önerilen durumla eşleşiyor ({0})</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionDiffersFormat">Önerilen durumdan farklı ({0})</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionNone">Önerilen durum yok</sys:String>
+    <sys:String x:Key="SystemTweaks_ConfirmApplyTitle">Önerilen ayarları uygula</sys:String>
+    <sys:String x:Key="SystemTweaks_ConfirmApplyIntro">Şu ayarlar değişecek:</sys:String>
+    <sys:String x:Key="SystemTweaks_NothingToApply">Önerisi olan tüm ayarlar zaten öneriyle eşleşiyor.</sys:String>
+    <sys:String x:Key="SystemTweaks_AppliedFormat">Değiştirilen ayar sayısı: {0}.</sys:String>
+    <sys:String x:Key="SystemTweaks_ApplyFailedFormat">Değiştirilen ayar sayısı: {0}. Başarısız: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_UndoneFormat">Geri yüklenen ayar sayısı: {0}.</sys:String>
+    <sys:String x:Key="SystemTweaks_UndoFailedFormat">Geri yüklenen ayar sayısı: {0}. Başarısız: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} → {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">Bir oyun çalışırken, oyunun ve seçilen arka plan uygulamalarının varsayılan CPU Sets değerlerini ayrı çekirdeklerde çalışacak şekilde ayarlar ve Windows'tan oyunun gücünü kısıtlamamasını ister. Her iş parçacığını yine Windows zamanlar: oyun tüm çekirdeklerini meşgul tutarsa Game Boost, yük düşene kadar tüm çekirdekleri kullanmasına izin verir. Oyun kapandığında her şey geri yüklenir.</sys:String>
+    <sys:String x:Key="GameBoost_Summary">Siz oynarken oyunu ve arka plan uygulamalarını ayrı çekirdeklerde tutar.</sys:String>
     <sys:String x:Key="GameBoost_Mode">Mod</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">Otomatik</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">Yalıtım</sys:String>
@@ -1588,4 +1602,9 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Tüm oyunlar için kural ekle</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">ThreadPilot'un tanıdığı tüm oyunlar için tek bir kural: oyun başladığında, kaydettiğinizde ise zaten çalışan oyunlara da uygulanır. Belirli bir oyunun kuralı, ayar ayar önceliklidir. Bir oyunu dışarıda bırakmak için İnce ayarlar &gt; Game Boost altındaki “Asla hızlandırılmayacak oyunlar” listesine ekleyin; oraya elle eklenen oyunlar da sayılır. Intel APO oyunları CPU çekirdeklerini korur.</sys:String>
     <sys:String x:Key="Rules_AllGames">Tüm oyunlar</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">Henüz uygulanmadı</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">Uygulandı</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">Başarısız: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">erişim engellendi</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">işlem koruması engelledi</sys:String>
 </ResourceDictionary>

@@ -255,7 +255,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">נשמרו מדף התהליכים. מוחלים בכל הפעלה של התהליך כשהניטור פועל.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">תהליך</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">מה מוחל</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">מצב</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">אופן</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleUpdated">עודכן</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleDelete">מחק</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditor">ערוך כלל</sys:String>
@@ -637,8 +637,22 @@
     <sys:String x:Key="SystemTweaks_OpenSettings">פתח הגדרות</sys:String>
     <sys:String x:Key="SystemTweaks_ToggleOn">פעיל</sys:String>
     <sys:String x:Key="SystemTweaks_ToggleOff">כבוי</sys:String>
+    <sys:String x:Key="SystemTweaksView_ApplySuggested">החלת המומלצות</sys:String>
+    <sys:String x:Key="SystemTweaksView_UndoSuggested">ביטול ההחלה</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionMatchesFormat">תואם למצב המומלץ ({0})</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionDiffersFormat">שונה מהמצב המומלץ ({0})</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionNone">אין מצב מומלץ</sys:String>
+    <sys:String x:Key="SystemTweaks_ConfirmApplyTitle">החלת ההגדרות המומלצות</sys:String>
+    <sys:String x:Key="SystemTweaks_ConfirmApplyIntro">ההגדרות האלה ישתנו:</sys:String>
+    <sys:String x:Key="SystemTweaks_NothingToApply">כל ההגדרות שיש להן המלצה כבר תואמות לה.</sys:String>
+    <sys:String x:Key="SystemTweaks_AppliedFormat">הגדרות ששונו: {0}.</sys:String>
+    <sys:String x:Key="SystemTweaks_ApplyFailedFormat">הגדרות ששונו: {0}. נכשלו: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_UndoneFormat">הגדרות ששוחזרו: {0}.</sys:String>
+    <sys:String x:Key="SystemTweaks_UndoFailedFormat">הגדרות ששוחזרו: {0}. נכשלו: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} ← {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">בזמן שמשחק פועל, מגדיר CPU Sets ברירת מחדל למשחק וליישומי רקע נבחרים כך שירוצו על ליבות נפרדות, ומבקש מ-Windows לא לווסת את צריכת החשמל של המשחק. Windows עדיין מתזמן כל הליך: אם המשחק מעסיק את כל ליבותיו, Game Boost מאפשר לו להשתמש בכל הליבות עד שהעומס יורד. הכול משוחזר כשהמשחק נסגר.</sys:String>
+    <sys:String x:Key="GameBoost_Summary">שומר את המשחק ואת יישומי הרקע בליבות נפרדות בזמן המשחק.</sys:String>
     <sys:String x:Key="GameBoost_Mode">מצב</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">אוטומטי</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">בידוד</sys:String>
@@ -1588,4 +1602,9 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">הוסף כלל לכל המשחקים</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">כלל אחד לכל משחק ש-ThreadPilot מזהה, שמוחל כשמשחק מתחיל, ובעת השמירה גם על משחקים שכבר פועלים. כלל של משחק מסוים גובר, הגדרה אחר הגדרה. כדי להשאיר משחק מחוץ לכלל, הוסף אותו אל „משחקים שלעולם לא יואצו” תחת התאמות &gt; Game Boost; גם משחקים שנוספו שם ידנית נחשבים. משחקים עם Intel APO שומרים על ליבות ה-CPU שלהם.</sys:String>
     <sys:String x:Key="Rules_AllGames">כל המשחקים</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">טרם הוחל</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">הוחל</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">נכשל: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">הגישה נדחתה</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">נחסם על ידי הגנת התהליך</sys:String>
 </ResourceDictionary>

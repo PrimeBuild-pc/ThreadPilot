@@ -637,8 +637,22 @@
     <sys:String x:Key="SystemTweaks_OpenSettings">Mở cài đặt</sys:String>
     <sys:String x:Key="SystemTweaks_ToggleOn">Bật</sys:String>
     <sys:String x:Key="SystemTweaks_ToggleOff">Tắt</sys:String>
+    <sys:String x:Key="SystemTweaksView_ApplySuggested">Áp dụng đề xuất</sys:String>
+    <sys:String x:Key="SystemTweaksView_UndoSuggested">Hoàn tác áp dụng</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionMatchesFormat">Khớp với trạng thái đề xuất ({0})</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionDiffersFormat">Khác với trạng thái đề xuất ({0})</sys:String>
+    <sys:String x:Key="SystemTweaks_SuggestionNone">Không có trạng thái đề xuất</sys:String>
+    <sys:String x:Key="SystemTweaks_ConfirmApplyTitle">Áp dụng cài đặt đề xuất</sys:String>
+    <sys:String x:Key="SystemTweaks_ConfirmApplyIntro">Các cài đặt sau sẽ thay đổi:</sys:String>
+    <sys:String x:Key="SystemTweaks_NothingToApply">Mọi cài đặt có đề xuất đều đã khớp.</sys:String>
+    <sys:String x:Key="SystemTweaks_AppliedFormat">Số cài đặt đã thay đổi: {0}.</sys:String>
+    <sys:String x:Key="SystemTweaks_ApplyFailedFormat">Số cài đặt đã thay đổi: {0}. Thất bại: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_UndoneFormat">Số cài đặt đã khôi phục: {0}.</sys:String>
+    <sys:String x:Key="SystemTweaks_UndoFailedFormat">Số cài đặt đã khôi phục: {0}. Thất bại: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} → {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">Khi game chạy, đặt CPU Sets mặc định cho game và các ứng dụng nền đã chọn để chúng chạy trên các lõi riêng, đồng thời yêu cầu Windows không giảm hiệu năng game để tiết kiệm điện. Windows vẫn lập lịch mọi luồng: nếu game làm bận toàn bộ lõi của nó, Game Boost cho phép dùng mọi lõi đến khi tải giảm. Mọi thứ được khôi phục khi game đóng.</sys:String>
+    <sys:String x:Key="GameBoost_Summary">Giữ trò chơi và ứng dụng nền trên các lõi riêng khi bạn chơi.</sys:String>
     <sys:String x:Key="GameBoost_Mode">Chế độ</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">Tự động</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">Cách ly</sys:String>
@@ -1588,4 +1602,9 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Thêm quy tắc cho mọi game</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Một quy tắc cho mọi game mà ThreadPilot nhận diện, được áp dụng khi game khởi động và, khi bạn lưu, cho cả các game đang chạy. Quy tắc riêng cho một game được ưu tiên, theo từng thiết lập. Để loại một game, hãy thêm nó vào “Game không bao giờ tăng tốc” trong Tinh chỉnh &gt; Game Boost; các game thêm thủ công ở đó cũng được tính. Game dùng Intel APO giữ nguyên các lõi CPU.</sys:String>
     <sys:String x:Key="Rules_AllGames">Tất cả game</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">Chưa áp dụng</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">Đã áp dụng</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">Thất bại: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">truy cập bị từ chối</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">bị cơ chế bảo vệ tiến trình chặn</sys:String>
 </ResourceDictionary>
