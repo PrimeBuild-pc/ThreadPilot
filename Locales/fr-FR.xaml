@@ -1334,6 +1334,11 @@
     <sys:String x:Key="Msg_App_PleaseRelaunchTheApplicationAnd">Relancez l'application et acceptez l'invite UAC.</sys:String>
     <sys:String x:Key="Msg_App_ThisInstanceWillNowClose">Cette instance va maintenant se fermer.</sys:String>
     <sys:String x:Key="Msg_App_CriticalError">Erreur critique</sys:String>
+    <sys:String x:Key="Msg_App_ThreadpilotFailedToStart">ThreadPilot n'a pas pu démarrer :</sys:String>
+    <sys:String x:Key="Msg_App_ACriticalErrorOccurred">Une erreur critique s'est produite :</sys:String>
+    <sys:String x:Key="Msg_App_TheApplicationWillNowExit">L'application va se fermer.</sys:String>
+    <sys:String x:Key="Msg_App_AnErrorOccurredInTheInterface">Une erreur s'est produite dans l'interface :</sys:String>
+    <sys:String x:Key="Msg_App_InterfaceError">Erreur de l'interface</sys:String>
     <sys:String x:Key="Msg_MainWindow_ThreadpilotFailedToInitializeProperly" xml:space="preserve">ThreadPilot n'a pas pu s'initialiser correctement :&#10;&#10;{0}&#10;&#10;Journal de débogage : {1}&#10;&#10;Voulez-vous réessayer l'initialisation ou fermer l'application ?</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializationError">Erreur d'initialisation</sys:String>
     <sys:String x:Key="Msg_MainWindow_PowerPlanChangedTo">Mode d'alimentation changé pour {0}</sys:String>

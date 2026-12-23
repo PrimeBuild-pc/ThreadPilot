@@ -1329,6 +1329,11 @@
     <sys:String x:Key="Msg_App_PleaseRelaunchTheApplicationAnd">Запустіть програму знову та підтвердьте запит UAC.</sys:String>
     <sys:String x:Key="Msg_App_ThisInstanceWillNowClose">Цей екземпляр зараз закриється.</sys:String>
     <sys:String x:Key="Msg_App_CriticalError">Критична помилка</sys:String>
+    <sys:String x:Key="Msg_App_ThreadpilotFailedToStart">Не вдалося запустити ThreadPilot:</sys:String>
+    <sys:String x:Key="Msg_App_ACriticalErrorOccurred">Сталася критична помилка:</sys:String>
+    <sys:String x:Key="Msg_App_TheApplicationWillNowExit">Застосунок буде закрито.</sys:String>
+    <sys:String x:Key="Msg_App_AnErrorOccurredInTheInterface">Сталася помилка інтерфейсу:</sys:String>
+    <sys:String x:Key="Msg_App_InterfaceError">Помилка інтерфейсу</sys:String>
     <sys:String x:Key="Msg_MainWindow_ThreadpilotFailedToInitializeProperly" xml:space="preserve">Не вдалося належно ініціалізувати ThreadPilot:&#10;&#10;{0}&#10;&#10;Журнал налагодження: {1}&#10;&#10;Повторити ініціалізацію чи закрити програму?</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializationError">Помилка ініціалізації</sys:String>
     <sys:String x:Key="Msg_MainWindow_PowerPlanChangedTo">Схему живлення змінено на {0}</sys:String>

@@ -1334,6 +1334,11 @@
     <sys:String x:Key="Msg_App_PleaseRelaunchTheApplicationAnd">Please relaunch the application and approve the UAC prompt.</sys:String>
     <sys:String x:Key="Msg_App_ThisInstanceWillNowClose">This instance will now close.</sys:String>
     <sys:String x:Key="Msg_App_CriticalError">Critical Error</sys:String>
+    <sys:String x:Key="Msg_App_ThreadpilotFailedToStart">ThreadPilot failed to start:</sys:String>
+    <sys:String x:Key="Msg_App_ACriticalErrorOccurred">A critical error occurred:</sys:String>
+    <sys:String x:Key="Msg_App_TheApplicationWillNowExit">The application will now exit.</sys:String>
+    <sys:String x:Key="Msg_App_AnErrorOccurredInTheInterface">An error occurred in the user interface:</sys:String>
+    <sys:String x:Key="Msg_App_InterfaceError">UI Error</sys:String>
     <sys:String x:Key="Msg_MainWindow_ThreadpilotFailedToInitializeProperly" xml:space="preserve">ThreadPilot failed to initialize properly:&#10;&#10;{0}&#10;&#10;Debug log: {1}&#10;&#10;Would you like to retry initialization or close the application?</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializationError">Initialization Error</sys:String>
     <sys:String x:Key="Msg_MainWindow_PowerPlanChangedTo">Power plan changed to {0}</sys:String>

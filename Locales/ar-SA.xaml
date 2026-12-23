@@ -1329,6 +1329,11 @@
     <sys:String x:Key="Msg_App_PleaseRelaunchTheApplicationAnd">أعد تشغيل التطبيق ووافق على مطالبة UAC.</sys:String>
     <sys:String x:Key="Msg_App_ThisInstanceWillNowClose">ستُغلق هذه النسخة الآن.</sys:String>
     <sys:String x:Key="Msg_App_CriticalError">خطأ حرج</sys:String>
+    <sys:String x:Key="Msg_App_ThreadpilotFailedToStart">تعذّر بدء تشغيل ThreadPilot:</sys:String>
+    <sys:String x:Key="Msg_App_ACriticalErrorOccurred">حدث خطأ فادح:</sys:String>
+    <sys:String x:Key="Msg_App_TheApplicationWillNowExit">سيتم إغلاق التطبيق الآن.</sys:String>
+    <sys:String x:Key="Msg_App_AnErrorOccurredInTheInterface">حدث خطأ في واجهة المستخدم:</sys:String>
+    <sys:String x:Key="Msg_App_InterfaceError">خطأ في الواجهة</sys:String>
     <sys:String x:Key="Msg_MainWindow_ThreadpilotFailedToInitializeProperly" xml:space="preserve">تعذّرت تهيئة ThreadPilot بشكل صحيح:&#10;&#10;{0}&#10;&#10;سجل التصحيح: {1}&#10;&#10;هل تريد إعادة محاولة التهيئة أم إغلاق التطبيق؟</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializationError">خطأ في التهيئة</sys:String>
     <sys:String x:Key="Msg_MainWindow_PowerPlanChangedTo">تغيرت خطة الطاقة إلى {0}</sys:String>

@@ -1329,6 +1329,11 @@
     <sys:String x:Key="Msg_App_PleaseRelaunchTheApplicationAnd">アプリをもう一度起動し、UAC の確認を承認してください。</sys:String>
     <sys:String x:Key="Msg_App_ThisInstanceWillNowClose">このインスタンスを終了します。</sys:String>
     <sys:String x:Key="Msg_App_CriticalError">重大なエラー</sys:String>
+    <sys:String x:Key="Msg_App_ThreadpilotFailedToStart">ThreadPilot を起動できませんでした:</sys:String>
+    <sys:String x:Key="Msg_App_ACriticalErrorOccurred">重大なエラーが発生しました:</sys:String>
+    <sys:String x:Key="Msg_App_TheApplicationWillNowExit">アプリケーションを終了します。</sys:String>
+    <sys:String x:Key="Msg_App_AnErrorOccurredInTheInterface">ユーザー インターフェイスでエラーが発生しました:</sys:String>
+    <sys:String x:Key="Msg_App_InterfaceError">UI エラー</sys:String>
     <sys:String x:Key="Msg_MainWindow_ThreadpilotFailedToInitializeProperly" xml:space="preserve">ThreadPilot を正しく初期化できませんでした:&#10;&#10;{0}&#10;&#10;デバッグログ: {1}&#10;&#10;初期化を再試行するか、アプリを終了しますか?</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializationError">初期化エラー</sys:String>
     <sys:String x:Key="Msg_MainWindow_PowerPlanChangedTo">電源プランを {0} に変更しました</sys:String>

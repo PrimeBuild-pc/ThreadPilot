@@ -1329,6 +1329,11 @@
     <sys:String x:Key="Msg_App_PleaseRelaunchTheApplicationAnd">請重新啟動應用程式並同意 UAC 提示。</sys:String>
     <sys:String x:Key="Msg_App_ThisInstanceWillNowClose">此執行個體即將關閉。</sys:String>
     <sys:String x:Key="Msg_App_CriticalError">嚴重錯誤</sys:String>
+    <sys:String x:Key="Msg_App_ThreadpilotFailedToStart">ThreadPilot 啟動失敗:</sys:String>
+    <sys:String x:Key="Msg_App_ACriticalErrorOccurred">發生嚴重錯誤:</sys:String>
+    <sys:String x:Key="Msg_App_TheApplicationWillNowExit">應用程式即將結束。</sys:String>
+    <sys:String x:Key="Msg_App_AnErrorOccurredInTheInterface">使用者介面發生錯誤:</sys:String>
+    <sys:String x:Key="Msg_App_InterfaceError">介面錯誤</sys:String>
     <sys:String x:Key="Msg_MainWindow_ThreadpilotFailedToInitializeProperly" xml:space="preserve">ThreadPilot 無法正確初始化：&#10;&#10;{0}&#10;&#10;偵錯記錄檔：{1}&#10;&#10;要重試初始化，還是關閉應用程式？</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializationError">初始化錯誤</sys:String>
     <sys:String x:Key="Msg_MainWindow_PowerPlanChangedTo">電源計劃已變更為 {0}</sys:String>

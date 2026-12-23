@@ -1329,6 +1329,11 @@
     <sys:String x:Key="Msg_App_PleaseRelaunchTheApplicationAnd">Jalankan kembali aplikasi dan setujui permintaan UAC.</sys:String>
     <sys:String x:Key="Msg_App_ThisInstanceWillNowClose">Instans ini akan ditutup sekarang.</sys:String>
     <sys:String x:Key="Msg_App_CriticalError">Kesalahan kritis</sys:String>
+    <sys:String x:Key="Msg_App_ThreadpilotFailedToStart">ThreadPilot gagal dimulai:</sys:String>
+    <sys:String x:Key="Msg_App_ACriticalErrorOccurred">Terjadi kesalahan kritis:</sys:String>
+    <sys:String x:Key="Msg_App_TheApplicationWillNowExit">Aplikasi akan ditutup sekarang.</sys:String>
+    <sys:String x:Key="Msg_App_AnErrorOccurredInTheInterface">Terjadi kesalahan pada antarmuka:</sys:String>
+    <sys:String x:Key="Msg_App_InterfaceError">Kesalahan antarmuka</sys:String>
     <sys:String x:Key="Msg_MainWindow_ThreadpilotFailedToInitializeProperly" xml:space="preserve">ThreadPilot gagal disiapkan dengan benar:&#10;&#10;{0}&#10;&#10;Log debug: {1}&#10;&#10;Coba siapkan lagi atau tutup aplikasi?</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializationError">Kesalahan penyiapan</sys:String>
     <sys:String x:Key="Msg_MainWindow_PowerPlanChangedTo">Rencana daya diubah ke {0}</sys:String>

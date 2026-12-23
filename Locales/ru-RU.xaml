@@ -1334,6 +1334,11 @@
     <sys:String x:Key="Msg_App_PleaseRelaunchTheApplicationAnd">Запустите приложение снова и подтвердите запрос UAC.</sys:String>
     <sys:String x:Key="Msg_App_ThisInstanceWillNowClose">Этот экземпляр сейчас закроется.</sys:String>
     <sys:String x:Key="Msg_App_CriticalError">Критическая ошибка</sys:String>
+    <sys:String x:Key="Msg_App_ThreadpilotFailedToStart">Не удалось запустить ThreadPilot:</sys:String>
+    <sys:String x:Key="Msg_App_ACriticalErrorOccurred">Произошла критическая ошибка:</sys:String>
+    <sys:String x:Key="Msg_App_TheApplicationWillNowExit">Приложение будет закрыто.</sys:String>
+    <sys:String x:Key="Msg_App_AnErrorOccurredInTheInterface">Произошла ошибка интерфейса:</sys:String>
+    <sys:String x:Key="Msg_App_InterfaceError">Ошибка интерфейса</sys:String>
     <sys:String x:Key="Msg_MainWindow_ThreadpilotFailedToInitializeProperly" xml:space="preserve">Не удалось правильно инициализировать ThreadPilot:&#10;&#10;{0}&#10;&#10;Журнал отладки: {1}&#10;&#10;Повторить инициализацию или закрыть приложение?</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializationError">Ошибка инициализации</sys:String>
     <sys:String x:Key="Msg_MainWindow_PowerPlanChangedTo">Схема электропитания изменена на {0}</sys:String>

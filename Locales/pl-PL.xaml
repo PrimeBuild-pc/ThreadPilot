@@ -1329,6 +1329,11 @@
     <sys:String x:Key="Msg_App_PleaseRelaunchTheApplicationAnd">Uruchom aplikację ponownie i zaakceptuj monit UAC.</sys:String>
     <sys:String x:Key="Msg_App_ThisInstanceWillNowClose">To wystąpienie zostanie teraz zamknięte.</sys:String>
     <sys:String x:Key="Msg_App_CriticalError">Błąd krytyczny</sys:String>
+    <sys:String x:Key="Msg_App_ThreadpilotFailedToStart">Nie udało się uruchomić ThreadPilot:</sys:String>
+    <sys:String x:Key="Msg_App_ACriticalErrorOccurred">Wystąpił błąd krytyczny:</sys:String>
+    <sys:String x:Key="Msg_App_TheApplicationWillNowExit">Aplikacja zostanie teraz zamknięta.</sys:String>
+    <sys:String x:Key="Msg_App_AnErrorOccurredInTheInterface">Wystąpił błąd interfejsu użytkownika:</sys:String>
+    <sys:String x:Key="Msg_App_InterfaceError">Błąd interfejsu</sys:String>
     <sys:String x:Key="Msg_MainWindow_ThreadpilotFailedToInitializeProperly" xml:space="preserve">Nie udało się poprawnie zainicjować programu ThreadPilot:&#10;&#10;{0}&#10;&#10;Dziennik debugowania: {1}&#10;&#10;Czy ponowić inicjowanie, czy zamknąć aplikację?</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializationError">Błąd inicjowania</sys:String>
     <sys:String x:Key="Msg_MainWindow_PowerPlanChangedTo">Zmieniono plan zasilania na {0}</sys:String>

@@ -1334,6 +1334,11 @@
     <sys:String x:Key="Msg_App_PleaseRelaunchTheApplicationAnd">Starten Sie die Anwendung neu und bestätigen Sie die UAC-Abfrage.</sys:String>
     <sys:String x:Key="Msg_App_ThisInstanceWillNowClose">Diese Instanz wird jetzt geschlossen.</sys:String>
     <sys:String x:Key="Msg_App_CriticalError">Kritischer Fehler</sys:String>
+    <sys:String x:Key="Msg_App_ThreadpilotFailedToStart">ThreadPilot konnte nicht gestartet werden:</sys:String>
+    <sys:String x:Key="Msg_App_ACriticalErrorOccurred">Ein kritischer Fehler ist aufgetreten:</sys:String>
+    <sys:String x:Key="Msg_App_TheApplicationWillNowExit">Die Anwendung wird jetzt beendet.</sys:String>
+    <sys:String x:Key="Msg_App_AnErrorOccurredInTheInterface">In der Benutzeroberfläche ist ein Fehler aufgetreten:</sys:String>
+    <sys:String x:Key="Msg_App_InterfaceError">Fehler der Benutzeroberfläche</sys:String>
     <sys:String x:Key="Msg_MainWindow_ThreadpilotFailedToInitializeProperly" xml:space="preserve">ThreadPilot konnte nicht richtig initialisiert werden:&#10;&#10;{0}&#10;&#10;Debugprotokoll: {1}&#10;&#10;Möchten Sie die Initialisierung wiederholen oder die Anwendung schließen?</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializationError">Initialisierungsfehler</sys:String>
     <sys:String x:Key="Msg_MainWindow_PowerPlanChangedTo">Energiesparplan auf {0} gewechselt</sys:String>

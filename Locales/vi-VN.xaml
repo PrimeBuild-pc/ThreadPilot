@@ -1329,6 +1329,11 @@
     <sys:String x:Key="Msg_App_PleaseRelaunchTheApplicationAnd">Hãy mở lại ứng dụng và chấp nhận lời nhắc UAC.</sys:String>
     <sys:String x:Key="Msg_App_ThisInstanceWillNowClose">Phiên này sẽ đóng ngay.</sys:String>
     <sys:String x:Key="Msg_App_CriticalError">Lỗi nghiêm trọng</sys:String>
+    <sys:String x:Key="Msg_App_ThreadpilotFailedToStart">Không thể khởi động ThreadPilot:</sys:String>
+    <sys:String x:Key="Msg_App_ACriticalErrorOccurred">Đã xảy ra lỗi nghiêm trọng:</sys:String>
+    <sys:String x:Key="Msg_App_TheApplicationWillNowExit">Ứng dụng sẽ đóng ngay bây giờ.</sys:String>
+    <sys:String x:Key="Msg_App_AnErrorOccurredInTheInterface">Đã xảy ra lỗi trong giao diện:</sys:String>
+    <sys:String x:Key="Msg_App_InterfaceError">Lỗi giao diện</sys:String>
     <sys:String x:Key="Msg_MainWindow_ThreadpilotFailedToInitializeProperly" xml:space="preserve">ThreadPilot không khởi tạo được:&#10;&#10;{0}&#10;&#10;Nhật ký gỡ lỗi: {1}&#10;&#10;Bạn muốn thử khởi tạo lại hay đóng ứng dụng?</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializationError">Lỗi khởi tạo</sys:String>
     <sys:String x:Key="Msg_MainWindow_PowerPlanChangedTo">Đã đổi sơ đồ nguồn sang {0}</sys:String>

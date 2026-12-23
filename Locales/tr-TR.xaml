@@ -1329,6 +1329,11 @@
     <sys:String x:Key="Msg_App_PleaseRelaunchTheApplicationAnd">Uygulamayı yeniden açın ve UAC istemini onaylayın.</sys:String>
     <sys:String x:Key="Msg_App_ThisInstanceWillNowClose">Bu örnek şimdi kapanacak.</sys:String>
     <sys:String x:Key="Msg_App_CriticalError">Kritik hata</sys:String>
+    <sys:String x:Key="Msg_App_ThreadpilotFailedToStart">ThreadPilot başlatılamadı:</sys:String>
+    <sys:String x:Key="Msg_App_ACriticalErrorOccurred">Kritik bir hata oluştu:</sys:String>
+    <sys:String x:Key="Msg_App_TheApplicationWillNowExit">Uygulama şimdi kapatılacak.</sys:String>
+    <sys:String x:Key="Msg_App_AnErrorOccurredInTheInterface">Kullanıcı arayüzünde bir hata oluştu:</sys:String>
+    <sys:String x:Key="Msg_App_InterfaceError">Arayüz hatası</sys:String>
     <sys:String x:Key="Msg_MainWindow_ThreadpilotFailedToInitializeProperly" xml:space="preserve">ThreadPilot düzgün başlatılamadı:&#10;&#10;{0}&#10;&#10;Hata ayıklama günlüğü: {1}&#10;&#10;Başlatma yeniden denensin mi, yoksa uygulama kapatılsın mı?</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializationError">Başlatma hatası</sys:String>
     <sys:String x:Key="Msg_MainWindow_PowerPlanChangedTo">Güç planı {0} olarak değiştirildi</sys:String>

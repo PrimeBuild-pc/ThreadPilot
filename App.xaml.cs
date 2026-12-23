@@ -318,7 +318,7 @@ namespace ThreadPilot
                 logger.LogError(ex, "Critical error during application startup");
 
                 // Show error message and exit gracefully
-                var errorMessage = $"ThreadPilot failed to start:\n\n{ex.Message}\n\nStack Trace:\n{ex.StackTrace}";
+                var errorMessage = UiText.Text("Msg_App_ThreadpilotFailedToStart", "ThreadPilot failed to start:") + $"\n\n{ex.Message}\n\nStack Trace:\n{ex.StackTrace}";
                 ThreadPilot.Helpers.AppMessageBox.Show(errorMessage, UiText.Text("Msg_App_ThreadpilotStartupError", "ThreadPilot Startup Error"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
 
@@ -505,7 +505,7 @@ namespace ThreadPilot
             var exception = e.ExceptionObject as Exception ?? new InvalidOperationException("Unhandled non-Exception object was raised.");
             this.ReportUnhandledException(exception, "AppDomain.CurrentDomain.UnhandledException", LogLevel.Critical);
 
-            var errorMessage = $"A critical error occurred:\n\n{exception?.Message}\n\nThe application will now exit.";
+            var errorMessage = UiText.Text("Msg_App_ACriticalErrorOccurred", "A critical error occurred:") + $"\n\n{exception?.Message}\n\n" + UiText.Text("Msg_App_TheApplicationWillNowExit", "The application will now exit.");
             ThreadPilot.Helpers.AppMessageBox.Show(errorMessage, UiText.Text("Msg_App_CriticalError", "Critical Error"),
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
@@ -529,8 +529,8 @@ namespace ThreadPilot
 
             this.lastUiExceptionDialogUtc = DateTime.UtcNow;
 
-            var errorMessage = $"An error occurred in the user interface:\n\n{e.Exception.Message}\n\nDo you want to continue?";
-            var result = ThreadPilot.Helpers.AppMessageBox.Show(errorMessage, "UI Error",
+            var errorMessage = UiText.Text("Msg_App_AnErrorOccurredInTheInterface", "An error occurred in the user interface:") + $"\n\n{e.Exception.Message}\n\n" + UiText.Text("Msg_Masks_DoYouWantToContinue", "Do you want to continue?");
+            var result = ThreadPilot.Helpers.AppMessageBox.Show(errorMessage, UiText.Text("Msg_App_InterfaceError", "UI Error"),
                 MessageBoxButton.YesNo, MessageBoxImage.Error);
 
             if (result == MessageBoxResult.Yes)

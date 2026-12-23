@@ -1329,6 +1329,11 @@
     <sys:String x:Key="Msg_App_PleaseRelaunchTheApplicationAnd">Abra o aplicativo novamente e aceite o aviso do UAC.</sys:String>
     <sys:String x:Key="Msg_App_ThisInstanceWillNowClose">Esta instância será fechada agora.</sys:String>
     <sys:String x:Key="Msg_App_CriticalError">Erro crítico</sys:String>
+    <sys:String x:Key="Msg_App_ThreadpilotFailedToStart">Não foi possível iniciar o ThreadPilot:</sys:String>
+    <sys:String x:Key="Msg_App_ACriticalErrorOccurred">Ocorreu um erro crítico:</sys:String>
+    <sys:String x:Key="Msg_App_TheApplicationWillNowExit">O aplicativo será encerrado agora.</sys:String>
+    <sys:String x:Key="Msg_App_AnErrorOccurredInTheInterface">Ocorreu um erro na interface:</sys:String>
+    <sys:String x:Key="Msg_App_InterfaceError">Erro da interface</sys:String>
     <sys:String x:Key="Msg_MainWindow_ThreadpilotFailedToInitializeProperly" xml:space="preserve">O ThreadPilot não foi inicializado corretamente:&#10;&#10;{0}&#10;&#10;Log de depuração: {1}&#10;&#10;Deseja tentar a inicialização novamente ou fechar o aplicativo?</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializationError">Erro de inicialização</sys:String>
     <sys:String x:Key="Msg_MainWindow_PowerPlanChangedTo">Plano de energia alterado para {0}</sys:String>

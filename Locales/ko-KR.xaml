@@ -1329,6 +1329,11 @@
     <sys:String x:Key="Msg_App_PleaseRelaunchTheApplicationAnd">응용 프로그램을 다시 실행하고 UAC 요청을 승인하세요.</sys:String>
     <sys:String x:Key="Msg_App_ThisInstanceWillNowClose">이 인스턴스를 닫습니다.</sys:String>
     <sys:String x:Key="Msg_App_CriticalError">심각한 오류</sys:String>
+    <sys:String x:Key="Msg_App_ThreadpilotFailedToStart">ThreadPilot을 시작하지 못했습니다:</sys:String>
+    <sys:String x:Key="Msg_App_ACriticalErrorOccurred">심각한 오류가 발생했습니다:</sys:String>
+    <sys:String x:Key="Msg_App_TheApplicationWillNowExit">애플리케이션을 종료합니다.</sys:String>
+    <sys:String x:Key="Msg_App_AnErrorOccurredInTheInterface">사용자 인터페이스에서 오류가 발생했습니다:</sys:String>
+    <sys:String x:Key="Msg_App_InterfaceError">UI 오류</sys:String>
     <sys:String x:Key="Msg_MainWindow_ThreadpilotFailedToInitializeProperly" xml:space="preserve">ThreadPilot을 올바르게 초기화하지 못했습니다:&#10;&#10;{0}&#10;&#10;디버그 로그: {1}&#10;&#10;초기화를 다시 시도하거나 응용 프로그램을 닫으시겠습니까?</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializationError">초기화 오류</sys:String>
     <sys:String x:Key="Msg_MainWindow_PowerPlanChangedTo">전원 관리 옵션이 {0}(으)로 변경되었습니다</sys:String>

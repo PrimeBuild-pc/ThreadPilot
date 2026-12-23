@@ -1329,6 +1329,11 @@
     <sys:String x:Key="Msg_App_PleaseRelaunchTheApplicationAnd">הפעל את היישום שוב ואשר את בקשת ה-UAC.</sys:String>
     <sys:String x:Key="Msg_App_ThisInstanceWillNowClose">מופע זה ייסגר כעת.</sys:String>
     <sys:String x:Key="Msg_App_CriticalError">שגיאה קריטית</sys:String>
+    <sys:String x:Key="Msg_App_ThreadpilotFailedToStart">הפעלת ThreadPilot נכשלה:</sys:String>
+    <sys:String x:Key="Msg_App_ACriticalErrorOccurred">אירעה שגיאה קריטית:</sys:String>
+    <sys:String x:Key="Msg_App_TheApplicationWillNowExit">היישום ייסגר כעת.</sys:String>
+    <sys:String x:Key="Msg_App_AnErrorOccurredInTheInterface">אירעה שגיאה בממשק המשתמש:</sys:String>
+    <sys:String x:Key="Msg_App_InterfaceError">שגיאת ממשק</sys:String>
     <sys:String x:Key="Msg_MainWindow_ThreadpilotFailedToInitializeProperly" xml:space="preserve">האתחול של ThreadPilot נכשל:&#10;&#10;{0}&#10;&#10;יומן ניפוי שגיאות: {1}&#10;&#10;לנסות לאתחל שוב או לסגור את היישום?</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializationError">שגיאת אתחול</sys:String>
     <sys:String x:Key="Msg_MainWindow_PowerPlanChangedTo">תוכנית צריכת החשמל שונתה ל-{0}</sys:String>

@@ -1329,6 +1329,11 @@
     <sys:String x:Key="Msg_App_PleaseRelaunchTheApplicationAnd">Indítsa el újra az alkalmazást, és fogadja el az UAC-kérést.</sys:String>
     <sys:String x:Key="Msg_App_ThisInstanceWillNowClose">Ez a példány most bezárul.</sys:String>
     <sys:String x:Key="Msg_App_CriticalError">Kritikus hiba</sys:String>
+    <sys:String x:Key="Msg_App_ThreadpilotFailedToStart">A ThreadPilot nem tudott elindulni:</sys:String>
+    <sys:String x:Key="Msg_App_ACriticalErrorOccurred">Kritikus hiba történt:</sys:String>
+    <sys:String x:Key="Msg_App_TheApplicationWillNowExit">Az alkalmazás most bezárul.</sys:String>
+    <sys:String x:Key="Msg_App_AnErrorOccurredInTheInterface">Hiba történt a felhasználói felületen:</sys:String>
+    <sys:String x:Key="Msg_App_InterfaceError">Felülethiba</sys:String>
     <sys:String x:Key="Msg_MainWindow_ThreadpilotFailedToInitializeProperly" xml:space="preserve">A ThreadPilot előkészítése sikertelen:&#10;&#10;{0}&#10;&#10;Hibakeresési napló: {1}&#10;&#10;Újrapróbálja az előkészítést, vagy bezárja az alkalmazást?</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializationError">Előkészítési hiba</sys:String>
     <sys:String x:Key="Msg_MainWindow_PowerPlanChangedTo">Az energiaséma erre módosult: {0}</sys:String>

@@ -1329,6 +1329,11 @@
     <sys:String x:Key="Msg_App_PleaseRelaunchTheApplicationAnd">برنامه را دوباره اجرا کنید و درخواست UAC را بپذیرید.</sys:String>
     <sys:String x:Key="Msg_App_ThisInstanceWillNowClose">این نمونه اکنون بسته می‌شود.</sys:String>
     <sys:String x:Key="Msg_App_CriticalError">خطای بحرانی</sys:String>
+    <sys:String x:Key="Msg_App_ThreadpilotFailedToStart">ThreadPilot اجرا نشد:</sys:String>
+    <sys:String x:Key="Msg_App_ACriticalErrorOccurred">یک خطای بحرانی رخ داد:</sys:String>
+    <sys:String x:Key="Msg_App_TheApplicationWillNowExit">برنامه اکنون بسته می‌شود.</sys:String>
+    <sys:String x:Key="Msg_App_AnErrorOccurredInTheInterface">خطایی در رابط کاربری رخ داد:</sys:String>
+    <sys:String x:Key="Msg_App_InterfaceError">خطای رابط کاربری</sys:String>
     <sys:String x:Key="Msg_MainWindow_ThreadpilotFailedToInitializeProperly" xml:space="preserve">آماده‌سازی ThreadPilot به‌درستی انجام نشد:&#10;&#10;{0}&#10;&#10;گزارش اشکال‌زدایی: {1}&#10;&#10;آماده‌سازی دوباره امتحان شود یا برنامه بسته شود؟</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializationError">خطای آماده‌سازی</sys:String>
     <sys:String x:Key="Msg_MainWindow_PowerPlanChangedTo">طرح توان به {0} تغییر کرد</sys:String>

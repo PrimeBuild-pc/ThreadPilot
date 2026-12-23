@@ -2505,7 +2505,7 @@ namespace ThreadPilot.ViewModels
             if (this.SelectedProcess == null)
             {
                 await this.notificationService.ShowNotificationAsync(
-                    "No Process Selected",
+                    Helpers.UiText.Text("ProcessView_NoProcessSelected", "No process selected"),
                     Helpers.UiText.Text("Msg_Process_PleaseSelectAProcessTo", "Please select a process to save as an association"), NotificationType.Warning);
                 return;
             }
