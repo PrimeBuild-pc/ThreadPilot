@@ -1603,4 +1603,20 @@
     <sys:String x:Key="Rules_StatusFailedFormat">Помилка: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">доступ заборонено</sys:String>
     <sys:String x:Key="Rules_StatusProtected">заблоковано захистом процесу</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">Показувати налаштовані пристрої на кожному процесорі</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">Показати відомості про пристрій: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">Виміряне навантаження ISR/DPC: немає даних</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">Виміряне навантаження ISR/DPC: {0:F2}% · {1:N0} переривань/с</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">Призначені на цей процесор:</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">Налаштування: на цей процесор не призначено жодного пристрою</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">Драйвери, що працювали переважно тут (неоднозначно): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0} (лише читання)</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">Показано {0} з {1} логічних процесорів (група процесорів 0). Навантаження взято з одного заміру тривалістю {2} с.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">Налаштування — це те, що задано для Windows: зміна діє після перезапуску пристрою або Windows.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">Прив'язка до драйверів неоднозначна: драйвер указано лише біля процесора, де він працював найбільше, але він може працювати й на інших.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">Прив'язка до драйверів недоступна: потрібен замір з успішним трасуванням драйверів.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">Типове значення драйвера (вибирає Windows, без прив'язки до процесора): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">Розподіляються драйвером між процесорами, без прив'язки: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">Інша політика призначення Windows, без вибраного процесора: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">Мережевий RSS, окремо від прив'язки переривань: {0}</sys:String>
 </ResourceDictionary>

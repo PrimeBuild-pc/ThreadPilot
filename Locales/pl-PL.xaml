@@ -1603,4 +1603,20 @@
     <sys:String x:Key="Rules_StatusFailedFormat">Niepowodzenie: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">odmowa dostępu</sys:String>
     <sys:String x:Key="Rules_StatusProtected">zablokowane przez ochronę procesu</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">Pokaż urządzenia skonfigurowane na każdym procesorze</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">Pokaż szczegóły urządzenia: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">Zmierzone obciążenie ISR/DPC: niedostępne</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">Zmierzone obciążenie ISR/DPC: {0:F2}% · {1:N0} przerwań/s</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">Skonfigurowane na tym procesorze:</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">Konfiguracja: do tego procesora nie przypisano żadnego urządzenia</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">Sterowniki działające głównie tutaj (przypisanie niejednoznaczne): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0} (tylko do odczytu)</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">Pokazuje {0} z {1} procesorów logicznych (grupa procesorów 0). Obciążenie pochodzi z jednej próbki trwającej {2} s.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">Konfiguracja to ustawienie, którego ma używać system Windows: zmiana działa po ponownym uruchomieniu urządzenia lub systemu.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">Przypisanie do sterowników jest niejednoznaczne: sterownik widnieje tylko przy procesorze, na którym działał najwięcej, a może działać także na innych.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">Przypisanie do sterowników jest niedostępne: wymaga pomiaru z udanym śledzeniem sterowników.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">Domyślne sterownika (wybiera system Windows, bez stałego procesora): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">Rozdzielane między procesory przez sterownik, bez stałego procesora: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">Inna zasada przydziału systemu Windows, bez wybranego procesora: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">RSS sieci, niezależne od koligacji przerwań: {0}</sys:String>
 </ResourceDictionary>

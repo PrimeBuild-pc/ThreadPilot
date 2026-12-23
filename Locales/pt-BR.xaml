@@ -1603,4 +1603,20 @@
     <sys:String x:Key="Rules_StatusFailedFormat">Falhou: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">acesso negado</sys:String>
     <sys:String x:Key="Rules_StatusProtected">bloqueada pela proteção do processo</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">Mostrar os dispositivos configurados em cada CPU</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">Mostrar detalhes do dispositivo: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">Carga ISR/DPC medida: indisponível</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">Carga ISR/DPC medida: {0:F2}% · {1:N0} interrupções/s</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">Configurados nesta CPU:</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">Configuração: nenhum dispositivo está atribuído a esta CPU</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">Drivers que rodaram principalmente aqui (ambíguo): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0} (somente leitura)</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">Mostra {0} de {1} CPUs lógicas (grupo de processadores 0). A carga vem de uma única amostra de {2} segundos.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">A configuração é o que o Windows está definido para usar: uma alteração vale após reiniciar o dispositivo ou o Windows.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">A atribuição a drivers é ambígua: um driver aparece só na CPU onde mais rodou, e pode rodar em outras também.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">Atribuição a drivers indisponível: é preciso uma medição com o rastreamento de drivers bem-sucedido.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">Padrão do driver (o Windows escolhe, sem CPU fixa): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">Distribuídos entre as CPUs pelo driver, sem CPU fixa: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">Outra política de atribuição do Windows, sem uma CPU escolhida: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">RSS de rede, separado da afinidade de interrupções: {0}</sys:String>
 </ResourceDictionary>

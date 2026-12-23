@@ -1603,4 +1603,20 @@
     <sys:String x:Key="Rules_StatusFailedFormat">ناموفق: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">دسترسی رد شد</sys:String>
     <sys:String x:Key="Rules_StatusProtected">محافظت فرایند آن را مسدود کرد</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">نمایش دستگاه‌های پیکربندی‌شده روی هر پردازنده</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">نمایش جزئیات دستگاه: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">بار اندازه‌گیری‌شده ISR/DPC: در دسترس نیست</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">بار اندازه‌گیری‌شده ISR/DPC: {0:F2}% · {1:N0} وقفه در ثانیه</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">پیکربندی‌شده روی این پردازنده:</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">پیکربندی: هیچ دستگاهی به این پردازنده اختصاص داده نشده است</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">درایورهایی که بیشتر اینجا اجرا شدند (انتساب نامطمئن): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0} (فقط خواندنی)</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">{0} پردازنده منطقی از {1} نمایش داده می‌شود (گروه پردازنده 0). بار از یک نمونه {2} ثانیه‌ای به دست آمده است.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">پیکربندی همان چیزی است که Windows برای استفاده تنظیم شده است: تغییر پس از راه‌اندازی مجدد دستگاه یا Windows اعمال می‌شود.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">انتساب به درایورها نامطمئن است: هر درایور فقط کنار پردازنده‌ای می‌آید که بیشترین اجرا را روی آن داشته و ممکن است روی پردازنده‌های دیگر هم اجرا شود.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">انتساب درایور در دسترس نیست: به اندازه‌گیری با ردیابی موفق درایورها نیاز دارد.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">پیش‌فرض درایور (Windows انتخاب می‌کند، بدون پردازنده ثابت): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">توسط درایور میان پردازنده‌ها پخش می‌شود، بدون پردازنده ثابت: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">سیاست تخصیص دیگری در Windows، بدون پردازنده انتخابی: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">RSS شبکه، جدا از وابستگی وقفه: {0}</sys:String>
 </ResourceDictionary>

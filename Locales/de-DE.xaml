@@ -1603,4 +1603,20 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">Aktiv</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">Angehalten</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} Messwerte</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">Konfigurierte Geräte je CPU anzeigen</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">Gerätedetails anzeigen: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">Gemessene ISR/DPC-Last: nicht verfügbar</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">Gemessene ISR/DPC-Last: {0:F2}% · {1:N0} Interrupts/s</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">Für diese CPU konfiguriert:</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">Konfiguration: Dieser CPU ist kein Gerät zugewiesen</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">Treiber, die überwiegend hier liefen (nicht eindeutig): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0} (schreibgeschützt)</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">Zeigt {0} von {1} logischen CPUs (Prozessorgruppe 0). Die Last stammt aus einer einzelnen Messung von {2} Sekunden.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">Konfiguriert ist, was Windows verwenden soll: Eine Änderung gilt nach einem Neustart des Geräts oder von Windows.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">Die Treiberzuordnung ist nicht eindeutig: Ein Treiber steht nur bei der CPU, auf der er am meisten lief, und kann auch auf anderen laufen.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">Keine Treiberzuordnung verfügbar: Dafür ist eine Messung mit erfolgreicher Treiberverfolgung nötig.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">Treibervorgabe (Windows wählt, an keine CPU gebunden): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">Vom Treiber auf mehrere CPUs verteilt, an keine gebunden: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">Andere Windows-Zuweisungsrichtlinie ohne gewählte CPU: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">Netzwerk-RSS, getrennt von der Interrupt-Affinität: {0}</sys:String>
 </ResourceDictionary>

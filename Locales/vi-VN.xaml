@@ -1603,4 +1603,20 @@
     <sys:String x:Key="Rules_StatusFailedFormat">Thất bại: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">truy cập bị từ chối</sys:String>
     <sys:String x:Key="Rules_StatusProtected">bị cơ chế bảo vệ tiến trình chặn</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">Hiện thiết bị đã cấu hình trên từng CPU</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">Hiện chi tiết thiết bị: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">Tải ISR/DPC đo được: không có</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">Tải ISR/DPC đo được: {0:F2}% · {1:N0} ngắt/giây</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">Được cấu hình trên CPU này:</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">Cấu hình: không có thiết bị nào được gán cho CPU này</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">Trình điều khiển chạy chủ yếu ở đây (chưa chắc chắn): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0} (chỉ đọc)</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">Hiển thị {0} trên {1} CPU logic (nhóm bộ xử lý 0). Tải lấy từ một mẫu dài {2} giây.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">Cấu hình là giá trị Windows được đặt để dùng: thay đổi có hiệu lực sau khi khởi động lại thiết bị hoặc Windows.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">Việc gán trình điều khiển chưa chắc chắn: mỗi trình điều khiển chỉ được liệt kê ở CPU nó chạy nhiều nhất và có thể chạy cả trên CPU khác.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">Không có thông tin trình điều khiển: cần một lần đo có theo dõi trình điều khiển thành công.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">Mặc định của trình điều khiển (Windows chọn, không gắn với CPU nào): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">Được trình điều khiển phân bổ trên nhiều CPU, không gắn với CPU nào: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">Chính sách phân bổ khác của Windows, không gắn với CPU được chọn: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">RSS mạng, tách biệt với ái lực ngắt: {0}</sys:String>
 </ResourceDictionary>

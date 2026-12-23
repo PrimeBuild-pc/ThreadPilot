@@ -1603,4 +1603,20 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">运行中</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">已停止</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} 个样本</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">显示每个 CPU 上配置的设备</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">显示设备详细信息：{0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">实测 ISR/DPC 负载：不可用</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">实测 ISR/DPC 负载：{0:F2}% · {1:N0} 次中断/秒</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">配置到此 CPU：</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">配置：没有设备指定到此 CPU</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">主要在此运行的驱动程序（归属不确定）：{0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0}（只读）</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">显示 {1} 个逻辑 CPU 中的 {0} 个（处理器组 0）。负载来自一次 {2} 秒的采样。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">“配置”是 Windows 设定要使用的值：更改在重启设备或 Windows 后生效。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">驱动程序归属不确定：驱动程序只列在它运行最多的 CPU 上，也可能在其他 CPU 上运行。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">无法提供驱动程序归属：需要一次成功跟踪驱动程序的测量。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">驱动程序默认（由 Windows 选择，不固定到某个 CPU）：{0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">由驱动程序分散到多个 CPU，不固定到某一个：{0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">其他 Windows 分配策略，未指定 CPU：{0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">网络 RSS（与中断关联分开）：{0}</sys:String>
 </ResourceDictionary>

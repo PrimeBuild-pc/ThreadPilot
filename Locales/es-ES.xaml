@@ -1603,4 +1603,20 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">Activas</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">Detenidas</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} muestras</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">Mostrar los dispositivos configurados en cada CPU</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">Mostrar los detalles del dispositivo: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">Carga ISR/DPC medida: no disponible</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">Carga ISR/DPC medida: {0:F2}% · {1:N0} interrupciones/s</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">Configurados en esta CPU:</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">Configuración: ningún dispositivo está asignado a esta CPU</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">Controladores que se ejecutaron sobre todo aquí (ambiguo): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0} (solo lectura)</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">Muestra {0} de {1} CPU lógicas (grupo de procesadores 0). La carga procede de una sola muestra de {2} segundos.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">La configuración es lo que Windows tiene previsto usar: un cambio se aplica al reiniciar el dispositivo o Windows.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">La atribución a controladores es ambigua: un controlador aparece solo en la CPU donde más se ejecutó, y puede ejecutarse también en otras.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">La atribución a controladores no está disponible: requiere una medición con un seguimiento de controladores correcto.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">Predeterminado del controlador (Windows elige, sin CPU fija): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">Repartidos entre las CPU por el controlador, sin CPU fija: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">Otra directiva de asignación de Windows, sin una CPU elegida: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">RSS de red, independiente de la afinidad de interrupciones: {0}</sys:String>
 </ResourceDictionary>
