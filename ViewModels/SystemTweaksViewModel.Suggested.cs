@@ -21,7 +21,6 @@
             ThreadPilot.Helpers.AppMessageBox.Show(message, title, MessageBoxButton.OKCancel, MessageBoxImage.Question)
                 == MessageBoxResult.OK;
 
-        /// <summary>Label of the apply button, with the number of settings it would change.</summary>
         public string PageSummary
         {
             get
@@ -38,6 +37,7 @@
             }
         }
 
+        /// <summary>Label of the apply button, with the number of settings it would change.</summary>
         public string ApplySuggestedText
         {
             get
