@@ -308,7 +308,7 @@
                               VirtualizingPanel.IsVirtualizing="True"
                               VirtualizingPanel.VirtualizationMode="Recycling"
                               VirtualizingPanel.IsVirtualizingWhenGrouping="True"
-                              VirtualizingPanel.ScrollUnit="Item"
+                              VirtualizingPanel.ScrollUnit="Pixel"
                               VirtualizingPanel.CacheLength="0"
                               EnableRowVirtualization="True"
                               EnableColumnVirtualization="True"
@@ -317,7 +317,7 @@
                               AutomationProperties.Name="{DynamicResource ProcessView_RunningListAutomationName}"
                               AutomationProperties.HelpText="{DynamicResource ProcessView_RunningListAutomationHelp}">
                         <DataGrid.GroupStyle>
-                            <GroupStyle HidesIfEmpty="True">
+                            <GroupStyle>
                                 <GroupStyle.ContainerStyle>
                                     <Style TargetType="GroupItem">
                                         <Setter Property="Template">

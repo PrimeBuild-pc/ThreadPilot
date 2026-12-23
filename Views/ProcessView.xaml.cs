@@ -45,19 +45,25 @@ namespace ThreadPilot.Views
         // The list is updated in place, so without live sorting a column sort kept the order it had when clicked.
         internal static void KeepHeaderSortLive(DataGrid grid) => grid.Items.IsLiveSorting = true;
 
-        // Predefined group names fix the group order whatever column the rows are sorted by.
+        // CustomSort fixes the group order whatever column the rows are sorted by. Not GroupNames: those keep
+        // empty groups alive, and an empty group in a virtualized grid crashes or loops its layout.
         internal static void GroupProcesses(DataGrid grid)
         {
             var groups = new System.Windows.Data.PropertyGroupDescription(
                 nameof(Models.ProcessModel.ListGroup), new ProcessGroupConverter());
-            foreach (var group in Models.ProcessGroup.All)
-            {
-                groups.GroupNames.Add(group);
-            }
+            groups.CustomSort = new ProcessGroupOrder();
 
             grid.Items.GroupDescriptions.Add(groups);
             grid.Items.LiveGroupingProperties.Add(nameof(Models.ProcessModel.ListGroup));
             grid.Items.IsLiveGrouping = true;
+        }
+
+        private sealed class ProcessGroupOrder : System.Collections.IComparer
+        {
+            public int Compare(object? x, object? y) => Kind(x).CompareTo(Kind(y));
+
+            private static Models.ProcessListGroup Kind(object? group) =>
+                ((Models.ProcessGroup)((System.Windows.Data.CollectionViewGroup)group!).Name).Kind;
         }
 
         private sealed class ProcessGroupConverter : System.Windows.Data.IValueConverter

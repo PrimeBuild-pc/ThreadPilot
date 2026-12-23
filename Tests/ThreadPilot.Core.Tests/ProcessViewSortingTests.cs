@@ -10,6 +10,7 @@ namespace ThreadPilot.Core.Tests
     using System.Xml.Linq;
     using ThreadPilot.Models;
 
+    [Collection("ProcessGroups")]
     public sealed class ProcessViewSortingTests
     {
         [Fact]
