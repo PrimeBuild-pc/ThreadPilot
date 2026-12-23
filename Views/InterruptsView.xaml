@@ -251,6 +251,14 @@
                                 <Rectangle Width="10" Height="10" Fill="{DynamicResource WarningTextBrush}" VerticalAlignment="Center"/>
                                 <TextBlock Text="{DynamicResource InterruptsView_LegendDrivers}" Style="{StaticResource HintTextStyle}" Margin="4,0,0,0"/>
                             </StackPanel>
+                            <CheckBox IsChecked="{Binding ShowPlacement}" Margin="0,0,0,6">
+                                <TextBlock Text="{DynamicResource InterruptsView_ShowPlacement}" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            </CheckBox>
+                            <StackPanel Margin="0,0,0,8" Visibility="{Binding ShowPlacement, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <TextBlock Text="{Binding PlacementNotes}" Style="{StaticResource HintTextStyle}" TextWrapping="Wrap"/>
+                                <Button Content="{DynamicResource InterruptsView_ShowLayout}" Command="{Binding ShowLayoutCommand}" HorizontalAlignment="Left" Margin="0,6,0,0"
+                                        IsEnabled="{Binding IsSampling, Converter={StaticResource InverseBooleanConverter}}"/>
+                            </StackPanel>
                             <ItemsControl ItemsSource="{Binding CpuLoads}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -264,6 +272,7 @@
                                                     </Style.Triggers>
                                                 </Style>
                                             </Border.Style>
+                                            <StackPanel>
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="56"/>
@@ -296,6 +305,23 @@
                                                 <TextBlock Grid.Column="2" Text="{Binding DetailText}" Style="{StaticResource HintTextStyle}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
                                                 <TextBlock Grid.Column="3" DataContext="{Binding Delta}" Style="{StaticResource DeltaTextStyle}"/>
                                             </Grid>
+                                            <StackPanel Margin="56,2,0,6" Visibility="{Binding DataContext.ShowPlacement, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                <TextBlock Text="{Binding MeasuredText}" Style="{StaticResource HintTextStyle}" TextWrapping="Wrap"/>
+                                                <TextBlock Text="{Binding ConfiguredText}" Style="{StaticResource HintTextStyle}" TextWrapping="Wrap"/>
+                                                <ItemsControl ItemsSource="{Binding Devices}" IsTabStop="False">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Button HorizontalAlignment="Left" HorizontalContentAlignment="Left" Padding="8,2" Margin="0,2,0,0"
+                                                                    Tag="{Binding InstanceId}" Click="ShowDevice_Click"
+                                                                    AutomationProperties.Name="{Binding LinkName}" ToolTip="{Binding LinkName}">
+                                                                <TextBlock Text="{Binding Name}" TextWrapping="Wrap"/>
+                                                            </Button>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                                <TextBlock Text="{Binding DriversText}" Style="{StaticResource HintTextStyle}" TextWrapping="Wrap"/>
+                                            </StackPanel>
+                                            </StackPanel>
                                         </Border>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
@@ -401,7 +427,7 @@
                                    AutomationProperties.Name="{DynamicResource InterruptsView_DevicesTitle}"
                                    AutomationProperties.HelpText="{DynamicResource InterruptsView_DevicesDescription}"/>
                         </StackPanel>
-                        <ItemsControl ItemsSource="{Binding DeviceRows}">
+                        <ItemsControl x:Name="DeviceList" ItemsSource="{Binding DeviceRows}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
                                     <UniformGrid Columns="2"/>
