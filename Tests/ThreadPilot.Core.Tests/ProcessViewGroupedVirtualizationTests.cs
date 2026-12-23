@@ -2,6 +2,7 @@ namespace ThreadPilot.Core.Tests
 {
     using System.Collections.ObjectModel;
     using System.IO;
+    using System.Windows.Automation.Peers;
     using System.Windows;
     using System.Windows.Controls;
     using System.Windows.Data;
@@ -73,6 +74,123 @@ namespace ThreadPilot.Core.Tests
             }
 
             Assert.True(failure == null, failure?.ToString());
+        }
+
+        // Without the rows presenter as GroupStyle.Panel the grid never learns its width: a star column set
+        // before the rows arrive (no selection, as at every start) left Name and ID at the 20 px minimum.
+        [Fact]
+        public void GroupedList_ColumnsKeepTheirWidthsAndPriorityFillsTheGrid()
+        {
+            Exception? failure = null;
+            var thread = new Thread(() =>
+            {
+                SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());
+                try
+                {
+                    CheckColumnWidths();
+                }
+                catch (Exception ex)
+                {
+                    failure = ex;
+                }
+            });
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.IsBackground = true;
+            thread.Start();
+            Assert.True(thread.Join(TimeSpan.FromSeconds(60)), "The layout never finished.");
+            Assert.Null(failure);
+        }
+
+        private static IEnumerable<string> GroupNames(AutomationPeer peer)
+        {
+            if (peer.GetAutomationControlType() == AutomationControlType.Group)
+            {
+                yield return peer.GetName();
+                yield break;
+            }
+
+            foreach (var name in (peer.GetChildren() ?? []).SelectMany(GroupNames))
+            {
+                yield return name;
+            }
+        }
+
+        [Fact]
+        public void RuleSource_IsReadByItsLabel() =>
+            Assert.Equal("All CPUs", new ViewModels.RuleSource("All CPUs", true, new CoreMask()).ToString());
+
+        private static void CheckColumnWidths()
+        {
+            var grid = LoadGrid();
+            // The test has no language files: the key itself stands for the localized title.
+            foreach (var key in new[] { "ProcessView_GroupApps", "ProcessView_GroupBackground", "ProcessView_GroupWindows" })
+            {
+                grid.Resources[key] = key;
+            }
+
+            ThreadPilot.Views.ProcessView.KeepHeaderSortLive(grid);
+            ThreadPilot.Views.ProcessView.GroupProcesses(grid);
+            var processes = new ObservableCollection<ProcessModel>();
+            grid.ItemsSource = processes;
+            var name = grid.Columns[0];
+            var id = grid.Columns[1];
+            var optional = new[] { grid.Columns[2], grid.Columns[3] };
+            var priority = grid.Columns[^1];
+            foreach (var column in optional)
+            {
+                column.Visibility = Visibility.Collapsed;
+            }
+
+            // What ProcessView.ArrangeDetails does: star without a selection, fixed beside the details panel.
+            void Select(bool selected) =>
+                priority.Width = selected ? new DataGridLength(120) : new DataGridLength(1, DataGridLengthUnitType.Star);
+
+            Select(false);
+            var window = new Window { Content = grid, Width = 1600, Height = 900, Left = -10000, ShowActivated = false, ShowInTaskbar = false };
+            void Check(string step, double nameWidth = 184, bool fills = true)
+            {
+                window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+                Assert.True(Math.Abs(name.ActualWidth - nameWidth) < 1, $"{step}: Name is {name.ActualWidth}");
+                Assert.True(Math.Abs(id.ActualWidth - 70) < 1, $"{step}: ID is {id.ActualWidth}");
+                if (fills)
+                {
+                    var columns = grid.Columns.Where(c => c.Visibility == Visibility.Visible).Sum(c => c.ActualWidth);
+                    var viewport = Descendants<ScrollViewer>(grid).First().ViewportWidth;
+                    Assert.True(Math.Abs(columns - viewport) < 1, $"{step}: columns take {columns} of {viewport}");
+                }
+            }
+
+            window.Show();
+            Check("empty list");
+            ProcessListDeltaUpdater.SyncInPlace(processes, Enumerable.Range(1, 200)
+                .Select(i => new ProcessModel { ProcessId = i, Name = $"process {i}", HasVisibleWindow = i < 4 }).ToList());
+            Check("rows arrive");
+            var names = GroupNames(UIElementAutomationPeer.CreatePeerForElement(grid)).ToList();
+            Assert.Equal(["ProcessView_GroupApps (3)", "ProcessView_GroupBackground (197)"], names);
+            Select(true);
+            Check("selected", fills: false);
+            Select(false);
+            Check("deselected");
+            window.Width = 900;
+            Check("narrower");
+            window.Width = 1900;
+            Check("wider");
+            foreach (var visibility in new[] { Visibility.Visible, Visibility.Collapsed })
+            {
+                foreach (var column in optional)
+                {
+                    column.Visibility = visibility;
+                    Check($"optional column {visibility}");
+                }
+            }
+
+            name.Width = 300; // what dragging the header edge does
+            Check("dragged", 300);
+            Select(true);
+            Select(false);
+            window.Width = 1400;
+            Check("dragged, then selection and resize", 300);
+            window.Close();
         }
 
         private static void RunScenarios(Func<Exception?> failure)

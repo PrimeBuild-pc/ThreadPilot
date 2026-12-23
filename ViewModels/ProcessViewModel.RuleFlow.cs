@@ -14,7 +14,11 @@ namespace ThreadPilot.ViewModels
     using ThreadPilot.Models;
     using ThreadPilot.Services;
 
-    public sealed record RuleSource(string Label, bool IsAvailable, CoreMask Mask);
+    public sealed record RuleSource(string Label, bool IsAvailable, CoreMask Mask)
+        {
+            // What a screen reader says for the entry: a record would read out all its fields.
+            public override string ToString() => this.Label;
+        }
 
     public partial class ProcessViewModel
     {

@@ -318,8 +318,24 @@
                               AutomationProperties.HelpText="{DynamicResource ProcessView_RunningListAutomationHelp}">
                         <DataGrid.GroupStyle>
                             <GroupStyle>
+                                <!-- Grouping swaps the rows panel for this one. It must stay a DataGridRowsPresenter: that panel tells
+                                     the grid its visible width, and without it star columns stay at the 20 px minimum. -->
+                                <GroupStyle.Panel>
+                                    <ItemsPanelTemplate>
+                                        <DataGridRowsPresenter/>
+                                    </ItemsPanelTemplate>
+                                </GroupStyle.Panel>
                                 <GroupStyle.ContainerStyle>
                                     <Style TargetType="GroupItem">
+                                        <!-- Narrator reads the group, not only its header button: without a name it says the class name. -->
+                                        <Setter Property="AutomationProperties.Name">
+                                            <Setter.Value>
+                                                <MultiBinding StringFormat="{}{0} ({1})">
+                                                    <Binding Path="Tag" RelativeSource="{RelativeSource Self}"/>
+                                                    <Binding Path="ItemCount"/>
+                                                </MultiBinding>
+                                            </Setter.Value>
+                                        </Setter>
                                         <Setter Property="Template">
                                             <Setter.Value>
                                                 <ControlTemplate TargetType="GroupItem">
@@ -366,6 +382,17 @@
                                                 </ControlTemplate>
                                             </Setter.Value>
                                         </Setter>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Name.Kind}" Value="Apps">
+                                                <Setter Property="Tag" Value="{DynamicResource ProcessView_GroupApps}"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Name.Kind}" Value="Background">
+                                                <Setter Property="Tag" Value="{DynamicResource ProcessView_GroupBackground}"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Name.Kind}" Value="Windows">
+                                                <Setter Property="Tag" Value="{DynamicResource ProcessView_GroupWindows}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
                                     </Style>
                                 </GroupStyle.ContainerStyle>
                             </GroupStyle>
