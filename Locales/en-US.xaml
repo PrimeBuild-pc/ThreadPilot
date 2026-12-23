@@ -268,6 +268,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Memory priority</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">I/O priority</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU assignment mode</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Recheck CPU affinity once after launch</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Delay in seconds (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">Select CPU cores and use Affinity Mask mode. If the affinity changes, the check restores the saved mask.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Enter a whole number of seconds from 1 to 3600.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Keep the system awake while this process runs</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Pick a saved CPU mask for this rule's cores. Masks are edited on the CPU masks page.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU mask preset (sets the cores; the mode above decides CPU Sets or affinity)</sys:String>
@@ -1528,6 +1532,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot could not prevent system sleep for this process.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Persistent rule applied.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot could not apply the saved memory priority rule.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot could not restore the saved CPU affinity after startup: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot requested the saved priority, but the process reported a different priority.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot requested the saved priority, but could not verify the process priority.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot could not apply the saved priority rule.</sys:String>

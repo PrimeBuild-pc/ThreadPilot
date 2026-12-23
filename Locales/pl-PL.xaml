@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Priorytet pamięci</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Priorytet we/wy</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Tryb przypisywania CPU</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Sprawdź ponownie koligację CPU tylko raz po uruchomieniu</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Opóźnienie w sekundach (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">Wybierz rdzenie CPU i użyj trybu „Maska koligacji”. Jeśli koligacja uległa zmianie, podczas sprawdzania zostanie przywrócona zapisana maska.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Podaj liczbę sekund jako liczbę całkowitą od 1 do 3600.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Nie usypiaj systemu, gdy ten proces działa</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Wybierz zapisaną maskę CPU z rdzeniami dla tej reguły. Maski edytuje się na stronie Maski CPU.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Ustawienie maski CPU (określa rdzenie; powyższy tryb decyduje o CPU Sets lub koligacji)</sys:String>
@@ -1518,6 +1522,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot nie mógł zapobiec uśpieniu systemu dla tego procesu.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Zastosowano trwałą regułę.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot nie mógł zastosować zapisanej reguły priorytetu pamięci.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot nie mógł przywrócić zapisanej koligacji procesora po uruchomieniu: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot zażądał zapisanego priorytetu, ale proces zgłosił inny.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot zażądał zapisanego priorytetu, ale nie mógł zweryfikować priorytetu procesu.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot nie mógł zastosować zapisanej reguły priorytetu.</sys:String>

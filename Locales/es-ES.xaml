@@ -268,6 +268,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Prioridad de memoria</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Prioridad de E/S</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Modo de asignación de CPU</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Volver a comprobar la afinidad de CPU una vez tras el inicio</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Retardo en segundos (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">Elige los núcleos y el modo Máscara de afinidad. Si cambia la afinidad, la comprobación restaura la máscara guardada.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Introduce un número entero de segundos entre 1 y 3600.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Impedir la suspensión mientras este proceso se ejecuta</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Elige una máscara de CPU guardada para los núcleos de esta regla. Las máscaras se editan en la página Máscaras de CPU.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Plantilla de máscara de CPU (fija los núcleos; el modo de arriba decide CPU Sets o afinidad)</sys:String>
@@ -1528,6 +1532,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot no pudo impedir la suspensión del sistema para este proceso.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Regla persistente aplicada.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot no pudo aplicar la regla guardada de prioridad de memoria.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot no pudo restaurar la afinidad de CPU guardada tras el inicio: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot solicitó la prioridad guardada, pero el proceso notificó una distinta.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot solicitó la prioridad guardada, pero no pudo verificar la prioridad del proceso.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot no pudo aplicar la regla de prioridad guardada.</sys:String>

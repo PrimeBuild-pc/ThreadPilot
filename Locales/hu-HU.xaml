@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Memóriaprioritás</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">I/O-prioritás</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU-hozzárendelési mód</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">A CPU-affinitás egyszeri ellenőrzése indítás után</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Késleltetés másodpercben (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">Válassza ki a CPU-magokat, és használja az „Affinitásmaszk” módot. Ha az affinitás megváltozott, az ellenőrzés visszaállítja a mentett maszkot.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Adja meg a másodpercek számát 1 és 3600 közötti egész számként.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">A rendszer ébren tartása, amíg ez a folyamat fut</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Válasszon mentett CPU-maszkot a szabály magjaihoz. A maszkok a CPU-maszkok oldalon szerkeszthetők.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU-maszk előbeállítás (a magokat állítja be; a fenti mód dönt a CPU Sets és az affinitás között)</sys:String>
@@ -1518,6 +1522,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">A ThreadPilot nem tudta megakadályozni a rendszer alvó állapotát ennél a folyamatnál.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Állandó szabály alkalmazva.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">A ThreadPilot nem tudta alkalmazni a mentett memóriaprioritás-szabályt.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">A ThreadPilot nem tudta visszaállítani a mentett CPU-affinitást az indítás után: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">A ThreadPilot a mentett prioritást kérte, de a folyamat eltérő prioritást jelentett.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">A ThreadPilot a mentett prioritást kérte, de nem tudta ellenőrizni a folyamat prioritását.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">A ThreadPilot nem tudta alkalmazni a mentett prioritásszabályt.</sys:String>

@@ -268,6 +268,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">内存优先级</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">I/O 优先级</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU 分配模式</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">启动后复查一次 CPU 亲和性</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">延迟秒数（1–3600）</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">选择 CPU 核心并使用“关联掩码”模式后可用。若亲和性发生变化，复查时会恢复已保存的掩码。</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">请输入 1 到 3600 之间的整数秒数。</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">该进程运行时阻止系统休眠</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">为此规则的核心选择已保存的 CPU 掩码。掩码在“CPU 掩码”页面中编辑。</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU 掩码预设（设定核心；上方的模式决定使用 CPU 集或亲和性）</sys:String>
@@ -1528,6 +1532,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot 无法为此进程阻止系统睡眠。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">已应用持久规则。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot 无法应用已保存的内存优先级规则。</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot 无法在启动后恢复已保存的 CPU 相关性：{0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot 请求了已保存的优先级，但进程报告的优先级不同。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot 请求了已保存的优先级，但无法验证进程优先级。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot 无法应用已保存的优先级规则。</sys:String>

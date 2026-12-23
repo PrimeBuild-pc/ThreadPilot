@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Bellek önceliği</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">G/Ç önceliği</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU atama modu</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Başlatıldıktan sonra CPU benzeşimini bir kez daha denetle</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Saniye cinsinden gecikme (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">CPU çekirdeklerini seçin ve “Benzeşim maskesi” modunu kullanın. Benzeşim değiştiyse denetim sırasında kayıtlı maske geri yüklenir.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Saniye değerini 1 ile 3600 arasında bir tam sayı olarak girin.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Bu işlem çalışırken sistemi uyanık tut</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Bu kuralın çekirdekleri için kayıtlı bir CPU maskesi seçin. Maskeler CPU maskeleri sayfasında düzenlenir.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU maskesi ön ayarı (çekirdekleri belirler; CPU Sets veya benzeşim kararını yukarıdaki mod verir)</sys:String>
@@ -1518,6 +1522,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot bu işlem için sistemin uykuya geçmesini engelleyemedi.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Kalıcı kural uygulandı.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot kayıtlı bellek önceliği kuralını uygulayamadı.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot, başlangıçtan sonra kayıtlı CPU benzeşimini geri yükleyemedi: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot kayıtlı önceliği istedi ancak işlem farklı bir öncelik bildirdi.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot kayıtlı önceliği istedi ancak işlem önceliğini doğrulayamadı.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot kayıtlı öncelik kuralını uygulayamadı.</sys:String>

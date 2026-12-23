@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">עדיפות זיכרון</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">עדיפות I/O</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">מצב הקצאת מעבד</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">בדוק שוב את זיקת המעבד פעם אחת לאחר ההפעלה</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">השהיה בשניות (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">בחר ליבות מעבד והשתמש במצב ״מסכת זיקה״. אם הזיקה השתנתה, הבדיקה תשחזר את המסכה השמורה.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">הזן מספר שלם של שניות בין 1 ל־3600.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">השאר את המערכת ערה כשהתהליך פועל</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">בחר מסכת מעבד שמורה לליבות של כלל זה. מסכות נערכות בדף מסכות המעבד.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">מסכת מעבד (קובעת את הליבות; המצב שלמעלה קובע CPU Sets או זיקה)</sys:String>
@@ -1518,6 +1522,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot לא הצליח למנוע את מצב השינה של המערכת עבור תהליך זה.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">הכלל הקבוע הוחל.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot לא הצליח להחיל את כלל עדיפות הזיכרון השמור.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot לא הצליח לשחזר את זיקת המעבד השמורה לאחר ההפעלה: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot ביקש את העדיפות השמורה, אך התהליך דיווח על עדיפות אחרת.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot ביקש את העדיפות השמורה, אך לא הצליח לאמת את עדיפות התהליך.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot לא הצליח להחיל את כלל העדיפות השמור.</sys:String>

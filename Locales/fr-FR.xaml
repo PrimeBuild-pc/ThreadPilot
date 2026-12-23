@@ -268,6 +268,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Priorité mémoire</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Priorité E/S</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Mode d'affectation CPU</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Revérifier une fois l’affinité du processeur après le démarrage</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Délai en secondes (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">Sélectionnez des cœurs et le mode Masque d’affinité. Si l’affinité change, la vérification rétablit le masque enregistré.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Saisissez un nombre entier de secondes entre 1 et 3600.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Empêcher la mise en veille pendant l'exécution de ce processus</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Choisissez un masque CPU enregistré pour les cœurs de cette règle. Les masques se modifient dans la page Masques CPU.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Modèle de masque CPU (fixe les cœurs ; le mode ci-dessus décide CPU Sets ou affinité)</sys:String>
@@ -1528,6 +1532,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot n'a pas pu empêcher la mise en veille du système pour ce processus.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Règle persistante appliquée.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot n'a pas pu appliquer la règle enregistrée de priorité mémoire.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot n’a pas pu rétablir l’affinité processeur enregistrée après le démarrage : {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot a demandé la priorité enregistrée, mais le processus en a signalé une autre.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot a demandé la priorité enregistrée, mais n'a pas pu vérifier la priorité du processus.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot n'a pas pu appliquer la règle de priorité enregistrée.</sys:String>

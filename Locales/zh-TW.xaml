@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">記憶體優先順序</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">I/O 優先順序</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU 指派模式</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">啟動後再檢查一次 CPU 親和性</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">延遲秒數（1–3600）</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">選取 CPU 核心並使用「親和性遮罩」模式。若親和性已變更，重新檢查時會還原已儲存的遮罩。</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">請輸入 1 到 3600 之間的整數秒數。</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">此處理程序執行時讓系統保持喚醒</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">為此規則的核心選擇已儲存的 CPU 遮罩。遮罩在「CPU 遮罩」頁面編輯。</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU 遮罩組合（決定核心；上方模式決定使用 CPU Sets 或親和性）</sys:String>
@@ -1518,6 +1522,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot 無法為此處理程序防止系統睡眠。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">已套用持續性規則。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot 無法套用已儲存的記憶體優先順序規則。</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot 無法在啟動後還原已儲存的 CPU 相似性：{0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot 要求了已儲存的優先順序，但處理程序回報的優先順序不同。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot 要求了已儲存的優先順序，但無法驗證處理程序的優先順序。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot 無法套用已儲存的優先順序規則。</sys:String>

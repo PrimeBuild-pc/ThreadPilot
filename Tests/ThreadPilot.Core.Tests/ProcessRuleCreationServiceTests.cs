@@ -357,6 +357,8 @@ namespace ThreadPilot.Core.Tests
                 Assert.Equal(ProcessPriorityClass.High, rule.Priority);
                 Assert.Equal(ProcessMemoryPriority.BelowNormal, rule.MemoryPriority);
                 Assert.True(rule.ApplyAffinityOnStart);
+                Assert.True(rule.VerifyAffinityAfterStart);
+                Assert.Equal(90, rule.AffinityVerificationDelaySeconds);
                 Assert.True(rule.ApplyPriorityOnStart);
                 Assert.True(rule.ApplyMemoryPriorityOnStart);
                 Assert.Equal(result.Rule.CreatedAt, rule.CreatedAt);
@@ -548,6 +550,8 @@ namespace ThreadPilot.Core.Tests
                 MemoryPriority = ProcessMemoryPriority.Low,
                 IoPriority = ProcessIoPriority.Low,
                 Priority = ProcessPriorityClass.High,
+                VerifyAffinityAfterStart = false,
+                AffinityVerificationDelaySeconds = 125,
                 ApplyMemoryPriorityOnStart = true,
                 ApplyIoPriorityOnStart = true,
                 ApplyPriorityOnStart = true,
@@ -568,6 +572,8 @@ namespace ThreadPilot.Core.Tests
             Assert.True(rule.ApplyIoPriorityOnStart);
             Assert.True(rule.ApplyPriorityOnStart);
             Assert.True(rule.ApplyAffinityOnStart);
+            Assert.False(rule.VerifyAffinityAfterStart);
+            Assert.Equal(125, rule.AffinityVerificationDelaySeconds);
         }
 
         [Fact]
