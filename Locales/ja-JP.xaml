@@ -648,6 +648,7 @@
     <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} → {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">ゲームの実行中、ゲームと選択したバックグラウンド アプリが別々のコアで動くように既定の CPU Sets を設定し、ゲームの電力スロットリングをしないよう Windows に要求します。各スレッドのスケジューリングは引き続き Windows が行います。ゲームが割り当てられたコアをすべて使い切る場合、負荷が下がるまで Game Boost は全コアの使用を許可します。ゲームを終了するとすべて元に戻ります。</sys:String>
+    <sys:String x:Key="GameBoost_Summary">プレイ中は、ゲームとバックグラウンドアプリを別々のコアで実行します。</sys:String>
     <sys:String x:Key="GameBoost_Mode">モード</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">自動</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">分離</sys:String>

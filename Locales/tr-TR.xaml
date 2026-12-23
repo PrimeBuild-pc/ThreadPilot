@@ -648,6 +648,7 @@
     <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} → {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">Bir oyun çalışırken, oyunun ve seçilen arka plan uygulamalarının varsayılan CPU Sets değerlerini ayrı çekirdeklerde çalışacak şekilde ayarlar ve Windows'tan oyunun gücünü kısıtlamamasını ister. Her iş parçacığını yine Windows zamanlar: oyun tüm çekirdeklerini meşgul tutarsa Game Boost, yük düşene kadar tüm çekirdekleri kullanmasına izin verir. Oyun kapandığında her şey geri yüklenir.</sys:String>
+    <sys:String x:Key="GameBoost_Summary">Siz oynarken oyunu ve arka plan uygulamalarını ayrı çekirdeklerde tutar.</sys:String>
     <sys:String x:Key="GameBoost_Mode">Mod</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">Otomatik</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">Yalıtım</sys:String>

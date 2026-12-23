@@ -648,6 +648,7 @@
     <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} ← {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">בזמן שמשחק פועל, מגדיר CPU Sets ברירת מחדל למשחק וליישומי רקע נבחרים כך שירוצו על ליבות נפרדות, ומבקש מ-Windows לא לווסת את צריכת החשמל של המשחק. Windows עדיין מתזמן כל הליך: אם המשחק מעסיק את כל ליבותיו, Game Boost מאפשר לו להשתמש בכל הליבות עד שהעומס יורד. הכול משוחזר כשהמשחק נסגר.</sys:String>
+    <sys:String x:Key="GameBoost_Summary">שומר את המשחק ואת יישומי הרקע בליבות נפרדות בזמן המשחק.</sys:String>
     <sys:String x:Key="GameBoost_Mode">מצב</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">אוטומטי</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">בידוד</sys:String>

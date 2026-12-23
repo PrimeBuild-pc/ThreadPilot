@@ -652,6 +652,7 @@
     <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} → {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">While a game runs, sets the default CPU Sets of the game and of selected background apps so they run on separate cores, and asks Windows not to power-throttle the game. Windows still schedules every thread: if the game keeps all its cores busy, Game Boost lets it use every core until the load drops. Everything is restored when the game closes.</sys:String>
+    <sys:String x:Key="GameBoost_Summary">Keeps the game and background apps on separate cores while you play.</sys:String>
     <sys:String x:Key="GameBoost_Mode">Mode</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">Automatic</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">Isolation</sys:String>

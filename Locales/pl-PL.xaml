@@ -648,6 +648,7 @@
     <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} → {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">Gdy działa gra, ustawia domyślne CPU Sets gry i wybranych aplikacji w tle, aby działały na osobnych rdzeniach, i prosi Windows, by nie ograniczał zasilania gry. Windows nadal planuje każdy wątek: jeśli gra stale zajmuje wszystkie swoje rdzenie, Game Boost pozwala jej używać wszystkich rdzeni, aż obciążenie spadnie. Po zamknięciu gry wszystko zostaje przywrócone.</sys:String>
+    <sys:String x:Key="GameBoost_Summary">Podczas gry utrzymuje grę i aplikacje w tle na osobnych rdzeniach.</sys:String>
     <sys:String x:Key="GameBoost_Mode">Tryb</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">Automatyczny</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">Izolacja</sys:String>

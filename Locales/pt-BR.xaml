@@ -648,6 +648,7 @@
     <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} → {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">Enquanto um jogo está em execução, define os CPU Sets padrão do jogo e dos aplicativos em segundo plano selecionados para que rodem em núcleos separados, e pede ao Windows que não limite a energia do jogo. O Windows ainda agenda cada thread: se o jogo mantiver todos os seus núcleos ocupados, o Game Boost permite que ele use todos os núcleos até a carga cair. Tudo é restaurado quando o jogo fecha.</sys:String>
+    <sys:String x:Key="GameBoost_Summary">Mantém o jogo e os apps em segundo plano em núcleos separados enquanto você joga.</sys:String>
     <sys:String x:Key="GameBoost_Mode">Modo</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">Automático</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">Isolamento</sys:String>

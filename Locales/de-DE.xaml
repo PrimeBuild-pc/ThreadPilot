@@ -652,6 +652,7 @@
     <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} → {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">Während ein Spiel läuft, setzt Game Boost die Standard-CPU-Sets des Spiels und ausgewählter Hintergrund-Apps, damit sie auf getrennten Kernen laufen, und bittet Windows, das Spiel nicht energiesparend zu drosseln. Windows plant weiterhin jeden Thread: Hält das Spiel alle seine Kerne ausgelastet, darf es alle Kerne nutzen, bis die Last sinkt. Beim Beenden des Spiels wird alles wiederhergestellt.</sys:String>
+    <sys:String x:Key="GameBoost_Summary">Hält das Spiel und Hintergrund-Apps beim Spielen auf getrennten Kernen.</sys:String>
     <sys:String x:Key="GameBoost_Mode">Modus</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">Automatisch</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">Isolation</sys:String>

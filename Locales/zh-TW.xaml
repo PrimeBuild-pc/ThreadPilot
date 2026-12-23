@@ -648,6 +648,7 @@
     <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} → {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">遊戲執行時，為遊戲與所選背景應用程式設定預設 CPU Sets，讓它們在不同核心上執行，並要求 Windows 不要對遊戲進行電源節流。Windows 仍會排程每個執行緒：若遊戲讓其核心全部忙碌，Game Boost 會允許它使用所有核心，直到負載下降。遊戲關閉時一切都會還原。</sys:String>
+    <sys:String x:Key="GameBoost_Summary">遊戲時讓遊戲與背景應用程式在不同的核心上執行。</sys:String>
     <sys:String x:Key="GameBoost_Mode">模式</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">自動</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">隔離</sys:String>

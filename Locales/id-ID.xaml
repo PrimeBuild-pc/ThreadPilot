@@ -648,6 +648,7 @@
     <sys:String x:Key="SystemTweaks_ChangeFormat">• {0}: {1} → {2}</sys:String>
     <sys:String x:Key="GameBoost_Title">Game Boost</sys:String>
     <sys:String x:Key="GameBoost_Description">Selama game berjalan, menetapkan CPU Sets bawaan game dan aplikasi latar belakang terpilih agar berjalan di inti terpisah, serta meminta Windows tidak membatasi daya game. Windows tetap menjadwalkan setiap thread: jika game membuat semua intinya sibuk, Game Boost mengizinkannya memakai semua inti sampai beban turun. Semuanya dipulihkan saat game ditutup.</sys:String>
+    <sys:String x:Key="GameBoost_Summary">Menjaga game dan aplikasi latar belakang di inti terpisah saat Anda bermain.</sys:String>
     <sys:String x:Key="GameBoost_Mode">Mode</sys:String>
     <sys:String x:Key="GameBoost_Mode_Automatic">Otomatis</sys:String>
     <sys:String x:Key="GameBoost_Mode_Isolation">Isolasi</sys:String>
