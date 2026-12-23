@@ -823,7 +823,7 @@
     <sys:String x:Key="ProcessView_UndoPriority">直前の変更を元に戻す</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">件のプロセスを表示中</sys:String>
     <sys:String x:Key="Rules_PendingChanges">未保存の変更</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">以前の優先度を復元しました。</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">以前の設定を復元しました。</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">効率モード (EcoQoS)</sys:String>

@@ -823,7 +823,7 @@
     <sys:String x:Key="ProcessView_UndoPriority">واگرد آخرین تغییر</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">پردازش نمایش‌داده‌شده</sys:String>
     <sys:String x:Key="Rules_PendingChanges">تغییرات ذخیره‌نشده</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">اولویت قبلی بازیابی شد.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">تنظیمات قبلی بازیابی شد.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">حالت کارایی (EcoQoS)</sys:String>

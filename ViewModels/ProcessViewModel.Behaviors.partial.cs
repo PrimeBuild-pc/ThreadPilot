@@ -778,6 +778,9 @@ namespace ThreadPilot.ViewModels
                         currentProcesses,
                         selectedProcessId);
 
+                    // A refresh brings in every process, so no batch is left to load.
+                    this.HasMoreBatches = false;
+
                     this.FilterProcesses();
 
                     if (deltaResult.SelectedProcess != null)
@@ -1014,6 +1017,12 @@ namespace ThreadPilot.ViewModels
                     this.SetStatus(Helpers.UiText.Text("Msg_Process_SettingAffinityFor", "Setting affinity for {0}...", selectedProcess.Name));
                 });
 
+                // Read before applying, so Undo can put the old cores back.
+                var cpuSetsBefore = await this.processService.GetCpuAssignmentLogicalProcessorIndexesAsync(selectedProcess, CpuAssignmentMode.CpuSets);
+                var undo = selectedProcess.ProcessorAffinity == 0
+                    ? null
+                    : ProcessUndoSnapshot.Capture(selectedProcess, affinity: selectedProcess.ProcessorAffinity, cpuSets: cpuSetsBefore);
+
                 var result = await this.processAffinityApplyCoordinator.ApplyCoreSelectionAsync(
                     selectedProcess,
                     pendingSelection,
@@ -1029,6 +1038,12 @@ namespace ThreadPilot.ViewModels
 
                     selectedProcess.ForceNotifyProcessorAffinityChanged();
                     this.OnPropertyChanged(nameof(this.SelectedProcess));
+
+                    // A verification mismatch still changed something.
+                    if (result.Success || result.FailureReason == AffinityApplyFailureReason.VerificationMismatch)
+                    {
+                        this.RememberPriority(undo);
+                    }
 
                     if (result.Success)
                     {

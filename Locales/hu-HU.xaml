@@ -823,7 +823,7 @@
     <sys:String x:Key="ProcessView_UndoPriority">Utolsó módosítás visszavonása</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">folyamat megjelenítve</sys:String>
     <sys:String x:Key="Rules_PendingChanges">Nem mentett módosítások</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">Az előző prioritás visszaállítva.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">Az előző beállítások visszaállítva.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Hatékonysági mód (EcoQoS)</sys:String>

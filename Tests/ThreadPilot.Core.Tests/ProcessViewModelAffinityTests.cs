@@ -176,7 +176,8 @@ namespace ThreadPilot.Core.Tests
             ICoreMaskService? masks = null,
             IProcessRuleCreationService? rules = null,
             IProcessAffinityApplyCoordinator? coordinator = null,
-            IApplicationSettingsService? settings = null)
+            IApplicationSettingsService? settings = null,
+            int processId = 1234)
         {
             var viewModel = CreateViewModel(
                 processService.Object,
@@ -191,12 +192,38 @@ namespace ThreadPilot.Core.Tests
                 viewModel.CpuTopology.LogicalCores);
             viewModel.SelectedProcess = new ProcessModel
             {
-                ProcessId = 1234,
+                ProcessId = processId,
                 Name = "Game",
                 ProcessorAffinity = 3,
                 Priority = System.Diagnostics.ProcessPriorityClass.Normal,
             };
             return viewModel;
+        }
+
+        [Fact]
+        public async Task Undo_AfterAnAffinityApply_RestoresTheCoresFromBefore()
+        {
+            var processService = CreateRunningProcessService([]);
+            processService
+                .Setup(service => service.GetProcessByIdAsync(It.IsAny<int>()))
+                .ReturnsAsync((int id) => new ProcessModel { ProcessId = id, Name = "Game", ProcessorAffinity = 1 });
+            var coordinator = new Mock<IProcessAffinityApplyCoordinator>(MockBehavior.Loose);
+            coordinator
+                .Setup(c => c.ApplyCoreSelectionAsync(It.IsAny<ProcessModel>(), It.IsAny<IReadOnlyList<bool>>(), It.IsAny<string>(), It.IsAny<CpuAssignmentMode>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(AffinityApplyResult.SucceededWithCpuSets("Applied"));
+
+            // Undo only remembers a process that really runs, so use this one.
+            using var viewModel = SelectGame(processService, coordinator: coordinator.Object, processId: Environment.ProcessId);
+            viewModel.SelectedCoreMask = CoreMask.FromProcessorAffinity(1, 2, "First Core");
+            Assert.False(viewModel.UndoPriorityCommand.CanExecute(null));
+
+            await viewModel.ApplyPendingChangesCommand.ExecuteAsync(null);
+            Assert.True(viewModel.UndoPriorityCommand.CanExecute(null));
+            await viewModel.UndoPriorityCommand.ExecuteAsync(null);
+
+            processService.Verify(service => service.ClearProcessCpuSetAsync(It.IsAny<ProcessModel>()), Times.Once);
+            processService.Verify(service => service.SetProcessorAffinity(It.IsAny<ProcessModel>(), 3), Times.Once);
+            Assert.False(viewModel.UndoPriorityCommand.CanExecute(null));
         }
 
         [Theory]

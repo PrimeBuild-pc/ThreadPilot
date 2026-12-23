@@ -827,7 +827,7 @@
     <sys:String x:Key="ProcessView_UndoPriority">Annulla ultima modifica</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">processi visibili</sys:String>
     <sys:String x:Key="Rules_PendingChanges">Modifiche non salvate</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">Priorità precedente ripristinata.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">Impostazioni precedenti ripristinate.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Modalità efficienza (EcoQoS)</sys:String>

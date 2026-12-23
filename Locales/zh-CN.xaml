@@ -827,7 +827,7 @@
     <sys:String x:Key="ProcessView_UndoPriority">撤销上次更改</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">个进程已显示</sys:String>
     <sys:String x:Key="Rules_PendingChanges">未保存的更改</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">已恢复之前的优先级。</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">已恢复之前的设置。</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">效率模式 (EcoQoS)</sys:String>

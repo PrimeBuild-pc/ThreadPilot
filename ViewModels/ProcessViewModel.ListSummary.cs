@@ -44,9 +44,12 @@ namespace ThreadPilot.ViewModels
         {
             var matcher = this.persistentRuleMatcher;
             var rules = this.summaryRules;
-            var withRules = matcher == null || rules.Count == 0
+            // While only the first batches are loaded, a count would look like the total but not be it.
+            object withRules = matcher == null || rules.Count == 0
                 ? 0
-                : this.Processes.Count(process => rules.Any(rule => matcher.IsMatch(rule, process)));
+                : this.HasMoreBatches
+                    ? "…"
+                    : this.Processes.Count(process => rules.Any(rule => matcher.IsMatch(rule, process)));
             var gameBoost = this.settingsService?.Settings.GameBoostEnabled == true
                 ? this.UiText("ProcessView_SummaryGameBoostOn", "Game Boost on")
                 : this.UiText("ProcessView_SummaryGameBoostOff", "Game Boost off");

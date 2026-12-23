@@ -124,7 +124,7 @@ namespace ThreadPilot.ViewModels
 
             try
             {
-                var error = await undo.RestoreAsync(this.processService, this.memoryPriorityService);
+                var error = await undo.RestoreAsync(this.processService, this.memoryPriorityService, this.processAffinityApplyCoordinator);
                 if (error != null)
                 {
                     if (error == ProcessOperationUserMessages.ProcessExited)
@@ -137,7 +137,12 @@ namespace ThreadPilot.ViewModels
                 }
 
                 this.RememberPriority(null);
-                this.SetStatus(this.UiText("ProcessView_PriorityRestored", Helpers.UiText.Text("Msg_Process_PreviousPriorityRestored", "Previous priority restored.")), false);
+                if (undo.Affinity.HasValue && this.SelectedProcess is { } selected && selected.ProcessId == undo.ProcessId)
+                {
+                    await this.HandleSelectedProcessChangedAsync(selected);
+                }
+
+                this.SetStatus(this.UiText("ProcessView_PriorityRestored", Helpers.UiText.Text("Msg_Process_PreviousPriorityRestored", "Previous settings restored.")), false);
                 await this.LogUserActionAsync("ProcessPriorityRestored", $"Previous priority restored for {undo.Name}", $"PID: {undo.ProcessId}");
                 if (this.SelectedProcess?.ProcessId == undo.ProcessId)
                 {

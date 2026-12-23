@@ -823,7 +823,7 @@
     <sys:String x:Key="ProcessView_UndoPriority">التراجع عن آخر تغيير</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">عمليات معروضة</sys:String>
     <sys:String x:Key="Rules_PendingChanges">تغييرات غير محفوظة</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">استُعيدت الأولوية السابقة.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">استُعيدت الإعدادات السابقة.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">وضع الكفاءة (EcoQoS)</sys:String>

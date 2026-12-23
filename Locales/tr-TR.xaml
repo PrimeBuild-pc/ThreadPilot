@@ -823,7 +823,7 @@
     <sys:String x:Key="ProcessView_UndoPriority">Son değişikliği geri al</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">işlem gösteriliyor</sys:String>
     <sys:String x:Key="Rules_PendingChanges">Kaydedilmemiş değişiklikler</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">Önceki öncelik geri yüklendi.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">Önceki ayarlar geri yüklendi.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Verimlilik modu (EcoQoS)</sys:String>

@@ -823,7 +823,7 @@
     <sys:String x:Key="ProcessView_UndoPriority">Urungkan perubahan terakhir</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">proses ditampilkan</sys:String>
     <sys:String x:Key="Rules_PendingChanges">Perubahan belum disimpan</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">Prioritas sebelumnya dipulihkan.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">Pengaturan sebelumnya dipulihkan.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Mode efisiensi (EcoQoS)</sys:String>

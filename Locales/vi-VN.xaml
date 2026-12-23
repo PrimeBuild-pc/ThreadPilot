@@ -823,7 +823,7 @@
     <sys:String x:Key="ProcessView_UndoPriority">Hoàn tác thay đổi cuối</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">tiến trình đang hiển thị</sys:String>
     <sys:String x:Key="Rules_PendingChanges">Thay đổi chưa lưu</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">Đã khôi phục độ ưu tiên trước đó.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">Đã khôi phục cài đặt trước đó.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Chế độ hiệu quả (EcoQoS)</sys:String>

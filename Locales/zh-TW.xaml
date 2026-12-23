@@ -823,7 +823,7 @@
     <sys:String x:Key="ProcessView_UndoPriority">復原上次變更</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">個處理程序顯示中</sys:String>
     <sys:String x:Key="Rules_PendingChanges">未儲存的變更</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">已還原先前的優先順序。</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">已還原先前的設定。</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">效率模式 (EcoQoS)</sys:String>

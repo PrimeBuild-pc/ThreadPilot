@@ -823,7 +823,7 @@
     <sys:String x:Key="ProcessView_UndoPriority">마지막 변경 취소</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">개 프로세스 표시 중</sys:String>
     <sys:String x:Key="Rules_PendingChanges">저장하지 않은 변경 내용</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">이전 우선 순위를 복원했습니다.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">이전 설정을 복원했습니다.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">효율성 모드(EcoQoS)</sys:String>
