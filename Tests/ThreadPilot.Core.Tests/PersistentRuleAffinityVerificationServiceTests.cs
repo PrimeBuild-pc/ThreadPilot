@@ -2,6 +2,7 @@ namespace ThreadPilot.Core.Tests
 {
     using System.Diagnostics;
     using System.Text.Json;
+    using Microsoft.Extensions.Logging.Abstractions;
     using Moq;
     using ThreadPilot.Models;
     using ThreadPilot.Services;
@@ -66,7 +67,7 @@ namespace ThreadPilot.Core.Tests
             Assert.False(pending.IsCompleted);
             if (exit)
             {
-                verifier.MarkProcessExited(game.ProcessId);
+                verifier.CancelPending(game.ProcessId);
             }
             else
             {
@@ -112,6 +113,23 @@ namespace ThreadPilot.Core.Tests
 
             this.affinity.Verify(service => service.ApplyAsync(game, 0xFFFC, CpuAssignmentMode.AffinityMask), Times.Once);
             this.audit.Verify(service => service.LogSuccessAsync("Rules", It.Is<string>(text => text.Contains("0xFFFF -> 0xFFFC")), null), Times.Once);
+        }
+
+        [Fact]
+        public async Task ManualChange_CancelsThePendingCheck()
+        {
+            var verifier = this.CreateVerifier();
+            var coordinator = new ProcessAffinityApplyCoordinator(
+                Mock.Of<IAffinityApplyService>(), null, new CpuSelectionMigrationService(),
+                NullLogger<ProcessAffinityApplyCoordinator>.Instance, verifier);
+            var game = new ProcessModel { ProcessId = 42, Name = "game", StartTimeUtc = DateTime.UtcNow };
+            var pending = verifier.ScheduleAsync(this.rule, game, null, default);
+
+            await coordinator.ApplyCoreSelectionAsync(game, [true, true], "manual", CpuAssignmentMode.AffinityMask);
+
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => pending.WaitAsync(TimeSpan.FromSeconds(3)));
+            this.processes.VerifyNoOtherCalls();
+            this.affinity.VerifyNoOtherCalls();
         }
 
         private PersistentRuleAffinityVerificationService CreateVerifier()

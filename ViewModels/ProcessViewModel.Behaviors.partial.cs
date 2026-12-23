@@ -1643,6 +1643,7 @@ namespace ThreadPilot.ViewModels
 
             try
             {
+                this.processAffinityApplyCoordinator.CancelPendingRuleCheck(process.ProcessId);
                 var success = await this.processService.ClearProcessCpuSetAsync(process);
                 if (!success)
                 {
@@ -2036,6 +2037,7 @@ namespace ThreadPilot.ViewModels
                 {
                     this.SetStatus(Helpers.UiText.Text("Msg_Process_LoadingProfile", "Loading profile {0}...", this.ProfileName));
                 });
+                this.processAffinityApplyCoordinator.CancelPendingRuleCheck(this.SelectedProcess.ProcessId);
                 var success = await this.processService.LoadProcessProfile(this.ProfileName, this.SelectedProcess);
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {

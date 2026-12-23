@@ -1532,6 +1532,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot не смог запретить системе переходить в спящий режим для этого процесса.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Постоянное правило применено.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot не смог применить сохранённое правило приоритета памяти.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot не удалось восстановить сохранённое соответствие процессоров после запуска: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot запросил сохранённый приоритет, но процесс сообщил другой.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot запросил сохранённый приоритет, но не смог проверить приоритет процесса.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot не смог применить сохранённое правило приоритета.</sys:String>

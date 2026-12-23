@@ -1532,6 +1532,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot 无法为此进程阻止系统睡眠。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">已应用持久规则。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot 无法应用已保存的内存优先级规则。</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot 无法在启动后恢复已保存的 CPU 相关性：{0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot 请求了已保存的优先级，但进程报告的优先级不同。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot 请求了已保存的优先级，但无法验证进程优先级。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot 无法应用已保存的优先级规则。</sys:String>

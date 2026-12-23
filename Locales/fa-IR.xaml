@@ -1522,6 +1522,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot نتوانست برای این فرایند از به خواب رفتن سیستم جلوگیری کند.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">قانون ماندگار اعمال شد.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot نتوانست قانون ذخیره‌شده اولویت حافظه را اعمال کند.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot نتوانست وابستگی ذخیره‌شدهٔ پردازنده را پس از شروع برنامه بازیابی کند: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot اولویت ذخیره‌شده را درخواست کرد، اما فرایند اولویت دیگری گزارش داد.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot اولویت ذخیره‌شده را درخواست کرد، اما نتوانست اولویت فرایند را تأیید کند.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot نتوانست قانون ذخیره‌شده اولویت را اعمال کند.</sys:String>

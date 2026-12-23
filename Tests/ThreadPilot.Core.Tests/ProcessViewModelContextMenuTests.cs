@@ -665,6 +665,7 @@ namespace ThreadPilot.Core.Tests
         {
             var ruleStore = new CapturingRuleStore();
             var coordinator = new Mock<IProcessAffinityApplyCoordinator>(MockBehavior.Strict);
+            coordinator.Setup(service => service.CancelPendingRuleCheck(It.IsAny<int>()));
             coordinator
                 .Setup(service => service.ApplyCoreSelectionAsync(
                     It.IsAny<ProcessModel>(),
@@ -794,6 +795,7 @@ namespace ThreadPilot.Core.Tests
         private static Mock<IProcessAffinityApplyCoordinator> CreateAffinityCoordinator()
         {
             var coordinator = new Mock<IProcessAffinityApplyCoordinator>(MockBehavior.Strict);
+            coordinator.Setup(service => service.CancelPendingRuleCheck(It.IsAny<int>()));
             coordinator
                 .Setup(service => service.ApplyCoreSelectionAsync(
                     It.IsAny<ProcessModel>(),

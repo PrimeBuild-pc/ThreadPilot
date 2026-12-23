@@ -1522,6 +1522,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot tidak dapat mencegah sistem tidur untuk proses ini.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Aturan permanen diterapkan.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot tidak dapat menerapkan aturan prioritas memori tersimpan.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot tidak dapat memulihkan afinitas CPU tersimpan setelah proses dimulai: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot meminta prioritas tersimpan, tetapi proses melaporkan prioritas yang berbeda.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot meminta prioritas tersimpan, tetapi tidak dapat memverifikasi prioritas proses.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot tidak dapat menerapkan aturan prioritas tersimpan.</sys:String>

@@ -1522,6 +1522,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot 無法為此處理程序防止系統睡眠。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">已套用持續性規則。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot 無法套用已儲存的記憶體優先順序規則。</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot 無法在啟動後還原已儲存的 CPU 相似性：{0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot 要求了已儲存的優先順序，但處理程序回報的優先順序不同。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot 要求了已儲存的優先順序，但無法驗證處理程序的優先順序。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot 無法套用已儲存的優先順序規則。</sys:String>

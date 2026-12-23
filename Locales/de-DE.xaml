@@ -1532,6 +1532,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot konnte den Energiesparzustand des Systems für diesen Prozess nicht verhindern.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Dauerhafte Regel angewendet.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot konnte die gespeicherte Speicherprioritätsregel nicht anwenden.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot konnte die gespeicherte CPU-Affinität nach dem Start nicht wiederherstellen: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot hat die gespeicherte Priorität angefordert, aber der Prozess meldete eine andere Priorität.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot hat die gespeicherte Priorität angefordert, konnte die Prozesspriorität aber nicht überprüfen.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot konnte die gespeicherte Prioritätsregel nicht anwenden.</sys:String>

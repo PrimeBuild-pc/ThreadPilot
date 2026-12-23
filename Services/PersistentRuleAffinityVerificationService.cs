@@ -41,7 +41,8 @@ namespace ThreadPilot.Services
             return mask == 0 ? null : mask;
         }
 
-        internal void MarkProcessExited(int processId)
+        // The process exited, or the user changed its cores: the saved mask must not be put back.
+        internal void CancelPending(int processId)
         {
             lock (this.pending)
             {
@@ -52,7 +53,8 @@ namespace ThreadPilot.Services
             }
         }
 
-        internal async Task ScheduleAsync(
+        /// <summary>Returns why the saved mask could not be restored, or null.</summary>
+        internal async Task<string?> ScheduleAsync(
             PersistentProcessRule rule,
             ProcessModel process,
             Func<ProcessModel, PersistentRuleApplyOptions>? getOptions,
@@ -60,20 +62,20 @@ namespace ThreadPilot.Services
         {
             if (TargetMask(rule) is not long target || monitorLifetime.IsCancellationRequested)
             {
-                return;
+                return null;
             }
 
             int id = process.ProcessId;
             var started = process.StartTimeUtc ?? ProcessService.TryGetProcessStartTimeUtc(id);
             if (started == null)
             {
-                return;
+                return null;
             }
 
             var remaining = started.Value.AddSeconds(rule.AffinityVerificationDelaySeconds) - DateTime.UtcNow;
             if (remaining <= TimeSpan.Zero || remaining > TimeSpan.FromSeconds(rule.AffinityVerificationDelaySeconds))
             {
-                return; // A snapshot of an older process has already received the initial rule application.
+                return null; // A snapshot of an older process has already received the initial rule application.
             }
 
             using var check = CancellationTokenSource.CreateLinkedTokenSource(monitorLifetime);
@@ -81,7 +83,7 @@ namespace ThreadPilot.Services
             {
                 if (!this.pending.TryAdd(id, check))
                 {
-                    return;
+                    return null;
                 }
             }
 
@@ -93,7 +95,7 @@ namespace ThreadPilot.Services
                 if (live == null || live.StartTimeUtc != started || live.ProcessorAffinity == 0
                     || live.Classification is ProcessClassification.ProtectedOrAccessDenied or ProcessClassification.Terminated)
                 {
-                    return;
+                    return null;
                 }
 
                 var current = PersistentRuleResolution.MatchInApplyOrder(await ruleStore.LoadAsync().ConfigureAwait(false), live, matcher)
@@ -104,7 +106,7 @@ namespace ThreadPilot.Services
                     || GameBoostProcessLists.IsApoGame(settings.Settings, live.Name, live.ExecutablePath)
                     || getOptions?.Invoke(live).HasFlag(PersistentRuleApplyOptions.PreserveAffinity) == true)
                 {
-                    return;
+                    return null;
                 }
 
                 check.Token.ThrowIfCancellationRequested();
@@ -113,13 +115,13 @@ namespace ThreadPilot.Services
                 if (before == target)
                 {
                     await audit.LogInfoAsync("Rules", $"{label} affinity verified: 0x{target:X}.").ConfigureAwait(false);
-                    return;
+                    return null;
                 }
 
                 using var original = Process.GetProcessById(id);
                 if (original.StartTime.ToUniversalTime() != started || security.IsProtected(original))
                 {
-                    return;
+                    return null;
                 }
 
                 check.Token.ThrowIfCancellationRequested();
@@ -127,11 +129,11 @@ namespace ThreadPilot.Services
                 if (result.Success && result.VerifiedMask == target)
                 {
                     await audit.LogSuccessAsync("Rules", $"{label} affinity restored: 0x{before:X} -> 0x{target:X}.").ConfigureAwait(false);
+                    return null;
                 }
-                else
-                {
-                    await audit.LogWarningAsync("Rules", $"{label} affinity restore failed: 0x{before:X} -> 0x{target:X}.", result.Message).ConfigureAwait(false);
-                }
+
+                await audit.LogWarningAsync("Rules", $"{label} affinity restore failed: 0x{before:X} -> 0x{target:X}.", result.Message).ConfigureAwait(false);
+                return result.Message;
             }
             finally
             {

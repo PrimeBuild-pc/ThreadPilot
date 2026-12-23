@@ -1532,6 +1532,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot n'a pas pu empêcher la mise en veille du système pour ce processus.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Règle persistante appliquée.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot n'a pas pu appliquer la règle enregistrée de priorité mémoire.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot n’a pas pu rétablir l’affinité processeur enregistrée après le démarrage : {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot a demandé la priorité enregistrée, mais le processus en a signalé une autre.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot a demandé la priorité enregistrée, mais n'a pas pu vérifier la priorité du processus.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot n'a pas pu appliquer la règle de priorité enregistrée.</sys:String>

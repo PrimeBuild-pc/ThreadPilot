@@ -1522,6 +1522,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">تعذر على ThreadPilot منع سكون النظام لهذه العملية.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">تم تطبيق القاعدة الدائمة.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">تعذر على ThreadPilot تطبيق قاعدة أولوية الذاكرة المحفوظة.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">تعذّر على ThreadPilot استعادة تقارب المعالج المحفوظ بعد بدء التشغيل: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">طلب ThreadPilot الأولوية المحفوظة، لكن العملية أبلغت عن أولوية مختلفة.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">طلب ThreadPilot الأولوية المحفوظة، لكنه لم يتمكن من التحقق من أولوية العملية.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">تعذر على ThreadPilot تطبيق قاعدة الأولوية المحفوظة.</sys:String>

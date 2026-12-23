@@ -178,7 +178,7 @@ It uses standard Windows APIs (CPU Sets, priority, EcoQoS) and injects nothing. 
 <details>
 <summary><strong>What if a game resets its CPU affinity while loading?</strong></summary>
 
-After a saved **Affinity Mask** rule applies at startup, ThreadPilot checks the mask once, by default 90 seconds after the process started. If it changed, ThreadPilot tries to restore it once. This can also undo a manual change made during startup. In **Rules → Process rules**, turn off **Recheck CPU affinity once after launch** for that rule or choose a delay of 1–3600 seconds.
+After a saved **Affinity Mask** rule applies at startup, ThreadPilot checks the mask once, by default 90 seconds after the process started. If it changed, ThreadPilot tries to restore it once. A change made with another tool during startup is undone too; changing the cores from ThreadPilot (Processes page or `tp`) cancels the check. If the restore fails, the rule's Status shows **Failed** with the reason. In **Rules → Process rules**, turn off **Recheck CPU affinity once after launch** for that rule or choose a delay of 1–3600 seconds.
 
 This is enabled by default for existing and new hard affinity rules that fit in a single process mask in processor group 0. It skips CPU Sets, Automatic and Ideal Processor. Stopping monitoring or exiting the process cancels the check.
 </details>

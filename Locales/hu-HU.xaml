@@ -1522,6 +1522,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">A ThreadPilot nem tudta megakadályozni a rendszer alvó állapotát ennél a folyamatnál.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Állandó szabály alkalmazva.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">A ThreadPilot nem tudta alkalmazni a mentett memóriaprioritás-szabályt.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">A ThreadPilot nem tudta visszaállítani a mentett CPU-affinitást az indítás után: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">A ThreadPilot a mentett prioritást kérte, de a folyamat eltérő prioritást jelentett.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">A ThreadPilot a mentett prioritást kérte, de nem tudta ellenőrizni a folyamat prioritását.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">A ThreadPilot nem tudta alkalmazni a mentett prioritásszabályt.</sys:String>

@@ -1522,6 +1522,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot bu işlem için sistemin uykuya geçmesini engelleyemedi.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Kalıcı kural uygulandı.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot kayıtlı bellek önceliği kuralını uygulayamadı.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot, başlangıçtan sonra kayıtlı CPU benzeşimini geri yükleyemedi: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot kayıtlı önceliği istedi ancak işlem farklı bir öncelik bildirdi.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot kayıtlı önceliği istedi ancak işlem önceliğini doğrulayamadı.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot kayıtlı öncelik kuralını uygulayamadı.</sys:String>

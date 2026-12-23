@@ -1091,6 +1091,7 @@
 
                 if (selectedProcess != null)
                 {
+                    this.serviceProvider.GetRequiredService<IProcessAffinityApplyCoordinator>().CancelPendingRuleCheck(selectedProcess.ProcessId);
                     var success = await processService.LoadProcessProfile(e.ProfileName, selectedProcess);
 
                     if (success)

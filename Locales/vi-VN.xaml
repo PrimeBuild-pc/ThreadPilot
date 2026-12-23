@@ -1522,6 +1522,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot không ngăn được hệ thống ngủ cho tiến trình này.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Đã áp dụng quy tắc cố định.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot không áp dụng được quy tắc ưu tiên bộ nhớ đã lưu.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot không thể khôi phục mức độ ưu tiên CPU (affinity) đã lưu sau khi khởi động: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot đã yêu cầu mức ưu tiên đã lưu, nhưng tiến trình báo mức khác.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot đã yêu cầu mức ưu tiên đã lưu, nhưng không xác minh được mức ưu tiên của tiến trình.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot không áp dụng được quy tắc ưu tiên đã lưu.</sys:String>

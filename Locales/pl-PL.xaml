@@ -1522,6 +1522,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot nie mógł zapobiec uśpieniu systemu dla tego procesu.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Zastosowano trwałą regułę.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot nie mógł zastosować zapisanej reguły priorytetu pamięci.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot nie mógł przywrócić zapisanej koligacji procesora po uruchomieniu: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot zażądał zapisanego priorytetu, ale proces zgłosił inny.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot zażądał zapisanego priorytetu, ale nie mógł zweryfikować priorytetu procesu.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot nie mógł zastosować zapisanej reguły priorytetu.</sys:String>

@@ -1522,6 +1522,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot לא הצליח למנוע את מצב השינה של המערכת עבור תהליך זה.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">הכלל הקבוע הוחל.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot לא הצליח להחיל את כלל עדיפות הזיכרון השמור.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot לא הצליח לשחזר את זיקת המעבד השמורה לאחר ההפעלה: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot ביקש את העדיפות השמורה, אך התהליך דיווח על עדיפות אחרת.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot ביקש את העדיפות השמורה, אך לא הצליח לאמת את עדיפות התהליך.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot לא הצליח להחיל את כלל העדיפות השמור.</sys:String>
