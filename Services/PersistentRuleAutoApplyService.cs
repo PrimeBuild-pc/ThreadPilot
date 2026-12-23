@@ -42,7 +42,11 @@ namespace ThreadPilot.Services
         PersistentRuleLastResult? GetLastResult(PersistentProcessRule rule);
     }
 
-    public sealed record PersistentRuleLastResult(PersistentRuleAutoApplyResult Result, DateTime Time, string RuleFingerprint);
+    public sealed record PersistentRuleLastResult(PersistentRuleAutoApplyResult Result, DateTime Time, string RuleFingerprint)
+    {
+        // The application itself, kept while Result changes: a later check must be about this one.
+        internal PersistentRuleAutoApplyResult? Application { get; init; }
+    }
 
     public sealed record PersistentRuleAutoApplyResult
     {
@@ -230,16 +234,15 @@ namespace ThreadPilot.Services
                 return;
             }
 
-            this.lastResults[rule.Id] = new PersistentRuleLastResult(result, this.nowProvider().LocalDateTime, Fingerprint(rule));
+            this.lastResults[rule.Id] = new PersistentRuleLastResult(result, this.nowProvider().LocalDateTime, Fingerprint(rule)) { Application = result };
             this.LastResultChanged?.Invoke(this, EventArgs.Empty);
         }
 
-        // A later priority check can contradict "applied": only the entry it is about, same process and same request.
+        // A later priority check can contradict "applied". Checks of an application that was since replaced are ignored.
         private void OnPriorityChecked(PersistentRuleAutoApplyResult applied, bool holds)
         {
             if (!this.lastResults.TryGetValue(applied.RuleId, out var last) ||
-                last.Result.ProcessId != applied.ProcessId ||
-                last.Result.RequestedPriority != applied.RequestedPriority)
+                !ReferenceEquals(last.Application, applied))
             {
                 return;
             }

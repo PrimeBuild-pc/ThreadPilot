@@ -741,7 +741,9 @@ namespace ThreadPilot.Core.Tests
             verifier.Raise(x => x.PriorityChecked += null, applied, true);
             Assert.True(service.GetLastResult(rule)!.Result.Success);
 
-            verifier.Raise(x => x.PriorityChecked += null, applied with { ProcessId = 7 }, false);
+            // Applied again: a check still running for the earlier application says nothing about this one.
+            await service.ApplyNowAsync([process], rule.Id, dryRun: false);
+            verifier.Raise(x => x.PriorityChecked += null, applied, false);
             Assert.True(service.GetLastResult(rule)!.Result.Success);
         }
 
