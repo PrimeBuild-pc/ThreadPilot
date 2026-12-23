@@ -130,17 +130,62 @@ namespace ThreadPilot.Core.Tests
             Assert.DoesNotContain(processService.Invocations, call => call.Method.Name.StartsWith("Set", StringComparison.Ordinal));
         }
 
+        [Theory]
+        [InlineData(CpuAssignmentMode.CpuSets)]
+        [InlineData(CpuAssignmentMode.IdealProcessor)]
+        public async Task RuleFlow_SaveAndApplyWithSavedCpuSelection_AppliesTheSavedMode(CpuAssignmentMode mode)
+        {
+            var processService = CreateRunningProcessService([]);
+            var mask = CoreMask.FromProcessorAffinity(1, 2, "First Core");
+            mask.CpuSelection = new CpuSelection { LogicalProcessors = [new ProcessorRef(0, 0, 0)] };
+            var masks = new Mock<ICoreMaskService>(MockBehavior.Loose);
+            masks.SetupGet(service => service.AvailableMasks)
+                .Returns(new System.Collections.ObjectModel.ObservableCollection<CoreMask> { mask });
+            ProcessRuleCreationPayload? saved = null;
+            var rules = new Mock<IProcessRuleCreationService>(MockBehavior.Strict);
+            rules.Setup(service => service.SaveRuleAsync(
+                    It.IsAny<ProcessModel>(),
+                    It.IsAny<ProcessRuleCreationPayload>(),
+                    It.IsAny<IReadOnlyList<bool>?>(),
+                    It.IsAny<CancellationToken>()))
+                .Callback((ProcessModel _, ProcessRuleCreationPayload payload, IReadOnlyList<bool>? _, CancellationToken _) => saved = payload)
+                .ReturnsAsync(new ProcessRuleCreationResult { Success = true });
+            var affinity = new Mock<IAffinityApplyService>(MockBehavior.Strict);
+            affinity.Setup(service => service.ApplyAsync(It.IsAny<ProcessModel>(), mask.CpuSelection, mode))
+                .ReturnsAsync(AffinityApplyResult.SucceededWithCpuSets("ok"));
+            var coordinator = new ProcessAffinityApplyCoordinator(
+                affinity.Object,
+                null,
+                new CpuSelectionMigrationService(),
+                NullLogger<ProcessAffinityApplyCoordinator>.Instance);
+            var settings = new Mock<IApplicationSettingsService>(MockBehavior.Loose);
+            settings.SetupGet(service => service.Settings)
+                .Returns(new ApplicationSettingsModel { DefaultCpuAssignmentMode = mode });
+            using var viewModel = SelectGame(processService, masks.Object, rules.Object, coordinator, settings.Object);
+
+            viewModel.IsRuleFlowOpen = true;
+            viewModel.SelectedRuleSource = Assert.Single(viewModel.RuleSources);
+            await viewModel.SaveAndApplyRuleFromSourceCommand.ExecuteAsync(null);
+
+            Assert.Equal(mode, saved?.CpuAssignmentMode);
+            affinity.Verify(service => service.ApplyAsync(It.IsAny<ProcessModel>(), mask.CpuSelection, mode), Times.Once);
+        }
+
         private static ProcessViewModel SelectGame(
             Mock<IProcessService> processService,
             ICoreMaskService? masks = null,
-            IProcessRuleCreationService? rules = null)
+            IProcessRuleCreationService? rules = null,
+            IProcessAffinityApplyCoordinator? coordinator = null,
+            IApplicationSettingsService? settings = null)
         {
             var viewModel = CreateViewModel(
                 processService.Object,
                 new Mock<IGameModeService>(MockBehavior.Loose).Object,
                 cpuTopologyProvider: null,
+                settingsService: settings,
                 coreMaskService: masks,
-                ruleCreationService: rules);
+                ruleCreationService: rules,
+                processAffinityApplyCoordinator: coordinator);
             viewModel.CpuTopology = CreateTwoCoreTopology();
             viewModel.CpuCores = new System.Collections.ObjectModel.ObservableCollection<CpuCoreModel>(
                 viewModel.CpuTopology.LogicalCores);
@@ -377,7 +422,8 @@ namespace ThreadPilot.Core.Tests
             IApplicationSettingsService? settingsService = null,
             IGameSessionService? gameSessionService = null,
             ICoreMaskService? coreMaskService = null,
-            IProcessRuleCreationService? ruleCreationService = null)
+            IProcessRuleCreationService? ruleCreationService = null,
+            IProcessAffinityApplyCoordinator? processAffinityApplyCoordinator = null)
         {
             var virtualizedProcessService = new Mock<IVirtualizedProcessService>(MockBehavior.Loose);
             virtualizedProcessService.SetupProperty(
@@ -406,7 +452,8 @@ namespace ThreadPilot.Core.Tests
                 cpuTopologyProvider: cpuTopologyProvider,
                 settingsService: settingsService,
                 gameSessionService: gameSessionService,
-                processRuleCreationService: ruleCreationService);
+                processRuleCreationService: ruleCreationService,
+                processAffinityApplyCoordinator: processAffinityApplyCoordinator);
         }
 
         private sealed class FakeCpuSetDiagnosticSource : ICpuSetDiagnosticSource

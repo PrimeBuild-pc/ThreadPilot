@@ -159,7 +159,7 @@ namespace ThreadPilot.ViewModels
                 if (saved.Success && applyNow)
                 {
                     var result = hasSelection
-                        ? await this.processAffinityApplyCoordinator.ApplyCoreMaskAsync(process, source.Mask)
+                        ? await this.processAffinityApplyCoordinator.ApplyCoreMaskAsync(process, source.Mask, mode)
                         : await this.processAffinityApplyCoordinator.ApplyCoreSelectionAsync(process, cores, "Process tab rule from preset or mask", mode);
                     var outcome = result.Success
                         ? this.UiText("ProcessView_RuleAppliedNow", "Applied to the running process.")
