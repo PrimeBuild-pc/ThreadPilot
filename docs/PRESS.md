@@ -21,7 +21,7 @@ ThreadPilot gives Windows 11 users precise control over how apps use the CPU. It
 | Latest version | see [Releases](https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest) |
 | Install | `winget install PrimeBuild.ThreadPilot` · `choco install threadpilot` · GitHub Releases |
 | Downloads | 11,000+ from GitHub Releases (Nov 2026), plus WinGet and Chocolatey |
-| Languages | 7 interface languages |
+| Languages | 20 interface languages |
 | Privacy | No telemetry ([PRIVACY.md](PRIVACY.md)) |
 
 ## What it does

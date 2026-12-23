@@ -244,8 +244,10 @@
                                                               FontSize="11"
                                                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                                               MinWidth="60"
-                                                              Content="{Binding Label}"
-                                                              AutomationProperties.Name="{Binding Label}"/>
+                                                              AutomationProperties.Name="{Binding Label}">
+                                                        <!-- Kept left-to-right so RTL languages do not mirror the parentheses. -->
+                                                        <TextBlock Text="{Binding Label}" FlowDirection="LeftToRight"/>
+                                                    </CheckBox>
                                                 </Border>
                                             </Grid>
                                         </DataTemplate>

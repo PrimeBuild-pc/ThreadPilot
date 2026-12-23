@@ -197,7 +197,7 @@
                                     <TextBlock Text="{Binding Name}"
                                                FontWeight="SemiBold"
                                                TextTrimming="CharacterEllipsis"/>
-                                    <TextBlock Text="{Binding FilePath}"
+                                    <TextBlock FlowDirection="LeftToRight" Text="{Binding FilePath}"
                                             Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                             FontSize="11"
                                             TextTrimming="CharacterEllipsis"/>

@@ -7,6 +7,7 @@ namespace ThreadPilot.ViewModels
     using CommunityToolkit.Mvvm.ComponentModel;
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Services;
+    using ThreadPilot.Helpers;
 
     public abstract partial class BaseViewModel : ObservableObject, IDisposable
     {
@@ -122,7 +123,7 @@ namespace ThreadPilot.ViewModels
             }
             catch (Exception ex)
             {
-                this.SetError("Unable to open the link.", ex);
+                this.SetError(UiText.Text("Msg_Base_UnableToOpenTheLink", "Unable to open the link."), ex);
             }
         }
 
@@ -159,7 +160,7 @@ namespace ThreadPilot.ViewModels
             {
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.SetError($"Operation failed: {ex.Message}", ex);
+                    this.SetError(UiText.Text("Msg_Base_OperationFailed", "Operation failed: {0}", ex.Message), ex);
                 });
             }
         }
@@ -203,7 +204,7 @@ namespace ThreadPilot.ViewModels
                 // Marshal UI updates to the UI thread to prevent cross-thread access exceptions
                 await System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
-                    this.SetError($"Operation failed: {ex.Message}", ex);
+                    this.SetError(UiText.Text("Msg_Base_OperationFailed", "Operation failed: {0}", ex.Message), ex);
                 });
                 return default;
             }

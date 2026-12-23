@@ -9,6 +9,7 @@ namespace ThreadPilot.ViewModels
     using CommunityToolkit.Mvvm.Input;
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Services;
+    using ThreadPilot.Helpers;
 
     public partial class SystemTweaksViewModel : BaseViewModel
     {
@@ -23,7 +24,7 @@ namespace ThreadPilot.ViewModels
         private bool isRefreshing;
 
         [ObservableProperty]
-        private string refreshStatusText = "Ready";
+        private string refreshStatusText = UiText.Text("Msg_LogViewer_Ready", "Ready");
 
         public SystemTweaksViewModel(
             ISystemTweaksService systemTweaksService,
@@ -144,7 +145,7 @@ namespace ThreadPilot.ViewModels
                     SystemTweak.PowerThrottling => await this.systemTweaksService.GetPowerThrottlingStatusAsync(),
                     SystemTweak.HighSchedulingCategory => await this.systemTweaksService.GetHighSchedulingCategoryStatusAsync(),
                     SystemTweak.MenuShowDelay => await this.systemTweaksService.GetMenuShowDelayStatusAsync(),
-                    _ => new TweakStatus { IsAvailable = false, ErrorMessage = "Unknown tweak type" },
+                    _ => new TweakStatus { IsAvailable = false, ErrorMessage = UiText.Text("Msg_SystemTweaks_UnknownTweakType", "Unknown tweak type") },
                 };
 
                 item.IsEnabled = status.IsEnabled;

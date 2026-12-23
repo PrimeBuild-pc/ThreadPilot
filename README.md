@@ -19,7 +19,7 @@
   <p>
     <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D4?style=plastic&amp;logo=windows&amp;logoColor=white">
     <img alt=".NET 8" src="https://img.shields.io/badge/.NET-8-512BD4?style=plastic&amp;logo=dotnet&amp;logoColor=white">
-    <a href="Locales/"><img alt="Seven interface languages" src="https://img.shields.io/badge/UI%20languages-7-5B5FC7?style=plastic&amp;logo=googletranslate&amp;logoColor=white"></a>
+    <a href="Locales/"><img alt="20 interface languages" src="https://img.shields.io/badge/UI%20languages-20-5B5FC7?style=plastic&amp;logo=googletranslate&amp;logoColor=white"></a>
     <a href="LICENSE"><img alt="AGPL v3 license" src="https://img.shields.io/badge/license-AGPLv3-2ea44f?style=plastic"></a>
   </p>
   <p><a href="#-install">Install</a> · <a href="#-features">Features</a> · <a href="#-how-it-compares">How it compares</a> · <a href="#-screenshots">Screenshots</a> · <a href="#-faq">FAQ</a> · <a href="#-build-from-source">Build</a> · <a href="#-support-the-project">Support</a></p>
@@ -44,7 +44,7 @@ ThreadPilot started as an open-source alternative to [Process Lasso](https://bit
 - Built for modern CPUs: CPU Sets from the real topology (Intel P/E-cores, AMD CCDs and L3 groups), processor groups and more than 64 CPUs.
 - Measure, don't guess: record two runs with Intel PresentMon and compare FPS, 1% low and P99 before you keep a change.
 - Every change is visible and reversible: Activity log, **Undo last change**, and Game Boost restores everything when the game closes.
-- Light: ~0.1% of one core and ~35 MB in the tray. No telemetry ([privacy](docs/PRIVACY.md)), 7 languages, updates through WinGet and Chocolatey.
+- Light: ~0.1% of one core and ~35 MB in the tray. No telemetry ([privacy](docs/PRIVACY.md)), 20 languages, updates through WinGet and Chocolatey.
 
 **Different by design**
 

@@ -1,4 +1,6 @@
 <Window x:Class="ThreadPilot.Views.MonitoringDisableDialog"
+        FlowDirection="{DynamicResource AppFlowDirection}"
+        Language="{DynamicResource AppXmlLanguage}"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="{DynamicResource MonitoringDisableDialog_Title}"
@@ -20,7 +22,7 @@
             <DropShadowEffect BlurRadius="12" ShadowDepth="0" Opacity="0.18"/>
         </Border.Effect>
         <StackPanel>
-            <TextBlock Text="{DynamicResource MonitoringDisableDialog_Title}"
+            <TextBlock Text="{DynamicResource MonitoringDisableDialog_Title}" TextWrapping="Wrap"
                        FontSize="22"
                        FontWeight="SemiBold"
                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"

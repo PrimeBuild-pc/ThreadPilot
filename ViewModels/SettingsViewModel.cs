@@ -18,6 +18,7 @@ namespace ThreadPilot.ViewModels
     using Microsoft.Win32;
     using ThreadPilot.Models;
     using ThreadPilot.Services;
+    using ThreadPilot.Helpers;
 
     public partial class SettingsViewModel : BaseViewModel
     {
@@ -283,7 +284,9 @@ namespace ThreadPilot.ViewModels
                     LocalizationService.GermanLanguage => ("Settings_LanguageGerman", "German"),
                     LocalizationService.SpanishLanguage => ("Settings_LanguageSpanish", "Spanish"),
                     LocalizationService.RussianLanguage => ("Settings_LanguageRussian", "Russian"),
-                    _ => ("Settings_LanguageEnglish", "English"),
+                    LocalizationService.DefaultLanguage => ("Settings_LanguageEnglish", "English"),
+                    // Every later language reuses the native name shown in the language list.
+                    _ => ("SettingsView_Language" + char.ToUpperInvariant(normalizedLanguage[0]) + normalizedLanguage[1] + normalizedLanguage[3] + char.ToLowerInvariant(normalizedLanguage[4]), normalizedLanguage),
                 };
                 var languageName = this.GetLocalizedString(languageNameKey, languageNameFallback);
                 this.StatusMessage = this.GetLocalizedString("Settings_StatusLanguageChangedFormat", "Language changed to {0}.", languageName);
@@ -434,7 +437,7 @@ namespace ThreadPilot.ViewModels
                         "Settings saved with warnings: {0}",
                         string.Join(" ", warnings));
                     await this.notificationService.ShowNotificationAsync(
-                        "Settings Saved with Warnings",
+                        UiText.Text("Msg_Settings_SettingsSavedWithWarnings", "Settings Saved with Warnings"),
                         string.Join(" ", warnings),
                         NotificationType.Warning);
                 }
@@ -442,8 +445,8 @@ namespace ThreadPilot.ViewModels
                 {
                     this.StatusMessage = this.GetLocalizedString("Settings_StatusSavedApplied", "Settings saved and applied successfully.");
                     await this.notificationService.ShowSuccessNotificationAsync(
-                        "Settings Saved",
-                        "Application settings have been saved successfully");
+                        UiText.Text("Msg_Settings_SettingsSaved", "Settings Saved"),
+                        UiText.Text("Msg_Settings_ApplicationSettingsHaveBeenSaved", "Application settings have been saved successfully"));
                 }
 
                 await this.LogUserActionAsync("SettingsChanged", "Settings saved and applied");
@@ -458,8 +461,8 @@ namespace ThreadPilot.ViewModels
                 this.Logger.LogError(ex, "Error saving settings");
 
                 await this.notificationService.ShowErrorNotificationAsync(
-                    "Settings Error",
-                    "Failed to save settings",
+                    UiText.Text("Msg_Settings_SettingsError", "Settings Error"),
+                    UiText.Text("Msg_Settings_FailedToSaveSettings", "Failed to save settings"),
                     ex);
                 await this.LogUserActionAsync("SettingsChangeFailed", $"Failed to save settings: {ex.Message}");
             }
@@ -528,8 +531,8 @@ namespace ThreadPilot.ViewModels
                 this.StatusMessage = this.GetLocalizedString("Settings_StatusExportedFormat", "Configuration exported to: {0}", saveDialog.FileName);
 
                 await this.notificationService.ShowSuccessNotificationAsync(
-                    "Configuration Exported",
-                    $"Settings and rules exported to {Path.GetFileName(saveDialog.FileName)}");
+                    UiText.Text("Msg_Settings_ConfigurationExported", "Configuration Exported"),
+                    UiText.Text("Msg_Settings_SettingsAndRulesExportedTo", "Settings and rules exported to {0}", Path.GetFileName(saveDialog.FileName)));
 
                 this.Logger.LogInformation("Configuration bundle exported to {Path}", saveDialog.FileName);
                 await this.LogUserActionAsync("SettingsChanged", "Configuration exported", Path.GetFileName(saveDialog.FileName));
@@ -540,8 +543,8 @@ namespace ThreadPilot.ViewModels
                 this.Logger.LogError(ex, "Error exporting settings");
 
                 await this.notificationService.ShowErrorNotificationAsync(
-                    "Export Error",
-                    "Failed to export settings",
+                    UiText.Text("Msg_Settings_ExportError", "Export Error"),
+                    UiText.Text("Msg_Settings_FailedToExportSettings", "Failed to export settings"),
                     ex);
                 await this.LogUserActionAsync("SettingsChangeFailed", $"Failed to export settings: {ex.Message}");
             }
@@ -595,8 +598,8 @@ namespace ThreadPilot.ViewModels
 
                     this.StatusMessage = this.GetLocalizedString("Settings_StatusImportedApplied", "Configuration bundle imported and applied");
                     await this.notificationService.ShowSuccessNotificationAsync(
-                        "Configuration Imported",
-                        $"Settings and rules imported from {Path.GetFileName(importPath)}");
+                        UiText.Text("Msg_Settings_ConfigurationImported", "Configuration Imported"),
+                        UiText.Text("Msg_Settings_SettingsAndRulesImportedFrom", "Settings and rules imported from {0}", Path.GetFileName(importPath)));
 
                     this.Logger.LogInformation("Configuration bundle imported from {Path}", importPath);
                     await this.LogUserActionAsync("SettingsChanged", "Configuration bundle imported", Path.GetFileName(importPath));
@@ -609,8 +612,8 @@ namespace ThreadPilot.ViewModels
 
                 this.StatusMessage = this.GetLocalizedString("Settings_StatusLegacyImported", "Legacy settings imported (rules unchanged)");
                 await this.notificationService.ShowNotificationAsync(
-                    "Legacy Import Completed",
-                    $"Imported settings from {Path.GetFileName(importPath)}. Rules were not modified.",
+                    UiText.Text("Msg_Settings_LegacyImportCompleted", "Legacy Import Completed"),
+                    UiText.Text("Msg_Settings_ImportedSettingsFromRulesWere", "Imported settings from {0}. Rules were not modified.", Path.GetFileName(importPath)),
                     NotificationType.Information);
 
                 this.Logger.LogInformation("Legacy settings imported from {Path}", importPath);
@@ -622,8 +625,8 @@ namespace ThreadPilot.ViewModels
                 this.Logger.LogError(ex, "Error importing settings");
 
                 await this.notificationService.ShowErrorNotificationAsync(
-                    "Import Error",
-                    "Failed to import configuration",
+                    UiText.Text("Msg_Settings_ImportError", "Import Error"),
+                    UiText.Text("Msg_Settings_FailedToImportConfiguration", "Failed to import configuration"),
                     ex);
                 await this.LogUserActionAsync("SettingsChangeFailed", $"Failed to import settings: {ex.Message}");
             }
@@ -639,8 +642,8 @@ namespace ThreadPilot.ViewModels
             {
                 // A system event, so the test reaches Windows the same way a real automatic event does.
                 await this.notificationService.ShowNotificationAsync(new NotificationModel(
-                    "Test Notification",
-                    "This is a test notification to verify your settings are working correctly.",
+                    UiText.Text("Msg_Settings_TestNotification", "Test Notification"),
+                    UiText.Text("Msg_Settings_ThisIsATestNotification", "This is a test notification to verify your settings are working correctly."),
                     NotificationType.Information)
                 {
                     IsSystemEvent = true,
@@ -864,7 +867,7 @@ namespace ThreadPilot.ViewModels
                 {
                     this.StatusMessage = this.GetLocalizedString("Settings_StatusLatestUnknown", "Unable to determine the latest version.");
                     await this.notificationService.ShowErrorNotificationAsync(
-                        "Update Check",
+                        UiText.Text("Msg_Settings_UpdateCheck", "Update Check"),
                         result.Message);
                     return;
                 }
@@ -874,8 +877,8 @@ namespace ThreadPilot.ViewModels
                     this.SetAvailableUpdate(result.Release);
                     this.StatusMessage = this.GetLocalizedString("Settings_StatusNewVersionFormat", "New version available: {0}", result.Release.Version);
                     await this.notificationService.ShowNotificationAsync(
-                        "Update available",
-                        $"ThreadPilot {result.Release.Version} is available.",
+                        UiText.Text("Msg_Settings_UpdateAvailable", "Update available"),
+                        UiText.Text("Msg_Settings_ThreadpilotIsAvailable", "ThreadPilot {0} is available.", result.Release.Version),
                         NotificationType.Information);
                 }
                 else
@@ -885,8 +888,8 @@ namespace ThreadPilot.ViewModels
                     this.IsUpdateAvailable = false;
                     this.StatusMessage = this.GetLocalizedString("Settings_StatusUpToDateFormat", "Application is up to date. Installed version: {0}", this.ApplicationVersion);
                     await this.notificationService.ShowSuccessNotificationAsync(
-                        "Application up to date",
-                        $"Installed version: {this.ApplicationVersion}");
+                        UiText.Text("Msg_Settings_ApplicationUpToDate", "Application up to date"),
+                        UiText.Text("Msg_Settings_InstalledVersion", "Installed version: {0}", this.ApplicationVersion));
                 }
             }
             catch (Exception ex)
@@ -895,8 +898,8 @@ namespace ThreadPilot.ViewModels
                 this.Logger.LogError(ex, "Error checking for updates");
 
                 await this.notificationService.ShowErrorNotificationAsync(
-                    "Update check error",
-                    "Unable to verify updates",
+                    UiText.Text("Msg_Settings_UpdateCheckError", "Update check error"),
+                    UiText.Text("Msg_Settings_UnableToVerifyUpdates", "Unable to verify updates"),
                     ex);
             }
             finally
@@ -939,15 +942,15 @@ namespace ThreadPilot.ViewModels
                 {
                     this.StatusMessage = this.GetLocalizedString("Settings_StatusUpdateInstallerStarted", "Update installer started.");
                     await this.notificationService.ShowNotificationAsync(
-                        "Update installer started",
-                        "ThreadPilot will close while the installer runs.",
+                        UiText.Text("Msg_Settings_UpdateInstallerStarted", "Update installer started"),
+                        UiText.Text("Msg_Settings_ThreadpilotWillCloseWhileThe", "ThreadPilot will close while the installer runs."),
                         NotificationType.Information);
                 }
                 else
                 {
                     this.StatusMessage = this.GetLocalizedString("Settings_StatusUpdateInstallFailedFormat", "Update install failed: {0}", result.Message);
                     await this.notificationService.ShowErrorNotificationAsync(
-                        "Update install failed",
+                        UiText.Text("Msg_Settings_UpdateInstallFailed", "Update install failed"),
                         result.Message);
                 }
             }
@@ -956,8 +959,8 @@ namespace ThreadPilot.ViewModels
                 this.StatusMessage = this.GetLocalizedString("Settings_StatusUpdateInstallFailedFormat", "Update install failed: {0}", ex.Message);
                 this.Logger.LogError(ex, "Error downloading or installing update");
                 await this.notificationService.ShowErrorNotificationAsync(
-                    "Update install failed",
-                    "Unable to download or start the update installer",
+                    UiText.Text("Msg_Settings_UpdateInstallFailed", "Update install failed"),
+                    UiText.Text("Msg_Settings_UnableToDownloadOrStart", "Unable to download or start the update installer"),
                     ex);
             }
             finally

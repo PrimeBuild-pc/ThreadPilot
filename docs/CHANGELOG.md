@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## Unreleased
+
+- 13 new interface languages (20 in total): Vietnamese, Traditional Chinese, Hebrew, Korean, Japanese, Polish, Brazilian Portuguese, Turkish, Arabic, Indonesian, Persian, Hungarian and Ukrainian.
+- Hebrew, Arabic and Persian use a right-to-left layout; paths, commands and graphs stay left to right.
+- The Windows display language now selects the matching interface language, including Traditional or Simplified Chinese.
+- Messages that were only in English are now translated in every language.
+
 ## v1.11.0 - Interrupts and latency page
 
 - New Interrupts page: measure on demand which core carries driver work (interrupts and DPCs, per driver like LatencyMon), compare against a reference, and move device interrupts away from it with a suggested layout, per-device core, MSI, enable/disable and RSS.

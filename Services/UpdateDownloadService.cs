@@ -8,6 +8,7 @@ namespace ThreadPilot.Services
     using System.Threading;
     using System.Threading.Tasks;
     using Microsoft.Extensions.Logging;
+    using ThreadPilot.Helpers;
 
     public sealed class UpdateDownloadService : IUpdateDownloadService
     {
@@ -90,8 +91,8 @@ namespace ThreadPilot.Services
                     tempDirectory,
                     signatureStatus,
                     expectedPublisher is not null
-                        ? "Installer checksum and configured publisher Authenticode signature verified."
-                        : "Installer checksum verified; no expected publisher is configured.");
+                        ? UiText.Text("Msg_UpdateDownload_InstallerChecksumAndConfiguredPublisher", "Installer checksum and configured publisher Authenticode signature verified.")
+                        : UiText.Text("Msg_UpdateDownload_InstallerChecksumVerifiedNoExpected", "Installer checksum verified; no expected publisher is configured."));
             }
             catch
             {

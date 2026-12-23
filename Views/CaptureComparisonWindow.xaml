@@ -1,4 +1,6 @@
 <Window x:Class="ThreadPilot.Views.CaptureComparisonWindow"
+        FlowDirection="{DynamicResource AppFlowDirection}"
+        Language="{DynamicResource AppXmlLanguage}"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
  Title="PresentMon · Game Boost" Width="820" Height="760" MinWidth="560" MinHeight="480" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
@@ -80,7 +82,7 @@
       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="110"/><ColumnDefinition Width="110"/><ColumnDefinition Width="110"/></Grid.ColumnDefinitions>
      </Grid>
      <Border Margin="0,12,0,0" CornerRadius="6" BorderThickness="1" BorderBrush="{DynamicResource BorderSubtleBrush}" Background="{DynamicResource AppBackgroundBrush}" ClipToBounds="True">
-      <Viewbox Stretch="Fill" Height="120"><Canvas Width="480" Height="100" ClipToBounds="True">
+      <Viewbox Stretch="Fill" Height="120" FlowDirection="LeftToRight"><Canvas Width="480" Height="100" ClipToBounds="True">
        <Polyline x:Name="LineA" Stroke="SkyBlue" StrokeThickness="1.5"/><Polyline x:Name="LineB" Stroke="Orange" StrokeThickness="1.5"/>
       </Canvas></Viewbox>
      </Border>

@@ -8,6 +8,7 @@ namespace ThreadPilot.ViewModels
     using CommunityToolkit.Mvvm.Input;
     using ThreadPilot.Models;
     using ThreadPilot.Services;
+    using ThreadPilot.Helpers;
 
     /// <summary>
     /// Game Boost card on the Tweaks page. Every switch saves at once; the session service reacts to the
@@ -35,9 +36,9 @@ namespace ThreadPilot.ViewModels
                 var relevant = this.TweakItems.Where(i => i.TweakType is SystemTweak.GameMode or SystemTweak.MemoryIntegrity
                     or SystemTweak.BackgroundRecording or SystemTweak.Hags or SystemTweak.WindowedOptimizations).ToList();
                 this.GameDiagnostics = report + Environment.NewLine + this.GameBoostDecisionText + Environment.NewLine + $"Power plan: {plan?.Name ?? "Unknown"}"
-                    + Environment.NewLine + $"{relevant.Count} related settings (last refresh): "
+                    + Environment.NewLine + UiText.Text("Msg_SystemTweaks_RelatedSettingsLastRefresh", "{0} related settings (last refresh):", relevant.Count) + " "
                     + string.Join(", ", relevant.Select(i => $"{i.Name}: {i.StatusText}"))
-                    + Environment.NewLine + "See Performance timeline for applied rules. Unparked CPU Sets indicate availability, not measured execution.";
+                    + Environment.NewLine + UiText.Text("Msg_SystemTweaks_SeePerformanceTimelineForApplied", "See Performance timeline for applied rules. Unparked CPU Sets indicate availability, not measured execution.");
             }
             catch (Exception ex)
             {

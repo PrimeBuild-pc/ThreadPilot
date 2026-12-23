@@ -21,9 +21,12 @@ namespace ThreadPilot.Helpers
             var app = Application.Current;
             if (app == null || app.TryFindResource("AppBackgroundBrush") is null)
             {
+                var options = app?.TryFindResource("AppFlowDirection") is FlowDirection.RightToLeft
+                    ? MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign
+                    : MessageBoxOptions.None;
                 return owner == null
-                    ? MessageBox.Show(text, caption ?? string.Empty, button, icon, defaultResult)
-                    : MessageBox.Show(owner, text, caption ?? string.Empty, button, icon, defaultResult);
+                    ? MessageBox.Show(text, caption ?? string.Empty, button, icon, defaultResult, options)
+                    : MessageBox.Show(owner, text, caption ?? string.Empty, button, icon, defaultResult, options);
             }
 
             if (!app.Dispatcher.CheckAccess())
@@ -115,6 +118,8 @@ namespace ThreadPilot.Helpers
                 ShowInTaskbar = owner == null,
                 WindowStartupLocation = owner == null ? WindowStartupLocation.CenterScreen : WindowStartupLocation.CenterOwner,
             };
+            dialog.SetResourceReference(FrameworkElement.FlowDirectionProperty, "AppFlowDirection");
+            dialog.SetResourceReference(FrameworkElement.LanguageProperty, "AppXmlLanguage");
 
             var heading = new TextBlock
             {

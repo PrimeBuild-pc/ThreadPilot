@@ -12,6 +12,7 @@ namespace ThreadPilot.Services
     using Microsoft.Extensions.Logging;
     using Microsoft.Win32;
     using ThreadPilot.Models;
+    using ThreadPilot.Helpers;
 
     /// <summary>HKLM access of InterruptTweakService, behind a seam so its rules are tested without touching the registry.</summary>
     internal interface IInterruptRegistry
@@ -142,7 +143,7 @@ namespace ThreadPilot.Services
                             .ToList();
                         if (mine.Count == 0 && device.HasAffinity)
                         {
-                            failures.Add($"{device.Name}: the affinity was set outside ThreadPilot and was left as is.");
+                            failures.Add(UiText.Text("Msg_InterruptTweak_TheAffinityWasSetOutside", "{0}: the affinity was set outside ThreadPilot and was left as is.", device.Name));
                         }
 
                         writes.AddRange(mine.Select(entry => new PendingWrite(path, entry.Name, entry.Original.ToObject(), entry.Original.Kind)));
@@ -200,13 +201,13 @@ namespace ThreadPilot.Services
 
                 if (baseProcessor < (adapter.BaseProcessorMin ?? 0) || baseProcessor > (adapter.BaseProcessorMax ?? int.MaxValue))
                 {
-                    failures.Add($"{adapter.AdapterName}: CPU {baseProcessor} is outside the range the driver accepts.");
+                    failures.Add(UiText.Text("Msg_InterruptTweak_CpuIsOutsideTheRange", "{0}: CPU {1} is outside the range the driver accepts.", adapter.AdapterName, baseProcessor));
                     continue;
                 }
 
                 if (maxProcessors is < 1)
                 {
-                    failures.Add($"{adapter.AdapterName}: at least one RSS processor is needed.");
+                    failures.Add(UiText.Text("Msg_InterruptTweak_AtLeastOneRssProcessor", "{0}: at least one RSS processor is needed.", adapter.AdapterName));
                     continue;
                 }
 
@@ -236,7 +237,7 @@ namespace ThreadPilot.Services
                 };
                 if (data == null)
                 {
-                    failures.Add($"{adapter.AdapterName}: the driver does not expose {name}.");
+                    failures.Add(UiText.Text("Msg_InterruptTweak_TheDriverDoesNotExpose", "{0}: the driver does not expose {1}.", adapter.AdapterName, name));
                     return;
                 }
 
@@ -265,7 +266,7 @@ namespace ThreadPilot.Services
             || (path.StartsWith(ClassPath, StringComparison.OrdinalIgnoreCase) && (name == RssBaseName || name == RssMaxName));
 
         private static InterruptWriteResult NotAdministrator() =>
-            new(false, ["ThreadPilot must run as administrator to change interrupt settings."]);
+            new(false, [UiText.Text("Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator", "ThreadPilot must run as administrator to change interrupt settings.")]);
 
         private static string Describe(InterruptGuardResult guard) => guard switch
         {
@@ -273,7 +274,7 @@ namespace ThreadPilot.Services
             InterruptGuardResult.SpreadPolicyFromDriver => "the driver spreads interrupts across all CPUs; that policy is kept.",
             InterruptGuardResult.EmptyMask => "choose at least one CPU.",
             InterruptGuardResult.MaskOutsideProcessors => "the selected CPUs are not all present on this PC.",
-            InterruptGuardResult.MultipleProcessorGroups => "PCs with more than 64 logical processors are not supported.",
+            InterruptGuardResult.MultipleProcessorGroups => UiText.Text("Msg_InterruptTweak_PcsWithMoreThanLogical", "PCs with more than 64 logical processors are not supported."),
             InterruptGuardResult.DeviceNotWorking => "the device is not working or not present.",
             InterruptGuardResult.NetworkWithoutLink => "the network adapter has no link.",
             InterruptGuardResult.MsiNotExposedByDriver => "the driver does not declare MSI support.",
@@ -377,7 +378,7 @@ namespace ThreadPilot.Services
                     }
                 }
 
-                return new InterruptWriteResult(false, [$"Windows refused the change ({ex.Message}). Values written in this step were put back."]);
+                return new InterruptWriteResult(false, [UiText.Text("Msg_InterruptTweak_WindowsRefusedTheChangeValues", "Windows refused the change ({0}). Values written in this step were put back.", ex.Message)]);
             }
             finally
             {

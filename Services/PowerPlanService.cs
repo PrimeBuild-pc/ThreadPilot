@@ -10,6 +10,7 @@ namespace ThreadPilot.Services
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
     using ThreadPilot.Services.Abstractions;
+    using ThreadPilot.Helpers;
 
     public class PowerPlanService : IPowerPlanService
     {
@@ -479,19 +480,19 @@ namespace ThreadPilot.Services
 
             if (string.IsNullOrWhiteSpace(filePath))
             {
-                error = "Path is empty.";
+                error = UiText.Text("Msg_PowerPlan_PathIsEmpty", "Path is empty.");
                 return false;
             }
 
             if (pathTraversalRegex.IsMatch(filePath))
             {
-                error = "Path traversal segments are not allowed.";
+                error = UiText.Text("Msg_PowerPlan_PathTraversalSegmentsAreNot", "Path traversal segments are not allowed.");
                 return false;
             }
 
             if (!Path.IsPathFullyQualified(filePath))
             {
-                error = "Path must be absolute.";
+                error = UiText.Text("Msg_PowerPlan_PathMustBeAbsolute", "Path must be absolute.");
                 return false;
             }
 
@@ -501,32 +502,32 @@ namespace ThreadPilot.Services
             }
             catch (Exception ex)
             {
-                error = $"Invalid file path: {ex.Message}";
+                error = UiText.Text("Msg_PowerPlan_InvalidFilePath", "Invalid file path: {0}", ex.Message);
                 return false;
             }
 
             if (!string.Equals(Path.GetExtension(normalizedPath), ".pow", StringComparison.OrdinalIgnoreCase))
             {
-                error = "Only .pow files are supported.";
+                error = UiText.Text("Msg_PowerPlan_OnlyPowFilesAreSupported", "Only .pow files are supported.");
                 return false;
             }
 
             if (!File.Exists(normalizedPath))
             {
-                error = "File does not exist.";
+                error = UiText.Text("Msg_PowerPlan_FileDoesNotExist", "File does not exist.");
                 return false;
             }
 
             var fileInfo = new FileInfo(normalizedPath);
             if (fileInfo.Length == 0)
             {
-                error = "Power plan file is empty.";
+                error = UiText.Text("Msg_PowerPlan_PowerPlanFileIsEmpty", "Power plan file is empty.");
                 return false;
             }
 
             if (fileInfo.Length > 10 * 1024 * 1024)
             {
-                error = "Power plan file size exceeds 10 MB limit.";
+                error = UiText.Text("Msg_PowerPlan_PowerPlanFileSizeExceeds", "Power plan file size exceeds 10 MB limit.");
                 return false;
             }
 

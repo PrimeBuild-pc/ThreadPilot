@@ -9,6 +9,7 @@ namespace ThreadPilot
     using ThreadPilot.Models;
     using ThreadPilot.Services;
     using ThreadPilot.ViewModels;
+    using ThreadPilot.Helpers;
 
     public partial class MainWindowViewModel : BaseViewModel
     {
@@ -21,13 +22,13 @@ namespace ThreadPilot
         private bool isProcessMonitoringActive = false;
 
         [ObservableProperty]
-        private string processMonitoringStatusText = "Automation Monitoring: Inactive";
+        private string processMonitoringStatusText = UiText.Text("Msg_MainWindow_AutomationMonitoringInactive", "Automation Monitoring: Inactive");
 
         [ObservableProperty]
         private bool isRunningAsAdministrator = false;
 
         [ObservableProperty]
-        private string elevationStatusText = "Checking elevation status...";
+        private string elevationStatusText = UiText.Text("Msg_MainWindow_CheckingElevationStatus", "Checking elevation status...");
 
         [ObservableProperty]
         private bool showElevationPrompt = false;
@@ -36,7 +37,7 @@ namespace ThreadPilot
         private string initializationStage = "Starting ThreadPilot...";
 
         [ObservableProperty]
-        private string initializationDetails = "Preparing startup sequence.";
+        private string initializationDetails = UiText.Text("Msg_MainWindow_PreparingStartupSequence", "Preparing startup sequence.");
 
         [ObservableProperty]
         private bool isDarkTheme = false;
@@ -77,7 +78,7 @@ namespace ThreadPilot
                 this.UpdateElevationStatus();
 
                 await this.LogUserActionAsync("MainWindow", "Initialized main window", "Application startup");
-            }, "Initializing main window...");
+            }, UiText.Text("Msg_MainWindow_InitializingMainWindow", "Initializing main window..."));
         }
 
         [RelayCommand]
@@ -101,7 +102,7 @@ namespace ThreadPilot
                     await this.processMonitorManagerService.SetAutomationMonitoringEnabledAsync(true);
                     await this.LogUserActionAsync("ProcessMonitoring", "Started automation monitoring", "User action");
                 }
-            }, this.IsProcessMonitoringActive ? "Stopping automation monitoring..." : "Starting automation monitoring...");
+            }, this.IsProcessMonitoringActive ? UiText.Text("Msg_MainWindow_StoppingAutomationMonitoring", "Stopping automation monitoring...") : UiText.Text("Msg_MainWindow_StartingAutomationMonitoring", "Starting automation monitoring..."));
         }
 
         [RelayCommand]
@@ -136,8 +137,8 @@ namespace ThreadPilot
                 {
                     this.IsProcessMonitoringActive = this.processMonitorManagerService.IsRunning;
                     this.ProcessMonitoringStatusText = this.IsProcessMonitoringActive
-                        ? "Automation Monitoring: Active"
-                        : "Automation Monitoring: Inactive";
+                        ? UiText.Text("Msg_MainWindow_AutomationMonitoringActive", "Automation Monitoring: Active")
+                        : UiText.Text("Msg_MainWindow_AutomationMonitoringInactive", "Automation Monitoring: Inactive");
                 }
 
                 // Update elevation status
@@ -145,7 +146,7 @@ namespace ThreadPilot
             }
             catch (Exception ex)
             {
-                this.SetError("Failed to update status", ex);
+                this.SetError(UiText.Text("Msg_MainWindow_FailedToUpdateStatus", "Failed to update status"), ex);
             }
         }
 
@@ -154,7 +155,7 @@ namespace ThreadPilot
             if (this.elevationService == null)
             {
                 this.IsRunningAsAdministrator = false;
-                this.ElevationStatusText = "Elevation service not available";
+                this.ElevationStatusText = UiText.Text("Msg_MainWindow_ElevationServiceNotAvailable", "Elevation service not available");
                 this.ShowElevationPrompt = false;
                 return;
             }
@@ -170,7 +171,7 @@ namespace ThreadPilot
             System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
             {
                 this.IsProcessMonitoringActive = e.IsRunning;
-                this.ProcessMonitoringStatusText = $"Automation Monitoring: {e.Status}";
+                this.ProcessMonitoringStatusText = UiText.Text("Msg_MainWindow_AutomationMonitoring", "Automation Monitoring: {0}", e.Status);
             });
         }
 
@@ -179,14 +180,14 @@ namespace ThreadPilot
             if (System.Windows.Application.Current.Dispatcher.CheckAccess())
             {
                 this.IsProcessMonitoringActive = isActive;
-                this.ProcessMonitoringStatusText = $"Automation Monitoring: {status}";
+                this.ProcessMonitoringStatusText = UiText.Text("Msg_MainWindow_AutomationMonitoring", "Automation Monitoring: {0}", status);
             }
             else
             {
                 System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
                 {
                     this.IsProcessMonitoringActive = isActive;
-                    this.ProcessMonitoringStatusText = $"Automation Monitoring: {status}";
+                    this.ProcessMonitoringStatusText = UiText.Text("Msg_MainWindow_AutomationMonitoring", "Automation Monitoring: {0}", status);
                 });
             }
         }

@@ -13,6 +13,7 @@ namespace ThreadPilot.Services
     using Microsoft.Win32;
     using Microsoft.Win32.SafeHandles;
     using ThreadPilot.Models;
+    using ThreadPilot.Helpers;
 
     public enum GameBoostSetting
     {
@@ -397,7 +398,7 @@ namespace ThreadPilot.Services
                 }
                 else
                 {
-                    await this.EndSessionAsync("ThreadPilot is closing", notify: false).ConfigureAwait(false);
+                    await this.EndSessionAsync(UiText.Text("Msg_GameSession_ThreadpilotIsClosing", "ThreadPilot is closing"), notify: false).ConfigureAwait(false);
                 }
             }
             finally
@@ -462,7 +463,7 @@ namespace ThreadPilot.Services
 
                 if (!this.Settings.GameBoostEnabled)
                 {
-                    await this.EndSessionAsync("Game Boost turned off").ConfigureAwait(false);
+                    await this.EndSessionAsync(UiText.Text("Msg_GameSession_GameBoostTurnedOff", "Game Boost turned off")).ConfigureAwait(false);
                     return;
                 }
 
@@ -578,20 +579,20 @@ namespace ThreadPilot.Services
             var background = decision.BackgroundSelection?.GlobalLogicalProcessorIndexes.Count ?? 0;
             var policy = decision.Kind switch
             {
-                GameBoostTopologyKind.AmdAsymmetricCache => $"AMD 3D V-Cache: game on {gameCpus} CPUs, listed background on {background} CPUs",
-                GameBoostTopologyKind.AmdSymmetricMultiL3 when decision.GameSelection != null => $"AMD equal CCDs: game on CCD0 ({gameCpus} CPUs), listed background on {background} CPUs",
-                GameBoostTopologyKind.AmdSymmetricMultiL3 => $"AMD equal CCDs: game left to Windows, listed background on {background} CPUs",
-                GameBoostTopologyKind.IntelHybrid => $"Intel hybrid: game on {gameCpus} P-core CPUs, listed background on {background} E-core CPUs",
-                _ => "CPU Sets unchanged: this CPU topology is not supported, Windows decides the cores",
+                GameBoostTopologyKind.AmdAsymmetricCache => UiText.Text("Msg_GameSession_AmdDVCacheGame", "AMD 3D V-Cache: game on {0} CPUs, listed background on {1} CPUs", gameCpus, background),
+                GameBoostTopologyKind.AmdSymmetricMultiL3 when decision.GameSelection != null => UiText.Text("Msg_GameSession_AmdEqualCcdsGameOn", "AMD equal CCDs: game on CCD0 ({0} CPUs), listed background on {1} CPUs", gameCpus, background),
+                GameBoostTopologyKind.AmdSymmetricMultiL3 => UiText.Text("Msg_GameSession_AmdEqualCcdsGameLeft", "AMD equal CCDs: game left to Windows, listed background on {0} CPUs", background),
+                GameBoostTopologyKind.IntelHybrid => UiText.Text("Msg_GameSession_IntelHybridGameOnP", "Intel hybrid: game on {0} P-core CPUs, listed background on {1} E-core CPUs", gameCpus, background),
+                _ => UiText.Text("Msg_GameSession_CpuSetsUnchangedThisCpu", "CPU Sets unchanged: this CPU topology is not supported, Windows decides the cores"),
             };
             if (GameBoostProcessLists.IsApoGame(this.Settings, game.Name, game.ExecutablePath))
             {
-                policy = "Intel APO: CPU Sets and affinity left to APO";
+                policy = UiText.Text("Msg_GameSession_IntelApoCpuSetsAnd", "Intel APO: CPU Sets and affinity left to APO");
             }
 
             if (this.Settings.GameBoostMode == GameBoostMode.Isolation)
             {
-                policy += "; listed background in efficiency mode (EcoQoS)";
+                policy += UiText.Text("Msg_GameSession_ListedBackgroundInEfficiencyMode", "; listed background in efficiency mode (EcoQoS)");
             }
 
             await this.AuditAsync(ActivityAuditSeverity.Info, $"Session started: {game.Name} ({mode})", policy).ConfigureAwait(false);
@@ -719,7 +720,7 @@ namespace ThreadPilot.Services
                     notApplied.Add($"{name} (your rule)");
                     break;
                 case ApplyOutcome.ExistingSelection:
-                    notApplied.Add($"{name} ({what} already set)");
+                    notApplied.Add(UiText.Text("Msg_GameSession_AlreadySet", "{0} ({1} already set)", name, what));
                     break;
                 case ApplyOutcome.Unreadable:
                 case ApplyOutcome.Failed:
@@ -909,7 +910,7 @@ namespace ThreadPilot.Services
             var current = await this.processService.GetCpuAssignmentLogicalProcessorIndexesAsync(process, CpuAssignmentMode.CpuSets).ConfigureAwait(false);
             if (current == null)
             {
-                return (ApplyOutcome.Unreadable, "CPU Sets unreadable: access denied or protected process");
+                return (ApplyOutcome.Unreadable, UiText.Text("Msg_GameSession_CpuSetsUnreadableAccessDenied", "CPU Sets unreadable: access denied or protected process"));
             }
 
             if (current.Count > 0)
@@ -1266,13 +1267,13 @@ namespace ThreadPilot.Services
 
         private static string DescribeRestore(int restored, int left, IReadOnlyCollection<string> failed)
         {
-            var text = $"Restored {restored} change(s)";
+            var text = UiText.Text("Msg_GameSession_RestoredChangeS", "Restored {0} change(s)", restored);
             if (left > 0)
             {
-                text += $"; {left} left as they are (changed by you or a rule since, or the process exited)";
+                text += UiText.Text("Msg_GameSession_LeftAsTheyAreChanged", "; {0} left as they are (changed by you or a rule since, or the process exited)", left);
             }
 
-            return failed.Count > 0 ? $"{text}; could not restore: {Summarize(failed)}" : text;
+            return failed.Count > 0 ? UiText.Text("Msg_GameSession_CouldNotRestore", "{0}; could not restore: {1}", text, Summarize(failed)) : text;
         }
 
         private Task AuditAsync(ActivityAuditSeverity severity, string message, string? details = null)
@@ -1334,7 +1335,7 @@ namespace ThreadPilot.Services
             try
             {
                 var previous = this.session;
-                await this.EndSessionAsync("Game Boost settings changed").ConfigureAwait(false);
+                await this.EndSessionAsync(UiText.Text("Msg_GameSession_GameBoostSettingsChanged", "Game Boost settings changed")).ConfigureAwait(false);
                 if (previous == null
                     || this.journal.Count > 0
                     || !this.Settings.GameBoostEnabled

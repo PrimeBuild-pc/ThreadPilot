@@ -14,6 +14,7 @@ namespace ThreadPilot.Services
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
     using ThreadPilot.Platforms.Windows;
+    using ThreadPilot.Helpers;
 
     public class ProcessService : IProcessService
     {
@@ -484,7 +485,7 @@ namespace ThreadPilot.Services
             {
                 return AffinityApplyResult.Failed(
                     AffinityApplyErrorCodes.ProcessExited,
-                    "Process is no longer running.",
+                    UiText.Text("Msg_AffinityApply_ProcessIsNoLongerRunning", "Process is no longer running."),
                     "ProcessModel is null.",
                     failureReason: AffinityApplyFailureReason.ProcessTerminated);
             }
