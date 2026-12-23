@@ -1598,4 +1598,9 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">すべてのゲーム用のルールを追加</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">ThreadPilot が認識するすべてのゲームに使う 1 つのルールです。ゲームの起動時に適用され、保存すると実行中のゲームにも適用されます。特定のゲームのルールが、設定項目ごとに優先されます。ゲームを対象外にするには、調整 &gt; Game Boost の「ブーストしないゲーム」に追加してください。そこに手動で追加したゲームも対象です。Intel APO 対応ゲームの CPU コアは変更されません。</sys:String>
     <sys:String x:Key="Rules_AllGames">すべてのゲーム</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">未適用</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">適用済み</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">失敗: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">アクセス拒否</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">プロセス保護によりブロック</sys:String>
 </ResourceDictionary>

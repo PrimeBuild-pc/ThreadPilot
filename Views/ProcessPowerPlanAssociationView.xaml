@@ -132,19 +132,37 @@
                                                        Width="60"/>
                                 <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleProcess}"
                                                    Binding="{Binding ProcessName}"
-                                                   Width="150"
+                                                   Width="120"
                                                    CellStyle="{StaticResource TabStopCellStyle}"/>
+                                <DataGridTextColumn Header="{DynamicResource LogViewerView_HeaderStatus}"
+                                                   Binding="{Binding Status.Text, Mode=OneWay}"
+                                                   Width="110">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="TextWrapping" Value="Wrap"/>
+                                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                            <Setter Property="MaxHeight" Value="36"/>
+                                            <Setter Property="ToolTip" Value="{Binding Status.Details}"/>
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                    <!-- Screen readers get the tooltip's details too. -->
+                                    <DataGridTextColumn.CellStyle>
+                                        <Style TargetType="DataGridCell" BasedOn="{StaticResource DefaultDataGridCellStyle}">
+                                            <Setter Property="AutomationProperties.Name" Value="{Binding Status.FullText}"/>
+                                        </Style>
+                                    </DataGridTextColumn.CellStyle>
+                                </DataGridTextColumn>
                                 <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleApplies}"
                                                    Binding="{Binding Applies}"
                                                    Width="*"
-                                                   MinWidth="160"/>
+                                                   MinWidth="110"/>
                                 <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMode}"
                                                    Binding="{Binding Mode}"
-                                                   Width="110"/>
+                                                   Width="90"/>
                                 <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleUpdated}"
                                                    Binding="{Binding UpdatedAt}"
                                                    Width="140"/>
-                                <DataGridTemplateColumn Width="90">
+                                <DataGridTemplateColumn Width="80">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <Button Content="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleDelete}"

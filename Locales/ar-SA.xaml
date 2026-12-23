@@ -1598,4 +1598,9 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">إضافة قاعدة لجميع الألعاب</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">قاعدة واحدة لكل لعبة يتعرّف عليها ThreadPilot، تُطبَّق عند بدء اللعبة، وعند حفظها على الألعاب العاملة بالفعل أيضًا. تتقدّم قاعدة اللعبة المحددة، إعدادًا بإعداد. لاستثناء لعبة، أضفها إلى «ألعاب لا تُعزَّز أبدًا» ضمن التعديلات &gt; Game Boost؛ وتُحتسب كذلك الألعاب المضافة هناك يدويًا. تحتفظ ألعاب Intel APO بأنوية المعالج الخاصة بها.</sys:String>
     <sys:String x:Key="Rules_AllGames">جميع الألعاب</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">لم تُطبَّق بعد</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">مُطبَّقة</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">فشل: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">تم رفض الوصول</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">حظرتها حماية العملية</sys:String>
 </ResourceDictionary>

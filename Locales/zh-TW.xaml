@@ -1598,4 +1598,9 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">新增適用所有遊戲的規則</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">一條規則套用到 ThreadPilot 辨識出的所有遊戲：遊戲啟動時套用，儲存時也會套用到已在執行的遊戲。個別遊戲的規則會逐項優先。若要排除某個遊戲，請將它加入 調整 &gt; Game Boost 中的「永不加速的遊戲」；手動加入該清單的遊戲也算在內。使用 Intel APO 的遊戲會保留原本的 CPU 核心。</sys:String>
     <sys:String x:Key="Rules_AllGames">所有遊戲</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">尚未套用</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">已套用</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">失敗：{0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">存取被拒</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">遭處理程序保護封鎖</sys:String>
 </ResourceDictionary>

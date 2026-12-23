@@ -857,6 +857,11 @@
     <sys:String x:Key="Rules_AppliesNothing">nothing</sys:String>
     <sys:String x:Key="Rules_Unnamed">(unnamed)</sys:String>
     <sys:String x:Key="Rules_AllGames">All games</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">Not applied yet</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">Applied</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">Failed: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">access denied</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">blocked by process protection</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Global shortcuts</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Show or hide ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Turn automation monitoring on or off</sys:String>

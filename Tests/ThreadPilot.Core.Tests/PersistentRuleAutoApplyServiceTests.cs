@@ -682,6 +682,69 @@ namespace ThreadPilot.Core.Tests
             }
         }
 
+        [Fact]
+        public async Task GetLastResult_KeepsWhatWasApplied_ButNotDryRunsOrEarlierVersionsOfTheRule()
+        {
+            var process = CreateProcess();
+            var rule = CreateRule();
+            var service = CreateService([rule], CreateEngine(rule, CreateSuccess(rule, process)).Object);
+            var changes = 0;
+            service.LastResultChanged += (_, _) => changes++;
+
+            await service.ApplyNowAsync([process], rule.Id, dryRun: true);
+            Assert.Null(service.GetLastResult(rule));
+
+            await service.ApplyForProcessStartAsync(process);
+
+            Assert.Equal(1, changes);
+            Assert.True(service.GetLastResult(rule)!.Result.Success);
+            Assert.NotNull(service.GetLastResult(rule with { IsEnabled = false, UpdatedAt = DateTime.UtcNow.AddMinutes(1) }));
+            Assert.Null(service.GetLastResult(rule with { LegacyAffinityMask = 1, UpdatedAt = DateTime.UtcNow.AddMinutes(1) }));
+        }
+
+        [Fact]
+        public async Task GetLastResult_RecordsFailuresFromTheEngineAndFromItsExceptions_ButNotExitedProcesses()
+        {
+            var process = CreateProcess();
+            var rule = CreateRule();
+
+            var denied = CreateService([rule], CreateEngine(rule, CreateFailure(rule, process, "denied", isAccessDenied: true)).Object);
+            await denied.ApplyForProcessStartAsync(process);
+            Assert.True(denied.GetLastResult(rule)!.Result.IsAccessDenied);
+
+            var thrown = CreateService([rule], CreateEngineThatThrows(new InvalidOperationException("boom")).Object);
+            await thrown.ApplyForProcessStartAsync(process);
+            Assert.False(thrown.GetLastResult(rule)!.Result.Success);
+
+            var exited = CreateService([rule], CreateEngine(rule, CreateFailure(rule, process, "gone", isProcessExited: true)).Object);
+            await exited.ApplyForProcessStartAsync(process);
+            Assert.Null(exited.GetLastResult(rule));
+
+            var exitedThrow = CreateService([rule], CreateEngineThatThrows(new ArgumentException("Process with an Id of 42 is not running.")).Object);
+            await exitedThrow.ApplyForProcessStartAsync(process);
+            var classifiedAsExit = AffinityApplyExceptionClassifier.IsProcessExited(new ArgumentException("Process with an Id of 42 is not running."));
+            Assert.Equal(classifiedAsExit, exitedThrow.GetLastResult(rule) == null);
+        }
+
+        [Fact]
+        public async Task GetLastResult_FollowsTheLaterPriorityCheck()
+        {
+            var process = CreateProcess();
+            var rule = CreateRule();
+            var verifier = new Mock<IPersistentRulePriorityVerificationService>();
+            var service = CreateService([rule], CreateEngine(rule, CreateSuccess(rule, process)).Object, priorityVerifier: verifier.Object);
+            var applied = Assert.Single(await service.ApplyForProcessStartAsync(process));
+
+            verifier.Raise(x => x.PriorityChecked += null, applied, false);
+            Assert.False(service.GetLastResult(rule)!.Result.Success);
+
+            verifier.Raise(x => x.PriorityChecked += null, applied, true);
+            Assert.True(service.GetLastResult(rule)!.Result.Success);
+
+            verifier.Raise(x => x.PriorityChecked += null, applied with { ProcessId = 7 }, false);
+            Assert.True(service.GetLastResult(rule)!.Result.Success);
+        }
+
         private static PersistentRuleAutoApplyService CreateService(
             IReadOnlyList<PersistentProcessRule> rules,
             IPersistentRulesEngine engine,

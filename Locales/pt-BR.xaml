@@ -1598,4 +1598,9 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Adicionar regra para todos os jogos</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Uma única regra para todos os jogos que o ThreadPilot reconhece, aplicada quando um jogo inicia e, ao salvar, aos jogos já em execução. A regra de um jogo específico prevalece, configuração por configuração. Para deixar um jogo de fora, adicione-o a “Jogos que nunca recebem boost” em Ajustes &gt; Game Boost; os jogos adicionados ali manualmente também contam. Jogos com Intel APO mantêm seus núcleos de CPU.</sys:String>
     <sys:String x:Key="Rules_AllGames">Todos os jogos</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">Ainda não aplicada</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">Aplicada</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">Falhou: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">acesso negado</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">bloqueada pela proteção do processo</sys:String>
 </ResourceDictionary>

@@ -1598,4 +1598,9 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">افزودن قاعده برای همه بازی‌ها</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">یک قاعده برای همه بازی‌هایی که ThreadPilot می‌شناسد؛ هنگام شروع بازی و، وقتی آن را ذخیره می‌کنید، روی بازی‌های در حال اجرا هم اعمال می‌شود. قاعده یک بازی خاص، تنظیم به تنظیم، اولویت دارد. برای کنار گذاشتن یک بازی، آن را در ترفندها &gt; Game Boost به «بازی‌هایی که هرگز تقویت نمی‌شوند» اضافه کنید؛ بازی‌هایی که دستی آنجا افزوده شده‌اند نیز حساب می‌شوند. بازی‌های Intel APO هسته‌های CPU خود را حفظ می‌کنند.</sys:String>
     <sys:String x:Key="Rules_AllGames">همه بازی‌ها</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">هنوز اعمال نشده</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">اعمال شد</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">ناموفق: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">دسترسی رد شد</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">محافظت فرایند آن را مسدود کرد</sys:String>
 </ResourceDictionary>

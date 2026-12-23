@@ -75,9 +75,12 @@ namespace ThreadPilot.Core.Tests
             var audit = new ActivityAuditService(NullLogger<ActivityAuditService>.Instance);
             var processService = CreateProcessService(ProcessPriorityClass.Normal);
             var service = CreateService(processService.Object, audit);
+            var checks = new List<bool>();
+            service.PriorityChecked += (_, holds) => checks.Add(holds);
 
             await service.VerifyDelayedAsync(CreateVerifiedResult(), CreateProcess(), "ProcessStarted");
 
+            Assert.Equal([false], checks);
             var entry = Assert.Single(await audit.GetEntriesAsync());
             Assert.Contains("reverted", entry.Message, StringComparison.OrdinalIgnoreCase);
             processService.Verify(x => x.RefreshProcessInfo(It.IsAny<ProcessModel>()), Times.Once);
@@ -130,9 +133,12 @@ namespace ThreadPilot.Core.Tests
             var audit = new ActivityAuditService(NullLogger<ActivityAuditService>.Instance);
             var processService = CreateRetryProcessService(ProcessPriorityClass.Normal, ProcessPriorityClass.Normal, ProcessPriorityClass.High, ProcessPriorityClass.Normal);
             var service = CreateRetryService(processService.Object, audit);
+            var checks = new System.Collections.Concurrent.ConcurrentQueue<bool>();
+            service.PriorityChecked += (_, holds) => checks.Enqueue(holds);
 
             await service.VerifyDelayedAsync(CreateVerifiedResult(), CreateProcess(), "ProcessStarted");
             var entries = await WaitForAuditAsync(audit, "PersistentRulePriorityRetryReverted");
+            Assert.Equal([false, true, false], checks);
 
             Assert.Single(entries, entry => entry.Details?.Contains("PersistentRulePriorityRetryScheduled") == true);
             processService.Verify(x => x.SetProcessPriority(It.IsAny<ProcessModel>(), ProcessPriorityClass.High, ProcessPriorityWriteSource.PersistentRuleRetry), Times.Once);

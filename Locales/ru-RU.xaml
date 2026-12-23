@@ -857,6 +857,11 @@
     <sys:String x:Key="Rules_AppliesNothing">ничего</sys:String>
     <sys:String x:Key="Rules_Unnamed">(без имени)</sys:String>
     <sys:String x:Key="Rules_AllGames">Все игры</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">Ещё не применялось</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">Применено</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">Ошибка: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">доступ запрещён</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">заблокировано защитой процесса</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Глобальные сочетания клавиш</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Показать или скрыть ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Включить или выключить автоматический мониторинг</sys:String>

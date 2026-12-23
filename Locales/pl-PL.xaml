@@ -1598,4 +1598,9 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Dodaj regułę dla wszystkich gier</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Jedna reguła dla każdej gry rozpoznawanej przez ThreadPilot, stosowana przy uruchomieniu gry, a po zapisaniu także do już uruchomionych gier. Reguła dla konkretnej gry ma pierwszeństwo, ustawienie po ustawieniu. Aby pominąć grę, dodaj ją do „Gry, które nigdy nie są przyspieszane” w sekcji Poprawki &gt; Game Boost; liczą się także gry dodane tam ręcznie. Gry z Intel APO zachowują swoje rdzenie CPU.</sys:String>
     <sys:String x:Key="Rules_AllGames">Wszystkie gry</sys:String>
+    <sys:String x:Key="Rules_StatusNotApplied">Jeszcze nie zastosowano</sys:String>
+    <sys:String x:Key="Rules_StatusApplied">Zastosowano</sys:String>
+    <sys:String x:Key="Rules_StatusFailedFormat">Niepowodzenie: {0}</sys:String>
+    <sys:String x:Key="Rules_StatusAccessDenied">odmowa dostępu</sys:String>
+    <sys:String x:Key="Rules_StatusProtected">zablokowane przez ochronę procesu</sys:String>
 </ResourceDictionary>
