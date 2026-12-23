@@ -332,10 +332,19 @@ namespace ThreadPilot.ViewModels
         private void OnLanguageChanged(object? sender, string language)
         {
             this.ApplyLocalizedTweakText();
+            this.OnPropertyChanged(nameof(this.ApplySuggestedText));
             TaskSafety.FireAndForget(this.RefreshGameBoostDecisionTextAsync(), ex => this.Logger.LogDebug(ex, "Game Boost text refresh failed"));
         }
 
         private void OnTweakStatusChanged(object? sender, TweakStatusChangedEventArgs e)
+        {
+            // CLI writes raise this on a pool thread, and WPF does not marshal CanExecuteChanged.
+            TaskSafety.FireAndForget(
+                InvokeOnUiAsync(() => this.ApplyTweakStatus(e)),
+                ex => this.Logger.LogError(ex, "Error dispatching tweak status change for {TweakName}", e.TweakName));
+        }
+
+        private void ApplyTweakStatus(TweakStatusChangedEventArgs e)
         {
             try
             {

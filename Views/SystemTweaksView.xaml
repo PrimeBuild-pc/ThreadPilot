@@ -120,7 +120,7 @@
                 </StackPanel>
                 <WrapPanel Margin="0,10,0,0">
                     <ui:Button Icon="{ui:SymbolIcon CheckmarkCircle24}"
-                               Content="{DynamicResource SystemTweaksView_ApplySuggested}"
+                               Content="{Binding ApplySuggestedText}"
                                Command="{Binding ApplySuggestedCommand}"
                                Margin="0,0,8,0"/>
                     <ui:Button Icon="{ui:SymbolIcon ArrowUndo24}"
