@@ -273,15 +273,13 @@ namespace ThreadPilot.ViewModels
                 }
 
                 this.BuildLoadRows();
+                this.BuildDriverRows();
 
                 // Rebuilding the device cards resets an unapplied core choice, so only when there is driver load to show.
                 if (this.trace?.Drivers.Count > 0)
                 {
                     this.BuildDeviceRows();
                 }
-
-                // After the device cards: rebuilding them refreshes the summary tiles, which clears the top driver.
-                this.BuildDriverRows();
             }
             catch (Exception ex)
             {
@@ -737,8 +735,14 @@ namespace ThreadPilot.ViewModels
         {
             if (this.loads.Count == 0)
             {
-                this.HotCpuText = this.AverageDriverText = this.InterruptsText = this.TopDriverText = "–";
-                this.HotValueText = this.TopDriverDetail = this.BaselineText = string.Empty;
+                this.HotCpuText = this.AverageDriverText = this.InterruptsText = "–";
+                this.HotValueText = this.BaselineText = string.Empty;
+                if (this.trace?.Drivers.Count is not > 0)
+                {
+                    this.TopDriverText = "–";
+                    this.TopDriverDetail = string.Empty;
+                }
+
                 this.HotDelta = this.AverageDelta = this.InterruptsDelta = DeltaBadge.None;
                 this.HotCoreIsAlert = false;
                 return;

@@ -615,6 +615,9 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal("Drivers that ran mostly here (ambiguous): ndis.sys", viewModel.CpuLoads[2].DriversText);
             Assert.Empty(viewModel.CpuLoads[0].DriversText);
             Assert.Contains("Driver attribution is ambiguous", viewModel.PlacementNotes);
+
+            // No load sample here: rebuilding the rows must keep the driver the trace found.
+            harness.Localization.Raise(service => service.LanguageChanged += null, harness.Localization.Object, "it-IT");
             Assert.Equal("ndis.sys", viewModel.TopDriverText);
         }
 
@@ -637,8 +640,8 @@ namespace ThreadPilot.Core.Tests
             viewModel.ShowPlacement = true;
             viewModel.SelectedSort = viewModel.SortOptions.Last();
 
-            Assert.Empty(harness.Tweaks.Invocations.Where(call => call.Method.Name.StartsWith("Apply", StringComparison.Ordinal)
-                || call.Method.Name.StartsWith("Restore", StringComparison.Ordinal)));
+            Assert.DoesNotContain(harness.Tweaks.Invocations, call => call.Method.Name.StartsWith("Apply", StringComparison.Ordinal)
+                || call.Method.Name.StartsWith("Restore", StringComparison.Ordinal));
 
             var row = viewModel.DeviceRows.Single();
             row.SelectedCpu = row.CpuChoices.Single(choice => choice.Cpu == 5);
