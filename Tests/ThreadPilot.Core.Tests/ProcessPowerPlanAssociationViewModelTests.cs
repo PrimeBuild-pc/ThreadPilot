@@ -186,10 +186,35 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(viewModel.SavedProcessRules[0], viewModel.SelectedSavedProcessRule);
         }
 
+        [Theory]
+        [InlineData(false, false, "Failed: Protected processes are never changed. csrss, 23.12.2026 11:15")]
+        [InlineData(true, false, "Failed: access denied. Protected processes are never changed. csrss, 23.12.2026 11:15")]
+        [InlineData(false, true, "Applied. csrss, 23.12.2026 11:15")]
+        public async Task RuleResults_AreReadOnce_AndDatedInTheAppLanguage(bool accessDenied, bool success, string expected)
+        {
+            var store = new FakeRuleStore(
+            [
+                new PersistentProcessRule { Id = "rule-1", ProcessName = "csrss", IsEnabled = true },
+            ]);
+            var autoApply = new Mock<IPersistentRuleAutoApplyService>();
+            autoApply.Setup(x => x.GetLastResult(It.IsAny<PersistentProcessRule>())).Returns(new PersistentRuleLastResult(
+                new PersistentRuleAutoApplyResult { RuleId = "rule-1", ProcessName = "csrss", Success = success, IsAccessDenied = accessDenied, UserMessage = "Protected processes are never changed." },
+                new DateTime(2026, 12, 23, 11, 15, 0),
+                string.Empty));
+            var localization = new Mock<ILocalizationService>();
+            localization.Setup(x => x.CurrentLanguage).Returns("de-DE");
+            var viewModel = CreateViewModel(store, new Mock<IProcessRuleCreationService>().Object, autoApply.Object, localization.Object);
+
+            await viewModel.RefreshSavedProcessRulesAsync();
+
+            Assert.Equal(expected, viewModel.SavedProcessRules[0].Status.FullText);
+        }
+
         private static ProcessPowerPlanAssociationViewModel CreateViewModel(
             IPersistentProcessRuleStore store,
             IProcessRuleCreationService ruleService,
-            IPersistentRuleAutoApplyService? autoApplyService = null) =>
+            IPersistentRuleAutoApplyService? autoApplyService = null,
+            ILocalizationService? localizationService = null) =>
             new(
                 NullLogger<ProcessPowerPlanAssociationViewModel>.Instance,
                 new Mock<IProcessPowerPlanAssociationService>(MockBehavior.Loose).Object,
@@ -199,7 +224,8 @@ namespace ThreadPilot.Core.Tests
                 new Mock<ICoreMaskService>(MockBehavior.Loose).Object,
                 persistentRuleStore: store,
                 ruleCreationService: ruleService,
-                ruleAutoApplyService: autoApplyService);
+                ruleAutoApplyService: autoApplyService,
+                localizationService: localizationService);
 
         private sealed class FakeRuleStore(IReadOnlyList<PersistentProcessRule> rules) : IPersistentProcessRuleStore
         {

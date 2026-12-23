@@ -237,9 +237,14 @@ namespace ThreadPilot.ViewModels
 
         private void ShowRuleStatuses()
         {
+            // The app's language, as the table's own bindings use, not the Windows one.
+            var culture = this.localizationService?.CurrentLanguage is { Length: > 0 } language
+                ? System.Globalization.CultureInfo.GetCultureInfo(language)
+                : System.Globalization.CultureInfo.CurrentCulture;
+
             foreach (var row in this.SavedProcessRules)
             {
-                row.Status.Show(this.ruleAutoApplyService?.GetLastResult(row.Source), this.Localize);
+                row.Status.Show(this.ruleAutoApplyService?.GetLastResult(row.Source), this.Localize, culture);
             }
         }
 
@@ -626,11 +631,13 @@ namespace ThreadPilot.ViewModels
             // The tooltip; null shows none.
             public string? Details { get; private set; }
 
-            public string FullText => this.Details == null ? this.Text : $"{this.Text}. {this.Details}";
+            // What a screen reader says: each thing once.
+            public string FullText { get; private set; } = string.Empty;
 
-            internal void Show(PersistentRuleLastResult? last, Func<string, string, string> text)
+            internal void Show(PersistentRuleLastResult? last, Func<string, string, string> text, System.Globalization.CultureInfo culture)
             {
                 this.Details = null;
+                string[] spoken = [];
                 if (last == null)
                 {
                     this.Text = text("Rules_StatusNotApplied", "Not applied yet");
@@ -638,11 +645,12 @@ namespace ThreadPilot.ViewModels
                 else
                 {
                     var result = last.Result;
-                    var when = string.Create(System.Globalization.CultureInfo.CurrentCulture, $"{result.ProcessName}, {last.Time:g}");
+                    var when = string.Create(culture, $"{result.ProcessName}, {last.Time:g}");
                     if (result.Success)
                     {
                         this.Text = text("Rules_StatusApplied", "Applied");
                         this.Details = when;
+                        spoken = [when];
                     }
                     else
                     {
@@ -651,11 +659,16 @@ namespace ThreadPilot.ViewModels
                             : result.UserMessage;
                         this.Text = string.Format(System.Globalization.CultureInfo.CurrentCulture, text("Rules_StatusFailedFormat", "Failed: {0}"), reason);
                         this.Details = result.UserMessage + Environment.NewLine + when;
+                        spoken = reason == result.UserMessage ? [when] : [result.UserMessage, when];
                     }
                 }
 
+                this.FullText = spoken.Aggregate(this.Text, (all, next) => $"{Sentence(all)} {next}");
                 this.OnPropertyChanged(string.Empty);
             }
+
+            private static string Sentence(string value) =>
+                value.Length > 0 && ".!?。！？؟".Contains(value[^1]) ? value : value + ".";
         }
 
         protected override void OnDispose()
