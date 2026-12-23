@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Prioritas memori</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Prioritas I/O</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Mode penetapan CPU</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Periksa ulang afinitas CPU satu kali setelah proses dimulai</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Jeda dalam detik (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">Pilih inti CPU dan gunakan mode “Mask afinitas”. Jika afinitas berubah, pemeriksaan akan memulihkan mask yang tersimpan.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Masukkan jumlah detik berupa bilangan bulat dari 1 hingga 3600.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Jaga sistem tetap terjaga selama proses ini berjalan</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Pilih mask CPU tersimpan untuk inti aturan ini. Mask diedit di halaman Mask CPU.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Preset mask CPU (menentukan inti; mode di atas memilih CPU Sets atau afinitas)</sys:String>

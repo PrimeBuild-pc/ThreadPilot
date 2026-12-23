@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Priorytet pamięci</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Priorytet we/wy</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Tryb przypisywania CPU</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Sprawdź ponownie koligację CPU tylko raz po uruchomieniu</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Opóźnienie w sekundach (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">Wybierz rdzenie CPU i użyj trybu „Maska koligacji”. Jeśli koligacja uległa zmianie, podczas sprawdzania zostanie przywrócona zapisana maska.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Podaj liczbę sekund jako liczbę całkowitą od 1 do 3600.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Nie usypiaj systemu, gdy ten proces działa</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Wybierz zapisaną maskę CPU z rdzeniami dla tej reguły. Maski edytuje się na stronie Maski CPU.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Ustawienie maski CPU (określa rdzenie; powyższy tryb decyduje o CPU Sets lub koligacji)</sys:String>

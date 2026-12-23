@@ -268,6 +268,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Priorità memoria</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Priorità I/O</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Modalità di assegnazione CPU</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Ricontrolla una volta l’affinità CPU dopo l’avvio</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Ritardo in secondi (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">Seleziona i core e la modalità Maschera di affinità. Se l’affinità cambia, il controllo ripristina la maschera salvata.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Inserisci un numero intero di secondi da 1 a 3600.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Impedisci la sospensione mentre il processo è in esecuzione</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Scegli una maschera CPU salvata per i core di questa regola. Le maschere si modificano nella pagina Maschere CPU.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Preset maschera CPU (imposta i core; la modalità sopra decide CPU Set o affinità)</sys:String>

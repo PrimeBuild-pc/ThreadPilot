@@ -101,6 +101,7 @@ namespace ThreadPilot.Services
         private readonly ILogger<PersistentRuleAutoApplyService> logger;
         private readonly IActivityAuditService? activityAuditService;
         private readonly IPersistentRulePriorityVerificationService? priorityVerificationService;
+        private readonly PersistentRuleAffinityVerificationService? affinityVerificationService;
         private readonly IProcessService? processService;
         private readonly Func<DateTimeOffset> nowProvider;
         private readonly TimeSpan cooldown;
@@ -118,8 +119,9 @@ namespace ThreadPilot.Services
             IActivityAuditService? activityAuditService = null,
             IPersistentRulePriorityVerificationService? priorityVerificationService = null,
             IProcessService? processService = null,
-            IEnhancedLoggingService? enhancedLogger = null)
-            : this(ruleStore, matcher, rulesEngine, settingsService, logger, () => DateTimeOffset.UtcNow, DefaultCooldown, activityAuditService, priorityVerificationService, processService, enhancedLogger)
+            IEnhancedLoggingService? enhancedLogger = null,
+            PersistentRuleAffinityVerificationService? affinityVerificationService = null)
+            : this(ruleStore, matcher, rulesEngine, settingsService, logger, () => DateTimeOffset.UtcNow, DefaultCooldown, activityAuditService, priorityVerificationService, processService, enhancedLogger, affinityVerificationService)
         {
         }
 
@@ -134,7 +136,8 @@ namespace ThreadPilot.Services
             IActivityAuditService? activityAuditService = null,
             IPersistentRulePriorityVerificationService? priorityVerificationService = null,
             IProcessService? processService = null,
-            IEnhancedLoggingService? enhancedLogger = null)
+            IEnhancedLoggingService? enhancedLogger = null,
+            PersistentRuleAffinityVerificationService? affinityVerificationService = null)
         {
             this.ruleStore = ruleStore ?? throw new ArgumentNullException(nameof(ruleStore));
             this.matcher = matcher ?? throw new ArgumentNullException(nameof(matcher));
@@ -145,6 +148,7 @@ namespace ThreadPilot.Services
             this.cooldown = cooldown <= TimeSpan.Zero ? DefaultCooldown : cooldown;
             this.activityAuditService = activityAuditService;
             this.priorityVerificationService = priorityVerificationService;
+            this.affinityVerificationService = affinityVerificationService;
             this.processService = processService;
             this.enhancedLogger = enhancedLogger;
         }
@@ -216,6 +220,7 @@ namespace ThreadPilot.Services
             }
 
             this.priorityVerificationService?.MarkProcessExited(processId);
+            this.affinityVerificationService?.MarkProcessExited(processId);
         }
 
         public async Task<IReadOnlyList<PersistentRuleAutoApplyResult>> ApplyNowAsync(
@@ -276,12 +281,12 @@ namespace ThreadPilot.Services
                     !rules.Any(rule => rule.IsEnabled && !string.IsNullOrWhiteSpace(rule.ExecutablePath) && IsPotentialNameMatch(rule, process.Name)))
                 {
                     // Only the all-games rule can be waiting for the path, so the other rules are applied first.
-                    var immediate = await this.ApplyForProcessCoreAsync(process, rules.Where(rule => !rule.AppliesToAllGames).ToList(), source, getOptions, lifetime.Token, force).ConfigureAwait(false);
-                    var allGames = await this.ApplyForProcessCoreAsync(process, rules.Where(rule => rule.AppliesToAllGames).ToList(), source, getOptions, lifetime.Token, force).ConfigureAwait(false);
+                    var immediate = await this.ApplyForProcessCoreAsync(process, rules.Where(rule => !rule.AppliesToAllGames).ToList(), source, getOptions, force, lifetime, cancellationToken).ConfigureAwait(false);
+                    var allGames = await this.ApplyForProcessCoreAsync(process, rules.Where(rule => rule.AppliesToAllGames).ToList(), source, getOptions, force, lifetime, cancellationToken).ConfigureAwait(false);
                     return immediate.Concat(allGames).ToList();
                 }
 
-                return await this.ApplyForProcessCoreAsync(process, rules, source, getOptions, lifetime.Token, force).ConfigureAwait(false);
+                return await this.ApplyForProcessCoreAsync(process, rules, source, getOptions, force, lifetime, cancellationToken).ConfigureAwait(false);
             }
             finally
             {
@@ -300,9 +305,12 @@ namespace ThreadPilot.Services
             IReadOnlyList<PersistentProcessRule> rules,
             string source,
             Func<ProcessModel, PersistentRuleApplyOptions>? getOptions,
-            CancellationToken cancellationToken,
-            bool force)
+            bool force,
+            CancellationTokenSource applicationLifetime,
+            CancellationToken monitorLifetime)
         {
+            // The per-application token source is disposed on return. Only the monitor token outlives the initial apply.
+            var cancellationToken = applicationLifetime.Token;
             cancellationToken.ThrowIfCancellationRequested();
             var now = this.nowProvider();
 
@@ -445,6 +453,20 @@ namespace ThreadPilot.Services
                 var applyResults = preserved == PersistentRuleApplyOptions.None
                     ? await this.rulesEngine.ApplyMatchingRulesAsync(process, Filter, cancellationToken).ConfigureAwait(false)
                     : await this.rulesEngine.ApplyMatchingRulesAsync(process, Filter, preserved, cancellationToken).ConfigureAwait(false);
+
+                if (!force && this.affinityVerificationService != null && !options.HasFlag(PersistentRuleApplyOptions.PreserveAffinity)
+                    && applyResults.Any(result => result.AffinityApplied))
+                {
+                    // A more specific matching rule can supersede an earlier affinity setting.
+                    var winner = PersistentRuleResolution.MatchInApplyOrder(candidates, process, this.matcher).LastOrDefault(rule => rule.ApplyAffinityOnStart);
+                    if (winner != null && applyResults.Any(result => result.RuleId == winner.Id && result.AffinityApplied
+                        && !result.IsAccessDenied && !result.IsAntiCheatLikely && !result.IsProcessExited))
+                    {
+                        TaskSafety.FireAndForget(
+                            this.affinityVerificationService.ScheduleAsync(winner, process, getOptions, monitorLifetime),
+                            ex => this.logger.LogWarning(ex, "Delayed affinity verification failed for PID {ProcessId}", process.ProcessId));
+                    }
+                }
 
                 var results = applyResults.Select(PersistentRuleAutoApplyResult.FromApplyResult).ToList();
                 foreach (var result in results)

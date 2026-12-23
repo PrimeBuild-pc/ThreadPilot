@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Prioridade de memória</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Prioridade de E/S</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Modo de atribuição de CPU</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Verificar novamente a afinidade de CPU uma vez após a inicialização</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Atraso em segundos (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">Selecione os núcleos da CPU e use o modo “Máscara de afinidade”. Se a afinidade tiver mudado, a verificação restaurará a máscara salva.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Insira um número inteiro de segundos entre 1 e 3600.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Manter o sistema ativo enquanto este processo é executado</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Escolha uma máscara de CPU salva para os núcleos desta regra. As máscaras são editadas na página Máscaras de CPU.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Predefinição de máscara de CPU (define os núcleos; o modo acima decide entre CPU Sets e afinidade)</sys:String>

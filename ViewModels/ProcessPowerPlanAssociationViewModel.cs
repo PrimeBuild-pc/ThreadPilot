@@ -4,6 +4,7 @@ namespace ThreadPilot.ViewModels
     using System.Collections.Generic;
     using System.Collections.ObjectModel;
     using System.ComponentModel;
+    using System.Globalization;
     using System.IO;
     using System.Linq;
     using System.Threading.Tasks;
@@ -180,6 +181,7 @@ namespace ThreadPilot.ViewModels
                 var selectedId = this.SelectedSavedProcessRule?.Id;
                 var pending = this.HasPendingRuleChanges;
                 var edit = (this.SavedRuleIsEnabled, this.SavedRulePreventSleep, this.SavedRulePriority, this.SavedRuleMemoryPriority, this.SavedRuleIoPriority, this.SavedRuleEfficiencyMode, this.SavedRuleCpuAssignmentMode, this.SavedRuleCoreMask);
+                var verification = (this.SavedRuleVerifyAffinityAfterStart, this.SavedRuleAffinityDelayText);
 
                 this.SavedProcessRules.Clear();
                 foreach (var rule in rules.OrderByDescending(rule => rule.AppliesToAllGames).ThenBy(rule => rule.ProcessName, StringComparer.OrdinalIgnoreCase))
@@ -191,6 +193,7 @@ namespace ThreadPilot.ViewModels
                 if (pending && this.SelectedSavedProcessRule != null)
                 {
                     (this.SavedRuleIsEnabled, this.SavedRulePreventSleep, this.SavedRulePriority, this.SavedRuleMemoryPriority, this.SavedRuleIoPriority, this.SavedRuleEfficiencyMode, this.SavedRuleCpuAssignmentMode, this.SavedRuleCoreMask) = edit;
+                    (this.SavedRuleVerifyAffinityAfterStart, this.SavedRuleAffinityDelayText) = verification;
                 }
 
                 this.HasSavedProcessRules = this.SavedProcessRules.Count > 0;
@@ -312,6 +315,7 @@ namespace ThreadPilot.ViewModels
         // carried through untouched by the update.
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(HasPendingRuleChanges))]
+        [NotifyPropertyChangedFor(nameof(CanConfigureAffinityVerification))]
         private SavedProcessRule? selectedSavedProcessRule;
 
         [ObservableProperty]
@@ -340,7 +344,23 @@ namespace ThreadPilot.ViewModels
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(HasPendingRuleChanges))]
+        [NotifyPropertyChangedFor(nameof(CanConfigureAffinityVerification))]
         private string savedRuleCpuAssignmentMode = nameof(CpuAssignmentMode.AffinityMask);
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasPendingRuleChanges))]
+        private bool savedRuleVerifyAffinityAfterStart = true;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasPendingRuleChanges))]
+        private string savedRuleAffinityDelayText = string.Empty;
+
+        public bool CanConfigureAffinityVerification =>
+            this.SavedRuleCpuAssignmentMode == nameof(CpuAssignmentMode.AffinityMask) &&
+            (this.SavedRuleCoreMask is { } mask
+                ? mask.SelectedCoreCount > 0 && !mask.BoolMask.Skip(64).Any(selected => selected)
+                : this.SelectedSavedProcessRule?.Source is { ApplyAffinityOnStart: true } rule &&
+                    PersistentRuleAffinityVerificationService.ProcessMask(rule) != null);
 
         public const string NoneOption = "None";
 
@@ -402,6 +422,8 @@ namespace ThreadPilot.ViewModels
             this.SavedRuleIoPriority = rule.IoPriority?.ToString() ?? NoneOption;
             this.SavedRuleEfficiencyMode = rule.EfficiencyMode?.ToString() ?? NoneOption;
             this.SavedRuleCpuAssignmentMode = rule.CpuAssignmentMode.ToString();
+            this.SavedRuleVerifyAffinityAfterStart = rule.VerifyAffinityAfterStart;
+            this.SavedRuleAffinityDelayText = rule.AffinityVerificationDelaySeconds.ToString(CultureInfo.CurrentCulture);
         }
 
         // The cores of a rule can now be set without the process running: the Process tab needs a
@@ -410,6 +432,7 @@ namespace ThreadPilot.ViewModels
         // is what the Masks tab exists to define, rather than a second per-core picker.
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(HasPendingRuleChanges))]
+        [NotifyPropertyChangedFor(nameof(CanConfigureAffinityVerification))]
         private CoreMask? savedRuleCoreMask;
 
         public bool HasPendingRuleChanges => this.SelectedSavedProcessRule is { } selected &&
@@ -419,6 +442,8 @@ namespace ThreadPilot.ViewModels
              this.SavedRuleMemoryPriority != (selected.Source.MemoryPriority?.ToString() ?? NoneOption) ||
              this.SavedRuleIoPriority != (selected.Source.IoPriority?.ToString() ?? NoneOption) ||
              this.SavedRuleEfficiencyMode != (selected.Source.EfficiencyMode?.ToString() ?? NoneOption) ||
+             this.SavedRuleVerifyAffinityAfterStart != selected.Source.VerifyAffinityAfterStart ||
+             this.SavedRuleAffinityDelayText != selected.Source.AffinityVerificationDelaySeconds.ToString(CultureInfo.CurrentCulture) ||
              this.SavedRuleCpuAssignmentMode != selected.Source.CpuAssignmentMode.ToString());
 
         [RelayCommand]
@@ -430,9 +455,23 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
+            if (!int.TryParse(this.SavedRuleAffinityDelayText, NumberStyles.None, CultureInfo.CurrentCulture, out var delay) ||
+                delay is < PersistentProcessRule.MinAffinityVerificationDelaySeconds or > PersistentProcessRule.MaxAffinityVerificationDelaySeconds)
+            {
+                if (this.CanConfigureAffinityVerification && this.SavedRuleVerifyAffinityAfterStart)
+                {
+                    this.ShowConfigurationError(this.Localize("Rules_InvalidAffinityDelay", "Enter a whole number of seconds from 1 to 3600."));
+                    return;
+                }
+
+                delay = selected.Source.AffinityVerificationDelaySeconds;
+            }
+
             var updated = selected.Source with
             {
                 IsEnabled = this.SavedRuleIsEnabled,
+                VerifyAffinityAfterStart = this.SavedRuleVerifyAffinityAfterStart,
+                AffinityVerificationDelaySeconds = delay,
                 PreventSystemSleepWhileRunning = this.SavedRulePreventSleep,
                 Priority = ParseOption<System.Diagnostics.ProcessPriorityClass>(this.SavedRulePriority),
                 MemoryPriority = ParseOption<ProcessMemoryPriority>(this.SavedRuleMemoryPriority),

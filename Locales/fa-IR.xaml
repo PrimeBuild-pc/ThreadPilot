@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">اولویت حافظه</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">اولویت ورودی/خروجی</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">حالت تخصیص پردازنده</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">بررسی دوبارهٔ وابستگی پردازنده فقط یک بار پس از اجرا</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">تأخیر بر حسب ثانیه (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">هسته‌های پردازنده را انتخاب کنید و از حالت «ماسک وابستگی» استفاده کنید. اگر وابستگی تغییر کرده باشد، هنگام بررسی ماسک ذخیره‌شده بازیابی می‌شود.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">تعداد ثانیه‌ها را به‌صورت عددی صحیح از 1 تا 3600 وارد کنید.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">بیدار نگه داشتن سیستم هنگام اجرای این پردازش</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">برای هسته‌های این قانون یک ماسک پردازنده ذخیره‌شده انتخاب کنید. ماسک‌ها در صفحه ماسک‌های پردازنده ویرایش می‌شوند.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">پیش‌تنظیم ماسک پردازنده (هسته‌ها را انتخاب می‌کند؛ حالت بالا میان CPU Sets و وابستگی تصمیم می‌گیرد)</sys:String>

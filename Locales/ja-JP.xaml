@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">メモリ優先度</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">I/O 優先度</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU 割り当てモード</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">起動後に CPU アフィニティを 1 回だけ再確認する</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">遅延時間（1～3600 秒）</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">CPU コアを選択し、「アフィニティ マスク」モードを使用してください。アフィニティが変更されている場合は、再確認時に保存済みのマスクを復元します。</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">秒数は 1 から 3600 までの整数で入力してください。</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">このプロセスの実行中はシステムをスリープさせない</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">このルールのコアに使う保存済み CPU マスクを選択します。マスクは CPU マスク ページで編集します。</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU マスクのプリセット (コアを決めます。CPU Sets かアフィニティかは上のモードで決まります)</sys:String>

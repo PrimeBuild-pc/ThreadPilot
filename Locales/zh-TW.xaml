@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">記憶體優先順序</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">I/O 優先順序</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU 指派模式</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">啟動後再檢查一次 CPU 親和性</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">延遲秒數（1–3600）</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">選取 CPU 核心並使用「親和性遮罩」模式。若親和性已變更，重新檢查時會還原已儲存的遮罩。</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">請輸入 1 到 3600 之間的整數秒數。</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">此處理程序執行時讓系統保持喚醒</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">為此規則的核心選擇已儲存的 CPU 遮罩。遮罩在「CPU 遮罩」頁面編輯。</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU 遮罩組合（決定核心；上方模式決定使用 CPU Sets 或親和性）</sys:String>

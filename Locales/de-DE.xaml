@@ -268,6 +268,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Speicherpriorität</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">E/A-Priorität</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU-Zuweisungsmodus</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">CPU-Affinität nach dem Start einmal prüfen</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Verzögerung in Sekunden (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">Wählen Sie CPU-Kerne und den Modus „Affinitätsmaske“. Bei einer Änderung stellt die Prüfung die gespeicherte Maske wieder her.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Geben Sie eine ganze Zahl von 1 bis 3600 Sekunden ein.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">System wach halten, solange dieser Prozess läuft</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Wählen Sie eine gespeicherte CPU-Maske für die Kerne dieser Regel. Masken werden auf der Seite „CPU-Masken“ bearbeitet.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU-Masken-Vorlage (legt die Kerne fest; der Modus oben entscheidet CPU-Sets oder Affinität)</sys:String>

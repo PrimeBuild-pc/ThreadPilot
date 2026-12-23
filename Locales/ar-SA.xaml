@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">أولوية الذاكرة</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">أولوية الإدخال/الإخراج</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">وضع تعيين المعالج</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">إعادة التحقق من تقارب المعالج مرة واحدة بعد بدء التشغيل</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">التأخير بالثواني (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">اختر أنوية المعالج واستخدم وضع «قناع التقارب». إذا تغيّر التقارب، فسيُستعاد القناع المحفوظ عند التحقق.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">أدخل عددًا صحيحًا من الثواني بين 1 و3600.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">إبقاء النظام مستيقظًا أثناء تشغيل هذه العملية</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">اختر قناع معالج محفوظًا لأنوية هذه القاعدة. تُعدَّل الأقنعة في صفحة أقنعة المعالج.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">إعداد قناع المعالج المسبق (يحدد الأنوية؛ والوضع أعلاه يقرر CPU Sets أو التقارب)</sys:String>

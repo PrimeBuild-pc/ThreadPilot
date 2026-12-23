@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Độ ưu tiên bộ nhớ</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Độ ưu tiên I/O</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Chế độ gán CPU</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Kiểm tra lại CPU affinity một lần sau khi khởi chạy</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Độ trễ tính bằng giây (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">Chọn các lõi CPU và dùng chế độ “Mặt nạ affinity”. Nếu affinity đã thay đổi, lần kiểm tra này sẽ khôi phục mặt nạ đã lưu.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Nhập số giây là một số nguyên từ 1 đến 3600.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Giữ hệ thống thức khi tiến trình này đang chạy</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Chọn mặt nạ CPU đã lưu làm lõi cho quy tắc này. Mặt nạ được sửa ở trang Mặt nạ CPU.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Mẫu mặt nạ CPU (quyết định lõi; chế độ phía trên quyết định CPU Sets hay affinity)</sys:String>

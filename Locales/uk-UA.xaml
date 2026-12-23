@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Пріоритет пам'яті</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Пріоритет введення-виведення</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Режим призначення CPU</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Повторно перевірити прив'язку до процесорів один раз після запуску</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Затримка в секундах (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">Виберіть ядра процесора й увімкніть режим «Маска прив'язки». Якщо прив'язка змінилася, під час перевірки буде відновлено збережену маску.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Введіть цілу кількість секунд від 1 до 3600.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Не давати системі засинати, поки працює цей процес</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Виберіть збережену маску CPU для ядер цього правила. Маски редагуються на сторінці «Маски CPU».</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Шаблон маски CPU (вибирає ядра; режим вище визначає: CPU Sets чи прив'язка)</sys:String>
