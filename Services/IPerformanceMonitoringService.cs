@@ -32,6 +32,9 @@ namespace ThreadPilot.Services
     {
         public DateTime Timestamp { get; set; } = DateTime.UtcNow;
 
+        // For display; Timestamp stays UTC for the history cutoff.
+        public DateTime LocalTimestamp => this.Timestamp.ToLocalTime();
+
         public double TotalCpuUsage { get; set; }
 
         public long TotalMemoryUsage { get; set; }
