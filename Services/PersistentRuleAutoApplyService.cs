@@ -8,6 +8,7 @@ namespace ThreadPilot.Services
     using System.IO;
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
+    using ThreadPilot.Helpers;
 
     public interface IPersistentRuleAutoApplyService
     {
@@ -271,6 +272,15 @@ namespace ThreadPilot.Services
 
             try
             {
+                if (source == "ProcessStarted" && string.IsNullOrWhiteSpace(process.ExecutablePath) &&
+                    !rules.Any(rule => rule.IsEnabled && !string.IsNullOrWhiteSpace(rule.ExecutablePath) && IsPotentialNameMatch(rule, process.Name)))
+                {
+                    // Only the all-games rule can be waiting for the path, so the other rules are applied first.
+                    var immediate = await this.ApplyForProcessCoreAsync(process, rules.Where(rule => !rule.AppliesToAllGames).ToList(), source, getOptions, lifetime.Token, force).ConfigureAwait(false);
+                    var allGames = await this.ApplyForProcessCoreAsync(process, rules.Where(rule => rule.AppliesToAllGames).ToList(), source, getOptions, lifetime.Token, force).ConfigureAwait(false);
+                    return immediate.Concat(allGames).ToList();
+                }
+
                 return await this.ApplyForProcessCoreAsync(process, rules, source, getOptions, lifetime.Token, force).ConfigureAwait(false);
             }
             finally
@@ -295,6 +305,13 @@ namespace ThreadPilot.Services
         {
             cancellationToken.ThrowIfCancellationRequested();
             var now = this.nowProvider();
+
+            // The all-games rule needs the path too, but only a process that just started is worth waiting for:
+            // a snapshot holds many processes whose path is never readable.
+            var justStarted = source == "ProcessStarted";
+            bool NeedsPath(PersistentProcessRule rule) =>
+                !string.IsNullOrWhiteSpace(rule.ExecutablePath) || (justStarted && rule.AppliesToAllGames && GameBoostProcessLists.CouldBeGame(
+                    process.Name, this.settingsService.Settings.GameBoostManualGames, this.settingsService.Settings.GameBoostExcludedGames));
             var potentialRules = rules
                 .Where(rule => rule.IsEnabled && IsPotentialNameMatch(rule, process.Name))
                 .ToList();
@@ -304,9 +321,12 @@ namespace ThreadPilot.Services
                 return Array.Empty<PersistentRuleAutoApplyResult>();
             }
 
+            var logRetry = potentialRules.Any(rule => !string.IsNullOrWhiteSpace(rule.ExecutablePath));
+            Task LogRetryAsync(string outcome) => logRetry ? this.LogPathRetryAsync(process, outcome) : Task.CompletedTask;
+
             if (this.processService != null &&
                 string.IsNullOrWhiteSpace(process.ExecutablePath) &&
-                potentialRules.Any(rule => !string.IsNullOrWhiteSpace(rule.ExecutablePath)))
+                potentialRules.Any(NeedsPath))
             {
                 // Capture creation time with query-only access so a reused PID cannot receive this retry.
                 var identity = TryGetProcessStartTime(process.ProcessId);
@@ -319,8 +339,8 @@ namespace ThreadPilot.Services
 
                 if (string.IsNullOrWhiteSpace(process.ExecutablePath) && identity != null)
                 {
-                    source += "/PathRetry";
-                    await this.LogPathRetryAsync(process, "scheduled (up to 3 retries over 3 seconds)").ConfigureAwait(false);
+                    source += logRetry ? "/PathRetry" : string.Empty;
+                    await LogRetryAsync("scheduled (up to 3 retries over 3 seconds)").ConfigureAwait(false);
                     try
                     {
                         foreach (var delay in new[] { 250, 750, 2000 })
@@ -328,13 +348,13 @@ namespace ThreadPilot.Services
                             await Task.Delay(delay, cancellationToken).ConfigureAwait(false);
                             if (!this.IsEnabled() || !IsOriginalProcessRunning(process.ProcessId, identity.Value))
                             {
-                                await this.LogPathRetryAsync(process, "stopped: process exited or automation disabled").ConfigureAwait(false);
+                                await LogRetryAsync("stopped: process exited or automation disabled").ConfigureAwait(false);
                                 return Array.Empty<PersistentRuleAutoApplyResult>();
                             }
 
                             rules = await this.ruleStore.LoadAsync().ConfigureAwait(false);
                             potentialRules = rules.Where(rule => rule.IsEnabled && IsPotentialNameMatch(rule, process.Name)).ToList();
-                            if (!potentialRules.Any(rule => !string.IsNullOrWhiteSpace(rule.ExecutablePath)))
+                            if (!potentialRules.Any(NeedsPath))
                             {
                                 break;
                             }
@@ -343,7 +363,7 @@ namespace ThreadPilot.Services
                             cancellationToken.ThrowIfCancellationRequested();
                             if (!IsOriginalProcessRunning(process.ProcessId, identity.Value))
                             {
-                                await this.LogPathRetryAsync(process, "stopped: original process exited").ConfigureAwait(false);
+                                await LogRetryAsync("stopped: original process exited").ConfigureAwait(false);
                                 return Array.Empty<PersistentRuleAutoApplyResult>();
                             }
 
@@ -353,19 +373,19 @@ namespace ThreadPilot.Services
                             }
                         }
 
-                        await this.LogPathRetryAsync(process, string.IsNullOrWhiteSpace(process.ExecutablePath)
+                        await LogRetryAsync(string.IsNullOrWhiteSpace(process.ExecutablePath)
                             ? "finished: path still unavailable or rule removed"
                             : "recovered: matching current rules against refreshed path").ConfigureAwait(false);
                     }
                     catch (OperationCanceledException)
                     {
-                        await this.LogPathRetryAsync(process, "cancelled: monitoring stopped or process exited").ConfigureAwait(false);
+                        await LogRetryAsync("cancelled: monitoring stopped or process exited").ConfigureAwait(false);
                         throw;
                     }
                 }
                 else if (string.IsNullOrWhiteSpace(process.ExecutablePath))
                 {
-                    await this.LogPathRetryAsync(process, "skipped: original process identity unavailable").ConfigureAwait(false);
+                    await LogRetryAsync("skipped: original process identity unavailable").ConfigureAwait(false);
                 }
             }
 
@@ -377,7 +397,7 @@ namespace ThreadPilot.Services
 
             if (source.EndsWith("/PathRetry", StringComparison.Ordinal))
             {
-                await this.LogPathRetryAsync(process, $"matched {candidates.Count} current rules").ConfigureAwait(false);
+                await LogRetryAsync($"matched {candidates.Count} current rules").ConfigureAwait(false);
             }
 
             if (candidates.Count == 0)
@@ -438,7 +458,7 @@ namespace ThreadPilot.Services
 
                 if (source.EndsWith("/PathRetry", StringComparison.Ordinal))
                 {
-                    await this.LogPathRetryAsync(process, $"completed: {results.Count(result => result.Success)} succeeded, {results.Count(result => !result.Success)} failed").ConfigureAwait(false);
+                    await LogRetryAsync($"completed: {results.Count(result => result.Success)} succeeded, {results.Count(result => !result.Success)} failed").ConfigureAwait(false);
                 }
 
                 return results;
@@ -453,7 +473,7 @@ namespace ThreadPilot.Services
 
                 if (source.EndsWith("/PathRetry", StringComparison.Ordinal))
                 {
-                    await this.LogPathRetryAsync(process, $"apply failed: {ex.Message}").ConfigureAwait(false);
+                    await LogRetryAsync($"apply failed: {ex.Message}").ConfigureAwait(false);
                 }
 
                 return selectedRules
@@ -463,7 +483,7 @@ namespace ThreadPilot.Services
                         RuleId = rule.Id,
                         ProcessId = process.ProcessId,
                         ProcessName = process.Name,
-                        UserMessage = "ThreadPilot could not apply the saved rule.",
+                        UserMessage = UiText.Text("Msg_PersistentRuleAutoApply_ThreadpilotCouldNotApplyThe", "ThreadPilot could not apply the saved rule."),
                         TechnicalMessage = ex.Message,
                     })
                     .ToList();
@@ -649,22 +669,22 @@ namespace ThreadPilot.Services
         {
             if (result.PriorityVerified)
             {
-                return $"Saved rule priority verified immediately for {result.ProcessName} as {result.ObservedPriority}.";
+                return UiText.Text("Msg_PersistentRuleAutoApply_SavedRulePriorityVerifiedImmediately", "Saved rule priority verified immediately for {0} as {1}.", result.ProcessName, result.ObservedPriority);
             }
 
             if (result.RequestedPriority.HasValue && result.ObservedPriority.HasValue)
             {
-                return $"Saved rule priority requested for {result.ProcessName}, but observed {result.ObservedPriority} instead of {result.RequestedPriority}.";
+                return UiText.Text("Msg_PersistentRuleAutoApply_SavedRulePriorityRequestedFor", "Saved rule priority requested for {0}, but observed {1} instead of {2}.", result.ProcessName, result.ObservedPriority, result.RequestedPriority);
             }
 
             if (result.RequestedPriority.HasValue && result.PriorityVerificationUnavailable)
             {
-                return $"Saved rule priority requested for {result.ProcessName}, but verification was unavailable: {result.UserMessage}";
+                return UiText.Text("Msg_PersistentRuleAutoApply_SavedRulePriorityRequestedFor2", "Saved rule priority requested for {0}, but verification was unavailable: {1}", result.ProcessName, result.UserMessage);
             }
 
             return result.Success
-                ? $"Auto-applied saved rule for {result.ProcessName}."
-                : $"Failed to auto-apply saved rule for {result.ProcessName}: {result.UserMessage}";
+                ? UiText.Text("Msg_PersistentRuleAutoApply_AutoAppliedSavedRuleFor", "Auto-applied saved rule for {0}.", result.ProcessName)
+                : UiText.Text("Msg_PersistentRuleAutoApply_FailedToAutoApplySaved", "Failed to auto-apply saved rule for {0}: {1}", result.ProcessName, result.UserMessage);
         }
 
         private bool IsEnabled() =>
@@ -672,6 +692,11 @@ namespace ThreadPilot.Services
 
         private static bool IsPotentialNameMatch(PersistentProcessRule rule, string processName)
         {
+            if (rule.AppliesToAllGames)
+            {
+                return true;
+            }
+
             var candidateName = !string.IsNullOrWhiteSpace(rule.ProcessName)
                 ? rule.ProcessName
                 : Path.GetFileNameWithoutExtension(rule.ExecutablePath);

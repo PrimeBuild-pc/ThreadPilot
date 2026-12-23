@@ -45,8 +45,8 @@ namespace ThreadPilot.Helpers
             var result = showUnsavedSettingsPromptAsync != null
                 ? await showUnsavedSettingsPromptAsync()
                 : ThreadPilot.Helpers.AppMessageBox.Show(
-                    "You have unsaved changes in Settings.\n\nChoose an action:\n- Yes: Save changes\n- No: Discard changes\n- Cancel: Stay on current tab",
-                    "Unsaved Settings",
+                    UiText.Text("Msg_NavigationBehavior_YouHaveUnsavedChangesIn", "You have unsaved changes in Settings.\n\nChoose an action:\n- Yes: Save changes\n- No: Discard changes\n- Cancel: Stay on current tab"),
+                    UiText.Text("Msg_NavigationBehavior_UnsavedSettings", "Unsaved Settings"),
                     MessageBoxButton.YesNoCancel,
                     MessageBoxImage.Warning);
 

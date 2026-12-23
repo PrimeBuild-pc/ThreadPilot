@@ -9,6 +9,7 @@ namespace ThreadPilot.Services
     using System.Threading.Tasks;
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
+    using ThreadPilot.Helpers;
 
     /// <summary>
     /// Measures ISR and DPC time per kernel driver, like LatencyMon: a private real-time kernel ETW session
@@ -51,7 +52,7 @@ namespace ThreadPilot.Services
         {
             if (Interlocked.Exchange(ref this.running, 1) == 1)
             {
-                return this.Fail(duration, "A driver trace is already running");
+                return this.Fail(duration, UiText.Text("Msg_DriverInterruptTracer_ADriverTraceIsAlready", "A driver trace is already running"));
             }
 
             try
@@ -59,7 +60,7 @@ namespace ThreadPilot.Services
                 var modules = ReadDriverModules();
                 if (modules is null)
                 {
-                    return this.Fail(duration, "Kernel driver list not readable (administrator rights required)");
+                    return this.Fail(duration, UiText.Text("Msg_DriverInterruptTracer_KernelDriverListNotReadable", "Kernel driver list not readable (administrator rights required)"));
                 }
 
                 var accumulator = new DriverLoadAccumulator(modules.Value.Bases, modules.Value.Names, Stopwatch.Frequency);
@@ -71,7 +72,7 @@ namespace ThreadPilot.Services
 
                 if (accumulator.EventCount == 0)
                 {
-                    return this.Fail(duration, "The trace received no interrupt or DPC events");
+                    return this.Fail(duration, UiText.Text("Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt", "The trace received no interrupt or DPC events"));
                 }
 
                 IReadOnlyList<InterruptDevice> devices = [];
@@ -128,9 +129,9 @@ namespace ThreadPilot.Services
                 {
                     return status switch
                     {
-                        ErrorAccessDenied => "Starting a kernel trace requires administrator rights",
-                        ErrorNoSystemResources => "Windows refused the trace: too many kernel trace sessions are running",
-                        _ => $"Windows refused the kernel trace (error {status})",
+                        ErrorAccessDenied => UiText.Text("Msg_DriverInterruptTracer_StartingAKernelTraceRequires", "Starting a kernel trace requires administrator rights"),
+                        ErrorNoSystemResources => UiText.Text("Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo", "Windows refused the trace: too many kernel trace sessions are running"),
+                        _ => UiText.Text("Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace", "Windows refused the kernel trace (error {0})", status),
                     };
                 }
 
@@ -149,7 +150,7 @@ namespace ThreadPilot.Services
                 processHandle = OpenTraceW(ref logfile);
                 if (processHandle == InvalidProcessTraceHandle)
                 {
-                    return $"The kernel trace could not be opened (error {Marshal.GetLastWin32Error()})";
+                    return UiText.Text("Msg_DriverInterruptTracer_TheKernelTraceCouldNot", "The kernel trace could not be opened (error {0})", Marshal.GetLastWin32Error());
                 }
 
                 var handle = processHandle;

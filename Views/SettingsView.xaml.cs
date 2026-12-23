@@ -4,6 +4,7 @@ namespace ThreadPilot.Views
     using System.Windows.Controls;
     using ThreadPilot.Services;
     using ThreadPilot.ViewModels;
+    using ThreadPilot.Helpers;
 
     public partial class SettingsView : System.Windows.Controls.UserControl
     {
@@ -24,7 +25,7 @@ namespace ThreadPilot.Views
         {
             if (System.Windows.Application.Current is not App app
                 || Window.GetWindow(this) is not MainWindow window
-                || !UninstallCleanup.TryChooseOptions("Clean up ThreadPilot before uninstalling", out var purge, out var restore))
+                || !UninstallCleanup.TryChooseOptions(UiText.Text("Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling", "Clean up ThreadPilot before uninstalling"), out var purge, out var restore))
             {
                 return;
             }

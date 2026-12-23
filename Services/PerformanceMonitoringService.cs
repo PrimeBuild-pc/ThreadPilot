@@ -78,7 +78,11 @@ namespace ThreadPilot.Services
             this.cpuCoreCounters = new List<(int LogicalProcessorIndex, PerformanceCounter Counter)>();
         }
 
-        public async Task<SystemPerformanceMetrics> GetSystemMetricsAsync(bool lightweight = false)
+        // Creating and reading performance counters and querying WMI block: never do it on the caller's (UI) thread.
+        public Task<SystemPerformanceMetrics> GetSystemMetricsAsync(bool lightweight = false) =>
+            Task.Run(() => this.CollectSystemMetricsAsync(lightweight));
+
+        private async Task<SystemPerformanceMetrics> CollectSystemMetricsAsync(bool lightweight)
         {
             try
             {
@@ -131,7 +135,9 @@ namespace ThreadPilot.Services
             }
         }
 
-        public async Task<List<CpuCoreUsage>> GetCpuCoreUsageAsync()
+        public Task<List<CpuCoreUsage>> GetCpuCoreUsageAsync() => Task.Run(this.CollectCpuCoreUsageAsync);
+
+        private async Task<List<CpuCoreUsage>> CollectCpuCoreUsageAsync()
         {
             var coreUsages = new List<CpuCoreUsage>();
 
@@ -173,7 +179,9 @@ namespace ThreadPilot.Services
                 PhysicalCoreId = GetPhysicalCoreId(sample.LogicalProcessorIndex, topology),
             }).ToList();
 
-        public async Task<MemoryUsageInfo> GetMemoryUsageAsync()
+        public Task<MemoryUsageInfo> GetMemoryUsageAsync() => Task.Run(this.CollectMemoryUsage);
+
+        private MemoryUsageInfo CollectMemoryUsage()
         {
             try
             {

@@ -13,6 +13,7 @@ namespace ThreadPilot.ViewModels
     using ThreadPilot.Models;
     using ThreadPilot.Services;
     using ThreadPilot.ViewModels;
+    using ThreadPilot.Helpers;
 
     public partial class PowerPlanViewModel : BaseViewModel
     {
@@ -81,7 +82,7 @@ namespace ThreadPilot.ViewModels
                 }
                 catch (Exception ex)
                 {
-                    System.Diagnostics.Debug.WriteLine($"Power plan refresh timer error: {ex.Message}");
+                    System.Diagnostics.Debug.WriteLine(UiText.Text("Msg_PowerPlan_PowerPlanRefreshTimerError", "Power plan refresh timer error: {0}", ex.Message));
                 }
                 finally
                 {
@@ -129,7 +130,7 @@ namespace ThreadPilot.ViewModels
                 }
                 catch (Exception ex)
                 {
-                    System.Diagnostics.Debug.WriteLine($"Power plan immediate refresh error: {ex.Message}");
+                    System.Diagnostics.Debug.WriteLine(UiText.Text("Msg_PowerPlan_PowerPlanImmediateRefreshError", "Power plan immediate refresh error: {0}", ex.Message));
                 }
             });
         }
@@ -142,13 +143,13 @@ namespace ThreadPilot.ViewModels
         {
             try
             {
-                this.SetStatus("Loading power plans...");
+                this.SetStatus(UiText.Text("Msg_PowerPlan_LoadingPowerPlans", "Loading power plans..."));
                 await this.RefreshPowerPlansCoreAsync(reportStatus: false);
-                this.SetStatus("Power plans loaded.", false);
+                this.SetStatus(UiText.Text("Msg_PowerPlan_PowerPlansLoaded", "Power plans loaded."), false);
             }
             catch (Exception ex)
             {
-                await this.SetOperationFailedAsync($"Error loading power plans: {ex.Message}", "PowerPlanLoadFailed");
+                await this.SetOperationFailedAsync(UiText.Text("Msg_PowerPlan_ErrorLoadingPowerPlans", "Error loading power plans: {0}", ex.Message), "PowerPlanLoadFailed");
             }
         }
 
@@ -166,7 +167,7 @@ namespace ThreadPilot.ViewModels
             }
             catch (Exception ex)
             {
-                await this.SetOperationFailedAsync($"Error refreshing power plans: {ex.Message}", "PowerPlanRefreshFailed");
+                await this.SetOperationFailedAsync(UiText.Text("Msg_PowerPlan_ErrorRefreshingPowerPlans", "Error refreshing power plans: {0}", ex.Message), "PowerPlanRefreshFailed");
             }
         }
 
@@ -181,24 +182,24 @@ namespace ThreadPilot.ViewModels
             try
             {
                 var targetPlan = this.SelectedPowerPlan;
-                this.SetStatus($"Setting active power plan to {targetPlan.Name}...");
+                this.SetStatus(UiText.Text("Msg_PowerPlan_SettingActivePowerPlanTo", "Setting active power plan to {0}...", targetPlan.Name));
                 var success = await this.powerPlanService.SetActivePowerPlan(targetPlan);
 
                 if (success)
                 {
                     this.ActivePowerPlan = targetPlan;
                     await this.RefreshPowerPlansCoreAsync(reportStatus: false);
-                    this.SetStatus($"Power plan applied: {targetPlan.Name}.", false);
+                    this.SetStatus(UiText.Text("Msg_PowerPlan_PowerPlanApplied", "Power plan applied: {0}.", targetPlan.Name), false);
                     await this.LogUserActionAsync("PowerPlanApplied", $"Applied power plan {targetPlan.Name}", $"Guid: {targetPlan.Guid}");
                 }
                 else
                 {
-                    await this.SetOperationFailedAsync($"Failed to set power plan {targetPlan.Name}", "PowerPlanApplyFailed");
+                    await this.SetOperationFailedAsync(UiText.Text("Msg_PowerPlan_FailedToSetPowerPlan", "Failed to set power plan {0}", targetPlan.Name), "PowerPlanApplyFailed");
                 }
             }
             catch (Exception ex)
             {
-                await this.SetOperationFailedAsync($"Error setting power plan: {ex.Message}", "PowerPlanApplyFailed");
+                await this.SetOperationFailedAsync(UiText.Text("Msg_Process_ErrorSettingPowerPlan", "Error setting power plan: {0}", ex.Message), "PowerPlanApplyFailed");
             }
         }
 
@@ -213,23 +214,23 @@ namespace ThreadPilot.ViewModels
             try
             {
                 var customPlan = this.SelectedCustomPlan;
-                this.SetStatus($"Importing custom power plan {customPlan.Name}...");
+                this.SetStatus(UiText.Text("Msg_PowerPlan_ImportingCustomPowerPlan", "Importing custom power plan {0}...", customPlan.Name));
                 var success = await this.powerPlanService.ImportCustomPowerPlan(customPlan.FilePath);
 
                 if (success)
                 {
                     await this.RefreshPowerPlansCoreAsync(reportStatus: false);
-                    this.SetStatus($"Power plan imported: {customPlan.Name}.", false);
+                    this.SetStatus(UiText.Text("Msg_PowerPlan_PowerPlanImported", "Power plan imported: {0}.", customPlan.Name), false);
                     await this.LogUserActionAsync("PowerPlanImported", $"Imported power plan {customPlan.Name}", customPlan.FilePath);
                 }
                 else
                 {
-                    await this.SetOperationFailedAsync($"Failed to import power plan {customPlan.Name}", "PowerPlanImportFailed");
+                    await this.SetOperationFailedAsync(UiText.Text("Msg_PowerPlan_FailedToImportPowerPlan", "Failed to import power plan {0}", customPlan.Name), "PowerPlanImportFailed");
                 }
             }
             catch (Exception ex)
             {
-                await this.SetOperationFailedAsync($"Error importing power plan: {ex.Message}", "PowerPlanImportFailed");
+                await this.SetOperationFailedAsync(UiText.Text("Msg_PowerPlan_ErrorImportingPowerPlan", "Error importing power plan: {0}", ex.Message), "PowerPlanImportFailed");
             }
         }
 
@@ -240,7 +241,7 @@ namespace ThreadPilot.ViewModels
             {
                 var dialog = new OpenFileDialog
                 {
-                    Title = "Select custom power plan",
+                    Title = UiText.Text("Msg_PowerPlan_SelectCustomPowerPlan", "Select custom power plan"),
                     Filter = "Power Plan Files (*.pow)|*.pow|All Files (*.*)|*.*",
                     FilterIndex = 1,
                     CheckFileExists = true,
@@ -253,23 +254,23 @@ namespace ThreadPilot.ViewModels
                     return;
                 }
 
-                this.SetStatus("Adding custom power plan file...");
+                this.SetStatus(UiText.Text("Msg_PowerPlan_AddingCustomPowerPlanFile", "Adding custom power plan file..."));
                 var success = await this.powerPlanService.AddCustomPowerPlanFileAsync(dialog.FileName);
 
                 if (success)
                 {
                     await this.RefreshPowerPlansCoreAsync(reportStatus: false);
-                    this.SetStatus("Custom power plan added to library.", false);
+                    this.SetStatus(UiText.Text("Msg_PowerPlan_CustomPowerPlanAddedTo", "Custom power plan added to library."), false);
                     await this.LogUserActionAsync("PowerPlanAdded", "Added custom power plan file", dialog.FileName);
                 }
                 else
                 {
-                    await this.SetOperationFailedAsync("Failed to add custom power plan file.", "PowerPlanAddFailed");
+                    await this.SetOperationFailedAsync(UiText.Text("Msg_PowerPlan_FailedToAddCustomPower", "Failed to add custom power plan file."), "PowerPlanAddFailed");
                 }
             }
             catch (Exception ex)
             {
-                await this.SetOperationFailedAsync($"Error adding custom power plan file: {ex.Message}", "PowerPlanAddFailed");
+                await this.SetOperationFailedAsync(UiText.Text("Msg_PowerPlan_ErrorAddingCustomPowerPlan", "Error adding custom power plan file: {0}", ex.Message), "PowerPlanAddFailed");
             }
         }
 
@@ -285,29 +286,29 @@ namespace ThreadPilot.ViewModels
             var activePlan = this.ActivePowerPlan ?? await this.powerPlanService.GetActivePowerPlan();
             if (targetPlan.IsActive || string.Equals(targetPlan.Guid, activePlan?.Guid, StringComparison.OrdinalIgnoreCase))
             {
-                await this.SetOperationFailedAsync("Switch to another power plan before deleting the active plan.", "PowerPlanDeleteBlocked");
+                await this.SetOperationFailedAsync(UiText.Text("Msg_PowerPlan_SwitchToAnotherPowerPlan", "Switch to another power plan before deleting the active plan."), "PowerPlanDeleteBlocked");
                 return;
             }
 
             try
             {
-                this.SetStatus($"Deleting power plan {targetPlan.Name}...");
+                this.SetStatus(UiText.Text("Msg_PowerPlan_DeletingPowerPlan", "Deleting power plan {0}...", targetPlan.Name));
                 var success = await this.powerPlanService.DeletePowerPlanAsync(targetPlan.Guid);
                 if (!success)
                 {
                     await this.SetOperationFailedAsync(
-                        $"Could not delete power plan {targetPlan.Name}. Windows may not allow this plan to be removed.",
+                        UiText.Text("Msg_PowerPlan_CouldNotDeletePowerPlan", "Could not delete power plan {0}. Windows may not allow this plan to be removed.", targetPlan.Name),
                         "PowerPlanDeleteFailed");
                     return;
                 }
 
                 await this.RefreshPowerPlansCoreAsync(reportStatus: false);
-                this.SetStatus($"Power plan deleted: {targetPlan.Name}.", false);
+                this.SetStatus(UiText.Text("Msg_PowerPlan_PowerPlanDeleted", "Power plan deleted: {0}.", targetPlan.Name), false);
                 await this.LogUserActionAsync("PowerPlanDeleted", $"Deleted power plan {targetPlan.Name}", $"Guid: {targetPlan.Guid}");
             }
             catch (Exception ex)
             {
-                await this.SetOperationFailedAsync($"Error deleting power plan: {ex.Message}", "PowerPlanDeleteFailed");
+                await this.SetOperationFailedAsync(UiText.Text("Msg_PowerPlan_ErrorDeletingPowerPlan", "Error deleting power plan: {0}", ex.Message), "PowerPlanDeleteFailed");
             }
         }
 
@@ -327,7 +328,7 @@ namespace ThreadPilot.ViewModels
 
             if (reportStatus)
             {
-                this.SetStatus("Power plans refreshed.", false);
+                this.SetStatus(UiText.Text("Msg_PowerPlan_PowerPlansRefreshed", "Power plans refreshed."), false);
                 await this.LogUserActionAsync("PowerPlansRefreshed", "Refreshed power plan list");
             }
         }

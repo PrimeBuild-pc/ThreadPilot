@@ -169,7 +169,9 @@ namespace ThreadPilot.Core.Tests
             Assert.Contains("BorderSubtleBrush", serialized, StringComparison.Ordinal);
             Assert.Contains("TextPrimaryBrush", serialized, StringComparison.Ordinal);
             Assert.Contains("TextDisabledBrush", serialized, StringComparison.Ordinal);
-            Assert.DoesNotContain("Grid.IsSharedSizeScope", serialized, StringComparison.Ordinal);
+            // The menu templates live in the view's resources; the CPU buttons use a shared size on purpose.
+            var resources = document.Root!.Elements().First(element => element.Name.LocalName == "UserControl.Resources");
+            Assert.DoesNotContain("Grid.IsSharedSizeScope", resources.ToString(), StringComparison.Ordinal);
             Assert.DoesNotContain("IconPresenter", serialized, StringComparison.Ordinal);
             Assert.DoesNotContain("GlyphPanel", serialized, StringComparison.Ordinal);
             Assert.DoesNotContain("Checkmark", serialized, StringComparison.Ordinal);
@@ -345,7 +347,7 @@ namespace ThreadPilot.Core.Tests
             // infinite width on every list refresh and doubled the CPU with the window open.
             var codeBehind = File.ReadAllText(ProcessViewPath + ".cs");
             Assert.DoesNotContain("GridLength.Auto", codeBehind, StringComparison.Ordinal);
-            Assert.Contains("Math.Min(columns + chrome, this.workspaceWidth - DetailMinWidth)", codeBehind, StringComparison.Ordinal);
+            Assert.Contains("Math.Min(columns + chrome, this.workspaceSize.Width - DetailMinWidth)", codeBehind, StringComparison.Ordinal);
             Assert.Contains("private const double DetailMinWidth = 400;", codeBehind, StringComparison.Ordinal);
         }
 

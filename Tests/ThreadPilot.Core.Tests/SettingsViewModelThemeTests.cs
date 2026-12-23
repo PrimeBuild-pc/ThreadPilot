@@ -306,7 +306,7 @@ namespace ThreadPilot.Core.Tests
             Assert.Contains("Text=\"{DynamicResource SettingsView_ApplyOnStart}\"", serialized, StringComparison.Ordinal);
             Assert.Contains("TextWrapping=\"Wrap\"", serialized, StringComparison.Ordinal);
             Assert.Contains("IsChecked=\"{Binding Settings.ApplyPersistentRulesOnProcessStart}\"", serialized, StringComparison.Ordinal);
-            Assert.Contains("Text=\"{DynamicResource SettingsView_ApplyOnStartDescription}\"", serialized, StringComparison.Ordinal);
+            Assert.Contains("AutomationProperties.HelpText=\"{DynamicResource SettingsView_ApplyOnStartDescription}\"", serialized, StringComparison.Ordinal);
         }
 
         [Fact]
@@ -362,7 +362,7 @@ namespace ThreadPilot.Core.Tests
             var serialized = File.ReadAllText(settingsViewPath);
 
             Assert.Contains("SelectedValue=\"{Binding Settings.Language}\"", serialized, StringComparison.Ordinal);
-            foreach (var language in new[] { "en-US", "zh-CN", "it-IT", "fr-FR", "de-DE", "es-ES", "ru-RU" })
+            foreach (var language in new[] { "en-US", "zh-CN", "it-IT", "fr-FR", "de-DE", "es-ES", "ru-RU", "vi-VN", "zh-TW", "he-IL", "ko-KR", "ja-JP", "pl-PL", "pt-BR", "tr-TR", "ar-SA", "id-ID", "fa-IR", "hu-HU", "uk-UA" })
             {
                 Assert.Contains($"Tag=\"{language}\"", serialized, StringComparison.Ordinal);
             }

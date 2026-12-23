@@ -11,6 +11,7 @@ using System.Text.RegularExpressions;
 using System.Windows;
 using Microsoft.Win32;
 using Microsoft.Win32.SafeHandles;
+using ThreadPilot.Helpers;
 
 internal static partial class UninstallCleanup
 {
@@ -42,13 +43,13 @@ internal static partial class UninstallCleanup
     {
         var data = new System.Windows.Controls.CheckBox
         {
-            Content = new System.Windows.Controls.TextBlock { Text = "Remove ThreadPilot settings, profiles, rules, logs and temporary files", TextWrapping = TextWrapping.Wrap },
+            Content = new System.Windows.Controls.TextBlock { Text = UiText.Text("Msg_UninstallCleanup_RemoveThreadpilotSettingsProfilesRules", "Remove ThreadPilot settings, profiles, rules, logs and temporary files"), TextWrapping = TextWrapping.Wrap },
             IsChecked = true,
             Margin = new Thickness(0, 0, 0, 12),
         };
         var windows = new System.Windows.Controls.CheckBox
         {
-            Content = new System.Windows.Controls.TextBlock { Text = "Restore Windows changes tracked by ThreadPilot", TextWrapping = TextWrapping.Wrap },
+            Content = new System.Windows.Controls.TextBlock { Text = UiText.Text("Msg_UninstallCleanup_RestoreWindowsChangesTrackedBy", "Restore Windows changes tracked by ThreadPilot"), TextWrapping = TextWrapping.Wrap },
             IsChecked = true,
             Margin = new Thickness(0, 0, 0, 18),
         };
@@ -593,7 +594,7 @@ internal static partial class UninstallCleanup
 
         if (!silent)
         {
-            ThreadPilot.Helpers.AppMessageBox.Show(summary, "ThreadPilot cleanup", MessageBoxButton.OK,
+            ThreadPilot.Helpers.AppMessageBox.Show(summary, UiText.Text("Msg_UninstallCleanup_ThreadpilotCleanup", "ThreadPilot cleanup"), MessageBoxButton.OK,
                 residuals.Count == 0 ? MessageBoxImage.Information : MessageBoxImage.Warning);
         }
 

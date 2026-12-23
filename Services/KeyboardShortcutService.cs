@@ -8,6 +8,7 @@ namespace ThreadPilot.Services
     using System.Windows.Input;
     using System.Windows.Interop;
     using Microsoft.Extensions.Logging;
+    using ThreadPilot.Helpers;
 
     public class KeyboardShortcutService : IKeyboardShortcutService, IDisposable
     {
@@ -324,7 +325,7 @@ namespace ThreadPilot.Services
                     ActionName = ShortcutActions.ShowMainWindow,
                     Key = Key.T,
                     Modifiers = ModifierKeys.Control | ModifierKeys.Shift,
-                    Description = "Show/Hide main window",
+                    Description = UiText.Text("Msg_KeyboardShortcut_ShowHideMainWindow", "Show/Hide main window"),
                     IsEnabled = true,
                     IsGlobal = true,
                 },
@@ -333,7 +334,7 @@ namespace ThreadPilot.Services
                     ActionName = ShortcutActions.ToggleMonitoring,
                     Key = Key.M,
                     Modifiers = ModifierKeys.Control | ModifierKeys.Shift,
-                    Description = "Toggle process monitoring",
+                    Description = UiText.Text("Msg_KeyboardShortcut_ToggleProcessMonitoring", "Toggle process monitoring"),
                     IsEnabled = true,
                     IsGlobal = true,
                 },
@@ -342,7 +343,7 @@ namespace ThreadPilot.Services
                     ActionName = ShortcutActions.PowerPlanHighPerformance,
                     Key = Key.H,
                     Modifiers = ModifierKeys.Control | ModifierKeys.Shift,
-                    Description = "Switch to High Performance power plan",
+                    Description = UiText.Text("Msg_KeyboardShortcut_SwitchToHighPerformancePower", "Switch to High Performance power plan"),
                     IsEnabled = true,
                     IsGlobal = true,
                 },
@@ -351,7 +352,7 @@ namespace ThreadPilot.Services
                     ActionName = ShortcutActions.OpenTrayMenu,
                     Key = Key.F11,
                     Modifiers = ModifierKeys.Control | ModifierKeys.Shift,
-                    Description = "Open tray menu",
+                    Description = UiText.Text("Msg_KeyboardShortcut_OpenTrayMenu", "Open tray menu"),
                 },
                 [ShortcutActions.OpenTweaks] = new KeyboardShortcut
                 {
@@ -438,15 +439,15 @@ namespace ThreadPilot.Services
         {
             return actionName switch
             {
-                ShortcutActions.QuickApply => "Quick apply current settings",
-                ShortcutActions.ToggleMonitoring => "Toggle process monitoring",
-                ShortcutActions.ShowMainWindow => "Show/Hide main window",
-                ShortcutActions.HideToTray => "Hide to system tray",
-                ShortcutActions.PowerPlanBalanced => "Switch to Balanced power plan",
-                ShortcutActions.PowerPlanHighPerformance => "Switch to High Performance power plan",
-                ShortcutActions.PowerPlanPowerSaver => "Switch to Power Saver power plan",
+                ShortcutActions.QuickApply => UiText.Text("Msg_KeyboardShortcut_QuickApplyCurrentSettings", "Quick apply current settings"),
+                ShortcutActions.ToggleMonitoring => UiText.Text("Msg_KeyboardShortcut_ToggleProcessMonitoring", "Toggle process monitoring"),
+                ShortcutActions.ShowMainWindow => UiText.Text("Msg_KeyboardShortcut_ShowHideMainWindow", "Show/Hide main window"),
+                ShortcutActions.HideToTray => UiText.Text("Msg_KeyboardShortcut_HideToSystemTray", "Hide to system tray"),
+                ShortcutActions.PowerPlanBalanced => UiText.Text("Msg_KeyboardShortcut_SwitchToBalancedPowerPlan", "Switch to Balanced power plan"),
+                ShortcutActions.PowerPlanHighPerformance => UiText.Text("Msg_KeyboardShortcut_SwitchToHighPerformancePower", "Switch to High Performance power plan"),
+                ShortcutActions.PowerPlanPowerSaver => UiText.Text("Msg_KeyboardShortcut_SwitchToPowerSaverPower", "Switch to Power Saver power plan"),
                 ShortcutActions.OpenSettings => "Open Settings tab",
-                ShortcutActions.OpenTrayMenu => "Open tray menu",
+                ShortcutActions.OpenTrayMenu => UiText.Text("Msg_KeyboardShortcut_OpenTrayMenu", "Open tray menu"),
                 ShortcutActions.OpenTweaks => "Open System Tweaks tab",
                 ShortcutActions.ExitApplication => "Exit application",
                 _ => actionName,

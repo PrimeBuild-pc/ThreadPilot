@@ -113,7 +113,13 @@ namespace ThreadPilot.Services
         private void CreateContextMenu()
         {
             this.contextMenu = new ContextMenuStrip();
-            this.contextMenu.Opening += (_, _) => this.ApplyContextMenuTheme();
+            this.contextMenu.Opening += (_, _) =>
+            {
+                this.contextMenu.RightToLeft = LocalizationService.IsRightToLeft(this.localizationService?.CurrentLanguage)
+                    ? RightToLeft.Yes
+                    : RightToLeft.No;
+                this.ApplyContextMenuTheme();
+            };
             this.contextMenu.Opened += (_, _) => DwmHelper.RoundPopupCorners(this.contextMenu.Handle);
             this.updateMenuItem = new ToolStripMenuItem();
             this.updateMenuItem.Click += (_, _) => this.UpdatesRequested?.Invoke(this, EventArgs.Empty);

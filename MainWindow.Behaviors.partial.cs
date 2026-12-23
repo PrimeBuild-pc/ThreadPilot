@@ -343,8 +343,8 @@
                 this.UpdateLoadingStatus("Initialization failed", ex.Message);
 
                 var result = ThreadPilot.Helpers.AppMessageBox.Show(
-                    $"ThreadPilot failed to initialize properly:\n\n{ex.Message}\n\nDebug log: {this.debugLogPath}\n\nWould you like to retry initialization or close the application?",
-                    "Initialization Error",
+                    UiText.Text("Msg_MainWindow_ThreadpilotFailedToInitializeProperly", "ThreadPilot failed to initialize properly:\n\n{0}\n\nDebug log: {1}\n\nWould you like to retry initialization or close the application?", ex.Message, this.debugLogPath),
+                    UiText.Text("Msg_MainWindow_InitializationError", "Initialization Error"),
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Error);
 
@@ -1057,20 +1057,20 @@
                 {
                     this.systemTrayService.ShowBalloonTip(
                         "ThreadPilot",
-                        $"Power plan changed to {e.PowerPlanName}", 2000);
+                        UiText.Text("Msg_MainWindow_PowerPlanChangedTo", "Power plan changed to {0}", e.PowerPlanName), 2000);
                 }
                 else
                 {
                     this.systemTrayService.ShowBalloonTip(
-                        "ThreadPilot Error",
-                        $"Failed to change power plan to {e.PowerPlanName}", 3000);
+                        UiText.Text("Msg_Process_ThreadpilotError", "ThreadPilot Error"),
+                        UiText.Text("Msg_MainWindow_FailedToChangePowerPlan", "Failed to change power plan to {0}", e.PowerPlanName), 3000);
                 }
             }
             catch (Exception ex)
             {
                 this.systemTrayService.ShowBalloonTip(
-                    "ThreadPilot Error",
-                    $"Error changing power plan: {ex.Message}", 3000);
+                    UiText.Text("Msg_Process_ThreadpilotError", "ThreadPilot Error"),
+                    UiText.Text("Msg_MainWindow_ErrorChangingPowerPlan", "Error changing power plan: {0}", ex.Message), 3000);
             }
         }
 
@@ -1097,27 +1097,27 @@
                     {
                         this.systemTrayService.ShowBalloonTip(
                             "ThreadPilot",
-                            $"Profile '{e.ProfileName}' applied to {selectedProcess.Name}", 2000);
+                            UiText.Text("Msg_MainWindow_ProfileAppliedTo", "Profile '{0}' applied to {1}", e.ProfileName, selectedProcess.Name), 2000);
                     }
                     else
                     {
                         this.systemTrayService.ShowBalloonTip(
-                            "ThreadPilot Error",
-                            $"Failed to apply profile '{e.ProfileName}'", 3000);
+                            UiText.Text("Msg_Process_ThreadpilotError", "ThreadPilot Error"),
+                            UiText.Text("Msg_MainWindow_FailedToApplyProfile", "Failed to apply profile '{0}'", e.ProfileName), 3000);
                     }
                 }
                 else
                 {
                     this.systemTrayService.ShowBalloonTip(
                         "ThreadPilot",
-                        "No process selected for profile application", 2000);
+                        UiText.Text("Msg_MainWindow_NoProcessSelectedForProfile", "No process selected for profile application"), 2000);
                 }
             }
             catch (Exception ex)
             {
                 this.systemTrayService.ShowBalloonTip(
-                    "ThreadPilot Error",
-                    $"Error applying profile: {ex.Message}", 3000);
+                    UiText.Text("Msg_Process_ThreadpilotError", "ThreadPilot Error"),
+                    UiText.Text("Msg_MainWindow_ErrorApplyingProfile", "Error applying profile: {0}", ex.Message), 3000);
             }
         }
 
@@ -1420,8 +1420,8 @@
                 if (!this.isSilentStartupMode)
                 {
                     await this.notificationService.ShowSuccessNotificationAsync(
-                        "ThreadPilot Started",
-                        "Process monitoring and power plan management is now active");
+                        UiText.Text("Msg_MainWindow_ThreadpilotStarted", "ThreadPilot Started"),
+                        UiText.Text("Msg_MainWindow_ProcessMonitoringAndPowerPlan", "Process monitoring and power plan management is now active"));
                 }
 
                 this.LogDebug(this.isSilentStartupMode
@@ -1434,8 +1434,8 @@
                 try
                 {
                     await this.notificationService.ShowErrorNotificationAsync(
-                        "Startup Error",
-                        "Failed to start process monitoring manager",
+                        UiText.Text("Msg_MainWindow_StartupError", "Startup Error"),
+                        UiText.Text("Msg_MainWindow_FailedToStartProcessMonitoring", "Failed to start process monitoring manager"),
                         ex);
                 }
                 catch (Exception notificationEx)
@@ -1485,8 +1485,8 @@
             if (e.Error != null && this.settingsService.Settings.EnableErrorNotifications)
             {
                 this.notificationService.ShowErrorNotificationAsync(
-                    "Automation Monitoring Error",
-                    e.StatusMessage ?? "An error occurred with automation monitoring.",
+                    UiText.Text("Msg_MainWindow_AutomationMonitoringError", "Automation Monitoring Error"),
+                    e.StatusMessage ?? UiText.Text("Msg_MainWindow_AnErrorOccurredWithAutomation", "An error occurred with automation monitoring."),
                     e.Error);
             }
         }
@@ -1500,8 +1500,8 @@
             if (!e.IsRunning && e.Error != null && this.settingsService.Settings.EnableErrorNotifications)
             {
                 this.notificationService.ShowErrorNotificationAsync(
-                    "Automation Monitoring Error",
-                    e.Details ?? "Automation monitoring encountered an error.",
+                    UiText.Text("Msg_MainWindow_AutomationMonitoringError", "Automation Monitoring Error"),
+                    e.Details ?? UiText.Text("Msg_MainWindow_AutomationMonitoringEncounteredAnError", "Automation monitoring encountered an error."),
                     e.Error);
             }
         }
@@ -2387,8 +2387,8 @@
             {
                 e.Cancel = true;
                 ThreadPilot.Helpers.AppMessageBox.Show(
-                    "Please complete the Performance introduction before closing the application.\n\nClick 'Continue to Performance' to proceed.",
-                    "Performance Introduction Required",
+                    UiText.Text("Msg_MainWindow_PleaseCompleteThePerformanceIntroduction", "Please complete the Performance introduction before closing the application.\n\nClick 'Continue to Performance' to proceed."),
+                    UiText.Text("Msg_MainWindow_PerformanceIntroductionRequired", "Performance Introduction Required"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
                 return;

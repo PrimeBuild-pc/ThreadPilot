@@ -23,7 +23,7 @@ namespace ThreadPilot.Services.Cli
                         r.Id,
                         r.Name,
                         r.IsEnabled,
-                        r.ExecutablePath ?? r.ProcessName ?? string.Empty,
+                        r.AppliesToAllGames ? "(all games)" : r.ExecutablePath ?? r.ProcessName ?? string.Empty,
                         r.CpuSelection != null || r.LegacyAffinityMask != null ? r.CpuAssignmentMode.ToString() : null,
                         r.Priority?.ToString(),
                         r.IoPriority?.ToString(),
@@ -64,12 +64,14 @@ namespace ThreadPilot.Services.Cli
                 var only = key is null ? null : FindRule(all, key);
 
                 // Only processes a rule could name: reading every executable path would be slow for nothing.
+                // The all-games rule names none, so it needs them all.
+                var everyProcess = (only is null ? all : [only]).Any(r => r.IsEnabled && r.AppliesToAllGames);
                 var names = all
                     .Select(r => !string.IsNullOrWhiteSpace(r.ProcessName) ? r.ProcessName : Path.GetFileNameWithoutExtension(r.ExecutablePath))
                     .Where(n => !string.IsNullOrWhiteSpace(n))
                     .Select(n => n!.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? n[..^4] : n)
                     .ToHashSet(StringComparer.OrdinalIgnoreCase);
-                var running = await processes.GetProcessesWithPathsAsync(name => names.Contains(name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? name[..^4] : name)).ConfigureAwait(false);
+                var running = await processes.GetProcessesWithPathsAsync(name => everyProcess || names.Contains(name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? name[..^4] : name)).ConfigureAwait(false);
                 var results = await autoApply.ApplyNowAsync(running, only?.Id, dryRun, ct).ConfigureAwait(false);
                 var ruleNames = all.ToDictionary(r => r.Id, r => r.Name);
                 return results

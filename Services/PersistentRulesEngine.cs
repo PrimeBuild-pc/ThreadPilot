@@ -6,6 +6,7 @@ namespace ThreadPilot.Services
     using System.Diagnostics;
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
+    using ThreadPilot.Helpers;
 
     [Flags]
     public enum PersistentRuleApplyOptions
@@ -108,10 +109,12 @@ namespace ThreadPilot.Services
                         ApplyAffinityOnStart = rule.ApplyAffinityOnStart && !preserveAffinity,
                         ApplyPriorityOnStart = rule.ApplyPriorityOnStart && !preservePriority,
                     };
-                    if (!HasActions(remaining))
-                    {
-                        continue;
-                    }
+                }
+
+                // An all-games rule that is fully overridden (or still empty) is not a broken rule.
+                if ((preserveAffinity || preservePriority || rule.AppliesToAllGames) && !HasActions(remaining))
+                {
+                    continue;
                 }
 
                 results.Add(await this.ApplyRuleAsync(remaining, process, cancellationToken).ConfigureAwait(false));
@@ -138,12 +141,12 @@ namespace ThreadPilot.Services
                     result,
                     rule,
                     NoActionsErrorCode,
-                    "This saved rule has no actions to apply.");
+                    UiText.Text("Msg_PersistentRulesEngine_ThisSavedRuleHasNo", "This saved rule has no actions to apply."));
             }
 
             if (this.IsProtectedProcess(process))
             {
-                const string message = "Saved rules never change protected system processes.";
+                var message = UiText.Text("Msg_PersistentRulesEngine_SavedRulesNeverChangeProtected", "Saved rules never change protected system processes.");
                 return result with
                 {
                     Success = false,
@@ -162,7 +165,7 @@ namespace ThreadPilot.Services
                         result,
                         rule,
                         MissingAffinityErrorCode,
-                        "This saved rule has no affinity selection to apply.");
+                        UiText.Text("Msg_PersistentRulesEngine_ThisSavedRuleHasNo2", "This saved rule has no affinity selection to apply."));
                 }
                 else
                 {
@@ -188,7 +191,7 @@ namespace ThreadPilot.Services
                         result,
                         rule,
                         MissingPriorityErrorCode,
-                        "This saved rule has no priority value to apply.");
+                        UiText.Text("Msg_PersistentRulesEngine_ThisSavedRuleHasNo3", "This saved rule has no priority value to apply."));
                 }
                 else
                 {
@@ -217,7 +220,7 @@ namespace ThreadPilot.Services
                         result,
                         rule,
                         MissingMemoryPriorityErrorCode,
-                        "This saved rule has no memory priority value to apply.");
+                        UiText.Text("Msg_PersistentRulesEngine_ThisSavedRuleHasNo4", "This saved rule has no memory priority value to apply."));
                 }
                 else
                 {
@@ -246,7 +249,7 @@ namespace ThreadPilot.Services
                         result,
                         rule,
                         "PersistentRuleMissingIoPriority",
-                        "This saved rule has no I/O priority value to apply.");
+                        UiText.Text("Msg_PersistentRulesEngine_ThisSavedRuleHasNo5", "This saved rule has no I/O priority value to apply."));
                 }
                 else
                 {
@@ -274,7 +277,7 @@ namespace ThreadPilot.Services
                         result,
                         rule,
                         "PersistentRuleMissingEfficiencyMode",
-                        "This saved rule has no efficiency mode value to apply.");
+                        UiText.Text("Msg_PersistentRulesEngine_ThisSavedRuleHasNo6", "This saved rule has no efficiency mode value to apply."));
                 }
                 else
                 {
@@ -304,7 +307,7 @@ namespace ThreadPilot.Services
                     result = result with
                     {
                         ErrorCode = "PowerRequestFailed",
-                        UserMessage = "ThreadPilot could not prevent system sleep for this process.",
+                        UserMessage = UiText.Text("Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem", "ThreadPilot could not prevent system sleep for this process."),
                     };
                 }
             }
@@ -312,7 +315,7 @@ namespace ThreadPilot.Services
             return result with
             {
                 Success = success,
-                UserMessage = success ? "Persistent rule applied." : result.UserMessage,
+                UserMessage = success ? UiText.Text("Msg_PersistentRulesEngine_PersistentRuleApplied", "Persistent rule applied.") : result.UserMessage,
                 TechnicalMessage = success ? $"Persistent rule '{rule.Name}' applied to process {process.Name}." : result.TechnicalMessage,
             };
         }
@@ -334,7 +337,7 @@ namespace ThreadPilot.Services
                     ? MemoryPriorityApplyFailedErrorCode
                     : memoryPriorityResult.ErrorCode,
                 UserMessage = string.IsNullOrWhiteSpace(memoryPriorityResult.UserMessage)
-                    ? "ThreadPilot could not apply the saved memory priority rule."
+                    ? UiText.Text("Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe", "ThreadPilot could not apply the saved memory priority rule.")
                     : memoryPriorityResult.UserMessage,
                 TechnicalMessage = memoryPriorityResult.TechnicalMessage,
                 IsAccessDenied = result.IsAccessDenied || memoryPriorityResult.IsAccessDenied,
@@ -380,7 +383,7 @@ namespace ThreadPilot.Services
                     ObservedPriority = observedPriority,
                     PriorityVerificationPhase = "immediate",
                     ErrorCode = PriorityNotObservedErrorCode,
-                    UserMessage = "ThreadPilot requested the saved priority, but the process reported a different priority.",
+                    UserMessage = UiText.Text("Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority", "ThreadPilot requested the saved priority, but the process reported a different priority."),
                     TechnicalMessage = $"Requested priority {requestedPriority}; observed {observedPriority} during immediate verification.",
                 };
             }
@@ -417,7 +420,7 @@ namespace ThreadPilot.Services
                             ? ProcessOperationUserMessages.PersistentRulesProtectedProcessWarning
                             : isAccessDenied
                                 ? ProcessOperationUserMessages.AccessDenied
-                                : "ThreadPilot requested the saved priority, but could not verify the process priority.",
+                                : UiText.Text("Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2", "ThreadPilot requested the saved priority, but could not verify the process priority."),
                     TechnicalMessage = ex.Message,
                     IsAccessDenied = result.IsAccessDenied || isAccessDenied,
                     IsAntiCheatLikely = result.IsAntiCheatLikely || isAntiCheatLikely,
@@ -514,7 +517,7 @@ namespace ThreadPilot.Services
                             ? ProcessOperationUserMessages.PersistentRulesProtectedProcessWarning
                             : isAccessDenied
                                 ? ProcessOperationUserMessages.AccessDenied
-                                : "ThreadPilot could not apply the saved priority rule.",
+                                : UiText.Text("Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2", "ThreadPilot could not apply the saved priority rule."),
                 TechnicalMessage = ex.Message,
                 IsAccessDenied = result.IsAccessDenied || isAccessDenied,
                 IsAntiCheatLikely = result.IsAntiCheatLikely || isAntiCheatLikely,
@@ -529,7 +532,7 @@ namespace ThreadPilot.Services
                 RuleId = rule.Id,
                 ProcessId = process.ProcessId,
                 ProcessName = process.Name,
-                UserMessage = "Persistent rule applied.",
+                UserMessage = UiText.Text("Msg_PersistentRulesEngine_PersistentRuleApplied", "Persistent rule applied."),
                 TechnicalMessage = $"Persistent rule '{rule.Name}' matched process {process.Name}.",
             };
 

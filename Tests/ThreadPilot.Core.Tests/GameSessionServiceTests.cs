@@ -430,6 +430,20 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(OtherCcdCpus, this.processes.CpuSets[ChromePid]);
         }
 
+        // The all-games rule is a user rule like any other: Game Boost leaves what it covers to it.
+        [Fact]
+        public async Task AllGamesRuleWithCores_WinsOverGameBoost()
+        {
+            this.settings.GameBoostManualGames.Add("Game");
+            this.rules.Add(new PersistentProcessRule { IsEnabled = true, AppliesToAllGames = true, LegacyAffinityMask = 0xF, ApplyAffinityOnStart = true });
+            using var service = this.CreateService();
+
+            await service.TickAsync();
+
+            Assert.Empty(this.processes.CpuSets[GamePid]);
+            Assert.Equal(OtherCcdCpus, this.processes.CpuSets[ChromePid]);
+        }
+
         [Fact]
         public async Task ManualChangeDuringSession_IsNotUndone()
         {
@@ -866,7 +880,7 @@ namespace ThreadPilot.Core.Tests
                 this.processes.ProcessService,
                 this.processes.AffinityService,
                 ruleStore.Object,
-                new PersistentProcessRuleMatcher(),
+                new PersistentProcessRuleMatcher(this.settingsService.Object),
                 new ProcessFilterService(),
                 new ProcessPolicyApplyGate(),
                 this.processes,

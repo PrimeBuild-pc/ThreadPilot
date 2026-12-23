@@ -9,6 +9,7 @@ namespace ThreadPilot.ViewModels
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
     using ThreadPilot.Services;
+    using ThreadPilot.Helpers;
     using MessageBox = System.Windows.MessageBox;
     using MessageBoxButton = System.Windows.MessageBoxButton;
     using MessageBoxImage = System.Windows.MessageBoxImage;
@@ -106,14 +107,14 @@ namespace ThreadPilot.ViewModels
                 var needingReview = this.coreMaskService.MasksNeedingTopologyReview;
                 this.TopologyReviewMessage = needingReview.Count == 0
                     ? string.Empty
-                    : $"This CPU has a different number of logical processors than when these custom masks were made, and ThreadPilot did not change them on its own - either an automation rule is using them, or they would be left selecting no CPU that still exists: {string.Join(", ", needingReview)}. Open each one, check the cores, and save it again.";
+                    : UiText.Text("Msg_Masks_ThisCpuHasADifferent", "This CPU has a different number of logical processors than when these custom masks were made, and ThreadPilot did not change them on its own - either an automation rule is using them, or they would be left selecting no CPU that still exists: {0}. Open each one, check the cores, and save it again.", string.Join(", ", needingReview));
 
                 this.logger.LogInformation("MasksViewModel initialized with {Count} masks", this.CoreMasks.Count);
             }
             catch (Exception ex)
             {
                 this.logger.LogError(ex, "Failed to initialize MasksViewModel");
-                this.StatusMessage = $"Error initializing masks: {ex.Message}";
+                this.StatusMessage = UiText.Text("Msg_Masks_ErrorInitializingMasks", "Error initializing masks: {0}", ex.Message);
             }
         }
 
@@ -140,14 +141,14 @@ namespace ThreadPilot.ViewModels
 
                 await this.coreMaskService.SaveMasksAsync();
 
-                this.StatusMessage = $"Created mask '{newMask.Name}'";
+                this.StatusMessage = UiText.Text("Msg_Masks_CreatedMask", "Created mask '{0}'", newMask.Name);
                 this.logger.LogInformation("Created new mask '{Name}'", newMask.Name);
             }
             catch (Exception ex)
             {
                 this.logger.LogError(ex, "Failed to create mask");
-                this.StatusMessage = $"Error creating mask: {ex.Message}";
-                ThreadPilot.Helpers.AppMessageBox.Show($"Failed to create mask: {ex.Message}", "Error",
+                this.StatusMessage = UiText.Text("Msg_Masks_ErrorCreatingMask", "Error creating mask: {0}", ex.Message);
+                ThreadPilot.Helpers.AppMessageBox.Show(UiText.Text("Msg_Masks_FailedToCreateMask", "Failed to create mask: {0}", ex.Message), UiText.Text("Msg_Masks_Error", "Error"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -169,9 +170,9 @@ namespace ThreadPilot.ViewModels
                 if (maskName == "All Cores")
                 {
                     ThreadPilot.Helpers.AppMessageBox.Show(
-                        "The 'All Cores' mask is the baseline mask and cannot be deleted.\n\n" +
-                        "This mask is required as the default fallback for all processes.",
-                        "Cannot Delete Baseline Mask",
+                        UiText.Text("Msg_Masks_TheAllCoresMaskIs", "The 'All Cores' mask is the baseline mask and cannot be deleted.") + "\n\n" +
+                        UiText.Text("Msg_Masks_ThisMaskIsRequiredAs", "This mask is required as the default fallback for all processes."),
+                        UiText.Text("Msg_Masks_CannotDeleteBaselineMask", "Cannot Delete Baseline Mask"),
                         MessageBoxButton.OK,
                         MessageBoxImage.Warning);
                     return;
@@ -182,10 +183,10 @@ namespace ThreadPilot.ViewModels
                 if (isActivelyApplied)
                 {
                     ThreadPilot.Helpers.AppMessageBox.Show(
-                        $"The mask '{maskName}' is currently applied to one or more running processes.\n\n" +
-                        "You must change the mask on those processes before deleting this mask.\n\n" +
-                        "Go to the Processes tab to change the affinity of the affected processes.",
-                        "Mask In Use",
+                        UiText.Text("Msg_Masks_TheMaskIsCurrentlyApplied", "The mask '{0}' is currently applied to one or more running processes.", maskName) + "\n\n" +
+                        UiText.Text("Msg_Masks_YouMustChangeTheMask", "You must change the mask on those processes before deleting this mask.") + "\n\n" +
+                        UiText.Text("Msg_Masks_GoToTheProcessesTab", "Go to the Processes tab to change the affinity of the affected processes."),
+                        UiText.Text("Msg_Masks_MaskInUse", "Mask In Use"),
                         MessageBoxButton.OK,
                         MessageBoxImage.Warning);
                     return;
@@ -202,11 +203,11 @@ namespace ThreadPilot.ViewModels
                     }
 
                     var result = ThreadPilot.Helpers.AppMessageBox.Show(
-                        $"The mask '{maskName}' is referenced by the following profiles/rules:\n\n" +
+                        UiText.Text("Msg_Masks_TheMaskIsReferencedBy", "The mask '{0}' is referenced by the following profiles/rules:", maskName) + "\n\n" +
                         $"  - {profileList}\n\n" +
-                        "If you delete this mask, these profiles will be updated to use the 'All Cores' mask instead.\n\n" +
-                        "Do you want to continue?",
-                        "Mask Referenced by Profiles",
+                        UiText.Text("Msg_Masks_IfYouDeleteThisMask", "If you delete this mask, these profiles will be updated to use the 'All Cores' mask instead.") + "\n\n" +
+                        UiText.Text("Msg_Masks_DoYouWantToContinue", "Do you want to continue?"),
+                        UiText.Text("Msg_Masks_MaskReferencedByProfiles", "Mask Referenced by Profiles"),
                         MessageBoxButton.YesNo,
                         MessageBoxImage.Warning);
 
@@ -217,14 +218,14 @@ namespace ThreadPilot.ViewModels
 
                     // Update all referencing profiles to use "All Cores"
                     await this.coreMaskService.UpdateProfilesToDefaultMaskAsync(maskId);
-                    this.StatusMessage = $"Updated {referencingProfiles.Count} profile(s) to use 'All Cores' mask";
+                    this.StatusMessage = UiText.Text("Msg_Masks_UpdatedProfileSToUse", "Updated {0} profile(s) to use 'All Cores' mask", referencingProfiles.Count);
                 }
                 else
                 {
                     // Simple confirmation
                     var result = ThreadPilot.Helpers.AppMessageBox.Show(
-                        $"Are you sure you want to delete the mask '{maskName}'?",
-                        "Confirm Delete",
+                        UiText.Text("Msg_Masks_AreYouSureYouWant", "Are you sure you want to delete the mask '{0}'?", maskName),
+                        UiText.Text("Msg_Masks_ConfirmDelete", "Confirm Delete"),
                         MessageBoxButton.YesNo,
                         MessageBoxImage.Question);
 
@@ -238,14 +239,14 @@ namespace ThreadPilot.ViewModels
                 await this.coreMaskService.DeleteMaskAsync(maskId);
                 this.SelectedCoreMask = this.CoreMasks.FirstOrDefault();
 
-                this.StatusMessage = $"Deleted mask '{maskName}'";
+                this.StatusMessage = UiText.Text("Msg_Masks_DeletedMask", "Deleted mask '{0}'", maskName);
                 this.logger.LogInformation("Deleted mask '{Name}'", maskName);
             }
             catch (Exception ex)
             {
                 this.logger.LogError(ex, "Failed to delete mask");
-                this.StatusMessage = $"Error deleting mask: {ex.Message}";
-                ThreadPilot.Helpers.AppMessageBox.Show($"Failed to delete mask: {ex.Message}", "Error",
+                this.StatusMessage = UiText.Text("Msg_Masks_ErrorDeletingMask", "Error deleting mask: {0}", ex.Message);
+                ThreadPilot.Helpers.AppMessageBox.Show(UiText.Text("Msg_Masks_FailedToDeleteMask", "Failed to delete mask: {0}", ex.Message), UiText.Text("Msg_Masks_Error", "Error"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -266,14 +267,14 @@ namespace ThreadPilot.ViewModels
 
                 await this.coreMaskService.SaveMasksAsync();
 
-                this.StatusMessage = $"Duplicated mask '{cloned.Name}'";
+                this.StatusMessage = UiText.Text("Msg_Masks_DuplicatedMask", "Duplicated mask '{0}'", cloned.Name);
                 this.logger.LogInformation("Duplicated mask to '{Name}'", cloned.Name);
             }
             catch (Exception ex)
             {
                 this.logger.LogError(ex, "Failed to duplicate mask");
-                this.StatusMessage = $"Error duplicating mask: {ex.Message}";
-                ThreadPilot.Helpers.AppMessageBox.Show($"Failed to duplicate mask: {ex.Message}", "Error",
+                this.StatusMessage = UiText.Text("Msg_Masks_ErrorDuplicatingMask", "Error duplicating mask: {0}", ex.Message);
+                ThreadPilot.Helpers.AppMessageBox.Show(UiText.Text("Msg_Masks_FailedToDuplicateMask", "Failed to duplicate mask: {0}", ex.Message), UiText.Text("Msg_Masks_Error", "Error"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -344,7 +345,7 @@ namespace ThreadPilot.ViewModels
         {
             this.StatusMessage = this.SelectedCoreMask == null
                 ? string.Empty
-                : $"{this.SelectedCoreMask.SelectedCoreCount} of {this.SelectedCoreMask.BoolMask.Count} cores selected";
+                : UiText.Text("Msg_Masks_OfCoresSelected", "{0} of {1} cores selected", this.SelectedCoreMask.SelectedCoreCount, this.SelectedCoreMask.BoolMask.Count);
         }
 
         private void OnBoolMaskCollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)

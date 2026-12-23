@@ -352,11 +352,15 @@ namespace ThreadPilot.Services
 
         private async Task<PersistentProcessRule?> GetRetryRuleAsync(string ruleId, string ruleSignature, ProcessModel process)
         {
-            var rule = (await this.ruleStore!.LoadAsync().ConfigureAwait(false)).FirstOrDefault(rule => rule.Id == ruleId);
+            var rules = await this.ruleStore!.LoadAsync().ConfigureAwait(false);
+            var rule = rules.FirstOrDefault(rule => rule.Id == ruleId);
             return rule != null &&
                 rule.IsEnabled &&
                 PersistentRuleRuntimeKeys.GetRuleSignature(rule) == ruleSignature &&
-                this.matcher!.IsMatch(rule, process)
+                this.matcher!.IsMatch(rule, process) &&
+                // A game-specific rule saved since then owns the priority: do not put the all-games one back.
+                (!rule.AppliesToAllGames || PersistentRuleResolution.MatchInApplyOrder(rules, process, this.matcher)
+                    .Any(effective => effective.Id == ruleId && effective.ApplyPriorityOnStart))
                     ? rule
                     : null;
         }

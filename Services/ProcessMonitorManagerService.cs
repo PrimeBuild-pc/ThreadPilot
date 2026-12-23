@@ -9,6 +9,7 @@ namespace ThreadPilot.Services
     using System.Threading.Tasks;
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
+    using ThreadPilot.Helpers;
 
     public class ProcessMonitorManagerService : IProcessMonitorManagerService
     {
@@ -115,7 +116,7 @@ namespace ThreadPilot.Services
                 await this.enhancedLogger.LogSystemEventAsync(
                     LogEventTypes.System.ServiceStarted,
                     "Process Monitor Manager Service starting");
-                this.SetStatus(true, "Starting...");
+                this.SetStatus(true, UiText.Text("Msg_ProcessMonitorManager_Starting", "Starting..."));
 
                 // Load configuration
                 await this.associationService.LoadConfigurationAsync();
@@ -139,7 +140,7 @@ namespace ThreadPilot.Services
                     "ProcessMonitorService", 0, "WMI-based process monitoring started");
 
                 this.isRunning = true;
-                this.SetStatus(true, "Running");
+                this.SetStatus(true, UiText.Text("Msg_ProcessMonitorManager_Running", "Running"));
 
                 this.logger.LogInformation("Process Monitor Manager Service started successfully");
 
@@ -154,7 +155,7 @@ namespace ThreadPilot.Services
                     new Dictionary<string, object> { ["ServiceName"] = "ProcessMonitorManagerService" });
                 this.isRunning = false;
                 this.automationLifetime.Cancel();
-                this.SetStatus(false, "Failed to start", $"Error: {ex.Message}", ex);
+                this.SetStatus(false, UiText.Text("Msg_ProcessMonitorManager_FailedToStart", "Failed to start"), UiText.Text("Msg_LogViewer_Error", "Error: {0}", ex.Message), ex);
                 throw;
             }
             finally
@@ -176,7 +177,7 @@ namespace ThreadPilot.Services
                     return;
                 }
 
-                this.SetStatus(false, "Stopping...");
+                this.SetStatus(false, UiText.Text("Msg_ProcessMonitorManager_Stopping", "Stopping..."));
 
                 // Mark as stopped early to prevent new event handling while shutting down
                 this.isRunning = false;
@@ -203,11 +204,11 @@ namespace ThreadPilot.Services
                     await this.ForceDefaultPowerPlanAsync();
                 }
 
-                this.SetStatus(false, "Stopped");
+                this.SetStatus(false, UiText.Text("Msg_ProcessMonitorManager_Stopped", "Stopped"));
             }
             catch (Exception ex)
             {
-                this.SetStatus(false, "Error stopping", $"Error: {ex.Message}", ex);
+                this.SetStatus(false, UiText.Text("Msg_ProcessMonitorManager_ErrorStopping", "Error stopping"), UiText.Text("Msg_LogViewer_Error", "Error: {0}", ex.Message), ex);
                 throw;
             }
             finally
@@ -304,7 +305,7 @@ namespace ThreadPilot.Services
             }
             catch (Exception ex)
             {
-                this.SetStatus(this.isRunning, "Error evaluating processes", $"Error: {ex.Message}", ex);
+                this.SetStatus(this.isRunning, UiText.Text("Msg_ProcessMonitorManager_ErrorEvaluatingProcesses", "Error evaluating processes"), UiText.Text("Msg_LogViewer_Error", "Error: {0}", ex.Message), ex);
             }
         }
 
@@ -331,7 +332,7 @@ namespace ThreadPilot.Services
         {
             TaskSafety.FireAndForget(this.OnProcessStartedAsync(e), ex =>
             {
-                this.SetStatus(this.isRunning, "Error handling process start", $"Error: {ex.Message}", ex);
+                this.SetStatus(this.isRunning, UiText.Text("Msg_ProcessMonitorManager_ErrorHandlingProcessStart", "Error handling process start"), UiText.Text("Msg_LogViewer_Error", "Error: {0}", ex.Message), ex);
             });
         }
 
@@ -401,7 +402,7 @@ namespace ThreadPilot.Services
                         ["ProcessName"] = e.Process.Name,
                         ["ProcessId"] = e.Process.ProcessId,
                     });
-                this.SetStatus(this.isRunning, "Error handling process start", $"Error: {ex.Message}", ex);
+                this.SetStatus(this.isRunning, UiText.Text("Msg_ProcessMonitorManager_ErrorHandlingProcessStart", "Error handling process start"), UiText.Text("Msg_LogViewer_Error", "Error: {0}", ex.Message), ex);
             }
         }
 
@@ -505,7 +506,7 @@ namespace ThreadPilot.Services
         {
             TaskSafety.FireAndForget(this.OnProcessStoppedAsync(e), ex =>
             {
-                this.SetStatus(this.isRunning, "Error handling process stop", $"Error: {ex.Message}", ex);
+                this.SetStatus(this.isRunning, UiText.Text("Msg_ProcessMonitorManager_ErrorHandlingProcessStop", "Error handling process stop"), UiText.Text("Msg_LogViewer_Error", "Error: {0}", ex.Message), ex);
             });
         }
 
@@ -539,7 +540,7 @@ namespace ThreadPilot.Services
             }
             catch (Exception ex)
             {
-                this.SetStatus(this.isRunning, "Error handling process stop", $"Error: {ex.Message}", ex);
+                this.SetStatus(this.isRunning, UiText.Text("Msg_ProcessMonitorManager_ErrorHandlingProcessStop", "Error handling process stop"), UiText.Text("Msg_LogViewer_Error", "Error: {0}", ex.Message), ex);
             }
         }
 
@@ -567,7 +568,7 @@ namespace ThreadPilot.Services
             }
 
             var details = e.StatusMessage ?? (e.IsMonitoring ? "Monitoring active" : "Monitoring inactive");
-            this.SetStatus(this.isRunning, $"Monitor: {details}", e.StatusMessage, e.Error);
+            this.SetStatus(this.isRunning, UiText.Text("Msg_ProcessMonitorManager_Monitor", "Monitor: {0}", details), e.StatusMessage, e.Error);
         }
 
         private void OnConfigurationChanged(object? sender, ConfigurationChangedEventArgs e)
@@ -578,7 +579,7 @@ namespace ThreadPilot.Services
             {
                 TaskSafety.FireAndForget(this.EvaluateCurrentProcessesAsync(), ex =>
                 {
-                    this.SetStatus(this.isRunning, "Error evaluating processes", $"Error: {ex.Message}", ex);
+                    this.SetStatus(this.isRunning, UiText.Text("Msg_ProcessMonitorManager_ErrorEvaluatingProcesses", "Error evaluating processes"), UiText.Text("Msg_LogViewer_Error", "Error: {0}", ex.Message), ex);
                 });
             }
 
@@ -590,7 +591,7 @@ namespace ThreadPilot.Services
         {
             TaskSafety.FireAndForget(this.DelayedPowerPlanChangeCallbackAsync(), ex =>
             {
-                this.SetStatus(this.isRunning, "Error in delayed power plan callback", $"Error: {ex.Message}", ex);
+                this.SetStatus(this.isRunning, UiText.Text("Msg_ProcessMonitorManager_ErrorInDelayedPowerPlan", "Error in delayed power plan callback"), UiText.Text("Msg_LogViewer_Error", "Error: {0}", ex.Message), ex);
             });
         }
 
@@ -672,13 +673,13 @@ namespace ThreadPilot.Services
                     association == null ? "DefaultRestored" : "ProcessStarted"));
 
                 await this.notificationService.ShowPowerPlanChangeNotificationAsync(
-                    currentPowerPlan?.Name ?? "Unknown",
+                    currentPowerPlan?.Name ?? UiText.Text("Msg_ProcessMonitorManager_Unknown", "Unknown"),
                     newPowerPlan?.Name ?? association?.PowerPlanName ?? configuration.DefaultPowerPlanName,
                     process?.Name ?? string.Empty);
             }
             catch (Exception ex)
             {
-                this.SetStatus(this.isRunning, "Error changing power plan", $"Error: {ex.Message}", ex);
+                this.SetStatus(this.isRunning, UiText.Text("Msg_ProcessMonitorManager_ErrorChangingPowerPlan", "Error changing power plan"), UiText.Text("Msg_LogViewer_Error", "Error: {0}", ex.Message), ex);
             }
             finally
             {
@@ -700,7 +701,7 @@ namespace ThreadPilot.Services
             {
                 TaskSafety.FireAndForget(
                     this.notificationService.ShowErrorNotificationAsync(
-                        "Process Monitor Error",
+                        UiText.Text("Msg_ProcessMonitorManager_ProcessMonitorError", "Process Monitor Error"),
                         details ?? status,
                         error,
                         isSystemEvent: true),
@@ -861,11 +862,11 @@ namespace ThreadPilot.Services
                         }
                         catch (Exception ex)
                         {
-                            var blockedReason = BuildAffinityOrPriorityBlockedMessage(ex, process.Name, "affinity");
+                            var blockedReason = BuildAffinityOrPriorityBlockedMessage(ex);
                             if (!string.IsNullOrEmpty(blockedReason))
                             {
                                 await this.notificationService.ShowNotificationAsync(
-                                    "Affinity blocked",
+                                    UiText.Text("Msg_ProcessMonitorManager_AffinityBlocked", "Affinity blocked"),
                                     blockedReason,
                                     NotificationType.Warning);
                             }
@@ -936,11 +937,11 @@ namespace ThreadPilot.Services
                         }
                         catch (Exception ex)
                         {
-                            var blockedReason = BuildAffinityOrPriorityBlockedMessage(ex, process.Name, "priority");
+                            var blockedReason = BuildAffinityOrPriorityBlockedMessage(ex);
                             if (!string.IsNullOrEmpty(blockedReason))
                             {
                                 await this.notificationService.ShowNotificationAsync(
-                                    "Priority blocked",
+                                    UiText.Text("Msg_Process_PriorityBlocked", "Priority blocked"),
                                     blockedReason,
                                     NotificationType.Warning);
                             }
@@ -993,29 +994,22 @@ namespace ThreadPilot.Services
             public PersistentRuleApplyOptions PreservedSettings { get; set; }
         }
 
-        private static string BuildAffinityOrPriorityBlockedMessage(Exception ex, string processName, string operation)
+        // Exception messages are localized: classify by exception chain and by our own messages, not by English words only.
+        internal static string BuildAffinityOrPriorityBlockedMessage(Exception ex)
         {
-            var message = ex.Message ?? string.Empty;
-            var lowered = message.ToLowerInvariant();
-
-            if (lowered.Contains("access denied") ||
-                lowered.Contains("anti-cheat") ||
-                lowered.Contains("anti cheat") ||
-                lowered.Contains("protected") ||
-                lowered.Contains("insufficient privileges") ||
-                ex is UnauthorizedAccessException)
-            {
-                return lowered.Contains("anti-cheat") || lowered.Contains("anti cheat") || lowered.Contains("protected")
-                    ? ProcessOperationUserMessages.AntiCheatProtectedLikely
-                    : ProcessOperationUserMessages.AccessDenied;
-            }
-
-            if (lowered.Contains("realtime priority is blocked"))
+            if (ex.Message == ProcessOperationUserMessages.RealtimePriorityBlocked)
             {
                 return ProcessOperationUserMessages.RealtimePriorityBlocked;
             }
 
-            return string.Empty;
+            if (!AffinityApplyExceptionClassifier.IsAccessDenied(ex))
+            {
+                return string.Empty;
+            }
+
+            return ex.Message != ProcessOperationUserMessages.AccessDenied && AffinityApplyExceptionClassifier.IsAntiCheatLikely(ex)
+                ? ProcessOperationUserMessages.AntiCheatProtectedLikely
+                : ProcessOperationUserMessages.AccessDenied;
         }
 
         public void Dispose()

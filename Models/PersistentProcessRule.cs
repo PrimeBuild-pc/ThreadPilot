@@ -14,6 +14,9 @@ namespace ThreadPilot.Models
 
         public bool IsEnabled { get; init; }
 
+        /// <summary>One rule for every recognized game; ProcessName and ExecutablePath are then unused.</summary>
+        public bool AppliesToAllGames { get; init; }
+
         public string? ProcessName { get; init; }
 
         public string? ExecutablePath { get; init; }

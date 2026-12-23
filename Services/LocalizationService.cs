@@ -15,6 +15,19 @@ namespace ThreadPilot.Services
         public const string GermanLanguage = "de-DE";
         public const string SpanishLanguage = "es-ES";
         public const string RussianLanguage = "ru-RU";
+        public const string VietnameseLanguage = "vi-VN";
+        public const string TraditionalChineseLanguage = "zh-TW";
+        public const string HebrewLanguage = "he-IL";
+        public const string KoreanLanguage = "ko-KR";
+        public const string JapaneseLanguage = "ja-JP";
+        public const string PolishLanguage = "pl-PL";
+        public const string PortugueseBrazilLanguage = "pt-BR";
+        public const string TurkishLanguage = "tr-TR";
+        public const string ArabicLanguage = "ar-SA";
+        public const string IndonesianLanguage = "id-ID";
+        public const string PersianLanguage = "fa-IR";
+        public const string HungarianLanguage = "hu-HU";
+        public const string UkrainianLanguage = "uk-UA";
 
         private static readonly Dictionary<string, string> LocaleDictionaryPaths =
             new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -26,6 +39,19 @@ namespace ThreadPilot.Services
                 [GermanLanguage] = "Locales/de-DE.xaml",
                 [SpanishLanguage] = "Locales/es-ES.xaml",
                 [RussianLanguage] = "Locales/ru-RU.xaml",
+                [VietnameseLanguage] = "Locales/vi-VN.xaml",
+                [TraditionalChineseLanguage] = "Locales/zh-TW.xaml",
+                [HebrewLanguage] = "Locales/he-IL.xaml",
+                [KoreanLanguage] = "Locales/ko-KR.xaml",
+                [JapaneseLanguage] = "Locales/ja-JP.xaml",
+                [PolishLanguage] = "Locales/pl-PL.xaml",
+                [PortugueseBrazilLanguage] = "Locales/pt-BR.xaml",
+                [TurkishLanguage] = "Locales/tr-TR.xaml",
+                [ArabicLanguage] = "Locales/ar-SA.xaml",
+                [IndonesianLanguage] = "Locales/id-ID.xaml",
+                [PersianLanguage] = "Locales/fa-IR.xaml",
+                [HungarianLanguage] = "Locales/hu-HU.xaml",
+                [UkrainianLanguage] = "Locales/uk-UA.xaml",
             };
 
         private readonly ILogger<LocalizationService> logger;
@@ -109,9 +135,26 @@ namespace ThreadPilot.Services
                 "de" => GermanLanguage,
                 "es" => SpanishLanguage,
                 "ru" => RussianLanguage,
-                "zh" when IsSimplifiedChineseCulture(systemUiCulture) => SimplifiedChineseLanguage,
+                "vi" => VietnameseLanguage,
+                "he" or "iw" => HebrewLanguage,
+                "ko" => KoreanLanguage,
+                "ja" => JapaneseLanguage,
+                "pl" => PolishLanguage,
+                "pt" => PortugueseBrazilLanguage,
+                "tr" => TurkishLanguage,
+                "ar" => ArabicLanguage,
+                "id" or "in" => IndonesianLanguage,
+                "fa" => PersianLanguage,
+                "hu" => HungarianLanguage,
+                "uk" => UkrainianLanguage,
+                "zh" => IsTraditionalChineseCulture(systemUiCulture) ? TraditionalChineseLanguage : SimplifiedChineseLanguage,
                 _ => DefaultLanguage,
             };
+        }
+
+        internal static bool IsRightToLeft(string? language)
+        {
+            return NormalizeLanguage(language) is HebrewLanguage or ArabicLanguage or PersianLanguage;
         }
 
         public void ApplyLanguage(string? language)
@@ -131,6 +174,7 @@ namespace ThreadPilot.Services
             try
             {
                 this.ApplyLanguageDictionary(appResources, targetUri);
+                ApplyTextDirection(appResources, normalizedLanguage);
                 this.CurrentLanguage = normalizedLanguage;
                 this.activeLocaleUri = targetUri;
                 this.logger.LogInformation("Applied display language {Language}", normalizedLanguage);
@@ -328,13 +372,28 @@ namespace ThreadPilot.Services
             }
         }
 
-        private static bool IsSimplifiedChineseCulture(CultureInfo culture)
+        private static bool IsTraditionalChineseCulture(CultureInfo culture)
         {
             var name = culture.Name;
-            return name.Contains("Hans", StringComparison.OrdinalIgnoreCase) ||
-                name.Contains("CHS", StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(name, "zh-CN", StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(name, "zh-SG", StringComparison.OrdinalIgnoreCase);
+            if (name.Contains("Hans", StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
+
+            return name.Contains("Hant", StringComparison.OrdinalIgnoreCase) ||
+                name.Contains("CHT", StringComparison.OrdinalIgnoreCase) ||
+                name.EndsWith("-TW", StringComparison.OrdinalIgnoreCase) ||
+                name.EndsWith("-HK", StringComparison.OrdinalIgnoreCase) ||
+                name.EndsWith("-MO", StringComparison.OrdinalIgnoreCase);
+        }
+
+        // Windows bind these with DynamicResource: mirroring for RTL languages, and xml:lang for CJK glyph selection.
+        private static void ApplyTextDirection(ResourceDictionary appResources, string language)
+        {
+            appResources["AppFlowDirection"] = IsRightToLeft(language)
+                ? System.Windows.FlowDirection.RightToLeft
+                : System.Windows.FlowDirection.LeftToRight;
+            appResources["AppXmlLanguage"] = System.Windows.Markup.XmlLanguage.GetLanguage(language);
         }
 
         private void ApplyEnglishFallback(ResourceDictionary appResources, string failedLanguage)
@@ -346,6 +405,8 @@ namespace ThreadPilot.Services
                 {
                     this.ApplyLanguageDictionary(appResources, fallbackUri);
                 }
+
+                ApplyTextDirection(appResources, DefaultLanguage);
 
                 this.CurrentLanguage = DefaultLanguage;
                 this.activeLocaleUri = fallbackUri;

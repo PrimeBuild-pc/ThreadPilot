@@ -6,6 +6,7 @@ namespace ThreadPilot.Services
     using System.Diagnostics;
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
+    using ThreadPilot.Helpers;
 
     public interface IProcessRuleCreationService
     {
@@ -103,14 +104,14 @@ namespace ThreadPilot.Services
 
     public sealed class ProcessRuleCreationService : IProcessRuleCreationService
     {
-        public const string NoCurrentSettingsMessage =
-            "There are no current settings to save as a rule.";
+        public static string NoCurrentSettingsMessage =>
+            UiText.Text("Msg_ProcessRuleCreation_ThereAreNoCurrentSettings", "There are no current settings to save as a rule.");
 
-        public const string NoSavedRuleMessage =
-            "There is no saved rule for this process.";
+        public static string NoSavedRuleMessage =>
+            UiText.Text("Msg_ProcessRuleCreation_ThereIsNoSavedRule", "There is no saved rule for this process.");
 
-        public const string UnsafeAffinityMessage =
-            "The current affinity selection cannot be saved safely on this CPU topology.";
+        public static string UnsafeAffinityMessage =>
+            UiText.Text("Msg_ProcessRuleCreation_TheCurrentAffinitySelectionCannot", "The current affinity selection cannot be saved safely on this CPU topology.");
 
         private const string RuleDescription = "Created from Process tab action.";
 
@@ -319,8 +320,8 @@ namespace ThreadPilot.Services
 
                     rules[existingIndex] = updated;
 
-                    var processName = string.IsNullOrWhiteSpace(updated.ProcessName)
-                        ? "process"
+                    var processName = updated.AppliesToAllGames ? updated.Name
+                        : string.IsNullOrWhiteSpace(updated.ProcessName) ? "process"
                         : updated.ProcessName.Trim();
 
                     return new ProcessRuleCreationResult
@@ -328,7 +329,7 @@ namespace ThreadPilot.Services
                         Success = true,
                         Updated = true,
                         Rule = updated,
-                        UserMessage = $"Updated saved rule for {processName}.",
+                        UserMessage = UiText.Text("Msg_ProcessRuleCreation_UpdatedSavedRuleFor", "Updated saved rule for {0}.", processName),
                     };
                 },
                 cancellationToken).ConfigureAwait(false);
@@ -382,7 +383,7 @@ namespace ThreadPilot.Services
                         rule.CpuSelection!,
                         rule.CpuSelection!.Metadata.TopologySignature,
                         topology))
-                .Select(rule => string.IsNullOrWhiteSpace(rule.ProcessName) ? "(unnamed)" : rule.ProcessName!)
+                .Select(rule => rule.AppliesToAllGames ? rule.Name : string.IsNullOrWhiteSpace(rule.ProcessName) ? "(unnamed)" : rule.ProcessName!)
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .ToList();
         }
@@ -411,13 +412,14 @@ namespace ThreadPilot.Services
                 return ProcessRuleCreationResult.Failed("NoSavedRuleToDelete", NoSavedRuleMessage);
             }
 
-            var processName = string.IsNullOrWhiteSpace(removed.ProcessName) ? "process" : removed.ProcessName.Trim();
+            var processName = removed.AppliesToAllGames ? removed.Name
+                : string.IsNullOrWhiteSpace(removed.ProcessName) ? "process" : removed.ProcessName.Trim();
             this.logger.LogInformation("Deleted saved rule {RuleId} for process {ProcessName}", removed.Id, processName);
             return new ProcessRuleCreationResult
             {
                 Success = true,
                 Rule = removed,
-                UserMessage = $"Deleted saved rule for {processName}.",
+                UserMessage = UiText.Text("Msg_ProcessRuleCreation_DeletedSavedRuleFor", "Deleted saved rule for {0}.", processName),
             };
         }
 
@@ -514,8 +516,8 @@ namespace ThreadPilot.Services
                         Updated = !created,
                         Rule = rule,
                         UserMessage = created
-                            ? $"Saved rule for {processName}."
-                            : $"Updated saved rule for {processName}.",
+                            ? UiText.Text("Msg_ProcessRuleCreation_SavedRuleFor", "Saved rule for {0}.", processName)
+                            : UiText.Text("Msg_ProcessRuleCreation_UpdatedSavedRuleFor", "Updated saved rule for {0}.", processName),
                     });
                 },
                 cancellationToken).ConfigureAwait(false);

@@ -175,8 +175,8 @@ namespace ThreadPilot
             if (!createdNew)
             {
                 ThreadPilot.Helpers.AppMessageBox.Show(
-                    "ThreadPilot is already running.",
-                    "Instance already open",
+                    UiText.Text("Msg_App_ThreadpilotIsAlreadyRunning", "ThreadPilot is already running."),
+                    UiText.Text("Msg_App_InstanceAlreadyOpen", "Instance already open"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
 
@@ -318,8 +318,8 @@ namespace ThreadPilot
                 logger.LogError(ex, "Critical error during application startup");
 
                 // Show error message and exit gracefully
-                var errorMessage = $"ThreadPilot failed to start:\n\n{ex.Message}\n\nStack Trace:\n{ex.StackTrace}";
-                ThreadPilot.Helpers.AppMessageBox.Show(errorMessage, "ThreadPilot Startup Error",
+                var errorMessage = UiText.Text("Msg_App_ThreadpilotFailedToStart", "ThreadPilot failed to start:") + $"\n\n{ex.Message}\n\nStack Trace:\n{ex.StackTrace}";
+                ThreadPilot.Helpers.AppMessageBox.Show(errorMessage, UiText.Text("Msg_App_ThreadpilotStartupError", "ThreadPilot Startup Error"),
                     MessageBoxButton.OK, MessageBoxImage.Error);
 
                 // Exit the application
@@ -492,10 +492,10 @@ namespace ThreadPilot
             }
 
             ThreadPilot.Helpers.AppMessageBox.Show(
-                "ThreadPilot requires administrator privileges to start.\n\n" +
-                "Please relaunch the application and approve the UAC prompt.\n\n" +
-                "This instance will now close.",
-                "Administrator Privileges Required",
+                UiText.Text("Msg_App_ThreadpilotRequiresAdministratorPrivilegesTo", "ThreadPilot requires administrator privileges to start.") + "\n\n" +
+                UiText.Text("Msg_App_PleaseRelaunchTheApplicationAnd", "Please relaunch the application and approve the UAC prompt.") + "\n\n" +
+                UiText.Text("Msg_App_ThisInstanceWillNowClose", "This instance will now close."),
+                UiText.Text("Msg_Elevation_AdministratorPrivilegesRequired", "Administrator Privileges Required"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
         }
@@ -505,8 +505,8 @@ namespace ThreadPilot
             var exception = e.ExceptionObject as Exception ?? new InvalidOperationException("Unhandled non-Exception object was raised.");
             this.ReportUnhandledException(exception, "AppDomain.CurrentDomain.UnhandledException", LogLevel.Critical);
 
-            var errorMessage = $"A critical error occurred:\n\n{exception?.Message}\n\nThe application will now exit.";
-            ThreadPilot.Helpers.AppMessageBox.Show(errorMessage, "Critical Error",
+            var errorMessage = UiText.Text("Msg_App_ACriticalErrorOccurred", "A critical error occurred:") + $"\n\n{exception?.Message}\n\n" + UiText.Text("Msg_App_TheApplicationWillNowExit", "The application will now exit.");
+            ThreadPilot.Helpers.AppMessageBox.Show(errorMessage, UiText.Text("Msg_App_CriticalError", "Critical Error"),
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
 
@@ -529,8 +529,8 @@ namespace ThreadPilot
 
             this.lastUiExceptionDialogUtc = DateTime.UtcNow;
 
-            var errorMessage = $"An error occurred in the user interface:\n\n{e.Exception.Message}\n\nDo you want to continue?";
-            var result = ThreadPilot.Helpers.AppMessageBox.Show(errorMessage, "UI Error",
+            var errorMessage = UiText.Text("Msg_App_AnErrorOccurredInTheInterface", "An error occurred in the user interface:") + $"\n\n{e.Exception.Message}\n\n" + UiText.Text("Msg_Masks_DoYouWantToContinue", "Do you want to continue?");
+            var result = ThreadPilot.Helpers.AppMessageBox.Show(errorMessage, UiText.Text("Msg_App_InterfaceError", "UI Error"),
                 MessageBoxButton.YesNo, MessageBoxImage.Error);
 
             if (result == MessageBoxResult.Yes)

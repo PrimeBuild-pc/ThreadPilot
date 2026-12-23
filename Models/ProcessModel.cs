@@ -50,6 +50,13 @@ namespace ThreadPilot.Models
         [ObservableProperty]
         private bool hasVisibleWindow;
 
+        /// <summary>Gets or sets a value indicating whether the app runs in the notification area without a window.</summary>
+        [ObservableProperty]
+        private bool isTrayApp;
+
+        /// <summary>Gets a value indicating whether the "Active apps only" filter shows this process.</summary>
+        public bool IsActiveApplication => this.HasVisibleWindow || this.IsTrayApp;
+
         [ObservableProperty]
         private bool isForeground;
 

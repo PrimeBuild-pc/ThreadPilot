@@ -8,14 +8,15 @@ namespace ThreadPilot.Services
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
     using ThreadPilot.Platforms.Windows;
+    using ThreadPilot.Helpers;
 
     public sealed class ProcessMemoryPriorityService : IProcessMemoryPriorityService
     {
-        public const string UnsupportedUserMessage =
-            "Memory priority is not supported on this Windows version or process.";
+        public static string UnsupportedUserMessage =>
+            UiText.Text("Msg_ProcessMemoryPriority_MemoryPriorityIsNotSupported", "Memory priority is not supported on this Windows version or process.");
 
-        private const string InvalidMemoryPriorityUserMessage =
-            "This memory priority value is not supported.";
+        private static string InvalidMemoryPriorityUserMessage =>
+            UiText.Text("Msg_ProcessMemoryPriority_ThisMemoryPriorityValueIs", "This memory priority value is not supported.");
 
         private const string InvalidProcessErrorCode = "InvalidProcess";
         private const string UnsupportedErrorCode = "Unsupported";
@@ -140,7 +141,7 @@ namespace ThreadPilot.Services
                 }
 
                 return Task.FromResult(ProcessOperationResult.Succeeded(
-                    "Memory priority applied.",
+                    UiText.Text("Msg_ProcessMemoryPriority_MemoryPriorityApplied", "Memory priority applied."),
                     $"Process {process.Name} (PID: {process.ProcessId}) memory priority set to {priority}."));
             }
             catch (Exception ex) when (IsUnsupported(ex))
@@ -179,7 +180,7 @@ namespace ThreadPilot.Services
 
                 return Task.FromResult(ProcessOperationResult.Failed(
                     AffinityApplyErrorCodes.NativeApplyFailed,
-                    "ThreadPilot could not apply the memory priority change.",
+                    UiText.Text("Msg_ProcessMemoryPriority_ThreadpilotCouldNotApplyThe", "ThreadPilot could not apply the memory priority change."),
                     ex.Message));
             }
         }
@@ -229,7 +230,7 @@ namespace ThreadPilot.Services
             {
                 return Task.FromResult(ProcessOperationResult.Failed(
                     "InvalidIoPriority",
-                    "This I/O priority value is not supported.",
+                    UiText.Text("Msg_ProcessMemoryPriority_ThisIOPriorityValue", "This I/O priority value is not supported."),
                     $"I/O priority value '{priority}' is not supported."));
             }
 
@@ -264,7 +265,7 @@ namespace ThreadPilot.Services
                 if (status == 0)
                 {
                     return Task.FromResult(ProcessOperationResult.Succeeded(
-                        "I/O priority applied.",
+                        UiText.Text("Msg_ProcessMemoryPriority_IOPriorityApplied", "I/O priority applied."),
                         $"Process {process.Name} (PID: {process.ProcessId}) I/O priority set to {priority}."));
                 }
 
@@ -282,7 +283,7 @@ namespace ThreadPilot.Services
                         isProcessExited: true),
                     _ => ProcessOperationResult.Failed(
                         AffinityApplyErrorCodes.NativeApplyFailed,
-                        "ThreadPilot could not apply the I/O priority change.",
+                        UiText.Text("Msg_ProcessMemoryPriority_ThreadpilotCouldNotApplyThe2", "ThreadPilot could not apply the I/O priority change."),
                         $"NtSetInformationProcess failed with NTSTATUS 0x{status:X8}."),
                 });
             }
@@ -307,7 +308,7 @@ namespace ThreadPilot.Services
                 this.logger.LogWarning(ex, "I/O priority apply failed for process {ProcessId}", process.ProcessId);
                 return Task.FromResult(ProcessOperationResult.Failed(
                     AffinityApplyErrorCodes.NativeApplyFailed,
-                    "ThreadPilot could not apply the I/O priority change.",
+                    UiText.Text("Msg_ProcessMemoryPriority_ThreadpilotCouldNotApplyThe2", "ThreadPilot could not apply the I/O priority change."),
                     ex.Message));
             }
         }
@@ -345,7 +346,7 @@ namespace ThreadPilot.Services
 
         public Task<ProcessOperationResult> SetEfficiencyModeAsync(ProcessModel process, ProcessEfficiencyMode mode)
         {
-            const string FailureMessage = "ThreadPilot could not change the efficiency mode.";
+            var FailureMessage = UiText.Text("Msg_ProcessMemoryPriority_ThreadpilotCouldNotChangeThe", "ThreadPilot could not change the efficiency mode.");
             if (!IsValidProcess(process))
             {
                 return Task.FromResult(ProcessOperationResult.Failed(
@@ -358,7 +359,7 @@ namespace ThreadPilot.Services
             {
                 return Task.FromResult(ProcessOperationResult.Failed(
                     "InvalidEfficiencyMode",
-                    "This efficiency mode value is not supported.",
+                    UiText.Text("Msg_ProcessMemoryPriority_ThisEfficiencyModeValueIs", "This efficiency mode value is not supported."),
                     $"Efficiency mode value '{mode}' is not supported."));
             }
 
@@ -391,7 +392,7 @@ namespace ThreadPilot.Services
                 }
 
                 return Task.FromResult(ProcessOperationResult.Succeeded(
-                    "Efficiency mode applied.",
+                    UiText.Text("Msg_ProcessMemoryPriority_EfficiencyModeApplied", "Efficiency mode applied."),
                     $"Process {process.Name} (PID: {process.ProcessId}) efficiency mode set to {mode}."));
             }
             catch (Exception ex) when (AffinityApplyExceptionClassifier.IsProcessExited(ex))
@@ -454,7 +455,7 @@ namespace ThreadPilot.Services
         // handleOpened: the handle was granted and the call made with it was refused; see ProcessCpuSetHandler.
         private ProcessOperationResult FromLastError(
             string context,
-            string failureMessage = "ThreadPilot could not apply the memory priority change.",
+            string? failureMessage = null,
             bool handleOpened = false)
         {
             var error = this.nativeApi.GetLastWin32Error();
@@ -481,7 +482,7 @@ namespace ThreadPilot.Services
                     isProcessExited: true),
                 _ => ProcessOperationResult.Failed(
                     AffinityApplyErrorCodes.NativeApplyFailed,
-                    failureMessage,
+                    failureMessage ?? UiText.Text("Msg_ProcessMemoryPriority_ThreadpilotCouldNotApplyThe", "ThreadPilot could not apply the memory priority change."),
                     technicalMessage),
             };
         }

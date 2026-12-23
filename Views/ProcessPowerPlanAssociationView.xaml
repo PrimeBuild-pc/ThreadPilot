@@ -71,11 +71,18 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <TextBlock Grid.Row="0"
-                               Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRulesDescription}"
-                               Foreground="{DynamicResource TextSecondaryBrush}"
-                               TextWrapping="Wrap"
-                               Margin="0,0,0,10"/>
+                    <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                        <Button DockPanel.Dock="Right"
+                                Content="{DynamicResource ProcessPowerPlanAssociationView_AllGamesRuleAdd}"
+                                ToolTip="{DynamicResource ProcessPowerPlanAssociationView_AllGamesRuleHint}"
+                                Command="{Binding AddAllGamesRuleCommand}"
+                                VerticalAlignment="Top"
+                                Padding="10,4"
+                                Margin="10,0,0,0"/>
+                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRulesDescription}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   TextWrapping="Wrap"/>
+                    </DockPanel>
 
                     <Border Grid.Row="1"
                             Background="{DynamicResource CardSurfaceBrush}"
@@ -161,9 +168,13 @@
                                 <TextBlock Text="{DynamicResource Rules_PendingChanges}" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,0,0,10"
                                            helpers:LiveRegion.Announce="{Binding HasPendingRuleChanges}"
                                            Visibility="{Binding HasPendingRuleChanges, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                <TextBlock Text="{Binding SelectedSavedProcessRule.ProcessName}"
-                                           FontWeight="SemiBold"
-                                           Margin="0,0,0,8"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                    <TextBlock Text="{Binding SelectedSavedProcessRule.ProcessName}" FontWeight="SemiBold"/>
+                                    <Label Style="{StaticResource InfoIconStyle}"
+                                           Visibility="{Binding SelectedSavedProcessRule.Source.AppliesToAllGames, Converter={StaticResource BoolToVisibilityConverter}, FallbackValue=Collapsed}"
+                                           AutomationProperties.Name="{Binding SelectedSavedProcessRule.ProcessName}"
+                                           AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_AllGamesRuleHint}"/>
+                                </StackPanel>
 
                                 <CheckBox Content="{DynamicResource MasksView_Enabled}"
                                           IsChecked="{Binding SavedRuleIsEnabled, Mode=TwoWay}"
@@ -368,15 +379,12 @@
                                     </Style>
                                 </Border.Style>
                                 <StackPanel>
-                                    <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_NoRules}"
-                                               FontWeight="SemiBold"
-                                               HorizontalAlignment="Center"
-                                               Margin="0,0,0,4"/>
-                                    <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_EditorSubtitle}"
-                                               Foreground="{DynamicResource TextSecondaryBrush}"
-                                               TextWrapping="Wrap"
-                                               TextAlignment="Center"
-                                               MaxWidth="360"/>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_NoRules}" FontWeight="SemiBold"/>
+                                        <Label Style="{StaticResource InfoIconStyle}"
+                                               AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_NoRules}"
+                                               AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_EditorSubtitle}"/>
+                                    </StackPanel>
                                 </StackPanel>
                             </Border>
 
@@ -399,12 +407,12 @@
                         <ScrollViewer VerticalScrollBarVisibility="Auto">
                             <StackPanel>
                             <!-- Executable Selection Section -->
-                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_ExecutableMatch}" FontWeight="SemiBold" Margin="0,0,0,5"/>
-                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_ExecutableHelp}"
-                                       Foreground="{DynamicResource TextSecondaryBrush}"
-                                       FontSize="13"
-                                       TextWrapping="Wrap"
-                                       Margin="0,0,0,8"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_ExecutableMatch}" FontWeight="SemiBold"/>
+                                <Label Style="{StaticResource InfoIconStyle}"
+                                       AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_ExecutableMatch}"
+                                       AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_ExecutableHelp}"/>
+                            </StackPanel>
 
                             <!-- Browse Button -->
                             <Button Content="{DynamicResource ProcessPowerPlanAssociationView_Browse}"
@@ -421,7 +429,7 @@
                                      <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SelectedExecutable}" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,2"/>
                                      <TextBlock Text="{Binding SelectedExecutableDisplayName}"
                                                FontWeight="SemiBold" Margin="0,0,0,2"/>
-                                     <TextBlock Text="{Binding SelectedExecutableFullPath}"
+                                     <TextBlock FlowDirection="LeftToRight" Text="{Binding SelectedExecutableFullPath}"
                                                FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
                                  </StackPanel>
                              </Border>
@@ -518,12 +526,16 @@
                 <ScrollViewer Margin="10">
                     <StackPanel>
                         <!-- Service Control -->
-                        <GroupBox Header="{DynamicResource ProcessPowerPlanAssociationView_AutomationService}" Margin="0,0,0,15">
+                        <GroupBox AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_AutomationService}" Margin="0,0,0,15">
+                            <GroupBox.Header>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_AutomationService}"/>
+                                    <Label Style="{StaticResource InfoIconStyle}"
+                                           AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_AutomationService}"
+                                           AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_Subtitle}"/>
+                                </StackPanel>
+                            </GroupBox.Header>
                             <StackPanel>
-                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_Subtitle}"
-                                           Foreground="{DynamicResource TextSecondaryBrush}"
-                                           TextWrapping="Wrap"
-                                           Margin="0,0,0,10"/>
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                                     <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_Status}" VerticalAlignment="Center"/>
                                     <TextBlock Text="{Binding ServiceStatus}"

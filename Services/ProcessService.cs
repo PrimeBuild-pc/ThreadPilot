@@ -14,6 +14,7 @@ namespace ThreadPilot.Services
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
     using ThreadPilot.Platforms.Windows;
+    using ThreadPilot.Helpers;
 
     public class ProcessService : IProcessService
     {
@@ -137,7 +138,7 @@ namespace ThreadPilot.Services
                     }
 
                     var model = this.TryCreateProcessModel(process, foregroundProcessId, mainWindows);
-                    if (model != null && (filter == null || filter(model)))
+                    if (model != null)
                     {
                         models.Add(model);
                     }
@@ -145,7 +146,8 @@ namespace ThreadPilot.Services
             }
 
             this.cpuUsageSampler.RemoveSamplesForMissingProcesses(liveProcessIds);
-            return models.OrderBy(process => process.Name).ToList();
+            TrayIconApps.Mark(models, TrayIconApps.ReadExecutablePaths());
+            return models.Where(model => filter == null || filter(model)).OrderBy(process => process.Name).ToList();
         }
 
         private sealed record ProcessMetadata(DateTime StartTimeUtc, string ExecutablePath);
@@ -483,7 +485,7 @@ namespace ThreadPilot.Services
             {
                 return AffinityApplyResult.Failed(
                     AffinityApplyErrorCodes.ProcessExited,
-                    "Process is no longer running.",
+                    UiText.Text("Msg_AffinityApply_ProcessIsNoLongerRunning", "Process is no longer running."),
                     "ProcessModel is null.",
                     failureReason: AffinityApplyFailureReason.ProcessTerminated);
             }
@@ -1065,7 +1067,7 @@ namespace ThreadPilot.Services
         {
             return await Task.Run(() =>
                 new ObservableCollection<ProcessModel>(
-                    this.EnumerateProcessModels(process => process.HasVisibleWindow))).ConfigureAwait(false);
+                    this.EnumerateProcessModels(process => process.IsActiveApplication))).ConfigureAwait(false);
         }
 
         public async Task<bool> IsProcessStillRunning(ProcessModel process)

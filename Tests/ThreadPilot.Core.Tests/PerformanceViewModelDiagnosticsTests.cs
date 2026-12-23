@@ -42,6 +42,40 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task ActivateDiagnosticsAsync_WhileLoading_ShowsIndicatorAndLoadsOnce()
+        {
+            var harness = new Harness();
+            var snapshot = new TaskCompletionSource<SystemPerformanceMetrics>();
+            harness.Performance.Setup(x => x.GetSystemMetricsAsync(false)).Returns(snapshot.Task);
+            var viewModel = harness.CreateViewModel();
+
+            var first = viewModel.ActivateDiagnosticsAsync();
+            await viewModel.SuspendBackgroundMonitoringAsync();
+            var second = viewModel.ActivateDiagnosticsAsync();
+
+            Assert.True(viewModel.IsLoading);
+            Assert.False(first.IsCompleted);
+
+            snapshot.SetResult(new SystemPerformanceMetrics());
+            await Task.WhenAll(first, second);
+
+            Assert.False(viewModel.IsLoading);
+            harness.Performance.Verify(x => x.GetSystemMetricsAsync(false), Times.Once);
+        }
+
+        [Fact]
+        public async Task ActivateDiagnosticsAsync_WhenTheSnapshotFails_HidesIndicator()
+        {
+            var harness = new Harness(metricsThrows: true);
+            var viewModel = harness.CreateViewModel();
+
+            await viewModel.ActivateDiagnosticsAsync();
+
+            Assert.False(viewModel.IsLoading);
+            Assert.Equal("Diagnostics snapshot failed", viewModel.MonitoringStatusText);
+        }
+
+        [Fact]
         public async Task SuspendBackgroundMonitoringAsync_StopsLiveMonitoringAndDoesNotAutoResume()
         {
             var harness = new Harness();

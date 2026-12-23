@@ -36,6 +36,7 @@ namespace ThreadPilot.Core.Tests
             ["PowerPlanViewModel.OpenMorePlansCommand"] = "excluded: opens a web page",
             ["PowerPlanViewModel.RefreshPowerPlansCommand"] = "powerplan list",
             ["PowerPlanViewModel.SetActivePlanCommand"] = "powerplan set",
+            ["ProcessPowerPlanAssociationViewModel.AddAllGamesRuleCommand"] = "rule add --all-games",
             ["ProcessPowerPlanAssociationViewModel.AddAssociationCommand"] = "assoc add",
             ["ProcessPowerPlanAssociationViewModel.BrowseExecutableCommand"] = "excluded: file picker; tp takes the path as argument",
             ["ProcessPowerPlanAssociationViewModel.ClearSelectedExecutableCommand"] = "excluded: form state",
