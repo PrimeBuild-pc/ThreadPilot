@@ -914,6 +914,7 @@
     <sys:String x:Key="CaptureComparison_ContextAffinity">CPU の関係</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuSets">CPU Sets</sys:String>
     <sys:String x:Key="CaptureComparison_ContextRules">保存済みルール</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextGameBoost">Game Boost</sys:String>
     <sys:String x:Key="CaptureComparison_ContextPowerPlan">電源プラン</sys:String>
     <sys:String x:Key="CaptureComparison_ContextChanges">測定中の変更</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">ThreadPilot のバージョン</sys:String>

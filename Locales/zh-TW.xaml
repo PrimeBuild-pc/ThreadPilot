@@ -914,6 +914,7 @@
     <sys:String x:Key="CaptureComparison_ContextAffinity">CPU 親和性</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuSets">CPU 集合</sys:String>
     <sys:String x:Key="CaptureComparison_ContextRules">已儲存的規則</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextGameBoost">Game Boost</sys:String>
     <sys:String x:Key="CaptureComparison_ContextPowerPlan">電源計畫</sys:String>
     <sys:String x:Key="CaptureComparison_ContextChanges">測量期間的變更</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">ThreadPilot 版本</sys:String>

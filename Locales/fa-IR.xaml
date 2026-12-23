@@ -914,6 +914,7 @@
     <sys:String x:Key="CaptureComparison_ContextAffinity">وابستگی پردازنده</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuSets">CPU Sets</sys:String>
     <sys:String x:Key="CaptureComparison_ContextRules">قوانین ذخیره‌شده</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextGameBoost">Game Boost</sys:String>
     <sys:String x:Key="CaptureComparison_ContextPowerPlan">طرح مصرف برق</sys:String>
     <sys:String x:Key="CaptureComparison_ContextChanges">تغییرات هنگام اندازه‌گیری</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">نسخهٔ ThreadPilot</sys:String>

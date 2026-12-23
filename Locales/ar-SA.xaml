@@ -914,6 +914,7 @@
     <sys:String x:Key="CaptureComparison_ContextAffinity">تقارب المعالج</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuSets">مجموعات المعالج (CPU Sets)</sys:String>
     <sys:String x:Key="CaptureComparison_ContextRules">القواعد المحفوظة</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextGameBoost">Game Boost</sys:String>
     <sys:String x:Key="CaptureComparison_ContextPowerPlan">خطة الطاقة</sys:String>
     <sys:String x:Key="CaptureComparison_ContextChanges">التغييرات أثناء القياس</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">إصدار ThreadPilot</sys:String>

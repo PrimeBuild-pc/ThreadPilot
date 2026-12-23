@@ -914,6 +914,7 @@
     <sys:String x:Key="CaptureComparison_ContextAffinity">זיקת מעבד</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuSets">CPU Sets</sys:String>
     <sys:String x:Key="CaptureComparison_ContextRules">כללים שמורים</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextGameBoost">Game Boost</sys:String>
     <sys:String x:Key="CaptureComparison_ContextPowerPlan">תוכנית צריכת חשמל</sys:String>
     <sys:String x:Key="CaptureComparison_ContextChanges">שינויים במהלך המדידה</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">גרסת ThreadPilot</sys:String>

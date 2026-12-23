@@ -924,6 +924,7 @@
     <sys:String x:Key="CaptureComparison_ContextAffinity">CPU-Affinität</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuSets">CPU-Sätze</sys:String>
     <sys:String x:Key="CaptureComparison_ContextRules">Gespeicherte Regeln</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextGameBoost">Game Boost</sys:String>
     <sys:String x:Key="CaptureComparison_ContextPowerPlan">Energiesparplan</sys:String>
     <sys:String x:Key="CaptureComparison_ContextChanges">Änderungen während der Messung</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">ThreadPilot-Version</sys:String>

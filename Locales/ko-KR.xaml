@@ -914,6 +914,7 @@
     <sys:String x:Key="CaptureComparison_ContextAffinity">CPU 선호도</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuSets">CPU Sets</sys:String>
     <sys:String x:Key="CaptureComparison_ContextRules">저장된 규칙</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextGameBoost">Game Boost</sys:String>
     <sys:String x:Key="CaptureComparison_ContextPowerPlan">전원 관리 옵션</sys:String>
     <sys:String x:Key="CaptureComparison_ContextChanges">측정 중 변경 사항</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">ThreadPilot 버전</sys:String>

@@ -924,6 +924,7 @@
     <sys:String x:Key="CaptureComparison_ContextAffinity">CPU 相关性</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuSets">CPU 集</sys:String>
     <sys:String x:Key="CaptureComparison_ContextRules">已保存的规则</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextGameBoost">游戏加速</sys:String>
     <sys:String x:Key="CaptureComparison_ContextPowerPlan">电源计划</sys:String>
     <sys:String x:Key="CaptureComparison_ContextChanges">测量期间的更改</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">ThreadPilot 版本</sys:String>
