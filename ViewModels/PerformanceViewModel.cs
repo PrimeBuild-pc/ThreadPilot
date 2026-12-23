@@ -23,6 +23,11 @@ namespace ThreadPilot.ViewModels
         private readonly IProcessMonitorManagerService processMonitorManagerService;
         private readonly ISystemTweaksService systemTweaksService;
         private readonly ILogger<PerformanceViewModel> logger;
+        private readonly IPersistentProcessRuleStore? ruleStore;
+        private readonly IPersistentProcessRuleMatcher? ruleMatcher;
+        private readonly IGameSessionService? gameSessionService;
+        private readonly IApplicationSettingsService? settingsService;
+        private readonly IApplicationVersionProvider? versionProvider;
 
         [ObservableProperty]
         private ObservableCollection<CpuCoreUsage> coreUsages = new();
@@ -168,7 +173,12 @@ namespace ThreadPilot.ViewModels
             ISystemTweaksService systemTweaksService,
             ILogger<PerformanceViewModel> logger,
             IEnhancedLoggingService? enhancedLoggingService = null,
-            IActivityAuditService? activityAuditService = null)
+            IActivityAuditService? activityAuditService = null,
+            IPersistentProcessRuleStore? ruleStore = null,
+            IPersistentProcessRuleMatcher? ruleMatcher = null,
+            IGameSessionService? gameSessionService = null,
+            IApplicationSettingsService? settingsService = null,
+            IApplicationVersionProvider? versionProvider = null)
             : base(logger, enhancedLoggingService, activityAuditService)
         {
             this.performanceService = performanceService;
@@ -178,25 +188,16 @@ namespace ThreadPilot.ViewModels
             this.processMonitorManagerService = processMonitorManagerService;
             this.systemTweaksService = systemTweaksService;
             this.logger = logger;
+            this.ruleStore = ruleStore;
+            this.ruleMatcher = ruleMatcher;
+            this.gameSessionService = gameSessionService;
+            this.settingsService = settingsService;
+            this.versionProvider = versionProvider;
 
             this.performanceService.MetricsUpdated += this.OnMetricsUpdated;
             this.processMonitorManagerService.ProcessPowerPlanChanged += this.OnProcessPowerPlanChanged;
             this.powerPlanService.PowerPlanChanged += this.OnPowerPlanChanged;
             this.systemTweaksService.TweakStatusChanged += this.OnTweakStatusChanged;
-        }
-
-        internal async Task<string> GetCaptureContextAsync()
-        {
-            var lines = this.TimelineEvents.Select(e => (e.Timestamp, Text: $"{e.Category} · {e.Detail}")).ToList();
-            if (this.ActivityAuditService != null)
-            {
-                var entries = await this.ActivityAuditService.GetEntriesAsync(DateTime.Now.AddHours(-2));
-                lines.AddRange(entries.Where(e => e.Category is ActivityAuditCategories.GameBoost or ActivityAuditCategories.Rules
-                    or ActivityAuditCategories.PowerPlans or ActivityAuditCategories.Affinity or ActivityAuditCategories.Priority)
-                    .Select(e => (e.Timestamp, $"{e.Category} · {e.Message} {e.Details}")));
-            }
-            return string.Join(Environment.NewLine, lines.OrderByDescending(e => e.Timestamp).Take(40)
-                .Select(e => $"{e.Timestamp.ToLocalTime():HH:mm:ss} · {e.Text}"));
         }
 
         public override async Task InitializeAsync()

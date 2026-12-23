@@ -17,6 +17,8 @@ namespace ThreadPilot.Views
             dialog.ShowDialog();
             if (dialog.RuleTarget is string game && dialog.Owner is MainWindow main)
                 await main.ReviewGameRulesAsync(game);
+            else if (dialog.InterruptsRequested && dialog.Owner is MainWindow window)
+                await window.OpenInterruptsAsync();
         }
 
         public PerformanceView(PerformanceViewModel viewModel)
