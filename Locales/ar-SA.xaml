@@ -339,7 +339,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">حذف القاعدة المحفوظة</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">يزيل القاعدة المحفوظة لهذه العملية، فلا يعيد ThreadPilot تطبيقها عند بدئها.</sys:String>
     
-    <sys:String x:Key="ProcessView_LastAction">آخر إجراء لـ ThreadPilot:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">آخر إجراء لـ ThreadPilot</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">تحديث قائمة العمليات</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">تحميل المزيد</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">تحميل مزيد من العمليات</sys:String>
@@ -823,7 +823,7 @@
     <sys:String x:Key="ProcessView_UndoPriority">التراجع عن آخر تغيير</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">عمليات معروضة</sys:String>
     <sys:String x:Key="Rules_PendingChanges">تغييرات غير محفوظة</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">استُعيدت الأولوية السابقة.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">استُعيدت الإعدادات السابقة.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">وضع الكفاءة (EcoQoS)</sys:String>
@@ -1447,7 +1447,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">يُعرض تعيين المعالج المرن الحالي. حدد قناع أنوية لتحضير تغيير.</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">قناع الأنوية المعلق: 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">قناع الأنوية المعلق: لم يتم تحديد أنوية</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">تم تحضير تحديد المعالجات. استخدم «تطبيق تعيين المعالج» لتطبيقه.</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">اختيار المعالج معلّق. استخدم «تطبيق» لتنفيذه.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">القواعد الدائمة غير متاحة.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">خطأ أثناء تطبيق تعيين المعالج: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">خطأ أثناء تعيين الأولوية: {0}</sys:String>
@@ -1627,6 +1627,30 @@
     <sys:String x:Key="Rules_StatusFailedFormat">فشل: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">تم رفض الوصول</sys:String>
     <sys:String x:Key="Rules_StatusProtected">حظرتها حماية العملية</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">التطبيقات</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">العمليات في الخلفية</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">عمليات Windows</sys:String>
+    <sys:String x:Key="ProcessView_Summary">قيد التشغيل: {0} · لها قواعد: {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">‏Game Boost قيد التشغيل</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">‏Game Boost متوقف</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">تطبيق ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">تم تطبيق: {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">لم يُطبَّق: {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">تجاهل</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">إعداد مسبق أو قناع محفوظ كقاعدة</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">إعداد المعالج المسبق أو قناع محفوظ</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">حفظ القاعدة</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">حفظ وتطبيق الآن</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">تفاصيل المعالج</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">غير متاح عند وجود أكثر من 64 معالجًا منطقيًا، استخدم قناعًا محفوظًا</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">البرنامج: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">المعالجات المنطقية ({0}): {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">وضع التعيين: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">لا توجد قاعدة بعد: سيتم إنشاء قاعدة جديدة.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">يحدّث القاعدة "{0}": يتغير تعيين المعالج فقط.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">القاعدة معطلة الآن وسيتم تشغيلها.</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">تم التطبيق على العملية قيد التشغيل.</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">لم يُطبَّق على العملية قيد التشغيل: {0}</sys:String>
     <sys:String x:Key="InterruptsView_ShowPlacement">إظهار الأجهزة المهيأة على كل معالج</sys:String>
     <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">إظهار تفاصيل الجهاز: {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementNotMeasured">حمل ISR/DPC المقاس: غير متوفر</sys:String>

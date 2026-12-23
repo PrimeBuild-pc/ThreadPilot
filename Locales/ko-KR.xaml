@@ -339,7 +339,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">저장된 규칙 삭제</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">이 프로세스의 저장된 규칙을 제거하여 ThreadPilot이 시작 시 다시 적용하지 않도록 합니다.</sys:String>
     
-    <sys:String x:Key="ProcessView_LastAction">ThreadPilot의 마지막 작업:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">ThreadPilot의 마지막 작업</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">프로세스 목록 새로 고침</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">더 불러오기</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">프로세스 더 불러오기</sys:String>
@@ -823,7 +823,7 @@
     <sys:String x:Key="ProcessView_UndoPriority">마지막 변경 취소</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">개 프로세스 표시 중</sys:String>
     <sys:String x:Key="Rules_PendingChanges">저장하지 않은 변경 내용</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">이전 우선 순위를 복원했습니다.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">이전 설정을 복원했습니다.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">효율성 모드(EcoQoS)</sys:String>
@@ -1447,7 +1447,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">현재 소프트 CPU 할당이 표시됩니다. 변경을 준비하려면 코어 마스크를 선택하세요.</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">대기 중인 코어 마스크: 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">대기 중인 코어 마스크: 선택한 코어 없음</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU 선택이 준비되었습니다. 'CPU 할당 적용'을 눌러 적용하세요.</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU 선택이 대기 중입니다. 적용을 눌러 반영하세요.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">영구 규칙을 사용할 수 없습니다.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">CPU 할당 적용 오류: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">우선 순위 설정 오류: {0}</sys:String>
@@ -1627,6 +1627,30 @@
     <sys:String x:Key="Rules_StatusFailedFormat">실패: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">액세스 거부</sys:String>
     <sys:String x:Key="Rules_StatusProtected">프로세스 보호에 의해 차단됨</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">앱</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">백그라운드 프로세스</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Windows 프로세스</sys:String>
+    <sys:String x:Key="ProcessView_Summary">실행 중: {0} · 규칙 있음: {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost 켜짐</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost 꺼짐</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">적용 ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">적용됨: {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">적용 안 됨: {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">취소</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">프리셋 또는 저장된 마스크를 규칙으로</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">CPU 프리셋 또는 저장된 마스크</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">규칙 저장</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">저장하고 지금 적용</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">CPU 세부 정보</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">논리 CPU가 64개를 넘으면 사용할 수 없습니다. 저장된 마스크를 사용하세요</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">프로그램: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">논리 CPU ({0}): {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">할당 모드: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">아직 규칙이 없습니다. 새로 만듭니다.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">"{0}" 규칙을 업데이트합니다. CPU 할당만 바뀝니다.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">규칙이 현재 꺼져 있으며 켜집니다.</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">실행 중인 프로세스에 적용했습니다.</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">실행 중인 프로세스에 적용하지 못했습니다: {0}</sys:String>
     <sys:String x:Key="InterruptsView_ShowPlacement">CPU별로 구성된 장치 표시</sys:String>
     <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">장치 세부 정보 표시: {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementNotMeasured">측정된 ISR/DPC 부하: 사용할 수 없음</sys:String>

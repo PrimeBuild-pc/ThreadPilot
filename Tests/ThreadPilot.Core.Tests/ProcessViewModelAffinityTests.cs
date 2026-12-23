@@ -56,7 +56,190 @@ namespace ThreadPilot.Core.Tests
             Assert.True(viewModel.HasPendingAffinityEdits);
             Assert.Equal("Current OS affinity: 0x3", viewModel.CurrentAffinityText);
             Assert.Equal("Pending core mask: 0x1", viewModel.PendingAffinityText);
-            Assert.Equal("CPU selection staged. Use Apply CPU Assignment to apply it.", viewModel.AffinityEditStateText);
+            Assert.Equal("CPU selection staged. Use Apply to apply it.", viewModel.AffinityEditStateText);
+        }
+
+        [Fact]
+        public async Task DiscardPendingChanges_WritesNothing()
+        {
+            var processService = CreateRunningProcessService([]);
+            using var viewModel = SelectGame(processService);
+            viewModel.PendingCpuPriority = System.Diagnostics.ProcessPriorityClass.High;
+            viewModel.SelectedCoreMask = CoreMask.FromProcessorAffinity(1, 2, "First Core");
+            Assert.Equal(2, viewModel.PendingChangeCount);
+
+            await viewModel.DiscardPendingChangesCommand.ExecuteAsync(null);
+
+            Assert.Equal(0, viewModel.PendingChangeCount);
+            Assert.False(viewModel.ApplyPendingChangesCommand.CanExecute(null));
+            Assert.DoesNotContain(processService.Invocations, call => call.Method.Name.StartsWith("Set", StringComparison.Ordinal));
+        }
+
+        [Fact]
+        public async Task ApplyPendingChanges_ReportsWhatWorkedAndWhatDidNot()
+        {
+            var processService = CreateRunningProcessService([]);
+
+            // No memory priority service in this view model, so that change cannot be applied.
+            using var viewModel = SelectGame(processService);
+            viewModel.PendingCpuPriority = System.Diagnostics.ProcessPriorityClass.High;
+            viewModel.PendingMemoryPriority = ProcessMemoryPriority.Low;
+
+            await viewModel.ApplyPendingChangesCommand.ExecuteAsync(null);
+
+            processService.Verify(
+                service => service.SetProcessPriority(It.IsAny<ProcessModel>(), System.Diagnostics.ProcessPriorityClass.High, ProcessPriorityWriteSource.ManualUiAction), Times.Once);
+            var lines = viewModel.ApplyResultText.Split(Environment.NewLine);
+            Assert.Equal(2, lines.Length);
+            Assert.StartsWith("Applied:", lines[0]);
+            Assert.Contains("CPU priority", lines[0]);
+            Assert.StartsWith("Not applied:", lines[1]);
+            Assert.Contains("Memory priority", lines[1]);
+        }
+
+        [Fact]
+        public async Task RuleFlow_CancelWritesNothing_AndAFailedSaveDoesNotApply()
+        {
+            var processService = CreateRunningProcessService([]);
+            var mask = CoreMask.FromProcessorAffinity(1, 2, "First Core");
+            var masks = new Mock<ICoreMaskService>(MockBehavior.Loose);
+            masks.SetupGet(service => service.AvailableMasks)
+                .Returns(new System.Collections.ObjectModel.ObservableCollection<CoreMask> { mask });
+            var rules = new Mock<IProcessRuleCreationService>(MockBehavior.Strict);
+            using var viewModel = SelectGame(processService, masks.Object, rules.Object);
+
+            viewModel.IsRuleFlowOpen = true;
+            viewModel.SelectedRuleSource = Assert.Single(viewModel.RuleSources);
+            Assert.Contains("Logical CPUs (1): 0", viewModel.RulePreviewText);
+            viewModel.CancelRuleFlowCommand.Execute(null);
+            Assert.False(viewModel.IsRuleFlowOpen);
+            Assert.Empty(rules.Invocations);
+
+            rules.Setup(service => service.SaveRuleAsync(
+                    It.IsAny<ProcessModel>(),
+                    It.IsAny<ProcessRuleCreationPayload>(),
+                    It.IsAny<IReadOnlyList<bool>?>(),
+                    It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new ProcessRuleCreationResult { Success = false, UserMessage = "Disk is full." });
+            viewModel.IsRuleFlowOpen = true;
+            viewModel.SelectedRuleSource = Assert.Single(viewModel.RuleSources);
+
+            await viewModel.SaveAndApplyRuleFromSourceCommand.ExecuteAsync(null);
+
+            Assert.Equal("Disk is full.", viewModel.RuleFlowResultText);
+            Assert.DoesNotContain(processService.Invocations, call => call.Method.Name.StartsWith("Set", StringComparison.Ordinal));
+        }
+
+        [Theory]
+        [InlineData(CpuAssignmentMode.CpuSets)]
+        [InlineData(CpuAssignmentMode.IdealProcessor)]
+        public async Task RuleFlow_SaveAndApplyWithSavedCpuSelection_AppliesTheSavedMode(CpuAssignmentMode mode)
+        {
+            var processService = CreateRunningProcessService([]);
+            var mask = CoreMask.FromProcessorAffinity(1, 2, "First Core");
+            mask.CpuSelection = new CpuSelection { LogicalProcessors = [new ProcessorRef(0, 0, 0)] };
+            var masks = new Mock<ICoreMaskService>(MockBehavior.Loose);
+            masks.SetupGet(service => service.AvailableMasks)
+                .Returns(new System.Collections.ObjectModel.ObservableCollection<CoreMask> { mask });
+            ProcessRuleCreationPayload? saved = null;
+            var rules = new Mock<IProcessRuleCreationService>(MockBehavior.Strict);
+            rules.Setup(service => service.SaveRuleAsync(
+                    It.IsAny<ProcessModel>(),
+                    It.IsAny<ProcessRuleCreationPayload>(),
+                    It.IsAny<IReadOnlyList<bool>?>(),
+                    It.IsAny<CancellationToken>()))
+                .Callback((ProcessModel _, ProcessRuleCreationPayload payload, IReadOnlyList<bool>? _, CancellationToken _) => saved = payload)
+                .ReturnsAsync(new ProcessRuleCreationResult { Success = true });
+            var affinity = new Mock<IAffinityApplyService>(MockBehavior.Strict);
+            affinity.Setup(service => service.ApplyAsync(It.IsAny<ProcessModel>(), mask.CpuSelection, mode))
+                .ReturnsAsync(AffinityApplyResult.SucceededWithCpuSets("ok"));
+            var coordinator = new ProcessAffinityApplyCoordinator(
+                affinity.Object,
+                null,
+                new CpuSelectionMigrationService(),
+                NullLogger<ProcessAffinityApplyCoordinator>.Instance);
+            var settings = new Mock<IApplicationSettingsService>(MockBehavior.Loose);
+            settings.SetupGet(service => service.Settings)
+                .Returns(new ApplicationSettingsModel { DefaultCpuAssignmentMode = mode });
+            using var viewModel = SelectGame(processService, masks.Object, rules.Object, coordinator, settings.Object);
+
+            viewModel.IsRuleFlowOpen = true;
+            viewModel.SelectedRuleSource = Assert.Single(viewModel.RuleSources);
+            await viewModel.SaveAndApplyRuleFromSourceCommand.ExecuteAsync(null);
+
+            Assert.Equal(mode, saved?.CpuAssignmentMode);
+            affinity.Verify(service => service.ApplyAsync(It.IsAny<ProcessModel>(), mask.CpuSelection, mode), Times.Once);
+        }
+
+        private static ProcessViewModel SelectGame(
+            Mock<IProcessService> processService,
+            ICoreMaskService? masks = null,
+            IProcessRuleCreationService? rules = null,
+            IProcessAffinityApplyCoordinator? coordinator = null,
+            IApplicationSettingsService? settings = null,
+            int processId = 1234)
+        {
+            var viewModel = CreateViewModel(
+                processService.Object,
+                new Mock<IGameModeService>(MockBehavior.Loose).Object,
+                cpuTopologyProvider: null,
+                settingsService: settings,
+                coreMaskService: masks,
+                ruleCreationService: rules,
+                processAffinityApplyCoordinator: coordinator);
+            viewModel.CpuTopology = CreateTwoCoreTopology();
+            viewModel.CpuCores = new System.Collections.ObjectModel.ObservableCollection<CpuCoreModel>(
+                viewModel.CpuTopology.LogicalCores);
+            viewModel.SelectedProcess = new ProcessModel
+            {
+                ProcessId = processId,
+                Name = "Game",
+                ProcessorAffinity = 3,
+                Priority = System.Diagnostics.ProcessPriorityClass.Normal,
+            };
+            return viewModel;
+        }
+
+        [Fact]
+        public async Task Undo_AfterAnAffinityApply_RestoresTheCoresFromBefore()
+        {
+            var processService = CreateRunningProcessService([]);
+            processService
+                .Setup(service => service.GetProcessByIdAsync(It.IsAny<int>()))
+                .ReturnsAsync((int id) => new ProcessModel { ProcessId = id, Name = "Game", ProcessorAffinity = 1 });
+            var coordinator = new Mock<IProcessAffinityApplyCoordinator>(MockBehavior.Loose);
+            coordinator
+                .Setup(c => c.ApplyCoreSelectionAsync(It.IsAny<ProcessModel>(), It.IsAny<IReadOnlyList<bool>>(), It.IsAny<string>(), It.IsAny<CpuAssignmentMode>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(AffinityApplyResult.SucceededWithCpuSets("Applied"));
+
+            // Undo only remembers a process that really runs, so use this one.
+            using var viewModel = SelectGame(processService, coordinator: coordinator.Object, processId: Environment.ProcessId);
+            viewModel.SelectedCoreMask = CoreMask.FromProcessorAffinity(1, 2, "First Core");
+            Assert.False(viewModel.UndoPriorityCommand.CanExecute(null));
+
+            await viewModel.ApplyPendingChangesCommand.ExecuteAsync(null);
+            Assert.True(viewModel.UndoPriorityCommand.CanExecute(null));
+            await viewModel.UndoPriorityCommand.ExecuteAsync(null);
+
+            processService.Verify(service => service.ClearProcessCpuSetAsync(It.IsAny<ProcessModel>()), Times.Once);
+            processService.Verify(service => service.SetProcessorAffinity(It.IsAny<ProcessModel>(), 3), Times.Once);
+            Assert.False(viewModel.UndoPriorityCommand.CanExecute(null));
+        }
+
+        [Theory]
+        [InlineData(true, ProcessClassification.Unknown, @"D:\Games\game.exe", ProcessListGroup.Apps)]
+        [InlineData(false, ProcessClassification.Unknown, @"D:\Games\game.exe", ProcessListGroup.Background)]
+        [InlineData(false, ProcessClassification.System, "", ProcessListGroup.Windows)]
+        [InlineData(false, ProcessClassification.ProtectedOrAccessDenied, "", ProcessListGroup.Windows)]
+        public void ListGroup_SeparatesAppsBackgroundAndWindows(
+            bool hasWindow,
+            ProcessClassification classification,
+            string path,
+            ProcessListGroup expected)
+        {
+            var process = new ProcessModel { HasVisibleWindow = hasWindow, Classification = classification, ExecutablePath = path };
+
+            Assert.Equal(expected, process.ListGroup);
         }
 
         [Fact]
@@ -265,7 +448,9 @@ namespace ThreadPilot.Core.Tests
             ICpuTopologyProvider? cpuTopologyProvider,
             IApplicationSettingsService? settingsService = null,
             IGameSessionService? gameSessionService = null,
-            ICoreMaskService? coreMaskService = null)
+            ICoreMaskService? coreMaskService = null,
+            IProcessRuleCreationService? ruleCreationService = null,
+            IProcessAffinityApplyCoordinator? processAffinityApplyCoordinator = null)
         {
             var virtualizedProcessService = new Mock<IVirtualizedProcessService>(MockBehavior.Loose);
             virtualizedProcessService.SetupProperty(
@@ -293,7 +478,9 @@ namespace ThreadPilot.Core.Tests
                 gameModeService,
                 cpuTopologyProvider: cpuTopologyProvider,
                 settingsService: settingsService,
-                gameSessionService: gameSessionService);
+                gameSessionService: gameSessionService,
+                processRuleCreationService: ruleCreationService,
+                processAffinityApplyCoordinator: processAffinityApplyCoordinator);
         }
 
         private sealed class FakeCpuSetDiagnosticSource : ICpuSetDiagnosticSource

@@ -475,10 +475,10 @@ namespace ThreadPilot.Services
                     var ioPriority = payload.IoPriority ?? existing?.IoPriority;
                     var efficiencyMode = payload.EfficiencyMode ?? existing?.EfficiencyMode;
 
-                    var rule = new PersistentProcessRule
+                    // "with" keeps what this action does not set (name, description, all games) on an existing rule.
+                    var rule = (existing ?? new PersistentProcessRule { Name = $"{processName} rule", Description = RuleDescription }) with
                     {
                         Id = existing?.Id ?? Guid.NewGuid().ToString("N"),
-                        Name = $"{processName} rule",
                         IsEnabled = true,
                         ProcessName = processName,
                         ExecutablePath = executablePath,
@@ -494,10 +494,9 @@ namespace ThreadPilot.Services
                         ApplyMemoryPriorityOnStart = memoryPriority.HasValue,
                         ApplyIoPriorityOnStart = ioPriority.HasValue,
                         ApplyEfficiencyModeOnStart = efficiencyMode.HasValue,
-                        PreventSystemSleepWhileRunning = payload.PreventSystemSleepWhileRunning,
+                        PreventSystemSleepWhileRunning = payload.PreventSystemSleepWhileRunning || (existing?.PreventSystemSleepWhileRunning ?? false),
                         CreatedAt = existing?.CreatedAt ?? now,
                         UpdatedAt = now,
-                        Description = RuleDescription,
                     };
 
                     if (created)
@@ -594,7 +593,7 @@ namespace ThreadPilot.Services
             selection != null &&
             (selection.CpuSetIds.Count > 0 || selection.LogicalProcessors.Count > 0);
 
-        private static int FindExistingRuleIndex(IReadOnlyList<PersistentProcessRule> rules, ProcessModel process)
+        internal static int FindExistingRuleIndex(IReadOnlyList<PersistentProcessRule> rules, ProcessModel process)
         {
             var executablePath = string.IsNullOrWhiteSpace(process.ExecutablePath)
                 ? null

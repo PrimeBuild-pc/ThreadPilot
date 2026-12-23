@@ -339,7 +339,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">Hapus aturan tersimpan</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">Menghapus aturan tersimpan proses ini sehingga ThreadPilot tidak lagi menerapkannya saat proses mulai.</sys:String>
     
-    <sys:String x:Key="ProcessView_LastAction">Tindakan ThreadPilot terakhir:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">Tindakan ThreadPilot terakhir</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">Segarkan daftar proses</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">Muat lebih banyak</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">Muat lebih banyak proses</sys:String>
@@ -823,7 +823,7 @@
     <sys:String x:Key="ProcessView_UndoPriority">Urungkan perubahan terakhir</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">proses ditampilkan</sys:String>
     <sys:String x:Key="Rules_PendingChanges">Perubahan belum disimpan</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">Prioritas sebelumnya dipulihkan.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">Pengaturan sebelumnya dipulihkan.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Mode efisiensi (EcoQoS)</sys:String>
@@ -1447,7 +1447,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">Penetapan CPU lunak saat ini ditampilkan. Pilih mask core untuk menyiapkan perubahan.</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">Mask core tertunda: 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">Mask core tertunda: tidak ada core yang dipilih</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Pilihan CPU sudah disiapkan. Gunakan Terapkan Penetapan CPU untuk menerapkannya.</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Pilihan CPU menunggu. Gunakan Terapkan untuk menerapkannya.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Aturan permanen tidak tersedia.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Kesalahan saat menerapkan penetapan CPU: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Kesalahan saat mengatur prioritas: {0}</sys:String>
@@ -1627,6 +1627,30 @@
     <sys:String x:Key="Rules_StatusFailedFormat">Gagal: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">akses ditolak</sys:String>
     <sys:String x:Key="Rules_StatusProtected">diblokir oleh perlindungan proses</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">Aplikasi</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">Proses latar belakang</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Proses Windows</sys:String>
+    <sys:String x:Key="ProcessView_Summary">Berjalan: {0} · Dengan aturan: {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost aktif</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost nonaktif</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">Terapkan ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">Diterapkan: {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">Tidak diterapkan: {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">Buang</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">Preset atau mask tersimpan sebagai aturan</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">Preset CPU atau mask tersimpan</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">Simpan aturan</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">Simpan dan terapkan sekarang</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">Detail CPU</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">tidak tersedia di atas 64 CPU logis, gunakan mask tersimpan</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">Program: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">CPU logis ({0}): {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">Mode penetapan: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">Belum ada aturan: aturan baru akan dibuat.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">Memperbarui aturan "{0}": hanya penetapan CPU yang berubah.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">Aturan sedang nonaktif dan akan diaktifkan.</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">Diterapkan ke proses yang berjalan.</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">Tidak diterapkan ke proses yang berjalan: {0}</sys:String>
     <sys:String x:Key="InterruptsView_ShowPlacement">Tampilkan perangkat yang dikonfigurasi pada setiap CPU</sys:String>
     <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">Tampilkan detail perangkat: {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementNotMeasured">Beban ISR/DPC terukur: tidak tersedia</sys:String>

@@ -343,7 +343,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">Supprimer la règle enregistrée</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">Supprime la règle enregistrée pour ce processus, afin que ThreadPilot cesse de l'appliquer au démarrage du processus.</sys:String>
 
-    <sys:String x:Key="ProcessView_LastAction">Dernière action ThreadPilot :</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">Dernière action ThreadPilot</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">Actualiser la liste des processus</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">Charger plus</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">Charger plus de processus</sys:String>
@@ -827,7 +827,7 @@
     <sys:String x:Key="ProcessView_UndoPriority">Annuler la dernière modification</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">processus affichés</sys:String>
     <sys:String x:Key="Rules_PendingChanges">Modifications non enregistrées</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">Priorité précédente restaurée.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">Paramètres précédents restaurés.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Mode efficacité (EcoQoS)</sys:String>
@@ -1457,7 +1457,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">L'affectation processeur souple actuelle est affichée. Sélectionnez un masque de cœurs pour préparer une modification.</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">Masque de cœurs en attente : 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">Masque de cœurs en attente : aucun cœur sélectionné</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Sélection de processeurs préparée. Utilisez Appliquer l'affectation processeur pour l'appliquer.</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Sélection CPU en attente. Utilisez Appliquer pour l’appliquer.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Les règles persistantes ne sont pas disponibles.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Erreur lors de l'application de l'affectation processeur : {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Erreur lors de la définition de la priorité : {0}</sys:String>
@@ -1627,6 +1627,30 @@
     <sys:String x:Key="Msg_Performance_MetricsActive">Actives</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">Arrêtées</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} échantillons</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">Applications</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">Processus en arrière-plan</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Processus Windows</sys:String>
+    <sys:String x:Key="ProcessView_Summary">En cours : {0} · Avec des règles : {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost activé</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost désactivé</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">Appliquer ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">Appliqué : {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">Non appliqué : {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">Abandonner</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">Préréglage ou masque enregistré comme règle</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">Préréglage CPU ou masque enregistré</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">Enregistrer la règle</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">Enregistrer et appliquer maintenant</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">Détails du processeur</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">indisponible au-delà de 64 processeurs logiques, utilisez un masque enregistré</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">Programme : {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">Processeurs logiques ({0}) : {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">Mode d’affectation : {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">Aucune règle n’existe encore : une nouvelle sera créée.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">Met à jour la règle « {0} » : seule l’affectation CPU change.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">La règle est désactivée et sera activée.</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">Appliqué au processus en cours d’exécution.</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">Non appliqué au processus en cours d’exécution : {0}</sys:String>
     <sys:String x:Key="InterruptsView_ShowPlacement">Afficher les périphériques configurés sur chaque processeur</sys:String>
     <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">Afficher les détails du périphérique : {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementNotMeasured">Charge ISR/DPC mesurée : indisponible</sys:String>

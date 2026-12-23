@@ -134,6 +134,8 @@ namespace ThreadPilot.ViewModels
         partial void OnSelectedProcessChanged(ProcessModel? value)
         {
             this.CpuSetDiagnosticText = string.Empty;
+            this.ApplyResultText = string.Empty;
+            this.IsRuleFlowOpen = false;
             this.SetCpuAssignmentMode(
                 this.settingsService?.Settings.DefaultCpuAssignmentMode ?? CpuAssignmentMode.Automatic,
                 overriddenByRule: false);
@@ -157,6 +159,7 @@ namespace ThreadPilot.ViewModels
 
             // Update system tray context menu
             this.systemTrayService.UpdateContextMenu(value?.Name, value != null);
+            this.UpdatePendingChanges();
         }
 
         partial void OnSelectedCpuAssignmentModeChanged(CpuAssignmentMode value)
@@ -598,7 +601,7 @@ namespace ThreadPilot.ViewModels
             this.PendingAffinityText = pendingMask > 0
                 ? Helpers.UiText.Text("Msg_Process_PendingCoreMaskX", "Pending core mask: 0x{0:X}", pendingMask)
                 : Helpers.UiText.Text("Msg_Process_PendingCoreMaskNoCores", "Pending core mask: no cores selected");
-            this.AffinityEditStateText = Helpers.UiText.Text("Msg_Process_CpuSelectionStagedUseApply", "CPU selection staged. Use Apply CPU Assignment to apply it.");
+            this.AffinityEditStateText = Helpers.UiText.Text("Msg_Process_CpuSelectionStagedUseApply", "CPU selection staged. Use Apply to apply it.");
         }
 
         [RelayCommand]
@@ -774,6 +777,9 @@ namespace ThreadPilot.ViewModels
                         this.Processes,
                         currentProcesses,
                         selectedProcessId);
+
+                    // A refresh brings in every process, so no batch is left to load.
+                    this.HasMoreBatches = false;
 
                     this.FilterProcesses();
 
@@ -1000,7 +1006,7 @@ namespace ThreadPilot.ViewModels
                 : result.UserMessage);
         }
 
-        private async Task ApplyAffinityToProcessAsync(ProcessModel selectedProcess, string selectionReason)
+        private async Task<bool> ApplyAffinityToProcessAsync(ProcessModel selectedProcess, string selectionReason)
         {
             try
             {
@@ -1010,6 +1016,12 @@ namespace ThreadPilot.ViewModels
                 {
                     this.SetStatus(Helpers.UiText.Text("Msg_Process_SettingAffinityFor", "Setting affinity for {0}...", selectedProcess.Name));
                 });
+
+                // Read before applying, so Undo can put the old cores back.
+                var cpuSetsBefore = await this.processService.GetCpuAssignmentLogicalProcessorIndexesAsync(selectedProcess, CpuAssignmentMode.CpuSets);
+                var undo = selectedProcess.ProcessorAffinity == 0
+                    ? null
+                    : ProcessUndoSnapshot.Capture(selectedProcess, affinity: selectedProcess.ProcessorAffinity, cpuSets: cpuSetsBefore);
 
                 var result = await this.processAffinityApplyCoordinator.ApplyCoreSelectionAsync(
                     selectedProcess,
@@ -1026,6 +1038,12 @@ namespace ThreadPilot.ViewModels
 
                     selectedProcess.ForceNotifyProcessorAffinityChanged();
                     this.OnPropertyChanged(nameof(this.SelectedProcess));
+
+                    // A verification mismatch still changed something.
+                    if (result.Success || result.FailureReason == AffinityApplyFailureReason.VerificationMismatch)
+                    {
+                        this.RememberPriority(undo);
+                    }
 
                     if (result.Success)
                     {
@@ -1078,6 +1096,8 @@ namespace ThreadPilot.ViewModels
                     result.Message,
                     $"Process: {selectedProcess.Name}, PID: {selectedProcess.ProcessId}, RequestedMode: {result.RequestedMode}, EffectiveMode: {result.EffectiveMode}, Threads: {result.AppliedThreadCount}, RequestedMask: 0x{result.RequestedMask:X}, VerifiedMask: 0x{result.VerifiedMask:X}");
                 await this.UpdateSelectedProcessSummaryAsync(selectedProcess);
+                this.lastContextError = result.Success ? null : result.Message;
+                return result.Success;
             }
             catch (Exception ex)
             {
@@ -1116,6 +1136,8 @@ namespace ThreadPilot.ViewModels
                 }
 
                 await this.UpdateSelectedProcessSummaryAsync(selectedProcess);
+                this.lastContextError = friendly;
+                return false;
             }
         }
 
@@ -1803,11 +1825,11 @@ namespace ThreadPilot.ViewModels
             }
         }
 
-        private async Task SetContextCpuPriorityAsync(ProcessModel? process, ProcessPriorityClass priority)
+        private async Task<bool> SetContextCpuPriorityAsync(ProcessModel? process, ProcessPriorityClass priority)
         {
             if (process == null)
             {
-                return;
+                return false;
             }
 
             if (ProcessPriorityGuardrails.IsBlocked(priority))
@@ -1818,7 +1840,7 @@ namespace ThreadPilot.ViewModels
                     ProcessOperationUserMessages.RealtimePriorityBlocked,
                     $"Process: {process.Name}, PID: {process.ProcessId}, Priority: {priority}");
                 await this.UpdateSelectedProcessSummaryAsync(process);
-                return;
+                return false;
             }
 
             try
@@ -1845,6 +1867,7 @@ namespace ThreadPilot.ViewModels
                     $"CPU priority changed for {process.Name}: {priority}",
                     $"PID: {process.ProcessId}");
                 await this.UpdateSelectedProcessSummaryAsync(process);
+                return true;
             }
             catch (Exception ex)
             {
@@ -1856,21 +1879,22 @@ namespace ThreadPilot.ViewModels
                     message,
                     $"Process: {process.Name}, PID: {process.ProcessId}, Priority: {priority}");
                 await this.TryRefreshContextProcessSummaryAsync(process);
+                return false;
             }
         }
 
-        private async Task SetContextMemoryPriorityAsync(ProcessModel? process, ProcessMemoryPriority priority)
+        private async Task<bool> SetContextMemoryPriorityAsync(ProcessModel? process, ProcessMemoryPriority priority)
         {
             if (process == null)
             {
-                return;
+                return false;
             }
 
             if (this.memoryPriorityService == null)
             {
                 this.SetContextError(Helpers.UiText.Text("Msg_Process_MemoryPriorityIsUnavailableOn", "Memory priority is unavailable on this system."));
                 await this.UpdateSelectedProcessSummaryAsync(process);
-                return;
+                return false;
             }
 
             try
@@ -1889,7 +1913,7 @@ namespace ThreadPilot.ViewModels
                         message,
                         $"Process: {process.Name}, PID: {process.ProcessId}, Priority: {priority}");
                     await this.UpdateSelectedProcessSummaryAsync(process);
-                    return;
+                    return false;
                 }
 
                 this.RememberPriority(undo);
@@ -1899,6 +1923,7 @@ namespace ThreadPilot.ViewModels
                     $"Memory priority changed for {process.Name}: {priority}",
                     $"PID: {process.ProcessId}");
                 await this.UpdateSelectedProcessSummaryAsync(process);
+                return true;
             }
             catch (Exception ex)
             {
@@ -1909,14 +1934,15 @@ namespace ThreadPilot.ViewModels
                     message,
                     $"Process: {process.Name}, PID: {process.ProcessId}, Priority: {priority}");
                 await this.UpdateSelectedProcessSummaryAsync(process);
+                return false;
             }
         }
 
-        private async Task SetContextIoPriorityAsync(ProcessModel? process, ProcessIoPriority priority)
+        private async Task<bool> SetContextIoPriorityAsync(ProcessModel? process, ProcessIoPriority priority)
         {
             if (process == null || this.memoryPriorityService == null)
             {
-                return;
+                return false;
             }
 
             var previous = await this.memoryPriorityService.GetIoPriorityAsync(process);
@@ -1930,7 +1956,7 @@ namespace ThreadPilot.ViewModels
                     result.UserMessage,
                     $"Process: {process.Name}, PID: {process.ProcessId}, Priority: {priority}");
                 await this.UpdateSelectedProcessSummaryAsync(process);
-                return;
+                return false;
             }
 
             this.RememberPriority(undo);
@@ -1940,6 +1966,7 @@ namespace ThreadPilot.ViewModels
                 $"I/O priority changed for {process.Name}: {priority}",
                 $"PID: {process.ProcessId}");
             await this.UpdateSelectedProcessSummaryAsync(process);
+            return true;
         }
 
         private async Task TryRefreshContextProcessSummaryAsync(ProcessModel process)
@@ -1958,6 +1985,7 @@ namespace ThreadPilot.ViewModels
 
         private void SetContextError(string message)
         {
+            this.lastContextError = message;
             this.SetStatus(message, false);
             this.SetError(message);
         }
@@ -2310,6 +2338,8 @@ namespace ThreadPilot.ViewModels
                     {
                         this.TotalProcessCount = this.Processes.Count;
                     }
+
+                    this.UpdateListSummary();
                 }
                 while (this.filterRefreshPending);
             }

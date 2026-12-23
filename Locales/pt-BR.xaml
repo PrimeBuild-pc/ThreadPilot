@@ -339,7 +339,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">Excluir regra salva</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">Remove a regra salva deste processo, e o ThreadPilot deixa de reaplicá-la quando o processo iniciar.</sys:String>
     
-    <sys:String x:Key="ProcessView_LastAction">Última ação do ThreadPilot:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">Última ação do ThreadPilot</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">Atualizar a lista de processos</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">Carregar mais</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">Carregar mais processos</sys:String>
@@ -823,7 +823,7 @@
     <sys:String x:Key="ProcessView_UndoPriority">Desfazer última alteração</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">processos exibidos</sys:String>
     <sys:String x:Key="Rules_PendingChanges">Alterações não salvas</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">Prioridade anterior restaurada.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">Configurações anteriores restauradas.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Modo de eficiência (EcoQoS)</sys:String>
@@ -1447,7 +1447,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">A atribuição flexível de CPU atual está sendo exibida. Selecione uma máscara de núcleos para preparar uma alteração.</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">Máscara de núcleos pendente: 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">Máscara de núcleos pendente: nenhum núcleo selecionado</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Seleção de CPU preparada. Use Aplicar atribuição de CPU para aplicá-la.</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Seleção de CPU pendente. Use Aplicar para aplicá-la.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">As regras persistentes não estão disponíveis.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Erro ao aplicar a atribuição de CPU: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Erro ao definir a prioridade: {0}</sys:String>
@@ -1627,6 +1627,30 @@
     <sys:String x:Key="Rules_StatusFailedFormat">Falhou: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">acesso negado</sys:String>
     <sys:String x:Key="Rules_StatusProtected">bloqueada pela proteção do processo</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">Aplicativos</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">Processos em segundo plano</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Processos do Windows</sys:String>
+    <sys:String x:Key="ProcessView_Summary">Em execução: {0} · Com regras: {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost ligado</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost desligado</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">Aplicar ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">Aplicado: {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">Não aplicado: {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">Descartar</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">Predefinição ou máscara salva como regra</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">Predefinição de CPU ou máscara salva</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">Salvar regra</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">Salvar e aplicar agora</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">Detalhes da CPU</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">indisponível acima de 64 CPUs lógicas, use uma máscara salva</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">Programa: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">CPUs lógicas ({0}): {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">Modo de atribuição: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">Ainda não há regra: uma nova será criada.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">Atualiza a regra "{0}": apenas a atribuição de CPU muda.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">A regra está desativada e será ativada.</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">Aplicado ao processo em execução.</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">Não aplicado ao processo em execução: {0}</sys:String>
     <sys:String x:Key="InterruptsView_ShowPlacement">Mostrar os dispositivos configurados em cada CPU</sys:String>
     <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">Mostrar detalhes do dispositivo: {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementNotMeasured">Carga ISR/DPC medida: indisponível</sys:String>

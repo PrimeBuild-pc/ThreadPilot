@@ -551,6 +551,10 @@ namespace ThreadPilot.Core.Tests
                 ApplyMemoryPriorityOnStart = true,
                 ApplyIoPriorityOnStart = true,
                 ApplyPriorityOnStart = true,
+                Name = "My game",
+                Description = "Keep it on the fast cores",
+                AppliesToAllGames = true,
+                PreventSystemSleepWhileRunning = true,
             };
             var store = new CapturingRuleStore([existing]);
             var service = CreateService(store);
@@ -568,6 +572,10 @@ namespace ThreadPilot.Core.Tests
             Assert.True(rule.ApplyIoPriorityOnStart);
             Assert.True(rule.ApplyPriorityOnStart);
             Assert.True(rule.ApplyAffinityOnStart);
+            Assert.Equal("My game", rule.Name);
+            Assert.Equal("Keep it on the fast cores", rule.Description);
+            Assert.True(rule.AppliesToAllGames);
+            Assert.True(rule.PreventSystemSleepWhileRunning);
         }
 
         [Fact]

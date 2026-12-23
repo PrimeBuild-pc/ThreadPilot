@@ -339,7 +339,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">保存済みルールを削除</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">このプロセスの保存済みルールを削除し、開始時に ThreadPilot が再適用しないようにします。</sys:String>
     
-    <sys:String x:Key="ProcessView_LastAction">ThreadPilot の直前の操作:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">ThreadPilot の直前の操作</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">プロセス一覧を更新</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">さらに読み込む</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">プロセスをさらに読み込みます</sys:String>
@@ -823,7 +823,7 @@
     <sys:String x:Key="ProcessView_UndoPriority">直前の変更を元に戻す</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">件のプロセスを表示中</sys:String>
     <sys:String x:Key="Rules_PendingChanges">未保存の変更</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">以前の優先度を復元しました。</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">以前の設定を復元しました。</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">効率モード (EcoQoS)</sys:String>
@@ -1447,7 +1447,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">現在のソフト CPU 割り当てを表示しています。コア マスクを選択すると変更を準備できます。</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">保留中のコア マスク: 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">保留中のコア マスク: コア未選択</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU の選択を準備しました。「CPU 割り当てを適用」で反映します。</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU の選択は保留中です。「適用」で反映します。</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">永続ルールは利用できません。</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">CPU 割り当ての適用エラー: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">優先度の設定エラー: {0}</sys:String>
@@ -1627,6 +1627,30 @@
     <sys:String x:Key="Rules_StatusFailedFormat">失敗: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">アクセス拒否</sys:String>
     <sys:String x:Key="Rules_StatusProtected">プロセス保護によりブロック</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">アプリ</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">バックグラウンド プロセス</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Windows プロセス</sys:String>
+    <sys:String x:Key="ProcessView_Summary">実行中: {0} · ルールあり: {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost オン</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost オフ</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">適用 ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">適用しました: {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">適用できませんでした: {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">破棄</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">プリセットまたは保存済みマスクをルールにする</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">CPU プリセットまたは保存済みマスク</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">ルールを保存</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">保存して今すぐ適用</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">CPU の詳細</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">論理 CPU が 64 を超える環境では使用できません。保存済みマスクを使用してください</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">プログラム: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">論理 CPU ({0}): {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">割り当てモード: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">ルールはまだありません。新しく作成されます。</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">ルール「{0}」を更新します。CPU の割り当てのみ変わります。</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">このルールは現在無効です。有効になります。</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">実行中のプロセスに適用しました。</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">実行中のプロセスに適用できませんでした: {0}</sys:String>
     <sys:String x:Key="InterruptsView_ShowPlacement">各 CPU に構成されたデバイスを表示</sys:String>
     <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">デバイスの詳細を表示: {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementNotMeasured">測定した ISR/DPC 負荷: 利用できません</sys:String>

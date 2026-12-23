@@ -339,7 +339,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">Видалити збережене правило</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">Видаляє збережене правило цього процесу, щоб ThreadPilot більше не застосовував його під час запуску.</sys:String>
     
-    <sys:String x:Key="ProcessView_LastAction">Остання дія ThreadPilot:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">Остання дія ThreadPilot</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">Оновити список процесів</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">Завантажити ще</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">Завантажити більше процесів</sys:String>
@@ -823,7 +823,7 @@
     <sys:String x:Key="ProcessView_UndoPriority">Скасувати останню зміну</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">процесів показано</sys:String>
     <sys:String x:Key="Rules_PendingChanges">Незбережені зміни</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">Попередній пріоритет відновлено.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">Попередні налаштування відновлено.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Режим ефективності (EcoQoS)</sys:String>
@@ -1447,7 +1447,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">Показано поточне м’яке призначення ЦП. Виберіть маску ядер, щоб підготувати зміну.</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">Маска ядер, що очікує: 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">Маска ядер, що очікує: ядра не вибрано</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Вибір ЦП підготовлено. Щоб застосувати його, скористайтеся командою «Застосувати призначення ЦП».</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Вибір ЦП очікує. Натисніть «Застосувати».</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Постійні правила недоступні.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Помилка застосування призначення ЦП: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Помилка встановлення пріоритету: {0}</sys:String>
@@ -1627,6 +1627,30 @@
     <sys:String x:Key="Rules_StatusFailedFormat">Помилка: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">доступ заборонено</sys:String>
     <sys:String x:Key="Rules_StatusProtected">заблоковано захистом процесу</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">Програми</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">Фонові процеси</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Процеси Windows</sys:String>
+    <sys:String x:Key="ProcessView_Summary">Запущено: {0} · З правилами: {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost увімкнено</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost вимкнено</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">Застосувати ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">Застосовано: {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">Не застосовано: {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">Скасувати</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">Пресет або збережена маска як правило</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">Пресет ЦП або збережена маска</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">Зберегти правило</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">Зберегти й застосувати зараз</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">Відомості про ЦП</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">недоступно за понад 64 логічних процесорів, використайте збережену маску</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">Програма: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">Логічні процесори ({0}): {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">Режим призначення: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">Правила ще немає: буде створено нове.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">Оновлює правило «{0}»: змінюється лише призначення ЦП.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">Правило зараз вимкнене й буде увімкнене.</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">Застосовано до запущеного процесу.</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">Не застосовано до запущеного процесу: {0}</sys:String>
     <sys:String x:Key="InterruptsView_ShowPlacement">Показувати налаштовані пристрої на кожному процесорі</sys:String>
     <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">Показати відомості про пристрій: {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementNotMeasured">Виміряне навантаження ISR/DPC: немає даних</sys:String>

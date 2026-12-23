@@ -339,7 +339,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">Kayıtlı kuralı sil</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">Bu işlemin kayıtlı kuralını kaldırır; ThreadPilot işlem başladığında artık uygulamaz.</sys:String>
     
-    <sys:String x:Key="ProcessView_LastAction">Son ThreadPilot eylemi:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">Son ThreadPilot eylemi</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">İşlem listesini yenile</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">Daha fazla yükle</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">Daha fazla işlem yükle</sys:String>
@@ -823,7 +823,7 @@
     <sys:String x:Key="ProcessView_UndoPriority">Son değişikliği geri al</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">işlem gösteriliyor</sys:String>
     <sys:String x:Key="Rules_PendingChanges">Kaydedilmemiş değişiklikler</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">Önceki öncelik geri yüklendi.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">Önceki ayarlar geri yüklendi.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Verimlilik modu (EcoQoS)</sys:String>
@@ -1447,7 +1447,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">Geçerli esnek CPU ataması gösteriliyor. Değişiklik hazırlamak için bir çekirdek maskesi seçin.</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">Bekleyen çekirdek maskesi: 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">Bekleyen çekirdek maskesi: seçili çekirdek yok</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU seçimi hazırlandı. Uygulamak için CPU Atamasını Uygula'yı kullanın.</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU seçimi bekliyor. Uygulamak için Uygula'yı kullanın.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Kalıcı kurallar kullanılamıyor.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">CPU ataması uygulanırken hata: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Öncelik ayarlanırken hata: {0}</sys:String>
@@ -1627,6 +1627,30 @@
     <sys:String x:Key="Rules_StatusFailedFormat">Başarısız: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">erişim engellendi</sys:String>
     <sys:String x:Key="Rules_StatusProtected">işlem koruması engelledi</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">Uygulamalar</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">Arka plan işlemleri</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Windows işlemleri</sys:String>
+    <sys:String x:Key="ProcessView_Summary">Çalışan: {0} · Kuralı olan: {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost açık</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost kapalı</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">Uygula ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">Uygulandı: {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">Uygulanmadı: {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">Vazgeç</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">Kural olarak ön ayar veya kayıtlı maske</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">CPU ön ayarı veya kayıtlı maske</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">Kuralı kaydet</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">Kaydet ve şimdi uygula</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">CPU ayrıntıları</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">64 mantıksal CPU üzerinde kullanılamaz, kayıtlı bir maske kullanın</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">Program: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">Mantıksal CPU'lar ({0}): {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">Atama modu: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">Henüz kural yok: yeni bir kural oluşturulacak.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">"{0}" kuralını günceller: yalnızca CPU ataması değişir.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">Kural şu anda kapalı ve açılacak.</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">Çalışan işleme uygulandı.</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">Çalışan işleme uygulanmadı: {0}</sys:String>
     <sys:String x:Key="InterruptsView_ShowPlacement">Her CPU'da yapılandırılmış aygıtları göster</sys:String>
     <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">Aygıt ayrıntılarını göster: {0}</sys:String>
     <sys:String x:Key="Interrupts_PlacementNotMeasured">Ölçülen ISR/DPC yükü: yok</sys:String>
