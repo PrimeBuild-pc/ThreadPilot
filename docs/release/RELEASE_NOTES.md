@@ -1,27 +1,69 @@
-# ThreadPilot v1.11.0
+# ThreadPilot v1.12.0
 
-## Interrupts and latency
+Thank you to **kajusnau** for the clear reports and ideas behind much of this release.
 
-A new **Interrupts** page shows which core carries the work of your drivers (interrupts and DPCs) and lets you move device interrupts away from it. Moving processes cannot fix a core that is busy with driver work; device interrupt affinity can.
+## Rules
 
-- **Measure on demand**: nothing runs until you press **Measure**. For 5 seconds ThreadPilot samples every CPU and traces the drivers, the way LatencyMon does, with a private kernel trace that does not disturb LatencyMon or xperf.
-- **Summary at a glance**: the CPU busiest with driver work (red when it is more than twice the average), the average driver time, interrupts per second, and the driver with the most interrupt time.
-- **Before and after**: the first measurement becomes the reference. Every later one shows the change per CPU and in the summary: green when better, blue when unchanged, red when worse. **Use as reference** starts over.
-- **CPU list** sortable by CPU number, driver time, program time or interrupts per second; **Drivers** list with ISR and DPC rates, the longest run and the CPU they use most.
-- **Suggested layout**: one core per role (graphics, USB, network, audio), never CPU 0, away from the cores Game Boost gives to the running game, P-cores on hybrid CPUs and the non-V-Cache CCD on X3D parts. A preview shows each device's current and new core; Apply can restart the changed devices so the change works at once, then measures again.
-- **Per device**: choose the interrupt core, switch MSI on or off, enable or disable the device, restore. After each change ThreadPilot offers to restart the device, so it works without restarting Windows, and measures again. Devices with the same name show their PCI location. Disabled devices are shown in red with an Enable button; storage controllers are shown but their interrupts are never moved, and they cannot be disabled here.
-- **Network RSS**: moves the first receive core of each adapter away from CPU 0 and the game's cores, within the range the driver accepts.
-- **Safety**: every value ThreadPilot writes is recorded and can be restored per device or all at once (also in Safe Mode, steps on the page). Restore all also enables again the devices ThreadPilot disabled, and so does uninstalling. ThreadPilot warns when a driver update removed its settings, and asks before replacing a value another tool wrote.
-- `tp latency [--seconds N] [--json]` shows the per-CPU driver load from the command line.
+- **One rule for all games**: on the Rules page, add a single saved rule that applies to every game ThreadPilot recognizes. A rule for a specific game wins, setting by setting. To leave a game out, add it to "Games never boosted" in Tweaks > Game Boost. From the command line: `tp rule add --all-games`. After enabling it from the command line or importing it, use `tp rule apply-now` for games already running.
+- **Status of each rule**: the saved rules table now shows "Not applied yet", "Applied" or "Failed", with the reason. Hover to see which process and when. A priority that Windows or the program changes back shows as failed.
 
-## Performance
+## Tweaks
 
-| Measure | Value |
-|---|---|
-| Background work of the page when not measuring | none (no timer, no trace) |
-| Device list read when the page opens (52 PCI devices) | 100-185 ms |
-| Measurement | 5 s, about 0.7 s more for the driver trace |
-| Kernel trace sessions left after a measurement | 0 |
+- Each tweak now shows whether it matches the suggested state (`✓`), differs from it (`!`) or has no suggestion (`●`).
+- **Apply suggested** shows how many settings differ, lists exactly what will change and applies it only after you confirm.
+- **Undo apply** puts back what you had before the last apply.
+
+## Processes page
+
+- App icons next to process names.
+- The list uses the full width until you select a process.
+- The sort list has a "Sort by:" label, and the CPU buttons line up in columns.
+- "Active apps only" also lists apps with a notification area (tray) icon, on Windows 11.
+- A sort by column header now stays correct while the values refresh.
+
+## CPU Masks
+
+- The CPU count in the mask list and "x of y cores selected" now follow the mask you select or edit.
+- Each CPU shows which physical core it belongs to, with the same labels as the Processes page, in even columns.
+
+## Diagnostics and appearance
+
+- Opening Diagnostics for the first time no longer freezes the app; it shows a loading indicator.
+- Metric times are shown in local time instead of UTC.
+- Text on the accent (blue) buttons is readable in light and dark themes.
+- Page headers are shorter; long explanations moved to info icons.
+
+## Languages
+
+- 13 new interface languages, 20 in total: Vietnamese, Traditional Chinese, Hebrew, Korean, Japanese, Polish, Brazilian Portuguese, Turkish, Arabic, Indonesian, Persian, Hungarian and Ukrainian.
+- Hebrew, Arabic and Persian use a right-to-left layout.
+- The Windows display language now selects the matching interface language.
+- Many messages that were only in English are now translated.
+
+## Keyboard and screen readers
+
+- On the Processes page you can reach the table, select a process and edit it without a mouse.
+- In Rules, Tab no longer selects every saved rule on the way, so an edit cannot end up in another rule. Unsaved changes are kept when you leave the page and come back.
+
+## Reliability and uninstall
+
+- Uninstall now removes ThreadPilot's user data, also with UAC turned off.
+- A failed power plan import no longer leaves a plan behind.
+- A Windows tool that hangs can no longer block ThreadPilot past its time limit.
+- Interrupts page: a device you disable is now recorded first, so "Restore all" and uninstall can still enable it when the disable times out or waits for a restart; a write that fails its check is rolled back; the list refreshes after a failed device restart; the RSS button is off when the driver does not support it.
+- New guide: [CPU placement on Intel P/E-cores and AMD X3D](https://github.com/PrimeBuild-pc/ThreadPilot/blob/main/docs/cpu-assignment.md).
+
+## Known limits
+
+- A rule shows only its last result. The status is not saved: it starts again each time ThreadPilot starts, and also after you edit the rule.
+- The "Undo apply" list on the Tweaks page is kept only until ThreadPilot closes.
+- If you change language while ThreadPilot is open, some texts and table headers stay in the previous language until you restart.
+- Built-in mask names and log level filter values stay in English, and the installer is still in English only.
+- The new translations have not been reviewed by native speakers.
+
+## Thanks
+
+Closed reports from kajusnau: [#237](https://github.com/PrimeBuild-pc/ThreadPilot/issues/237), [#238](https://github.com/PrimeBuild-pc/ThreadPilot/issues/238), [#239](https://github.com/PrimeBuild-pc/ThreadPilot/issues/239), [#240](https://github.com/PrimeBuild-pc/ThreadPilot/issues/240), [#241](https://github.com/PrimeBuild-pc/ThreadPilot/issues/241), [#242](https://github.com/PrimeBuild-pc/ThreadPilot/issues/242), [#243](https://github.com/PrimeBuild-pc/ThreadPilot/issues/243), [#245](https://github.com/PrimeBuild-pc/ThreadPilot/issues/245), [#246](https://github.com/PrimeBuild-pc/ThreadPilot/issues/246), [#247](https://github.com/PrimeBuild-pc/ThreadPilot/issues/247), [#248](https://github.com/PrimeBuild-pc/ThreadPilot/issues/248), [#249](https://github.com/PrimeBuild-pc/ThreadPilot/issues/249) and [#250](https://github.com/PrimeBuild-pc/ThreadPilot/issues/250).
 
 The Windows installer and portable executable are unsigned in this release while code signing through SignPath is pending. SHA-256 checksums are provided with the downloads.
 
