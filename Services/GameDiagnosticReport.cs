@@ -13,14 +13,18 @@ internal static class GameDiagnosticReport
         var topology = new WindowsCpuTopologyProvider().CreateSnapshot(default, parking);
         using var cpu = Registry.LocalMachine.OpenSubKey(@"HARDWARE\DESCRIPTION\System\CentralProcessor\0");
         var lines = new List<string> { $"{cpu?.GetValue("ProcessorNameString") ?? "Unknown CPU"}" };
-        foreach (var group in topology.LogicalProcessors.GroupBy(p => topology.TryGetLastLevelCacheIndex(p, out var i) ? i : -1))
+        var groups = topology.LogicalProcessors.GroupBy(p => topology.TryGetLastLevelCacheIndex(p, out var i) ? i : -1).ToList();
+        var anyL3 = groups.Any(group => topology.TryGetLastLevelCacheSize(group.Key, out _));
+        foreach (var group in groups)
         {
-            var size = topology.TryGetLastLevelCacheSize(group.Key, out var bytes) ? $"{bytes / 1048576} MiB" : "unknown size";
+            // Core Ultra LP E-cores have no L3: Windows gives them a cache index but lists no L3 for them.
+            var size = topology.TryGetLastLevelCacheSize(group.Key, out var bytes) ? $"{bytes / 1048576} MiB" : anyL3 ? "no L3" : "unknown size";
             var parked = group.All(parking.ContainsKey) ? $"{group.Count(p => parking[p])}/{group.Count()}" : "unknown";
             var game = decision?.GameSelection?.GlobalLogicalProcessorIndexes;
             var background = decision?.BackgroundSelection?.GlobalLogicalProcessorIndexes;
             var selected = decision == null ? "" : $", requested game/background CPUs: {group.Count(p => game?.Contains(p.GlobalIndex) == true)}/{group.Count(p => background?.Contains(p.GlobalIndex) == true)}";
-            lines.Add($"L3 {(group.Key < 0 ? "unknown" : group.Key)} ({size}), parked logical processors: {parked}{selected}");
+            var name = size == "no L3" ? $"CPUs {string.Join(", ", group.Select(p => p.GlobalIndex))}" : $"L3 {(group.Key < 0 ? "unknown" : group.Key)}";
+            lines.Add($"{name} ({size}), parked logical processors: {parked}{selected}");
         }
 
         if (topology.Signature.LastLevelCacheGroupCount > 1 && $"{cpu?.GetValue("ProcessorNameString")}".Contains("AMD"))
