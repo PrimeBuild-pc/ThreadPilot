@@ -978,7 +978,7 @@
     <sys:String x:Key="InterruptsView_Restore">Geri yükle</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">Önerilen düzen</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">Önerilen düzen</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">Her rol için bir çekirdek (grafik, USB, ağ, ses); asla CPU 0 değil ve Game Boost'un çalışan oyuna verdiği çekirdeklerden uzakta.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">Her rol için bir çekirdek (grafik, USB, ağ, ses); asla CPU 0 değil ve Game Boost'un çalışan oyuna verdiği çekirdeklerden uzakta. Windows çekirdekleri sıralıyorsa tercih edilenler en son kullanılır.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">Düzeni uygula</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">Ağ RSS</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling, ağ alım işini çekirdeklere dağıtır. ThreadPilot ilk çekirdeğini CPU 0'dan ve oyunun çekirdeklerinden uzaklaştırır.</sys:String>
@@ -1004,6 +1004,10 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">Aygıt devre dışı veya çalışmıyor.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">Ağ bağdaştırıcısında bağlantı yok. Önce bağlayın.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">Sürücü MSI sunmuyor, bu yüzden değiştirilemez.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Donanım MSI desteklemiyor, bu yüzden açılamaz.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI, ThreadPilot dışında, genellikle sürücü paketi tarafından kapatılmış; bu yüzden ThreadPilot onu zorla açmaz.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">Donanım: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">Donanım: {0} · en fazla {1} ileti</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Zaten ayarlı</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Ayarlanacak</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programlar %{0:F1} · sürücüler %{1:F1} · {2:N0} kesme/sn</sys:String>

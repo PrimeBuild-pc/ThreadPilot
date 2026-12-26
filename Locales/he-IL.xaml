@@ -978,7 +978,7 @@
     <sys:String x:Key="InterruptsView_Restore">שחזר</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">פריסה מוצעת</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">פריסה מוצעת</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">ליבה אחת לכל תפקיד (גרפיקה, USB, רשת, שמע), אף פעם לא מעבד 0 ובמרחק מהליבות ש-Game Boost מקצה למשחק הפועל.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">ליבה אחת לכל תפקיד (גרפיקה, USB, רשת, שמע), אף פעם לא מעבד 0 ובמרחק מהליבות ש-Game Boost מקצה למשחק הפועל. אם Windows מדרג את הליבות, הליבות המועדפות משמשות אחרונות.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">החל פריסה</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">RSS ברשת</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling מחלק את עבודת קליטת הרשת בין ליבות. ThreadPilot מעביר את הליבה הראשונה שלו ממעבד 0 ומליבות המשחק.</sys:String>
@@ -1004,6 +1004,10 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">ההתקן מושבת או אינו פועל.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">אין קישור למתאם הרשת. חבר אותו קודם.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">מנהל ההתקן אינו חושף MSI, ולכן לא ניתן להחליף.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">החומרה אינה תומכת ב-MSI, ולכן לא ניתן להפעיל אותו.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI כובה מחוץ ל-ThreadPilot, בדרך כלל על ידי חבילת מנהל ההתקן, ולכן ThreadPilot אינו כופה אותו.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">חומרה: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">חומרה: {0} · עד {1} הודעות</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">כבר מוגדר</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">יוגדר</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">תוכניות {0:F1}% · מנהלי התקנים {1:F1}% · {2:N0} פסיקות/שנייה</sys:String>

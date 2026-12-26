@@ -978,7 +978,7 @@
     <sys:String x:Key="InterruptsView_Restore">元に戻す</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">推奨レイアウト</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">推奨レイアウト</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">役割 (ディスプレイ、USB、ネットワーク、オーディオ) ごとに 1 コアを使い、CPU 0 は使わず、Game Boost が実行中のゲームに割り当てたコアも避けます。</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">役割 (ディスプレイ、USB、ネットワーク、オーディオ) ごとに 1 コアを使い、CPU 0 は使わず、Game Boost が実行中のゲームに割り当てたコアも避けます。Windows がコアに順位を付けている場合、優先コアは最後に使います。</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">レイアウトを適用</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">ネットワーク RSS</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling はネットワークの受信処理を複数のコアに分散します。ThreadPilot は最初のコアを CPU 0 とゲームのコア以外に移します。</sys:String>
@@ -1004,6 +1004,10 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">デバイスは無効か、動作していません。</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">ネットワーク アダプターがリンクしていません。先に接続してください。</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">ドライバーが MSI を公開していないため、切り替えできません。</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">ハードウェアが MSI に対応していないため、オンにできません。</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI は ThreadPilot 以外 (通常はドライバー パッケージ) によってオフにされているため、ThreadPilot は強制的にオンにしません。</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">ハードウェア: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">ハードウェア: {0} · 最大 {1} メッセージ</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">設定済み</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">設定予定</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">プログラム {0:F1}% · ドライバー {1:F1}% · 割り込み {2:N0} 回/秒</sys:String>

@@ -162,7 +162,7 @@ namespace ThreadPilot.Services
                 if (change.EnableMsi is bool enable)
                 {
                     var path = MsiPath(device.InstanceId);
-                    var guard = InterruptPolicy.CheckMsi(device);
+                    var guard = InterruptPolicy.CheckMsi(device, enable);
                     if (guard == InterruptGuardResult.Allowed && !this.registry.KeyExists(path))
                     {
                         guard = InterruptGuardResult.MsiNotExposedByDriver;
@@ -278,6 +278,8 @@ namespace ThreadPilot.Services
             InterruptGuardResult.DeviceNotWorking => "the device is not working or not present.",
             InterruptGuardResult.NetworkWithoutLink => "the network adapter has no link.",
             InterruptGuardResult.MsiNotExposedByDriver => "the driver does not declare MSI support.",
+            InterruptGuardResult.MsiNotSupportedByHardware => "the hardware does not support MSI.",
+            InterruptGuardResult.MsiOffByDriver => "MSI was turned off outside ThreadPilot, usually by the driver package.",
             _ => guard.ToString(),
         };
 

@@ -9,6 +9,7 @@ namespace ThreadPilot.Services
     using System.Net.NetworkInformation;
     using System.Runtime.InteropServices;
     using System.Security;
+    using System.Text.Json;
     using System.Threading;
     using System.Threading.Tasks;
     using Microsoft.Extensions.Logging;
@@ -27,6 +28,11 @@ namespace ThreadPilot.Services
         private const int ProcessorPerformanceInformation = 8; // SystemProcessorPerformanceInformation
         private const int EntrySize = 48;                      // Idle, Kernel (includes idle), User, Dpc, Interrupt (100 ns), InterruptCount
         private const int MaxGroupProcessors = 64;
+        private const uint PciInterruptSupport = 14;        // DEVPKEY_PciDevice_InterruptSupport
+        private const uint PciInterruptMessageMaximum = 15; // DEVPKEY_PciDevice_InterruptMessageMaximum
+        private const uint DevPropTypeUInt32 = 7;
+
+        private static readonly Guid PciDevicePropertySet = new("3AB22E31-8264-4b4e-9AF5-A8D2D8E33E62"); // pciprop.h
 
         private readonly ILogger<InterruptDiagnosticsService> logger;
         private int groupWarningLogged;
@@ -140,6 +146,13 @@ namespace ThreadPilot.Services
         internal static bool IsRssCandidate(int? ifType, int? characteristics, bool exposesRss) =>
             characteristics is { } c && (c & 0x4) != 0 && (ifType == 6 || exposesRss);
 
+        /// <summary>
+        /// MSISupported is 0 and ThreadPilot is not the reason: it never wrote the value, or found it at 0.
+        /// trackedOriginal is null when ThreadPilot did not write the value, empty when the value did not exist before.
+        /// </summary>
+        internal static bool IsMsiOffByDriver(int? current, string? trackedOriginal) =>
+            current == 0 && trackedOriginal is null or "0";
+
         private static byte[]? ReadProcessorPerformance()
         {
             var buffer = new byte[EntrySize * MaxGroupProcessors];
@@ -207,6 +220,8 @@ namespace ThreadPilot.Services
                 using var msi = Registry.LocalMachine.OpenSubKey($@"{EnumPath}\{id}\{InterruptManagement}\MessageSignaledInterruptProperties");
                 using var affinity = Registry.LocalMachine.OpenSubKey($@"{EnumPath}\{id}\{InterruptManagement}\Affinity Policy");
                 var hd = IsHdAudio(compatible);
+                var msiSupported = ParseInt(msi?.GetValue("MSISupported"));
+                var (support, maxMessages) = ReadHardwareSupport(id);
                 // Every device: GPU audio pairing, and telling apart devices with the same name (several USB controllers).
                 var location = ParseLocation(enumKey?.GetValue("LocationInformation", null, RegistryValueOptions.DoNotExpandEnvironmentNames) as string);
                 return new InterruptDevice(
@@ -215,7 +230,7 @@ namespace ThreadPilot.Services
                     deviceClass,
                     problem == 0,
                     MsiCapable: msi is not null,
-                    MsiEnabled: ParseInt(msi?.GetValue("MSISupported")) == 1,
+                    MsiEnabled: msiSupported == 1,
                     MessageLimit: ParseInt(msi?.GetValue("MessageNumberLimit")),
                     Policy: ParseInt(affinity?.GetValue("DevicePolicy")) ?? 0,
                     AffinityMask: ParseMask(affinity?.GetValue("AssignmentSetOverride")),
@@ -225,12 +240,52 @@ namespace ThreadPilot.Services
                     NetConnected: NetConnected(enumKey, up),
                     AudioInUse: !hd || audioParents.Contains(id),
                     ProblemCode: problem,
-                    Service: enumKey?.GetValue("Service") as string);
+                    Service: enumKey?.GetValue("Service") as string,
+                    HardwareSupport: support,
+                    HardwareMaxMessages: maxMessages,
+                    MsiOffByDriver: IsMsiOffByDriver(msiSupported, msiSupported == 0 ? TrackedMsiOriginal(id) : null));
             }
             catch (Exception ex) when (ex is SecurityException or UnauthorizedAccessException or IOException)
             {
                 return null; // a device key we cannot read is left out, not the whole list
             }
+        }
+
+        /// <summary>The value MSISupported had before ThreadPilot wrote the current one; null when it did not write it.</summary>
+        private static string? TrackedMsiOriginal(string id)
+        {
+            try
+            {
+                return RegistryTweakHistory.GetTrackedOriginal(Registry.LocalMachine, InterruptTweakService.MsiPath(id), "MSISupported") is { } original
+                    ? original.Text ?? string.Empty
+                    : null;
+            }
+            catch (Exception ex) when (ex is JsonException or InvalidOperationException)
+            {
+                return null; // an unreadable history entry must not hide the device
+            }
+        }
+
+        /// <summary>What the PCI function supports, from the PCI bus driver; null values when Windows does not report them.</summary>
+        private static (InterruptSupport? Support, int? MaxMessages) ReadHardwareSupport(string id)
+        {
+            if (CM_Locate_DevNodeW(out var node, id, 0) != 0)
+            {
+                return (null, null);
+            }
+
+            return ((InterruptSupport?)ReadPciProperty(node, PciInterruptSupport), (int?)ReadPciProperty(node, PciInterruptMessageMaximum));
+        }
+
+        private static uint? ReadPciProperty(uint node, uint propertyId)
+        {
+            var key = new DevPropKey(PciDevicePropertySet, propertyId);
+            var size = sizeof(uint);
+            return CM_Get_DevNode_PropertyW(node, in key, out var type, out var value, ref size, 0) == 0
+                && type == DevPropTypeUInt32
+                && size == sizeof(uint)
+                ? value
+                : null;
         }
 
         /// <summary>Whether the network adapter on this device has a link; null when the device is not a network adapter.</summary>
@@ -321,9 +376,19 @@ namespace ThreadPilot.Services
         private static extern int CM_Locate_DevNodeW(out uint devInst, string deviceId, int flags);
 
         [DllImport("cfgmgr32.dll")]
+        private static extern int CM_Get_DevNode_PropertyW(uint devInst, in DevPropKey key, out uint type, out uint buffer, ref int size, int flags);
+
+        [DllImport("cfgmgr32.dll")]
         private static extern int CM_Get_Parent(out uint parent, uint devInst, int flags);
 
         [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode)]
         private static extern int CM_Get_Device_IDW(uint devInst, [Out] char[] buffer, int length, int flags);
+
+        [StructLayout(LayoutKind.Sequential)]
+        private readonly struct DevPropKey(Guid category, uint id)
+        {
+            private readonly Guid category = category;
+            private readonly uint id = id;
+        }
     }
 }
