@@ -170,6 +170,25 @@ public sealed class InterruptTweakServiceTests : IDisposable
         Assert.Equal(new RegValue("8", RegistryValueKind.DWord), this.registry.Values[(path, "MessageNumberLimit")]);
     }
 
+    [Fact]
+    public async Task MsiOnlyDeviceRefusesOffButRestoreStillPutsBackTheOriginalZero()
+    {
+        var path = InterruptTweakService.MsiPath(GpuId);
+        this.registry.Values[(path, "MSISupported")] = new("0", RegistryValueKind.DWord);
+        var service = this.Create();
+        var device = Gpu() with { HardwareSupport = InterruptSupport.Msi };
+        Assert.True((await service.ApplyAsync([new InterruptChange(device with { MsiEnabled = false }, null, true)])).Success);
+
+        var refused = await service.ApplyAsync([new InterruptChange(device, null, false)]);
+
+        Assert.False(refused.Success);
+        Assert.DoesNotContain(nameof(InterruptGuardResult.MsiOnlyHardware), Assert.Single(refused.Failures));
+        Assert.Equal(new RegValue("1", RegistryValueKind.DWord), this.registry.Values[(path, "MSISupported")]);
+
+        Assert.True((await service.RestoreAsync([GpuId])).Success);
+        Assert.Equal(new RegValue("0", RegistryValueKind.DWord), this.registry.Values[(path, "MSISupported")]);
+    }
+
     private static NetworkRssInfo Nic(string classKey, string id = "nic") =>
         new(id, id, classKey, Connected: true, Enabled: true, BaseProcessor: 0, MaxProcessors: null, BaseProcessorMin: 0, BaseProcessorMax: 7);
 

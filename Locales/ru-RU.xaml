@@ -1016,6 +1016,7 @@
     <sys:String x:Key="Interrupts_GuardNoMsi">Драйвер не предоставляет MSI, поэтому его нельзя переключить.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Оборудование не поддерживает MSI, поэтому его нельзя включить.</sys:String>
     <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI отключён вне ThreadPilot, обычно пакетом драйвера, поэтому ThreadPilot не включает его принудительно.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">Оборудование поддерживает только MSI, без линейных (line-based) прерываний, поэтому MSI нельзя отключить.</sys:String>
     <sys:String x:Key="Interrupts_HardwareFormat">Оборудование: {0}</sys:String>
     <sys:String x:Key="Interrupts_HardwareMaxFormat">Оборудование: {0} · до {1} сообщений</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Уже задано</sys:String>

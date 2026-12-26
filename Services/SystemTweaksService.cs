@@ -17,6 +17,7 @@ namespace ThreadPilot.Services
     using Microsoft.Extensions.Logging;
     using Microsoft.Win32;
     using ThreadPilot.Helpers;
+    using ThreadPilot.Models;
 
     public class SystemTweaksService : ISystemTweaksService
     {
@@ -212,12 +213,12 @@ namespace ThreadPilot.Services
                 disabledValue: 1);
 
         public Task<TweakStatus> GetGpuMsiModeStatusAsync() =>
-            Task.FromResult(GetRegistryTargetsStatus(FindGpuMsiTargets(), enabledValue: 1));
+            Task.FromResult(GetGpuMsiStatus(FindGpuMsiTargets()));
 
         public Task<bool> SetGpuMsiModeAsync(bool enabled) =>
             this.SetRegistryTargetsAsync(
                 SystemTweak.GpuMsiMode,
-                FindGpuMsiTargets(),
+                SelectGpuMsiTargets(FindGpuMsiTargets(), enabled),
                 enabled,
                 enabledValue: 1,
                 disabledValue: 0,
@@ -831,12 +832,12 @@ namespace ThreadPilot.Services
             }
         }
 
-        private static List<RegistryTarget> FindGpuMsiTargets()
+        private static List<GpuMsiTarget> FindGpuMsiTargets()
         {
-            var targets = new List<RegistryTarget>();
+            var gpus = new List<GpuMsiTarget>();
             try
             {
-                using var searcher = new ManagementObjectSearcher("SELECT PNPDeviceID FROM Win32_VideoController");
+                using var searcher = new ManagementObjectSearcher("SELECT PNPDeviceID, ConfigManagerErrorCode FROM Win32_VideoController");
                 using var results = searcher.Get();
                 foreach (ManagementObject device in results)
                 {
@@ -850,10 +851,15 @@ namespace ThreadPilot.Services
 
                         var path = $@"SYSTEM\CurrentControlSet\Enum\{pnpDeviceId}\{MsiPropertiesSuffix}";
                         using var key = Registry.LocalMachine.OpenSubKey(path);
-                        if (key != null)
+                        if (key == null)
                         {
-                            AddRegistryTarget(targets, key, path, "MSISupported");
+                            continue;
                         }
+
+                        var targets = new List<RegistryTarget>(1);
+                        AddRegistryTarget(targets, key, path, "MSISupported");
+                        var problem = Convert.ToInt32(device["ConfigManagerErrorCode"] ?? 0, CultureInfo.InvariantCulture);
+                        gpus.AddRange(targets.Select(target => new GpuMsiTarget(target, ToInterruptDevice(pnpDeviceId, problem, target.Value))));
                     }
                 }
             }
@@ -862,8 +868,59 @@ namespace ThreadPilot.Services
                 // No supported display adapter information is available.
             }
 
-            return targets;
+            return gpus;
         }
+
+        // MsiOffByDriver stays false on purpose: unlike the Interrupts page, this switch exists for GPUs whose driver
+        // leaves MSISupported at 0, so it may turn MSI on there when the hardware supports it.
+        private static InterruptDevice ToInterruptDevice(string instanceId, int problemCode, int msiSupported) =>
+            new(
+                instanceId,
+                instanceId,
+                "Display",
+                Working: problemCode == 0,
+                MsiCapable: true,
+                MsiEnabled: msiSupported == 1,
+                MessageLimit: null,
+                Policy: 0,
+                AffinityMask: 0,
+                ProblemCode: problemCode,
+                HardwareSupport: InterruptDiagnosticsService.ReadHardwareSupport(instanceId).Support);
+
+        /// <summary>The GPUs whose MSI may be switched, by the same rules as the Interrupts page.</summary>
+        internal static List<RegistryTarget> SelectGpuMsiTargets(IReadOnlyCollection<GpuMsiTarget> gpus, bool enable) =>
+            gpus.Where(gpu => InterruptPolicy.CheckMsi(gpu.Device, enable) == InterruptGuardResult.Allowed)
+                .Select(gpu => gpu.Target)
+                .ToList();
+
+        /// <summary>
+        /// On when every GPU that can use MSI has it on. Not available, with the reason, when no GPU can be switched:
+        /// none can use MSI, or MSI is already on and is the only interrupt type the hardware has.
+        /// </summary>
+        internal static TweakStatus GetGpuMsiStatus(IReadOnlyCollection<GpuMsiTarget> gpus)
+        {
+            var usable = SelectGpuMsiTargets(gpus, enable: true);
+            var status = GetRegistryTargetsStatus(usable, enabledValue: 1);
+            if (gpus.Count == 0 || (usable.Count > 0 && (!status.IsEnabled || SelectGpuMsiTargets(gpus, enable: false).Count > 0)))
+            {
+                return status;
+            }
+
+            status.IsAvailable = false;
+            var reason = status.IsEnabled ? InterruptGuardResult.MsiOnlyHardware : InterruptPolicy.CheckMsi(gpus.First().Device, enable: true);
+            status.ErrorMessage = reason switch
+            {
+                InterruptGuardResult.MsiOnlyHardware => UiText.Text("Interrupts_GuardMsiOnly", "The hardware supports only MSI, without line-based interrupts, so MSI cannot be turned off."),
+                InterruptGuardResult.MsiNotSupportedByHardware => UiText.Text("Interrupts_GuardNoHardwareMsi", "The hardware does not support MSI, so it cannot be turned on."),
+                InterruptGuardResult.DeviceNotWorking => UiText.Text("Interrupts_GuardNotWorking", "The device is disabled or not working."),
+                _ => UiText.Text("Msg_SystemTweaks_NoSupportedDriverPropertyWas", "No supported driver property was found."),
+            };
+            return status;
+        }
+
+        /// <summary>Whether the state read back is the requested one. "On" also counts when it can no longer be switched off.</summary>
+        internal static bool ConfirmsState(TweakStatus status, bool requested) =>
+            status.IsEnabled == requested && (requested || status.IsAvailable);
 
         private static void AddRegistryTarget(
             ICollection<RegistryTarget> targets,
@@ -940,7 +997,7 @@ namespace ThreadPilot.Services
                             SystemTweak.GpuMsiMode => await this.GetGpuMsiModeStatusAsync(),
                             _ => new TweakStatus { IsAvailable = false },
                         };
-                        if (!status.IsAvailable || status.IsEnabled != enabled)
+                        if (!ConfirmsState(status, enabled))
                         {
                             return false;
                         }
@@ -1275,6 +1332,8 @@ namespace ThreadPilot.Services
         {
             public string BackupKey => $"{this.Path}|{this.ValueName}";
         }
+
+        internal sealed record GpuMsiTarget(RegistryTarget Target, InterruptDevice Device);
 
         private sealed record RegistryValueBackup(int Value, RegistryValueKind Kind);
 

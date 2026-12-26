@@ -267,7 +267,7 @@ namespace ThreadPilot.Services
         }
 
         /// <summary>What the PCI function supports, from the PCI bus driver; null values when Windows does not report them.</summary>
-        private static (InterruptSupport? Support, int? MaxMessages) ReadHardwareSupport(string id)
+        internal static (InterruptSupport? Support, int? MaxMessages) ReadHardwareSupport(string id)
         {
             if (CM_Locate_DevNodeW(out var node, id, 0) != 0)
             {

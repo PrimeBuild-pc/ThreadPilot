@@ -1006,6 +1006,7 @@
     <sys:String x:Key="Interrupts_GuardNoMsi">מנהל ההתקן אינו חושף MSI, ולכן לא ניתן להחליף.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoHardwareMsi">החומרה אינה תומכת ב-MSI, ולכן לא ניתן להפעיל אותו.</sys:String>
     <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI כובה מחוץ ל-ThreadPilot, בדרך כלל על ידי חבילת מנהל ההתקן, ולכן ThreadPilot אינו כופה אותו.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">החומרה תומכת רק ב-MSI, ללא פסיקות מבוססות קו, ולכן לא ניתן לכבות את MSI.</sys:String>
     <sys:String x:Key="Interrupts_HardwareFormat">חומרה: {0}</sys:String>
     <sys:String x:Key="Interrupts_HardwareMaxFormat">חומרה: {0} · עד {1} הודעות</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">כבר מוגדר</sys:String>

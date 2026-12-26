@@ -1006,6 +1006,7 @@
     <sys:String x:Key="Interrupts_GuardNoMsi">Sterownik nie udostępnia MSI, więc nie można go przełączyć.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Sprzęt nie obsługuje MSI, więc nie można go włączyć.</sys:String>
     <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI wyłączono poza ThreadPilot, zwykle przez pakiet sterownika, więc ThreadPilot go nie wymusza.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">Sprzęt obsługuje tylko MSI, bez przerwań opartych na linii, więc MSI nie można wyłączyć.</sys:String>
     <sys:String x:Key="Interrupts_HardwareFormat">Sprzęt: {0}</sys:String>
     <sys:String x:Key="Interrupts_HardwareMaxFormat">Sprzęt: {0} · do {1} komunikatów</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Już ustawione</sys:String>
