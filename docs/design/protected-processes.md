@@ -18,7 +18,7 @@ Two details matter for the design:
 
 1. **The refusal happens on the call, not on the open.** Ricochet lets `OpenProcess` succeed and strips the access
    rights from the handle (an `ObRegisterCallbacks` pre-operation callback), so the error shows up on the call.
-   ThreadPilot always runs elevated (`requireAdministrator`), so "you may need administrator rights" was the wrong
+   ThreadPilot always runs elevated, so "you may need administrator rights" was the wrong
    hint. Since commit "Report a refused granted handle as protection…" such failures are reported as
    *appears protected by anti-cheat or process protection; ThreadPilot will not try to bypass it*.
 2. **The decision depends on the caller.** During diagnosis the same `SetProcessDefaultCpuSets` call from a

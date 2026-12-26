@@ -154,8 +154,22 @@ namespace ThreadPilot.Services
 
         public async Task<bool> TryRunLaunchTaskAsync()
         {
+            if (StoreDistribution.IsStoreBuild)
+            {
+                return false;
+            }
+
             try
             {
+                // A portable copy must ask for UAC itself, not open the installed one through its task.
+                var executablePath = this.executablePathProvider?.Invoke() ?? this.GetExecutablePath();
+                if (!this.isProtectedInstallPath(executablePath)
+                    || !string.Equals(await this.QueryTaskCommandAsync(this.LaunchTaskName), executablePath, StringComparison.OrdinalIgnoreCase))
+                {
+                    LogNoLaunchTaskForThisCopy(this.logger, this.LaunchTaskName, executablePath ?? "(null)");
+                    return false;
+                }
+
                 var result = await this.RunSchTasksAsync(new List<string>
                 {
                     "/Run",
@@ -598,5 +612,8 @@ namespace ThreadPilot.Services
 
         [LoggerMessage(EventId = 4274, Level = LogLevel.Warning, Message = "Autostart task not registered: the Store build is running without package identity")]
         private static partial void LogAutostartTaskNoPackageIdentity(ILogger logger);
+
+        [LoggerMessage(EventId = 4275, Level = LogLevel.Information, Message = "No launch task '{TaskName}' for '{ExecutablePath}'")]
+        private static partial void LogNoLaunchTaskForThisCopy(ILogger logger, string taskName, string executablePath);
     }
 }

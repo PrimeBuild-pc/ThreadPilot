@@ -15,6 +15,7 @@ namespace ThreadPilot.Cli
         private const int ConnectTimeoutMs = 1500;
         private const string LaunchTaskName = "ThreadPilot_Launch";
         private static readonly TimeSpan StartTimeout = TimeSpan.FromSeconds(60);
+        private static readonly TimeSpan TaskStartTimeout = TimeSpan.FromSeconds(15);
 
         public static async Task<bool> IsRunningAsync(CancellationToken cancellationToken)
         {
@@ -144,16 +145,7 @@ namespace ThreadPilot.Cli
         }
 
         // The app runs but its pipe is not there: the Settings switch is off.
-        private static bool IsAppRunning()
-        {
-            var running = System.Diagnostics.Process.GetProcessesByName("ThreadPilot");
-            foreach (var process in running)
-            {
-                process.Dispose();
-            }
-
-            return running.Length > 0;
-        }
+        private static bool IsAppRunning() => AppInstance.IsRunning();
 
         /// <summary>
         /// Starts the app in the tray: through the UAC-free launch task when autostart registered it, otherwise with a
@@ -179,7 +171,8 @@ namespace ThreadPilot.Cli
 
                 try
                 {
-                    using var _ = Process.Start(new ProcessStartInfo(exe, "--start-minimized") { UseShellExecute = true });
+                    // Asks for UAC here, not in ThreadPilot.exe, so that a No comes back to tp as StartCancelled.
+                    using var _ = Process.Start(new ProcessStartInfo(exe, "--start-minimized") { UseShellExecute = true, Verb = elevated ? string.Empty : "runas" });
                 }
                 catch (Win32Exception ex) when (ex.NativeErrorCode == 1223)
                 {
@@ -228,12 +221,29 @@ namespace ThreadPilot.Cli
                     RedirectStandardError = true,
                 })!;
                 await schtasks.WaitForExitAsync(cancellationToken);
-                return schtasks.ExitCode == 0;
+                return schtasks.ExitCode == 0 && await WaitForInstanceAsync(cancellationToken);
             }
             catch (Win32Exception)
             {
                 return false;
             }
+        }
+
+        // Exit code 0 only means Task Scheduler accepted the request; without this a blocked task would cost the full StartTimeout.
+        private static async Task<bool> WaitForInstanceAsync(CancellationToken cancellationToken)
+        {
+            var deadline = DateTime.UtcNow + TaskStartTimeout;
+            while (!AppInstance.IsRunning())
+            {
+                if (DateTime.UtcNow >= deadline)
+                {
+                    return false;
+                }
+
+                await Task.Delay(200, cancellationToken);
+            }
+
+            return true;
         }
 
         private static CallResult Failed(ParseResult parsed, string code, string message, int exitCode) =>

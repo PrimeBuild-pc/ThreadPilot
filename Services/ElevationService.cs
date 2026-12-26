@@ -1,6 +1,8 @@
 namespace ThreadPilot.Services
 {
     using System;
+    using System.Collections.Generic;
+    using System.ComponentModel;
     using System.Diagnostics;
     using System.IO;
     using System.Linq;
@@ -13,6 +15,8 @@ namespace ThreadPilot.Services
 
     public partial class ElevationService : IElevationService
     {
+        private const int ErrorCancelled = 1223;
+
         private readonly ILogger<ElevationService> logger;
         private readonly ISecurityService securityService;
         private readonly SemaphoreSlim elevationRequestSemaphore = new(1, 1);
@@ -140,6 +144,66 @@ namespace ThreadPilot.Services
             {
                 this.elevationRequestSemaphore.Release();
             }
+        }
+
+        public ElevatedStartResult StartElevatedCopy(params string[] extraArguments)
+        {
+            var arguments = Environment.GetCommandLineArgs().Skip(1).Concat(extraArguments).ToArray();
+            ElevatedStartResult result;
+            try
+            {
+                using var process = StartElevatedProcess(arguments);
+                LogElevatedProcessStarted(this.logger);
+                result = ElevatedStartResult.Started;
+            }
+            catch (Win32Exception ex) when (ex.NativeErrorCode == ErrorCancelled)
+            {
+                LogUserDeclinedElevation(this.logger);
+                result = ElevatedStartResult.Declined;
+            }
+            catch (Exception ex)
+            {
+                LogRestartWithElevationFailed(this.logger, ex);
+                result = ElevatedStartResult.Failed;
+            }
+
+            Task.Run(() => this.securityService.AuditElevatedAction("ApplicationRestart", "Self", result == ElevatedStartResult.Started)).GetAwaiter().GetResult();
+            return result;
+        }
+
+        /// <summary>Runs this exe elevated with a UAC prompt and waits for it: for modes whose exit code a script reads.</summary>
+        /// <returns>The exit code, or null when it could not start (UAC declined).</returns>
+        internal static int? RunElevatedAndWait(IEnumerable<string> arguments)
+        {
+            try
+            {
+                using var process = StartElevatedProcess(arguments);
+                process.WaitForExit();
+                return process.ExitCode;
+            }
+            catch (Exception ex) when (ex is Win32Exception or InvalidOperationException)
+            {
+                return null;
+            }
+        }
+
+        private static Process StartElevatedProcess(IEnumerable<string> arguments)
+        {
+            var executablePath = Environment.ProcessPath ?? throw new InvalidOperationException("The ThreadPilot executable path is unavailable.");
+            var startInfo = new ProcessStartInfo
+            {
+                FileName = executablePath,
+                UseShellExecute = true,
+                Verb = "runas", // This triggers UAC elevation
+                WorkingDirectory = Path.GetDirectoryName(executablePath) ?? Environment.SystemDirectory,
+            };
+
+            foreach (var argument in arguments)
+            {
+                startInfo.ArgumentList.Add(argument);
+            }
+
+            return Process.Start(startInfo) ?? throw new InvalidOperationException("Windows did not start the elevated process.");
         }
 
         public bool ValidateElevationForOperation(string operation)

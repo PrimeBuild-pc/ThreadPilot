@@ -78,7 +78,8 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Flags: nowait; Check: IsThreadPilotUpdate
 ; First install by hand: open the window at the end (checked box on the last page). Silent installs are left alone.
-Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#MyAppName}}"; Flags: nowait postinstall skipifsilent; Check: not IsThreadPilotUpdate
+; runascurrentuser: with the rights the user just gave Setup, so no second UAC prompt.
+Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#MyAppName}}"; Flags: nowait postinstall skipifsilent runascurrentuser; Check: not IsThreadPilotUpdate
 
 ; ThreadPilot registers its notification identity itself at runtime; uninstall only removes it.
 [Registry]

@@ -16,7 +16,7 @@ using ThreadPilot.Helpers;
 internal static partial class UninstallCleanup
 {
     internal const string Argument = "--prepare-uninstall";
-    private const string InstanceMutex = @"Global\ThreadPilot_SingleInstance";
+    private const string InstanceMutex = ThreadPilot.Cli.Protocol.AppInstance.MutexName;
     private const string PackageFamily = "LorenzoMassafra.ThreadPilot_2j208vxf88tt6";
     private const string InstallKey = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{E8F7A3B2-5C4D-4E6F-8A9B-1C2D3E4F5A6B}_is1";
     private const int TokenElevationTypeClass = 18;
@@ -230,7 +230,9 @@ internal static partial class UninstallCleanup
 
                     if (!EventWaitHandle.TryOpenExisting(ShutdownEventName(process.Id), out var signal))
                     {
-                        throw new InvalidOperationException("Close the running copy of ThreadPilot from its tray menu and retry uninstall.");
+                        // Not a running app, or one that is still starting: the mutex check below tells them apart. The
+                        // non-elevated copy that asked for this elevated cleanup, and waits for it, is the first kind.
+                        continue;
                     }
 
                     using (signal)

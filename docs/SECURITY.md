@@ -28,13 +28,15 @@ Please prioritize reports involving:
 
 ## Privilege Model
 
-- The application requires administrator privileges at startup (`requireAdministrator`).
-- A non-elevated startup is considered invalid and is terminated early.
+- The application works only with administrator privileges. The Store build asks Windows for them in its manifest (`requireAdministrator`). In the installed and portable builds (`asInvoker`) a non-elevated copy only hands over to an elevated one and exits.
 - Elevated operations are still validated through security checks before execution.
 
 ## UAC Elevation Strategy
 
 - UAC prompt is startup-scoped.
+- Installed build with Start with Windows on: the scheduled task `ThreadPilot_Launch` opens the app elevated without a prompt. It is registered only for an exe inside Program Files, takes no arguments, and is removed when Start with Windows is turned off.
+- Accepted trade-off: any program of the same user can open the app through that task. It cannot drive the elevated window or send changes over the control pipe. See [the design note](design/uac-free-launch.md).
+- Portable builds never get a task and always show the UAC prompt.
 - Elevated operations are validated before execution through security checks.
 - Security audit entries are emitted for allowed and denied elevated actions.
 

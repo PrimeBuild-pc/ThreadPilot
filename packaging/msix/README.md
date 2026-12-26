@@ -44,7 +44,7 @@ System changes and unvirtualized data can persist after package removal. Open **
 
 ## Channel-specific behavior
 
-- The embedded EXE manifest still requires `requireAdministrator` at startup.
+- The Store build embeds `app.store.manifest`, which still requires `requireAdministrator` at startup (the EXE channel uses `app.manifest`, `asInvoker`).
 - Settings, profiles, configuration, masks, undo data and power plans use `%APPDATA%\ThreadPilot`; logs use `%LOCALAPPDATA%\ThreadPilot\Logs`. The Store build never chooses a power-plan folder inside its immutable payload.
 - Existing migration sources beside the executable are read-only inputs; no user data is included in the MSIX.
 - The Store build creates one task, `ThreadPilot_Store_Startup`, and only while "Start with Windows" is on (off for new installs, in every channel). It is **not elevated** (`/RL LIMITED`) and runs `%windir%\explorer.exe shell:AppsFolder\<package family name>!App`: normal package activation, so the app gets package identity and Windows shows the UAC prompt at sign-in. A packaged exe started by path has no identity and can fail to load files MSIX shares between packages (seen as `FileNotFoundException: WinRT.Runtime`). The UAC-free `ThreadPilot_Store_Launch` task is never created by the Store build; a leftover one is deleted. The EXE channel keeps its own `ThreadPilot_Launch`/`ThreadPilot_Startup`.

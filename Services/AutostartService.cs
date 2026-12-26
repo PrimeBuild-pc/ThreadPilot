@@ -198,7 +198,8 @@ namespace ThreadPilot.Services
                 var taskRegistered = await this.elevatedTaskService.IsAutostartTaskRegisteredAsync();
                 var legacyRegistryValue = this.TryReadLegacyRegistryAutostart();
 
-                // Only the task starts an admin-only exe at logon; a leftover HKCU\Run entry does not.
+                // Only the task starts the app elevated at logon. A leftover HKCU\Run entry starts a normal copy, which never
+                // asks for UAC at logon (LaunchHandoff) and so exits when there is no launch task.
                 this.isAutostartEnabled = taskRegistered;
                 this.autostartPath = taskRegistered
                     ? $"task://{this.elevatedTaskService.AutostartTaskName}"

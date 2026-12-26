@@ -31,6 +31,7 @@
 
   <PropertyGroup Condition="'$(StorePackage)' == 'true'">
     <DefineConstants>$(DefineConstants);MSIX_STORE</DefineConstants>
+    <ApplicationManifest>app.store.manifest</ApplicationManifest>
   </PropertyGroup>
 
   <ItemGroup>

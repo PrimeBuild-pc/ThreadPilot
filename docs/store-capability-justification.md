@@ -49,7 +49,7 @@ Read-only access, for context: process list and executable paths (WMI/Win32), CP
 Before that review, whole package: `<desktop6:RegistryWriteVirtualization>disabled</…>` and `<desktop6:FileSystemWriteVirtualization>disabled</…>` in `<Properties>`, together with the `unvirtualizedResources` capability. No `ExcludedKeys`/`ExcludedDirectories`.
 
 ### 2.3 Writes by the packaged app vs. an elevated child process
-There is no separate elevated child. The packaged executable has `requireAdministrator` in its embedded manifest (`app.manifest:8`, checked at build time by `packaging/msix/Build-Msix.ps1:54`), so **the main process is itself elevated** and does all the writes in 2.1 directly through the Win32 registry API and PowrProf. `uap10:TrustLevel="mediumIL"` in the manifest only describes the app type; it does not override the executable's UAC manifest.
+There is no separate elevated child. The packaged executable has `requireAdministrator` in its embedded manifest (`app.store.manifest`, checked at build time by `packaging/msix/Build-Msix.ps1:54`), so **the main process is itself elevated** and does all the writes in 2.1 directly through the Win32 registry API and PowrProf. `uap10:TrustLevel="mediumIL"` in the manifest only describes the app type; it does not override the executable's UAC manifest.
 
 Helper programs started by the elevated app, all with the same token, no shell, fixed System32 path:
 
@@ -61,7 +61,7 @@ Helper programs started by the elevated app, all with the same token, no shell, 
 | `explorer.exe` | open a folder / select a file (log viewer, process list) |
 | `ms-settings:` URI | opens a Windows Settings page for two tweaks (HAGS, windowed optimisations); no write |
 
-A grep of the source finds no use of `powershell.exe`, `cmd.exe`, `reg.exe` or any download-and-run call. `ElevationService.RestartWithElevation` (relaunch with `runas`) exists for the case where the app finds itself non-elevated; with `requireAdministrator` that only happens in a debug/test run or if the launch task starts it without elevation. Not exercised on a real install (see "Not verified").
+A grep of the source finds no use of `powershell.exe`, `cmd.exe`, `reg.exe` or any download-and-run call. `ElevationService.StartElevatedCopy` (relaunch with `runas`) exists for the case where the app finds itself non-elevated; with `requireAdministrator` that only happens in a debug/test run or if the launch task starts it without elevation. Not exercised on a real install (see "Not verified").
 
 Runtime changes to **other processes** (affinity, CPU Sets, priority class, memory priority, I/O priority, efficiency mode) are in-memory process attributes and are not written to disk. They are reset when ThreadPilot exits if "Reset process changes on exit" is on (default per `CHANGELOG`).
 

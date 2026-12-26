@@ -22,23 +22,44 @@ namespace ThreadPilot.Core.Tests
             Assert.Empty(runner.Invocations);
         }
 
-        [Fact]
-        public async Task TryRunLaunchTaskAsync_ReturnsFalse_WhenSchTasksTimesOut()
+        [Theory]
+        [InlineData(0, true)]
+        [InlineData(-1, false)]
+        public async Task TryRunLaunchTaskAsync_RunsThisCopysTask_AndReportsWhetherItWasAccepted(int runExitCode, bool expected)
+        {
+            const string exe = @"C:\Program Files\ThreadPilot\ThreadPilot.exe";
+            var runner = new RecordingProcessRunner
+            {
+                ResultFactory = invocation => invocation.Arguments[0] == "/Query"
+                    ? TaskXml(exe)
+                    : new ProcessRunResult(runExitCode, string.Empty, string.Empty),
+            };
+            var service = CreateService(runner, () => exe);
+
+            Assert.Equal(expected, await service.TryRunLaunchTaskAsync());
+
+            var run = runner.Invocations[^1];
+            Assert.Equal(Path.Combine(Environment.SystemDirectory, "schtasks.exe"), run.FileName);
+            Assert.Equal(TimeSpan.FromSeconds(20), run.Timeout);
+            Assert.Equal(new[] { "/Run", "/TN", service.LaunchTaskName }, run.Arguments);
+        }
+
+        [Theory]
+        [InlineData(@"D:\Portable\ThreadPilot.exe", @"C:\Program Files\ThreadPilot\ThreadPilot.exe")] // portable copy, installed one has the task
+        [InlineData(@"D:\Portable\ThreadPilot.exe", @"D:\Portable\ThreadPilot.exe")] // task of an old version on a user-writable exe
+        [InlineData(@"C:\Program Files\ThreadPilot\ThreadPilot.exe", @"C:\Program Files\Other\ThreadPilot.exe")]
+        [InlineData(@"C:\Program Files\ThreadPilot\ThreadPilot.exe", null)]
+        public async Task TryRunLaunchTaskAsync_NeverRunsATaskThatIsNotForThisProtectedCopy(string exe, string? taskCommand)
         {
             var runner = new RecordingProcessRunner
             {
-                ResultFactory = _ => new ProcessRunResult(-1, string.Empty, "schtasks timeout after 20 seconds"),
+                ResultFactory = _ => taskCommand == null ? new ProcessRunResult(1, string.Empty, "not found") : TaskXml(taskCommand),
             };
-            var service = CreateService(runner);
+            var service = CreateService(runner, () => exe);
 
-            var result = await service.TryRunLaunchTaskAsync();
+            Assert.False(await service.TryRunLaunchTaskAsync());
 
-            Assert.False(result);
-
-            var invocation = Assert.Single(runner.Invocations);
-            Assert.Equal(Path.Combine(Environment.SystemDirectory, "schtasks.exe"), invocation.FileName);
-            Assert.Equal(TimeSpan.FromSeconds(20), invocation.Timeout);
-            Assert.Equal(new[] { "/Run", "/TN", service.LaunchTaskName }, invocation.Arguments);
+            Assert.DoesNotContain(runner.Invocations, invocation => invocation.Arguments[0] == "/Run");
         }
 
         [Fact]
