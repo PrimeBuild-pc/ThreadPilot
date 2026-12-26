@@ -978,7 +978,7 @@
     <sys:String x:Key="InterruptsView_Restore">Visszaállítás</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">Javasolt elrendezés</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">Javasolt elrendezés</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">Szerepenként egy mag (grafika, USB, hálózat, hang), soha nem a CPU 0, és távol a Game Boost által a futó játéknak adott magoktól.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">Szerepenként egy mag (grafika, USB, hálózat, hang), soha nem a CPU 0, és távol a Game Boost által a futó játéknak adott magoktól. Ha a Windows rangsorolja a magokat, az előnyben részesítettek kerülnek sorra utoljára.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">Elrendezés alkalmazása</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">Hálózati RSS</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">A Receive Side Scaling a hálózati fogadás munkáját több magra osztja. A ThreadPilot az első magját a CPU 0-ról és a játék magjairól áthelyezi.</sys:String>
@@ -1004,6 +1004,10 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">Az eszköz le van tiltva vagy nem működik.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">A hálózati adapternek nincs kapcsolata. Előbb csatlakoztassa.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">Az illesztőprogram nem teszi elérhetővé az MSI-t, ezért nem kapcsolható át.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">A hardver nem támogatja az MSI-t, ezért nem kapcsolható be.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">Az MSI-t a ThreadPiloton kívül kapcsolták ki, általában az illesztőprogram-csomag, ezért a ThreadPilot nem kényszeríti.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">Hardver: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">Hardver: {0} · legfeljebb {1} üzenet</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Már beállítva</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Be lesz állítva</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programok {0:F1}% · illesztőprogramok {1:F1}% · {2:N0} megszakítás/mp</sys:String>

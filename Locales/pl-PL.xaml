@@ -978,7 +978,7 @@
     <sys:String x:Key="InterruptsView_Restore">Przywróć</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">Proponowany układ</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">Proponowany układ</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">Jeden rdzeń na rolę (grafika, USB, sieć, dźwięk), nigdy CPU 0 i z dala od rdzeni, które Game Boost przydziela działającej grze.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">Jeden rdzeń na rolę (grafika, USB, sieć, dźwięk), nigdy CPU 0 i z dala od rdzeni, które Game Boost przydziela działającej grze. Jeśli Windows szereguje rdzenie, preferowane są używane na końcu.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">Zastosuj układ</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">RSS sieci</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling rozkłada odbiór danych sieciowych na rdzenie. ThreadPilot przenosi jego pierwszy rdzeń z CPU 0 i z rdzeni gry.</sys:String>
@@ -1004,6 +1004,10 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">Urządzenie jest wyłączone lub nie działa.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">Karta sieciowa nie ma połączenia. Najpierw ją podłącz.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">Sterownik nie udostępnia MSI, więc nie można go przełączyć.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Sprzęt nie obsługuje MSI, więc nie można go włączyć.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI wyłączono poza ThreadPilot, zwykle przez pakiet sterownika, więc ThreadPilot go nie wymusza.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">Sprzęt: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">Sprzęt: {0} · do {1} komunikatów</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Już ustawione</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Zostanie ustawione</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programy {0:F1}% · sterowniki {1:F1}% · przerwań/s: {2:N0}</sys:String>

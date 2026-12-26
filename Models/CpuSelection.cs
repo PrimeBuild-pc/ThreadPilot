@@ -60,6 +60,7 @@ namespace ThreadPilot.Models
         private readonly IReadOnlyDictionary<ProcessorRef, int> packageIndexesByProcessor;
         private readonly IReadOnlyDictionary<ProcessorRef, IReadOnlyList<int>> smtSiblingGlobalIndexesByProcessor;
         private readonly IReadOnlyDictionary<int, ulong> lastLevelCacheSizesByIndex;
+        private readonly IReadOnlyDictionary<ProcessorRef, byte> schedulingClassesByProcessor;
 
         private CpuTopologySnapshot(
             IReadOnlyList<ProcessorRef> logicalProcessors,
@@ -72,7 +73,8 @@ namespace ThreadPilot.Models
             IReadOnlyDictionary<ProcessorRef, IReadOnlyList<int>> smtSiblingGlobalIndexesByProcessor,
             CpuTopologySignature signature,
             IReadOnlyList<int> reservedLogicalProcessorIndexes,
-            IReadOnlyDictionary<int, ulong> lastLevelCacheSizesByIndex)
+            IReadOnlyDictionary<int, ulong> lastLevelCacheSizesByIndex,
+            IReadOnlyDictionary<ProcessorRef, byte> schedulingClassesByProcessor)
         {
             this.LogicalProcessors = logicalProcessors;
             this.cpuSetIdsByProcessor = cpuSetIdsByProcessor;
@@ -85,6 +87,7 @@ namespace ThreadPilot.Models
             this.Signature = signature;
             this.ReservedLogicalProcessorIndexes = reservedLogicalProcessorIndexes;
             this.lastLevelCacheSizesByIndex = lastLevelCacheSizesByIndex;
+            this.schedulingClassesByProcessor = schedulingClassesByProcessor;
         }
 
         public IReadOnlyList<ProcessorRef> LogicalProcessors { get; }
@@ -104,7 +107,8 @@ namespace ThreadPilot.Models
             IReadOnlyDictionary<ProcessorRef, int>? packageIndexes = null,
             IReadOnlyDictionary<ProcessorRef, IReadOnlyList<int>>? smtSiblingGlobalIndexes = null,
             IEnumerable<int>? reservedLogicalProcessorIndexes = null,
-            IReadOnlyDictionary<int, ulong>? lastLevelCacheSizes = null)
+            IReadOnlyDictionary<int, ulong>? lastLevelCacheSizes = null,
+            IReadOnlyDictionary<ProcessorRef, byte>? schedulingClasses = null)
         {
             ArgumentNullException.ThrowIfNull(logicalProcessors);
 
@@ -182,7 +186,11 @@ namespace ThreadPilot.Models
                     .Distinct()
                     .OrderBy(index => index)
                     .ToList(),
-                lastLevelCacheSizes?.ToDictionary(kvp => kvp.Key, kvp => kvp.Value) ?? new Dictionary<int, ulong>());
+                lastLevelCacheSizes?.ToDictionary(kvp => kvp.Key, kvp => kvp.Value) ?? new Dictionary<int, ulong>(),
+                schedulingClasses?
+                    .Where(kvp => processorSet.Contains(kvp.Key))
+                    .ToDictionary(kvp => kvp.Key, kvp => kvp.Value)
+                    ?? new Dictionary<ProcessorRef, byte>());
         }
 
         public bool TryGetCpuSetId(ProcessorRef processor, out uint cpuSetId) =>
@@ -190,6 +198,13 @@ namespace ThreadPilot.Models
 
         public bool TryGetEfficiencyClass(ProcessorRef processor, out byte efficiencyClass) =>
             this.efficiencyClassesByProcessor.TryGetValue(processor, out efficiencyClass);
+
+        /// <summary>
+        /// SchedulingClass of the CPU Set. Microsoft documents it only as a scheduling tag. Community measurements read it as
+        /// the CPPC2 / Turbo Boost Max preferred-core ranking (higher = favoured): use it as a hint, never as a guarantee.
+        /// </summary>
+        public bool TryGetSchedulingClass(ProcessorRef processor, out byte schedulingClass) =>
+            this.schedulingClassesByProcessor.TryGetValue(processor, out schedulingClass);
 
         public bool TryGetCoreIndex(ProcessorRef processor, out int coreIndex) =>
             this.coreIndexesByProcessor.TryGetValue(processor, out coreIndex);

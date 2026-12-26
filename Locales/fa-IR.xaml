@@ -978,7 +978,7 @@
     <sys:String x:Key="InterruptsView_Restore">بازیابی</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">چیدمان پیشنهادی</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">چیدمان پیشنهادی</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">برای هر نقش (گرافیک، USB، شبکه، صدا) یک هسته، هرگز CPU 0 و دور از هسته‌هایی که Game Boost به بازی در حال اجرا می‌دهد.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">برای هر نقش (گرافیک، USB، شبکه، صدا) یک هسته، هرگز CPU 0 و دور از هسته‌هایی که Game Boost به بازی در حال اجرا می‌دهد. اگر Windows هسته‌ها را رتبه‌بندی کند، هسته‌های ترجیحی آخر از همه استفاده می‌شوند.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">اعمال چیدمان</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">RSS شبکه</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling کار دریافت شبکه را روی چند هسته پخش می‌کند. ThreadPilot هسته اول آن را از CPU 0 و هسته‌های بازی دور می‌کند.</sys:String>
@@ -1004,6 +1004,10 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">دستگاه غیرفعال است یا کار نمی‌کند.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">کارت شبکه پیوند ندارد. ابتدا آن را وصل کنید.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">درایور MSI ندارد، پس قابل تغییر نیست.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">سخت‌افزار از MSI پشتیبانی نمی‌کند، پس نمی‌توان آن را روشن کرد.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI بیرون از ThreadPilot، معمولاً توسط بسته درایور، خاموش شده است؛ پس ThreadPilot آن را به‌اجبار روشن نمی‌کند.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">سخت‌افزار: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">سخت‌افزار: {0} · تا {1} پیام</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">از قبل تنظیم است</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">تنظیم خواهد شد</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">برنامه‌ها {0:F1}% · درایورها {1:F1}% · {2:N0} وقفه در ثانیه</sys:String>

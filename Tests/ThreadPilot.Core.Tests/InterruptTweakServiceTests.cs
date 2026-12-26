@@ -152,6 +152,24 @@ public sealed class InterruptTweakServiceTests : IDisposable
         Assert.Equal(new RegValue("1000000000000000", RegistryValueKind.Binary), this.registry.Values[(policy, "AssignmentSetOverride")]);
     }
 
+    [Fact]
+    public async Task MsiIsRefusedWithoutHardwareSupportAndNeverTouchesTheMessageLimit()
+    {
+        var path = InterruptTweakService.MsiPath(GpuId);
+        this.registry.Values[(path, "MSISupported")] = new("0", RegistryValueKind.DWord);
+        this.registry.Values[(path, "MessageNumberLimit")] = new("8", RegistryValueKind.DWord);
+        var service = this.Create();
+        var off = Gpu() with { MsiEnabled = false };
+
+        Assert.False((await service.ApplyAsync([new InterruptChange(off with { HardwareSupport = InterruptSupport.LineBased }, null, true)])).Success);
+        Assert.False((await service.ApplyAsync([new InterruptChange(off with { MsiOffByDriver = true }, null, true)])).Success);
+        Assert.Equal(new RegValue("0", RegistryValueKind.DWord), this.registry.Values[(path, "MSISupported")]);
+
+        Assert.True((await service.ApplyAsync([new InterruptChange(off with { HardwareSupport = InterruptSupport.MsiX }, null, true)])).Success);
+        Assert.Equal(new RegValue("1", RegistryValueKind.DWord), this.registry.Values[(path, "MSISupported")]);
+        Assert.Equal(new RegValue("8", RegistryValueKind.DWord), this.registry.Values[(path, "MessageNumberLimit")]);
+    }
+
     private static NetworkRssInfo Nic(string classKey, string id = "nic") =>
         new(id, id, classKey, Connected: true, Enabled: true, BaseProcessor: 0, MaxProcessors: null, BaseProcessorMin: 0, BaseProcessorMax: 7);
 

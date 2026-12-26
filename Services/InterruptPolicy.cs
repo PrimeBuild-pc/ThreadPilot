@@ -65,8 +65,8 @@ namespace ThreadPilot.Services
             return (mask & ~valid) != 0 ? InterruptGuardResult.MaskOutsideProcessors : InterruptGuardResult.Allowed;
         }
 
-        /// <summary>Whether MSI may be switched for this device.</summary>
-        public static InterruptGuardResult CheckMsi(InterruptDevice device)
+        /// <summary>Whether MSI may be switched on or off for this device. Turning it off only needs the driver's key.</summary>
+        public static InterruptGuardResult CheckMsi(InterruptDevice device, bool enable)
         {
             ArgumentNullException.ThrowIfNull(device);
 
@@ -80,7 +80,18 @@ namespace ThreadPilot.Services
                 return InterruptGuardResult.MsiNotExposedByDriver;
             }
 
-            return device.Working ? InterruptGuardResult.Allowed : InterruptGuardResult.DeviceNotWorking;
+            if (!device.Working)
+            {
+                return InterruptGuardResult.DeviceNotWorking;
+            }
+
+            // Unknown capability (null) leaves the decision to the registry key above.
+            if (enable && device.HardwareSupport is { } support && (support & (InterruptSupport.Msi | InterruptSupport.MsiX)) == 0)
+            {
+                return InterruptGuardResult.MsiNotSupportedByHardware;
+            }
+
+            return enable && device.MsiOffByDriver ? InterruptGuardResult.MsiOffByDriver : InterruptGuardResult.Allowed;
         }
 
         public static InterruptRole? RoleOf(InterruptDevice device)
@@ -150,7 +161,11 @@ namespace ThreadPilot.Services
                 .ToList();
         }
 
-        /// <summary>Suggested RSS base processor: first physical core outside CPU 0 and gameMask within the driver's range, or null.</summary>
+        /// <summary>
+        /// Suggested RSS base processor: first physical core outside CPU 0 and gameMask within the driver's range, or null.
+        /// Cores of the GPU, USB and audio roles and the favoured cores come last. Only the base is chosen: with several
+        /// queues the adapter also uses cores after it.
+        /// </summary>
         public static int? SuggestRssBase(CpuTopologySnapshot topology, NetworkRssInfo adapter, ulong gameMask)
         {
             ArgumentNullException.ThrowIfNull(topology);
@@ -161,14 +176,24 @@ namespace ThreadPilot.Services
                 return null;
             }
 
-            var core = FreeCores(topology, gameMask)?
-                .Select(free => free.Head.GlobalIndex)
-                .Where(cpu => cpu >= 1
-                    && (adapter.BaseProcessorMin is not { } min || cpu >= min)
-                    && (adapter.BaseProcessorMax is not { } max || cpu <= max))
-                .DefaultIfEmpty(-1)
-                .Min();
-            return core is null or < 0 ? null : core;
+            var roles = PlanCores(topology, gameMask);
+            var otherRoles = roles?.Values.Where(cpu => cpu != roles[InterruptRole.Network]).ToHashSet() ?? [];
+            var performance = HybridPerformanceClass(topology);
+            bool IsPerformance(ProcessorRef processor) =>
+                performance == null || (topology.TryGetEfficiencyClass(processor, out var value) && value == performance);
+
+            var schedulingClass = SchedulingClasses(topology, topology.LogicalProcessors.Where(IsPerformance).ToList());
+            var favoured = schedulingClass.Values.DefaultIfEmpty().Max();
+            return FreeCores(topology, gameMask)?
+                .Select(core => core.Head)
+                .Where(head => (adapter.BaseProcessorMin is not { } min || head.GlobalIndex >= min)
+                    && (adapter.BaseProcessorMax is not { } max || head.GlobalIndex <= max))
+                .OrderByDescending(IsPerformance)
+                .ThenBy(head => otherRoles.Contains(head.GlobalIndex))
+                .ThenBy(head => schedulingClass.GetValueOrDefault(head) == favoured)
+                .ThenBy(head => head.GlobalIndex)
+                .Select(head => (int?)head.GlobalIndex)
+                .FirstOrDefault();
         }
 
         /// <summary>The core whose interrupt + DPC share is above 2x the average and above 1%, or null.</summary>
@@ -204,12 +229,8 @@ namespace ThreadPilot.Services
             var candidates = free.Select(core => core.Head).ToList();
 
             // Hybrid: interrupts on an E-core add latency to the very work they hand off.
-            var classes = topology.LogicalProcessors
-                .Select(processor => topology.TryGetEfficiencyClass(processor, out var value) ? value : (byte?)null)
-                .ToList();
-            if (classes.All(value => value != null) && classes.Distinct().Count() > 1)
+            if (HybridPerformanceClass(topology) is { } performance)
             {
-                var performance = classes.Max();
                 candidates = candidates.Where(head => topology.TryGetEfficiencyClass(head, out var value) && value == performance).ToList();
             }
             else
@@ -218,8 +239,11 @@ namespace ThreadPilot.Services
                 candidates = FilterCacheGroup(topology, candidates).ToList();
             }
 
+            // Leave the cores Windows favours (highest class) to the game and other demanding threads.
+            var schedulingClass = SchedulingClasses(topology, candidates);
             candidates = candidates
-                .OrderByDescending(head => head.GlobalIndex)
+                .OrderBy(head => schedulingClass[head])
+                .ThenByDescending(head => head.GlobalIndex)
                 .ToList();
             if (candidates.Count < MinimumLayoutCores)
             {
@@ -234,6 +258,27 @@ namespace ThreadPilot.Services
                 [InterruptRole.Network] = candidates[2].GlobalIndex,
                 [InterruptRole.Audio] = candidates[shared ? 2 : 3].GlobalIndex,
             };
+        }
+
+        /// <summary>The efficiency class of the P-cores on a hybrid CPU; null when every core has the same class or one is unknown.</summary>
+        private static byte? HybridPerformanceClass(CpuTopologySnapshot topology)
+        {
+            var classes = topology.LogicalProcessors
+                .Select(processor => topology.TryGetEfficiencyClass(processor, out var value) ? value : (byte?)null)
+                .ToList();
+            return classes.All(value => value != null) && classes.Distinct().Count() > 1 ? classes.Max() : null;
+        }
+
+        /// <summary>
+        /// Scheduling class of each processor (higher = favoured, see CpuTopologySnapshot.TryGetSchedulingClass), or 0 for all
+        /// of them when one is unreadable: a partial ranking would order the known cores against made-up values.
+        /// </summary>
+        private static Dictionary<ProcessorRef, byte> SchedulingClasses(CpuTopologySnapshot topology, List<ProcessorRef> processors)
+        {
+            var known = processors.All(processor => topology.TryGetSchedulingClass(processor, out _));
+            return processors.ToDictionary(
+                processor => processor,
+                processor => known && topology.TryGetSchedulingClass(processor, out var value) ? value : (byte)0);
         }
 
         /// <summary>

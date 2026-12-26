@@ -988,7 +988,7 @@
     <sys:String x:Key="InterruptsView_Restore">Ripristina</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">Layout suggerito</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">Layout suggerito</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">Un core per ruolo (grafica, USB, rete, audio), mai la CPU 0 e lontano dai core che Game Boost dà al gioco in esecuzione.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">Un core per ruolo (grafica, USB, rete, audio), mai la CPU 0 e lontano dai core che Game Boost dà al gioco in esecuzione. Se Windows classifica i core, quelli preferiti si usano per ultimi.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">Applica layout</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">RSS di rete</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling distribuisce la ricezione di rete su più core. ThreadPilot sposta il suo primo core fuori dalla CPU 0 e dai core del gioco.</sys:String>
@@ -1014,6 +1014,10 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">Il dispositivo è disattivato o non funziona.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">La scheda di rete non ha collegamento. Collegala prima.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">Il driver non espone MSI, quindi non si può cambiare.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">L'hardware non supporta MSI, quindi non si può attivare.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI è stato disattivato fuori da ThreadPilot, di solito dal pacchetto del driver, quindi ThreadPilot non lo forza.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">Hardware: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">Hardware: {0} · fino a {1} messaggi</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Già impostato</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Verrà impostato</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programmi {0:F1}% · driver {1:F1}% · {2:N0} interrupt/s</sys:String>

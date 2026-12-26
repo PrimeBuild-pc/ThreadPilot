@@ -422,6 +422,8 @@ namespace ThreadPilot.ViewModels
             InterruptGuardResult.DeviceNotWorking => this.Localize("Interrupts_GuardNotWorking", "The device is disabled or not working."),
             InterruptGuardResult.NetworkWithoutLink => this.Localize("Interrupts_GuardNoLink", "The network adapter has no link. Connect it first."),
             InterruptGuardResult.MsiNotExposedByDriver => this.Localize("Interrupts_GuardNoMsi", "The driver does not expose MSI, so it cannot be switched."),
+            InterruptGuardResult.MsiNotSupportedByHardware => this.Localize("Interrupts_GuardNoHardwareMsi", "The hardware does not support MSI, so it cannot be turned on."),
+            InterruptGuardResult.MsiOffByDriver => this.Localize("Interrupts_GuardMsiOffByDriver", "MSI was turned off outside ThreadPilot, usually by the driver package, so ThreadPilot does not force it on."),
             _ => result.ToString(),
         };
 
@@ -465,6 +467,7 @@ namespace ThreadPilot.ViewModels
                 ModeText = !device.MsiCapable
                     ? this.Localize("Interrupts_ModeNotExposed", "Not exposed")
                     : device.MsiEnabled ? "MSI" : this.Localize("Interrupts_ModeLine", "Line-based"),
+                HardwareText = this.DescribeHardware(device),
                 AffinityText = device.HasAffinity ? FormatCpus(device.AffinityMask) : driverDefault,
                 StatusKind = device.ProblemCode == 0 ? DeviceStatusKind.Ok : DeviceStatusKind.Error,
                 StatusText = device.IsDisabled ? this.Localize("Interrupts_StatusDisabled", "Disabled")
@@ -494,6 +497,32 @@ namespace ThreadPilot.ViewModels
             row.ToggleEnabledCommand = new AsyncRelayCommand(() => this.ToggleEnabledAsync(row));
             row.RestoreCommand = new AsyncRelayCommand(() => this.RestoreAsync(row.Device.InstanceId, row.Name, row.Device));
             return row;
+        }
+
+        private string DescribeHardware(InterruptDevice device)
+        {
+            var support = device.HardwareSupport ?? InterruptSupport.None;
+            var types = new List<string>();
+            if (support.HasFlag(InterruptSupport.LineBased))
+            {
+                types.Add(this.Localize("Interrupts_ModeLine", "Line-based"));
+            }
+
+            if (support.HasFlag(InterruptSupport.Msi))
+            {
+                types.Add("MSI");
+            }
+
+            if (support.HasFlag(InterruptSupport.MsiX))
+            {
+                types.Add("MSI-X");
+            }
+
+            var text = string.Join(", ", types);
+            return types.Count == 0 ? string.Empty
+                : device.HardwareMaxMessages is > 0 and var max && (support & (InterruptSupport.Msi | InterruptSupport.MsiX)) != 0
+                    ? this.Localize("Interrupts_HardwareMaxFormat", "Hardware: {0} · up to {1} messages", text, max)
+                    : this.Localize("Interrupts_HardwareFormat", "Hardware: {0}", text);
         }
 
         internal void SetLayoutPlan(IReadOnlyList<InterruptLayoutRow>? plan)
@@ -858,7 +887,7 @@ namespace ThreadPilot.ViewModels
                         device,
                         InterruptPolicy.RoleOf(device),
                         InterruptPolicy.CheckAffinity(device, probe, this.topology),
-                        InterruptPolicy.CheckMsi(device),
+                        InterruptPolicy.CheckMsi(device, enable: !device.MsiEnabled),
                         managed.Contains(device.InstanceId),
                         count));
                 }
@@ -1320,6 +1349,9 @@ namespace ThreadPilot.ViewModels
         public string RoleText { get; init; } = string.Empty;
 
         public string ModeText { get; init; } = string.Empty;
+
+        /// <summary>Gets the interrupt types the hardware reports; empty when Windows does not say.</summary>
+        public string HardwareText { get; init; } = string.Empty;
 
         public string AffinityText { get; init; } = string.Empty;
 

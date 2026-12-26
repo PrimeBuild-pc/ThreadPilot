@@ -26,6 +26,13 @@ namespace ThreadPilot.Services
 
         public static int NumaGroupMaskOffset => Marshal.OffsetOf<NumaNodeRelationship>(nameof(NumaNodeRelationship.GroupMask)).ToInt32();
 
+        public static int CpuSetEfficiencyClassOffset => Marshal.OffsetOf<WindowsCpuTopologyProvider.SystemCpuSetInformation>(nameof(WindowsCpuTopologyProvider.SystemCpuSetInformation.EfficiencyClass)).ToInt32();
+
+        public static int CpuSetSchedulingClassOffset => Marshal.OffsetOf<WindowsCpuTopologyProvider.SystemCpuSetInformation>(nameof(WindowsCpuTopologyProvider.SystemCpuSetInformation.SchedulingClassOrReserved)).ToInt32();
+
+        /// <summary>SchedulingClass is one byte in a union with a reserved DWORD: the other three bytes are not part of it.</summary>
+        public static byte SchedulingClass(uint schedulingClassOrReserved) => unchecked((byte)schedulingClassOrReserved);
+
         internal enum ProcessorCacheType
         {
             CacheUnified = 0,
