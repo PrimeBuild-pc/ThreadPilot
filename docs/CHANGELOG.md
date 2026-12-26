@@ -11,6 +11,7 @@ All notable changes to this project are documented in this file.
 - Interrupts page: an optional view under the core load shows, per CPU, the devices configured on it next to the measured interrupt load (read-only).
 - Intel hybrid CPUs: the built-in P-Cores mask selected the E-cores and the E-Cores mask was missing. Both are now correct, and a saved wrong P-Cores mask is repaired. Rules saved from that mask keep their old cores: save them again.
 - Core Ultra CPUs with LP E-cores: the Interrupts page suggests a layout again, and the game diagnostic report shows the cores without L3. Tested on a Core Ultra 7 258V ([details](validation/core-ultra-7-258v.md)).
+- Prevent Core Parking now also works, and shows its real state, while the Windows power mode is Best performance or Best power efficiency. Before, the switch could show On while Windows kept parking cores.
 
 ## v1.11.0 - Interrupts and latency page
 
