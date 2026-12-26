@@ -168,6 +168,19 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(5, dto.Policy);
         }
 
+        [Fact]
+        public void ReadDeviceTree_ReadsParentsAndClassesOfThisPc()
+        {
+            var nodes = InterruptDiagnosticsService.ReadDeviceTree();
+
+            Assert.NotNull(nodes);
+            Assert.Null(Assert.Single(nodes, node => node.InstanceId.Equals(@"HTREE\ROOT\0", StringComparison.OrdinalIgnoreCase)).ParentId);
+            var ids = nodes.Select(node => node.InstanceId).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            Assert.Contains(nodes, node => node.ParentId is { } parent && ids.Contains(parent) && node.ClassGuid is { } value && value != Guid.Empty);
+            Assert.Contains(nodes, node => node.ContainerId is { } value && value != Guid.Empty);
+            Assert.All(nodes, node => Assert.DoesNotContain('\0', node.Name));
+        }
+
         private static byte[] Buffer(int cpus) => new byte[cpus * EntrySize];
 
         private static void Write(byte[] buffer, int cpu, long idle, long kernel, long user, long dpc, long interrupt, uint count)

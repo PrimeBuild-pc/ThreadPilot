@@ -21,6 +21,17 @@ namespace ThreadPilot.Services
 
         private const double HotCoreMinimumPercent = 1.0;
 
+        private const string DeviceTreeRoot = @"HTREE\ROOT\0";
+
+        private const string AudioEndpointPrefix = @"SWD\MMDEVAPI\";
+
+        private static readonly Guid KeyboardClass = new("4d36e96b-e325-11ce-bfc1-08002be10318");
+
+        private static readonly Guid MouseClass = new("4d36e96f-e325-11ce-bfc1-08002be10318");
+
+        // Devices built into the PC share this container, so it does not identify one physical device.
+        private static readonly Guid BuiltInContainer = new("00000000-0000-0000-ffff-ffffffffffff");
+
         /// <summary>Whether a mask may be written for this device on this topology.</summary>
         public static InterruptGuardResult CheckAffinity(InterruptDevice device, ulong mask, CpuTopologySnapshot topology)
         {
@@ -108,11 +119,15 @@ namespace ThreadPilot.Services
             };
         }
 
-        /// <summary>Suggested one-core-per-role layout, never CPU 0, outside gameMask, non-V-Cache CCD on asymmetric parts.</summary>
+        /// <summary>
+        /// Suggested one-core-per-role layout, never CPU 0, outside gameMask, non-V-Cache CCD on asymmetric parts.
+        /// The controllers in usbAudio (see FindUsbAudioControllers) get the audio core instead of the USB core.
+        /// </summary>
         public static IReadOnlyList<InterruptLayoutRow> PlanLayout(
             CpuTopologySnapshot topology,
             IReadOnlyList<InterruptDevice> devices,
-            ulong gameMask)
+            ulong gameMask,
+            IReadOnlyDictionary<string, string>? usbAudio = null)
         {
             ArgumentNullException.ThrowIfNull(topology);
             ArgumentNullException.ThrowIfNull(devices);
@@ -132,11 +147,17 @@ namespace ThreadPilot.Services
                     continue;
                 }
 
+                string? audioNames = null;
+                if (role == InterruptRole.Usb && usbAudio?.TryGetValue(device.InstanceId, out audioNames) == true)
+                {
+                    role = InterruptRole.Audio;
+                }
+
                 var cpu = cpuByRole[role];
                 var mask = 1UL << cpu;
                 var skip = !device.Working ? InterruptLayoutSkip.Disabled
                     : role == InterruptRole.Network && device.NetConnected == false ? InterruptLayoutSkip.NetworkDisconnected
-                    : role == InterruptRole.Audio ? AudioSkip(device, devices)
+                    : role == InterruptRole.Audio && audioNames == null ? AudioSkip(device, devices)
                     : null;
                 rows.Add(new InterruptLayoutRow(
                     device,
@@ -144,10 +165,89 @@ namespace ThreadPilot.Services
                     cpu,
                     mask,
                     skip == null && device.HasAffinity && device.AffinityMask == mask,
-                    skip));
+                    skip,
+                    audioNames));
             }
 
             return rows;
+        }
+
+        /// <summary>
+        /// PCI controllers with a default audio endpoint on a USB device below them and no mouse or keyboard, with the
+        /// endpoint names. An endpoint and its USB device share the container ID. A keyboard in that container is the media
+        /// keys of the headset, not input; a mouse is, because keyboards with a sound card declare one.
+        /// Anything unreadable that could be an input device rules its controller out, or all of them when its place is unknown.
+        /// </summary>
+        public static IReadOnlyDictionary<string, string> FindUsbAudioControllers(
+            IReadOnlyList<DeviceNode>? nodes,
+            IReadOnlyList<string>? defaultAudioIds)
+        {
+            var none = new Dictionary<string, string>();
+            if (nodes == null || defaultAudioIds == null)
+            {
+                return none;
+            }
+
+            var byId = new Dictionary<string, DeviceNode>(StringComparer.OrdinalIgnoreCase);
+            foreach (var node in nodes)
+            {
+                byId.TryAdd(node.InstanceId, node);
+            }
+
+            var endpoints = defaultAudioIds
+                .Select(id => byId.GetValueOrDefault(AudioEndpointPrefix + id))
+                .OfType<DeviceNode>()
+                .Where(endpoint => endpoint.ContainerId is { } container && container != Guid.Empty && container != BuiltInContainer)
+                .ToList();
+            if (endpoints.Count == 0)
+            {
+                return none;
+            }
+
+            var withInput = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var audio = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+            foreach (var node in nodes)
+            {
+                var ofNode = endpoints.Where(endpoint => endpoint.ContainerId == node.ContainerId).ToList();
+                var couldBeInput = node.ClassGuid is not { } value
+                    || value == MouseClass
+                    || (value == KeyboardClass && ofNode.Count == 0);
+                var isUsbAudio = ofNode.Count > 0 && node.InstanceId.StartsWith(@"USB\", StringComparison.OrdinalIgnoreCase);
+                if (!couldBeInput && !isUsbAudio)
+                {
+                    continue;
+                }
+
+                var (complete, controller) = FindPciAncestor(node, byId);
+                if (couldBeInput && !complete)
+                {
+                    return none;
+                }
+
+                if (controller == null)
+                {
+                    continue;
+                }
+
+                if (couldBeInput)
+                {
+                    withInput.Add(controller);
+                }
+
+                if (isUsbAudio)
+                {
+                    if (!audio.TryGetValue(controller, out var names))
+                    {
+                        audio[controller] = names = [];
+                    }
+
+                    names.AddRange(ofNode.Select(endpoint => endpoint.Name).Except(names));
+                }
+            }
+
+            return audio
+                .Where(entry => !withInput.Contains(entry.Key))
+                .ToDictionary(entry => entry.Key, entry => string.Join(", ", entry.Value), StringComparer.OrdinalIgnoreCase);
         }
 
         /// <summary>Devices with a fixed interrupt affinity that overlaps the game's cores.</summary>
@@ -216,6 +316,34 @@ namespace ThreadPilot.Services
         internal static bool IsStorage(InterruptDevice device) =>
             device.DeviceClass.Equals("SCSIAdapter", StringComparison.OrdinalIgnoreCase)
             || device.DeviceClass.Equals("HDC", StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>The nearest PCI device at or above a node, or null outside PCI. Complete is false when a parent is missing.</summary>
+        private static (bool Complete, string? InstanceId) FindPciAncestor(DeviceNode node, Dictionary<string, DeviceNode> byId)
+        {
+            // The tree is read node by node: the limit covers a snapshot that changed meanwhile and loops.
+            var current = node;
+            for (var depth = 0; depth < byId.Count; depth++)
+            {
+                if (current.InstanceId.StartsWith(@"PCI\", StringComparison.OrdinalIgnoreCase))
+                {
+                    return (true, current.InstanceId);
+                }
+
+                if (current.InstanceId.Equals(DeviceTreeRoot, StringComparison.OrdinalIgnoreCase))
+                {
+                    return (true, null);
+                }
+
+                if (current.ParentId is not { } parentId || !byId.TryGetValue(parentId, out var parent))
+                {
+                    break;
+                }
+
+                current = parent;
+            }
+
+            return (false, null);
+        }
 
         /// <summary>CPU per role, or null when fewer than three cores can take interrupts.</summary>
         private static Dictionary<InterruptRole, int>? PlanCores(CpuTopologySnapshot topology, ulong gameMask)
