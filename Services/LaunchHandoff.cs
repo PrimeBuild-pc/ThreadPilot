@@ -38,7 +38,7 @@ namespace ThreadPilot.Services
 
     /// <summary>
     /// What a non-elevated ThreadPilot.exe does before it exits: hand over to the running copy, else start an elevated one
-    /// through the launch task, else with a UAC prompt. Exit code 0 of schtasks only means the request was accepted, so a
+    /// through the launch task, else with a UAC prompt. Task Scheduler only says that it accepted the request, so a
     /// task start counts only once the new instance is really there.
     /// </summary>
     internal sealed class LaunchHandoff

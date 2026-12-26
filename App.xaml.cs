@@ -267,8 +267,8 @@ namespace ThreadPilot
             if (isRunningAsAdministrator)
             {
                 // Off the UI thread. Both scheduled tasks (logon and UAC-free launch) exist only while the user
-                // has autostart on: EnsureAutostartAsync re-points them at this copy (after an update or a portable
-                // copy installing itself in Program Files); otherwise the launch task is removed.
+                // has autostart on: EnsureAutostartAsync registers them again when they are missing, altered or of an
+                // earlier version; otherwise they are removed. The Store build's sign-in task follows the setting only.
                 var autostartService = this.ServiceProvider.GetRequiredService<IAutostartService>();
                 var wantsAutostart = loadedSettings?.AutostartWithWindows == true;
                 var autostartMinimized = loadedSettings?.StartMinimized ?? true;
@@ -282,6 +282,10 @@ namespace ThreadPilot
                         else
                         {
                             await elevatedTaskService.RemoveLaunchTaskAsync();
+                            if (loadedSettings != null && !StoreDistribution.IsStoreBuild)
+                            {
+                                await elevatedTaskService.RemoveAutostartTaskAsync();
+                            }
                         }
 
                         new UpdateTempDirectoryProvider().CleanupStale(TimeSpan.FromDays(1));

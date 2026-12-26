@@ -13,7 +13,7 @@ ThreadPilot always runs with administrator privileges. When Windows asks depends
 
 | Version | UAC prompt |
 |---|---|
-| Installed, **Start with Windows** on | None: a scheduled task (`ThreadPilot_Launch`) opens it |
+| Installed, **Start with Windows** on | None: a scheduled task (`ThreadPilot_Launch_<your SID>`) opens it |
 | Installed, **Start with Windows** off | At every start. The task exists only while that setting is on |
 | Portable, Microsoft Store | At every start |
 
@@ -21,6 +21,7 @@ What to do:
 - If you decline the prompt, ThreadPilot closes. Open it again and approve.
 - The installed version still asks with Start with Windows on: open it once and approve, which registers the task again, then try the shortcut. If it asks after a wait of 5 to 15 seconds, Windows accepted the task but did not start the app, for example because a policy or Administrator Protection blocks it.
 - It asks every time, at once: check that **Run this program as an administrator** is off in Properties > Compatibility of `ThreadPilot.exe` and its shortcut.
+- Before going back to version 1.11.0 or earlier, turn Start with Windows off: older versions cannot use the current tasks.
 
 ## WMI Errors or Delayed Process Detection
 If WMI is unavailable or slow, process event monitoring can degrade.

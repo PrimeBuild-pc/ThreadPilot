@@ -34,8 +34,9 @@ Please prioritize reports involving:
 ## UAC Elevation Strategy
 
 - UAC prompt is startup-scoped.
-- Installed build with Start with Windows on: the scheduled task `ThreadPilot_Launch` opens the app elevated without a prompt. It is registered only for an exe inside Program Files, takes no arguments, and is removed when Start with Windows is turned off.
-- Trade-off: any program of the same user can run that task, and the app then starts elevated with an environment that user controls. Do not count on the task to keep a malicious program of the same user from gaining administrator rights; turn Start with Windows off to remove it. See [the design note](design/uac-free-launch.md).
+- Installed build with Start with Windows on: two scheduled tasks per user, `ThreadPilot_Launch_<SID>` and `ThreadPilot_Startup_<SID>`, open the app elevated without a prompt. They run a short broker in `ThreadPilot.exe` as SYSTEM, which starts the app with the user's own elevated token and an environment the user cannot change, then ends. Only administrators can change the tasks. They are registered only for an exe inside Program Files, take no arguments from the caller, and are removed when Start with Windows is turned off.
+- Any program of the same user can run the launch task, but it only opens ThreadPilot. See [the design note](design/uac-free-launch.md).
+- **Versions up to 1.11.0 (installed build) with Start with Windows on** have a weakness: their tasks start the app with the user's own environment, so a malicious program already running as that user could gain administrator rights without a prompt. Update, which replaces the tasks, or turn Start with Windows off, which removes them.
 - Portable builds never get a task and always show the UAC prompt.
 - Elevated operations are validated before execution through security checks.
 - Security audit entries are emitted for allowed and denied elevated actions.

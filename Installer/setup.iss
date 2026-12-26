@@ -76,6 +76,9 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 ; Normal/package-manager installs stay unattended. In-app updates opt in through
 ; /THREADPILOTUPDATE=1 and relaunch ThreadPilot after the replacement completes.
 [Run]
+; Always, and before the app opens: the scheduled tasks of versions up to 1.11.0 are replaced without waiting for the
+; user to open ThreadPilot. It does nothing when there are none.
+Filename: "{app}\{#MyAppExeName}"; Parameters: "--migrate-tasks"; Flags: runhidden waituntilterminated
 Filename: "{app}\{#MyAppExeName}"; Flags: nowait; Check: IsThreadPilotUpdate
 ; First install by hand: open the window at the end (checked box on the last page). Silent installs are left alone.
 ; runascurrentuser: with the rights the user just gave Setup, so no second UAC prompt.

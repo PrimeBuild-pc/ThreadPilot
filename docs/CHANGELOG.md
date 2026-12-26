@@ -9,6 +9,7 @@ All notable changes to this project are documented in this file.
 - The Windows display language now selects the matching interface language, including Traditional or Simplified Chinese.
 - Messages that were only in English are now translated in every language.
 - Installed version: with Start with Windows on, opening ThreadPilot no longer shows a UAC prompt. If the launch task does not work, the normal prompt appears. The portable and Store versions still ask at every start.
+- Security: with Start with Windows on, the scheduled tasks of versions up to 1.11.0 let a program of the same user gain administrator rights. The tasks now start ThreadPilot with a clean environment, only administrators can change them, and each user has their own. Setup replaces the old ones; turn Start with Windows off before going back to an older version.
 - Opening ThreadPilot while it is running brings its window to the front, also from the tray, instead of showing a message.
 - Setup opens ThreadPilot at the end without a second UAC prompt.
 - Interrupts page: an optional view under the core load shows, per CPU, the devices configured on it next to the measured interrupt load (read-only).
