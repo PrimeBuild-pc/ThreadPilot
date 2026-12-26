@@ -9,6 +9,8 @@ All notable changes to this project are documented in this file.
 - The Windows display language now selects the matching interface language, including Traditional or Simplified Chinese.
 - Messages that were only in English are now translated in every language.
 - Interrupts page: an optional view under the core load shows, per CPU, the devices configured on it next to the measured interrupt load (read-only).
+- Intel hybrid CPUs: the built-in P-Cores mask selected the E-cores and the E-Cores mask was missing. Both are now correct, and a saved wrong P-Cores mask is repaired. Rules saved from that mask keep their old cores: save them again.
+- Core Ultra CPUs with LP E-cores: the Interrupts page suggests a layout again, and the game diagnostic report shows the cores without L3. Tested on a Core Ultra 7 258V ([details](validation/core-ultra-7-258v.md)).
 
 ## v1.11.0 - Interrupts and latency page
 
