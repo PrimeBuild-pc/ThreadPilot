@@ -1010,6 +1010,7 @@
     <sys:String x:Key="Interrupts_HardwareMaxFormat">硬體：{0} · 最多 {1} 則訊息</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">已設定</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">將設定</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}。使用音訊核心，因為它連接了 {1}，且沒有滑鼠或鍵盤</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">程式 {0:F1}% · 驅動程式 {1:F1}% · {2:N0} 次中斷/秒</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">線路型</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">未公開</sys:String>

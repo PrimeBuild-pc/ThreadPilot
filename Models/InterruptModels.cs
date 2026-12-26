@@ -86,14 +86,24 @@ namespace ThreadPilot.Models
         AudioUnused,
     }
 
-    /// <summary>One device of a suggested layout and whether its affinity already matches.</summary>
+    /// <summary>
+    /// A present device of the Windows device tree. ContainerId is shared by every function of one physical device.
+    /// Null values could not be read, or Windows has none.
+    /// </summary>
+    public sealed record DeviceNode(string InstanceId, string? ParentId, System.Guid? ClassGuid, System.Guid? ContainerId, string Name);
+
+    /// <summary>
+    /// One device of a suggested layout and whether its affinity already matches. UsbAudio names the default audio devices
+    /// that put a USB controller on the audio core.
+    /// </summary>
     public sealed record InterruptLayoutRow(
         InterruptDevice Device,
         InterruptRole Role,
         int Cpu,
         ulong Mask,
         bool AlreadySet,
-        InterruptLayoutSkip? Skip = null);
+        InterruptLayoutSkip? Skip = null,
+        string? UsbAudio = null);
 
     /// <summary>Why a write is refused; Allowed when it may proceed.</summary>
     public enum InterruptGuardResult

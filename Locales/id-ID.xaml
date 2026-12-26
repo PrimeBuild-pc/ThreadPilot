@@ -1010,6 +1010,7 @@
     <sys:String x:Key="Interrupts_HardwareMaxFormat">Perangkat keras: {0} · hingga {1} pesan</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Sudah ditetapkan</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Akan ditetapkan</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. Di inti audio karena membawa {1} tanpa mouse atau keyboard</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Program {0:F1}% · driver {1:F1}% · {2:N0} interupsi/dtk</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Berbasis jalur (line)</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Tidak tersedia</sys:String>

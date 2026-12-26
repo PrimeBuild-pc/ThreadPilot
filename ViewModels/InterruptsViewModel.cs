@@ -316,7 +316,7 @@ namespace ThreadPilot.ViewModels
 
             try
             {
-                this.SetLayoutPlan(InterruptPolicy.PlanLayout(this.topology, this.devices, this.gameMask));
+                this.SetLayoutPlan(InterruptPolicy.PlanLayout(this.topology, this.devices, this.gameMask, await this.ReadUsbAudioAsync()));
             }
             catch (Exception ex)
             {
@@ -361,7 +361,7 @@ namespace ThreadPilot.ViewModels
             }
 
             var reset = this.tweaks.GetResetByDriverInstanceIds().ToHashSet(StringComparer.OrdinalIgnoreCase);
-            var changes = InterruptPolicy.PlanLayout(this.topology, this.devices, this.gameMask)
+            var changes = InterruptPolicy.PlanLayout(this.topology, this.devices, this.gameMask, await this.ReadUsbAudioAsync())
                 .Where(row => row.Skip == null && !row.AlreadySet && reset.Contains(row.Device.InstanceId))
                 .Select(row => new InterruptChange(row.Device, row.Mask, null))
                 .ToList();
@@ -575,6 +575,20 @@ namespace ThreadPilot.ViewModels
             return decision.GameSelection?.GlobalLogicalProcessorIndexes
                 .Where(index => index is >= 0 and < 64)
                 .Aggregate(0UL, (mask, index) => mask | (1UL << index)) ?? 0;
+        }
+
+        /// <summary>Read for every plan, because the default audio device can change while the page is open; null when unreadable.</summary>
+        private async Task<IReadOnlyDictionary<string, string>?> ReadUsbAudioAsync()
+        {
+            try
+            {
+                return await this.diagnostics.GetUsbAudioControllersAsync();
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogWarning(ex, "USB audio controllers could not be read; they stay on the USB core");
+                return null;
+            }
         }
 
         private async Task RefreshDevicesAsync()
@@ -977,6 +991,15 @@ namespace ThreadPilot.ViewModels
                     _ when row.AlreadySet => this.Localize("Interrupts_LayoutAlreadySet", "Already set"),
                     _ => this.Localize("Interrupts_LayoutWillSet", "Will be set"),
                 };
+                if (row.Skip == null && row.UsbAudio != null)
+                {
+                    status = this.Localize(
+                        "Interrupts_LayoutUsbAudioFormat",
+                        "{0}. On the audio core because it carries {1} and no mouse or keyboard",
+                        status,
+                        row.UsbAudio);
+                }
+
                 this.LayoutRows.Add(new InterruptLayoutPreviewRow(
                     this.DisplayName(row.Device),
                     row.Device.HasAffinity ? FormatCpus(row.Device.AffinityMask) : driverDefault,

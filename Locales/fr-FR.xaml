@@ -1020,6 +1020,7 @@
     <sys:String x:Key="Interrupts_HardwareMaxFormat">Matériel : {0} · jusqu'à {1} messages</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Déjà défini</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Sera défini</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. Sur le cœur audio, car il porte {1} et ni souris ni clavier</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programmes {0:F1} % · pilotes {1:F1} % · {2:N0} interruptions/s</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Par ligne (line-based)</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Non exposé</sys:String>

@@ -1010,6 +1010,7 @@
     <sys:String x:Key="Interrupts_HardwareMaxFormat">Donanım: {0} · en fazla {1} ileti</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Zaten ayarlı</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Ayarlanacak</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. Ses çekirdeğinde, çünkü {1} buna bağlı; fare veya klavye bağlı değil</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programlar %{0:F1} · sürücüler %{1:F1} · {2:N0} kesme/sn</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Hat tabanlı</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Sunulmuyor</sys:String>

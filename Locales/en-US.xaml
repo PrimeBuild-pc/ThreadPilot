@@ -1020,6 +1020,7 @@
     <sys:String x:Key="Interrupts_HardwareMaxFormat">Hardware: {0} · up to {1} messages</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Already set</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Will be set</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. On the audio core because it carries {1} and no mouse or keyboard</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programs {0:F1}% · drivers {1:F1}% · {2:N0} interrupts/s</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Line-based</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Not exposed</sys:String>
