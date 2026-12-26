@@ -30,6 +30,11 @@ namespace ThreadPilot.Services
         private const int TokenSessionId = 12;
         private const int ElevationTypeLimited = 3;
 
+        // Windows known folder IDs: FOLDERID_Profile, FOLDERID_RoamingAppData, FOLDERID_LocalAppData.
+        private static readonly Guid ProfileFolder = new("5E6C858F-0E22-4760-9AFE-EA3317B67173");
+        private static readonly Guid RoamingFolder = new("3EB685DB-65F9-4CF6-A03A-E3EF65729F3D");
+        private static readonly Guid LocalFolder = new("F1B32785-6FBA-4FCF-9D55-7B8E7F157091");
+
         // Settings of the .NET runtimes and their host: some of them name a DLL to load. ThreadPilot needs none.
         private static readonly string[] RuntimePrefixes = ["DOTNET_", "CORECLR_", "COR_", "COMPLUS_", "COREHOST_"];
 
@@ -150,12 +155,12 @@ namespace ThreadPilot.Services
             const uint normalPriority = 0x20;
 
             using var identity = new WindowsIdentity(token);
-            var profile = KnownFolder(token, "5E6C858F-0E22-4760-9AFE-EA3317B67173");
+            var profile = KnownFolder(token, ProfileFolder);
             var (domain, user) = AccountName(identity, profile);
             var environment = Marshal.StringToHGlobalUni(EnvironmentBlock(BuildEnvironment(
                 machine, domain, user, profile,
-                KnownFolder(token, "3EB685DB-65F9-4CF6-A03A-E3EF65729F3D"),
-                KnownFolder(token, "F1B32785-6FBA-4FCF-9D55-7B8E7F157091"))));
+                KnownFolder(token, RoamingFolder),
+                KnownFolder(token, LocalFolder))));
             try
             {
                 var startup = new StartupInfo { Size = Marshal.SizeOf<StartupInfo>(), Desktop = @"winsta0\default" };
@@ -298,9 +303,9 @@ namespace ThreadPilot.Services
             return (Environment.MachineName, Path.GetFileName(profile));
         }
 
-        private static string KnownFolder(IntPtr token, string id)
+        private static string KnownFolder(IntPtr token, Guid id)
         {
-            var result = SHGetKnownFolderPath(new Guid(id), 0, token, out var path);
+            var result = SHGetKnownFolderPath(id, 0, token, out var path);
             try
             {
                 return result == 0 && Marshal.PtrToStringUni(path) is { Length: > 0 } folder ? folder : throw new Win32Exception(result);
