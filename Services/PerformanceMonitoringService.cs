@@ -169,14 +169,23 @@ namespace ThreadPilot.Services
         internal static List<CpuCoreUsage> BuildCpuCoreUsages(
             IEnumerable<(int LogicalProcessorIndex, double Usage)> samples,
             CpuTopologyModel? topology) =>
-            samples.Select(sample => new CpuCoreUsage
+            samples.Select(sample =>
             {
-                CoreId = sample.LogicalProcessorIndex,
-                CoreName = $"Core {sample.LogicalProcessorIndex}",
-                Usage = sample.Usage,
-                CoreType = DetermineCoreType(sample.LogicalProcessorIndex, topology),
-                IsHyperThreaded = IsHyperThreadedCore(sample.LogicalProcessorIndex, topology),
-                PhysicalCoreId = GetPhysicalCoreId(sample.LogicalProcessorIndex, topology),
+                var core = topology?.LogicalCores.FirstOrDefault(item => item.LogicalCoreId == sample.LogicalProcessorIndex);
+                return new CpuCoreUsage
+                {
+                    CoreId = sample.LogicalProcessorIndex,
+                    CoreName = $"Core {sample.LogicalProcessorIndex}",
+                    Usage = sample.Usage,
+                    CoreType = core?.CoreType switch
+                    {
+                        CpuCoreType.PerformanceCore => "P-Core",
+                        CpuCoreType.EfficiencyCore => "E-Core",
+                        _ => "Standard",
+                    },
+                    IsHyperThreaded = core?.IsHyperThreaded == true,
+                    PhysicalCoreId = core?.PhysicalCoreId ?? sample.LogicalProcessorIndex,
+                };
             }).ToList();
 
         public Task<MemoryUsageInfo> GetMemoryUsageAsync() => Task.Run(this.CollectMemoryUsage);
@@ -773,45 +782,6 @@ namespace ThreadPilot.Services
             }
 
             return pauseDurations[pauseDurations.Length - 1].TotalMilliseconds;
-        }
-
-        private static string DetermineCoreType(int coreId, CpuTopologyModel? topology)
-        {
-            if (topology?.HasIntelHybrid == true)
-            {
-                // Intel hybrid architecture
-                if (coreId < topology.PerformanceCores.Count())
-                {
-                    return "P-Core";
-                }
-                else
-                {
-                    return "E-Core";
-                }
-            }
-
-            return "Standard";
-        }
-
-        private static bool IsHyperThreadedCore(int coreId, CpuTopologyModel? topology)
-        {
-            if (topology?.HasHyperThreading != true)
-            {
-                return false;
-            }
-
-            // Simplified logic - in reality this would be more complex
-            return coreId >= topology.TotalPhysicalCores;
-        }
-
-        private static int GetPhysicalCoreId(int coreId, CpuTopologyModel? topology)
-        {
-            if (topology?.HasHyperThreading == true)
-            {
-                return coreId / 2; // Simplified - assumes 2 threads per core
-            }
-
-            return coreId;
         }
 
         public void Dispose()

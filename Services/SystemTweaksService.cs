@@ -376,7 +376,7 @@ namespace ThreadPilot.Services
         {
             try
             {
-                if (!TryReadAcPowerSetting(CoreParkingSettingGuid, out var acValue, out var error))
+                if (!TryReadCoreParking(out var acValue, out var error))
                 {
                     return Task.FromResult(new TweakStatus { IsAvailable = false, ErrorMessage = error });
                 }
@@ -405,11 +405,7 @@ namespace ThreadPilot.Services
                     return false;
                 }
 
-                var original = TryGetActivePowerScheme(out var scheme, out _)
-                    ? WindowsTweakHistory.ReadPowerSettingOriginal(scheme, ProcessorSettingsSubgroupGuid, CoreParkingSettingGuid)
-                    : null;
-                var acValue = GetCoreParkingAcValue(enabled, original);
-                if (!TryWriteAcPowerSetting(CoreParkingSettingGuid, acValue, out var error))
+                if (!TryWriteCoreParking(enabled, out var error))
                 {
                     this.logger.LogError("Failed setting Core Parking AC value: {Error}", error);
                     return false;
@@ -727,6 +723,49 @@ namespace ThreadPilot.Services
         internal static uint GetCoreParkingAcValue(bool enabled, uint? recordedOriginal) =>
             enabled ? 100u : recordedOriginal is < 100u ? recordedOriginal.Value : 10u;
 
+        // The Windows power mode ("Best performance", "Best power efficiency") has its own core parking value, which
+        // replaces the plan's while that mode is on. "Balanced" is the empty GUID and leaves the plan in charge.
+        internal static IReadOnlyList<Guid> GetCoreParkingSchemes(Guid activePlan, Guid powerMode) =>
+            powerMode == Guid.Empty ? [activePlan] : [activePlan, powerMode];
+
+        private static bool TryReadCoreParking(out uint value, out string? error)
+        {
+            value = 0;
+            return TryGetActivePowerScheme(out var plan, out error)
+                && TryReadAcPowerSetting(GetCoreParkingSchemes(plan, GetActivePowerMode())[^1], ProcessorSettingsSubgroupGuid, CoreParkingSettingGuid, out value, out error);
+        }
+
+        private static bool TryWriteCoreParking(bool enabled, out string? error)
+        {
+            if (!TryGetActivePowerScheme(out var plan, out error))
+            {
+                return false;
+            }
+
+            foreach (var scheme in GetCoreParkingSchemes(plan, GetActivePowerMode()))
+            {
+                var original = WindowsTweakHistory.ReadPowerSettingOriginal(scheme, ProcessorSettingsSubgroupGuid, CoreParkingSettingGuid);
+                if (!TryWriteTrackedAcPowerSetting(scheme, plan, ProcessorSettingsSubgroupGuid, CoreParkingSettingGuid, GetCoreParkingAcValue(enabled, original), out error))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private static Guid GetActivePowerMode()
+        {
+            try
+            {
+                return NativeMethods.PowerGetEffectiveOverlayScheme(out var mode) == 0 ? mode : Guid.Empty;
+            }
+            catch (EntryPointNotFoundException)
+            {
+                return Guid.Empty;
+            }
+        }
+
         internal static string GetHighSchedulingCategoryRegistryValue(bool enabled) =>
             enabled ? HighSchedulingCategoryEnabledValue : HighSchedulingCategoryDisabledValue;
 
@@ -1038,11 +1077,13 @@ namespace ThreadPilot.Services
             uint value,
             out string? error)
         {
-            if (!TryGetActivePowerScheme(out var schemeGuid, out error))
-            {
-                return false;
-            }
+            return TryGetActivePowerScheme(out var schemeGuid, out error)
+                && TryWriteTrackedAcPowerSetting(schemeGuid, schemeGuid, subgroupGuid, settingGuid, value, out error);
+        }
 
+        // Windows applies a value written to a plan or power mode when the active plan is set again.
+        private static bool TryWriteTrackedAcPowerSetting(Guid schemeGuid, Guid activePlan, Guid subgroupGuid, Guid settingGuid, uint value, out string? error)
+        {
             if (!TryReadAcPowerSetting(schemeGuid, subgroupGuid, settingGuid, out var current, out error))
             {
                 return false;
@@ -1054,7 +1095,7 @@ namespace ThreadPilot.Services
             }
 
             WindowsTweakHistory.RecordPowerSetting(schemeGuid, subgroupGuid, settingGuid, current, value);
-            if (!TryWriteAcPowerSetting(schemeGuid, subgroupGuid, settingGuid, value, activate: true, out error)
+            if (!TryWriteAcPowerSetting(schemeGuid, subgroupGuid, settingGuid, value, activePlan, out error)
                 || !TryReadAcPowerSetting(schemeGuid, subgroupGuid, settingGuid, out current, out error) || current != value)
             {
                 return false;
@@ -1064,7 +1105,7 @@ namespace ThreadPilot.Services
             return true;
         }
 
-        private static bool TryWriteAcPowerSetting(Guid schemeGuid, Guid subgroupGuid, Guid settingGuid, uint value, bool activate, out string? error)
+        private static bool TryWriteAcPowerSetting(Guid schemeGuid, Guid subgroupGuid, Guid settingGuid, uint value, Guid? planToActivate, out string? error)
         {
             var writeResult = NativeMethods.PowerWriteAcValueIndex(
                 IntPtr.Zero,
@@ -1078,7 +1119,8 @@ namespace ThreadPilot.Services
                 return false;
             }
 
-            var activateResult = activate ? NativeMethods.PowerSetActiveScheme(IntPtr.Zero, ref schemeGuid) : 0;
+            var plan = planToActivate.GetValueOrDefault();
+            var activateResult = planToActivate.HasValue ? NativeMethods.PowerSetActiveScheme(IntPtr.Zero, ref plan) : 0;
             if (activateResult != 0)
             {
                 error = new Win32Exception((int)activateResult).Message;
@@ -1107,7 +1149,7 @@ namespace ThreadPilot.Services
             }
 
             if (!TryGetActivePowerScheme(out var active, out error)
-                || !TryWriteAcPowerSetting(scheme, subgroup, setting, original, activate: active == scheme, out error)
+                || !TryWriteAcPowerSetting(scheme, subgroup, setting, original, active == scheme || GetActivePowerMode() == scheme ? active : null, out error)
                 || !TryReadAcPowerSetting(scheme, subgroup, setting, out current, out error) || current != original)
             {
                 throw new InvalidOperationException(error ?? "The previous power setting could not be verified.");
@@ -1394,6 +1436,9 @@ namespace ThreadPilot.Services
 
             [DllImport("PowrProf.dll", EntryPoint = "PowerGetActiveScheme")]
             internal static extern uint PowerGetActiveScheme(IntPtr userRootPowerKey, out IntPtr activePolicyGuid);
+
+            [DllImport("PowrProf.dll")]
+            internal static extern uint PowerGetEffectiveOverlayScheme(out Guid overlayGuid);
 
             [DllImport("PowrProf.dll", EntryPoint = "PowerReadACValueIndex")]
             internal static extern uint PowerReadAcValueIndex(

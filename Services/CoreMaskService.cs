@@ -596,61 +596,32 @@ namespace ThreadPilot.Services
                 changed |= this.AddOrReconcileBuiltInMask(noCoreZeroMask, canReconcileLengths);
             }
 
-            // 2. Intel Hybrid Architecture: P-Cores, E-Cores, LPE-Cores (Arrow Lake+)
+            // 2. Intel hybrid: P-Cores and E-Cores (every class below the top one, so LP E-cores are E-Cores)
             if (topology != null && topology.HasIntelHybrid)
             {
-                // Detect efficiency class distribution for LPE support
-                var efficiencyClasses = topology.LogicalCores
-                    .Select(c => this.GetEfficiencyClass(c))
-                    .Distinct()
-                    .OrderByDescending(x => x)
-                    .ToList();
+                var performanceCores = topology.PerformanceCores.Select(core => core.LogicalCoreId).ToHashSet();
+                var efficiencyCores = topology.EfficiencyCores.Select(core => core.LogicalCoreId).ToHashSet();
+                var pCoresBoolMask = Enumerable.Range(0, coreCount).Select(performanceCores.Contains).ToList();
+                var eCoresBoolMask = Enumerable.Range(0, coreCount).Select(efficiencyCores.Contains).ToList();
 
-                bool hasLpeCores = efficiencyClasses.Count >= 3; // P, E, LPE
-                int pClass = hasLpeCores ? 2 : 1;
-                int eClass = hasLpeCores ? 1 : 0;
-                int lpeClass = 0;
-
-                // P-Cores mask
-                var pCoresBoolMask = new List<bool>();
-                for (int i = 0; i < coreCount; i++)
-                {
-                    var core = topology.LogicalCores.FirstOrDefault(c => c.LogicalCoreId == i);
-                    pCoresBoolMask.Add(this.GetEfficiencyClass(core) == pClass);
-                }
-                if (pCoresBoolMask.Any(b => b))
+                if (performanceCores.Count > 0)
                 {
                     defaultMasks.Add(("P-Cores", pCoresBoolMask, "Intel Performance cores (highest performance)"));
+
+                    // Up to v1.11.0 this mask was generated with the E-cores in it: repair only that exact content, never a user edit.
+                    var swapped = this.AvailableMasks.FirstOrDefault(mask => mask.Name.Equals("P-Cores", StringComparison.OrdinalIgnoreCase));
+                    if (topologyConfident && swapped != null && efficiencyCores.Count > 0 && swapped.BoolMask.SequenceEqual(eCoresBoolMask))
+                    {
+                        ReplaceBoolMask(swapped, pCoresBoolMask);
+                        changed = true;
+                        this.logger.LogInformation("Repaired built-in core mask 'P-Cores', which selected the E-cores");
+                    }
                 }
 
-                // E-Cores mask
-                var eCoresBoolMask = new List<bool>();
-                for (int i = 0; i < coreCount; i++)
-                {
-                    var core = topology.LogicalCores.FirstOrDefault(c => c.LogicalCoreId == i);
-                    eCoresBoolMask.Add(this.GetEfficiencyClass(core) == eClass);
-                }
-                if (eCoresBoolMask.Any(b => b))
+                if (efficiencyCores.Count > 0)
                 {
                     defaultMasks.Add(("E-Cores", eCoresBoolMask, "Intel Efficiency cores (power efficient)"));
                 }
-
-                // LPE-Cores mask (Arrow Lake and beyond)
-                if (hasLpeCores)
-                {
-                    var lpeCoresBoolMask = new List<bool>();
-                    for (int i = 0; i < coreCount; i++)
-                    {
-                        var core = topology.LogicalCores.FirstOrDefault(c => c.LogicalCoreId == i);
-                        lpeCoresBoolMask.Add(this.GetEfficiencyClass(core) == lpeClass);
-                    }
-                    if (lpeCoresBoolMask.Any(b => b))
-                    {
-                        defaultMasks.Add(("LPE-Cores", lpeCoresBoolMask, "Intel Low-Power Efficiency cores (ultra power efficient)"));
-                    }
-                }
-
-                this.logger.LogInformation("Created Intel Hybrid masks (P/E{0})", hasLpeCores ? "/LPE" : string.Empty);
             }
 
             // 3. AMD CCD Masks with Cache/Freq differentiation (like CPU Set Setter)
@@ -666,9 +637,9 @@ namespace ThreadPilot.Services
                 // Original mask
                 resultMasks.Add(this.CreateCoreMaskFromBoolList(name, boolMask, description));
 
-                // Skip "no HT" variants for E-Cores and LPE-Cores since they don't have HyperThreading
+                // Skip "no HT" variants for E-Cores since they don't have HyperThreading
                 // Only P-Cores on Intel hybrid architectures have HT
-                if (name == "E-Cores" || name == "LPE-Cores")
+                if (name == "E-Cores")
                 {
                     continue;
                 }
@@ -974,21 +945,6 @@ namespace ThreadPilot.Services
             }
 
             return result;
-        }
-
-        private int GetEfficiencyClass(CpuCoreModel? core)
-        {
-            if (core == null)
-            {
-                return 0;
-            }
-
-            return core.CoreType switch
-            {
-                CpuCoreType.PerformanceCore => 2, // Highest efficiency class
-                CpuCoreType.EfficiencyCore => 1,  // Middle efficiency class  
-                _ => 0,                            // Lowest (or unknown/LPE)
-            };
         }
 
         private CoreMask CreateCoreMaskFromBoolList(string name, List<bool> boolMask, string description)

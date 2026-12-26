@@ -3,6 +3,7 @@ namespace ThreadPilot.Core.Tests
     using System.Reflection;
     using Microsoft.Extensions.Logging.Abstractions;
     using Moq;
+    using ThreadPilot.Models;
     using ThreadPilot.Services;
 
     public sealed class PerformanceMonitoringServiceTests
@@ -16,6 +17,28 @@ namespace ThreadPilot.Core.Tests
 
             Assert.Equal([0, 3], usages.Select(usage => usage.CoreId));
             Assert.Equal(["Core 0", "Core 3"], usages.Select(usage => usage.CoreName));
+        }
+
+        [Fact]
+        public void BuildCpuCoreUsages_TakesTheCoreTypeFromTheTopology_NotFromTheCpuNumber()
+        {
+            // P-core with HT (CPUs 0-1), E-core (CPU 2), then another P-core (CPU 3).
+            var topology = new CpuTopologyModel
+            {
+                LogicalCores =
+                [
+                    new() { LogicalCoreId = 0, PhysicalCoreId = 0, CoreType = CpuCoreType.PerformanceCore },
+                    new() { LogicalCoreId = 1, PhysicalCoreId = 0, CoreType = CpuCoreType.PerformanceCore, IsHyperThreaded = true },
+                    new() { LogicalCoreId = 2, PhysicalCoreId = 1, CoreType = CpuCoreType.EfficiencyCore },
+                    new() { LogicalCoreId = 3, PhysicalCoreId = 2, CoreType = CpuCoreType.PerformanceCore },
+                ],
+            };
+
+            var usages = PerformanceMonitoringService.BuildCpuCoreUsages([(0, 1d), (1, 1d), (2, 1d), (3, 1d)], topology);
+
+            Assert.Equal(["P-Core", "P-Core", "E-Core", "P-Core"], usages.Select(usage => usage.CoreType));
+            Assert.Equal([false, true, false, false], usages.Select(usage => usage.IsHyperThreaded));
+            Assert.Equal([0, 0, 1, 2], usages.Select(usage => usage.PhysicalCoreId));
         }
 
         [Fact]
