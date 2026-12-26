@@ -68,10 +68,86 @@ So on this CPU the high QoS request matters even without CPU Sets: without it Wi
 foreground entirely to the LP E-cores. In the foreground the ranges overlap and one short run does not show a benefit.
 No frame-rate claim is made.
 
-## Data for other issues
+Read from the running app (HW): the CPU masks page lists P-Cores and E-Cores with 4 CPUs each
+([screenshot](core-ultra-7-258v/cpu-masks-page.png)); the Tweaks page says that Windows decides the cores on this CPU and
+does not offer Intel APO, as intended below 6 P-cores; the Interrupts page lists the devices.
 
-- **#197 (core parking):** the active plan has `CPMINCORES` = 50 % and `CPMINCORES1` = 0 % on AC. P-cores do park: in one
-  reading CPUs 0 and 3 had the parked flag, together with all four LP E-cores. Nothing was written, so the effect of
-  setting only `CPMINCORES` is still unknown.
-- **#198 (Modern Standby):** `HKLM\SYSTEM\CurrentControlSet\Control\Power\CsEnabled` does **not exist** on this Modern
-  Standby laptop, so it cannot be the detection. Only Balanced and the OEM plan are listed.
+## Core parking (#197)
+
+Parked flag read from `GetSystemCpuSetInformation`, on AC, idle and with a light two-thread load. Only samples taken while
+the effective value was the wanted one are counted.
+
+| `CPMINCORES` / `CPMINCORES1` | Samples | Result (HW) |
+|---|---|---|
+| 25 / 0 (original) | about 1,575 | P-cores and E-cores parked |
+| 100 / 0 (what the switch writes) | 1,465 | no core parked |
+| 25 / 100 (control) | 743 | P-cores still parked |
+| 100 / 100 (proposal in #197) | 678 | no core parked, same as 100 / 0 |
+
+On this CPU `CPMINCORES` alone covers both classes, so `CPMINCORES1` is not written. Not tested on 12th-14th gen or with SMT.
+
+### Bug found and fixed: the Windows power mode replaces the plan's value
+
+The power mode (Settings > Power: Best performance, Best power efficiency) has its own `CPMINCORES`, 50 and 25 here. While
+one of them is on, Windows uses that value and ignores the plan's.
+
+| With Best performance on, plan `CPMINCORES` = 100 | Before | After |
+|---|---|---|
+| Effective value | 50 | 100 with the switch on |
+| Parked | the four LP E-cores, 85-100 % of samples | none |
+| Prevent Core Parking shows | On, because it read the plan (from the code) | the value in use (HW, through `tp`) |
+
+The switch now also writes the active power mode, with its own entry in the restore history. Off put 50 back (HW).
+Restoring that entry on uninstall uses the existing code and was not run on this PC. C-States and USB selective suspend
+are not affected: the power modes do not define them here. Any laptop with these power modes can be affected, not only
+Intel ones; only this one was measured.
+
+### Something else rewrites the value: the Intel platform driver
+
+`CPMINCORES` sometimes goes back to 25 between 0.3 s and a few seconds after a write, and at other times stays put for a
+minute. An RPC trace of one rewrite shows `WUDFHost.exe` (a user-mode driver host) making more than 20 write calls to the
+Windows power service and then activating the plan, within 5 ms. Of the user-mode, Intel platform and HP drivers searched, only
+`ipf_umdf2.dll` (Intel Innovation Platform Framework, processor participant, 2.4.10400.27) contains
+`PowerWriteACValueIndex`. The modules of that process could not be listed, so the driver name is a strong inference, not a proof.
+
+Consequence: on such laptops the switch can turn itself off. ThreadPilot shows it as off and does not write again: a loop
+would fight the vendor's thermal management. Changing that is a product decision.
+
+## Modern Standby (#198)
+
+- `CsEnabled` does **not exist** on this Modern Standby laptop, so it cannot be the detection. The `AoAc` field of
+  `GetPwrCapabilities` is 1 here and is the documented way.
+- `PowerGetEffectiveOverlayScheme` and `PowerSetActiveOverlayScheme` work without administrator rights, on both plans.
+  Best performance is `ded574b5-45a0-4f42-8737-46345c09c238`, Best power efficiency `961cc777-2547-4f9d-8174-7d86181b8a7a`,
+  Balanced the empty GUID.
+- No silent redirect here: Balanced, the OEM plan and a copy of High performance were all activated, and the copy was still
+  active after 6 s. High performance is not listed, but `powercfg /duplicatescheme` creates it. A read-back after a switch
+  is still sensible for other laptops.
+
+## Intel APO (#149)
+
+Not testable here (4 P-cores). DTT device names, for the detection: "Intel(R) Innovation Platform Framework Manager",
+"... Processor Participant", "... Extensible Framework", "... Generic Participant" and "Intel(R) Dynamic Tuning Technology
+Device Extension Component".
+
+## Still open, and what it needs
+
+| Open point | Needs |
+|---|---|
+| #133, #144: P-core placement, Isolation, frame times | Intel hybrid with at least 6 P-cores, or a dual-CCD Ryzen, and a real game |
+| #197: is `CPMINCORES` enough everywhere? | 12th-14th gen, ideally with SMT: run the script below |
+| #149: Intel APO mode | An APO-capable CPU with the app installed |
+| #198: plan redirect | Another Modern Standby laptop |
+
+## Repeat the measurements
+
+In [`core-ultra-7-258v/`](core-ultra-7-258v):
+
+- `parking-and-power-mode.ps1` (uses `parking-lib.ps1`): the parking table and the power mode effect, about 45 seconds, no
+  administrator. It restores the plan. Written for up to 64 CPUs; run only on this one.
+- `FakeGame.cs`: the stand-in game. Compile it with `csc /target:winexe`, put it under a `steamapps\common\...` folder
+  and pass a log file path.
+
+Where the hybrid code is: topology `Services/WindowsCpuTopologyProvider.cs` and `Services/CpuTopologyService.cs`, masks
+`Services/CoreMaskService.cs`, Game Boost `Services/GameBoostPolicy.cs`, interrupts `Services/InterruptPolicy.cs`
+(`PlanCores`), core parking `Services/SystemTweaksService.cs` (`GetCoreParkingSchemes`).
