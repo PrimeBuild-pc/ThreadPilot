@@ -1010,6 +1010,7 @@
     <sys:String x:Key="Interrupts_HardwareMaxFormat">سخت‌افزار: {0} · تا {1} پیام</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">از قبل تنظیم است</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">تنظیم خواهد شد</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. روی هستهٔ صدا، چون {1} به آن وصل است و ماوس یا صفحه‌کلیدی ندارد</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">برنامه‌ها {0:F1}% · درایورها {1:F1}% · {2:N0} وقفه در ثانیه</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">مبتنی بر خط</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">در دسترس نیست</sys:String>

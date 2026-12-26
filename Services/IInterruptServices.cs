@@ -14,6 +14,12 @@ namespace ThreadPilot.Services
         Task<IReadOnlyList<InterruptDevice>> GetDevicesAsync(CancellationToken cancellationToken = default);
 
         Task<IReadOnlyList<NetworkRssInfo>> GetNetworkRssAsync(CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// USB controllers (by PCI instance ID) that carry a default playback or recording device and no mouse or keyboard,
+        /// with the names of those audio devices. Empty when anything needed cannot be read.
+        /// </summary>
+        Task<IReadOnlyDictionary<string, string>> GetUsbAudioControllersAsync(CancellationToken cancellationToken = default);
     }
 
     /// <summary>Write side: every value goes through RegistryTweakHistory, so it can be restored.</summary>

@@ -1010,6 +1010,7 @@
     <sys:String x:Key="Interrupts_HardwareMaxFormat">하드웨어: {0} · 최대 {1}개 메시지</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">이미 설정됨</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">설정 예정</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. {1}이(가) 연결되어 있고 마우스나 키보드가 없어 오디오 코어를 사용합니다</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">프로그램 {0:F1}% · 드라이버 {1:F1}% · 초당 인터럽트 {2:N0}회</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">라인 기반</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">노출 안 됨</sys:String>
