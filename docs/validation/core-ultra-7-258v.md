@@ -145,7 +145,7 @@ In [`core-ultra-7-258v/`](core-ultra-7-258v):
 
 - `parking-and-power-mode.ps1` (uses `parking-lib.ps1`): the parking table and the power mode effect, about 45 seconds, no
   administrator. It restores the plan. Written for up to 64 CPUs; run only on this one.
-- `FakeGame.cs`: the stand-in game. Compile it with `csc /target:winexe`, put it under a `steamapps\common\...` folder
+- `FakeGame.cs.txt`: the stand-in game (`.txt` keeps it out of the app build). Rename it to `.cs`, compile it with `csc /target:winexe`, put it under a `steamapps\common\...` folder
   and pass a log file path.
 
 Where the hybrid code is: topology `Services/WindowsCpuTopologyProvider.cs` and `Services/CpuTopologyService.cs`, masks
