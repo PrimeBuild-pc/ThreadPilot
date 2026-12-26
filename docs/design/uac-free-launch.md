@@ -11,7 +11,7 @@ In practice only `tp` used the task.
 
 | Approach | For | Against |
 |---|---|---|
-| **Scheduled task + `asInvoker` manifest (chosen)** | Reuses the existing task; nothing new runs in the background; the app still runs elevated only while open | Any program of the same user can open the app elevated (not drive it); Windows can block the method |
+| **Scheduled task + `asInvoker` manifest (chosen)** | Reuses the existing task; nothing new runs in the background; the app still runs elevated only while open | Weakens UAC against programs of the same user (see Limits); Windows can block the method |
 | Windows service that starts or serves the app | Splits UI and privileged work | A permanent LocalSystem process and a new privileged interface to defend; much larger change |
 | One UAC prompt per session, then a resident helper | No task | Still a prompt at every sign-in; the helper has the service's problems |
 
@@ -49,8 +49,10 @@ file that a normal program can replace.
 
 ## Limits
 
-- Any program of the same user can open the app elevated through the task. It cannot drive the window (UIPI) or send write
-  commands to the pipe (elevated clients only).
+- Any program of the same user can run the task. It cannot drive the window (UIPI) or send write commands to the pipe
+  (elevated clients only), but the elevated process starts with the user's own environment, which that program can change.
+  So the task is not a barrier against a malicious program of the same user. This was already true of both tasks (launch
+  and sign-in) before this change. **Open point, to settle before release:** start the app from the tasks with a clean environment.
 - Windows Administrator Protection is reported to block this kind of task. Then the user waits 5 to 15 seconds and gets
   the normal prompt. Not tested.
 - When an administrator approves UAC from another account, the running app belongs to that account: a second launch says
