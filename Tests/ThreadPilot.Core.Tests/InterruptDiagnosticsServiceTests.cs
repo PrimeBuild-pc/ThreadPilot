@@ -159,6 +159,20 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(expected, InterruptDiagnosticsService.IsMsiOffByDriver(current, trackedOriginal));
         }
 
+        [Theory]
+        [InlineData(1, null, true)]
+        [InlineData(0, InterruptSupport.Msi, false)] // an explicit 0 is never read as on
+        [InlineData(null, InterruptSupport.Msi, true)] // no value, but the hardware has no other interrupt type
+        [InlineData(null, InterruptSupport.MsiX, true)]
+        [InlineData(null, InterruptSupport.LineBased | InterruptSupport.Msi, false)] // Windows uses line-based without the value
+        [InlineData(null, InterruptSupport.LineBased, false)]
+        [InlineData(null, InterruptSupport.None, false)]
+        [InlineData(null, null, false)] // unknown hardware
+        public void IsMsiEnabled_WithoutAValue_FollowsMsiOnlyHardware(int? msiSupported, InterruptSupport? hardware, bool expected)
+        {
+            Assert.Equal(expected, InterruptDiagnosticsService.IsMsiEnabled(msiSupported, hardware));
+        }
+
         [Fact]
         public void Device_LeavesDefaultAffinityEmpty()
         {

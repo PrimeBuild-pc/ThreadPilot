@@ -153,6 +153,14 @@ namespace ThreadPilot.Services
         internal static bool IsMsiOffByDriver(int? current, string? trackedOriginal) =>
             current == 0 && trackedOriginal is null or "0";
 
+        /// <summary>
+        /// MSISupported decides. Without the value, a device whose hardware has only MSI or MSI-X still uses them:
+        /// it has no line-based interrupts.
+        /// </summary>
+        internal static bool IsMsiEnabled(int? msiSupported, InterruptSupport? hardware) =>
+            msiSupported == 1
+            || (msiSupported is null && hardware is { } types && types != InterruptSupport.None && (types & InterruptSupport.LineBased) == 0);
+
         private static byte[]? ReadProcessorPerformance()
         {
             var buffer = new byte[EntrySize * MaxGroupProcessors];
@@ -230,7 +238,7 @@ namespace ThreadPilot.Services
                     deviceClass,
                     problem == 0,
                     MsiCapable: msi is not null,
-                    MsiEnabled: msiSupported == 1,
+                    MsiEnabled: IsMsiEnabled(msiSupported, support),
                     MessageLimit: ParseInt(msi?.GetValue("MessageNumberLimit")),
                     Policy: ParseInt(affinity?.GetValue("DevicePolicy")) ?? 0,
                     AffinityMask: ParseMask(affinity?.GetValue("AssignmentSetOverride")),
