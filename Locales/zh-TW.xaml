@@ -978,7 +978,7 @@
     <sys:String x:Key="InterruptsView_Restore">還原</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">建議配置</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">建議配置</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">每個角色一個核心（顯示、USB、網路、音訊），絕不使用 CPU 0，並避開 Game Boost 分配給執行中遊戲的核心。</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">每個角色一個核心（顯示、USB、網路、音訊），絕不使用 CPU 0，並避開 Game Boost 分配給執行中遊戲的核心。如果 Windows 對核心進行了排名，則最後使用偏好的核心。</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">套用配置</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">網路 RSS</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">接收端調整 (RSS) 將網路接收工作分散到多個核心。ThreadPilot 將其第一個核心移離 CPU 0 與遊戲的核心。</sys:String>
@@ -1004,6 +1004,10 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">裝置已停用或無法運作。</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">網路介面卡沒有連線。請先連接。</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">驅動程式未公開 MSI，因此無法切換。</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">硬體不支援 MSI，因此無法開啟。</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI 已在 ThreadPilot 之外被關閉（通常由驅動程式套件關閉），因此 ThreadPilot 不會強制開啟。</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">硬體：{0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">硬體：{0} · 最多 {1} 則訊息</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">已設定</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">將設定</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">程式 {0:F1}% · 驅動程式 {1:F1}% · {2:N0} 次中斷/秒</sys:String>

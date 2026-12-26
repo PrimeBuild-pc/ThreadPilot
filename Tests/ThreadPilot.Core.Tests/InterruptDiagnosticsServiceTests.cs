@@ -147,6 +147,18 @@ namespace ThreadPilot.Core.Tests
             Assert.False(response.Ok);
         }
 
+        [Theory]
+        [InlineData(0, null, true)] // 0 that ThreadPilot did not write: the driver package or another tool
+        [InlineData(0, "1", false)] // ThreadPilot turned it off: it may turn it on again
+        [InlineData(0, "0", true)] // ThreadPilot switched it on and off again, but the driver started from 0
+        [InlineData(0, "", false)] // the value did not exist before ThreadPilot turned MSI off
+        [InlineData(1, null, false)]
+        [InlineData(null, null, false)] // the driver declares the key without a value
+        public void IsMsiOffByDriver_OnlyForAZeroThreadPilotDidNotChoose(int? current, string? trackedOriginal, bool expected)
+        {
+            Assert.Equal(expected, InterruptDiagnosticsService.IsMsiOffByDriver(current, trackedOriginal));
+        }
+
         [Fact]
         public void Device_LeavesDefaultAffinityEmpty()
         {

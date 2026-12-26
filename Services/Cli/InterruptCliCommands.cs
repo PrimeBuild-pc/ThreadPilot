@@ -18,7 +18,9 @@ namespace ThreadPilot.Services.Cli
         string? Affinity,
         bool HdAudio,
         bool AudioInUse,
-        bool? Connected);
+        bool? Connected,
+        string? HardwareInterrupts,
+        int? HardwareMaxMessages);
 
     public sealed record LatencyDto(
         double Seconds,
@@ -67,6 +69,8 @@ namespace ThreadPilot.Services.Cli
             d.AffinityMask == 0 ? null : ProcessCliCommands.Hex(unchecked((long)d.AffinityMask)),
             d.IsHdAudio,
             d.AudioInUse,
-            d.NetConnected);
+            d.NetConnected,
+            d.HardwareSupport?.ToString(),
+            d.HardwareMaxMessages);
     }
 }

@@ -988,7 +988,7 @@
     <sys:String x:Key="InterruptsView_Restore">Restore</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">Suggested layout</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">Suggested layout</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">One core per role (graphics, USB, network, audio), never CPU 0 and away from the cores Game Boost gives the running game.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">One core per role (graphics, USB, network, audio), never CPU 0 and away from the cores Game Boost gives the running game. When Windows ranks the cores, the favoured ones are used last.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">Apply layout</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">Network RSS</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling spreads network receive work across cores. ThreadPilot moves its first core off CPU 0 and the game's cores.</sys:String>
@@ -1014,6 +1014,10 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">The device is disabled or not working.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">The network adapter has no link. Connect it first.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">The driver does not expose MSI, so it cannot be switched.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">The hardware does not support MSI, so it cannot be turned on.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI was turned off outside ThreadPilot, usually by the driver package, so ThreadPilot does not force it on.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">Hardware: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">Hardware: {0} · up to {1} messages</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Already set</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Will be set</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programs {0:F1}% · drivers {1:F1}% · {2:N0} interrupts/s</sys:String>

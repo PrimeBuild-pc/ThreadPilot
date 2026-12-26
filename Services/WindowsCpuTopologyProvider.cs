@@ -21,7 +21,7 @@ namespace ThreadPilot.Services
             this.logger = logger ?? NullLogger<WindowsCpuTopologyProvider>.Instance;
         }
 
-        private enum CpuSetInformationType
+        internal enum CpuSetInformationType
         {
             CpuSetInformation = 0,
         }
@@ -40,7 +40,7 @@ namespace ThreadPilot.Services
         }
 
         [StructLayout(LayoutKind.Sequential)]
-        private struct SystemCpuSetInformation
+        internal struct SystemCpuSetInformation
         {
             public uint Size;
             public CpuSetInformationType Type;
@@ -88,6 +88,7 @@ namespace ThreadPilot.Services
             var logicalProcessors = new HashSet<ProcessorRef>();
             var cpuSetIds = new Dictionary<ProcessorRef, uint>();
             var efficiencyClasses = new Dictionary<ProcessorRef, byte>();
+            var schedulingClasses = new Dictionary<ProcessorRef, byte>();
             var coreIndexes = new Dictionary<ProcessorRef, int>();
             var numaNodeIndexes = new Dictionary<ProcessorRef, int>();
             var lastLevelCacheIndexes = new Dictionary<ProcessorRef, int>();
@@ -100,6 +101,7 @@ namespace ThreadPilot.Services
                 logicalProcessors,
                 cpuSetIds,
                 efficiencyClasses,
+                schedulingClasses,
                 coreIndexes,
                 numaNodeIndexes,
                 lastLevelCacheIndexes,
@@ -163,13 +165,15 @@ namespace ThreadPilot.Services
                 packageIndexes,
                 smtSiblingGlobalIndexes,
                 reservedLogicalProcessorIndexes,
-                lastLevelCacheSizes);
+                lastLevelCacheSizes,
+                schedulingClasses);
         }
 
         private void ReadCpuSetInformation(
             HashSet<ProcessorRef> logicalProcessors,
             IDictionary<ProcessorRef, uint> cpuSetIds,
             IDictionary<ProcessorRef, byte> efficiencyClasses,
+            IDictionary<ProcessorRef, byte> schedulingClasses,
             IDictionary<ProcessorRef, int> coreIndexes,
             IDictionary<ProcessorRef, int> numaNodeIndexes,
             IDictionary<ProcessorRef, int> lastLevelCacheIndexes,
@@ -218,6 +222,7 @@ namespace ThreadPilot.Services
                         cpuSetIds[processor] = info.Id;
                         if (parking != null) parking[processor] = (info.AllFlags & 1) != 0;
                         efficiencyClasses[processor] = info.EfficiencyClass;
+                        schedulingClasses[processor] = WindowsCpuTopologyNativeLayout.SchedulingClass(info.SchedulingClassOrReserved);
                         coreIndexes.TryAdd(processor, info.CoreIndex);
                         numaNodeIndexes[processor] = info.NumaNodeIndex;
                         lastLevelCacheIndexes[processor] = info.LastLevelCacheIndex;

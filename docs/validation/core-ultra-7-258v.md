@@ -113,6 +113,23 @@ Windows power service and then activating the plan, within 5 ms. Of the user-mod
 Consequence: on such laptops the switch can turn itself off. ThreadPilot shows it as off and does not write again: a loop
 would fight the vendor's thermal management. Changing that is a product decision.
 
+## Favoured cores and MSI capability
+
+`SchedulingClass` of `SYSTEM_CPU_SET_INFORMATION` (one byte at offset 20) read here (HW):
+
+| CPU | 0 | 1 | 2 | 3 | 4-7 |
+|---|---|---|---|---|---|
+| EfficiencyClass | 1 | 1 | 1 | 1 | 0 |
+| SchedulingClass | 1 | 2 | 2 | 1 | 0 |
+
+Microsoft documents this field only as a tag. Community measurements read it as the CPPC2 / Turbo Boost Max preferred-core
+ranking, higher = favoured. ThreadPilot uses it only to order cores that already pass every other rule, and makes no
+performance claim. On this CPU the layout is unchanged (GPU 3, USB 2, network and audio 1): only three cores can take interrupts.
+
+MSI capability comes from the PCI bus driver, `DEVPKEY_PciDevice_InterruptSupport` and `DEVPKEY_PciDevice_InterruptMessageMaximum`
+(`pciprop.h`, property IDs 14 and 15). For all 30 PCI devices the values match `Get-PnpDeviceProperty` (HW). GPU, network, USB and
+NVMe support MSI and have it on, so nothing changes for them. The Arc 140V reports MSI only, without line-based interrupts.
+
 ## Modern Standby (#198)
 
 - `CsEnabled` does **not exist** on this Modern Standby laptop, so it cannot be the detection. The `AoAc` field of

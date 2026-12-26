@@ -978,7 +978,7 @@
     <sys:String x:Key="InterruptsView_Restore">Khôi phục</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">Bố trí gợi ý</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">Bố trí gợi ý</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">Mỗi vai trò một lõi (đồ họa, USB, mạng, âm thanh), không bao giờ là CPU 0 và tránh các lõi Game Boost cấp cho game đang chạy.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">Mỗi vai trò một lõi (đồ họa, USB, mạng, âm thanh), không bao giờ là CPU 0 và tránh các lõi Game Boost cấp cho game đang chạy. Nếu Windows xếp hạng các lõi, các lõi ưu tiên được dùng sau cùng.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">Áp dụng bố trí</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">RSS mạng</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling chia công việc nhận mạng ra nhiều lõi. ThreadPilot chuyển lõi đầu tiên khỏi CPU 0 và các lõi của game.</sys:String>
@@ -1004,6 +1004,10 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">Thiết bị bị tắt hoặc không hoạt động.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">Card mạng không có kết nối. Hãy kết nối trước.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">Trình điều khiển không hỗ trợ MSI nên không chuyển được.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Phần cứng không hỗ trợ MSI nên không bật được.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI đã bị tắt bên ngoài ThreadPilot, thường do gói trình điều khiển, nên ThreadPilot không ép bật.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">Phần cứng: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">Phần cứng: {0} · tối đa {1} thông điệp</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Đã đặt sẵn</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Sẽ được đặt</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Chương trình {0:F1}% · trình điều khiển {1:F1}% · {2:N0} ngắt/giây</sys:String>

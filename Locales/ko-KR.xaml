@@ -978,7 +978,7 @@
     <sys:String x:Key="InterruptsView_Restore">복원</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">권장 배치</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">권장 배치</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">역할(디스플레이, USB, 네트워크, 오디오)마다 코어 하나를 사용하며, CPU 0은 절대 사용하지 않고 Game Boost가 실행 중인 게임에 할당한 코어를 피합니다.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">역할(디스플레이, USB, 네트워크, 오디오)마다 코어 하나를 사용하며, CPU 0은 절대 사용하지 않고 Game Boost가 실행 중인 게임에 할당한 코어를 피합니다. Windows가 코어 순위를 매기면 선호 코어를 마지막에 사용합니다.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">배치 적용</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">네트워크 RSS</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">수신 측 배율(RSS)은 네트워크 수신 작업을 여러 코어에 분산합니다. ThreadPilot은 첫 번째 코어를 CPU 0과 게임 코어에서 벗어나게 합니다.</sys:String>
@@ -1004,6 +1004,10 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">장치가 꺼져 있거나 작동하지 않습니다.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">네트워크 어댑터에 연결이 없습니다. 먼저 연결하세요.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">드라이버가 MSI를 노출하지 않아 전환할 수 없습니다.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">하드웨어가 MSI를 지원하지 않아 켤 수 없습니다.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI가 ThreadPilot 외부에서(보통 드라이버 패키지) 꺼졌으므로 ThreadPilot이 강제로 켜지 않습니다.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">하드웨어: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">하드웨어: {0} · 최대 {1}개 메시지</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">이미 설정됨</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">설정 예정</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">프로그램 {0:F1}% · 드라이버 {1:F1}% · 초당 인터럽트 {2:N0}회</sys:String>

@@ -978,7 +978,7 @@
     <sys:String x:Key="InterruptsView_Restore">Restaurar</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">Layout sugerido</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">Layout sugerido</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">Um núcleo por função (gráficos, USB, rede, áudio), nunca a CPU 0 e longe dos núcleos que o Game Boost dá ao jogo em execução.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">Um núcleo por função (gráficos, USB, rede, áudio), nunca a CPU 0 e longe dos núcleos que o Game Boost dá ao jogo em execução. Se o Windows classifica os núcleos, os preferidos são usados por último.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">Aplicar layout</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">RSS de rede</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">O Receive Side Scaling distribui o trabalho de recebimento de rede entre os núcleos. O ThreadPilot move o primeiro núcleo para fora da CPU 0 e dos núcleos do jogo.</sys:String>
@@ -1004,6 +1004,10 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">O dispositivo está desativado ou não está funcionando.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">O adaptador de rede não tem conexão. Conecte-o primeiro.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">O driver não expõe MSI, então não é possível alterná-lo.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">O hardware não é compatível com MSI, então não é possível ativá-lo.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">O MSI foi desativado fora do ThreadPilot, geralmente pelo pacote do driver, então o ThreadPilot não o força.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">Hardware: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">Hardware: {0} · até {1} mensagens</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Já definido</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Será definido</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programas {0:F1}% · drivers {1:F1}% · {2:N0} interrupções/s</sys:String>

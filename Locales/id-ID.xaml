@@ -978,7 +978,7 @@
     <sys:String x:Key="InterruptsView_Restore">Pulihkan</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">Tata letak yang disarankan</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">Tata letak yang disarankan</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">Satu inti per peran (grafis, USB, jaringan, audio), tidak pernah CPU 0 dan jauh dari inti yang diberikan Game Boost kepada game yang berjalan.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">Satu inti per peran (grafis, USB, jaringan, audio), tidak pernah CPU 0 dan jauh dari inti yang diberikan Game Boost kepada game yang berjalan. Jika Windows memberi peringkat pada inti, inti yang diutamakan dipakai terakhir.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">Terapkan tata letak</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">RSS jaringan</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling menyebarkan kerja penerimaan jaringan ke beberapa inti. ThreadPilot memindahkan inti pertamanya dari CPU 0 dan dari inti game.</sys:String>
@@ -1004,6 +1004,10 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">Perangkat dinonaktifkan atau tidak berfungsi.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">Adaptor jaringan tidak tersambung. Sambungkan dulu.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">Driver tidak menyediakan MSI, jadi tidak dapat dialihkan.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Perangkat keras tidak mendukung MSI, jadi tidak dapat dinyalakan.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI dimatikan di luar ThreadPilot, biasanya oleh paket driver, jadi ThreadPilot tidak memaksanya.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">Perangkat keras: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">Perangkat keras: {0} · hingga {1} pesan</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Sudah ditetapkan</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Akan ditetapkan</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Program {0:F1}% · driver {1:F1}% · {2:N0} interupsi/dtk</sys:String>

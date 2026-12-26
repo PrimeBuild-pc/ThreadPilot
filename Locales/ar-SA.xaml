@@ -978,7 +978,7 @@
     <sys:String x:Key="InterruptsView_Restore">استعادة</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">التوزيع المقترح</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">التوزيع المقترح</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">نواة واحدة لكل دور (الرسومات، USB، الشبكة، الصوت)، وليست CPU 0 أبدًا، وبعيدًا عن الأنوية التي يمنحها Game Boost للعبة الجارية.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">نواة واحدة لكل دور (الرسومات، USB، الشبكة، الصوت)، وليست CPU 0 أبدًا، وبعيدًا عن الأنوية التي يمنحها Game Boost للعبة الجارية. إذا رتّب Windows الأنوية، تُستخدم الأنوية المفضلة أخيرًا.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">تطبيق التوزيع</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">RSS للشبكة</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">يوزع Receive Side Scaling عمل استقبال الشبكة على عدة أنوية. ينقل ThreadPilot نواته الأولى بعيدًا عن CPU 0 وأنوية اللعبة.</sys:String>
@@ -1004,6 +1004,10 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">الجهاز معطل أو لا يعمل.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">بطاقة الشبكة بلا اتصال. وصّلها أولًا.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">لا يوفر التعريف MSI، لذا لا يمكن تبديله.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">العتاد لا يدعم MSI، لذا لا يمكن تشغيله.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">تم إيقاف MSI خارج ThreadPilot، وعادةً بواسطة حزمة التعريف، لذا لا يفرض ThreadPilot تشغيله.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">العتاد: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">العتاد: {0} · حتى {1} رسالة</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">مضبوط بالفعل</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">سيُضبط</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">البرامج {0:F1}% · التعريفات {1:F1}% · {2:N0} مقاطعة/ثانية</sys:String>

@@ -988,7 +988,7 @@
     <sys:String x:Key="InterruptsView_Restore">Restaurer</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">Disposition suggérée</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">Répartition suggérée</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">Un cœur par rôle (graphique, USB, réseau, audio), jamais le CPU 0 et à l'écart des cœurs que Game Boost donne au jeu en cours.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">Un cœur par rôle (graphique, USB, réseau, audio), jamais le CPU 0 et à l'écart des cœurs que Game Boost donne au jeu en cours. Si Windows classe les cœurs, les cœurs favoris sont utilisés en dernier.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">Appliquer la répartition</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">RSS réseau</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling répartit la réception réseau sur plusieurs cœurs. ThreadPilot déplace son premier cœur hors du CPU 0 et des cœurs du jeu.</sys:String>
@@ -1014,6 +1014,10 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">Le périphérique est désactivé ou ne fonctionne pas.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">La carte réseau n'a pas de liaison. Connectez-la d'abord.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">Le pilote n'expose pas MSI, il ne peut donc pas être modifié.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Le matériel ne prend pas en charge MSI, il ne peut donc pas être activé.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI a été désactivé en dehors de ThreadPilot, généralement par le package du pilote, donc ThreadPilot ne le force pas.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">Matériel : {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">Matériel : {0} · jusqu'à {1} messages</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Déjà défini</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Sera défini</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programmes {0:F1} % · pilotes {1:F1} % · {2:N0} interruptions/s</sys:String>
