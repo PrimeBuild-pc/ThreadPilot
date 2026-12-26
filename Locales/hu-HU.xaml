@@ -1006,6 +1006,7 @@
     <sys:String x:Key="Interrupts_GuardNoMsi">Az illesztőprogram nem teszi elérhetővé az MSI-t, ezért nem kapcsolható át.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoHardwareMsi">A hardver nem támogatja az MSI-t, ezért nem kapcsolható be.</sys:String>
     <sys:String x:Key="Interrupts_GuardMsiOffByDriver">Az MSI-t a ThreadPiloton kívül kapcsolták ki, általában az illesztőprogram-csomag, ezért a ThreadPilot nem kényszeríti.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">A hardver csak az MSI-t támogatja, vonalalapú megszakítások nélkül, ezért az MSI nem kapcsolható ki.</sys:String>
     <sys:String x:Key="Interrupts_HardwareFormat">Hardver: {0}</sys:String>
     <sys:String x:Key="Interrupts_HardwareMaxFormat">Hardver: {0} · legfeljebb {1} üzenet</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Már beállítva</sys:String>

@@ -1006,6 +1006,7 @@
     <sys:String x:Key="Interrupts_GuardNoMsi">Driver tidak menyediakan MSI, jadi tidak dapat dialihkan.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Perangkat keras tidak mendukung MSI, jadi tidak dapat dinyalakan.</sys:String>
     <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI dimatikan di luar ThreadPilot, biasanya oleh paket driver, jadi ThreadPilot tidak memaksanya.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">Perangkat keras hanya mendukung MSI, tanpa interupsi berbasis jalur (line), jadi MSI tidak dapat dimatikan.</sys:String>
     <sys:String x:Key="Interrupts_HardwareFormat">Perangkat keras: {0}</sys:String>
     <sys:String x:Key="Interrupts_HardwareMaxFormat">Perangkat keras: {0} · hingga {1} pesan</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Sudah ditetapkan</sys:String>

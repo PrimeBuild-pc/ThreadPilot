@@ -65,7 +65,7 @@ namespace ThreadPilot.Services
             return (mask & ~valid) != 0 ? InterruptGuardResult.MaskOutsideProcessors : InterruptGuardResult.Allowed;
         }
 
-        /// <summary>Whether MSI may be switched on or off for this device. Turning it off only needs the driver's key.</summary>
+        /// <summary>Whether MSI may be switched on or off for this device. Turning it off needs line-based interrupts to fall back to.</summary>
         public static InterruptGuardResult CheckMsi(InterruptDevice device, bool enable)
         {
             ArgumentNullException.ThrowIfNull(device);
@@ -89,6 +89,12 @@ namespace ThreadPilot.Services
             if (enable && device.HardwareSupport is { } support && (support & (InterruptSupport.Msi | InterruptSupport.MsiX)) == 0)
             {
                 return InterruptGuardResult.MsiNotSupportedByHardware;
+            }
+
+            // MSI or MSI-X without line-based interrupts: with MSI off the device would have no interrupt at all.
+            if (!enable && device.HardwareSupport is { } types && types != InterruptSupport.None && (types & InterruptSupport.LineBased) == 0)
+            {
+                return InterruptGuardResult.MsiOnlyHardware;
             }
 
             return enable && device.MsiOffByDriver ? InterruptGuardResult.MsiOffByDriver : InterruptGuardResult.Allowed;

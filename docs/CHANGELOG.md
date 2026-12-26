@@ -13,6 +13,8 @@ All notable changes to this project are documented in this file.
 - Core Ultra CPUs with LP E-cores: the Interrupts page suggests a layout again, and the game diagnostic report shows the cores without L3. Tested on a Core Ultra 7 258V ([details](validation/core-ultra-7-258v.md)).
 - Interrupts page: the suggested layout uses the cores Windows favours (CPPC2 / Turbo Boost Max ranking) last, and the RSS suggestion avoids them and the graphics, USB and audio cores. When the ranking is missing or equal, the layout is the same as before.
 - Interrupts page: each device shows the interrupt types its hardware supports (line-based, MSI, MSI-X) and the maximum number of messages. MSI can no longer be turned on when the hardware does not support it, or when something other than ThreadPilot, usually the driver package, turned it off.
+- Interrupts page: MSI can no longer be turned off on devices whose hardware has only MSI or MSI-X, because they would have no other interrupt type to use. Restore still puts back the original value.
+- GPU MSI Mode now checks the hardware too. It does not turn MSI on for a GPU without MSI support, or off for a GPU that has only MSI, and it skips GPUs that are disabled or not working. It can still turn MSI on when the driver left it off. When nothing can be switched, the card says why.
 - Prevent Core Parking now also works, and shows its real state, while the Windows power mode is Best performance or Best power efficiency. Before, the switch could show On while Windows kept parking cores.
 
 ## v1.11.0 - Interrupts and latency page

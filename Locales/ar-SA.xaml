@@ -1006,6 +1006,7 @@
     <sys:String x:Key="Interrupts_GuardNoMsi">لا يوفر التعريف MSI، لذا لا يمكن تبديله.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoHardwareMsi">العتاد لا يدعم MSI، لذا لا يمكن تشغيله.</sys:String>
     <sys:String x:Key="Interrupts_GuardMsiOffByDriver">تم إيقاف MSI خارج ThreadPilot، وعادةً بواسطة حزمة التعريف، لذا لا يفرض ThreadPilot تشغيله.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">العتاد لا يدعم سوى MSI، دون مقاطعات قائمة على الخطوط، لذا لا يمكن إيقاف MSI.</sys:String>
     <sys:String x:Key="Interrupts_HardwareFormat">العتاد: {0}</sys:String>
     <sys:String x:Key="Interrupts_HardwareMaxFormat">العتاد: {0} · حتى {1} رسالة</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">مضبوط بالفعل</sys:String>

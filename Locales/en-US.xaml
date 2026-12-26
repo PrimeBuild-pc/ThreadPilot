@@ -1016,6 +1016,7 @@
     <sys:String x:Key="Interrupts_GuardNoMsi">The driver does not expose MSI, so it cannot be switched.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoHardwareMsi">The hardware does not support MSI, so it cannot be turned on.</sys:String>
     <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI was turned off outside ThreadPilot, usually by the driver package, so ThreadPilot does not force it on.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">The hardware supports only MSI, without line-based interrupts, so MSI cannot be turned off.</sys:String>
     <sys:String x:Key="Interrupts_HardwareFormat">Hardware: {0}</sys:String>
     <sys:String x:Key="Interrupts_HardwareMaxFormat">Hardware: {0} · up to {1} messages</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Already set</sys:String>

@@ -1006,6 +1006,7 @@
     <sys:String x:Key="Interrupts_GuardNoMsi">ドライバーが MSI を公開していないため、切り替えできません。</sys:String>
     <sys:String x:Key="Interrupts_GuardNoHardwareMsi">ハードウェアが MSI に対応していないため、オンにできません。</sys:String>
     <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI は ThreadPilot 以外 (通常はドライバー パッケージ) によってオフにされているため、ThreadPilot は強制的にオンにしません。</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">ハードウェアが対応しているのは MSI のみで、ライン ベースの割り込みがないため、MSI をオフにできません。</sys:String>
     <sys:String x:Key="Interrupts_HardwareFormat">ハードウェア: {0}</sys:String>
     <sys:String x:Key="Interrupts_HardwareMaxFormat">ハードウェア: {0} · 最大 {1} メッセージ</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">設定済み</sys:String>

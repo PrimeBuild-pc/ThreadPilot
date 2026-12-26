@@ -1016,6 +1016,7 @@
     <sys:String x:Key="Interrupts_GuardNoMsi">驱动程序未提供 MSI，因此无法切换。</sys:String>
     <sys:String x:Key="Interrupts_GuardNoHardwareMsi">硬件不支持 MSI，因此无法开启。</sys:String>
     <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI 已在 ThreadPilot 之外被关闭（通常由驱动程序包关闭），因此 ThreadPilot 不会强制开启。</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">硬件仅支持 MSI，没有基于线路的中断，因此无法关闭 MSI。</sys:String>
     <sys:String x:Key="Interrupts_HardwareFormat">硬件：{0}</sys:String>
     <sys:String x:Key="Interrupts_HardwareMaxFormat">硬件：{0} · 最多 {1} 条消息</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">已设置</sys:String>

@@ -109,6 +109,7 @@ namespace ThreadPilot.Models
         MsiNotExposedByDriver,
         MsiNotSupportedByHardware,
         MsiOffByDriver,
+        MsiOnlyHardware,
     }
 
     /// <summary>A device whose interrupt cores overlap the cores given to the running game.</summary>

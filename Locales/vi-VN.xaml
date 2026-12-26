@@ -1006,6 +1006,7 @@
     <sys:String x:Key="Interrupts_GuardNoMsi">Trình điều khiển không hỗ trợ MSI nên không chuyển được.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Phần cứng không hỗ trợ MSI nên không bật được.</sys:String>
     <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI đã bị tắt bên ngoài ThreadPilot, thường do gói trình điều khiển, nên ThreadPilot không ép bật.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">Phần cứng chỉ hỗ trợ MSI, không có ngắt theo đường ngắt, nên không tắt được MSI.</sys:String>
     <sys:String x:Key="Interrupts_HardwareFormat">Phần cứng: {0}</sys:String>
     <sys:String x:Key="Interrupts_HardwareMaxFormat">Phần cứng: {0} · tối đa {1} thông điệp</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Đã đặt sẵn</sys:String>

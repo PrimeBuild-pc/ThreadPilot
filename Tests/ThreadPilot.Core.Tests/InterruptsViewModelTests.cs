@@ -79,11 +79,11 @@ namespace ThreadPilot.Core.Tests
         public void EveryMsiRefusal_HasItsOwnExplanation()
         {
             var viewModel = new Harness().CreateViewModel();
-            InterruptGuardResult[] refusals = [InterruptGuardResult.MsiNotExposedByDriver, InterruptGuardResult.MsiNotSupportedByHardware, InterruptGuardResult.MsiOffByDriver];
+            InterruptGuardResult[] refusals = [InterruptGuardResult.MsiNotExposedByDriver, InterruptGuardResult.MsiNotSupportedByHardware, InterruptGuardResult.MsiOffByDriver, InterruptGuardResult.MsiOnlyHardware];
 
             var texts = refusals.Select(viewModel.DescribeGuard).ToList();
 
-            Assert.Equal(3, texts.Distinct().Count());
+            Assert.Equal(refusals.Length, texts.Distinct().Count());
             Assert.All(refusals.Zip(texts), pair => Assert.NotEqual(pair.First.ToString(), pair.Second));
         }
 

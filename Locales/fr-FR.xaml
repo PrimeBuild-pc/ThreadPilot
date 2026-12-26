@@ -1016,6 +1016,7 @@
     <sys:String x:Key="Interrupts_GuardNoMsi">Le pilote n'expose pas MSI, il ne peut donc pas être modifié.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Le matériel ne prend pas en charge MSI, il ne peut donc pas être activé.</sys:String>
     <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI a été désactivé en dehors de ThreadPilot, généralement par le package du pilote, donc ThreadPilot ne le force pas.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">Le matériel ne prend en charge que MSI, sans interruptions par ligne (line-based), MSI ne peut donc pas être désactivé.</sys:String>
     <sys:String x:Key="Interrupts_HardwareFormat">Matériel : {0}</sys:String>
     <sys:String x:Key="Interrupts_HardwareMaxFormat">Matériel : {0} · jusqu'à {1} messages</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Déjà défini</sys:String>
