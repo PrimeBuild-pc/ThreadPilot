@@ -1006,6 +1006,7 @@
     <sys:String x:Key="Interrupts_GuardNoMsi">드라이버가 MSI를 노출하지 않아 전환할 수 없습니다.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoHardwareMsi">하드웨어가 MSI를 지원하지 않아 켤 수 없습니다.</sys:String>
     <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI가 ThreadPilot 외부에서(보통 드라이버 패키지) 꺼졌으므로 ThreadPilot이 강제로 켜지 않습니다.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">하드웨어가 라인 기반 인터럽트 없이 MSI만 지원하므로 MSI를 끌 수 없습니다.</sys:String>
     <sys:String x:Key="Interrupts_HardwareFormat">하드웨어: {0}</sys:String>
     <sys:String x:Key="Interrupts_HardwareMaxFormat">하드웨어: {0} · 최대 {1}개 메시지</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">이미 설정됨</sys:String>

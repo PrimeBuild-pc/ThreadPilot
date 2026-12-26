@@ -15,6 +15,8 @@ All notable changes to this project are documented in this file.
 - Interrupts page: the suggested layout puts a USB controller that carries the default playback or recording device, and no mouse or keyboard, on the audio core instead of the USB core, and the preview says why. A headset's media keys do not count as a keyboard. If Windows does not report enough to be sure, the controller stays on the USB core.
 - Interrupts page: the suggested layout preview shows device names in full, so two USB controllers with the same name can be told apart.
 - Interrupts page: each device shows the interrupt types its hardware supports (line-based, MSI, MSI-X) and the maximum number of messages. MSI can no longer be turned on when the hardware does not support it, or when something other than ThreadPilot, usually the driver package, turned it off.
+- Interrupts page: MSI can no longer be turned off on devices whose hardware has only MSI or MSI-X, because they would have no other interrupt type to use. Restore still puts back the original value.
+- GPU MSI Mode now checks the hardware too. It does not turn MSI on for a GPU without MSI support, or off for a GPU that has only MSI, and it skips GPUs that are disabled or not working. It can still turn MSI on when the driver left it off. When nothing can be switched, the card says why.
 - Prevent Core Parking now also works, and shows its real state, while the Windows power mode is Best performance or Best power efficiency. Before, the switch could show On while Windows kept parking cores.
 
 ## v1.11.0 - Interrupts and latency page

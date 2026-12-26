@@ -1006,6 +1006,7 @@
     <sys:String x:Key="Interrupts_GuardNoMsi">Sürücü MSI sunmuyor, bu yüzden değiştirilemez.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Donanım MSI desteklemiyor, bu yüzden açılamaz.</sys:String>
     <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI, ThreadPilot dışında, genellikle sürücü paketi tarafından kapatılmış; bu yüzden ThreadPilot onu zorla açmaz.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">Donanım yalnızca MSI destekliyor, hat tabanlı kesme yok; bu yüzden MSI kapatılamaz.</sys:String>
     <sys:String x:Key="Interrupts_HardwareFormat">Donanım: {0}</sys:String>
     <sys:String x:Key="Interrupts_HardwareMaxFormat">Donanım: {0} · en fazla {1} ileti</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Zaten ayarlı</sys:String>

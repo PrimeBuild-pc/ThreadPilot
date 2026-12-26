@@ -424,6 +424,7 @@ namespace ThreadPilot.ViewModels
             InterruptGuardResult.MsiNotExposedByDriver => this.Localize("Interrupts_GuardNoMsi", "The driver does not expose MSI, so it cannot be switched."),
             InterruptGuardResult.MsiNotSupportedByHardware => this.Localize("Interrupts_GuardNoHardwareMsi", "The hardware does not support MSI, so it cannot be turned on."),
             InterruptGuardResult.MsiOffByDriver => this.Localize("Interrupts_GuardMsiOffByDriver", "MSI was turned off outside ThreadPilot, usually by the driver package, so ThreadPilot does not force it on."),
+            InterruptGuardResult.MsiOnlyHardware => this.Localize("Interrupts_GuardMsiOnly", "The hardware supports only MSI, without line-based interrupts, so MSI cannot be turned off."),
             _ => result.ToString(),
         };
 

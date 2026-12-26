@@ -1016,6 +1016,7 @@
     <sys:String x:Key="Interrupts_GuardNoMsi">Der Treiber stellt MSI nicht bereit, daher lässt es sich nicht umschalten.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Die Hardware unterstützt MSI nicht, daher lässt es sich nicht einschalten.</sys:String>
     <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI wurde außerhalb von ThreadPilot ausgeschaltet, meist durch das Treiberpaket. ThreadPilot erzwingt es daher nicht.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">Die Hardware unterstützt nur MSI und keine leitungsbasierten Interrupts, daher lässt sich MSI nicht ausschalten.</sys:String>
     <sys:String x:Key="Interrupts_HardwareFormat">Hardware: {0}</sys:String>
     <sys:String x:Key="Interrupts_HardwareMaxFormat">Hardware: {0} · bis zu {1} Nachrichten</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Bereits gesetzt</sys:String>
