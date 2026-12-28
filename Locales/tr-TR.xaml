@@ -663,6 +663,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">Yalıtım, daha fazla ikincil uygulamayı da (başlatıcı yardımcıları, medya oynatıcılar, ofis uygulamaları) taşır ve seçilen arka plan uygulamalarını verimlilik moduna (EcoQoS) alır. Bu CPU'da oyunu yine Windows yerleştirir.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">Oyun önceliğini Normalin üstü'ne yükselt</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Deneysel: oyunlarınızda ölçün. Asla Yüksek veya Gerçek zamanlı değil.</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Pencere değiştirince arka plan uygulamalarını serbest bırak</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">Başka bir pencerede 10 saniye kaldıktan sonra, oyuna dönene kadar arka plan uygulamaları çekirdeklerini geri alır.</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">{0} penceresinden çıkıldı: arka plan uygulamaları serbest bırakıldı</sys:String>
     <sys:String x:Key="GameBoost_Lists">Oyunlar ve uygulamalar</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">Elle eklenen oyunlar (her satıra bir yürütülebilir dosya adı veya tam yol)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">Asla hızlandırılmayacak oyunlar</sys:String>

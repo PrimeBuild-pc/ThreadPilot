@@ -663,6 +663,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">בידוד מעביר גם יישומים משניים נוספים (כלי עזר של משגרים, נגני מדיה, יישומי משרד) ומעביר את יישומי הרקע הנבחרים למצב יעילות (EcoQoS). במעבד זה Windows עדיין ממקם את המשחק.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">העלה את עדיפות המשחק ל„מעל הרגיל”</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">ניסיוני: מדוד זאת במשחקים שלך. אף פעם לא High או Realtime.</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">שחרור יישומי רקע במעבר לחלון אחר</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">אחרי 10 שניות בחלון אחר, יישומי הרקע מקבלים בחזרה את הליבות שלהם עד שתחזרו למשחק.</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">יציאה מ-{0}: יישומי הרקע שוחררו</sys:String>
     <sys:String x:Key="GameBoost_Lists">משחקים ויישומים</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">משחקים שנוספו ידנית (שם קובץ הפעלה או נתיב מלא בכל שורה)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">משחקים שלעולם לא יואצו</sys:String>

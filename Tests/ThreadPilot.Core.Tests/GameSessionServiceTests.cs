@@ -156,6 +156,49 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task SwitchingAway_ReleasesBackgroundAfterTheDelay_AndReappliesOnReturn()
+        {
+            using var service = this.CreateService();
+            await service.TickAsync();
+            var gameCpus = this.processes.CpuSets[GamePid].ToList();
+            var backgroundCpus = this.processes.CpuSets[ChromePid].ToList();
+
+            this.foregroundPid = ChromePid;
+            await service.TickAsync();
+            this.clock.Advance(TimeSpan.FromSeconds(9));
+            await service.TickAsync();
+            Assert.Equal(backgroundCpus, this.processes.CpuSets[ChromePid]);
+
+            this.clock.Advance(TimeSpan.FromSeconds(1));
+            for (var i = 0; i < 6; i++)
+            {
+                await service.TickAsync(); // the periodic rescan must not move it back
+            }
+
+            Assert.Empty(this.processes.CpuSets[ChromePid]);
+            Assert.Equal(gameCpus, this.processes.CpuSets[GamePid]);
+
+            this.foregroundPid = GamePid;
+            await service.TickAsync();
+            Assert.Equal(backgroundCpus, this.processes.CpuSets[ChromePid]);
+        }
+
+        [Fact]
+        public async Task SwitchingAway_WithTheOptionOff_KeepsBackgroundMoved()
+        {
+            this.settings.GameBoostReleaseOnSwitch = false;
+            using var service = this.CreateService();
+            await service.TickAsync();
+
+            this.foregroundPid = ChromePid;
+            await service.TickAsync();
+            this.clock.Advance(TimeSpan.FromSeconds(30));
+            await service.TickAsync();
+
+            Assert.NotEmpty(this.processes.CpuSets[ChromePid]);
+        }
+
+        [Fact]
         public async Task UnwritableJournal_PreventsGameBoostChanges()
         {
             Directory.CreateDirectory(this.journalPath);

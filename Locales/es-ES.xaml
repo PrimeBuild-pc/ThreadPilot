@@ -667,6 +667,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">Aislamiento también mueve otras aplicaciones secundarias (ayudantes de lanzadores, reproductores multimedia, aplicaciones de oficina) y pone las aplicaciones en segundo plano seleccionadas en modo de eficiencia (EcoQoS). En esta CPU Windows coloca el juego.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">Subir la prioridad del juego a Por encima de lo normal</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Experimental: mídelo en tus juegos. Nunca Alta ni Tiempo real.</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Liberar las apps en segundo plano al cambiar de ventana</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">Tras 10 segundos en otra ventana, las apps en segundo plano recuperan sus núcleos hasta que vuelvas al juego.</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">Has salido de {0}: apps en segundo plano liberadas</sys:String>
     <sys:String x:Key="GameBoost_Lists">Juegos y aplicaciones</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">Juegos añadidos a mano (un nombre de ejecutable o ruta completa por línea)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">Juegos que nunca se optimizan</sys:String>

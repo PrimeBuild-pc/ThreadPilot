@@ -208,6 +208,9 @@ namespace ThreadPilot.Models
         private bool gameBoostAboveNormalPriority = false;
 
         [ObservableProperty]
+        private bool gameBoostReleaseOnSwitch = true;
+
+        [ObservableProperty]
         private List<string> gameBoostManualGames = new();
 
         [ObservableProperty]
@@ -301,6 +304,7 @@ namespace ThreadPilot.Models
             this.GameBoostEnabled = other.GameBoostEnabled;
             this.GameBoostMode = Enum.IsDefined(other.GameBoostMode) ? other.GameBoostMode : GameBoostMode.Automatic;
             this.GameBoostAboveNormalPriority = other.GameBoostAboveNormalPriority;
+            this.GameBoostReleaseOnSwitch = other.GameBoostReleaseOnSwitch;
             this.GameBoostManualGames = new List<string>(other.GameBoostManualGames ?? new());
             this.GameBoostExcludedGames = new List<string>(other.GameBoostExcludedGames ?? new());
             this.GameBoostApoGames = new List<string>(other.GameBoostApoGames ?? new());
