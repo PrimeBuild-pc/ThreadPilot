@@ -65,6 +65,26 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal([14, 12, 10, 8], [cores[InterruptRole.Gpu], cores[InterruptRole.Usb], cores[InterruptRole.Network], cores[InterruptRole.Audio]]);
         }
 
+        [Theory]
+        [InlineData(4, 0, 4)] // Core Ultra 7 258V, read from the real CPU: the LP E-cores have no L3 and report their own cache index.
+        [InlineData(6, 8, 2)] // Core Ultra 7 155H layout (synthetic): P and E share the L3, the LP E-cores are outside it.
+        public void CoreUltra_LowPowerECoresOutsideTheL3_StillUsesPerformanceCores(int performanceCores, int efficiencyCores, int lowPowerCores)
+        {
+            var sharingL3 = performanceCores + efficiencyCores;
+            var processors = Enumerable.Range(0, sharingL3 + lowPowerCores).Select(cpu => new ProcessorRef(0, (byte)cpu, cpu)).ToList();
+            var topology = CpuTopologySnapshot.Create(
+                processors,
+                efficiencyClasses: processors.ToDictionary(p => p, p => (byte)(p.GlobalIndex < performanceCores ? 2 : p.GlobalIndex < sharingL3 ? 1 : 0)),
+                coreIndexes: processors.ToDictionary(p => p, p => p.GlobalIndex),
+                lastLevelCacheIndexes: processors.ToDictionary(p => p, p => p.GlobalIndex < sharingL3 ? 0 : sharingL3),
+                lastLevelCacheSizes: new Dictionary<int, ulong> { [0] = 12 * MB });
+
+            var cores = Cores(topology);
+
+            Assert.Equal(4, cores.Count);
+            Assert.All(cores.Values, cpu => Assert.InRange(cpu, 1, performanceCores - 1));
+        }
+
         [Fact]
         public void SixCoresOrFewer_ShareNetworkAndAudio()
         {

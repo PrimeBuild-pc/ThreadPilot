@@ -299,7 +299,7 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal("CPU 0", viewModel.HotCpuText);
             Assert.Equal(DeltaKind.None, viewModel.HotDelta.Kind);
             Assert.Equal("nvlddmkm.sys", viewModel.TopDriverText);
-            Assert.Equal("10.00 ms/s", Assert.Single(viewModel.DriverRows).TimeText);
+            Assert.Equal($"{10:F2} ms/s", Assert.Single(viewModel.DriverRows).TimeText);
             Assert.True(File.Exists(harness.BaselinePath));
 
             await viewModel.MeasureAsync();
