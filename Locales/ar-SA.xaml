@@ -902,6 +902,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">يلزم Intel PresentMon 2.6.0 (في Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">تعمل عدة نسخ من اللعبة. أغلق الزائدة وحاول مجددًا.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">انتهت مهلة انتظار الإطارات.</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">دخل الكمبيوتر في وضع السكون أثناء الالتقاط، لذلك تم تجاهله. سجّله مرة أخرى.</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">أُغلقت اللعبة قبل انتهاء المقطع.</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">جارٍ القياس لمدة 30 ثانية…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">رُصدت الإطارات. ابدأ المقطع عندما تكون جاهزًا.</sys:String>

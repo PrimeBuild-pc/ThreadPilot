@@ -902,6 +902,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0(Program Files)이 필요합니다.</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">게임 인스턴스가 여러 개 실행 중입니다. 나머지를 닫고 다시 시도하세요.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">프레임 대기 시간이 초과되었습니다.</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">캡처 중에 PC가 절전 모드로 전환되어 캡처를 폐기했습니다. 다시 기록하세요.</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">구간이 완료되기 전에 게임이 종료되었습니다.</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">30초 측정 중…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">프레임이 감지되었습니다. 준비되면 구간을 시작하세요.</sys:String>

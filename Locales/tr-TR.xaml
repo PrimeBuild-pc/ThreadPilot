@@ -902,6 +902,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 gerekli (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Oyunun birkaç kopyası çalışıyor. Fazlalarını kapatıp yeniden deneyin.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Kare beklerken zaman aşımı oldu.</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">Yakalama sırasında bilgisayar uyku moduna geçti, bu yüzden yakalama atıldı. Yeniden kaydedin.</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">Oyun, bölüm bitmeden kapandı.</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">30 sn ölçülüyor…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">Kareler algılandı. Hazır olduğunuzda bölümü başlatın.</sys:String>

@@ -902,6 +902,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">Wymagany jest Intel PresentMon 2.6.0 (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Działa kilka kopii gry. Zamknij nadmiarowe i spróbuj ponownie.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Upłynął limit czasu oczekiwania na klatki.</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">Komputer przeszedł w stan uśpienia podczas przechwytywania, więc zostało ono odrzucone. Nagraj je ponownie.</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">Gra została zamknięta przed zakończeniem segmentu.</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">Pomiar 30 s…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">Wykryto klatki. Rozpocznij segment, gdy będziesz gotowy.</sys:String>

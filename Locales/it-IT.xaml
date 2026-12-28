@@ -912,6 +912,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">Serve Intel PresentMon 2.6.0 (Programmi).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Sono aperte più copie del gioco. Chiudi quelle in più e riprova.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Tempo scaduto in attesa dei frame.</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">Il PC è andato in sospensione durante la cattura, che è stata scartata. Registrala di nuovo.</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">Il gioco si è chiuso prima della fine del segmento.</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">Misurazione di 30 s…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">Frame rilevati. Avvia il segmento quando sei pronto.</sys:String>

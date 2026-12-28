@@ -912,6 +912,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 is required (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Several copies of the game are running. Close the extras and try again.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Timed out waiting for frames.</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">The PC went to sleep during the capture, so it was discarded. Record it again.</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">The game closed before the segment finished.</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">Measuring 30 s…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">Frames detected. Start the segment when ready.</sys:String>

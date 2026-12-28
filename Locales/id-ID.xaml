@@ -902,6 +902,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 diperlukan (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Beberapa salinan game sedang berjalan. Tutup yang berlebih lalu coba lagi.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Waktu habis menunggu frame.</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">PC masuk mode tidur selama perekaman, sehingga rekaman dibuang. Rekam lagi.</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">Game ditutup sebelum segmen selesai.</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">Mengukur 30 dtk…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">Frame terdeteksi. Mulai segmen saat siap.</sys:String>

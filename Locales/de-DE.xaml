@@ -912,6 +912,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 wird benötigt (Programme).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Mehrere Instanzen des Spiels laufen. Schließe die übrigen und versuche es erneut.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Zeitüberschreitung beim Warten auf Frames.</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">Der PC ist während der Aufnahme in den Ruhezustand gewechselt, daher wurde sie verworfen. Nimm sie erneut auf.</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">Das Spiel wurde vor Ende des Segments geschlossen.</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">Messe 30 s…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">Frames erkannt. Starte das Segment, wenn du bereit bist.</sys:String>

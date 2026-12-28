@@ -902,6 +902,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">Cần Intel PresentMon 2.6.0 (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Có nhiều bản game đang chạy. Đóng các bản thừa rồi thử lại.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Hết thời gian chờ khung hình.</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">Máy tính đã chuyển sang chế độ ngủ trong khi ghi nên bản ghi đã bị loại bỏ. Hãy ghi lại.</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">Game đóng trước khi đoạn ghi kết thúc.</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">Đang đo 30 giây…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">Đã phát hiện khung hình. Bắt đầu đoạn khi sẵn sàng.</sys:String>

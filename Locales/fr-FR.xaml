@@ -912,6 +912,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 est requis (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Plusieurs copies du jeu sont ouvertes. Fermez les autres et réessayez.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Délai dépassé en attendant les images.</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">Le PC s’est mis en veille pendant la capture, elle a donc été rejetée. Recommencez l’enregistrement.</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">Le jeu s'est fermé avant la fin du segment.</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">Mesure de 30 s…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">Images détectées. Démarrez le segment quand vous êtes prêt.</sys:String>

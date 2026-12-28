@@ -902,6 +902,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">به Intel PresentMon 2.6.0 (در Program Files) نیاز است.</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">چند نمونه از بازی در حال اجراست. موارد اضافی را ببندید و دوباره تلاش کنید.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">مهلت انتظار برای فریم‌ها تمام شد.</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">رایانه هنگام ضبط به خواب رفت، بنابراین ضبط کنار گذاشته شد. دوباره ضبط کنید.</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">بازی پیش از پایان بازه بسته شد.</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">۳۰ ثانیه اندازه‌گیری…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">فریم‌ها شناسایی شدند. هر وقت آماده بودید بازه را شروع کنید.</sys:String>

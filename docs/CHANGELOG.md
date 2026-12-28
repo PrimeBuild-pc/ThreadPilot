@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- A guided capture during which the PC went to sleep is now discarded with a message, instead of being saved with one huge frame.
+- While the screen is off, an open window stops refreshing. Process monitoring, rules and Game Boost keep running.
 - 13 new interface languages (20 in total): Vietnamese, Traditional Chinese, Hebrew, Korean, Japanese, Polish, Brazilian Portuguese, Turkish, Arabic, Indonesian, Persian, Hungarian and Ukrainian.
 - Hebrew, Arabic and Persian use a right-to-left layout; paths, commands and graphs stay left to right.
 - The Windows display language now selects the matching interface language, including Traditional or Simplified Chinese.

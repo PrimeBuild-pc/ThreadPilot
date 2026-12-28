@@ -912,6 +912,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">Требуется Intel PresentMon 2.6.0 (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Запущено несколько копий игры. Закройте лишние и повторите.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Истекло время ожидания кадров.</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">Во время захвата компьютер перешёл в спящий режим, поэтому запись отброшена. Запишите её ещё раз.</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">Игра закрылась до окончания отрезка.</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">Измерение 30 с…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">Кадры обнаружены. Начните отрезок, когда будете готовы.</sys:String>
