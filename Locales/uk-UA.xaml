@@ -1692,4 +1692,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Правила: {0} · Застосовано: {1} · З помилкою: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">Активна: {0} · Схеми: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Як рекомендовано: {0} з {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU, відібраний у гри</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">Перевести {0} у фон</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">{0} додано до фонових програм Game Boost</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} додано до фонових програм Game Boost. Game Boost вимкнено: увімкніть його в налаштуваннях.</sys:String>
 </ResourceDictionary>

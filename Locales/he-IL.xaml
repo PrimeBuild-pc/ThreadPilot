@@ -1692,4 +1692,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">כללים: {0} · הוחלו: {1} · נכשלו: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">פעילה: {0} · תוכניות: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">לפי ההמלצה: {0} מתוך {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">מעבד שנלקח מהמשחק</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">העברת {0} לרקע</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">{0} נוסף ליישומי הרקע של Game Boost</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} נוסף ליישומי הרקע של Game Boost. ‏Game Boost כבוי: אפשר להפעיל אותו בהגדרות.</sys:String>
 </ResourceDictionary>

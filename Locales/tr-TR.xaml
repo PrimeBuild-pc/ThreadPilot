@@ -1692,4 +1692,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Kural: {0} · Uygulanan: {1} · Başarısız: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">Etkin: {0} · Plan: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Önerildiği gibi: {0} / {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">Oyundan alınan CPU</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">{0} uygulamasını arka plana al</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">{0}, Game Boost arka plan uygulamalarına eklendi</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0}, Game Boost arka plan uygulamalarına eklendi. Game Boost kapalı: ayarlardan açın.</sys:String>
 </ResourceDictionary>

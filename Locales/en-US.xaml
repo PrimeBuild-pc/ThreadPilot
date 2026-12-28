@@ -1692,4 +1692,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Rules: {0} · Applied: {1} · Failed: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">Active: {0} · Plans: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">As suggested: {0} of {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU taken from the game</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">Move {0} to the background</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">{0} was added to Game Boost's background apps</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} was added to Game Boost's background apps. Game Boost is off: turn it on in Tweaks.</sys:String>
 </ResourceDictionary>
