@@ -329,7 +329,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">پردازنده ایده‌آل {0} (نه پردازنده‌ای که روی آن اجرا می‌شود).</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">وابستگی سخت این تخصیص را در بر ندارد.</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">اعمال هسته‌ها</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">اعمال انتخاب پردازنده در انتظار با حالت انتخاب‌شده و بررسی وضعیت ویندوز</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">تخصیص پردازنده را اعمال و به عنوان قانون ذخیره کن</sys:String>
     
     <sys:String x:Key="ProcessView_SetCpuPriority">تنظیم اولویت پردازنده</sys:String>
@@ -368,7 +367,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">باز کردن محل فایل اجرایی</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">پاک کردن CPU Sets</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">ماسک در انتظار را برای اقدام‌های وابستگی در منوی ردیف انتخاب کنید</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">  اولویت</sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">پردازنده: در دسترس نیست</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">حافظه: در دسترس نیست</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">اولویت پردازنده: در دسترس نیست</sys:String>
@@ -390,11 +388,8 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">بالاتر از عادی</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">پایین‌تر از عادی</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">بالا</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">بیکار</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">کم</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">عادی</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">Real Time</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">دسته‌ای</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">سفارشی</sys:String>
     
     <sys:String x:Key="ProcessView_HasWindow">دارای پنجره</sys:String>
@@ -428,7 +423,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">رویدادهای پایش پردازش</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">اعلان خطا</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">اعلان‌های Game Boost</sys:String>
-    <sys:String x:Key="SettingsView_Duration">مدت (میلی‌ثانیه):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">اعلان آزمایشی</sys:String>
     
     <sys:String x:Key="SettingsView_SystemTray">ناحیه اعلان</sys:String>
@@ -822,7 +816,6 @@
     <sys:String x:Key="Settings_ImportReplaceRules">جایگزینی با {0} قانون درون‌برده</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">اعمال</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">خودکارسازی متوقف موقت است. تغییرات دستی همچنان کار می‌کنند؛ قوانین ذخیره‌شده تا ادامه پایش اعمال نمی‌شوند.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">واگرد آخرین تغییر</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">پردازش نمایش‌داده‌شده</sys:String>
@@ -845,7 +838,6 @@
     <sys:String x:Key="ProcessView_Columns">ستون‌ها</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">اولویت</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">هسته‌های پردازنده</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">قانون</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">حافظه</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
@@ -1627,7 +1619,6 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">نام طرح توان لازم است</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">هسته‌های فیزیکی ({0}) - {1} هسته</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">پاک‌سازی ThreadPilot پیش از حذف نصب</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">انتخاب ماسک در اینجا فقط پیش‌تنظیم را ویرایش می‌کند. تا وقتی آن را روی یک فرایند اعمال نکنید یا در قانون فرایند ذخیره نکنید، وابستگی CPU تغییر نمی‌کند.</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">انتخاب ماسک در اینجا فقط پیش‌تنظیم را ویرایش می‌کند. تا وقتی آن را روی یک فرایند اعمال نکنید یا در قانون فرایند ذخیره نکنید، وابستگی CPU تغییر نمی‌کند.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">استفاده‌شده</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">سنجه‌های زنده:</sys:String>

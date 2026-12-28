@@ -329,7 +329,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">ідеальний процесор {0} (не той, на якому виконується).</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">Жорстка прив'язка не містить цього призначення.</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">Застосувати ядра</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">Застосувати очікуваний вибір CPU у вибраному режимі та перевірити стан Windows</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">Застосувати призначення CPU і зберегти як правило</sys:String>
     
     <sys:String x:Key="ProcessView_SetCpuPriority">Задати пріоритет CPU</sys:String>
@@ -368,7 +367,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">Відкрити розташування файлу</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">Очистити CPU Sets</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">Виберіть очікувану маску для дій прив'язки в контекстному меню рядка</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">  Пріоритет</sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">CPU: недоступно</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">Пам'ять: недоступно</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">Пріоритет CPU: недоступно</sys:String>
@@ -390,11 +388,8 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">Вище звичайного</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">Нижче звичайного</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">Високий</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">Бездіяльність</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">Низький</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">Звичайний</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">Реального часу</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">Пакетний</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">Власний</sys:String>
     
     <sys:String x:Key="ProcessView_HasWindow">Має вікно</sys:String>
@@ -428,7 +423,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">Події моніторингу процесів</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">Сповіщення про помилки</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">Сповіщення Game Boost</sys:String>
-    <sys:String x:Key="SettingsView_Duration">Тривалість (мс):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">Тестове сповіщення</sys:String>
     
     <sys:String x:Key="SettingsView_SystemTray">Область сповіщень</sys:String>
@@ -822,7 +816,6 @@
     <sys:String x:Key="Settings_ImportReplaceRules">Замінити імпортованими правилами ({0})</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">Застосувати</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">Автоматизацію призупинено. Ручні зміни працюють; збережені правила не застосовуються, доки моніторинг не відновлено.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Скасувати останню зміну</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">процесів показано</sys:String>
@@ -845,7 +838,6 @@
     <sys:String x:Key="ProcessView_Columns">Стовпці</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">Пріоритет</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">Ядра CPU</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">Правило</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">Пам'ять</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
@@ -1627,7 +1619,6 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">Потрібна назва схеми живлення</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Фізичні ядра ({0}) - ядер: {1}</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Очистити ThreadPilot перед видаленням</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">Вибір маски тут лише редагує шаблон. Прив’язка до ЦП не змінюється, доки ви не застосуєте маску до процесу або не збережете її в правилі процесу.</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Вибір маски тут лише редагує шаблон. Прив’язка до ЦП не змінюється, доки ви не застосуєте маску до процесу або не збережете її в правилі процесу.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">використано</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Метрики в реальному часі:</sys:String>

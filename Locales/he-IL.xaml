@@ -329,7 +329,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">מעבד אידיאלי {0} (לא המעבד שבו הוא רץ).</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">הזיקה הקשיחה אינה כוללת הקצאה זו.</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">החל ליבות</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">החלת בחירת המעבדים הממתינה במצב שנבחר ואימות המצב ב-Windows</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">החל הקצאת מעבד ושמור ככלל</sys:String>
     
     <sys:String x:Key="ProcessView_SetCpuPriority">הגדר עדיפות מעבד</sys:String>
@@ -368,7 +367,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">פתח את מיקום קובץ ההפעלה</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">נקה CPU Sets</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">בחירת המסכה הממתינה לפעולות זיקה בתפריט ההקשר של השורה</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">  עדיפות</sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">מעבד: לא זמין</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">זיכרון: לא זמין</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">עדיפות מעבד: לא זמינה</sys:String>
@@ -390,11 +388,8 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">מעל הרגיל</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">מתחת לרגיל</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">גבוהה</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">במנוחה</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">נמוכה</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">רגילה</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">זמן אמת</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">אצווה</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">מותאם אישית</sys:String>
     
     <sys:String x:Key="ProcessView_HasWindow">יש חלון</sys:String>
@@ -428,7 +423,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">אירועי ניטור תהליכים</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">התראות שגיאה</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">התראות Game Boost</sys:String>
-    <sys:String x:Key="SettingsView_Duration">משך (ms):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">בדוק התראה</sys:String>
     
     <sys:String x:Key="SettingsView_SystemTray">מגש המערכת</sys:String>
@@ -822,7 +816,6 @@
     <sys:String x:Key="Settings_ImportReplaceRules">החלף ב-{0} כללים מיובאים</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">החל</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">האוטומציה מושהית. שינויים ידניים עדיין פועלים; כללים שמורים אינם מוחלים עד לחידוש הניטור.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">בטל את השינוי האחרון</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">תהליכים מוצגים</sys:String>
@@ -845,7 +838,6 @@
     <sys:String x:Key="ProcessView_Columns">עמודות</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">עדיפות</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">ליבות מעבד</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">כלל</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">מעבד</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">זיכרון</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
@@ -1627,7 +1619,6 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">נדרש שם תוכנית צריכת החשמל</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">ליבות פיזיות ({0}) - {1} ליבות</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">ניקוי ThreadPilot לפני הסרת ההתקנה</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">בחירת מסכה כאן רק עורכת את ההגדרה הקבועה מראש. זיקת המעבד לא משתנה עד שתחיל אותה על תהליך או תשמור אותה בכלל תהליך.</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">בחירת מסכה כאן רק עורכת את ההגדרה הקבועה מראש. זיקת המעבד לא משתנה עד שתחיל אותה על תהליך או תשמור אותה בכלל תהליך.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">בשימוש</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">מדדים חיים:</sys:String>

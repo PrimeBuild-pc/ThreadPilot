@@ -329,7 +329,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">CPU ideal {0} (bukan CPU tempatnya berjalan).</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">Afinitas keras tidak mencakup penetapan ini.</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">Terapkan inti</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">Terapkan pilihan CPU tertunda dengan mode terpilih dan verifikasi keadaan Windows</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">Terapkan penetapan CPU dan simpan sebagai aturan</sys:String>
     
     <sys:String x:Key="ProcessView_SetCpuPriority">Tetapkan prioritas CPU</sys:String>
@@ -368,7 +367,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">Buka lokasi file eksekusi</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">Hapus CPU Sets</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">Pilih mask tertunda untuk tindakan afinitas di menu konteks baris</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">  Prioritas</sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">CPU: tidak tersedia</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">Memori: tidak tersedia</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">Prioritas CPU: tidak tersedia</sys:String>
@@ -390,11 +388,8 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">Di atas normal</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">Di bawah normal</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">Tinggi</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">Menganggur</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">Rendah</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">Normal</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">Realtime</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">Batch</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">Kustom</sys:String>
     
     <sys:String x:Key="ProcessView_HasWindow">Punya jendela</sys:String>
@@ -428,7 +423,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">Peristiwa pemantauan proses</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">Notifikasi kesalahan</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">Notifikasi Game Boost</sys:String>
-    <sys:String x:Key="SettingsView_Duration">Durasi (md):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">Uji notifikasi</sys:String>
     
     <sys:String x:Key="SettingsView_SystemTray">Baki sistem</sys:String>
@@ -822,7 +816,6 @@
     <sys:String x:Key="Settings_ImportReplaceRules">ganti dengan {0} aturan impor</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">Terapkan</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">Otomatisasi dijeda. Perubahan manual tetap berfungsi; aturan tersimpan tidak diterapkan sampai pemantauan dilanjutkan.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Urungkan perubahan terakhir</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">proses ditampilkan</sys:String>
@@ -845,7 +838,6 @@
     <sys:String x:Key="ProcessView_Columns">Kolom</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">Prioritas</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">Inti CPU</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">Aturan</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">Memori</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
@@ -1627,7 +1619,6 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">Nama paket daya wajib diisi</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Core Fisik ({0}) - {1} core</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Bersihkan ThreadPilot sebelum dicopot</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">Memilih mask di sini hanya mengedit preset. Afinitas CPU tidak berubah sampai Anda menerapkannya ke proses atau menyimpannya dalam aturan proses.</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Memilih mask di sini hanya mengedit preset. Afinitas CPU tidak berubah sampai Anda menerapkannya ke proses atau menyimpannya dalam aturan proses.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">terpakai</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Metrik langsung:</sys:String>

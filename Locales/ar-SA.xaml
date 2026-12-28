@@ -329,7 +329,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">المعالج المثالي {0} (وليس المعالج الذي يعمل عليه).</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">التقارب الصارم لا يتضمن هذا التعيين.</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">تطبيق الأنوية</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">تطبيق تحديد المعالج المعلق بالوضع المحدد والتحقق من حالة Windows</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">تطبيق تعيين المعالج وحفظه كقاعدة</sys:String>
     
     <sys:String x:Key="ProcessView_SetCpuPriority">تعيين أولوية المعالج</sys:String>
@@ -368,7 +367,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">فتح موقع الملف التنفيذي</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">مسح CPU Sets</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">حدد القناع المعلق لإجراءات التقارب في القائمة السياقية للصف</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">  الأولوية</sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">المعالج: غير متاح</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">الذاكرة: غير متاحة</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">أولوية المعالج: غير متاحة</sys:String>
@@ -390,11 +388,8 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">أعلى من العادية</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">أقل من العادية</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">عالية</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">خاملة</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">منخفضة</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">عادية</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">الوقت الحقيقي</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">دفعية</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">مخصصة</sys:String>
     
     <sys:String x:Key="ProcessView_HasWindow">له نافذة</sys:String>
@@ -428,7 +423,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">أحداث مراقبة العمليات</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">إشعارات الأخطاء</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">إشعارات Game Boost</sys:String>
-    <sys:String x:Key="SettingsView_Duration">المدة (مللي ثانية):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">إشعار تجريبي</sys:String>
     
     <sys:String x:Key="SettingsView_SystemTray">علبة النظام</sys:String>
@@ -822,7 +816,6 @@
     <sys:String x:Key="Settings_ImportReplaceRules">استبدالها بـ {0} من القواعد المستوردة</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">تطبيق</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">الأتمتة متوقفة مؤقتًا. تظل التغييرات اليدوية تعمل؛ ولا تُطبق القواعد المحفوظة حتى تُستأنف المراقبة.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">التراجع عن آخر تغيير</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">عمليات معروضة</sys:String>
@@ -845,7 +838,6 @@
     <sys:String x:Key="ProcessView_Columns">الأعمدة</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">الأولوية</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">أنوية المعالج</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">القاعدة</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">الذاكرة</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
@@ -1627,7 +1619,6 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">اسم خطة الطاقة مطلوب</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">الأنوية الفعلية ({0}) - {1} من الأنوية</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">تنظيف ThreadPilot قبل إلغاء التثبيت</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">اختيار قناع هنا يعدّل الإعداد المسبق فقط. لا يتغير ارتباط المعالج حتى تطبّق القناع على عملية أو تحفظه في قاعدة عملية.</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">اختيار قناع هنا يعدّل الإعداد المسبق فقط. لا يتغير ارتباط المعالج حتى تطبّق القناع على عملية أو تحفظه في قاعدة عملية.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">مستخدمة</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">المقاييس المباشرة:</sys:String>

@@ -333,7 +333,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">Ideal CPU {0} (not the CPU it is running on).</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">Hard affinity does not include this assignment.</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">Apply cores</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">Apply the pending CPU selection with the selected mode and verify the Windows state</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">Apply CPU Assignment and Save as Rule</sys:String>
     
     <sys:String x:Key="ProcessView_SetCpuPriority">Set CPU Priority</sys:String>
@@ -372,7 +371,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">Open Executable Location</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">Clear CPU Sets</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">Select the pending mask for row context-menu affinity actions</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">  Priority </sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">CPU: unavailable</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">Memory: unavailable</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">CPU priority: unavailable</sys:String>
@@ -394,11 +392,8 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">Above Normal</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">Below Normal</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">High</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">Idle</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">Low</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">Normal</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">Realtime</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">Batch</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">Custom</sys:String>
     
     <sys:String x:Key="ProcessView_HasWindow">Has Window</sys:String>
@@ -432,7 +427,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">Process monitoring events</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">Error notifications</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost notifications</sys:String>
-    <sys:String x:Key="SettingsView_Duration">Duration (ms):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">Test Notification</sys:String>
     
     <sys:String x:Key="SettingsView_SystemTray">System Tray</sys:String>
@@ -826,7 +820,6 @@
     <sys:String x:Key="Settings_ImportReplaceRules">replace with {0} imported rules</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">Apply</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">Automation is paused. Manual changes still work; saved rules are not applied until monitoring resumes.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Undo last change</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">processes shown</sys:String>
@@ -849,7 +842,6 @@
     <sys:String x:Key="ProcessView_Columns">Columns</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">Priority</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">CPU cores</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">Rule</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">Memory</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
@@ -1637,7 +1629,6 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">Power plan name is required</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Physical cores ({0}) - {1} cores</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Clean up ThreadPilot before uninstalling</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">Selecting a mask here only edits the preset. It does not change CPU affinity until you apply it to a process or save it in a process rule.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">utilized</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Live metrics:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Last metric update:</sys:String>

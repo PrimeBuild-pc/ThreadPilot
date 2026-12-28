@@ -333,7 +333,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">理想 CPU {0}（不是它正在运行的 CPU）。</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">硬亲和性不包含此分配。</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">应用核心</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">使用所选模式应用待处理 CPU 选择，并验证 Windows 状态</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">应用 CPU 分配并保存为规则</sys:String>
     
     <sys:String x:Key="ProcessView_SetCpuPriority">设置 CPU 优先级</sys:String>
@@ -372,7 +371,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">打开可执行文件位置</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">清除 CPU 集</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">为行上下文菜单关联性操作选择待处理掩码</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">  优先级 </sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">CPU: 不可用</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">内存: 不可用</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">CPU 优先级: 不可用</sys:String>
@@ -394,11 +392,8 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">高于正常</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">低于正常</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">高</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">空闲</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">低</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">正常</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">实时</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">批处理</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">自定义</sys:String>
     
     <sys:String x:Key="ProcessView_HasWindow">有窗口</sys:String>
@@ -432,7 +427,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">进程监控事件</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">错误与异常通知</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost 通知</sys:String>
-    <sys:String x:Key="SettingsView_Duration">持续显示时间 (毫秒):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">测试通知发送</sys:String>
     
     <sys:String x:Key="SettingsView_SystemTray">系统托盘栏</sys:String>
@@ -826,7 +820,6 @@
     <sys:String x:Key="Settings_ImportReplaceRules">替换为 {0} 条导入的规则</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">应用</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">自动化已暂停。手动更改仍然有效；恢复监控之前不会应用已保存的规则。</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">撤销上次更改</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">个进程已显示</sys:String>
@@ -849,7 +842,6 @@
     <sys:String x:Key="ProcessView_Columns">列</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">优先级</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">CPU 核心</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">规则</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">内存</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
@@ -1637,7 +1629,6 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">必须填写电源计划名称</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">物理核心 ({0}) - {1} 个核心</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">卸载前清理 ThreadPilot</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">在此选择掩码只会编辑预设。只有将其应用到进程或保存到进程规则后，CPU 关联性才会改变。</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">已使用</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">实时指标：</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">指标上次更新：</sys:String>
