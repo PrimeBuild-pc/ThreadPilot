@@ -924,6 +924,11 @@
     <sys:String x:Key="CaptureComparison_ContextChanges">التغييرات أثناء القياس</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">إصدار ThreadPilot</sys:String>
     <sys:String x:Key="CaptureComparison_ContextUnavailable">غير متوفر</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">أكثر العمليات الأخرى نشاطًا (متوسط المعالج)</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">السبب المرجّح للإطارات البطيئة</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">لا توجد إطارات بطيئة</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: {1}% من المعالج في الثواني ذات الإطارات البطيئة، و{2}% في غيرها</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">لم يُعثر على السبب</sys:String>
     <sys:String x:Key="CaptureComparison_ContextNothing">لا شيء</sys:String>
     <sys:String x:Key="CaptureComparison_On">مفعّل</sys:String>
     <sys:String x:Key="CaptureComparison_Off">متوقف</sys:String>

@@ -924,6 +924,11 @@
     <sys:String x:Key="CaptureComparison_ContextChanges">تغییرات هنگام اندازه‌گیری</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">نسخهٔ ThreadPilot</sys:String>
     <sys:String x:Key="CaptureComparison_ContextUnavailable">در دسترس نیست</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">پرمصرف‌ترین پردازش‌های دیگر (میانگین CPU)</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">علت احتمالی فریم‌های کند</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">فریم کندی وجود ندارد</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: {1}% CPU در ثانیه‌های دارای فریم کند، {2}% در بقیه</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">علتی پیدا نشد</sys:String>
     <sys:String x:Key="CaptureComparison_ContextNothing">هیچ‌کدام</sys:String>
     <sys:String x:Key="CaptureComparison_On">روشن</sys:String>
     <sys:String x:Key="CaptureComparison_Off">خاموش</sys:String>

@@ -924,6 +924,11 @@
     <sys:String x:Key="CaptureComparison_ContextChanges">測量期間的變更</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">ThreadPilot 版本</sys:String>
     <sys:String x:Key="CaptureComparison_ContextUnavailable">無法取得</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">負載最高的其他處理程序（平均 CPU）</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">慢速影格的可能原因</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">沒有慢速影格</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}：出現慢速影格的秒數內使用 CPU {1}%，其他時間 {2}%</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">找不到原因</sys:String>
     <sys:String x:Key="CaptureComparison_ContextNothing">無</sys:String>
     <sys:String x:Key="CaptureComparison_On">開</sys:String>
     <sys:String x:Key="CaptureComparison_Off">關</sys:String>

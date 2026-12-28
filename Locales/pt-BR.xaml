@@ -924,6 +924,11 @@
     <sys:String x:Key="CaptureComparison_ContextChanges">Mudanças durante a medição</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">Versão do ThreadPilot</sys:String>
     <sys:String x:Key="CaptureComparison_ContextUnavailable">Indisponível</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">Outros processos mais pesados (CPU média)</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">Causa provável dos quadros lentos</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">Nenhum quadro lento</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: {1}% de CPU nos segundos com quadros lentos, {2}% nos demais</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">Causa não encontrada</sys:String>
     <sys:String x:Key="CaptureComparison_ContextNothing">Nenhum</sys:String>
     <sys:String x:Key="CaptureComparison_On">Ativado</sys:String>
     <sys:String x:Key="CaptureComparison_Off">Desativado</sys:String>
