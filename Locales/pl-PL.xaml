@@ -1010,6 +1010,7 @@
     <sys:String x:Key="Interrupts_HardwareMaxFormat">Sprzęt: {0} · do {1} komunikatów</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Już ustawione</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Zostanie ustawione</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. Na rdzeniu dźwięku, bo obsługuje {1}, a nie ma myszy ani klawiatury</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programy {0:F1}% · sterowniki {1:F1}% · przerwań/s: {2:N0}</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Oparte na linii</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Nieudostępnione</sys:String>

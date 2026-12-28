@@ -146,6 +146,76 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task ShowLayout_SaysWhyAUsbControllerIsOnTheAudioCore()
+        {
+            var harness = new Harness();
+            harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>()))
+                .ReturnsAsync([Device("XHCI1", deviceClass: "USB"), Device("XHCI2", deviceClass: "USB")]);
+            harness.Diagnostics.Setup(service => service.GetUsbAudioControllersAsync(It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new Dictionary<string, string> { ["PCI\\XHCI1"] = "Headphones (DAC)" });
+            var viewModel = harness.CreateViewModel();
+            await viewModel.LoadAsync();
+            IReadOnlyList<InterruptLayoutPreviewRow>? shown = null;
+            viewModel.ShowLayoutDialog = rows =>
+            {
+                shown = rows;
+                return null;
+            };
+
+            await viewModel.ShowLayoutAsync();
+
+            Assert.Equal(
+                "Will be set. On the audio core because it carries Headphones (DAC) and no mouse or keyboard",
+                shown![0].StatusText);
+            Assert.NotEqual(shown[0].CpuText, shown[1].CpuText);
+            Assert.Equal("Will be set", shown[1].StatusText);
+        }
+
+        [Fact]
+        public async Task ShowLayout_StillOpensWhenUsbAudioCannotBeRead()
+        {
+            var harness = new Harness();
+            harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>())).ReturnsAsync([Device("XHCI", deviceClass: "USB")]);
+            harness.Diagnostics.Setup(service => service.GetUsbAudioControllersAsync(It.IsAny<CancellationToken>())).ThrowsAsync(new InvalidOperationException("no audio"));
+            var viewModel = harness.CreateViewModel();
+            await viewModel.LoadAsync();
+            IReadOnlyList<InterruptLayoutPreviewRow>? shown = null;
+            viewModel.ShowLayoutDialog = rows =>
+            {
+                shown = rows;
+                return null;
+            };
+
+            await viewModel.ShowLayoutAsync();
+
+            Assert.Equal("Will be set", Assert.Single(shown!).StatusText);
+            Assert.False(viewModel.HasError);
+        }
+
+        [Fact]
+        public async Task ApplyAgain_KeepsTheUsbAudioControllerOnTheAudioCore()
+        {
+            var harness = new Harness();
+            var usb = Device("XHCI", deviceClass: "USB");
+            var audio = new Dictionary<string, string> { [usb.InstanceId] = "Headphones (DAC)" };
+            harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>())).ReturnsAsync([usb]);
+            harness.Diagnostics.Setup(service => service.GetUsbAudioControllersAsync(It.IsAny<CancellationToken>())).ReturnsAsync(audio);
+            harness.Tweaks.Setup(service => service.GetResetByDriverInstanceIds()).Returns([usb.InstanceId]);
+            IReadOnlyList<InterruptChange>? written = null;
+            harness.Tweaks.Setup(service => service.ApplyAsync(It.IsAny<IReadOnlyList<InterruptChange>>()))
+                .Callback<IReadOnlyList<InterruptChange>>(changes => written = changes)
+                .ReturnsAsync(InterruptWriteResult.Ok);
+            var viewModel = harness.CreateViewModel();
+            viewModel.ConfirmPrompt = (_, _) => true;
+            await viewModel.LoadAsync();
+
+            await viewModel.ApplyAgainAsync();
+
+            // Eight cores without SMT, equal classes: graphics 7, USB 6, network 5, audio 4.
+            Assert.Equal(1UL << 4, Assert.Single(written!).AffinityMask);
+        }
+
+        [Fact]
         public async Task ShowLayout_ApplyWithRestartWritesRestartsTheDevicesAndMeasuresAgain()
         {
             var harness = new Harness();

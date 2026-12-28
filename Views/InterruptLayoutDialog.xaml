@@ -5,7 +5,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         Title="{DynamicResource InterruptsView_LayoutTitle}"
-        Width="640"
+        Width="760"
         SizeToContent="Height"
         MaxHeight="720"
         WindowStartupLocation="CenterOwner"
@@ -32,7 +32,7 @@
                 <Grid Margin="0,0,0,4">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="110"/>
+                        <ColumnDefinition Width="130"/>
                         <ColumnDefinition Width="24"/>
                         <ColumnDefinition Width="70"/>
                         <ColumnDefinition Width="*"/>
@@ -66,14 +66,13 @@
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="130"/>
                                         <ColumnDefinition Width="24"/>
                                         <ColumnDefinition Width="70"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Text="{Binding DeviceName}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextTrimming="CharacterEllipsis"
-                                               ToolTip="{Binding DeviceName}" Margin="0,0,8,0"/>
-                                    <TextBlock Grid.Column="1" Text="{Binding FromText}" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding DeviceName}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextWrapping="Wrap" Margin="0,0,12,0"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding FromText}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,8,0"/>
                                     <TextBlock Grid.Column="2" Text="→" Foreground="{DynamicResource TextSecondaryBrush}"/>
                                     <TextBlock Grid.Column="3" Text="{Binding CpuText}" FontWeight="SemiBold">
                                         <TextBlock.Style>

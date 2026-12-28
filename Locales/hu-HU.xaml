@@ -1010,6 +1010,7 @@
     <sys:String x:Key="Interrupts_HardwareMaxFormat">Hardver: {0} · legfeljebb {1} üzenet</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Már beállítva</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Be lesz állítva</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. A hang magján, mert ehhez csatlakozik: {1}, egér vagy billentyűzet viszont nem</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programok {0:F1}% · illesztőprogramok {1:F1}% · {2:N0} megszakítás/mp</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Vonalalapú</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Nem elérhető</sys:String>
