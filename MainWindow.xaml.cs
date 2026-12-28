@@ -68,6 +68,7 @@ namespace ThreadPilot
         private double previousAppContentOpacity = 1;
         private TaskCompletionSource<MessageBoxResult>? unsavedSettingsDialogCompletionSource;
         private bool isSilentStartupMode;
+        private bool showRequestedDuringSilentStartup;
         private bool showStartupMinimizedSuggestionOnReady;
         private IPowerPlanService? trayPowerPlanService;
 

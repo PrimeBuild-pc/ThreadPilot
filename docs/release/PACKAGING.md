@@ -62,7 +62,7 @@ Shared packaging defaults are in `Directory.Publish.props`.
 
 Release baseline requirements:
 
-- Executable manifest must use requireAdministrator so portable and installed builds always launch elevated.
+- Executable manifest: `app.manifest` (`asInvoker`) for installed and portable builds, which elevate themselves at startup; `app.store.manifest` (`requireAdministrator`) for the Store build. See [the design note](../design/uac-free-launch.md).
 - Inno Setup compile warnings target: 0.
 - Build and test stages must pass before packaging.
 

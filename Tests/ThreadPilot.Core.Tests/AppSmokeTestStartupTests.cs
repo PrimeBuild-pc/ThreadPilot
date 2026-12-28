@@ -9,7 +9,7 @@ namespace ThreadPilot.Core.Tests
 
             var smokeTestBranchIndex = source.IndexOf("if (startupMode.IsSmokeTest)", StringComparison.Ordinal);
             var elevationIndex = source.IndexOf("GetRequiredService<IElevationService>", StringComparison.Ordinal);
-            var mutexIndex = source.IndexOf("Global\\\\ThreadPilot_SingleInstance", StringComparison.Ordinal);
+            var mutexIndex = source.IndexOf("AppInstance.MutexName", StringComparison.Ordinal);
             var baseStartupIndex = source.IndexOf("base.OnStartup(e);", StringComparison.Ordinal);
             var mainWindowIndex = source.IndexOf("GetRequiredService<MainWindow>", StringComparison.Ordinal);
 

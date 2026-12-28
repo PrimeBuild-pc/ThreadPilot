@@ -7,6 +7,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
+    <!-- Not the Main that WPF generates: the SYSTEM broker must end before the app is loaded. -->
+    <StartupObject>ThreadPilot.Program</StartupObject>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>assets\icons\ico.ico</ApplicationIcon>
     <PublishSingleFile>true</PublishSingleFile>
@@ -31,6 +33,7 @@
 
   <PropertyGroup Condition="'$(StorePackage)' == 'true'">
     <DefineConstants>$(DefineConstants);MSIX_STORE</DefineConstants>
+    <ApplicationManifest>app.store.manifest</ApplicationManifest>
   </PropertyGroup>
 
   <ItemGroup>

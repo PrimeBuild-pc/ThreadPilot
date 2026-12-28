@@ -5,7 +5,7 @@ namespace ThreadPilot.Cli.Protocol
     using System.IO;
 
     /// <summary>
-    /// "Start in the tray" handed from tp to the app started by the ThreadPilot_Launch task, which takes no arguments.
+    /// "Start in the tray" handed from tp to the app started by the launch task, which takes no arguments.
     /// A file and not a task argument: any program of the user can run the task, and a marker can only ask for the tray.
     /// The elevated app only reads the marker's time, never writes or deletes it: the user controls this path and could
     /// redirect it (junction + object manager link) to make an elevated delete hit any file.

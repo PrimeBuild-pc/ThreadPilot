@@ -244,6 +244,11 @@
                     // memory release and the low-impact mode that hiding it later applies.
                     this.lastAppliedRefreshState = null;
                     this.ApplyAppRefreshPolicy(AppActivityState.TrayHidden);
+                    if (this.showRequestedDuringSilentStartup)
+                    {
+                        this.ShowWindowFromTray();
+                    }
+
                     return;
                 }
 
@@ -749,6 +754,24 @@
                 // Another process holds the pipe name: the CLI stays off rather than talking through someone else's pipe.
                 this.LogDebug($"Command line control pipe not started: {ex.Message}");
             }
+        }
+
+        // ThreadPilot was opened again while running. A silent start ends by pausing the hidden window's refreshes, so a
+        // window shown before that would stay frozen: wait for the end of the start.
+        internal void ShowForSecondLaunch()
+        {
+            if (this.isPerformingShutdown)
+            {
+                return;
+            }
+
+            if (this.isSilentStartupMode && !this.isInitializationComplete)
+            {
+                this.showRequestedDuringSilentStartup = true;
+                return;
+            }
+
+            this.ShowWindowFromTray();
         }
 
         private void OnShowMainWindowRequested(object? sender, EventArgs e)

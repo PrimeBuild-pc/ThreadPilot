@@ -10,6 +10,10 @@ All notable changes to this project are documented in this file.
 - Hebrew, Arabic and Persian use a right-to-left layout; paths, commands and graphs stay left to right.
 - The Windows display language now selects the matching interface language, including Traditional or Simplified Chinese.
 - Messages that were only in English are now translated in every language.
+- Installed version: with Start with Windows on, opening ThreadPilot no longer shows a UAC prompt. If the launch task does not work, the normal prompt appears. The portable and Store versions still ask at every start.
+- Security: with Start with Windows on, the scheduled tasks of versions up to 1.11.0 let a program of the same user gain administrator rights. The tasks now start ThreadPilot with a clean environment, only administrators can change them, and each user has their own. Setup replaces the old ones; turn Start with Windows off before going back to an older version.
+- Opening ThreadPilot while it is running brings its window to the front, also from the tray, instead of showing a message.
+- Setup opens ThreadPilot at the end without a second UAC prompt.
 - Interrupts page: an optional view under the core load shows, per CPU, the devices configured on it next to the measured interrupt load (read-only).
 - Intel hybrid CPUs: the built-in P-Cores mask selected the E-cores and the E-Cores mask was missing. Both are now correct, and a saved wrong P-Cores mask is repaired. Rules saved from that mask keep their old cores: save them again.
 - Core Ultra CPUs with LP E-cores: the Interrupts page suggests a layout again, and the game diagnostic report shows the cores without L3. Tested on a Core Ultra 7 258V ([details](validation/core-ultra-7-258v.md)).

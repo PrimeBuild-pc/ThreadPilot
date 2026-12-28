@@ -161,6 +161,8 @@ Releases are unsigned until SignPath code signing is active. Compare the file's 
 <summary><strong>Why does it need administrator rights?</strong></summary>
 
 To change settings of other processes. If you decline the UAC prompt, the app exits.
+
+The installed version opens without a UAC prompt while **Start with Windows** is on: it uses a scheduled task that exists only then. With it off, and always for the portable and Microsoft Store versions, Windows asks at every start. See [Troubleshooting](docs/TROUBLESHOOTING.md#uac-prompt-and-elevation).
 </details>
 
 <details>

@@ -13,7 +13,7 @@
 
 `tp` is a small client. It talks to the ThreadPilot app over a local named pipe; the app does the work with the same services the window uses, so a change from `tp` shows up in the window and the other way round.
 
-- If ThreadPilot is not running, commands that need it start it in the tray first (through the startup task when autostart is on, otherwise with a UAC prompt). `tp status` never starts it.
+- If ThreadPilot is not running, commands that need it start it in the tray first (through the UAC-free launch task when Start with Windows is on, otherwise, or if that task starts nothing within 15 seconds, with a UAC prompt). `tp status` never starts it.
 - Reading works from any terminal. **Changing** something (priority, power plan, rules, settings...) needs an administrator terminal, or `sudo tp ...` where Windows sudo is enabled in inline mode. A normal terminal gets exit code 4 and this hint.
 - Every change made with `tp` is recorded in the activity log with source `CLI`. `tp` changes do not show notifications.
 - The pipe is local only: no network access, and only your user account and Administrators can open it.

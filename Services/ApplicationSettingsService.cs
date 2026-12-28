@@ -408,7 +408,7 @@ namespace ThreadPilot.Services
 
         private ApplicationSettingsModel CreateDefaultSettings()
         {
-            var autostartByDefault = !StoreDistribution.IsStoreBuild && ElevatedTaskService.IsProtectedInstallPath(Environment.ProcessPath);
+            var autostartByDefault = !StoreDistribution.IsStoreBuild && InstallPath.IsProtected(Environment.ProcessPath);
             var defaults = new ApplicationSettingsModel
             {
                 Language = LocalizationService.ResolveSystemLanguage(this.systemUiCultureProvider()),

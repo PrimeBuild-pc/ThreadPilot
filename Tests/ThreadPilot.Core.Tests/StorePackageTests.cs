@@ -23,8 +23,8 @@ public sealed class StorePackageTests
     public void StoreTasksCannotOverwriteTheExeChannelsTasks()
     {
         Assert.True(StoreDistribution.IsStoreBuild);
-        var service = new ElevatedTaskService(
-            Microsoft.Extensions.Logging.Abstractions.NullLogger<ElevatedTaskService>.Instance,
+        var service = new StoreTaskService(
+            Microsoft.Extensions.Logging.Abstractions.NullLogger<StoreTaskService>.Instance,
             new Mock<ThreadPilot.Services.Abstractions.IProcessRunner>(MockBehavior.Strict).Object);
         Assert.Equal("ThreadPilot_Store_Launch", service.LaunchTaskName);
         Assert.Equal("ThreadPilot_Store_Startup", service.AutostartTaskName);
@@ -45,7 +45,7 @@ public sealed class StorePackageTests
             var create = Assert.Single(calls, c => c[0] == "/Create");
             Assert.Equal("LIMITED", create[Array.IndexOf(create, "/RL") + 1]);
             Assert.Equal(
-                $"\"{ElevatedTaskService.StoreActivationLauncherPath}\" shell:AppsFolder\\LorenzoMassafra.ThreadPilot_abc!App",
+                $"\"{StoreTaskService.StoreActivationLauncherPath}\" shell:AppsFolder\\LorenzoMassafra.ThreadPilot_abc!App",
                 create[Array.IndexOf(create, "/TR") + 1]);
         }
         finally
@@ -78,7 +78,7 @@ public sealed class StorePackageTests
         Assert.True(StoreDistribution.IsStoreBuild);
         var calls = new System.Collections.Generic.List<string[]>();
         var service = CreateTaskService(calls, () => "LorenzoMassafra.ThreadPilot_abc", query: taskName => taskName == "ThreadPilot_Store_Startup"
-            ? $"<Task><Actions><Exec><Command>{ElevatedTaskService.StoreActivationLauncherPath}</Command></Exec></Actions></Task>"
+            ? $"<Task><Actions><Exec><Command>{StoreTaskService.StoreActivationLauncherPath}</Command></Exec></Actions></Task>"
             : null);
 
         Assert.False(await service.EnsureLaunchTaskAsync());
@@ -88,7 +88,7 @@ public sealed class StorePackageTests
         Assert.DoesNotContain(calls, c => c[0] == "/Delete" && c[2] == "ThreadPilot_Store_Startup");
     }
 
-    private static ElevatedTaskService CreateTaskService(
+    private static StoreTaskService CreateTaskService(
         System.Collections.Generic.List<string[]> calls,
         Func<string?> packageFamilyName,
         Func<string, string?>? query = null)
@@ -104,10 +104,9 @@ public sealed class StorePackageTests
                     ? new ThreadPilot.Services.Abstractions.ProcessRunResult(xml == null ? 1 : 0, xml ?? string.Empty, string.Empty)
                     : new ThreadPilot.Services.Abstractions.ProcessRunResult(0, string.Empty, string.Empty);
             });
-        return new ElevatedTaskService(
-            Microsoft.Extensions.Logging.Abstractions.NullLogger<ElevatedTaskService>.Instance,
+        return new StoreTaskService(
+            Microsoft.Extensions.Logging.Abstractions.NullLogger<StoreTaskService>.Instance,
             runner.Object,
-            executablePathProvider: null,
             currentUserProvider: () => @"TEST\User",
             isProtectedInstallPath: _ => true,
             packageFamilyNameProvider: packageFamilyName);

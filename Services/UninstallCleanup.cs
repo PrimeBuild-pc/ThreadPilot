@@ -11,12 +11,13 @@ using System.Text.RegularExpressions;
 using System.Windows;
 using Microsoft.Win32;
 using Microsoft.Win32.SafeHandles;
+using ThreadPilot.Cli.Protocol;
 using ThreadPilot.Helpers;
 
 internal static partial class UninstallCleanup
 {
     internal const string Argument = "--prepare-uninstall";
-    private const string InstanceMutex = @"Global\ThreadPilot_SingleInstance";
+    private const string InstanceMutex = ThreadPilot.Cli.Protocol.AppInstance.MutexName;
     private const string PackageFamily = "LorenzoMassafra.ThreadPilot_2j208vxf88tt6";
     private const string InstallKey = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{E8F7A3B2-5C4D-4E6F-8A9B-1C2D3E4F5A6B}_is1";
     private const int TokenElevationTypeClass = 18;
@@ -230,7 +231,9 @@ internal static partial class UninstallCleanup
 
                     if (!EventWaitHandle.TryOpenExisting(ShutdownEventName(process.Id), out var signal))
                     {
-                        throw new InvalidOperationException("Close the running copy of ThreadPilot from its tray menu and retry uninstall.");
+                        // Not a running app, or one that is still starting: the mutex check below tells them apart. The
+                        // non-elevated copy that asked for this elevated cleanup, and waits for it, is the first kind.
+                        continue;
                     }
 
                     using (signal)
@@ -259,6 +262,14 @@ internal static partial class UninstallCleanup
         }
     }
 
+    /// <summary>The launch and sign-in tasks of every user of this PC, and those of earlier versions.</summary>
+    internal static string[] ExeTaskNames(IEnumerable<string> registered) =>
+        registered.Where(name =>
+            name.Equals(LaunchTask.LegacyLaunchName, StringComparison.OrdinalIgnoreCase)
+            || name.Equals(LaunchTask.LegacySignInName, StringComparison.OrdinalIgnoreCase)
+            || name.StartsWith(LaunchTask.LaunchPrefix + "S-1-", StringComparison.OrdinalIgnoreCase)
+            || name.StartsWith(LaunchTask.SignInPrefix + "S-1-", StringComparison.OrdinalIgnoreCase)).ToArray();
+
     private static void RemoveStartup(string executable, bool sameUser, List<string> residuals)
     {
         Attempt("Scheduled tasks", residuals, () =>
@@ -268,8 +279,8 @@ internal static partial class UninstallCleanup
             scheduler.Connect();
             dynamic folder = scheduler.GetFolder("\\");
             var names = StoreDistribution.IsStoreBuild
-                ? new[] { "ThreadPilot_Store_Startup", "ThreadPilot_Store_Launch" }
-                : new[] { "ThreadPilot_Startup", "ThreadPilot_Launch" };
+                ? ["ThreadPilot_Store_Startup", "ThreadPilot_Store_Launch"]
+                : ExeTaskNames(new WindowsTaskStore().Names());
 
             foreach (var name in names)
             {
