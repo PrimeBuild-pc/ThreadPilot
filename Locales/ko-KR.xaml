@@ -657,6 +657,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">격리 모드는 더 많은 보조 앱(런처 도우미, 미디어 플레이어, 오피스 앱)도 옮기고 선택한 백그라운드 앱을 효율성 모드(EcoQoS)로 전환합니다. 이 CPU에서는 게임 배치를 여전히 Windows가 결정합니다.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">게임 우선 순위를 '높은 우선 순위'로 올리기</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">실험적 기능입니다. 사용하는 게임에서 직접 측정하세요. '높음'이나 '실시간'은 절대 사용하지 않습니다.</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">다른 창으로 전환하면 백그라운드 앱 해제</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">다른 창에서 10초가 지나면 게임으로 돌아올 때까지 백그라운드 앱이 코어를 되찾습니다.</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">{0}에서 전환: 백그라운드 앱을 해제했습니다</sys:String>
     <sys:String x:Key="GameBoost_Lists">게임 및 앱</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">직접 추가한 게임(한 줄에 실행 파일 이름 또는 전체 경로 하나)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">절대 부스트하지 않는 게임</sys:String>
@@ -1680,4 +1683,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">규칙: {0} · 적용됨: {1} · 실패: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">활성: {0} · 전원 관리 옵션: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">권장 상태와 일치: {0}/{1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">게임에서 빼앗긴 CPU</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">{0}을(를) 백그라운드로 이동</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">{0}을(를) Game Boost 백그라운드 앱에 추가했습니다</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0}을(를) Game Boost 백그라운드 앱에 추가했습니다. Game Boost가 꺼져 있습니다. 조정 화면에서 켜세요.</sys:String>
 </ResourceDictionary>

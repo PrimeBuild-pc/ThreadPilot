@@ -218,6 +218,9 @@ namespace ThreadPilot.Services
         // Background is rescanned every few ticks (about 15 s), not on every one.
         private const int BackgroundRescanTicks = 5;
 
+        // Short alt-tabs (a message, a volume change) must not move background apps back and forth.
+        private static readonly TimeSpan AwayDelay = TimeSpan.FromSeconds(10);
+
         private static readonly JsonSerializerOptions JournalJsonOptions = new() { WriteIndented = true };
 
         private readonly IApplicationSettingsService settingsService;
@@ -258,6 +261,8 @@ namespace ThreadPilot.Services
         private string? lastTickFailure;
         private GameSession? session;
         private long sessionStartTimestamp;
+        private long? awaySince;
+        private bool backgroundReleased;
         private IGameProcessHandle? gameHandle;
         private GameBoostDecision? cachedDecision;
         private GameBoostMode cachedDecisionMode;
@@ -487,8 +492,9 @@ namespace ThreadPilot.Services
                 }
 
                 await this.AdaptGameCpuSetsAsync().ConfigureAwait(false);
+                await this.FollowForegroundAsync().ConfigureAwait(false);
 
-                if (++this.tickCount % BackgroundRescanTicks == 0)
+                if (!this.backgroundReleased && ++this.tickCount % BackgroundRescanTicks == 0)
                 {
                     await this.ApplyToSessionAsync(includeGame: false).ConfigureAwait(false);
                 }
@@ -496,6 +502,51 @@ namespace ThreadPilot.Services
             finally
             {
                 this.stateLock.Release();
+            }
+        }
+
+        // While the user is in another window, the background apps get their cores and normal QoS back.
+        // The game keeps its own settings, so returning to it costs nothing.
+        private async Task FollowForegroundAsync()
+        {
+            var current = this.session!;
+            var foreground = this.Settings.GameBoostReleaseOnSwitch
+                ? this.foregroundProcessService.TryGetForegroundProcessId()
+                : current.Game.ProcessId;
+            if (foreground == null)
+            {
+                return; // unknown (lock screen, desktop switch): leave things as they are
+            }
+
+            if (foreground == current.Game.ProcessId)
+            {
+                this.awaySince = null;
+                if (this.backgroundReleased)
+                {
+                    this.backgroundReleased = false;
+                    this.tickCount = 0;
+                    await this.ApplyToSessionAsync(includeGame: false).ConfigureAwait(false);
+                }
+
+                return;
+            }
+
+            this.awaySince ??= this.timeProvider.GetTimestamp();
+            if (this.backgroundReleased || this.timeProvider.GetElapsedTime(this.awaySince.Value) < AwayDelay)
+            {
+                return;
+            }
+
+            this.backgroundReleased = true;
+            var (restored, left, failed) = await this.RestoreAllAsync(
+                entry => entry.ProcessId != current.Game.ProcessId,
+                entry => this.attempted.Remove((entry.ProcessId, entry.StartTimeUtcTicks, entry.Setting))).ConfigureAwait(false);
+            if (restored > 0 || failed.Count > 0)
+            {
+                await this.AuditAsync(
+                    failed.Count > 0 ? ActivityAuditSeverity.Warning : ActivityAuditSeverity.Info,
+                    UiText.Text("Msg_GameSession_SwitchedAway", "Switched away from {0}: background apps released", current.Game.Name),
+                    DescribeRestore(restored, left, failed)).ConfigureAwait(false);
             }
         }
 
@@ -732,6 +783,8 @@ namespace ThreadPilot.Services
         private void ResetSessionState()
         {
             this.tickCount = 0;
+            this.awaySince = null;
+            this.backgroundReleased = false;
             this.loadTracker = null;
             this.lastLoadSample = null;
             var current = this.session!;
@@ -1128,7 +1181,9 @@ namespace ThreadPilot.Services
             }
         }
 
-        private async Task<(int Restored, int LeftAlone, List<string> Failed)> RestoreAllAsync()
+        private async Task<(int Restored, int LeftAlone, List<string> Failed)> RestoreAllAsync(
+            Func<GameBoostJournalEntry, bool>? only = null,
+            Action<GameBoostJournalEntry>? onRestored = null)
         {
             var restored = 0;
             var left = 0;
@@ -1145,7 +1200,7 @@ namespace ThreadPilot.Services
             }
 
             using var gate = await this.applyGate.EnterAsync().ConfigureAwait(false);
-            foreach (var entry in this.journal.ToList())
+            foreach (var entry in this.journal.Where(e => only?.Invoke(e) != false).ToList())
             {
                 RestoreOutcome outcome;
                 try
@@ -1162,6 +1217,7 @@ namespace ThreadPilot.Services
                 {
                     case RestoreOutcome.Restored:
                         restored++;
+                        onRestored?.Invoke(entry);
                         break;
                     case RestoreOutcome.LeftAlone:
                         left++;
@@ -1316,6 +1372,7 @@ namespace ThreadPilot.Services
             var changed = oldSettings.GameBoostEnabled != newSettings.GameBoostEnabled
                 || oldSettings.GameBoostMode != newSettings.GameBoostMode
                 || oldSettings.GameBoostAboveNormalPriority != newSettings.GameBoostAboveNormalPriority
+                || oldSettings.GameBoostReleaseOnSwitch != newSettings.GameBoostReleaseOnSwitch
                 || !oldSettings.GameBoostBackgroundProcesses.SequenceEqual(newSettings.GameBoostBackgroundProcesses)
                 || !oldSettings.GameBoostManualGames.SequenceEqual(newSettings.GameBoostManualGames)
                 || !oldSettings.GameBoostExcludedGames.SequenceEqual(newSettings.GameBoostExcludedGames)

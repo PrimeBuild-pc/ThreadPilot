@@ -6,6 +6,7 @@ namespace ThreadPilot.ViewModels
     using System.Linq;
     using System.Threading.Tasks;
     using Microsoft.Extensions.Logging;
+    using ThreadPilot.Helpers;
     using ThreadPilot.Models;
     using ThreadPilot.Services;
 
@@ -65,6 +66,51 @@ namespace ThreadPilot.ViewModels
             }
 
             return context with { Capture = capture, End = end, Changes = changes };
+        }
+
+        // Who waited the game for at least this long in a 30 s capture is worth an action.
+        private const double MinimumWaitMs = 20;
+
+        internal string[] BackgroundCandidates(IEnumerable<ProcessWait> waits)
+        {
+            var settings = this.settingsService?.Settings;
+            if (settings == null)
+            {
+                return [];
+            }
+
+            var system = new ProcessFilterService();
+            return waits
+                .GroupBy(w => GameBoostProcessLists.Normalize(w.Name), w => w.Ms, StringComparer.OrdinalIgnoreCase)
+                .Where(g => g.Max() >= MinimumWaitMs
+                    && !g.Key.StartsWith("PID ", StringComparison.Ordinal)
+                    && !g.Key.StartsWith("PresentMon", StringComparison.OrdinalIgnoreCase)
+                    && !g.Key.Equals("ThreadPilot", StringComparison.OrdinalIgnoreCase)
+                    && !system.IsSystemProcess(new ProcessModel { Name = g.Key })
+                    && !GameBoostProcessLists.IsListedBackground(g.Key, null, settings.GameBoostMode, settings.GameBoostBackgroundProcesses))
+                .OrderByDescending(g => g.Max())
+                .Take(3)
+                .Select(g => g.Key)
+                .ToArray();
+        }
+
+        internal async Task<string> AddBackgroundProcessAsync(string name)
+        {
+            var settings = this.settingsService!;
+            await settings.EditSettingsAsync(draft =>
+            {
+                if (!draft.GameBoostBackgroundProcesses.Contains(name, StringComparer.OrdinalIgnoreCase))
+                {
+                    draft.GameBoostBackgroundProcesses = [.. draft.GameBoostBackgroundProcesses, name];
+                }
+            });
+            await this.LogUserActionAsync("GameBoostSettingsChanged", $"Game Boost background list: added {name}", "GameBoost");
+            return UiText.Text(
+                settings.Settings.GameBoostEnabled ? "Msg_Performance_AddedToBackground" : "Msg_Performance_AddedToBackgroundOff",
+                settings.Settings.GameBoostEnabled
+                    ? "{0} was added to Game Boost's background apps"
+                    : "{0} was added to Game Boost's background apps. Game Boost is off: turn it on in Tweaks.",
+                name);
         }
 
         // Newest first, without folders: this text can be copied and shared.

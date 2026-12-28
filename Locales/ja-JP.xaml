@@ -657,6 +657,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">分離モードでは、さらに多くの副次的なアプリ (ランチャーの補助ツール、メディア プレーヤー、オフィス アプリ) も移し、選択したバックグラウンド アプリを効率モード (EcoQoS) にします。この CPU では、ゲームの配置は引き続き Windows が行います。</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">ゲームの優先度を「通常以上」に上げる</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">実験的な機能です。お使いのゲームで計測してください。「高」や「リアルタイム」は使いません。</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">別のウィンドウに切り替えたらバックグラウンドアプリを解放する</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">別のウィンドウで 10 秒経つと、ゲームに戻るまでバックグラウンドアプリにコアを返します。</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">{0} から切り替え: バックグラウンドアプリを解放しました</sys:String>
     <sys:String x:Key="GameBoost_Lists">ゲームとアプリ</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">手動で追加したゲーム (1 行に実行ファイル名かフル パスを 1 つ)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">ブーストしないゲーム</sys:String>
@@ -1680,4 +1683,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">ルール: {0} · 適用済み: {1} · 失敗: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">使用中: {0} · プラン数: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">推奨どおり: {0}/{1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">ゲームから奪われた CPU</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">{0} をバックグラウンドに移す</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">{0} を Game Boost のバックグラウンドアプリに追加しました</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} を Game Boost のバックグラウンドアプリに追加しました。Game Boost はオフです。調整画面でオンにしてください。</sys:String>
 </ResourceDictionary>

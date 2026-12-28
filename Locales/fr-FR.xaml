@@ -661,6 +661,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">L'isolation déplace aussi d'autres applications secondaires (assistants de lanceurs, lecteurs multimédias, applications bureautiques) et met les applications d'arrière-plan sélectionnées en mode efficacité (EcoQoS). Sur ce CPU, Windows place le jeu.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">Passer la priorité du jeu à Supérieure à la normale</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Expérimental : mesurez-le sur vos jeux. Jamais Haute ni Temps réel.</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Libérer les applications en arrière-plan quand vous changez de fenêtre</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">Après 10 secondes dans une autre fenêtre, les applications en arrière-plan récupèrent leurs cœurs jusqu'à votre retour au jeu.</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">{0} quitté : applications en arrière-plan libérées</sys:String>
     <sys:String x:Key="GameBoost_Lists">Jeux et applications</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">Jeux ajoutés manuellement (un nom d'exécutable ou un chemin complet par ligne)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">Jeux jamais optimisés</sys:String>
@@ -1680,4 +1683,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Règles : {0} · Appliquées : {1} · En échec : {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">Actif : {0} · Modes : {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Conformes à la suggestion : {0} sur {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU prise au jeu</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">Mettre {0} en arrière-plan</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">{0} a été ajouté aux applications en arrière-plan de Game Boost</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} a été ajouté aux applications en arrière-plan de Game Boost. Game Boost est désactivé : activez-le dans les réglages.</sys:String>
 </ResourceDictionary>

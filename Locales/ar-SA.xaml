@@ -657,6 +657,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">ينقل العزل أيضًا مزيدًا من التطبيقات الثانوية (مساعدات المشغلات، مشغلات الوسائط، تطبيقات المكتب) ويضع تطبيقات الخلفية المحددة في وضع الكفاءة (EcoQoS). على هذا المعالج يظل Windows هو من يحدد مكان اللعبة.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">رفع أولوية اللعبة إلى أعلى من العادية</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">تجريبي: قِس تأثيره على ألعابك. لا يُستخدم أبدًا مستوى عالية أو الوقت الحقيقي.</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">تحرير تطبيقات الخلفية عند الانتقال إلى نافذة أخرى</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">بعد 10 ثوانٍ في نافذة أخرى، تستعيد تطبيقات الخلفية أنويتها حتى تعود إلى اللعبة.</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">الانتقال من {0}: تم تحرير تطبيقات الخلفية</sys:String>
     <sys:String x:Key="GameBoost_Lists">الألعاب والتطبيقات</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">ألعاب مضافة يدويًا (اسم ملف تنفيذي أو مسار كامل في كل سطر)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">ألعاب لا تُعزَّز أبدًا</sys:String>
@@ -1680,4 +1683,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">القواعد: {0} · المطبّقة: {1} · الفاشلة: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">النشطة: {0} · الخطط: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">مطابقة للمقترح: {0} من {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">المعالج المأخوذ من اللعبة</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">نقل {0} إلى الخلفية</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">تمت إضافة {0} إلى تطبيقات الخلفية في Game Boost</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">تمت إضافة {0} إلى تطبيقات الخلفية في Game Boost. ‏Game Boost متوقف: شغّله من الإعدادات.</sys:String>
 </ResourceDictionary>

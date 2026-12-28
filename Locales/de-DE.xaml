@@ -661,6 +661,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">Isolation verschiebt zusätzlich weitere Neben-Apps (Launcher-Helfer, Mediaplayer, Office-Apps) und versetzt die ausgewählten Hintergrund-Apps in den Effizienzmodus (EcoQoS). Auf dieser CPU platziert Windows das Spiel.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">Spielpriorität auf Höher als normal setzen</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Experimentell: in deinen Spielen messen. Niemals Hoch oder Echtzeit.</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Hintergrund-Apps beim Fensterwechsel freigeben</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">Nach 10 Sekunden in einem anderen Fenster erhalten Hintergrund-Apps ihre Kerne zurück, bis Sie zum Spiel zurückkehren.</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">{0} verlassen: Hintergrund-Apps freigegeben</sys:String>
     <sys:String x:Key="GameBoost_Lists">Spiele und Apps</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">Manuell hinzugefügte Spiele (ein Programmname oder vollständiger Pfad pro Zeile)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">Spiele, die nie geboostet werden</sys:String>
@@ -1680,4 +1683,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Regeln: {0} · Angewendet: {1} · Fehlgeschlagen: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">Aktiv: {0} · Pläne: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Wie empfohlen: {0} von {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">Dem Spiel entzogene CPU</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">{0} in den Hintergrund verschieben</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">{0} wurde zu den Hintergrund-Apps von Game Boost hinzugefügt</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} wurde zu den Hintergrund-Apps von Game Boost hinzugefügt. Game Boost ist aus: unter Optimierungen einschalten.</sys:String>
 </ResourceDictionary>

@@ -657,6 +657,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">Cách ly còn chuyển thêm ứng dụng phụ (trình hỗ trợ launcher, trình phát media, ứng dụng văn phòng) và đưa các ứng dụng nền đã chọn vào chế độ hiệu quả (EcoQoS). Trên CPU này Windows vẫn tự sắp xếp game.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">Nâng độ ưu tiên game lên Trên bình thường</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Thử nghiệm: hãy đo trên game của bạn. Không bao giờ dùng High hay Realtime.</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Trả lại ứng dụng nền khi chuyển cửa sổ</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">Sau 10 giây ở cửa sổ khác, ứng dụng nền được trả lại nhân cho đến khi bạn quay lại trò chơi.</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">Đã rời {0}: ứng dụng nền được trả lại</sys:String>
     <sys:String x:Key="GameBoost_Lists">Game và ứng dụng</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">Game thêm thủ công (mỗi dòng một tên tệp thực thi hoặc đường dẫn đầy đủ)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">Game không bao giờ tăng tốc</sys:String>
@@ -1680,4 +1683,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Quy tắc: {0} · Đã áp dụng: {1} · Thất bại: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">Đang dùng: {0} · Gói nguồn: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Đúng như đề xuất: {0}/{1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU bị lấy khỏi trò chơi</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">Chuyển {0} xuống nền</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">Đã thêm {0} vào ứng dụng nền của Game Boost</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">Đã thêm {0} vào ứng dụng nền của Game Boost. Game Boost đang tắt: hãy bật trong phần tinh chỉnh.</sys:String>
 </ResourceDictionary>

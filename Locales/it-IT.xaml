@@ -661,6 +661,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">Isolamento sposta anche altre app secondarie (helper dei launcher, lettori multimediali, app per ufficio) e mette le app in background selezionate in modalità efficienza (EcoQoS). Su questa CPU il gioco lo posiziona Windows.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">Alza la priorità del gioco a Superiore al normale</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Sperimentale: misuralo sui tuoi giochi. Mai Alta o Tempo reale.</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Libera le app in background quando cambi finestra</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">Dopo 10 secondi in un'altra finestra, le app in background riprendono i loro core finché non torni al gioco.</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">Uscito da {0}: app in background liberate</sys:String>
     <sys:String x:Key="GameBoost_Lists">Giochi e app</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">Giochi aggiunti a mano (un nome di eseguibile o un percorso completo per riga)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">Giochi da non ottimizzare mai</sys:String>
@@ -1680,4 +1683,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Regole: {0} · Applicate: {1} · Non riuscite: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">Attivo: {0} · Piani: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Come suggerito: {0} su {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU tolta al gioco</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">Sposta {0} in background</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">{0} aggiunto alle app in background di Game Boost</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} aggiunto alle app in background di Game Boost. Game Boost è spento: attivalo in Ottimizzazioni.</sys:String>
 </ResourceDictionary>

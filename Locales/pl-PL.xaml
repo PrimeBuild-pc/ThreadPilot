@@ -657,6 +657,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">Izolacja przenosi też więcej aplikacji drugorzędnych (pomocnicze programy launcherów, odtwarzacze multimediów, aplikacje biurowe) i przełącza wybrane aplikacje w tle w tryb wydajności energetycznej (EcoQoS). Na tym CPU grę nadal rozmieszcza Windows.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">Podnieś priorytet gry do „Powyżej normalnego”</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Funkcja eksperymentalna: zmierz efekt w swoich grach. Nigdy „Wysoki” ani „Czas rzeczywisty”.</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Zwalniaj aplikacje w tle po zmianie okna</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">Po 10 sekundach w innym oknie aplikacje w tle odzyskują rdzenie, dopóki nie wrócisz do gry.</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">Opuszczono {0}: zwolniono aplikacje w tle</sys:String>
     <sys:String x:Key="GameBoost_Lists">Gry i aplikacje</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">Gry dodane ręcznie (jedna nazwa pliku wykonywalnego lub pełna ścieżka w wierszu)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">Gry, które nigdy nie są przyspieszane</sys:String>
@@ -1680,4 +1683,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Reguły: {0} · Zastosowane: {1} · Nieudane: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">Aktywny: {0} · Plany: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Zgodne z sugestią: {0} z {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU zabrane grze</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">Przenieś {0} w tło</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">Dodano {0} do aplikacji w tle Game Boost</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">Dodano {0} do aplikacji w tle Game Boost. Game Boost jest wyłączony: włącz go w ustawieniach.</sys:String>
 </ResourceDictionary>

@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- A guided capture now ranks the processes that made the game wait for the CPU, in milliseconds, and can move one to Game Boost's background apps with a click.
 - A guided capture during which the PC went to sleep is now discarded with a message, instead of being saved with one huge frame.
 - While the screen is off, an open window stops refreshing. Process monitoring, rules and Game Boost keep running.
 - 13 new interface languages (20 in total): Vietnamese, Traditional Chinese, Hebrew, Korean, Japanese, Polish, Brazilian Portuguese, Turkish, Arabic, Indonesian, Persian, Hungarian and Ukrainian.
@@ -27,6 +28,7 @@ All notable changes to this project are documented in this file.
 - Guided captures also note, once per second, which other processes used the most CPU. The comparison shows the busiest ones and, when one rose during the seconds with slow frames, names it as the probable cause. Process names only, saved next to the capture; nothing is recorded outside a capture.
 - Started straight to the tray (start with Windows), ThreadPilot now releases its memory and enters low-impact mode, as it already did when the window was hidden later.
 - CPU usage, total and per core, is now read from processor cycle counters: short bursts that the previous Windows counter missed or doubled are measured correctly.
+- Game Boost releases the background apps when you stay in another window for 10 seconds, and moves them again when you return to the game. On by default; turn it off in Tweaks.
 
 ## v1.11.0 - Interrupts and latency page
 

@@ -657,6 +657,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">Az Elkülönítés több másodlagos alkalmazást is (indítósegédek, médialejátszók, irodai alkalmazások) átmozgat, és a kiválasztott háttéralkalmazásokat hatékonysági módba (EcoQoS) teszi. Ezen a CPU-n a játék helyét továbbra is a Windows választja meg.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">A játék prioritásának emelése a normálnál magasabbra</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Kísérleti: mérje le a saját játékaival. Soha nem Magas vagy Valós idejű.</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Háttéralkalmazások felszabadítása ablakváltáskor</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">Ha 10 másodpercig másik ablakban vagy, a háttéralkalmazások visszakapják magjaikat, amíg vissza nem térsz a játékba.</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">Elhagyva: {0}. A háttéralkalmazások felszabadítva</sys:String>
     <sys:String x:Key="GameBoost_Lists">Játékok és alkalmazások</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">Kézzel hozzáadott játékok (soronként egy fájlnév vagy teljes elérési út)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">Soha nem gyorsítandó játékok</sys:String>
@@ -1680,4 +1683,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Szabályok: {0} · Alkalmazva: {1} · Sikertelen: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">Aktív: {0} · Sémák: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">A javaslat szerint: {0} / {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">A játéktól elvett CPU</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">{0} háttérbe helyezése</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">A(z) {0} bekerült a Game Boost háttéralkalmazásai közé</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">A(z) {0} bekerült a Game Boost háttéralkalmazásai közé. A Game Boost ki van kapcsolva: kapcsold be a beállításokban.</sys:String>
 </ResourceDictionary>
