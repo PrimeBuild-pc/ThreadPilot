@@ -1006,6 +1006,7 @@
     <sys:String x:Key="Interrupts_GuardNoMsi">Драйвер не пропонує MSI, тож перемкнути її не можна.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Обладнання не підтримує MSI, тож увімкнути її не можна.</sys:String>
     <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI вимкнено поза ThreadPilot, зазвичай пакетом драйвера, тож ThreadPilot не вмикає її примусово.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">Обладнання підтримує лише MSI, без переривань на лініях, тож вимкнути MSI не можна.</sys:String>
     <sys:String x:Key="Interrupts_HardwareFormat">Обладнання: {0}</sys:String>
     <sys:String x:Key="Interrupts_HardwareMaxFormat">Обладнання: {0} · до {1} повідомлень</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Уже задано</sys:String>

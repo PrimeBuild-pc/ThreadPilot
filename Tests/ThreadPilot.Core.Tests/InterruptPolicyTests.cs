@@ -215,9 +215,21 @@ namespace ThreadPilot.Core.Tests
             var device = Device("Display") with { HardwareSupport = support };
 
             Assert.Equal(allowed ? InterruptGuardResult.Allowed : InterruptGuardResult.MsiNotSupportedByHardware, InterruptPolicy.CheckMsi(device, enable: true));
+        }
 
-            // Turning it off is the way out of a wrong value, so it stays possible.
-            Assert.Equal(InterruptGuardResult.Allowed, InterruptPolicy.CheckMsi(device, enable: false));
+        [Theory]
+        [InlineData(InterruptSupport.None, true)] // the way out of a wrong value on hardware without MSI
+        [InlineData(InterruptSupport.LineBased, true)]
+        [InlineData(InterruptSupport.LineBased | InterruptSupport.Msi, true)]
+        [InlineData(InterruptSupport.LineBased | InterruptSupport.MsiX, true)]
+        [InlineData(InterruptSupport.Msi, false)]
+        [InlineData(InterruptSupport.MsiX, false)]
+        [InlineData(InterruptSupport.Msi | InterruptSupport.MsiX, false)]
+        public void CheckMsi_TurnsOffOnlyWithLineBasedInterruptsToFallBackTo(InterruptSupport support, bool allowed)
+        {
+            var device = Device("Display") with { HardwareSupport = support };
+
+            Assert.Equal(allowed ? InterruptGuardResult.Allowed : InterruptGuardResult.MsiOnlyHardware, InterruptPolicy.CheckMsi(device, enable: false));
         }
 
         [Fact]

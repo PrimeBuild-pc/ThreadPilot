@@ -280,6 +280,7 @@ namespace ThreadPilot.Services
             InterruptGuardResult.MsiNotExposedByDriver => "the driver does not declare MSI support.",
             InterruptGuardResult.MsiNotSupportedByHardware => "the hardware does not support MSI.",
             InterruptGuardResult.MsiOffByDriver => "MSI was turned off outside ThreadPilot, usually by the driver package.",
+            InterruptGuardResult.MsiOnlyHardware => "the hardware supports only MSI, without line-based interrupts, so MSI cannot be turned off.",
             _ => guard.ToString(),
         };
 

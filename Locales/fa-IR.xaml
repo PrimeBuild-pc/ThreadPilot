@@ -1006,6 +1006,7 @@
     <sys:String x:Key="Interrupts_GuardNoMsi">درایور MSI ندارد، پس قابل تغییر نیست.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoHardwareMsi">سخت‌افزار از MSI پشتیبانی نمی‌کند، پس نمی‌توان آن را روشن کرد.</sys:String>
     <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI بیرون از ThreadPilot، معمولاً توسط بسته درایور، خاموش شده است؛ پس ThreadPilot آن را به‌اجبار روشن نمی‌کند.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">سخت‌افزار فقط از MSI پشتیبانی می‌کند و وقفه مبتنی بر خط ندارد، پس نمی‌توان MSI را خاموش کرد.</sys:String>
     <sys:String x:Key="Interrupts_HardwareFormat">سخت‌افزار: {0}</sys:String>
     <sys:String x:Key="Interrupts_HardwareMaxFormat">سخت‌افزار: {0} · تا {1} پیام</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">از قبل تنظیم است</sys:String>

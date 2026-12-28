@@ -344,6 +344,12 @@ namespace ThreadPilot.Core.Tests
 
             Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "tweak.set", """{"name":"hags","state":"maybe"}""")).Error!.Code);
 
+            tweaks.Setup(t => t.GetGpuMsiModeStatusAsync()).ReturnsAsync(new TweakStatus { IsAvailable = false, IsEnabled = true });
+            var locked = (await OkAsync(dispatcher, "tweak.set", """{"name":"gpu-msi-mode","state":"on"}"""))[0];
+            Assert.Equal(CliChange.Unchanged, Str(locked, "status"));
+            Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(dispatcher, "tweak.set", """{"name":"gpu-msi-mode","state":"off"}""")).Error!.Code);
+            tweaks.Verify(t => t.SetGpuMsiModeAsync(It.IsAny<bool>()), Times.Never);
+
             await OkAsync(dispatcher, "gameboost.on", "{}");
             Assert.True(settings.GameBoostEnabled);
         }
