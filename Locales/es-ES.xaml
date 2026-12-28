@@ -934,6 +934,11 @@
     <sys:String x:Key="CaptureComparison_ContextChanges">Cambios durante la medición</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">Versión de ThreadPilot</sys:String>
     <sys:String x:Key="CaptureComparison_ContextUnavailable">No disponible</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">Otros procesos más activos (CPU media)</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">Causa probable de los fotogramas lentos</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">Sin fotogramas lentos</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: {1}% de CPU en los segundos con fotogramas lentos, {2}% en el resto</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">Causa no encontrada</sys:String>
     <sys:String x:Key="CaptureComparison_ContextNothing">Ninguno</sys:String>
     <sys:String x:Key="CaptureComparison_On">Activado</sys:String>
     <sys:String x:Key="CaptureComparison_Off">Desactivado</sys:String>

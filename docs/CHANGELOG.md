@@ -20,6 +20,7 @@ All notable changes to this project are documented in this file.
 - Interrupts page: MSI can no longer be turned off on devices whose hardware has only MSI or MSI-X, because they would have no other interrupt type to use. Restore still puts back the original value.
 - GPU MSI Mode now checks the hardware too. It does not turn MSI on for a GPU without MSI support, or off for a GPU that has only MSI, and it skips GPUs that are disabled or not working. It can still turn MSI on when the driver left it off. When nothing can be switched, the card says why.
 - Prevent Core Parking now also works, and shows its real state, while the Windows power mode is Best performance or Best power efficiency. Before, the switch could show On while Windows kept parking cores.
+- Guided captures also note, once per second, which other processes used the most CPU. The comparison shows the busiest ones and, when one rose during the seconds with slow frames, names it as the probable cause. Process names only, saved next to the capture; nothing is recorded outside a capture.
 
 ## v1.11.0 - Interrupts and latency page
 

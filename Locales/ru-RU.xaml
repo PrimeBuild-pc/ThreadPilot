@@ -934,6 +934,11 @@
     <sys:String x:Key="CaptureComparison_ContextChanges">Изменения во время измерения</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">Версия ThreadPilot</sys:String>
     <sys:String x:Key="CaptureComparison_ContextUnavailable">Недоступно</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">Самые нагруженные другие процессы (средняя загрузка ЦП)</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">Вероятная причина медленных кадров</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">Медленных кадров нет</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: {1}% ЦП в секунды с медленными кадрами, {2}% в остальное время</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">Причина не найдена</sys:String>
     <sys:String x:Key="CaptureComparison_ContextNothing">Нет</sys:String>
     <sys:String x:Key="CaptureComparison_On">Вкл.</sys:String>
     <sys:String x:Key="CaptureComparison_Off">Выкл.</sys:String>

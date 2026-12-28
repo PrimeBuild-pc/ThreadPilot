@@ -924,6 +924,11 @@
     <sys:String x:Key="CaptureComparison_ContextChanges">Ölçüm sırasındaki değişiklikler</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">ThreadPilot sürümü</sys:String>
     <sys:String x:Key="CaptureComparison_ContextUnavailable">Kullanılamıyor</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">En yoğun diğer işlemler (ortalama CPU)</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">Yavaş karelerin olası nedeni</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">Yavaş kare yok</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: yavaş kareli saniyelerde %{1} CPU, diğerlerinde %{2}</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">Neden bulunamadı</sys:String>
     <sys:String x:Key="CaptureComparison_ContextNothing">Yok</sys:String>
     <sys:String x:Key="CaptureComparison_On">Açık</sys:String>
     <sys:String x:Key="CaptureComparison_Off">Kapalı</sys:String>

@@ -49,6 +49,9 @@ internal sealed record CaptureResult(FrameStream Stream, int Count, int? Dropped
     // Shared by every stream read from one CSV, so streams of one capture never count as independent runs.
     internal Guid Capture { get; init; } = Guid.NewGuid();
 
+    // Seconds from the first interval that contain a frame slower than 33.3 ms.
+    internal int[] SlowSeconds { get; init; } = [];
+
     // Rough 0-100 guide for non-experts: 100 = slow frames as fast as typical ones; spikes and drops lower it.
     internal double Smoothness => Math.Round(100 * Math.Min(1, this.Median / this.P99)
         * (1 - Math.Min(this.SpikesPerMinute, 30) / 60)
@@ -133,10 +136,24 @@ internal static class PresentMonCsv
             var peaks = values.Chunk((values.Count + 239) / 240).Select(chunk => chunk.Max()).ToArray();
             var seconds = values.Sum() / 1000;
             var spikes = values.Count(ms => ms > 33.3);
+            var slowSeconds = SlowSecondsOf(values);
             values.Sort();
             return new CaptureResult(pair.Key, values.Count, pair.Value.Lost, seconds,
                 (values[(values.Count - 1) / 2] + values[values.Count / 2]) / 2,
-                values[(int)Math.Ceiling(values.Count * 0.99) - 1], spikes * 60 / seconds, peaks) { Capture = capture };
+                values[(int)Math.Ceiling(values.Count * 0.99) - 1], spikes * 60 / seconds, peaks) { Capture = capture, SlowSeconds = slowSeconds };
         }).ToArray();
+    }
+
+    private static int[] SlowSecondsOf(List<double> values)
+    {
+        var slow = new SortedSet<int>();
+        double time = 0;
+        foreach (var ms in values)
+        {
+            if (ms > 33.3) slow.Add((int)((time + (ms / 2)) / 1000));
+            time += ms;
+        }
+
+        return [.. slow];
     }
 }

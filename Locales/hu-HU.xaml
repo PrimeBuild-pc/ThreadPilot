@@ -924,6 +924,11 @@
     <sys:String x:Key="CaptureComparison_ContextChanges">Változások mérés közben</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">ThreadPilot verzió</sys:String>
     <sys:String x:Key="CaptureComparison_ContextUnavailable">Nem elérhető</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">Legaktívabb egyéb folyamatok (átlagos CPU)</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">A lassú képkockák valószínű oka</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">Nincsenek lassú képkockák</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: {1}% CPU a lassú képkockás másodpercekben, egyébként {2}%</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">Az ok nem található</sys:String>
     <sys:String x:Key="CaptureComparison_ContextNothing">Nincs</sys:String>
     <sys:String x:Key="CaptureComparison_On">Be</sys:String>
     <sys:String x:Key="CaptureComparison_Off">Ki</sys:String>

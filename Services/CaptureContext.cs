@@ -43,6 +43,9 @@ internal sealed record CaptureContext
 
     public string[]? Changes { get; init; }
 
+    // Busiest processes other than the game, second by second.
+    public LoadSample[]? Load { get; init; }
+
     internal static string PathFor(string csvPath) => csvPath + ".context.json";
 
     internal static Guid CaptureId(Stream csv) => new(System.Security.Cryptography.SHA256.HashData(csv).AsSpan(0, 16));
