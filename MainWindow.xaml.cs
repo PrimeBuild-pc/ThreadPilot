@@ -169,7 +169,7 @@ namespace ThreadPilot
             this.ClearUIContentBlur();
 
             this.isSystemTrayUpdatesSuspended = true;
-            this.lastAppliedRefreshState = AppActivityState.TrayHidden;
+            this.lastAppliedRefreshState = this.requestedRefreshState = AppActivityState.TrayHidden;
             this.processViewModel.SetProcessViewActive(false);
             this.processViewModel.ApplyRefreshDecision(AppRefreshPolicy.Evaluate(AppActivityState.TrayHidden));
             this.powerPlanViewModel.PauseAutoRefresh();

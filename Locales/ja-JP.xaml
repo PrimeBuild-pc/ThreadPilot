@@ -902,6 +902,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 (Program Files) が必要です。</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">ゲームが複数起動しています。余分なものを閉じて再試行してください。</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">フレームの待機がタイムアウトしました。</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">キャプチャ中に PC がスリープしたため、破棄しました。もう一度記録してください。</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">区間が完了する前にゲームが終了しました。</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">30 秒間計測しています…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">フレームを検出しました。準備ができたら区間を開始してください。</sys:String>
