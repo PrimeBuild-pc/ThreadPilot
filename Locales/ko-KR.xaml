@@ -329,7 +329,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">이상적 CPU {0}(실행 중인 CPU가 아님).</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">고정 선호도에 이 할당이 포함되어 있지 않습니다.</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">코어 적용</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">대기 중인 CPU 선택을 선택한 모드로 적용하고 Windows 상태를 확인합니다</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">CPU 할당을 적용하고 규칙으로 저장</sys:String>
     
     <sys:String x:Key="ProcessView_SetCpuPriority">CPU 우선 순위 설정</sys:String>
@@ -368,7 +367,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">실행 파일 위치 열기</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">CPU Sets 지우기</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">행 상황에 맞는 메뉴의 선호도 작업에 사용할 대기 마스크 선택</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">  우선 순위</sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">CPU: 사용할 수 없음</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">메모리: 사용할 수 없음</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">CPU 우선 순위: 사용할 수 없음</sys:String>
@@ -390,11 +388,8 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">높은 우선 순위</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">낮은 우선 순위</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">높음</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">유휴</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">낮음</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">보통</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">실시간</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">일괄</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">사용자 지정</sys:String>
     
     <sys:String x:Key="ProcessView_HasWindow">창 있음</sys:String>
@@ -428,7 +423,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">프로세스 모니터링 이벤트</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">오류 알림</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost 알림</sys:String>
-    <sys:String x:Key="SettingsView_Duration">표시 시간(ms):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">알림 테스트</sys:String>
     
     <sys:String x:Key="SettingsView_SystemTray">알림 영역</sys:String>
@@ -825,7 +819,6 @@
     <sys:String x:Key="Settings_ImportReplaceRules">가져온 규칙 {0}개로 교체</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">적용</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">자동화가 일시 중지되었습니다. 수동 변경은 계속 작동하며, 모니터링을 다시 시작할 때까지 저장된 규칙은 적용되지 않습니다.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">마지막 변경 취소</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">개 프로세스 표시 중</sys:String>
@@ -848,7 +841,6 @@
     <sys:String x:Key="ProcessView_Columns">열</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">우선 순위</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">CPU 코어</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">규칙</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">메모리</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
@@ -1630,7 +1622,6 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">전원 관리 옵션 이름이 필요합니다</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">물리 코어({0}) - 코어 {1}개</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">제거하기 전에 ThreadPilot 정리</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">여기에서 마스크를 선택하면 프리셋만 편집됩니다. 프로세스에 적용하거나 프로세스 규칙에 저장하기 전까지는 CPU 선호도가 바뀌지 않습니다.</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">여기에서 마스크를 선택하면 프리셋만 편집됩니다. 프로세스에 적용하거나 프로세스 규칙에 저장하기 전까지는 CPU 선호도가 바뀌지 않습니다.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">사용 중</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">실시간 메트릭:</sys:String>

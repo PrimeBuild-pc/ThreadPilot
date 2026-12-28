@@ -22,13 +22,6 @@
         KeyboardNavigation.ControlTabNavigation="Cycle">
 
     <ui:FluentWindow.Resources>
-        <!-- Fade In Animation -->
-        <Storyboard x:Key="FadeInAnimation">
-            <DoubleAnimation Storyboard.TargetName="LoadingOverlay"
-                           Storyboard.TargetProperty="Opacity"
-                           From="0" To="1" Duration="0:0:0.2"/>
-        </Storyboard>
-
         <!-- Fade Out Animation -->
         <Storyboard x:Key="FadeOutAnimation">
             <DoubleAnimation Storyboard.TargetName="LoadingOverlay"
@@ -101,11 +94,6 @@
                     </Style>
 
                     <!-- Remove default NavigationViewItem horizontal separator lines -->
-                    <Style x:Key="NavigationViewItemSeparator" TargetType="Rectangle">
-                        <Setter Property="Fill" Value="Transparent"/>
-                        <Setter Property="Height" Value="0"/>
-                        <Setter Property="Margin" Value="0"/>
-                    </Style>
                 </ui:NavigationView.Resources>
                 
                 <ui:NavigationView.MenuItems>

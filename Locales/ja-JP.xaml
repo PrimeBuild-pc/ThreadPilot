@@ -329,7 +329,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">理想 CPU {0} (実行中の CPU ではありません)。</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">固定アフィニティにこの割り当ては含まれていません。</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">コアを適用</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">適用待ちの CPU 選択を選んだモードで適用し、Windows の状態を確認します</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">CPU の割り当てを適用してルールとして保存</sys:String>
     
     <sys:String x:Key="ProcessView_SetCpuPriority">CPU 優先度を設定</sys:String>
@@ -368,7 +367,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">実行ファイルの場所を開く</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">CPU Sets を解除</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">行の右クリック メニューのアフィニティ操作に使う適用待ちマスクの選択</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">  優先度</sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">CPU: 取得不可</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">メモリ: 取得不可</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">CPU 優先度: 取得不可</sys:String>
@@ -390,11 +388,8 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">通常以上</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">通常以下</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">高</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">アイドル</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">低</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">通常</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">リアルタイム</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">バッチ</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">カスタム</sys:String>
     
     <sys:String x:Key="ProcessView_HasWindow">ウィンドウあり</sys:String>
@@ -428,7 +423,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">プロセス監視イベント</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">エラー通知</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost の通知</sys:String>
-    <sys:String x:Key="SettingsView_Duration">表示時間 (ms):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">通知をテスト</sys:String>
     
     <sys:String x:Key="SettingsView_SystemTray">通知領域</sys:String>
@@ -825,7 +819,6 @@
     <sys:String x:Key="Settings_ImportReplaceRules">インポートしたルール {0} 件に置き換える</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">適用</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">自動化は一時停止中です。手動の変更は引き続き行えます。監視を再開するまで保存済みルールは適用されません。</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">直前の変更を元に戻す</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">件のプロセスを表示中</sys:String>
@@ -848,7 +841,6 @@
     <sys:String x:Key="ProcessView_Columns">列</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">優先度</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">CPU コア</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">ルール</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">メモリ</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
@@ -1630,7 +1622,6 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">電源プラン名が必要です</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">物理コア ({0}) - {1} コア</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">アンインストール前に ThreadPilot をクリーンアップ</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">ここでマスクを選択しても、プリセットが編集されるだけです。プロセスに適用するか、プロセス ルールに保存するまで、CPU アフィニティは変わりません。</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">ここでマスクを選択しても、プリセットが編集されるだけです。プロセスに適用するか、プロセス ルールに保存するまで、CPU アフィニティは変わりません。</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">使用中</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">リアルタイム指標:</sys:String>

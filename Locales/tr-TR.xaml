@@ -329,7 +329,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">İdeal CPU {0} (üzerinde çalıştığı CPU değildir).</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">Katı benzeşim bu atamayı içermiyor.</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">Çekirdekleri uygula</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">Bekleyen CPU seçimini seçili modla uygula ve Windows durumunu doğrula</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">CPU atamasını uygula ve kural olarak kaydet</sys:String>
     
     <sys:String x:Key="ProcessView_SetCpuPriority">CPU önceliğini ayarla</sys:String>
@@ -368,7 +367,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">Yürütülebilir dosya konumunu aç</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">CPU Sets'i temizle</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">Satır bağlam menüsündeki benzeşim eylemleri için bekleyen maskeyi seçin</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">  Öncelik</sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">CPU: kullanılamıyor</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">Bellek: kullanılamıyor</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">CPU önceliği: kullanılamıyor</sys:String>
@@ -390,11 +388,8 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">Normalin üstü</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">Normalin altı</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">Yüksek</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">Boşta</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">Düşük</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">Normal</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">Gerçek zamanlı</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">Toplu iş</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">Özel</sys:String>
     
     <sys:String x:Key="ProcessView_HasWindow">Penceresi var</sys:String>
@@ -428,7 +423,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">İşlem izleme olayları</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">Hata bildirimleri</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost bildirimleri</sys:String>
-    <sys:String x:Key="SettingsView_Duration">Süre (ms):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">Bildirimi sına</sys:String>
     
     <sys:String x:Key="SettingsView_SystemTray">Bildirim alanı</sys:String>
@@ -825,7 +819,6 @@
     <sys:String x:Key="Settings_ImportReplaceRules">içe aktarılan {0} kuralla değiştir</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">Uygula</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">Otomasyon duraklatıldı. Elle yapılan değişiklikler çalışmaya devam eder; kayıtlı kurallar izleme sürene kadar uygulanmaz.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Son değişikliği geri al</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">işlem gösteriliyor</sys:String>
@@ -848,7 +841,6 @@
     <sys:String x:Key="ProcessView_Columns">Sütunlar</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">Öncelik</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">CPU çekirdekleri</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">Kural</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">Bellek</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
@@ -1630,7 +1622,6 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">Güç planı adı gerekli</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Fiziksel çekirdekler ({0}) - {1} çekirdek</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Kaldırmadan önce ThreadPilot'ı temizle</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">Burada bir maske seçmek yalnızca ön ayarı düzenler. Maskeyi bir işleme uygulamadıkça veya bir işlem kuralına kaydetmedikçe CPU benzeşimi değişmez.</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Burada bir maske seçmek yalnızca ön ayarı düzenler. Maskeyi bir işleme uygulamadıkça veya bir işlem kuralına kaydetmedikçe CPU benzeşimi değişmez.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">kullanılıyor</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Canlı ölçümler:</sys:String>

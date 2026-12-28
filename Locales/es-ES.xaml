@@ -333,7 +333,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">CPU ideal {0} (no la CPU en la que se está ejecutando).</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">La afinidad rígida no incluye esta asignación.</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">Aplicar núcleos</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">Aplica la selección de CPU con el modo elegido y verifica el estado de Windows</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">Aplicar asignación de CPU y guardar como regla</sys:String>
 
     <sys:String x:Key="ProcessView_SetCpuPriority">Establecer prioridad CPU</sys:String>
@@ -372,7 +371,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">Abrir ubicación ejecutable</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">Borrar conjuntos CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">Seleccione la máscara pendiente para las acciones de afinidad del menú contextual de fila</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">Prioridad</sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">CPU: no disponible</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">Memoria: no disponible</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">CPU prioridad: no disponible</sys:String>
@@ -394,11 +392,8 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">Por encima de lo normal</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">Por debajo de lo normal</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">Alto</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">inactivo</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">Bajo</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">Normal</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">En tiempo real</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">Lotes</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">personalizado</sys:String>
 
     <sys:String x:Key="ProcessView_HasWindow">Tiene ventana</sys:String>
@@ -432,7 +427,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">Eventos de monitoreo de procesos</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">Notificaciones de errores</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">Notificaciones de Game Boost</sys:String>
-    <sys:String x:Key="SettingsView_Duration">Duración (ms):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">Notificación de prueba</sys:String>
 
     <sys:String x:Key="SettingsView_SystemTray">Bandeja del sistema</sys:String>
@@ -829,7 +823,6 @@
     <sys:String x:Key="Settings_ImportReplaceRules">reemplazar con {0} reglas importadas</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">Aplicar</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">Automatización en pausa. Los cambios manuales siguen funcionando; las reglas guardadas no se aplican hasta reanudar la supervisión.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Deshacer el último cambio</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">procesos mostrados</sys:String>
@@ -852,7 +845,6 @@
     <sys:String x:Key="ProcessView_Columns">Columnas</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">Prioridad</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">Núcleos de CPU</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">Regla</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">Memoria</sys:String>
     <sys:String x:Key="ProcessView_RowIo">E/S</sys:String>
@@ -1640,7 +1632,6 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">Se requiere el nombre del plan de energía</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Núcleos físicos ({0}) - {1} núcleos</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Limpiar ThreadPilot antes de desinstalar</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">Seleccionar una máscara aquí solo edita el ajuste predefinido. La afinidad de CPU no cambia hasta que la apliques a un proceso o la guardes en una regla de proceso.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">en uso</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Métricas en directo:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Última actualización de métricas:</sys:String>

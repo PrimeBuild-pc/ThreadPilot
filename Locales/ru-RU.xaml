@@ -333,7 +333,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">Идеальный ЦП {0} (не тот, на котором поток выполняется).</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">Жёсткая affinity не включает это назначение.</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">Применить ядра</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">Применяет выбор ЦП в выбранном режиме и проверяет состояние Windows.</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">Применить назначение ЦП и сохранить правило</sys:String>
 
     <sys:String x:Key="ProcessView_SetCpuPriority">Установить приоритет CPU</sys:String>
@@ -372,7 +371,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">Открыть расположение исполняемого файла</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">Очистить наборы CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">Выберите ожидающую маску для действий привязки контекстного меню строки.</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">Приоритет</sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">CPU: недоступен</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">Память: недоступна</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">CPU приоритет: недоступен</sys:String>
@@ -394,11 +392,8 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">Выше нормы</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">Ниже нормы</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">Высокий</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">Простой</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">Низкий</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">Нормальный</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">В реальном времени</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">Пакетный</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">Пользовательский</sys:String>
 
     <sys:String x:Key="ProcessView_HasWindow">Имеет окно</sys:String>
@@ -432,7 +427,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">События мониторинга процесса</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">Уведомления об ошибках</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">Уведомления Game Boost</sys:String>
-    <sys:String x:Key="SettingsView_Duration">Длительность (мс):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">Тестовое уведомление</sys:String>
 
     <sys:String x:Key="SettingsView_SystemTray">Системный трей</sys:String>
@@ -829,7 +823,6 @@
     <sys:String x:Key="Settings_ImportReplaceRules">заменить {0} импортированными правилами</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">Применить</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">Автоматизация приостановлена. Ручные изменения работают; сохранённые правила не применяются до возобновления мониторинга.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Отменить последнее изменение</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">процессов показано</sys:String>
@@ -852,7 +845,6 @@
     <sys:String x:Key="ProcessView_Columns">Столбцы</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">Приоритет</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">Ядра CPU</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">Правило</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">Память</sys:String>
     <sys:String x:Key="ProcessView_RowIo">Ввод-вывод</sys:String>
@@ -1640,7 +1632,6 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">Требуется имя схемы электропитания</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Физические ядра ({0}) — ядер: {1}</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Очистить ThreadPilot перед удалением</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">Выбор маски здесь только изменяет шаблон. Привязка к ЦП не меняется, пока вы не примените маску к процессу или не сохраните её в правиле процесса.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">использовано</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Метрики в реальном времени:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Последнее обновление метрик:</sys:String>

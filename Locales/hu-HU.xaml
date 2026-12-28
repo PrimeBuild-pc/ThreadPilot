@@ -329,7 +329,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">Ideális CPU: {0} (nem az, amelyen fut).</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">A szigorú affinitás nem tartalmazza ezt a hozzárendelést.</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">Magok alkalmazása</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">A függő CPU-kiválasztás alkalmazása a kiválasztott móddal, és a Windows-állapot ellenőrzése</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">CPU-hozzárendelés alkalmazása és mentése szabályként</sys:String>
     
     <sys:String x:Key="ProcessView_SetCpuPriority">CPU-prioritás beállítása</sys:String>
@@ -368,7 +367,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">Végrehajtható fájl helyének megnyitása</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">CPU Sets törlése</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">Függő maszk kiválasztása a sor helyi menüjének affinitásműveleteihez</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">  Prioritás</sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">CPU: nem elérhető</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">Memória: nem elérhető</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">CPU-prioritás: nem elérhető</sys:String>
@@ -390,11 +388,8 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">A normálnál magasabb</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">A normálnál alacsonyabb</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">Magas</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">Üresjárati</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">Alacsony</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">Normál</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">Valós idejű</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">Kötegelt</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">Egyéni</sys:String>
     
     <sys:String x:Key="ProcessView_HasWindow">Van ablaka</sys:String>
@@ -428,7 +423,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">Folyamatfigyelési események</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">Hibaértesítések</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost értesítések</sys:String>
-    <sys:String x:Key="SettingsView_Duration">Időtartam (ms):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">Próbaértesítés</sys:String>
     
     <sys:String x:Key="SettingsView_SystemTray">Értesítési terület</sys:String>
@@ -825,7 +819,6 @@
     <sys:String x:Key="Settings_ImportReplaceRules">csere {0} importált szabályra</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">Alkalmaz</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">Az automatizálás szünetel. A kézi módosítások továbbra is működnek; a mentett szabályok a figyelés folytatásáig nem érvényesülnek.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Utolsó módosítás visszavonása</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">folyamat megjelenítve</sys:String>
@@ -848,7 +841,6 @@
     <sys:String x:Key="ProcessView_Columns">Oszlopok</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">Prioritás</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">CPU-magok</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">Szabály</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">Memória</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
@@ -1630,7 +1622,6 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">Az energiaséma neve kötelező</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Fizikai magok ({0}) - {1} mag</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">ThreadPilot megtisztítása eltávolítás előtt</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">Ha itt kiválaszt egy maszkot, azzal csak a sablont szerkeszti. A CPU-affinitás addig nem változik, amíg nem alkalmazza egy folyamatra, vagy nem menti egy folyamatszabályba.</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Ha itt kiválaszt egy maszkot, azzal csak a sablont szerkeszti. A CPU-affinitás addig nem változik, amíg nem alkalmazza egy folyamatra, vagy nem menti egy folyamatszabályba.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">kihasználva</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Élő mérőszámok:</sys:String>

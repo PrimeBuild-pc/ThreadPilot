@@ -329,7 +329,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">CPU lý tưởng {0} (không phải CPU đang chạy).</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">Affinity cứng không bao gồm phép gán này.</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">Áp dụng lõi</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">Áp dụng lựa chọn CPU đang chờ bằng chế độ đã chọn và xác minh trạng thái Windows</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">Áp dụng gán CPU và lưu thành quy tắc</sys:String>
     
     <sys:String x:Key="ProcessView_SetCpuPriority">Đặt độ ưu tiên CPU</sys:String>
@@ -368,7 +367,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">Mở vị trí tệp thực thi</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">Xóa CPU Sets</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">Chọn mặt nạ đang chờ cho các thao tác affinity trong menu chuột phải</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">  Độ ưu tiên</sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">CPU: không khả dụng</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">Bộ nhớ: không khả dụng</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">Độ ưu tiên CPU: không khả dụng</sys:String>
@@ -390,11 +388,8 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">Trên bình thường</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">Dưới bình thường</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">Cao</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">Nhàn rỗi</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">Thấp</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">Bình thường</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">Realtime</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">Theo lô</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">Tùy chỉnh</sys:String>
     
     <sys:String x:Key="ProcessView_HasWindow">Có cửa sổ</sys:String>
@@ -428,7 +423,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">Sự kiện giám sát tiến trình</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">Thông báo lỗi</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">Thông báo Game Boost</sys:String>
-    <sys:String x:Key="SettingsView_Duration">Thời lượng (ms):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">Thử thông báo</sys:String>
     
     <sys:String x:Key="SettingsView_SystemTray">Khay hệ thống</sys:String>
@@ -825,7 +819,6 @@
     <sys:String x:Key="Settings_ImportReplaceRules">thay bằng {0} quy tắc đã nhập</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">Áp dụng</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">Tự động hóa đang tạm dừng. Thay đổi thủ công vẫn dùng được; quy tắc đã lưu không được áp dụng cho đến khi giám sát tiếp tục.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Hoàn tác thay đổi cuối</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">tiến trình đang hiển thị</sys:String>
@@ -848,7 +841,6 @@
     <sys:String x:Key="ProcessView_Columns">Cột</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">Ưu tiên</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">Lõi CPU</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">Quy tắc</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">Bộ nhớ</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
@@ -1630,7 +1622,6 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">Cần có tên kế hoạch nguồn</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Lõi vật lý ({0}) - {1} lõi</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Dọn dẹp ThreadPilot trước khi gỡ cài đặt</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">Chọn mặt nạ ở đây chỉ chỉnh sửa mẫu đặt sẵn. CPU affinity không thay đổi cho đến khi bạn áp dụng mặt nạ cho một tiến trình hoặc lưu vào quy tắc tiến trình.</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Chọn mặt nạ ở đây chỉ chỉnh sửa mẫu đặt sẵn. CPU affinity không thay đổi cho đến khi bạn áp dụng mặt nạ cho một tiến trình hoặc lưu vào quy tắc tiến trình.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">đã dùng</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Số liệu trực tiếp:</sys:String>

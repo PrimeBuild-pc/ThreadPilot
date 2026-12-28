@@ -23,9 +23,6 @@
         <converters:AffinityMaskConverter x:Key="AffinityMaskConverter"/>
         <converters:BytesToMbConverter x:Key="BytesToMbConverter"/>
         <converters:CpuUsageDisplayConverter x:Key="CpuUsageDisplayConverter"/>
-        <sys:Double x:Key="ProcessFontLarge">24</sys:Double>
-        <sys:Double x:Key="ProcessFontMedium">14</sys:Double>
-        <sys:Double x:Key="ProcessFontMediumSmall">14</sys:Double>
         <sys:Double x:Key="ProcessFontSmall">13</sys:Double>
         <Style x:Key="ProcessContextMenuItemStyle" TargetType="{x:Type MenuItem}" BasedOn="{x:Null}">
             <Setter Property="OverridesDefaultStyle" Value="True"/>
