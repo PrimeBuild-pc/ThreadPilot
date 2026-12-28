@@ -240,6 +240,9 @@
                     }
 
                     this.ClearUIContentBlur();
+                    // ConfigureStartupMode already marked the window as hidden, which would skip the
+                    // memory release and the low-impact mode that hiding it later applies.
+                    this.lastAppliedRefreshState = null;
                     this.ApplyAppRefreshPolicy(AppActivityState.TrayHidden);
                     if (this.showRequestedDuringSilentStartup)
                     {
