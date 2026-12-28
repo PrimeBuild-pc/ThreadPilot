@@ -10,7 +10,8 @@ namespace ThreadPilot.Core.Tests
             ulong[]? cacheSizes,
             bool withL3Indexes = true,
             bool withCpuSetIds = true,
-            int[]? reserved = null)
+            int[]? reserved = null,
+            byte[]? schedulingClassByCore = null)
         {
             var processors = new List<ProcessorRef>();
             var l3Indexes = new Dictionary<ProcessorRef, int>();
@@ -37,11 +38,12 @@ namespace ThreadPilot.Core.Tests
                 coreIndexes: coreIndexes,
                 lastLevelCacheIndexes: withL3Indexes ? l3Indexes : null,
                 reservedLogicalProcessorIndexes: reserved,
-                lastLevelCacheSizes: cacheSizes?.Select((size, index) => (size, index)).ToDictionary(x => x.index, x => x.size));
+                lastLevelCacheSizes: cacheSizes?.Select((size, index) => (size, index)).ToDictionary(x => x.index, x => x.size),
+                schedulingClasses: schedulingClassByCore == null ? null : processors.ToDictionary(p => p, p => schedulingClassByCore[coreIndexes[p]]));
         }
 
         /// <summary>Intel hybrid: P-cores with HT first (EfficiencyClass 1), then single-thread E-cores (class 0).</summary>
-        public static CpuTopologySnapshot IntelHybrid(int performanceCores, int efficiencyCores, bool withL3Indexes = true)
+        public static CpuTopologySnapshot IntelHybrid(int performanceCores, int efficiencyCores, bool withL3Indexes = true, byte[]? schedulingClassByCore = null)
         {
             var processors = new List<ProcessorRef>();
             var classes = new Dictionary<ProcessorRef, byte>();
@@ -64,7 +66,8 @@ namespace ThreadPilot.Core.Tests
                 cpuSetIds: processors.ToDictionary(p => p, p => (uint)(256 + p.GlobalIndex)),
                 efficiencyClasses: classes,
                 coreIndexes: coreIndexes,
-                lastLevelCacheIndexes: withL3Indexes ? processors.ToDictionary(p => p, _ => 0) : null);
+                lastLevelCacheIndexes: withL3Indexes ? processors.ToDictionary(p => p, _ => 0) : null,
+                schedulingClasses: schedulingClassByCore == null ? null : processors.ToDictionary(p => p, p => schedulingClassByCore[coreIndexes[p]]));
         }
     }
 }

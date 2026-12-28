@@ -105,6 +105,12 @@ namespace ThreadPilot.Services.Cli
                     return new[] { new CliChange(name, "state", OnOff(before), OnOff(before), CliChange.Unchanged, dryRun ? "Changed in Windows Settings; tp would open the page." : opened ? "Changed in Windows Settings: the page is open." : "Changed in Windows Settings.") };
                 }
 
+                // Locked on (GPU MSI Mode on MSI-only hardware): it cannot be switched, but "on" is already true.
+                if (!before.IsAvailable && enabled && before.IsEnabled)
+                {
+                    return new[] { new CliChange(name, "state", "on", "on", CliChange.Unchanged, before.ErrorMessage) };
+                }
+
                 if (!before.IsAvailable)
                 {
                     throw new CliCommandException(CliErrorCodes.NotFound, $"{name} is not available on this system{(string.IsNullOrEmpty(before.ErrorMessage) ? "." : $": {before.ErrorMessage}")}");
