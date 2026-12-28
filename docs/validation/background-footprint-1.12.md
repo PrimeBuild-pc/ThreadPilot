@@ -28,3 +28,18 @@ Windows, nothing is allocated less. Other builds were running, so CPU time is no
 
 Tried and not adopted: `DOTNET_gcConcurrent=0`, `GCConserveMemory=7` (no gain) and `GCgen0size=4MB`
 (7-16 MB, within the noise).
+
+## CPU usage from cycle counters
+
+One logical processor, ten 1 s windows per case, short busy bursts 1 ms apart, measured with the
+PC below 15% load. Error is the mean absolute difference, in percentage points, from the time the
+worker itself measured. It includes whatever else ran on that processor.
+
+| Load | `% Processor Time` (before) | Idle cycles (after) |
+| --- | ---: | ---: |
+| None | 8.8 | 9.3 |
+| 2 ms bursts | 14.9 | 2.1 |
+| 5 ms bursts | 24.8 | 10.6 |
+| One read of all 16 processors | 820 µs | 7 µs |
+
+Bursts of 1 ms and shorter stay inaccurate with both sources.
