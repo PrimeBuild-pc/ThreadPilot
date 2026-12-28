@@ -13,15 +13,17 @@ namespace ThreadPilot.Services
         private const string DarkThemeDictionaryPath = "Themes/FluentDark.xaml";
 
         private readonly ILogger<ThemeService> logger;
+        private readonly IApplicationSettingsService settingsService;
         private ResourceDictionary? activeThemeDictionary;
         private Uri? activeThemeUri;
         private bool hasAppliedTheme;
 
         public bool IsDarkTheme { get; private set; }
 
-        public ThemeService(ILogger<ThemeService> logger)
+        public ThemeService(ILogger<ThemeService> logger, IApplicationSettingsService settingsService)
         {
             this.logger = logger ?? throw new ArgumentNullException(nameof(logger));
+            this.settingsService = settingsService ?? throw new ArgumentNullException(nameof(settingsService));
             SystemEvents.UserPreferenceChanged += this.OnUserPreferenceChanged;
         }
 
@@ -128,6 +130,12 @@ namespace ThreadPilot.Services
             if (e.Category != UserPreferenceCategory.Color &&
                 e.Category != UserPreferenceCategory.General &&
                 e.Category != UserPreferenceCategory.VisualStyle)
+            {
+                return;
+            }
+
+            // Windows changes follow through only until the user picks a theme.
+            if (this.settingsService.Settings.HasUserThemePreference)
             {
                 return;
             }
