@@ -924,6 +924,11 @@
     <sys:String x:Key="CaptureComparison_ContextChanges">測定中の変更</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">ThreadPilot のバージョン</sys:String>
     <sys:String x:Key="CaptureComparison_ContextUnavailable">取得できません</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">負荷の高い他のプロセス（平均 CPU）</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">遅いフレームの原因（推定）</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">遅いフレームはありません</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: 遅いフレームのある秒は CPU {1}%、それ以外は {2}%</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">原因は特定できません</sys:String>
     <sys:String x:Key="CaptureComparison_ContextNothing">なし</sys:String>
     <sys:String x:Key="CaptureComparison_On">オン</sys:String>
     <sys:String x:Key="CaptureComparison_Off">オフ</sys:String>

@@ -924,6 +924,11 @@
     <sys:String x:Key="CaptureComparison_ContextChanges">Зміни під час вимірювання</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">Версія ThreadPilot</sys:String>
     <sys:String x:Key="CaptureComparison_ContextUnavailable">Недоступно</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">Найактивніші інші процеси (середнє ЦП)</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">Ймовірна причина повільних кадрів</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">Повільних кадрів немає</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: {1}% ЦП у секунди з повільними кадрами, {2}% в інший час</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">Причину не знайдено</sys:String>
     <sys:String x:Key="CaptureComparison_ContextNothing">Немає</sys:String>
     <sys:String x:Key="CaptureComparison_On">Увімк.</sys:String>
     <sys:String x:Key="CaptureComparison_Off">Вимк.</sys:String>

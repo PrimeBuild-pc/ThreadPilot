@@ -924,6 +924,11 @@
     <sys:String x:Key="CaptureComparison_ContextChanges">Thay đổi trong lúc đo</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">Phiên bản ThreadPilot</sys:String>
     <sys:String x:Key="CaptureComparison_ContextUnavailable">Không có</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">Các tiến trình khác nặng nhất (CPU trung bình)</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">Nguyên nhân có thể gây khung hình chậm</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">Không có khung hình chậm</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: {1}% CPU trong các giây có khung hình chậm, {2}% ở thời điểm khác</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">Không tìm thấy nguyên nhân</sys:String>
     <sys:String x:Key="CaptureComparison_ContextNothing">Không</sys:String>
     <sys:String x:Key="CaptureComparison_On">Bật</sys:String>
     <sys:String x:Key="CaptureComparison_Off">Tắt</sys:String>

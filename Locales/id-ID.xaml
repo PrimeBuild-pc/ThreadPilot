@@ -924,6 +924,11 @@
     <sys:String x:Key="CaptureComparison_ContextChanges">Perubahan selama pengukuran</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">Versi ThreadPilot</sys:String>
     <sys:String x:Key="CaptureComparison_ContextUnavailable">Tidak tersedia</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">Proses lain tersibuk (CPU rata-rata)</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">Kemungkinan penyebab frame lambat</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">Tidak ada frame lambat</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: CPU {1}% pada detik dengan frame lambat, {2}% di luar itu</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">Penyebab tidak ditemukan</sys:String>
     <sys:String x:Key="CaptureComparison_ContextNothing">Tidak ada</sys:String>
     <sys:String x:Key="CaptureComparison_On">Aktif</sys:String>
     <sys:String x:Key="CaptureComparison_Off">Nonaktif</sys:String>

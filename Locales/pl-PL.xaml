@@ -924,6 +924,11 @@
     <sys:String x:Key="CaptureComparison_ContextChanges">Zmiany podczas pomiaru</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">Wersja ThreadPilot</sys:String>
     <sys:String x:Key="CaptureComparison_ContextUnavailable">Niedostępne</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">Najbardziej obciążające inne procesy (średnie CPU)</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">Prawdopodobna przyczyna wolnych klatek</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">Brak wolnych klatek</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: {1}% CPU w sekundach z wolnymi klatkami, {2}% w pozostałych</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">Nie znaleziono przyczyny</sys:String>
     <sys:String x:Key="CaptureComparison_ContextNothing">Brak</sys:String>
     <sys:String x:Key="CaptureComparison_On">Włączone</sys:String>
     <sys:String x:Key="CaptureComparison_Off">Wyłączone</sys:String>

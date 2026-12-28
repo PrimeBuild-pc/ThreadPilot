@@ -924,6 +924,11 @@
     <sys:String x:Key="CaptureComparison_ContextChanges">측정 중 변경 사항</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">ThreadPilot 버전</sys:String>
     <sys:String x:Key="CaptureComparison_ContextUnavailable">사용할 수 없음</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">부하가 큰 다른 프로세스(평균 CPU)</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">느린 프레임의 추정 원인</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">느린 프레임 없음</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: 느린 프레임이 있는 초에는 CPU {1}%, 그 외에는 {2}%</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">원인을 찾지 못함</sys:String>
     <sys:String x:Key="CaptureComparison_ContextNothing">없음</sys:String>
     <sys:String x:Key="CaptureComparison_On">켜짐</sys:String>
     <sys:String x:Key="CaptureComparison_Off">꺼짐</sys:String>

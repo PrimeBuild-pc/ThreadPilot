@@ -66,6 +66,7 @@ public partial class CaptureComparisonWindow : Window
         var vm = this.DataContext as ViewModels.PerformanceViewModel;
         var processId = 0;
         Task<CaptureContext>? context = null;
+        ProcessLoadRecorder? load = null;
         var handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
         var hotkey = RegisterHotKey(handle, StartHotkey, 0x4003, 0x78); // MOD_NOREPEAT | Ctrl | Alt, VK_F9
         try
@@ -73,7 +74,12 @@ public partial class CaptureComparisonWindow : Window
             temp = System.IO.Path.GetTempFileName();
             var progress = new Progress<string>(message =>
             {
-                if (message == "CaptureComparison_Measuring") context ??= vm?.StartCaptureContextAsync(processId);
+                if (message == "CaptureComparison_Measuring")
+                {
+                    context ??= vm?.StartCaptureContextAsync(processId);
+                    load ??= ProcessLoadRecorder.Start(processId);
+                }
+
                 this.StartMeasurement.IsEnabled = this.recording != null && message == GuidedFrameCapture.ReadyStatus;
                 this.RecorderStatus.Text = hotkey && this.StartMeasurement.IsEnabled ? Helpers.UiText.Get("CaptureComparison_Hotkey") : Helpers.UiText.Get(message);
             });
@@ -83,13 +89,14 @@ public partial class CaptureComparisonWindow : Window
                 await Task.Run(() => GuidedFrameCapture.RunAsync(game.FileName, output, startTask, progress, source.Token, id => processId = id));
             }
 
+            var samples = load == null ? null : await load.StopAsync();
             source.Token.ThrowIfCancellationRequested();
             // Closed here, before the save dialog, so the window of the capture does not include the time spent in it.
             CaptureContext? metadata = null;
             if (vm != null && context != null)
             {
                 using var measured = System.IO.File.OpenRead(temp);
-                metadata = await vm.EndCaptureContextAsync(await context, CaptureContext.CaptureId(measured));
+                metadata = await vm.EndCaptureContextAsync(await context, CaptureContext.CaptureId(measured)) with { Load = samples };
             }
 
             var save = new SaveFileDialog { Filter = "PresentMon CSV|*.csv", FileName = "GameBoost-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") };
@@ -106,6 +113,7 @@ public partial class CaptureComparisonWindow : Window
         catch (Exception ex) { this.RecorderStatus.Text = Helpers.UiText.Get(ex.Message); }
         finally
         {
+            load?.Dispose();
             if (hotkey) UnregisterHotKey(handle, StartHotkey);
             this.recording = null;
             this.start = null;
@@ -373,7 +381,23 @@ public partial class CaptureComparisonWindow : Window
         Field("CaptureComparison_ContextGameBoost", GameBoost);
         Field("CaptureComparison_ContextPowerPlan", c => c.PowerPlan);
         Field("CaptureComparison_ContextChanges", c => List(c.Changes), compare: false);
-        Field("CaptureComparison_ContextAppVersion", c => c.AppVersion);
+        Field("CaptureComparison_ContextAppVersion", c => c.AppVersion);
+        string? Busiest(CaptureContext c) => c.Load == null ? null : OrNothing(string.Join(", ", c.Load
+            .SelectMany(s => s.Top).GroupBy(p => p.Name, p => p.Cpu)
+            .Select(g => (g.Key, Cpu: g.Sum() / c.Load.Length)).OrderByDescending(p => p.Cpu).Take(3)
+            .Select(p => $"{p.Key} {p.Cpu:0.#}%")));
+        Field("CaptureComparison_ContextBusiest", Busiest, compare: false);
+        string? Cause(CaptureContext c, CaptureResult? result)
+        {
+            if (c.Load == null || result == null) return null;
+            if (result.SlowSeconds.Length == 0) return Helpers.UiText.Get("CaptureComparison_NoSlowFrames");
+            return ProcessLoadRecorder.Suspect(c.Load, result.SlowSeconds) is { } found
+                ? Helpers.UiText.Get("CaptureComparison_Suspect", found.Name, found.Slow.ToString("0.#"), found.Other.ToString("0.#"))
+                : Helpers.UiText.Get("CaptureComparison_NoSuspect");
+        }
+        var causeA = a.Context == null ? null : Cause(a.Context, this.StreamA.SelectedItem as CaptureResult);
+        var causeB = b.Context == null ? null : Cause(b.Context, this.StreamB.SelectedItem as CaptureResult);
+        Add(Helpers.UiText.Get("CaptureComparison_ContextSlowCause"), causeA ?? unavailable, causeB ?? unavailable, false);
     }
 
     private static string Localize(PairsVerdict v) => Helpers.UiText.Get("CaptureComparison_PairResult", v.Count, v.AMin, v.AMax, v.BMin, v.BMax,

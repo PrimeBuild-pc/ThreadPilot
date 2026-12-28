@@ -924,6 +924,11 @@
     <sys:String x:Key="CaptureComparison_ContextChanges">שינויים במהלך המדידה</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">גרסת ThreadPilot</sys:String>
     <sys:String x:Key="CaptureComparison_ContextUnavailable">לא זמין</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">התהליכים האחרים העמוסים ביותר (ממוצע מעבד)</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">הגורם הסביר לפריימים איטיים</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">אין פריימים איטיים</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: ‏{1}% מעבד בשניות עם פריימים איטיים, {2}% בשאר הזמן</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">הגורם לא נמצא</sys:String>
     <sys:String x:Key="CaptureComparison_ContextNothing">אין</sys:String>
     <sys:String x:Key="CaptureComparison_On">פעיל</sys:String>
     <sys:String x:Key="CaptureComparison_Off">כבוי</sys:String>

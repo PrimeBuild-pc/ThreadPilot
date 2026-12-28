@@ -934,6 +934,11 @@
     <sys:String x:Key="CaptureComparison_ContextChanges">Änderungen während der Messung</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">ThreadPilot-Version</sys:String>
     <sys:String x:Key="CaptureComparison_ContextUnavailable">Nicht verfügbar</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">Aktivste andere Prozesse (mittlere CPU)</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">Wahrscheinliche Ursache langsamer Frames</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">Keine langsamen Frames</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: {1}% CPU in Sekunden mit langsamen Frames, sonst {2}%</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">Ursache nicht gefunden</sys:String>
     <sys:String x:Key="CaptureComparison_ContextNothing">Keine</sys:String>
     <sys:String x:Key="CaptureComparison_On">Ein</sys:String>
     <sys:String x:Key="CaptureComparison_Off">Aus</sys:String>
