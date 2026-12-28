@@ -1689,4 +1689,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Szabályok: {0} · Alkalmazva: {1} · Sikertelen: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">Aktív: {0} · Sémák: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">A javaslat szerint: {0} / {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">A játéktól elvett CPU</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">{0} háttérbe helyezése</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">A(z) {0} bekerült a Game Boost háttéralkalmazásai közé</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">A(z) {0} bekerült a Game Boost háttéralkalmazásai közé. A Game Boost ki van kapcsolva: kapcsold be a beállításokban.</sys:String>
 </ResourceDictionary>

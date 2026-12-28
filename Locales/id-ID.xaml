@@ -1689,4 +1689,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Aturan: {0} · Diterapkan: {1} · Gagal: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">Aktif: {0} · Rencana: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Sesuai saran: {0} dari {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU yang diambil dari game</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">Pindahkan {0} ke latar belakang</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">{0} ditambahkan ke aplikasi latar belakang Game Boost</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} ditambahkan ke aplikasi latar belakang Game Boost. Game Boost mati: aktifkan di pengaturan.</sys:String>
 </ResourceDictionary>

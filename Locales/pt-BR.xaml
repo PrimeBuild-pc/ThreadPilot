@@ -1689,4 +1689,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Regras: {0} · Aplicadas: {1} · Com falha: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">Ativo: {0} · Planos: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Como sugerido: {0} de {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU tirada do jogo</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">Mover {0} para segundo plano</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">{0} foi adicionado aos apps em segundo plano do Game Boost</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} foi adicionado aos apps em segundo plano do Game Boost. O Game Boost está desligado: ative-o em Ajustes.</sys:String>
 </ResourceDictionary>

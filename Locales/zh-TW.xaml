@@ -1689,4 +1689,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">規則: {0} · 已套用: {1} · 失敗: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">使用中: {0} · 計劃數: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">符合建議: {0}/{1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">從遊戲搶走的 CPU</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">將 {0} 移到背景</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">已將 {0} 加入 Game Boost 的背景應用程式</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">已將 {0} 加入 Game Boost 的背景應用程式。Game Boost 已關閉：請在調整頁面中開啟。</sys:String>
 </ResourceDictionary>
