@@ -23,18 +23,6 @@ namespace ThreadPilot.Services
 
         private const uint EventTraceFlagDpc = 0x00000020;
         private const uint EventTraceFlagInterrupt = 0x00000040;
-        private const uint EventTraceRealTimeMode = 0x00000100;
-        private const uint EventTraceSystemLoggerMode = 0x02000000;
-        private const uint WnodeFlagTracedGuid = 0x00020000;
-        private const uint ProcessTraceModeRealTime = 0x00000100;
-        private const uint ProcessTraceModeRawTimestamp = 0x00001000;
-        private const uint ProcessTraceModeEventRecord = 0x10000000;
-        private const uint ControlTraceStop = 1;
-        private const int PropertiesSize = 120;   // sizeof(EVENT_TRACE_PROPERTIES) on x64
-        private const int PropertiesBufferSize = PropertiesSize + 1024;
-        private const int ErrorAccessDenied = 5;
-        private const int ErrorNoSystemResources = 1450;
-        private const ulong InvalidProcessTraceHandle = ulong.MaxValue;
 
         private static readonly Guid PerfInfoGuid = new("ce1dbfb4-137e-4da6-87b0-3f59aa102cbc");
 
@@ -65,6 +53,7 @@ namespace ThreadPilot.Services
 
                 var accumulator = new DriverLoadAccumulator(modules.Value.Bases, modules.Value.Names, Stopwatch.Frequency);
                 var error = await Task.Run(() => RunSession(accumulator, duration, cancellationToken), CancellationToken.None).ConfigureAwait(false);
+                cancellationToken.ThrowIfCancellationRequested();
                 if (error is not null)
                 {
                     return this.Fail(duration, error);
@@ -114,110 +103,13 @@ namespace ThreadPilot.Services
 
         private static string? RunSession(DriverLoadAccumulator accumulator, TimeSpan duration, CancellationToken cancellationToken)
         {
-            StopSession(); // a session left behind by a crash keeps the name busy
-
-            var properties = NewProperties(EventTraceFlagInterrupt | EventTraceFlagDpc);
-            ulong processHandle = InvalidProcessTraceHandle;
-            var accumulatorHandle = GCHandle.Alloc(accumulator);
-            var loggerName = Marshal.StringToHGlobalUni(SessionName);
-            Thread? processThread = null;
-            var started = false;
-            try
-            {
-                var status = StartTraceW(out _, SessionName, properties);
-                if (status != 0)
-                {
-                    return status switch
-                    {
-                        ErrorAccessDenied => UiText.Text("Msg_DriverInterruptTracer_StartingAKernelTraceRequires", "Starting a kernel trace requires administrator rights"),
-                        ErrorNoSystemResources => UiText.Text("Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo", "Windows refused the trace: too many kernel trace sessions are running"),
-                        _ => UiText.Text("Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace", "Windows refused the kernel trace (error {0})", status),
-                    };
-                }
-
-                started = true;
-                var logfile = new EventTraceLogfile
-                {
-                    LoggerName = loggerName,
-                    ProcessTraceMode = ProcessTraceModeRealTime | ProcessTraceModeEventRecord | ProcessTraceModeRawTimestamp,
-                    Context = GCHandle.ToIntPtr(accumulatorHandle),
-                };
-                unsafe
-                {
-                    logfile.EventRecordCallback = (nint)(delegate* unmanaged<byte*, void>)&OnEvent;
-                }
-
-                processHandle = OpenTraceW(ref logfile);
-                if (processHandle == InvalidProcessTraceHandle)
-                {
-                    return UiText.Text("Msg_DriverInterruptTracer_TheKernelTraceCouldNot", "The kernel trace could not be opened (error {0})", Marshal.GetLastWin32Error());
-                }
-
-                var handle = processHandle;
-                processThread = new Thread(() => _ = ProcessTrace([handle], 1, nint.Zero, nint.Zero)) { IsBackground = true, Name = "ThreadPilot driver trace" };
-                processThread.Start();
-
-                cancellationToken.WaitHandle.WaitOne(duration);
-                cancellationToken.ThrowIfCancellationRequested();
-                return null;
-            }
-            finally
-            {
-                if (started)
-                {
-                    StopSession(); // flushes the last buffers, then ProcessTrace returns
-                }
-
-                processThread?.Join(TimeSpan.FromSeconds(5));
-                if (processHandle != InvalidProcessTraceHandle)
-                {
-                    _ = CloseTrace(processHandle);
-                    processThread?.Join(TimeSpan.FromSeconds(2));
-                }
-
-                Marshal.FreeHGlobal(properties);
-                Marshal.FreeHGlobal(loggerName);
-                // shortcut: a ProcessTrace thread stuck past both joins keeps the accumulator alive (small leak), never a use-after-free
-                if (processThread is null || !processThread.IsAlive)
-                {
-                    accumulatorHandle.Free();
-                }
-            }
-        }
-
-        private static void StopSession()
-        {
-            var properties = NewProperties(0);
-            try
-            {
-                _ = ControlTraceW(0, SessionName, properties, ControlTraceStop);
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(properties);
-            }
-        }
-
-        private static nint NewProperties(uint enableFlags)
-        {
-            var buffer = Marshal.AllocHGlobal(PropertiesBufferSize);
+            nint callback;
             unsafe
             {
-                new Span<byte>((void*)buffer, PropertiesBufferSize).Clear();
+                callback = (nint)(delegate* unmanaged<byte*, void>)&OnEvent;
             }
 
-            Marshal.WriteInt32(buffer, 0, PropertiesBufferSize);       // Wnode.BufferSize
-            Marshal.StructureToPtr(Guid.NewGuid(), buffer + 24, false); // Wnode.Guid: any GUID for a system logger session
-            Marshal.WriteInt32(buffer, 40, 1);                          // Wnode.ClientContext: QPC, the clock of InitialTime
-            Marshal.WriteInt32(buffer, 44, unchecked((int)WnodeFlagTracedGuid));
-            Marshal.WriteInt32(buffer, 48, 64);                         // BufferSize in KB
-            Marshal.WriteInt32(buffer, 52, 16);                         // MinimumBuffers
-            Marshal.WriteInt32(buffer, 56, 128);                        // MaximumBuffers
-            Marshal.WriteInt32(buffer, 64, unchecked((int)(EventTraceRealTimeMode | EventTraceSystemLoggerMode)));
-            Marshal.WriteInt32(buffer, 68, 1);                          // FlushTimer, seconds
-            Marshal.WriteInt32(buffer, 72, unchecked((int)enableFlags));
-            Marshal.WriteInt32(buffer, 116, PropertiesSize);            // LoggerNameOffset
-            return buffer;
+            return KernelTraceSession.Run(SessionName, EventTraceFlagInterrupt | EventTraceFlagDpc, callback, accumulator, duration, cancellationToken);
         }
 
         /// <summary>EVENT_RECORD callback on the ProcessTrace thread. Must not throw.</summary>
@@ -294,43 +186,11 @@ namespace ThreadPilot.Services
             return new DriverTraceResult(duration, [], error);
         }
 
-        [DllImport("advapi32.dll", CharSet = CharSet.Unicode)]
-        private static extern int StartTraceW(out ulong sessionHandle, string sessionName, nint properties);
-
-        [DllImport("advapi32.dll", CharSet = CharSet.Unicode)]
-        private static extern int ControlTraceW(ulong sessionHandle, string? sessionName, nint properties, uint controlCode);
-
-        [DllImport("advapi32.dll", SetLastError = true)]
-        private static extern ulong OpenTraceW(ref EventTraceLogfile logfile);
-
-        [DllImport("advapi32.dll")]
-        private static extern int ProcessTrace(ulong[] handles, uint handleCount, nint startTime, nint endTime);
-
-        [DllImport("advapi32.dll")]
-        private static extern int CloseTrace(ulong traceHandle);
-
         [DllImport("psapi.dll", SetLastError = true)]
         private static extern bool EnumDeviceDrivers([Out] nint[]? imageBases, uint size, out uint needed);
 
         [DllImport("psapi.dll", CharSet = CharSet.Unicode)]
         private static extern uint GetDeviceDriverBaseNameW(nint imageBase, [Out] char[] baseName, uint size);
-
-        /// <summary>EVENT_TRACE_LOGFILEW on x64 (448 bytes); only the fields OpenTrace reads for a real-time session.</summary>
-        [StructLayout(LayoutKind.Explicit, Size = 448)]
-        private struct EventTraceLogfile
-        {
-            [FieldOffset(8)]
-            public nint LoggerName;
-
-            [FieldOffset(28)]
-            public uint ProcessTraceMode;
-
-            [FieldOffset(424)]
-            public nint EventRecordCallback;
-
-            [FieldOffset(440)]
-            public nint Context;
-        }
     }
 
     /// <summary>Per-driver ISR/DPC totals; fed by one thread, read after it ends.</summary>

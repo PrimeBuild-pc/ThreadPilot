@@ -1689,4 +1689,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Règles : {0} · Appliquées : {1} · En échec : {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">Actif : {0} · Modes : {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Conformes à la suggestion : {0} sur {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU prise au jeu</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">Mettre {0} en arrière-plan</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">{0} a été ajouté aux applications en arrière-plan de Game Boost</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} a été ajouté aux applications en arrière-plan de Game Boost. Game Boost est désactivé : activez-le dans les réglages.</sys:String>
 </ResourceDictionary>

@@ -1689,4 +1689,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Quy tắc: {0} · Đã áp dụng: {1} · Thất bại: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">Đang dùng: {0} · Gói nguồn: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Đúng như đề xuất: {0}/{1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU bị lấy khỏi trò chơi</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">Chuyển {0} xuống nền</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">Đã thêm {0} vào ứng dụng nền của Game Boost</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">Đã thêm {0} vào ứng dụng nền của Game Boost. Game Boost đang tắt: hãy bật trong phần tinh chỉnh.</sys:String>
 </ResourceDictionary>

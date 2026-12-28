@@ -1689,4 +1689,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">قوانین: {0} · اعمال‌شده: {1} · ناموفق: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">فعال: {0} · طرح‌ها: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">مطابق پیشنهاد: {0} از {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU گرفته‌شده از بازی</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">انتقال {0} به پس‌زمینه</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">{0} به برنامه‌های پس‌زمینهٔ Game Boost اضافه شد</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} به برنامه‌های پس‌زمینهٔ Game Boost اضافه شد. Game Boost خاموش است: آن را از تنظیمات روشن کنید.</sys:String>
 </ResourceDictionary>

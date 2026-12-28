@@ -100,6 +100,8 @@
      <Grid x:Name="ContextGrid">
       <Grid.ColumnDefinitions><ColumnDefinition Width="0.6*"/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
      </Grid>
+     <WrapPanel x:Name="CpuWaitActions"/>
+     <TextBlock x:Name="CpuWaitStatus" Style="{StaticResource Status}" Margin="0,8,0,0"/>
     </StackPanel>
    </Border>
 

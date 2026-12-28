@@ -1689,4 +1689,8 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">القواعد: {0} · المطبّقة: {1} · الفاشلة: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">النشطة: {0} · الخطط: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">مطابقة للمقترح: {0} من {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">المعالج المأخوذ من اللعبة</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">نقل {0} إلى الخلفية</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">تمت إضافة {0} إلى تطبيقات الخلفية في Game Boost</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">تمت إضافة {0} إلى تطبيقات الخلفية في Game Boost. ‏Game Boost متوقف: شغّله من الإعدادات.</sys:String>
 </ResourceDictionary>
