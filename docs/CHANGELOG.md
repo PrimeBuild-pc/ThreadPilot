@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- The CPU core and thread summary under the sidebar is no longer missing when ThreadPilot started in the tray.
 - A Windows colour or theme change (including turning High Contrast on and off) no longer replaces the light or dark theme chosen in Settings.
 - A saved CPU affinity is checked once more after a process starts (90 seconds by default) and restored if the process changed it, as some games do while loading. On by default, also for existing rules; each rule can turn it off or change the delay (#257).
 - ThreadPilot closes again when Windows or an installer asks it to (sign out, shutdown, update): the window went away but the process stayed running, so Setup could not update it.

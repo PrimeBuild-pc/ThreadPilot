@@ -140,7 +140,7 @@
                 </ui:NavigationView.MenuItems>
                 
                 <ui:NavigationView.PaneFooter>
-                    <StackPanel DataContext="{Binding DataContext, ElementName=RootNavigation}"
+                    <StackPanel x:Name="CpuFooter"
                                 ToolTip="{Binding CpuToolTip}">
                         <StackPanel.Style>
                             <Style TargetType="StackPanel">
