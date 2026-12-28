@@ -493,6 +493,8 @@
                                                 <Run Text=" · "/>
                                                 <Run Text="{Binding AffinityText, Mode=OneWay}" FontWeight="SemiBold"/>
                                             </TextBlock>
+                                            <TextBlock Text="{Binding HardwareText}" Style="{StaticResource HintTextStyle}" Margin="0,2,0,0"
+                                                       Visibility="{Binding HardwareText, Converter={StaticResource StringToVisibilityConverter}}"/>
                                             <TextBlock Text="{Binding DriverLoadText}" Style="{StaticResource HintTextStyle}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,2,0,0"
                                                        Visibility="{Binding DriverLoadText, Converter={StaticResource StringToVisibilityConverter}}"/>
                                             <TextBlock Text="{Binding AffinityBlockedReason}" Style="{StaticResource ReasonTextStyle}" Margin="0,4,0,0"/>

@@ -988,7 +988,7 @@
     <sys:String x:Key="InterruptsView_Restore">Wiederherstellen</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">Vorgeschlagenes Layout</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">Vorgeschlagene Verteilung</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">Ein Kern pro Rolle (Grafik, USB, Netzwerk, Audio), nie CPU 0 und abseits der Kerne, die Game Boost dem laufenden Spiel gibt.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">Ein Kern pro Rolle (Grafik, USB, Netzwerk, Audio), nie CPU 0 und abseits der Kerne, die Game Boost dem laufenden Spiel gibt. Wenn Windows die Kerne einstuft, werden die bevorzugten zuletzt verwendet.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">Verteilung anwenden</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">Netzwerk-RSS</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling verteilt den Netzwerkempfang auf mehrere Kerne. ThreadPilot verlegt seinen ersten Kern weg von CPU 0 und den Kernen des Spiels.</sys:String>
@@ -1014,6 +1014,10 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">Das Gerät ist deaktiviert oder funktioniert nicht.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">Der Netzwerkadapter hat keine Verbindung. Schließen Sie ihn zuerst an.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">Der Treiber stellt MSI nicht bereit, daher lässt es sich nicht umschalten.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Die Hardware unterstützt MSI nicht, daher lässt es sich nicht einschalten.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI wurde außerhalb von ThreadPilot ausgeschaltet, meist durch das Treiberpaket. ThreadPilot erzwingt es daher nicht.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">Hardware: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">Hardware: {0} · bis zu {1} Nachrichten</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Bereits gesetzt</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Wird gesetzt</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programme {0:F1} % · Treiber {1:F1} % · {2:N0} Interrupts/s</sys:String>

@@ -57,6 +57,36 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal("Audio", row.RoleText);
         }
 
+        [Theory]
+        [InlineData(InterruptSupport.LineBased | InterruptSupport.Msi | InterruptSupport.MsiX, 16, "Hardware: Line-based, MSI, MSI-X · up to 16 messages")]
+        [InlineData(InterruptSupport.LineBased, null, "Hardware: Line-based")]
+        [InlineData(null, 16, "")]
+        [InlineData(InterruptSupport.None, null, "")]
+        public void DeviceRow_ShowsWhatTheHardwareSupports(InterruptSupport? support, int? maxMessages, string expected)
+        {
+            var row = new Harness().CreateViewModel().CreateDeviceRow(
+                Device("GPU") with { HardwareSupport = support, HardwareMaxMessages = maxMessages },
+                InterruptRole.Gpu,
+                InterruptGuardResult.Allowed,
+                InterruptGuardResult.Allowed,
+                managed: false,
+                logicalProcessorCount: 8);
+
+            Assert.Equal(expected, row.HardwareText);
+        }
+
+        [Fact]
+        public void EveryMsiRefusal_HasItsOwnExplanation()
+        {
+            var viewModel = new Harness().CreateViewModel();
+            InterruptGuardResult[] refusals = [InterruptGuardResult.MsiNotExposedByDriver, InterruptGuardResult.MsiNotSupportedByHardware, InterruptGuardResult.MsiOffByDriver];
+
+            var texts = refusals.Select(viewModel.DescribeGuard).ToList();
+
+            Assert.Equal(3, texts.Distinct().Count());
+            Assert.All(refusals.Zip(texts), pair => Assert.NotEqual(pair.First.ToString(), pair.Second));
+        }
+
         [Fact]
         public void NotWorkingDevice_DisablesTheCoreChoiceAndSaysWhy()
         {

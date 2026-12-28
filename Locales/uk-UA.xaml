@@ -978,7 +978,7 @@
     <sys:String x:Key="InterruptsView_Restore">Відновити</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">Пропонований розподіл</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">Пропонований розподіл</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">По одному ядру на роль (графіка, USB, мережа, звук), ніколи не CPU 0 і подалі від ядер, які Game Boost віддає запущеній грі.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">По одному ядру на роль (графіка, USB, мережа, звук), ніколи не CPU 0 і подалі від ядер, які Game Boost віддає запущеній грі. Якщо Windows ранжує ядра, пріоритетні використовуються останніми.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">Застосувати розподіл</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">RSS мережі</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling розподіляє обробку вхідного мережевого трафіку між кількома ядрами. ThreadPilot відводить перше ядро подалі від CPU 0 та ядер гри.</sys:String>
@@ -1004,6 +1004,10 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">Пристрій вимкнено або він не працює.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">Мережевий адаптер не має з'єднання. Спочатку підключіть його.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">Драйвер не пропонує MSI, тож перемкнути її не можна.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Обладнання не підтримує MSI, тож увімкнути її не можна.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI вимкнено поза ThreadPilot, зазвичай пакетом драйвера, тож ThreadPilot не вмикає її примусово.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">Обладнання: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">Обладнання: {0} · до {1} повідомлень</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Уже задано</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Буде задано</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Програми {0:F1}% · драйвери {1:F1}% · переривань/с: {2:N0}</sys:String>

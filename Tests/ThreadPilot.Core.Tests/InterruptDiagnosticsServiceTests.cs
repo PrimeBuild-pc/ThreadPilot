@@ -147,6 +147,32 @@ namespace ThreadPilot.Core.Tests
             Assert.False(response.Ok);
         }
 
+        [Theory]
+        [InlineData(0, null, true)] // 0 that ThreadPilot did not write: the driver package or another tool
+        [InlineData(0, "1", false)] // ThreadPilot turned it off: it may turn it on again
+        [InlineData(0, "0", true)] // ThreadPilot switched it on and off again, but the driver started from 0
+        [InlineData(0, "", false)] // the value did not exist before ThreadPilot turned MSI off
+        [InlineData(1, null, false)]
+        [InlineData(null, null, false)] // the driver declares the key without a value
+        public void IsMsiOffByDriver_OnlyForAZeroThreadPilotDidNotChoose(int? current, string? trackedOriginal, bool expected)
+        {
+            Assert.Equal(expected, InterruptDiagnosticsService.IsMsiOffByDriver(current, trackedOriginal));
+        }
+
+        [Theory]
+        [InlineData(1, null, true)]
+        [InlineData(0, InterruptSupport.Msi, false)] // an explicit 0 is never read as on
+        [InlineData(null, InterruptSupport.Msi, true)] // no value, but the hardware has no other interrupt type
+        [InlineData(null, InterruptSupport.MsiX, true)]
+        [InlineData(null, InterruptSupport.LineBased | InterruptSupport.Msi, false)] // Windows uses line-based without the value
+        [InlineData(null, InterruptSupport.LineBased, false)]
+        [InlineData(null, InterruptSupport.None, false)]
+        [InlineData(null, null, false)] // unknown hardware
+        public void IsMsiEnabled_WithoutAValue_FollowsMsiOnlyHardware(int? msiSupported, InterruptSupport? hardware, bool expected)
+        {
+            Assert.Equal(expected, InterruptDiagnosticsService.IsMsiEnabled(msiSupported, hardware));
+        }
+
         [Fact]
         public void Device_LeavesDefaultAffinityEmpty()
         {

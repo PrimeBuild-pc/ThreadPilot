@@ -186,6 +186,24 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public void NativeLayout_SchedulingClass_IsTheLowByteOfTheReservedUnion()
+        {
+            Assert.Equal(2, WindowsCpuTopologyNativeLayout.SchedulingClass(0xABCDEF02));
+            Assert.Equal(18, WindowsCpuTopologyNativeLayout.CpuSetEfficiencyClassOffset);
+            Assert.Equal(20, WindowsCpuTopologyNativeLayout.CpuSetSchedulingClassOffset);
+        }
+
+        [Fact]
+        public async Task RealTopology_ReportsASchedulingClassForEveryCpuSet()
+        {
+            var topology = await new WindowsCpuTopologyProvider().GetTopologySnapshotAsync();
+
+            Assert.All(
+                topology.LogicalProcessors.Where(processor => topology.TryGetCpuSetId(processor, out _)),
+                processor => Assert.True(topology.TryGetSchedulingClass(processor, out _)));
+        }
+
+        [Fact]
         public void NativeLayout_CacheRelationshipOffsets_MatchWin32Layout()
         {
             Assert.Equal(12, WindowsCpuTopologyNativeLayout.CacheReservedOffset);
