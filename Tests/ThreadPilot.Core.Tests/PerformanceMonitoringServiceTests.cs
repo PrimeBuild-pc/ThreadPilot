@@ -67,6 +67,35 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(1, tickField.GetValue(service));
         }
 
+        [Fact]
+        public void ProcessorCycleUsage_IsTheShareOfElapsedCyclesNotSpentIdle()
+        {
+            var usage = ProcessorCycleSampler.Usage([100, 100, 500], [1100, 350, 400], 1000);
+
+            // Fully idle, three quarters busy, and a counter that went backwards.
+            Assert.Equal([0d, 75d, 0d], usage);
+        }
+
+        [Fact]
+        public void ProcessorCycleSampler_SeesABusyProcessor()
+        {
+            var sampler = new ProcessorCycleSampler();
+            var workers = Enumerable.Range(0, Environment.ProcessorCount).Select(_ => new Thread(() =>
+            {
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                while (clock.ElapsedMilliseconds < 300)
+                {
+                }
+            })).ToList();
+            workers.ForEach(worker => worker.Start());
+            workers.ForEach(worker => worker.Join());
+
+            var usage = sampler.Sample();
+
+            Assert.Equal(Environment.ProcessorCount, usage.Length);
+            Assert.InRange(usage.Average(), 50, 100);
+        }
+
         [Theory]
         [InlineData(nameof(PerformanceMonitoringService.GetSystemMetricsAsync))]
         [InlineData(nameof(PerformanceMonitoringService.GetCpuCoreUsageAsync))]
