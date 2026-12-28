@@ -44,6 +44,20 @@ namespace ThreadPilot.Core.Tests
             Assert.Contains($"x:Key=\"ErrorBorderBrush\" Color=\"{border}\"", theme, StringComparison.Ordinal);
         }
 
+        [Fact]
+        public void PaneFooter_DoesNotBindByElementName()
+        {
+            // The footer does not inherit the window DataContext, and binding it by element name left it empty after a tray start.
+            var footer = XDocument.Load(GetRepositoryFilePath("MainWindow.xaml"))
+                .Descendants()
+                .Single(e => e.Name.LocalName == "NavigationView.PaneFooter");
+
+            Assert.Null(footer.Elements().Single().Attribute("DataContext"));
+            Assert.Contains(
+                "this.CpuFooter.DataContext = this.mainWindowViewModel;",
+                File.ReadAllText(GetRepositoryFilePath("MainWindow.Behaviors.partial.cs")));
+        }
+
         private static void AssertNeutralButtons(XElement container)
         {
             var buttonBackgrounds = container

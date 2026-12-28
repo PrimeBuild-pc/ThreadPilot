@@ -27,6 +27,9 @@
             // Set DataContext for the main window
             this.DataContext = this.mainWindowViewModel;
 
+            // The pane footer does not inherit it, and a binding by element name stays empty after a tray start
+            this.CpuFooter.DataContext = this.mainWindowViewModel;
+
             // Set DataContext for the power plans view
             this.PowerPlanViewControl.DataContext = this.powerPlanViewModel;
 
