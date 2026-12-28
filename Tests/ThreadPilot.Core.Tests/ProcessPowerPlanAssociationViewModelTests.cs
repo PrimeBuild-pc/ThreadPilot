@@ -124,6 +124,67 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task AffinityVerificationEditor_PreservesEditsAcrossModeChangesAndReloads()
+        {
+            var store = new FakeRuleStore(
+            [
+                new PersistentProcessRule { ProcessName = "cs2", IsEnabled = true, CpuAssignmentMode = CpuAssignmentMode.AffinityMask },
+            ]);
+            var viewModel = CreateViewModel(store, new ProcessRuleCreationService(
+                store, null, new CpuSelectionMigrationService(), NullLogger<ProcessRuleCreationService>.Instance));
+            await viewModel.RefreshSavedProcessRulesAsync();
+            viewModel.SelectedSavedProcessRule = Assert.Single(viewModel.SavedProcessRules);
+            Assert.False(viewModel.CanConfigureAffinityVerification);
+            viewModel.SavedRuleCoreMask = CoreMask.CreateAllCoresMask(65);
+            Assert.False(viewModel.CanConfigureAffinityVerification);
+            viewModel.SavedRuleCoreMask = CoreMask.FromProcessorAffinity(0xFFFC, 16);
+            Assert.True(viewModel.CanConfigureAffinityVerification);
+            Assert.True(viewModel.SavedRuleVerifyAffinityAfterStart);
+            Assert.Equal("90", viewModel.SavedRuleAffinityDelayText);
+
+            viewModel.SavedRuleAffinityDelayText = "125";
+            viewModel.SavedRuleCpuAssignmentMode = nameof(CpuAssignmentMode.CpuSets);
+            Assert.False(viewModel.CanConfigureAffinityVerification);
+            viewModel.SavedRuleCpuAssignmentMode = nameof(CpuAssignmentMode.AffinityMask);
+            await viewModel.SaveSavedProcessRuleCommand.ExecuteAsync(null);
+            Assert.Equal(125, Assert.Single(store.Rules).AffinityVerificationDelaySeconds);
+            Assert.False(viewModel.HasPendingRuleChanges);
+
+            viewModel.SavedRuleVerifyAffinityAfterStart = false;
+            Assert.True(viewModel.HasPendingRuleChanges);
+            store.Rules = [store.Rules[0] with { AffinityVerificationDelaySeconds = 30 }];
+            await viewModel.ReloadSavedRulesAfterExternalChangeAsync();
+            Assert.False(viewModel.SavedRuleVerifyAffinityAfterStart);
+            Assert.Equal("125", viewModel.SavedRuleAffinityDelayText);
+            await viewModel.SaveSavedProcessRuleCommand.ExecuteAsync(null);
+            Assert.False(Assert.Single(store.Rules).VerifyAffinityAfterStart);
+            Assert.Equal(125, store.Rules[0].AffinityVerificationDelaySeconds);
+        }
+
+        [Theory]
+        [InlineData("")]
+        [InlineData("abc")]
+        [InlineData("1.5")]
+        [InlineData("0")]
+        [InlineData("3601")]
+        public async Task AffinityVerificationEditor_RejectsInvalidDelays(string input)
+        {
+            var store = new FakeRuleStore(
+            [
+                new PersistentProcessRule { ApplyAffinityOnStart = true, LegacyAffinityMask = 3, CpuAssignmentMode = CpuAssignmentMode.AffinityMask },
+            ]);
+            var service = new Mock<IProcessRuleCreationService>();
+            var viewModel = CreateViewModel(store, service.Object);
+            await viewModel.RefreshSavedProcessRulesAsync();
+            viewModel.SelectedSavedProcessRule = Assert.Single(viewModel.SavedProcessRules);
+            viewModel.SavedRuleAffinityDelayText = input;
+            Assert.True(viewModel.HasPendingRuleChanges);
+            await viewModel.SaveSavedProcessRuleCommand.ExecuteAsync(null);
+            Assert.True(viewModel.HasError);
+            service.Verify(s => s.UpdateRuleAsync(It.IsAny<PersistentProcessRule>(), It.IsAny<CancellationToken>()), Times.Never);
+        }
+
+        [Fact]
         public async Task DeleteSavedProcessRuleCommand_RemovesTheRuleAndReloadsTheList()
         {
             var store = new FakeRuleStore(

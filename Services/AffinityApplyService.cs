@@ -615,7 +615,13 @@ namespace ThreadPilot.Services
                 var observed = await Task.Run(() =>
                 {
                     using var target = Process.GetProcessById(process.ProcessId);
+                    if (process.StartTimeUtc is DateTime started && target.StartTime.ToUniversalTime() != started)
+                    {
+                        throw new InvalidOperationException("The original process has exited.");
+                    }
+
                     target.ProcessorAffinity = new IntPtr(requestedMask);
+                    target.Refresh();
                     return (long)target.ProcessorAffinity;
                 }).ConfigureAwait(false);
                 process.ProcessorAffinity = observed;

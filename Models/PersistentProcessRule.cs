@@ -8,6 +8,10 @@ namespace ThreadPilot.Models
 
     public sealed record PersistentProcessRule
     {
+        public const int DefaultAffinityVerificationDelaySeconds = 90;
+        public const int MinAffinityVerificationDelaySeconds = 1;
+        public const int MaxAffinityVerificationDelaySeconds = 3600;
+
         public string Id { get; init; } = Guid.NewGuid().ToString("N");
 
         public string Name { get; init; } = string.Empty;
@@ -36,6 +40,12 @@ namespace ThreadPilot.Models
         public ProcessEfficiencyMode? EfficiencyMode { get; init; }
 
         public bool ApplyAffinityOnStart { get; init; }
+
+        /// <summary>Check the applied hard affinity mask once and restore it if the process changed it.</summary>
+        public bool VerifyAffinityAfterStart { get; init; } = true;
+
+        /// <summary>Seconds from process creation to the one-time affinity check.</summary>
+        public int AffinityVerificationDelaySeconds { get; init; } = DefaultAffinityVerificationDelaySeconds;
 
         public bool ApplyPriorityOnStart { get; init; }
 

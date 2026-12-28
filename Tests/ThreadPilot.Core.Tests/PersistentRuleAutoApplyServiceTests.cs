@@ -747,6 +747,57 @@ namespace ThreadPilot.Core.Tests
             Assert.True(service.GetLastResult(rule)!.Result.Success);
         }
 
+        [Fact]
+        public async Task GetLastResult_ShowsAFailedAffinityRestore_WhateverThePriorityCheckSays()
+        {
+            using var host = System.Diagnostics.Process.GetCurrentProcess();
+            var started = host.StartTime.ToUniversalTime();
+            var process = CreateProcess();
+            process.ProcessId = host.Id;
+            process.StartTimeUtc = started;
+            process.ProcessorAffinity = 0xF;
+
+            // The deadline is relative to the test host's real start time. Only the mocks see the write.
+            var rule = CreateRule() with
+            {
+                CpuAssignmentMode = CpuAssignmentMode.AffinityMask,
+                AffinityVerificationDelaySeconds = (int)(DateTime.UtcNow - started).TotalSeconds + 2,
+            };
+            var processes = new Mock<IProcessService>();
+            processes.Setup(x => x.GetProcessByIdAsync(host.Id)).ReturnsAsync(process);
+            var affinity = new Mock<IAffinityApplyService>();
+            affinity.Setup(x => x.ApplyAsync(process, 3, CpuAssignmentMode.AffinityMask))
+                .ReturnsAsync(AffinityApplyResult.Failed(
+                    AffinityApplyErrorCodes.AccessDenied, ProcessOperationUserMessages.AccessDenied, "Access denied."));
+            var affinityVerifier = new PersistentRuleAffinityVerificationService(
+                new FakePersistentProcessRuleStore([rule]), new PersistentProcessRuleMatcher(),
+                CreateSettingsService(new ApplicationSettingsModel { EnableAutomationMonitoring = true, ApplyPersistentRulesOnProcessStart = true }),
+                processes.Object, affinity.Object, Mock.Of<ISecurityService>(), new ProcessPolicyApplyGate(), Mock.Of<IActivityAuditService>());
+            var priorityVerifier = new Mock<IPersistentRulePriorityVerificationService>();
+            var service = CreateService([rule], CreateEngine(rule, CreateSuccess(rule, process)).Object,
+                priorityVerifier: priorityVerifier.Object, affinityVerifier: affinityVerifier);
+            var failed = new TaskCompletionSource();
+            service.LastResultChanged += (_, _) =>
+            {
+                if (service.GetLastResult(rule) is { Result.Success: false })
+                {
+                    failed.TrySetResult();
+                }
+            };
+
+            var applied = Assert.Single(await service.ApplyForProcessStartAsync(process));
+            priorityVerifier.Raise(x => x.PriorityChecked += null, applied, false);
+            await failed.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.True(SpinWait.SpinUntil(
+                () => service.GetLastResult(rule)!.Result.UserMessage.Contains(ProcessOperationUserMessages.AccessDenied), TimeSpan.FromSeconds(10)));
+
+            priorityVerifier.Raise(x => x.PriorityChecked += null, applied, true);
+
+            var last = service.GetLastResult(rule)!.Result;
+            Assert.False(last.Success);
+            Assert.Contains(ProcessOperationUserMessages.AccessDenied, last.UserMessage);
+        }
+
         private static PersistentRuleAutoApplyService CreateService(
             IReadOnlyList<PersistentProcessRule> rules,
             IPersistentRulesEngine engine,
@@ -755,7 +806,8 @@ namespace ThreadPilot.Core.Tests
             IActivityAuditService? audit = null,
             IPersistentRulePriorityVerificationService? priorityVerifier = null,
             IProcessService? processService = null,
-            IEnhancedLoggingService? enhancedLogger = null) =>
+            IEnhancedLoggingService? enhancedLogger = null,
+            PersistentRuleAffinityVerificationService? affinityVerifier = null) =>
             new(
                 new FakePersistentProcessRuleStore(rules),
                 new PersistentProcessRuleMatcher(),
@@ -767,7 +819,8 @@ namespace ThreadPilot.Core.Tests
                 audit,
                 priorityVerifier,
                 processService,
-                enhancedLogger);
+                enhancedLogger,
+                affinityVerificationService: affinityVerifier);
 
         private static Mock<IPersistentRulesEngine> CreateEngine(
             PersistentProcessRule rule,
