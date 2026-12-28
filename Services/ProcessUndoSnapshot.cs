@@ -114,6 +114,7 @@ namespace ThreadPilot.Services
 
             if (this.Affinity is { } mask)
             {
+                affinity?.CancelPendingRuleCheck(this.ProcessId);
                 var live = await processes.GetProcessByIdAsync(this.ProcessId).ConfigureAwait(false);
                 if (live == null)
                 {

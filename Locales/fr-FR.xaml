@@ -268,6 +268,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Priorité mémoire</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Priorité E/S</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Mode d'affectation CPU</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Revérifier une fois l’affinité du processeur après le démarrage</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Délai en secondes (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">Sélectionnez des cœurs et le mode Masque d’affinité. Si l’affinité change, la vérification rétablit le masque enregistré.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Saisissez un nombre entier de secondes entre 1 et 3600.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Empêcher la mise en veille pendant l'exécution de ce processus</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Choisissez un masque CPU enregistré pour les cœurs de cette règle. Les masques se modifient dans la page Masques CPU.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Modèle de masque CPU (fixe les cœurs ; le mode ci-dessus décide CPU Sets ou affinité)</sys:String>
@@ -988,7 +992,7 @@
     <sys:String x:Key="InterruptsView_Restore">Restaurer</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">Disposition suggérée</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">Répartition suggérée</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">Un cœur par rôle (graphique, USB, réseau, audio), jamais le CPU 0 et à l'écart des cœurs que Game Boost donne au jeu en cours.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">Un cœur par rôle (graphique, USB, réseau, audio), jamais le CPU 0 et à l'écart des cœurs que Game Boost donne au jeu en cours. Si Windows classe les cœurs, les cœurs favoris sont utilisés en dernier.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">Appliquer la répartition</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">RSS réseau</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling répartit la réception réseau sur plusieurs cœurs. ThreadPilot déplace son premier cœur hors du CPU 0 et des cœurs du jeu.</sys:String>
@@ -1014,8 +1018,14 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">Le périphérique est désactivé ou ne fonctionne pas.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">La carte réseau n'a pas de liaison. Connectez-la d'abord.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">Le pilote n'expose pas MSI, il ne peut donc pas être modifié.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Le matériel ne prend pas en charge MSI, il ne peut donc pas être activé.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI a été désactivé en dehors de ThreadPilot, généralement par le package du pilote, donc ThreadPilot ne le force pas.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">Le matériel ne prend en charge que MSI, sans interruptions par ligne (line-based), MSI ne peut donc pas être désactivé.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">Matériel : {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">Matériel : {0} · jusqu'à {1} messages</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Déjà défini</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Sera défini</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. Sur le cœur audio, car il porte {1} et ni souris ni clavier</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programmes {0:F1} % · pilotes {1:F1} % · {2:N0} interruptions/s</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Par ligne (line-based)</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Non exposé</sys:String>
@@ -1552,6 +1562,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot n'a pas pu empêcher la mise en veille du système pour ce processus.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Règle persistante appliquée.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot n'a pas pu appliquer la règle enregistrée de priorité mémoire.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot n’a pas pu rétablir l’affinité processeur enregistrée après le démarrage : {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot a demandé la priorité enregistrée, mais le processus en a signalé une autre.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot a demandé la priorité enregistrée, mais n'a pas pu vérifier la priorité du processus.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot n'a pas pu appliquer la règle de priorité enregistrée.</sys:String>

@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Độ ưu tiên bộ nhớ</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Độ ưu tiên I/O</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Chế độ gán CPU</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Kiểm tra lại CPU affinity một lần sau khi khởi chạy</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Độ trễ tính bằng giây (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">Chọn các lõi CPU và dùng chế độ “Mặt nạ affinity”. Nếu affinity đã thay đổi, lần kiểm tra này sẽ khôi phục mặt nạ đã lưu.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Nhập số giây là một số nguyên từ 1 đến 3600.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Giữ hệ thống thức khi tiến trình này đang chạy</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Chọn mặt nạ CPU đã lưu làm lõi cho quy tắc này. Mặt nạ được sửa ở trang Mặt nạ CPU.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Mẫu mặt nạ CPU (quyết định lõi; chế độ phía trên quyết định CPU Sets hay affinity)</sys:String>
@@ -978,7 +982,7 @@
     <sys:String x:Key="InterruptsView_Restore">Khôi phục</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">Bố trí gợi ý</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">Bố trí gợi ý</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">Mỗi vai trò một lõi (đồ họa, USB, mạng, âm thanh), không bao giờ là CPU 0 và tránh các lõi Game Boost cấp cho game đang chạy.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">Mỗi vai trò một lõi (đồ họa, USB, mạng, âm thanh), không bao giờ là CPU 0 và tránh các lõi Game Boost cấp cho game đang chạy. Nếu Windows xếp hạng các lõi, các lõi ưu tiên được dùng sau cùng.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">Áp dụng bố trí</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">RSS mạng</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling chia công việc nhận mạng ra nhiều lõi. ThreadPilot chuyển lõi đầu tiên khỏi CPU 0 và các lõi của game.</sys:String>
@@ -1004,8 +1008,14 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">Thiết bị bị tắt hoặc không hoạt động.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">Card mạng không có kết nối. Hãy kết nối trước.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">Trình điều khiển không hỗ trợ MSI nên không chuyển được.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Phần cứng không hỗ trợ MSI nên không bật được.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI đã bị tắt bên ngoài ThreadPilot, thường do gói trình điều khiển, nên ThreadPilot không ép bật.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">Phần cứng chỉ hỗ trợ MSI, không có ngắt theo đường ngắt, nên không tắt được MSI.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">Phần cứng: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">Phần cứng: {0} · tối đa {1} thông điệp</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Đã đặt sẵn</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Sẽ được đặt</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. Trên lõi âm thanh vì có {1} và không có chuột hay bàn phím</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Chương trình {0:F1}% · trình điều khiển {1:F1}% · {2:N0} ngắt/giây</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Theo đường ngắt</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Không hỗ trợ</sys:String>
@@ -1542,6 +1552,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot không ngăn được hệ thống ngủ cho tiến trình này.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Đã áp dụng quy tắc cố định.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot không áp dụng được quy tắc ưu tiên bộ nhớ đã lưu.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot không thể khôi phục mức độ ưu tiên CPU (affinity) đã lưu sau khi khởi động: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot đã yêu cầu mức ưu tiên đã lưu, nhưng tiến trình báo mức khác.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot đã yêu cầu mức ưu tiên đã lưu, nhưng không xác minh được mức ưu tiên của tiến trình.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot không áp dụng được quy tắc ưu tiên đã lưu.</sys:String>

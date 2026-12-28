@@ -17,6 +17,7 @@ namespace ThreadPilot.Services
     using Microsoft.Extensions.Logging;
     using Microsoft.Win32;
     using ThreadPilot.Helpers;
+    using ThreadPilot.Models;
 
     public class SystemTweaksService : ISystemTweaksService
     {
@@ -212,12 +213,12 @@ namespace ThreadPilot.Services
                 disabledValue: 1);
 
         public Task<TweakStatus> GetGpuMsiModeStatusAsync() =>
-            Task.FromResult(GetRegistryTargetsStatus(FindGpuMsiTargets(), enabledValue: 1));
+            Task.FromResult(GetGpuMsiStatus(FindGpuMsiTargets()));
 
         public Task<bool> SetGpuMsiModeAsync(bool enabled) =>
             this.SetRegistryTargetsAsync(
                 SystemTweak.GpuMsiMode,
-                FindGpuMsiTargets(),
+                SelectGpuMsiTargets(FindGpuMsiTargets(), enabled),
                 enabled,
                 enabledValue: 1,
                 disabledValue: 0,
@@ -376,7 +377,7 @@ namespace ThreadPilot.Services
         {
             try
             {
-                if (!TryReadAcPowerSetting(CoreParkingSettingGuid, out var acValue, out var error))
+                if (!TryReadCoreParking(out var acValue, out var error))
                 {
                     return Task.FromResult(new TweakStatus { IsAvailable = false, ErrorMessage = error });
                 }
@@ -405,11 +406,7 @@ namespace ThreadPilot.Services
                     return false;
                 }
 
-                var original = TryGetActivePowerScheme(out var scheme, out _)
-                    ? WindowsTweakHistory.ReadPowerSettingOriginal(scheme, ProcessorSettingsSubgroupGuid, CoreParkingSettingGuid)
-                    : null;
-                var acValue = GetCoreParkingAcValue(enabled, original);
-                if (!TryWriteAcPowerSetting(CoreParkingSettingGuid, acValue, out var error))
+                if (!TryWriteCoreParking(enabled, out var error))
                 {
                     this.logger.LogError("Failed setting Core Parking AC value: {Error}", error);
                     return false;
@@ -727,6 +724,49 @@ namespace ThreadPilot.Services
         internal static uint GetCoreParkingAcValue(bool enabled, uint? recordedOriginal) =>
             enabled ? 100u : recordedOriginal is < 100u ? recordedOriginal.Value : 10u;
 
+        // The Windows power mode ("Best performance", "Best power efficiency") has its own core parking value, which
+        // replaces the plan's while that mode is on. "Balanced" is the empty GUID and leaves the plan in charge.
+        internal static IReadOnlyList<Guid> GetCoreParkingSchemes(Guid activePlan, Guid powerMode) =>
+            powerMode == Guid.Empty ? [activePlan] : [activePlan, powerMode];
+
+        private static bool TryReadCoreParking(out uint value, out string? error)
+        {
+            value = 0;
+            return TryGetActivePowerScheme(out var plan, out error)
+                && TryReadAcPowerSetting(GetCoreParkingSchemes(plan, GetActivePowerMode())[^1], ProcessorSettingsSubgroupGuid, CoreParkingSettingGuid, out value, out error);
+        }
+
+        private static bool TryWriteCoreParking(bool enabled, out string? error)
+        {
+            if (!TryGetActivePowerScheme(out var plan, out error))
+            {
+                return false;
+            }
+
+            foreach (var scheme in GetCoreParkingSchemes(plan, GetActivePowerMode()))
+            {
+                var original = WindowsTweakHistory.ReadPowerSettingOriginal(scheme, ProcessorSettingsSubgroupGuid, CoreParkingSettingGuid);
+                if (!TryWriteTrackedAcPowerSetting(scheme, plan, ProcessorSettingsSubgroupGuid, CoreParkingSettingGuid, GetCoreParkingAcValue(enabled, original), out error))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private static Guid GetActivePowerMode()
+        {
+            try
+            {
+                return NativeMethods.PowerGetEffectiveOverlayScheme(out var mode) == 0 ? mode : Guid.Empty;
+            }
+            catch (EntryPointNotFoundException)
+            {
+                return Guid.Empty;
+            }
+        }
+
         internal static string GetHighSchedulingCategoryRegistryValue(bool enabled) =>
             enabled ? HighSchedulingCategoryEnabledValue : HighSchedulingCategoryDisabledValue;
 
@@ -792,12 +832,12 @@ namespace ThreadPilot.Services
             }
         }
 
-        private static List<RegistryTarget> FindGpuMsiTargets()
+        private static List<GpuMsiTarget> FindGpuMsiTargets()
         {
-            var targets = new List<RegistryTarget>();
+            var gpus = new List<GpuMsiTarget>();
             try
             {
-                using var searcher = new ManagementObjectSearcher("SELECT PNPDeviceID FROM Win32_VideoController");
+                using var searcher = new ManagementObjectSearcher("SELECT PNPDeviceID, ConfigManagerErrorCode FROM Win32_VideoController");
                 using var results = searcher.Get();
                 foreach (ManagementObject device in results)
                 {
@@ -811,10 +851,15 @@ namespace ThreadPilot.Services
 
                         var path = $@"SYSTEM\CurrentControlSet\Enum\{pnpDeviceId}\{MsiPropertiesSuffix}";
                         using var key = Registry.LocalMachine.OpenSubKey(path);
-                        if (key != null)
+                        if (key == null)
                         {
-                            AddRegistryTarget(targets, key, path, "MSISupported");
+                            continue;
                         }
+
+                        var targets = new List<RegistryTarget>(1);
+                        AddRegistryTarget(targets, key, path, "MSISupported");
+                        var problem = Convert.ToInt32(device["ConfigManagerErrorCode"] ?? 0, CultureInfo.InvariantCulture);
+                        gpus.AddRange(targets.Select(target => new GpuMsiTarget(target, ToInterruptDevice(pnpDeviceId, problem, target.Value))));
                     }
                 }
             }
@@ -823,8 +868,59 @@ namespace ThreadPilot.Services
                 // No supported display adapter information is available.
             }
 
-            return targets;
+            return gpus;
         }
+
+        // MsiOffByDriver stays false on purpose: unlike the Interrupts page, this switch exists for GPUs whose driver
+        // leaves MSISupported at 0, so it may turn MSI on there when the hardware supports it.
+        private static InterruptDevice ToInterruptDevice(string instanceId, int problemCode, int msiSupported) =>
+            new(
+                instanceId,
+                instanceId,
+                "Display",
+                Working: problemCode == 0,
+                MsiCapable: true,
+                MsiEnabled: msiSupported == 1,
+                MessageLimit: null,
+                Policy: 0,
+                AffinityMask: 0,
+                ProblemCode: problemCode,
+                HardwareSupport: InterruptDiagnosticsService.ReadHardwareSupport(instanceId).Support);
+
+        /// <summary>The GPUs whose MSI may be switched, by the same rules as the Interrupts page.</summary>
+        internal static List<RegistryTarget> SelectGpuMsiTargets(IReadOnlyCollection<GpuMsiTarget> gpus, bool enable) =>
+            gpus.Where(gpu => InterruptPolicy.CheckMsi(gpu.Device, enable) == InterruptGuardResult.Allowed)
+                .Select(gpu => gpu.Target)
+                .ToList();
+
+        /// <summary>
+        /// On when every GPU that can use MSI has it on. Not available, with the reason, when no GPU can be switched:
+        /// none can use MSI, or MSI is already on and is the only interrupt type the hardware has.
+        /// </summary>
+        internal static TweakStatus GetGpuMsiStatus(IReadOnlyCollection<GpuMsiTarget> gpus)
+        {
+            var usable = SelectGpuMsiTargets(gpus, enable: true);
+            var status = GetRegistryTargetsStatus(usable, enabledValue: 1);
+            if (gpus.Count == 0 || (usable.Count > 0 && (!status.IsEnabled || SelectGpuMsiTargets(gpus, enable: false).Count > 0)))
+            {
+                return status;
+            }
+
+            status.IsAvailable = false;
+            var reason = status.IsEnabled ? InterruptGuardResult.MsiOnlyHardware : InterruptPolicy.CheckMsi(gpus.First().Device, enable: true);
+            status.ErrorMessage = reason switch
+            {
+                InterruptGuardResult.MsiOnlyHardware => UiText.Text("Interrupts_GuardMsiOnly", "The hardware supports only MSI, without line-based interrupts, so MSI cannot be turned off."),
+                InterruptGuardResult.MsiNotSupportedByHardware => UiText.Text("Interrupts_GuardNoHardwareMsi", "The hardware does not support MSI, so it cannot be turned on."),
+                InterruptGuardResult.DeviceNotWorking => UiText.Text("Interrupts_GuardNotWorking", "The device is disabled or not working."),
+                _ => UiText.Text("Msg_SystemTweaks_NoSupportedDriverPropertyWas", "No supported driver property was found."),
+            };
+            return status;
+        }
+
+        /// <summary>Whether the state read back is the requested one. "On" also counts when it can no longer be switched off.</summary>
+        internal static bool ConfirmsState(TweakStatus status, bool requested) =>
+            status.IsEnabled == requested && (requested || status.IsAvailable);
 
         private static void AddRegistryTarget(
             ICollection<RegistryTarget> targets,
@@ -901,7 +997,7 @@ namespace ThreadPilot.Services
                             SystemTweak.GpuMsiMode => await this.GetGpuMsiModeStatusAsync(),
                             _ => new TweakStatus { IsAvailable = false },
                         };
-                        if (!status.IsAvailable || status.IsEnabled != enabled)
+                        if (!ConfirmsState(status, enabled))
                         {
                             return false;
                         }
@@ -1038,11 +1134,13 @@ namespace ThreadPilot.Services
             uint value,
             out string? error)
         {
-            if (!TryGetActivePowerScheme(out var schemeGuid, out error))
-            {
-                return false;
-            }
+            return TryGetActivePowerScheme(out var schemeGuid, out error)
+                && TryWriteTrackedAcPowerSetting(schemeGuid, schemeGuid, subgroupGuid, settingGuid, value, out error);
+        }
 
+        // Windows applies a value written to a plan or power mode when the active plan is set again.
+        private static bool TryWriteTrackedAcPowerSetting(Guid schemeGuid, Guid activePlan, Guid subgroupGuid, Guid settingGuid, uint value, out string? error)
+        {
             if (!TryReadAcPowerSetting(schemeGuid, subgroupGuid, settingGuid, out var current, out error))
             {
                 return false;
@@ -1054,7 +1152,7 @@ namespace ThreadPilot.Services
             }
 
             WindowsTweakHistory.RecordPowerSetting(schemeGuid, subgroupGuid, settingGuid, current, value);
-            if (!TryWriteAcPowerSetting(schemeGuid, subgroupGuid, settingGuid, value, activate: true, out error)
+            if (!TryWriteAcPowerSetting(schemeGuid, subgroupGuid, settingGuid, value, activePlan, out error)
                 || !TryReadAcPowerSetting(schemeGuid, subgroupGuid, settingGuid, out current, out error) || current != value)
             {
                 return false;
@@ -1064,7 +1162,7 @@ namespace ThreadPilot.Services
             return true;
         }
 
-        private static bool TryWriteAcPowerSetting(Guid schemeGuid, Guid subgroupGuid, Guid settingGuid, uint value, bool activate, out string? error)
+        private static bool TryWriteAcPowerSetting(Guid schemeGuid, Guid subgroupGuid, Guid settingGuid, uint value, Guid? planToActivate, out string? error)
         {
             var writeResult = NativeMethods.PowerWriteAcValueIndex(
                 IntPtr.Zero,
@@ -1078,7 +1176,8 @@ namespace ThreadPilot.Services
                 return false;
             }
 
-            var activateResult = activate ? NativeMethods.PowerSetActiveScheme(IntPtr.Zero, ref schemeGuid) : 0;
+            var plan = planToActivate.GetValueOrDefault();
+            var activateResult = planToActivate.HasValue ? NativeMethods.PowerSetActiveScheme(IntPtr.Zero, ref plan) : 0;
             if (activateResult != 0)
             {
                 error = new Win32Exception((int)activateResult).Message;
@@ -1107,7 +1206,7 @@ namespace ThreadPilot.Services
             }
 
             if (!TryGetActivePowerScheme(out var active, out error)
-                || !TryWriteAcPowerSetting(scheme, subgroup, setting, original, activate: active == scheme, out error)
+                || !TryWriteAcPowerSetting(scheme, subgroup, setting, original, active == scheme || GetActivePowerMode() == scheme ? active : null, out error)
                 || !TryReadAcPowerSetting(scheme, subgroup, setting, out current, out error) || current != original)
             {
                 throw new InvalidOperationException(error ?? "The previous power setting could not be verified.");
@@ -1233,6 +1332,8 @@ namespace ThreadPilot.Services
         {
             public string BackupKey => $"{this.Path}|{this.ValueName}";
         }
+
+        internal sealed record GpuMsiTarget(RegistryTarget Target, InterruptDevice Device);
 
         private sealed record RegistryValueBackup(int Value, RegistryValueKind Kind);
 
@@ -1394,6 +1495,9 @@ namespace ThreadPilot.Services
 
             [DllImport("PowrProf.dll", EntryPoint = "PowerGetActiveScheme")]
             internal static extern uint PowerGetActiveScheme(IntPtr userRootPowerKey, out IntPtr activePolicyGuid);
+
+            [DllImport("PowrProf.dll")]
+            internal static extern uint PowerGetEffectiveOverlayScheme(out Guid overlayGuid);
 
             [DllImport("PowrProf.dll", EntryPoint = "PowerReadACValueIndex")]
             internal static extern uint PowerReadAcValueIndex(

@@ -289,6 +289,8 @@ namespace ThreadPilot.Services
                         IoPriority = rule.IoPriority,
                         EfficiencyMode = rule.EfficiencyMode,
                         CpuAssignmentMode = rule.CpuAssignmentMode,
+                        VerifyAffinityAfterStart = rule.VerifyAffinityAfterStart,
+                        AffinityVerificationDelaySeconds = rule.AffinityVerificationDelaySeconds,
                         PreventSystemSleepWhileRunning = rule.PreventSystemSleepWhileRunning,
                         ApplyPriorityOnStart = rule.Priority.HasValue,
                         ApplyMemoryPriorityOnStart = rule.MemoryPriority.HasValue,

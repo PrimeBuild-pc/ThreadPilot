@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">اولویت حافظه</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">اولویت ورودی/خروجی</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">حالت تخصیص پردازنده</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">بررسی دوبارهٔ وابستگی پردازنده فقط یک بار پس از اجرا</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">تأخیر بر حسب ثانیه (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">هسته‌های پردازنده را انتخاب کنید و از حالت «ماسک وابستگی» استفاده کنید. اگر وابستگی تغییر کرده باشد، هنگام بررسی ماسک ذخیره‌شده بازیابی می‌شود.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">تعداد ثانیه‌ها را به‌صورت عددی صحیح از 1 تا 3600 وارد کنید.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">بیدار نگه داشتن سیستم هنگام اجرای این پردازش</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">برای هسته‌های این قانون یک ماسک پردازنده ذخیره‌شده انتخاب کنید. ماسک‌ها در صفحه ماسک‌های پردازنده ویرایش می‌شوند.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">پیش‌تنظیم ماسک پردازنده (هسته‌ها را انتخاب می‌کند؛ حالت بالا میان CPU Sets و وابستگی تصمیم می‌گیرد)</sys:String>
@@ -978,7 +982,7 @@
     <sys:String x:Key="InterruptsView_Restore">بازیابی</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">چیدمان پیشنهادی</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">چیدمان پیشنهادی</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">برای هر نقش (گرافیک، USB، شبکه، صدا) یک هسته، هرگز CPU 0 و دور از هسته‌هایی که Game Boost به بازی در حال اجرا می‌دهد.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">برای هر نقش (گرافیک، USB، شبکه، صدا) یک هسته، هرگز CPU 0 و دور از هسته‌هایی که Game Boost به بازی در حال اجرا می‌دهد. اگر Windows هسته‌ها را رتبه‌بندی کند، هسته‌های ترجیحی آخر از همه استفاده می‌شوند.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">اعمال چیدمان</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">RSS شبکه</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling کار دریافت شبکه را روی چند هسته پخش می‌کند. ThreadPilot هسته اول آن را از CPU 0 و هسته‌های بازی دور می‌کند.</sys:String>
@@ -1004,8 +1008,14 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">دستگاه غیرفعال است یا کار نمی‌کند.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">کارت شبکه پیوند ندارد. ابتدا آن را وصل کنید.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">درایور MSI ندارد، پس قابل تغییر نیست.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">سخت‌افزار از MSI پشتیبانی نمی‌کند، پس نمی‌توان آن را روشن کرد.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI بیرون از ThreadPilot، معمولاً توسط بسته درایور، خاموش شده است؛ پس ThreadPilot آن را به‌اجبار روشن نمی‌کند.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">سخت‌افزار فقط از MSI پشتیبانی می‌کند و وقفه مبتنی بر خط ندارد، پس نمی‌توان MSI را خاموش کرد.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">سخت‌افزار: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">سخت‌افزار: {0} · تا {1} پیام</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">از قبل تنظیم است</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">تنظیم خواهد شد</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. روی هستهٔ صدا، چون {1} به آن وصل است و ماوس یا صفحه‌کلیدی ندارد</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">برنامه‌ها {0:F1}% · درایورها {1:F1}% · {2:N0} وقفه در ثانیه</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">مبتنی بر خط</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">در دسترس نیست</sys:String>
@@ -1542,6 +1552,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot نتوانست برای این فرایند از به خواب رفتن سیستم جلوگیری کند.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">قانون ماندگار اعمال شد.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot نتوانست قانون ذخیره‌شده اولویت حافظه را اعمال کند.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot نتوانست وابستگی ذخیره‌شدهٔ پردازنده را پس از شروع برنامه بازیابی کند: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot اولویت ذخیره‌شده را درخواست کرد، اما فرایند اولویت دیگری گزارش داد.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot اولویت ذخیره‌شده را درخواست کرد، اما نتوانست اولویت فرایند را تأیید کند.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot نتوانست قانون ذخیره‌شده اولویت را اعمال کند.</sys:String>

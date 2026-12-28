@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">記憶體優先順序</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">I/O 優先順序</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU 指派模式</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">啟動後再檢查一次 CPU 親和性</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">延遲秒數（1–3600）</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">選取 CPU 核心並使用「親和性遮罩」模式。若親和性已變更，重新檢查時會還原已儲存的遮罩。</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">請輸入 1 到 3600 之間的整數秒數。</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">此處理程序執行時讓系統保持喚醒</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">為此規則的核心選擇已儲存的 CPU 遮罩。遮罩在「CPU 遮罩」頁面編輯。</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU 遮罩組合（決定核心；上方模式決定使用 CPU Sets 或親和性）</sys:String>
@@ -978,7 +982,7 @@
     <sys:String x:Key="InterruptsView_Restore">還原</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">建議配置</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">建議配置</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">每個角色一個核心（顯示、USB、網路、音訊），絕不使用 CPU 0，並避開 Game Boost 分配給執行中遊戲的核心。</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">每個角色一個核心（顯示、USB、網路、音訊），絕不使用 CPU 0，並避開 Game Boost 分配給執行中遊戲的核心。如果 Windows 對核心進行了排名，則最後使用偏好的核心。</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">套用配置</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">網路 RSS</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">接收端調整 (RSS) 將網路接收工作分散到多個核心。ThreadPilot 將其第一個核心移離 CPU 0 與遊戲的核心。</sys:String>
@@ -1004,8 +1008,14 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">裝置已停用或無法運作。</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">網路介面卡沒有連線。請先連接。</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">驅動程式未公開 MSI，因此無法切換。</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">硬體不支援 MSI，因此無法開啟。</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI 已在 ThreadPilot 之外被關閉（通常由驅動程式套件關閉），因此 ThreadPilot 不會強制開啟。</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">硬體僅支援 MSI，沒有線路型中斷，因此無法關閉 MSI。</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">硬體：{0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">硬體：{0} · 最多 {1} 則訊息</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">已設定</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">將設定</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}。使用音訊核心，因為它連接了 {1}，且沒有滑鼠或鍵盤</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">程式 {0:F1}% · 驅動程式 {1:F1}% · {2:N0} 次中斷/秒</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">線路型</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">未公開</sys:String>
@@ -1542,6 +1552,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot 無法為此處理程序防止系統睡眠。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">已套用持續性規則。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot 無法套用已儲存的記憶體優先順序規則。</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot 無法在啟動後還原已儲存的 CPU 相似性：{0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot 要求了已儲存的優先順序，但處理程序回報的優先順序不同。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot 要求了已儲存的優先順序，但無法驗證處理程序的優先順序。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot 無法套用已儲存的優先順序規則。</sys:String>

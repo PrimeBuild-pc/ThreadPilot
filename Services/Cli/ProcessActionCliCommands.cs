@@ -116,6 +116,7 @@ namespace ThreadPilot.Services.Cli
                         {
                             if (cpus.Selection is null)
                             {
+                                affinity.CancelPendingRuleCheck(process.ProcessId);
                                 return await processes.ClearProcessCpuSetAsync(process).ConfigureAwait(false)
                                     ? (cpus.Label, null)
                                     : throw new InvalidOperationException(ProcessOperationUserMessages.AccessDenied);

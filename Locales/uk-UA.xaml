@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Пріоритет пам'яті</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Пріоритет введення-виведення</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Режим призначення CPU</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Повторно перевірити прив'язку до процесорів один раз після запуску</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Затримка в секундах (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">Виберіть ядра процесора й увімкніть режим «Маска прив'язки». Якщо прив'язка змінилася, під час перевірки буде відновлено збережену маску.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Введіть цілу кількість секунд від 1 до 3600.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Не давати системі засинати, поки працює цей процес</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Виберіть збережену маску CPU для ядер цього правила. Маски редагуються на сторінці «Маски CPU».</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Шаблон маски CPU (вибирає ядра; режим вище визначає: CPU Sets чи прив'язка)</sys:String>
@@ -978,7 +982,7 @@
     <sys:String x:Key="InterruptsView_Restore">Відновити</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">Пропонований розподіл</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">Пропонований розподіл</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">По одному ядру на роль (графіка, USB, мережа, звук), ніколи не CPU 0 і подалі від ядер, які Game Boost віддає запущеній грі.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">По одному ядру на роль (графіка, USB, мережа, звук), ніколи не CPU 0 і подалі від ядер, які Game Boost віддає запущеній грі. Якщо Windows ранжує ядра, пріоритетні використовуються останніми.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">Застосувати розподіл</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">RSS мережі</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling розподіляє обробку вхідного мережевого трафіку між кількома ядрами. ThreadPilot відводить перше ядро подалі від CPU 0 та ядер гри.</sys:String>
@@ -1004,8 +1008,14 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">Пристрій вимкнено або він не працює.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">Мережевий адаптер не має з'єднання. Спочатку підключіть його.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">Драйвер не пропонує MSI, тож перемкнути її не можна.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Обладнання не підтримує MSI, тож увімкнути її не можна.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI вимкнено поза ThreadPilot, зазвичай пакетом драйвера, тож ThreadPilot не вмикає її примусово.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">Обладнання підтримує лише MSI, без переривань на лініях, тож вимкнути MSI не можна.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">Обладнання: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">Обладнання: {0} · до {1} повідомлень</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Уже задано</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Буде задано</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. На ядрі звуку: до контролера підключено {1}, а миші й клавіатури немає</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Програми {0:F1}% · драйвери {1:F1}% · переривань/с: {2:N0}</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">На лініях</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Недоступно</sys:String>
@@ -1542,6 +1552,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot не вдалося запобігти переходу системи в сон для цього процесу.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Постійне правило застосовано.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot не вдалося застосувати збережене правило пріоритету пам’яті.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot не вдалося відновити збережену відповідність процесорів після запуску: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot запитав збережений пріоритет, але процес повідомив про інший.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot запитав збережений пріоритет, але не зміг перевірити пріоритет процесу.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot не вдалося застосувати збережене правило пріоритету.</sys:String>

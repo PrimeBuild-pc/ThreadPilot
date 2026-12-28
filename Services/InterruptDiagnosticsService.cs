@@ -9,6 +9,8 @@ namespace ThreadPilot.Services
     using System.Net.NetworkInformation;
     using System.Runtime.InteropServices;
     using System.Security;
+    using System.Text;
+    using System.Text.Json;
     using System.Threading;
     using System.Threading.Tasks;
     using Microsoft.Extensions.Logging;
@@ -27,6 +29,22 @@ namespace ThreadPilot.Services
         private const int ProcessorPerformanceInformation = 8; // SystemProcessorPerformanceInformation
         private const int EntrySize = 48;                      // Idle, Kernel (includes idle), User, Dpc, Interrupt (100 ns), InterruptCount
         private const int MaxGroupProcessors = 64;
+        private const uint PciInterruptSupport = 14;        // DEVPKEY_PciDevice_InterruptSupport
+        private const uint PciInterruptMessageMaximum = 15; // DEVPKEY_PciDevice_InterruptMessageMaximum
+        private const uint DevPropTypeUInt32 = 7;
+        private const int CrSuccess = 0;
+        private const int CrNoSuchDevNode = 0x0D;
+        private const int CrBufferSmall = 0x1A;
+        private const int PresentDevicesOnly = 0x100; // CM_GETIDLIST_FILTER_PRESENT
+        private const int NoDefaultEndpoint = unchecked((int)0x80070490); // HRESULT of ERROR_NOT_FOUND
+
+        // devpkey.h
+        private static readonly DevPropKey ClassGuidKey = new(new("a45c254e-df1c-4efd-8020-67d146a850e0"), 10);
+        private static readonly DevPropKey FriendlyNameKey = new(new("a45c254e-df1c-4efd-8020-67d146a850e0"), 14);
+        private static readonly DevPropKey DescriptionKey = new(new("a45c254e-df1c-4efd-8020-67d146a850e0"), 2);
+        private static readonly DevPropKey ContainerIdKey = new(new("8c7ed206-3f8a-4827-b3ab-ae9e1faefc6c"), 2);
+
+        private static readonly Guid PciDevicePropertySet = new("3AB22E31-8264-4b4e-9AF5-A8D2D8E33E62"); // pciprop.h
 
         private readonly ILogger<InterruptDiagnosticsService> logger;
         private int groupWarningLogged;
@@ -60,6 +78,48 @@ namespace ThreadPilot.Services
 
         public Task<IReadOnlyList<NetworkRssInfo>> GetNetworkRssAsync(CancellationToken cancellationToken = default) =>
             Task.Run<IReadOnlyList<NetworkRssInfo>>(() => ReadNetworkRss(UpInterfaceIds()), cancellationToken);
+
+        public Task<IReadOnlyDictionary<string, string>> GetUsbAudioControllersAsync(CancellationToken cancellationToken = default) =>
+            Task.Run(
+                () =>
+                {
+                    var endpoints = this.ReadDefaultAudioEndpoints();
+                    return InterruptPolicy.FindUsbAudioControllers(endpoints is { Count: > 0 } ? ReadDeviceTree() : null, endpoints);
+                },
+                cancellationToken);
+
+        /// <summary>Every present device; null when the list or a device in it cannot be read.</summary>
+        internal static IReadOnlyList<DeviceNode>? ReadDeviceTree()
+        {
+            if (PresentDeviceIds() is not { } ids)
+            {
+                return null;
+            }
+
+            var nodes = new List<DeviceNode>(ids.Length);
+            foreach (var id in ids)
+            {
+                var located = CM_Locate_DevNodeW(out var node, id, 0);
+                if (located == CrNoSuchDevNode)
+                {
+                    continue; // unplugged since the list was read
+                }
+
+                if (located != CrSuccess)
+                {
+                    return null;
+                }
+
+                nodes.Add(new DeviceNode(
+                    id,
+                    ParentId(id),
+                    ReadGuid(node, ClassGuidKey),
+                    ReadGuid(node, ContainerIdKey),
+                    ReadText(node, FriendlyNameKey) ?? ReadText(node, DescriptionKey) ?? id));
+            }
+
+            return nodes;
+        }
 
         /// <summary>Per-CPU load between two SystemProcessorPerformanceInformation buffers taken seconds apart.</summary>
         internal static IReadOnlyList<CpuInterruptLoad> Compare(byte[] before, byte[] after, double seconds)
@@ -140,6 +200,21 @@ namespace ThreadPilot.Services
         internal static bool IsRssCandidate(int? ifType, int? characteristics, bool exposesRss) =>
             characteristics is { } c && (c & 0x4) != 0 && (ifType == 6 || exposesRss);
 
+        /// <summary>
+        /// MSISupported is 0 and ThreadPilot is not the reason: it never wrote the value, or found it at 0.
+        /// trackedOriginal is null when ThreadPilot did not write the value, empty when the value did not exist before.
+        /// </summary>
+        internal static bool IsMsiOffByDriver(int? current, string? trackedOriginal) =>
+            current == 0 && trackedOriginal is null or "0";
+
+        /// <summary>
+        /// MSISupported decides. Without the value, a device whose hardware has only MSI or MSI-X still uses them:
+        /// it has no line-based interrupts.
+        /// </summary>
+        internal static bool IsMsiEnabled(int? msiSupported, InterruptSupport? hardware) =>
+            msiSupported == 1
+            || (msiSupported is null && hardware is { } types && types != InterruptSupport.None && (types & InterruptSupport.LineBased) == 0);
+
         private static byte[]? ReadProcessorPerformance()
         {
             var buffer = new byte[EntrySize * MaxGroupProcessors];
@@ -207,6 +282,8 @@ namespace ThreadPilot.Services
                 using var msi = Registry.LocalMachine.OpenSubKey($@"{EnumPath}\{id}\{InterruptManagement}\MessageSignaledInterruptProperties");
                 using var affinity = Registry.LocalMachine.OpenSubKey($@"{EnumPath}\{id}\{InterruptManagement}\Affinity Policy");
                 var hd = IsHdAudio(compatible);
+                var msiSupported = ParseInt(msi?.GetValue("MSISupported"));
+                var (support, maxMessages) = ReadHardwareSupport(id);
                 // Every device: GPU audio pairing, and telling apart devices with the same name (several USB controllers).
                 var location = ParseLocation(enumKey?.GetValue("LocationInformation", null, RegistryValueOptions.DoNotExpandEnvironmentNames) as string);
                 return new InterruptDevice(
@@ -215,7 +292,7 @@ namespace ThreadPilot.Services
                     deviceClass,
                     problem == 0,
                     MsiCapable: msi is not null,
-                    MsiEnabled: ParseInt(msi?.GetValue("MSISupported")) == 1,
+                    MsiEnabled: IsMsiEnabled(msiSupported, support),
                     MessageLimit: ParseInt(msi?.GetValue("MessageNumberLimit")),
                     Policy: ParseInt(affinity?.GetValue("DevicePolicy")) ?? 0,
                     AffinityMask: ParseMask(affinity?.GetValue("AssignmentSetOverride")),
@@ -225,12 +302,52 @@ namespace ThreadPilot.Services
                     NetConnected: NetConnected(enumKey, up),
                     AudioInUse: !hd || audioParents.Contains(id),
                     ProblemCode: problem,
-                    Service: enumKey?.GetValue("Service") as string);
+                    Service: enumKey?.GetValue("Service") as string,
+                    HardwareSupport: support,
+                    HardwareMaxMessages: maxMessages,
+                    MsiOffByDriver: IsMsiOffByDriver(msiSupported, msiSupported == 0 ? TrackedMsiOriginal(id) : null));
             }
             catch (Exception ex) when (ex is SecurityException or UnauthorizedAccessException or IOException)
             {
                 return null; // a device key we cannot read is left out, not the whole list
             }
+        }
+
+        /// <summary>The value MSISupported had before ThreadPilot wrote the current one; null when it did not write it.</summary>
+        private static string? TrackedMsiOriginal(string id)
+        {
+            try
+            {
+                return RegistryTweakHistory.GetTrackedOriginal(Registry.LocalMachine, InterruptTweakService.MsiPath(id), "MSISupported") is { } original
+                    ? original.Text ?? string.Empty
+                    : null;
+            }
+            catch (Exception ex) when (ex is JsonException or InvalidOperationException)
+            {
+                return null; // an unreadable history entry must not hide the device
+            }
+        }
+
+        /// <summary>What the PCI function supports, from the PCI bus driver; null values when Windows does not report them.</summary>
+        internal static (InterruptSupport? Support, int? MaxMessages) ReadHardwareSupport(string id)
+        {
+            if (CM_Locate_DevNodeW(out var node, id, 0) != 0)
+            {
+                return (null, null);
+            }
+
+            return ((InterruptSupport?)ReadPciProperty(node, PciInterruptSupport), (int?)ReadPciProperty(node, PciInterruptMessageMaximum));
+        }
+
+        private static uint? ReadPciProperty(uint node, uint propertyId)
+        {
+            var key = new DevPropKey(PciDevicePropertySet, propertyId);
+            var size = sizeof(uint);
+            return CM_Get_DevNode_PropertyW(node, in key, out var type, out var value, ref size, 0) == 0
+                && type == DevPropTypeUInt32
+                && size == sizeof(uint)
+                ? value
+                : null;
         }
 
         /// <summary>Whether the network adapter on this device has a link; null when the device is not a network adapter.</summary>
@@ -303,6 +420,86 @@ namespace ThreadPilot.Services
             }
         }
 
+        /// <summary>IDs of the default playback and recording devices; null when Core Audio cannot be read.</summary>
+        private List<string>? ReadDefaultAudioEndpoints()
+        {
+            try
+            {
+                var enumerator = (IMMDeviceEnumerator)new MMDeviceEnumerator();
+                var ids = new List<string>();
+                foreach (var flow in new[] { 0, 1 }) // eRender, eCapture
+                {
+                    // Role eConsole (0) is the one games use.
+                    var result = enumerator.GetDefaultAudioEndpoint(flow, 0, out var device);
+                    if (result == NoDefaultEndpoint)
+                    {
+                        continue;
+                    }
+
+                    if (result != 0 || device == null || device.GetId(out var id) != 0 || string.IsNullOrEmpty(id))
+                    {
+                        this.logger.LogInformation("Default audio devices: Core Audio returned 0x{Result:X8}", result);
+                        return null;
+                    }
+
+                    ids.Add(id);
+                }
+
+                return ids;
+            }
+            catch (Exception ex) when (ex is COMException or InvalidCastException)
+            {
+                this.logger.LogInformation(ex, "Default audio devices: Core Audio is not available");
+                return null;
+            }
+        }
+
+        private static string[]? PresentDeviceIds()
+        {
+            // A device can appear between the size query and the read: ask again a few times.
+            for (var attempt = 0; attempt < 5; attempt++)
+            {
+                if (CM_Get_Device_ID_List_SizeW(out var length, null, PresentDevicesOnly) != CrSuccess || length <= 0)
+                {
+                    return null;
+                }
+
+                var buffer = new char[length];
+                var result = CM_Get_Device_ID_ListW(null, buffer, length, PresentDevicesOnly);
+                if (result == CrSuccess)
+                {
+                    return new string(buffer).Split('\0', StringSplitOptions.RemoveEmptyEntries);
+                }
+
+                if (result != CrBufferSmall)
+                {
+                    return null;
+                }
+            }
+
+            return null;
+        }
+
+        private static Guid? ReadGuid(uint node, DevPropKey key) =>
+            ReadProperty(node, key) is { Length: 16 } bytes ? new Guid(bytes) : null;
+
+        private static string? ReadText(uint node, DevPropKey key) =>
+            ReadProperty(node, key) is { } bytes && Encoding.Unicode.GetString(bytes).TrimEnd('\0') is { Length: > 0 } text ? text : null;
+
+        private static byte[]? ReadProperty(uint node, DevPropKey key)
+        {
+            var buffer = new byte[512];
+            var size = buffer.Length;
+            var result = CM_Get_DevNode_PropertyW(node, in key, out _, buffer, ref size, 0);
+            if (result == CrBufferSmall)
+            {
+                buffer = new byte[size];
+                result = CM_Get_DevNode_PropertyW(node, in key, out _, buffer, ref size, 0);
+            }
+
+            return result == CrSuccess ? buffer[..size] : null;
+        }
+
         private static string? ParentId(string instanceId)
         {
             if (CM_Locate_DevNodeW(out var node, instanceId, 0) != 0 || CM_Get_Parent(out var parent, node, 0) != 0)
@@ -321,9 +518,60 @@ namespace ThreadPilot.Services
         private static extern int CM_Locate_DevNodeW(out uint devInst, string deviceId, int flags);
 
         [DllImport("cfgmgr32.dll")]
+        private static extern int CM_Get_DevNode_PropertyW(uint devInst, in DevPropKey key, out uint type, out uint buffer, ref int size, int flags);
+
+        [DllImport("cfgmgr32.dll")]
+        private static extern int CM_Get_DevNode_PropertyW(uint devInst, in DevPropKey key, out uint type, [Out] byte[] buffer, ref int size, int flags);
+
+        [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode)]
+        private static extern int CM_Get_Device_ID_List_SizeW(out int length, string? filter, int flags);
+
+        [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode)]
+        private static extern int CM_Get_Device_ID_ListW(string? filter, [Out] char[] buffer, int length, int flags);
+
+        [DllImport("cfgmgr32.dll")]
         private static extern int CM_Get_Parent(out uint parent, uint devInst, int flags);
 
         [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode)]
         private static extern int CM_Get_Device_IDW(uint devInst, [Out] char[] buffer, int length, int flags);
+
+        [StructLayout(LayoutKind.Sequential)]
+        private readonly struct DevPropKey(Guid category, uint id)
+        {
+            private readonly Guid category = category;
+            private readonly uint id = id;
+        }
+
+        // mmdeviceapi.h; members before the ones used only keep their place in the vtable.
+        [ComImport]
+        [Guid("BCDE0395-E52F-467C-8E3D-C4579291692E")]
+        private class MMDeviceEnumerator;
+
+        [ComImport]
+        [Guid("A95664D2-9614-4F35-A746-DE8DB63617E6")]
+        [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        private interface IMMDeviceEnumerator
+        {
+            [PreserveSig]
+            int EnumAudioEndpoints(int dataFlow, int stateMask, out nint devices);
+
+            [PreserveSig]
+            int GetDefaultAudioEndpoint(int dataFlow, int role, out IMMDevice? device);
+        }
+
+        [ComImport]
+        [Guid("D666063F-1587-4E43-81F1-B948E807363F")]
+        [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        private interface IMMDevice
+        {
+            [PreserveSig]
+            int Activate(in Guid interfaceId, int classContext, nint activationParameters, out nint instance);
+
+            [PreserveSig]
+            int OpenPropertyStore(int access, out nint store);
+
+            [PreserveSig]
+            int GetId([MarshalAs(UnmanagedType.LPWStr)] out string? id);
+        }
     }
 }

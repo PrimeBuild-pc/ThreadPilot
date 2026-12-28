@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">メモリ優先度</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">I/O 優先度</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU 割り当てモード</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">起動後に CPU アフィニティを 1 回だけ再確認する</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">遅延時間（1～3600 秒）</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">CPU コアを選択し、「アフィニティ マスク」モードを使用してください。アフィニティが変更されている場合は、再確認時に保存済みのマスクを復元します。</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">秒数は 1 から 3600 までの整数で入力してください。</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">このプロセスの実行中はシステムをスリープさせない</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">このルールのコアに使う保存済み CPU マスクを選択します。マスクは CPU マスク ページで編集します。</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU マスクのプリセット (コアを決めます。CPU Sets かアフィニティかは上のモードで決まります)</sys:String>
@@ -978,7 +982,7 @@
     <sys:String x:Key="InterruptsView_Restore">元に戻す</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">推奨レイアウト</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">推奨レイアウト</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">役割 (ディスプレイ、USB、ネットワーク、オーディオ) ごとに 1 コアを使い、CPU 0 は使わず、Game Boost が実行中のゲームに割り当てたコアも避けます。</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">役割 (ディスプレイ、USB、ネットワーク、オーディオ) ごとに 1 コアを使い、CPU 0 は使わず、Game Boost が実行中のゲームに割り当てたコアも避けます。Windows がコアに順位を付けている場合、優先コアは最後に使います。</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">レイアウトを適用</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">ネットワーク RSS</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling はネットワークの受信処理を複数のコアに分散します。ThreadPilot は最初のコアを CPU 0 とゲームのコア以外に移します。</sys:String>
@@ -1004,8 +1008,14 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">デバイスは無効か、動作していません。</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">ネットワーク アダプターがリンクしていません。先に接続してください。</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">ドライバーが MSI を公開していないため、切り替えできません。</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">ハードウェアが MSI に対応していないため、オンにできません。</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI は ThreadPilot 以外 (通常はドライバー パッケージ) によってオフにされているため、ThreadPilot は強制的にオンにしません。</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">ハードウェアが対応しているのは MSI のみで、ライン ベースの割り込みがないため、MSI をオフにできません。</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">ハードウェア: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">ハードウェア: {0} · 最大 {1} メッセージ</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">設定済み</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">設定予定</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}。{1} が接続され、マウスやキーボードがないため、オーディオのコアを使います</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">プログラム {0:F1}% · ドライバー {1:F1}% · 割り込み {2:N0} 回/秒</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">ライン ベース</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">非公開</sys:String>
@@ -1542,6 +1552,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot はこのプロセスのためにシステムのスリープを防げませんでした。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">永続ルールを適用しました。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot は保存したメモリ優先度ルールを適用できませんでした。</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot は起動後に保存済みの CPU アフィニティを復元できませんでした: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot は保存した優先度を要求しましたが、プロセスは異なる優先度を報告しました。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot は保存した優先度を要求しましたが、プロセスの優先度を確認できませんでした。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot は保存した優先度ルールを適用できませんでした。</sys:String>

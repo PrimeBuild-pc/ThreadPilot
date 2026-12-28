@@ -65,6 +65,26 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal([14, 12, 10, 8], [cores[InterruptRole.Gpu], cores[InterruptRole.Usb], cores[InterruptRole.Network], cores[InterruptRole.Audio]]);
         }
 
+        [Theory]
+        [InlineData(4, 0, 4)] // Core Ultra 7 258V, read from the real CPU: the LP E-cores have no L3 and report their own cache index.
+        [InlineData(6, 8, 2)] // Core Ultra 7 155H layout (synthetic): P and E share the L3, the LP E-cores are outside it.
+        public void CoreUltra_LowPowerECoresOutsideTheL3_StillUsesPerformanceCores(int performanceCores, int efficiencyCores, int lowPowerCores)
+        {
+            var sharingL3 = performanceCores + efficiencyCores;
+            var processors = Enumerable.Range(0, sharingL3 + lowPowerCores).Select(cpu => new ProcessorRef(0, (byte)cpu, cpu)).ToList();
+            var topology = CpuTopologySnapshot.Create(
+                processors,
+                efficiencyClasses: processors.ToDictionary(p => p, p => (byte)(p.GlobalIndex < performanceCores ? 2 : p.GlobalIndex < sharingL3 ? 1 : 0)),
+                coreIndexes: processors.ToDictionary(p => p, p => p.GlobalIndex),
+                lastLevelCacheIndexes: processors.ToDictionary(p => p, p => p.GlobalIndex < sharingL3 ? 0 : sharingL3),
+                lastLevelCacheSizes: new Dictionary<int, ulong> { [0] = 12 * MB });
+
+            var cores = Cores(topology);
+
+            Assert.Equal(4, cores.Count);
+            Assert.All(cores.Values, cpu => Assert.InRange(cpu, 1, performanceCores - 1));
+        }
+
         [Fact]
         public void SixCoresOrFewer_ShareNetworkAndAudio()
         {
@@ -173,10 +193,116 @@ namespace ThreadPilot.Core.Tests
         [Fact]
         public void CheckMsi_EveryGuard()
         {
-            Assert.Equal(InterruptGuardResult.StorageController, InterruptPolicy.CheckMsi(Device("SCSIAdapter")));
-            Assert.Equal(InterruptGuardResult.MsiNotExposedByDriver, InterruptPolicy.CheckMsi(Device("Display", msiCapable: false)));
-            Assert.Equal(InterruptGuardResult.DeviceNotWorking, InterruptPolicy.CheckMsi(Device("Display", working: false)));
-            Assert.Equal(InterruptGuardResult.Allowed, InterruptPolicy.CheckMsi(Device("Display")));
+            foreach (var enable in new[] { true, false })
+            {
+                Assert.Equal(InterruptGuardResult.StorageController, InterruptPolicy.CheckMsi(Device("SCSIAdapter"), enable));
+                Assert.Equal(InterruptGuardResult.MsiNotExposedByDriver, InterruptPolicy.CheckMsi(Device("Display", msiCapable: false), enable));
+                Assert.Equal(InterruptGuardResult.DeviceNotWorking, InterruptPolicy.CheckMsi(Device("Display", working: false), enable));
+
+                // Hardware capability unreadable: the registry decides, as before.
+                Assert.Equal(InterruptGuardResult.Allowed, InterruptPolicy.CheckMsi(Device("Display"), enable));
+            }
+        }
+
+        [Theory]
+        [InlineData(InterruptSupport.None, false)]
+        [InlineData(InterruptSupport.LineBased, false)]
+        [InlineData(InterruptSupport.Msi, true)]
+        [InlineData(InterruptSupport.MsiX, true)]
+        [InlineData(InterruptSupport.LineBased | InterruptSupport.Msi | InterruptSupport.MsiX, true)]
+        public void CheckMsi_EnablesOnlyWhatTheHardwareSupports(InterruptSupport support, bool allowed)
+        {
+            var device = Device("Display") with { HardwareSupport = support };
+
+            Assert.Equal(allowed ? InterruptGuardResult.Allowed : InterruptGuardResult.MsiNotSupportedByHardware, InterruptPolicy.CheckMsi(device, enable: true));
+        }
+
+        [Theory]
+        [InlineData(InterruptSupport.None, true)] // the way out of a wrong value on hardware without MSI
+        [InlineData(InterruptSupport.LineBased, true)]
+        [InlineData(InterruptSupport.LineBased | InterruptSupport.Msi, true)]
+        [InlineData(InterruptSupport.LineBased | InterruptSupport.MsiX, true)]
+        [InlineData(InterruptSupport.Msi, false)]
+        [InlineData(InterruptSupport.MsiX, false)]
+        [InlineData(InterruptSupport.Msi | InterruptSupport.MsiX, false)]
+        public void CheckMsi_TurnsOffOnlyWithLineBasedInterruptsToFallBackTo(InterruptSupport support, bool allowed)
+        {
+            var device = Device("Display") with { HardwareSupport = support };
+
+            Assert.Equal(allowed ? InterruptGuardResult.Allowed : InterruptGuardResult.MsiOnlyHardware, InterruptPolicy.CheckMsi(device, enable: false));
+        }
+
+        [Fact]
+        public void CheckMsi_DoesNotForceMsiTheDriverTurnedOff()
+        {
+            var device = Device("Display") with { HardwareSupport = InterruptSupport.LineBased | InterruptSupport.Msi, MsiOffByDriver = true };
+
+            Assert.Equal(InterruptGuardResult.MsiOffByDriver, InterruptPolicy.CheckMsi(device, enable: true));
+        }
+
+        [Fact]
+        public void FavouredCoresAtHighIndexes_AreUsedLast()
+        {
+            // Eight cores, the favoured ones are 6 and 7 (CPUs 12-15), which today's order takes first.
+            var topology = TopologyFixtures.Amd([8], [32 * MB], schedulingClassByCore: [1, 1, 1, 1, 1, 1, 3, 2]);
+
+            var cores = Cores(topology);
+
+            Assert.Equal([10, 8, 6, 4], [cores[InterruptRole.Gpu], cores[InterruptRole.Usb], cores[InterruptRole.Network], cores[InterruptRole.Audio]]);
+        }
+
+        [Fact]
+        public void DistinctRanks_TakeTheLowestFirst_AndNeverCoreZero()
+        {
+            // Core 0 has the lowest rank of all and still stays out.
+            var cores = Cores(TopologyFixtures.Amd([8], [32 * MB], schedulingClassByCore: [0, 7, 4, 2, 6, 1, 3, 5]));
+
+            Assert.Equal([10, 6, 12, 4], [cores[InterruptRole.Gpu], cores[InterruptRole.Usb], cores[InterruptRole.Network], cores[InterruptRole.Audio]]);
+        }
+
+        [Fact]
+        public void DualCcdX3D_RanksOnlyInsideTheCcdWithoutVCache()
+        {
+            // Every V-Cache core ranks below every frequency core, yet none of them is taken.
+            byte[] ranks = [1, 1, 1, 1, 1, 1, 1, 1, 5, 5, 5, 5, 5, 5, 9, 9];
+
+            var cores = Cores(TopologyFixtures.Amd([8, 8], [96 * MB, 32 * MB], schedulingClassByCore: ranks));
+
+            Assert.Equal([26, 24, 22, 20], [cores[InterruptRole.Gpu], cores[InterruptRole.Usb], cores[InterruptRole.Network], cores[InterruptRole.Audio]]);
+        }
+
+        [Fact]
+        public void IntelHybrid_RanksOnlyPerformanceCores()
+        {
+            // Turbo Boost Max favours P-cores 4 and 5; the E-cores have the lowest class and stay out.
+            byte[] ranks = [1, 1, 1, 1, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0];
+
+            var cores = Cores(TopologyFixtures.IntelHybrid(8, 8, schedulingClassByCore: ranks));
+
+            Assert.Equal([14, 12, 6, 4], [cores[InterruptRole.Gpu], cores[InterruptRole.Usb], cores[InterruptRole.Network], cores[InterruptRole.Audio]]);
+        }
+
+        [Fact]
+        public void EqualOrIncompleteRanks_KeepTheHighestIndexFirst()
+        {
+            var equal = TopologyFixtures.Amd([8], [32 * MB], schedulingClassByCore: [4, 4, 4, 4, 4, 4, 4, 4]);
+            var processors = Ryzen5800X3D.LogicalProcessors;
+            var incomplete = CpuTopologySnapshot.Create(
+                processors,
+                coreIndexes: processors.ToDictionary(p => p, p => p.GlobalIndex / 2),
+                schedulingClasses: processors.Where(p => p.GlobalIndex < 14).ToDictionary(p => p, p => (byte)p.GlobalIndex));
+
+            Assert.Equal(Cores(Ryzen5800X3D), Cores(equal));
+            Assert.Equal(Cores(Ryzen5800X3D), Cores(incomplete));
+        }
+
+        [Fact]
+        public void GameMask_WinsOverTheRanks()
+        {
+            // The game has the four lowest-ranked cores (CPUs 8-15).
+            var cores = Cores(TopologyFixtures.Amd([8], [32 * MB], schedulingClassByCore: [9, 9, 8, 7, 1, 1, 1, 1]), Mask(8, 8));
+
+            Assert.Equal([6, 4, 2], [cores[InterruptRole.Gpu], cores[InterruptRole.Usb], cores[InterruptRole.Network]]);
         }
 
         [Fact]
@@ -205,6 +331,34 @@ namespace ThreadPilot.Core.Tests
             Assert.Null(InterruptPolicy.SuggestRssBase(Ryzen5800X3D, Adapter(max: 1), 0));
             Assert.Null(InterruptPolicy.SuggestRssBase(Ryzen5800X3D, Adapter(connected: false), 0));
             Assert.Null(InterruptPolicy.SuggestRssBase(Ryzen5800X3D, Adapter(), Mask(2, 14)));
+        }
+
+        [Fact]
+        public void SuggestRssBase_AvoidsFavouredCoresAndCoresOfOtherRoles()
+        {
+            static NetworkRssInfo Adapter(int? min = null, int? max = null) =>
+                new(@"PCI\ETH", "Ethernet", @"Class\0001", true, true, 0, 4, min, max);
+
+            // The low cores rank lowest, so the roles take CPUs 8, 6, 4 and 2: network has 4.
+            var lowCoresFree = TopologyFixtures.Amd([8], [32 * MB], schedulingClassByCore: [1, 1, 1, 1, 1, 2, 2, 3]);
+            Assert.Equal(4, InterruptPolicy.SuggestRssBase(lowCoresFree, Adapter(), 0));
+
+            // Core 1 is the favoured one: the next free core is suggested.
+            var favouredCoreOne = TopologyFixtures.Amd([8], [32 * MB], schedulingClassByCore: [1, 3, 1, 1, 1, 1, 1, 1]);
+            Assert.Equal(4, InterruptPolicy.SuggestRssBase(favouredCoreOne, Adapter(), 0));
+
+            Assert.Null(InterruptPolicy.SuggestRssBase(CpuTopologySnapshot.Create([]), Adapter(), 0));
+
+            // The driver range still wins, even when only the favoured core is inside it.
+            Assert.Equal(2, InterruptPolicy.SuggestRssBase(favouredCoreOne, Adapter(max: 3), 0));
+            Assert.Null(InterruptPolicy.SuggestRssBase(favouredCoreOne, Adapter(max: 1), 0));
+
+            // Equal ranks: the first free core, as without ranks.
+            Assert.Equal(2, InterruptPolicy.SuggestRssBase(TopologyFixtures.Amd([8], [32 * MB], schedulingClassByCore: [4, 4, 4, 4, 4, 4, 4, 4]), Adapter(), 0));
+
+            // Hybrid: a P-core, although the E-cores have the lowest class.
+            var hybrid = TopologyFixtures.IntelHybrid(8, 8, schedulingClassByCore: [1, 2, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]);
+            Assert.Equal(4, InterruptPolicy.SuggestRssBase(hybrid, Adapter(), 0));
         }
 
         [Fact]
