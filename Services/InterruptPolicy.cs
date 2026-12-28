@@ -188,7 +188,7 @@ namespace ThreadPilot.Services
                 : null;
         }
 
-        private static bool IsStorage(InterruptDevice device) =>
+        internal static bool IsStorage(InterruptDevice device) =>
             device.DeviceClass.Equals("SCSIAdapter", StringComparison.OrdinalIgnoreCase)
             || device.DeviceClass.Equals("HDC", StringComparison.OrdinalIgnoreCase);
 
@@ -212,8 +212,13 @@ namespace ThreadPilot.Services
                 var performance = classes.Max();
                 candidates = candidates.Where(head => topology.TryGetEfficiencyClass(head, out var value) && value == performance).ToList();
             }
+            else
+            {
+                // Not on hybrids: Core Ultra LP E-cores sit outside the L3 and would look like a second CCD.
+                candidates = FilterCacheGroup(topology, candidates).ToList();
+            }
 
-            candidates = FilterCacheGroup(topology, candidates)
+            candidates = candidates
                 .OrderByDescending(head => head.GlobalIndex)
                 .ToList();
             if (candidates.Count < MinimumLayoutCores)

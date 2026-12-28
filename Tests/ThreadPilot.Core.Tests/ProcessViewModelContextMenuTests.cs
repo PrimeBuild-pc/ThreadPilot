@@ -446,6 +446,30 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task ListSummary_WithUnloadedBatches_CountsRulesOnlyOnceEveryProcessIsLoaded()
+        {
+            var processService = CreateProcessService();
+            processService
+                .Setup(service => service.GetProcessesAsync())
+                .ReturnsAsync(new ObservableCollection<ProcessModel> { CreateProcess(), CreateProcess(processId: 43) });
+            var store = new Mock<IPersistentProcessRuleStore>(MockBehavior.Loose);
+            store
+                .Setup(service => service.LoadAsync())
+                .ReturnsAsync([new PersistentProcessRule { ProcessName = "Game.exe", IsEnabled = true }]);
+            using var viewModel = CreateViewModel(processService.Object, persistentRuleStore: store.Object);
+            viewModel.Processes = [CreateProcess()];
+            viewModel.HasMoreBatches = true;
+
+            store.Raise(service => service.Changed += null, EventArgs.Empty);
+            Assert.Contains("With rules: …", viewModel.ListSummaryText);
+
+            await viewModel.RefreshProcessesCommand.ExecuteAsync(null);
+
+            Assert.False(viewModel.HasMoreBatches);
+            Assert.Contains("With rules: 2", viewModel.ListSummaryText);
+        }
+
+        [Fact]
         public async Task LoadProcessesCommand_WhenProcessViewInactive_DoesNotPreloadVirtualizedBatch()
         {
             var processService = CreateProcessService();

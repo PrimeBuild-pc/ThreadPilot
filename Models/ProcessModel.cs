@@ -1,6 +1,7 @@
 namespace ThreadPilot.Models
 {
     using System;
+    using System.Collections.Generic;
     using System.Diagnostics;
     using CommunityToolkit.Mvvm.ComponentModel;
 
@@ -15,6 +16,32 @@ namespace ThreadPilot.Models
         Unknown,
     }
 
+    public enum ProcessListGroup
+    {
+        Apps,
+        Background,
+        Windows,
+    }
+
+    /// <summary>A header of the Processes list. One instance per group, so a closed group stays closed.</summary>
+    public sealed partial class ProcessGroup : ObservableObject
+    {
+        [ObservableProperty]
+        private bool isExpanded = true;
+
+        private ProcessGroup(ProcessListGroup kind) => this.Kind = kind;
+
+        public static ProcessGroup Apps { get; } = new(ProcessListGroup.Apps);
+
+        public static ProcessGroup Background { get; } = new(ProcessListGroup.Background);
+
+        public static ProcessGroup Windows { get; } = new(ProcessListGroup.Windows);
+
+        public static IReadOnlyList<ProcessGroup> All { get; } = [Apps, Background, Windows];
+
+        public ProcessListGroup Kind { get; }
+    }
+
     public partial class ProcessModel : ObservableObject
     {
         // The name a screen reader gives to this process's row.
@@ -27,6 +54,7 @@ namespace ThreadPilot.Models
         private string name = string.Empty;
 
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(ListGroup))]
         private string executablePath = string.Empty;
 
         [ObservableProperty]
@@ -48,19 +76,33 @@ namespace ThreadPilot.Models
         private string mainWindowTitle = string.Empty;
 
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(ListGroup))]
         private bool hasVisibleWindow;
 
         /// <summary>Gets or sets a value indicating whether the app runs in the notification area without a window.</summary>
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(ListGroup))]
         private bool isTrayApp;
 
         /// <summary>Gets a value indicating whether the "Active apps only" filter shows this process.</summary>
         public bool IsActiveApplication => this.HasVisibleWindow || this.IsTrayApp;
 
+        /// <summary>Gets the group of the Processes list this process belongs to.</summary>
+        public ProcessListGroup ListGroup =>
+            this.IsActiveApplication ? ProcessListGroup.Apps
+            : this.Classification is ProcessClassification.System or ProcessClassification.ProtectedOrAccessDenied
+                || this.ExecutablePath.StartsWith(WindowsFolder, StringComparison.OrdinalIgnoreCase)
+                ? ProcessListGroup.Windows
+                : ProcessListGroup.Background;
+
+        private static readonly string WindowsFolder =
+            Environment.GetFolderPath(Environment.SpecialFolder.Windows) + System.IO.Path.DirectorySeparatorChar;
+
         [ObservableProperty]
         private bool isForeground;
 
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(ListGroup))]
         private ProcessClassification classification = ProcessClassification.Unknown;
 
         [ObservableProperty]

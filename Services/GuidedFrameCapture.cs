@@ -16,7 +16,7 @@ internal static class GuidedFrameCapture
     private const string RecorderHash = "B2A706BC6AD475749E3B7E3409263AA1E6906D45BDCF993F6DBC0F660188F1AF";
 
     internal static async Task<int> RunAsync(string executable, TextWriter output, Task startSegment,
-        IProgress<string> status, CancellationToken cancel)
+        IProgress<string> status, CancellationToken cancel, Action<int>? onTarget = null)
     {
         // Status and error texts are resource keys; the window translates them.
         if (!File.Exists(RecorderPath)) throw new InvalidDataException("CaptureComparison_RecorderMissing");
@@ -29,6 +29,7 @@ internal static class GuidedFrameCapture
         status.Report("CaptureComparison_Armed");
         using var target = await FindGameAsync(executable, deadline.Token);
         var pid = target.Id;
+        onTarget?.Invoke(pid);
         var identity = target.StartTime.ToUniversalTime().Ticks;
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancel);
         using var handle = probe.TryOpen(pid, identity, () =>

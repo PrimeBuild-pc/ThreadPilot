@@ -270,6 +270,21 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public void CaptureComparisonKeys_UsedByTheApp_ExistInEnglish()
+        {
+            var root = FindRepositoryRoot();
+            var english = ReadLocaleKeys(Path.Combine(root, "Locales", "en-US.xaml")).ToHashSet(StringComparer.Ordinal);
+            var used = new[] { "Views", "ViewModels", "Services" }
+                .SelectMany(folder => Directory.EnumerateFiles(Path.Combine(root, folder), "*.*", SearchOption.AllDirectories))
+                .Where(path => path.EndsWith(".cs", StringComparison.Ordinal) || path.EndsWith(".xaml", StringComparison.Ordinal))
+                .SelectMany(path => Regex.Matches(File.ReadAllText(path), "CaptureComparison_[A-Za-z0-9_]+").Select(match => match.Value))
+                .Concat(Enum.GetNames<GameBoostMode>().Select(mode => "GameBoost_Mode_" + mode))
+                .Distinct();
+
+            Assert.Empty(used.Where(key => !english.Contains(key)));
+        }
+
+        [Fact]
         public void LocaleFiles_DefineTheSameResourceKeys()
         {
             var root = FindRepositoryRoot();

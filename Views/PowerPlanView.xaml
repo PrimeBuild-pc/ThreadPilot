@@ -22,7 +22,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel>
                 <TextBlock Text="{DynamicResource PowerPlanView_Title}" Style="{StaticResource PageTitleTextStyle}" Margin="0,0,0,4"/>
-                <TextBlock Text="{DynamicResource PowerPlanView_Subtitle}" Style="{StaticResource PageSubtitleTextStyle}"/>
+                <TextBlock Text="{Binding PageSummary}" Style="{StaticResource PageSubtitleTextStyle}"/>
             </StackPanel>
             <Button Grid.Column="1"
                     Command="{Binding OpenMorePlansCommand}"

@@ -22,6 +22,8 @@ dotnet test Tests/ThreadPilot.Core.Tests/ThreadPilot.Core.Tests.csproj --configu
 
 It worked when the build ends with 0 errors and no test fails. CI also builds Debug.
 
+Run the tests from an administrator terminal: three control pipe tests need it and time out in a normal one.
+
 The formatting check is only advisory in CI, because older files still have differences. Check just the files you changed:
 
 ```powershell

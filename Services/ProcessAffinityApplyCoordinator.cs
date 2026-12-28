@@ -18,6 +18,13 @@ namespace ThreadPilot.Services
             CoreMask coreMask,
             CancellationToken cancellationToken = default);
 
+        Task<AffinityApplyResult> ApplyCoreMaskAsync(
+            ProcessModel process,
+            CoreMask coreMask,
+            CpuAssignmentMode mode,
+            CancellationToken cancellationToken = default) =>
+            this.ApplyCoreMaskAsync(process, coreMask, cancellationToken);
+
         Task<AffinityApplyResult> ApplyCoreSelectionAsync(
             ProcessModel process,
             IReadOnlyList<bool> boolMask,
@@ -60,6 +67,13 @@ namespace ThreadPilot.Services
         public Task<AffinityApplyResult> ApplyCoreMaskAsync(
             ProcessModel process,
             CoreMask coreMask,
+            CancellationToken cancellationToken = default) =>
+            this.ApplyCoreMaskAsync(process, coreMask, CpuAssignmentMode.Automatic, cancellationToken);
+
+        public Task<AffinityApplyResult> ApplyCoreMaskAsync(
+            ProcessModel process,
+            CoreMask coreMask,
+            CpuAssignmentMode mode,
             CancellationToken cancellationToken = default)
         {
             ArgumentNullException.ThrowIfNull(coreMask);
@@ -67,13 +81,16 @@ namespace ThreadPilot.Services
             if (HasSelectionPayload(coreMask.CpuSelection))
             {
                 this.CancelPendingRuleCheck(process.ProcessId);
-                return this.affinityApplyService.ApplyAsync(process, coreMask.CpuSelection!);
+                return mode == CpuAssignmentMode.Automatic
+                    ? this.affinityApplyService.ApplyAsync(process, coreMask.CpuSelection!)
+                    : this.affinityApplyService.ApplyAsync(process, coreMask.CpuSelection!, mode);
             }
 
             return this.ApplyCoreSelectionAsync(
                 process,
                 coreMask.BoolMask.ToList(),
                 $"Manual Process tab mask '{coreMask.Name}'",
+                mode,
                 cancellationToken);
         }
 

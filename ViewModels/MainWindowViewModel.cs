@@ -17,6 +17,9 @@ namespace ThreadPilot
         private readonly INotificationService? notificationService;
         private readonly IElevationService? elevationService;
         private readonly ISecurityService? securityService;
+        private readonly ICpuTopologyProvider? cpuTopologyProvider;
+        private readonly ICpuTopologyService? cpuTopologyService;
+        private CpuTopologySnapshot? cpuSnapshot;
 
         [ObservableProperty]
         private bool isProcessMonitoringActive = false;
@@ -45,6 +48,21 @@ namespace ThreadPilot
         [ObservableProperty]
         private string applicationVersion = "v0.0.0";
 
+        public string CpuSummary => this.cpuSnapshot == null ? string.Empty : CpuSummaryText(this.cpuSnapshot);
+
+        public bool HasCpuSummary => this.CpuSummary.Length > 0;
+
+        public string CpuToolTip
+        {
+            get
+            {
+                var model = this.cpuTopologyService?.CurrentTopology?.CpuBrand;
+                return string.IsNullOrWhiteSpace(model) || model == "Unknown"
+                    ? this.CpuSummary
+                    : model.Trim() + Environment.NewLine + this.CpuSummary;
+            }
+        }
+
         public MainWindowViewModel(
             ILogger<MainWindowViewModel> logger,
             IEnhancedLoggingService? enhancedLoggingService = null,
@@ -52,7 +70,10 @@ namespace ThreadPilot
             INotificationService? notificationService = null,
             IElevationService? elevationService = null,
             ISecurityService? securityService = null,
-            IActivityAuditService? activityAuditService = null)
+            IActivityAuditService? activityAuditService = null,
+            ICpuTopologyProvider? cpuTopologyProvider = null,
+            ICpuTopologyService? cpuTopologyService = null,
+            ILocalizationService? localizationService = null)
             : base(logger, enhancedLoggingService, activityAuditService)
         {
             this.processMonitorManagerService = processMonitorManagerService;
@@ -60,6 +81,61 @@ namespace ThreadPilot
             this.elevationService = elevationService;
             this.securityService = securityService;
             this.ApplicationVersion = GetApplicationVersion();
+
+            this.cpuTopologyProvider = cpuTopologyProvider;
+            this.cpuTopologyService = cpuTopologyService;
+
+            // The model name arrives with the app's one topology detection; nothing is detected twice.
+            if (cpuTopologyService != null)
+            {
+                cpuTopologyService.TopologyDetected += (_, _) => this.OnPropertyChanged(nameof(this.CpuToolTip));
+            }
+
+            if (localizationService != null)
+            {
+                localizationService.LanguageChanged += (_, _) => this.ShowCpu();
+            }
+        }
+
+        // Counts come from the group-aware provider, which does not guess SMT on large or hybrid CPUs.
+        internal static string CpuSummaryText(CpuTopologySnapshot topology)
+        {
+            var cpu = topology.Signature;
+
+            // No package data means Windows gave no core layout: show nothing rather than a guess.
+            if (cpu.PackageCount == 0 || cpu.PhysicalCoreCount == 0)
+            {
+                return string.Empty;
+            }
+
+            return cpu.LogicalProcessorCount > cpu.PhysicalCoreCount
+                ? UiText.Text("MainWindow_CpuSummarySmtOnFormat", "Cores: {0} · Threads: {1} · SMT on", cpu.PhysicalCoreCount, cpu.LogicalProcessorCount)
+                : UiText.Text("MainWindow_CpuSummarySmtOffFormat", "Cores: {0} · Threads: {1} · SMT off", cpu.PhysicalCoreCount, cpu.LogicalProcessorCount);
+        }
+
+        internal async Task LoadCpuAsync()
+        {
+            if (this.cpuTopologyProvider == null)
+            {
+                return;
+            }
+
+            try
+            {
+                this.cpuSnapshot = await this.cpuTopologyProvider.GetTopologySnapshotAsync();
+                this.ShowCpu();
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogWarning(ex, "Could not read the CPU summary for the sidebar");
+            }
+        }
+
+        private void ShowCpu()
+        {
+            this.OnPropertyChanged(nameof(this.CpuSummary));
+            this.OnPropertyChanged(nameof(this.HasCpuSummary));
+            this.OnPropertyChanged(nameof(this.CpuToolTip));
         }
 
         public override async Task InitializeAsync()
@@ -76,6 +152,7 @@ namespace ThreadPilot
                 // Initialize status
                 await this.UpdateStatusAsync();
                 this.UpdateElevationStatus();
+                await this.LoadCpuAsync();
 
                 await this.LogUserActionAsync("MainWindow", "Initialized main window", "Application startup");
             }, UiText.Text("Msg_MainWindow_InitializingMainWindow", "Initializing main window..."));

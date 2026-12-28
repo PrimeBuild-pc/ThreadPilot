@@ -268,6 +268,16 @@ namespace ThreadPilot.ViewModels
                 SystemTweaksService.IsPowerThrottlingOff);
             this.SelectedProcessSummary.PropertyChanged += this.OnSelectedProcessSummaryChanged;
 
+            if (persistentRuleStore != null)
+            {
+                persistentRuleStore.Changed += (_, _) => TaskSafety.FireAndForget(
+                    this.ReloadSummaryRulesAsync(),
+                    ex => this.Logger.LogWarning(ex, "Could not reload rules for the list summary"));
+                TaskSafety.FireAndForget(
+                    this.ReloadSummaryRulesAsync(),
+                    ex => this.Logger.LogWarning(ex, "Could not load rules for the list summary"));
+            }
+
             // Subscribe to topology detection events
             this.cpuTopologyService.TopologyDetected += this.OnTopologyDetected;
 
@@ -302,6 +312,7 @@ namespace ThreadPilot.ViewModels
                 this.SetCpuAssignmentMode(e.NewSettings.DefaultCpuAssignmentMode, overriddenByRule: false);
             }
             this.SetUiRefreshEnabled(this.isProcessViewActive && !this.IsProcessListLocked);
+            _ = InvokeOnUiAsync(this.UpdateListSummary);
         }
 
         public IReadOnlyList<ProcessPriorityClass> ContextMenuCpuPriorityActions { get; } =

@@ -151,6 +151,29 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <Style x:Key="ProcessGroupHeaderStyle" TargetType="ToggleButton">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Frame" Padding="8,6" BorderThickness="1" BorderBrush="Transparent"
+                                Background="{DynamicResource CardSurfaceBrush}">
+                            <ContentPresenter HorizontalAlignment="Left"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <Style x:Key="ProcessDetailCardStyle" TargetType="Border">
             <Setter Property="Background" Value="{DynamicResource CardSurfaceBrush}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
@@ -173,6 +196,8 @@
 
         <StackPanel Grid.Row="0" Margin="0,0,0,12">
             <TextBlock Text="{DynamicResource ProcessView_Title}" Style="{StaticResource PageTitleTextStyle}"/>
+            <TextBlock Text="{Binding ListSummaryText}" TextWrapping="Wrap" Margin="0,4,0,0"
+                       Foreground="{DynamicResource TextSecondaryBrush}"/>
             <TextBlock Text="{DynamicResource ProcessView_AutomationPaused}" TextWrapping="Wrap" Margin="0,6,0,0"
                        Foreground="{DynamicResource WarningTextBrush}"
                        Visibility="{Binding IsAutomationMonitoringEnabled, Converter={StaticResource InverseBoolToVisibilityConverter}}"/>
@@ -222,6 +247,13 @@
                                     <Separator/>
                                     <MenuItem Header="{DynamicResource ProcessView_LockList}" IsCheckable="True" StaysOpenOnClick="True"
                                               IsChecked="{Binding IsProcessListLocked}" ToolTip="{DynamicResource ProcessView_LockListTooltip}"/>
+                                    <Separator/>
+                                    <MenuItem Header="{DynamicResource ProcessView_GroupApps}" IsCheckable="True" StaysOpenOnClick="True"
+                                              IsChecked="{Binding IsExpanded, Mode=TwoWay, Source={x:Static models:ProcessGroup.Apps}}"/>
+                                    <MenuItem Header="{DynamicResource ProcessView_GroupBackground}" IsCheckable="True" StaysOpenOnClick="True"
+                                              IsChecked="{Binding IsExpanded, Mode=TwoWay, Source={x:Static models:ProcessGroup.Background}}"/>
+                                    <MenuItem Header="{DynamicResource ProcessView_GroupWindows}" IsCheckable="True" StaysOpenOnClick="True"
+                                              IsChecked="{Binding IsExpanded, Mode=TwoWay, Source={x:Static models:ProcessGroup.Windows}}"/>
                                 </ContextMenu>
                             </ui:DropDownButton.Flyout>
                         </ui:DropDownButton>
@@ -275,13 +307,96 @@
                               CanUserSortColumns="True"
                               VirtualizingPanel.IsVirtualizing="True"
                               VirtualizingPanel.VirtualizationMode="Recycling"
-                              VirtualizingPanel.ScrollUnit="Item"
+                              VirtualizingPanel.IsVirtualizingWhenGrouping="True"
+                              VirtualizingPanel.ScrollUnit="Pixel"
+                              VirtualizingPanel.CacheLength="0"
                               EnableRowVirtualization="True"
                               EnableColumnVirtualization="True"
                               ScrollViewer.CanContentScroll="True"
                               KeyboardNavigation.TabNavigation="Once"
                               AutomationProperties.Name="{DynamicResource ProcessView_RunningListAutomationName}"
                               AutomationProperties.HelpText="{DynamicResource ProcessView_RunningListAutomationHelp}">
+                        <DataGrid.GroupStyle>
+                            <GroupStyle>
+                                <!-- Grouping swaps the rows panel for this one. It must stay a DataGridRowsPresenter: that panel tells
+                                     the grid its visible width, and without it star columns stay at the 20 px minimum. -->
+                                <GroupStyle.Panel>
+                                    <ItemsPanelTemplate>
+                                        <DataGridRowsPresenter/>
+                                    </ItemsPanelTemplate>
+                                </GroupStyle.Panel>
+                                <GroupStyle.ContainerStyle>
+                                    <Style TargetType="GroupItem">
+                                        <!-- Narrator reads the group, not only its header button: without a name it says the class name. -->
+                                        <Setter Property="AutomationProperties.Name">
+                                            <Setter.Value>
+                                                <MultiBinding StringFormat="{}{0} ({1})">
+                                                    <Binding Path="Tag" RelativeSource="{RelativeSource Self}"/>
+                                                    <Binding Path="ItemCount"/>
+                                                </MultiBinding>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="GroupItem">
+                                                    <StackPanel>
+                                                        <ToggleButton x:Name="PART_Header" Style="{StaticResource ProcessGroupHeaderStyle}"
+                                                                      IsChecked="{Binding Name.IsExpanded, Mode=TwoWay}">
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <ui:SymbolIcon x:Name="Chevron" Symbol="ChevronDown24" Margin="0,0,8,0"/>
+                                                                <TextBlock x:Name="GroupTitle">
+                                                                    <TextBlock.Style>
+                                                                        <Style TargetType="TextBlock">
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding Name.Kind}" Value="Apps">
+                                                                                    <Setter Property="Text" Value="{DynamicResource ProcessView_GroupApps}"/>
+                                                                                </DataTrigger>
+                                                                                <DataTrigger Binding="{Binding Name.Kind}" Value="Background">
+                                                                                    <Setter Property="Text" Value="{DynamicResource ProcessView_GroupBackground}"/>
+                                                                                </DataTrigger>
+                                                                                <DataTrigger Binding="{Binding Name.Kind}" Value="Windows">
+                                                                                    <Setter Property="Text" Value="{DynamicResource ProcessView_GroupWindows}"/>
+                                                                                </DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </TextBlock.Style>
+                                                                </TextBlock>
+                                                                <TextBlock Text="{Binding ItemCount, StringFormat=({0})}" Margin="6,0,0,0"
+                                                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                                            </StackPanel>
+                                                            <AutomationProperties.Name>
+                                                                <MultiBinding StringFormat="{}{0} ({1})">
+                                                                    <Binding ElementName="GroupTitle" Path="Text"/>
+                                                                    <Binding Path="ItemCount"/>
+                                                                </MultiBinding>
+                                                            </AutomationProperties.Name>
+                                                        </ToggleButton>
+                                                        <ItemsPresenter x:Name="Rows"/>
+                                                    </StackPanel>
+                                                    <ControlTemplate.Triggers>
+                                                        <DataTrigger Binding="{Binding Name.IsExpanded}" Value="False">
+                                                            <Setter TargetName="Rows" Property="Visibility" Value="Collapsed"/>
+                                                            <Setter TargetName="Chevron" Property="Symbol" Value="ChevronUp24"/>
+                                                        </DataTrigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Name.Kind}" Value="Apps">
+                                                <Setter Property="Tag" Value="{DynamicResource ProcessView_GroupApps}"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Name.Kind}" Value="Background">
+                                                <Setter Property="Tag" Value="{DynamicResource ProcessView_GroupBackground}"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Name.Kind}" Value="Windows">
+                                                <Setter Property="Tag" Value="{DynamicResource ProcessView_GroupWindows}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </GroupStyle.ContainerStyle>
+                            </GroupStyle>
+                        </DataGrid.GroupStyle>
                         <DataGrid.RowStyle>
                             <Style TargetType="DataGridRow">
                                 <Setter Property="Tag" Value="{Binding DataContext, RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
@@ -486,8 +601,27 @@
                     </Border>
                 </Grid>
 
-                <ScrollViewer x:Name="ProcessDetails" Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="380"
-                              SizeChanged="ProcessDetails_SizeChanged">
+                <Border x:Name="ProcessDetails" Grid.Row="2" MaxHeight="380"
+                        SizeChanged="ProcessDetails_SizeChanged">
+                <DockPanel>
+                <!-- One Apply for every staged change (#259). -->
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,6,0,0"
+                            Visibility="{Binding SelectedProcessSummary.HasSelection, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <WrapPanel>
+                        <ui:Button Appearance="Primary" Margin="0,0,8,4"
+                                   Content="{Binding ApplyButtonText}"
+                                   Command="{Binding ApplyPendingChangesCommand}"/>
+                        <Button Margin="0,0,0,4" Padding="12,5"
+                                Content="{DynamicResource ProcessView_Discard}"
+                                Command="{Binding DiscardPendingChangesCommand}"/>
+                    </WrapPanel>
+                    <TextBlock Text="{Binding ApplyResultText}"
+                               helpers:LiveRegion.Announce="{Binding ApplyResultText}"
+                               FontSize="{StaticResource ProcessFontSmall}"
+                               TextWrapping="Wrap"
+                               Visibility="{Binding ApplyResultText, Converter={x:Static converters:StringToVisibilityConverter.Instance}}"/>
+                </StackPanel>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <Grid>
                     <Grid Visibility="{Binding SelectedProcessSummary.HasSelection, Converter={StaticResource BoolToVisibilityConverter}}">
                     <Grid.ColumnDefinitions>
@@ -517,12 +651,67 @@
                                            Foreground="{DynamicResource WarningTextBrush}" Margin="0,0,16,2"
                                            Visibility="{Binding SelectedProcessSummary.IsProtectedOrAccessDenied, Converter={StaticResource BoolToVisibilityConverter}}"/>
                             </WrapPanel>
-                            <TextBlock FontSize="{StaticResource ProcessFontSmall}"
-                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                            <TextBlock Text="{Binding SelectedProcessSummary.RuleStatusText}" TextWrapping="Wrap" FontSize="{StaticResource ProcessFontSmall}"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,8"/>
+                            <Button HorizontalAlignment="Left" Padding="8,4" Margin="0,0,0,8"
+                                    Content="{DynamicResource ProcessView_SaveCurrentRule}"
+                                    ToolTip="{DynamicResource ProcessView_SaveRuleTooltip}"
+                                    Command="{Binding SaveCurrentSettingsAsRuleCommand}"
+                                    CommandParameter="{Binding SelectedProcess}"/>
+
+                            <!-- #224: preset or saved mask, preview, save: no trip to Masks or Rules. -->
+                            <Expander Header="{DynamicResource ProcessView_RuleFlowHeader}"
+                                      IsExpanded="{Binding IsRuleFlowOpen, Mode=TwoWay}">
+                                <StackPanel Margin="0,8,0,4">
+                                    <ComboBox ItemsSource="{Binding RuleSources}"
+                                              SelectedItem="{Binding SelectedRuleSource, Mode=TwoWay}"
+                                              DisplayMemberPath="Label"
+                                              AutomationProperties.Name="{DynamicResource ProcessView_RuleSource}"
+                                              ToolTip="{DynamicResource ProcessView_RuleSource}">
+                                        <ComboBox.Resources>
+                                            <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+                                                <Setter Property="IsEnabled" Value="{Binding IsAvailable}"/>
+                                            </Style>
+                                        </ComboBox.Resources>
+                                    </ComboBox>
+                                    <TextBlock Text="{Binding RulePreviewText}" TextWrapping="Wrap" Margin="0,8,0,0"
+                                               helpers:LiveRegion.Announce="{Binding RulePreviewText}"
+                                               FontSize="{StaticResource ProcessFontSmall}"/>
+                                    <WrapPanel Margin="0,8,0,0">
+                                        <Button Margin="0,0,8,4" Padding="8,4" Content="{DynamicResource ProcessView_RuleSave}"
+                                                Command="{Binding SaveRuleFromSourceCommand}"/>
+                                        <Button Margin="0,0,8,4" Padding="8,4" Content="{DynamicResource ProcessView_RuleSaveApply}"
+                                                Command="{Binding SaveAndApplyRuleFromSourceCommand}"/>
+                                        <Button Margin="0,0,0,4" Padding="8,4" Content="{DynamicResource Dialog_Cancel}"
+                                                Command="{Binding CancelRuleFlowCommand}"/>
+                                    </WrapPanel>
+                                    <TextBlock Text="{Binding RuleFlowResultText}" TextWrapping="Wrap"
+                                               helpers:LiveRegion.Announce="{Binding RuleFlowResultText}"
+                                               FontSize="{StaticResource ProcessFontSmall}"
+                                               Visibility="{Binding RuleFlowResultText, Converter={x:Static converters:StringToVisibilityConverter.Instance}}"/>
+                                </StackPanel>
+                            </Expander>
+
+                            <Expander x:Name="LastActionExpander" Header="{DynamicResource ProcessView_LastAction}" Margin="0,4,0,0"/>
+                            <TextBlock Text="{Binding SelectedProcessSummary.LastOperationMessage, Mode=OneWay}"
+                                       FontSize="{StaticResource ProcessFontSmall}"
                                        TextWrapping="Wrap"
                                        Margin="0,4,0,0">
-                                <Run Text="{DynamicResource ProcessView_LastAction}"/>
-                                <Run Text="{Binding SelectedProcessSummary.LastOperationMessage, Mode=OneWay}"/>
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsExpanded, ElementName=LastActionExpander}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding SelectedProcessSummary.LastOperationSeverity}" Value="Error">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
                             </TextBlock>
                         </StackPanel>
                     </Border>
@@ -535,7 +724,6 @@
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" MinWidth="96"/>
                                     <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto"/>
@@ -553,7 +741,6 @@
                                     <ComboBoxItem Content="{DynamicResource ProcessView_PriorityAboveNormal}" Tag="{x:Static sysdiag:ProcessPriorityClass.AboveNormal}"/>
                                     <ComboBoxItem Content="{DynamicResource ProcessView_PriorityHigh}" Tag="{x:Static sysdiag:ProcessPriorityClass.High}"/>
                                 </ComboBox>
-                                <Button Grid.Row="0" Grid.Column="2" Margin="8,0,0,6" Content="{DynamicResource ProcessView_ApplyNow}" Command="{Binding ApplySelectedCpuPriorityCommand}"/>
 
                                 <TextBlock Grid.Row="1" Text="{DynamicResource ProcessView_RowMemory}" VerticalAlignment="Center" Margin="0,0,12,6"/>
                                 <ComboBox Grid.Row="1" Grid.Column="1" Margin="0,0,0,6" SelectedValue="{Binding PendingMemoryPriority}" SelectedValuePath="Tag"
@@ -564,7 +751,6 @@
                                     <ComboBoxItem Content="{DynamicResource ProcessView_PriorityBelowNormal}" Tag="{x:Static models:ProcessMemoryPriority.BelowNormal}"/>
                                     <ComboBoxItem Content="{DynamicResource ProcessView_PriorityNormal}" Tag="{x:Static models:ProcessMemoryPriority.Normal}"/>
                                 </ComboBox>
-                                <Button Grid.Row="1" Grid.Column="2" Margin="8,0,0,6" Content="{DynamicResource ProcessView_ApplyNow}" Command="{Binding ApplySelectedMemoryPriorityCommand}"/>
 
                                 <TextBlock Grid.Row="2" Text="{DynamicResource ProcessView_RowIo}" VerticalAlignment="Center" Margin="0,0,12,6"/>
                                 <ComboBox Grid.Row="2" Grid.Column="1" Margin="0,0,0,6" SelectedValue="{Binding PendingIoPriority}" SelectedValuePath="Tag"
@@ -574,7 +760,6 @@
                                     <ComboBoxItem Content="{DynamicResource ProcessView_PriorityNormal}" Tag="{x:Static models:ProcessIoPriority.Normal}"/>
                                     <ComboBoxItem Content="{DynamicResource ProcessView_PriorityHigh}" Tag="{x:Static models:ProcessIoPriority.High}"/>
                                 </ComboBox>
-                                <Button Grid.Row="2" Grid.Column="2" Margin="8,0,0,6" Content="{DynamicResource ProcessView_ApplyNow}" Command="{Binding ApplySelectedIoPriorityCommand}"/>
 
                                 <TextBlock Grid.Row="3" Text="{DynamicResource ProcessView_RowEfficiency}" VerticalAlignment="Center" Margin="0,0,12,0"
                                            ToolTip="{DynamicResource ProcessView_EfficiencyModeTooltip}"/>
@@ -585,7 +770,6 @@
                                     <ComboBoxItem Content="{DynamicResource EfficiencyMode_On}" Tag="{x:Static models:ProcessEfficiencyMode.On}"/>
                                     <ComboBoxItem Content="{DynamicResource EfficiencyMode_Off}" Tag="{x:Static models:ProcessEfficiencyMode.Off}"/>
                                 </ComboBox>
-                                <Button Grid.Row="3" Grid.Column="2" Margin="8,0,0,0" Content="{DynamicResource ProcessView_ApplyNow}" Command="{Binding ApplySelectedEfficiencyModeCommand}"/>
                             </Grid>
                             <TextBlock Text="{Binding SelectedProcessSummary.EfficiencyModeText}"
                                        Foreground="{DynamicResource WarningTextBrush}"
@@ -704,70 +888,53 @@
                             </ItemsControl>
                         </ScrollViewer>
 
-                            <WrapPanel Margin="0,6,0,0">
-                                <TextBlock Text="{Binding CurrentAffinityText}" FontSize="{StaticResource ProcessFontSmall}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,16,2"/>
-                                <TextBlock Text="{Binding PendingAffinityText}" FontSize="{StaticResource ProcessFontSmall}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,16,2"/>
-                            </WrapPanel>
-                            <TextBlock Text="{Binding AffinityEditStateText}" helpers:LiveRegion.Announce="{Binding AffinityEditStateText}" FontSize="{StaticResource ProcessFontSmall}" Foreground="{DynamicResource WarningTextBrush}" TextWrapping="Wrap" Margin="0,0,0,2"/>
-                            <Button HorizontalAlignment="Left"
-                                    Margin="0,4,0,4"
-                                    Padding="8,4"
-                                    Content="{DynamicResource ProcessView_CpuSetDiagnostic}"
-                                    ToolTip="{DynamicResource ProcessView_CpuSetDiagnosticTooltip}"
-                                    Command="{Binding ReadCpuSetDiagnosticCommand}"/>
-                            <TextBlock Text="{Binding CpuSetDiagnosticText}"
-                                       FontSize="{StaticResource ProcessFontSmall}"
-                                       Foreground="{DynamicResource TextSecondaryBrush}"
-                                       TextWrapping="Wrap"
-                                       Margin="0,0,0,6"
-                                       Visibility="{Binding CpuSetDiagnosticText, Converter={x:Static converters:StringToVisibilityConverter.Instance}}"/>
-                            <TextBlock FontSize="{StaticResource ProcessFontSmall}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,8">
-                                <Run Text="{Binding TopologyStatus, Mode=OneWay}"/>
-                                <Run Text="·"/>
-                                <Run Text="{Binding HyperThreadingStatusText, Mode=OneWay}"/>
-                            </TextBlock>
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <ComboBox Grid.Column="0"
-                                          SelectedValue="{Binding SelectedCpuAssignmentMode, Mode=TwoWay}"
-                                          SelectedValuePath="Tag"
-                                          ToolTip="{DynamicResource ProcessView_CpuAssignmentModeTooltip}"
-                                          AutomationProperties.Name="{DynamicResource ProcessView_CpuAssignmentMode}"
-                                          AutomationProperties.HelpText="{DynamicResource ProcessView_CpuAssignmentModeTooltip}">
-                                    <ComboBoxItem Content="{DynamicResource CpuAssignmentMode_AffinityMask}" Tag="{x:Static models:CpuAssignmentMode.AffinityMask}" ToolTip="{DynamicResource CpuAssignmentMode_AffinityMaskTooltip}"/>
-                                    <ComboBoxItem Content="{DynamicResource CpuAssignmentMode_IdealProcessor}" Tag="{x:Static models:CpuAssignmentMode.IdealProcessor}" ToolTip="{DynamicResource CpuAssignmentMode_IdealProcessorTooltip}"/>
-                                    <ComboBoxItem Content="{DynamicResource CpuAssignmentMode_CpuSets}" Tag="{x:Static models:CpuAssignmentMode.CpuSets}" ToolTip="{DynamicResource CpuAssignmentMode_CpuSetsTooltip}"/>
-                                    <ComboBoxItem Content="{DynamicResource CpuAssignmentMode_Automatic}" Tag="{x:Static models:CpuAssignmentMode.Automatic}" ToolTip="{DynamicResource CpuAssignmentMode_AutomaticTooltip}"/>
-                                </ComboBox>
-                                <ui:Button Grid.Column="1"
-                                           Margin="8,0,0,0"
-                                           Appearance="Primary"
-                                           Command="{Binding SetAffinityCommand}"
-                                           Content="{DynamicResource ProcessView_ApplyAffinity}"
-                                           ToolTip="{DynamicResource ProcessView_ApplyAffinityTooltip}"/>
-                            </Grid>
+                            <TextBlock Text="{Binding AffinityEditStateText}" helpers:LiveRegion.Announce="{Binding AffinityEditStateText}" FontSize="{StaticResource ProcessFontSmall}" Foreground="{DynamicResource WarningTextBrush}" TextWrapping="Wrap" Margin="0,0,0,2"
+                                       Visibility="{Binding HasPendingAffinityEdits, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                            <ComboBox Margin="0,4,0,8"
+                                      SelectedValue="{Binding SelectedCpuAssignmentMode, Mode=TwoWay}"
+                                      SelectedValuePath="Tag"
+                                      ToolTip="{DynamicResource ProcessView_CpuAssignmentModeTooltip}"
+                                      AutomationProperties.Name="{DynamicResource ProcessView_CpuAssignmentMode}"
+                                      AutomationProperties.HelpText="{DynamicResource ProcessView_CpuAssignmentModeTooltip}">
+                                <ComboBoxItem Content="{DynamicResource CpuAssignmentMode_AffinityMask}" Tag="{x:Static models:CpuAssignmentMode.AffinityMask}" ToolTip="{DynamicResource CpuAssignmentMode_AffinityMaskTooltip}"/>
+                                <ComboBoxItem Content="{DynamicResource CpuAssignmentMode_IdealProcessor}" Tag="{x:Static models:CpuAssignmentMode.IdealProcessor}" ToolTip="{DynamicResource CpuAssignmentMode_IdealProcessorTooltip}"/>
+                                <ComboBoxItem Content="{DynamicResource CpuAssignmentMode_CpuSets}" Tag="{x:Static models:CpuAssignmentMode.CpuSets}" ToolTip="{DynamicResource CpuAssignmentMode_CpuSetsTooltip}"/>
+                                <ComboBoxItem Content="{DynamicResource CpuAssignmentMode_Automatic}" Tag="{x:Static models:CpuAssignmentMode.Automatic}" ToolTip="{DynamicResource CpuAssignmentMode_AutomaticTooltip}"/>
+                            </ComboBox>
+                            <Expander Header="{DynamicResource ProcessView_CpuDetails}">
+                                <StackPanel>
+                                <WrapPanel Margin="0,6,0,0">
+                                    <TextBlock Text="{Binding CurrentAffinityText}" FontSize="{StaticResource ProcessFontSmall}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,16,2"/>
+                                    <TextBlock Text="{Binding PendingAffinityText}" FontSize="{StaticResource ProcessFontSmall}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,16,2"/>
+                                </WrapPanel>
+                                <Button HorizontalAlignment="Left"
+                                        Margin="0,4,0,4"
+                                        Padding="8,4"
+                                        Content="{DynamicResource ProcessView_CpuSetDiagnostic}"
+                                        ToolTip="{DynamicResource ProcessView_CpuSetDiagnosticTooltip}"
+                                        Command="{Binding ReadCpuSetDiagnosticCommand}"/>
+                                <TextBlock Text="{Binding CpuSetDiagnosticText}"
+                                           FontSize="{StaticResource ProcessFontSmall}"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           TextWrapping="Wrap"
+                                           Margin="0,0,0,6"
+                                           Visibility="{Binding CpuSetDiagnosticText, Converter={x:Static converters:StringToVisibilityConverter.Instance}}"/>
+                                <TextBlock FontSize="{StaticResource ProcessFontSmall}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,8">
+                                    <Run Text="{Binding TopologyStatus, Mode=OneWay}"/>
+                                    <Run Text="·"/>
+                                    <Run Text="{Binding HyperThreadingStatusText, Mode=OneWay}"/>
+                                </TextBlock>
+                                </StackPanel>
+                            </Expander>
                         </StackPanel>
                     </Border>
 
-                    <!-- Rule -->
-                    <Border Grid.Row="3" Grid.ColumnSpan="2" Style="{StaticResource ProcessDetailCardStyle}">
-                        <StackPanel>
-                            <TextBlock Text="{DynamicResource ProcessView_RuleSection}" Style="{StaticResource ProcessDetailHeaderStyle}"/>
-                            <TextBlock Text="{Binding SelectedProcessSummary.RuleStatusText}" TextWrapping="Wrap" FontSize="{StaticResource ProcessFontSmall}"
-                                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8"/>
-                            <Button Content="{DynamicResource ProcessView_SaveCurrentRule}"
-                                    ToolTip="{DynamicResource ProcessView_SaveRuleTooltip}"
-                                    Command="{Binding SaveCurrentSettingsAsRuleCommand}"
-                                    CommandParameter="{Binding SelectedProcess}"/>
-                        </StackPanel>
-                    </Border>
                     </Grid>
                 </Grid>
 
                 </ScrollViewer>
+                </DockPanel>
+                </Border>
             </Grid>
         </Grid>
     </Grid>

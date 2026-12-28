@@ -17,6 +17,16 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public void GetCoreParkingSchemes_WithPowerMode_IncludesTheModeThatOverridesThePlan()
+        {
+            var plan = new Guid("381b4222-f694-41f0-9685-ff5bb260df2e");
+            var bestPerformance = new Guid("ded574b5-45a0-4f42-8737-46345c09c238");
+
+            Assert.Equal([plan], SystemTweaksService.GetCoreParkingSchemes(plan, Guid.Empty));
+            Assert.Equal([plan, bestPerformance], SystemTweaksService.GetCoreParkingSchemes(plan, bestPerformance));
+        }
+
+        [Fact]
         public void GetHighSchedulingCategoryRegistryValue_WhenEnabled_ReturnsHigh()
         {
             var value = SystemTweaksService.GetHighSchedulingCategoryRegistryValue(enabled: true);

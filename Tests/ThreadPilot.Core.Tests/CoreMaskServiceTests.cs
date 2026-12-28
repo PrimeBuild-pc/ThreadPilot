@@ -253,6 +253,59 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(new[] { "My Game Mask" }, service.MasksNeedingTopologyReview);
         }
 
+        // Core Ultra 7 258V as detected on the real CPU: 4 P-cores (CPUs 0-3) and 4 LP E-cores (CPUs 4-7), no SMT.
+        [Fact]
+        public async Task InitializeAsync_OnIntelHybrid_PCoresMaskSelectsThePCores()
+        {
+            var service = CreateService(CreateIntelHybridTopology(performanceCores: 4, threadsPerPerformanceCore: 1, efficiencyCores: 4), CreateTempMasksPath());
+
+            await service.InitializeAsync();
+
+            Assert.Equal([true, true, true, true, false, false, false, false], Assert.Single(service.AvailableMasks, mask => mask.Name == "P-Cores").BoolMask);
+            Assert.Equal([false, false, false, false, true, true, true, true], Assert.Single(service.AvailableMasks, mask => mask.Name == "E-Cores").BoolMask);
+            Assert.DoesNotContain(service.AvailableMasks, mask => mask.Name == "P-Cores no HT");
+        }
+
+        [Fact]
+        public async Task InitializeAsync_OnIntelHybridWithHyperThreading_AddsPCoresNoHt()
+        {
+            var service = CreateService(CreateIntelHybridTopology(performanceCores: 8, threadsPerPerformanceCore: 2, efficiencyCores: 8), CreateTempMasksPath());
+
+            await service.InitializeAsync();
+
+            Assert.Equal(Enumerable.Range(0, 24).Select(cpu => cpu < 16), Assert.Single(service.AvailableMasks, mask => mask.Name == "P-Cores").BoolMask);
+            Assert.Equal(Enumerable.Range(0, 24).Select(cpu => cpu < 16 && cpu % 2 == 0), Assert.Single(service.AvailableMasks, mask => mask.Name == "P-Cores no HT").BoolMask);
+            Assert.Equal(Enumerable.Range(0, 24).Select(cpu => cpu >= 16), Assert.Single(service.AvailableMasks, mask => mask.Name == "E-Cores").BoolMask);
+        }
+
+        [Fact]
+        public async Task InitializeAsync_RepairsAStoredPCoresMaskThatHoldsTheECores()
+        {
+            var masksFilePath = CreateTempMasksPath();
+            await WriteMasksAsync(masksFilePath, CreateStoredMask("p-cores", "P-Cores", [false, false, false, false, true, true, true, true]));
+            var topology = CreateIntelHybridTopology(performanceCores: 4, threadsPerPerformanceCore: 1, efficiencyCores: 4);
+
+            await CreateService(topology, masksFilePath).InitializeAsync();
+            var reloaded = CreateService(topology, masksFilePath);
+            await reloaded.InitializeAsync();
+
+            var mask = Assert.Single(reloaded.AvailableMasks, mask => mask.Name == "P-Cores");
+            Assert.Equal("p-cores", mask.Id);
+            Assert.Equal([true, true, true, true, false, false, false, false], mask.BoolMask);
+        }
+
+        [Fact]
+        public async Task InitializeAsync_KeepsAPCoresMaskTheUserEdited()
+        {
+            var masksFilePath = CreateTempMasksPath();
+            await WriteMasksAsync(masksFilePath, CreateStoredMask("p-cores", "P-Cores", [false, true, true, true, false, false, false, false]));
+            var service = CreateService(CreateIntelHybridTopology(performanceCores: 4, threadsPerPerformanceCore: 1, efficiencyCores: 4), masksFilePath);
+
+            await service.InitializeAsync();
+
+            Assert.Equal([false, true, true, true, false, false, false, false], Assert.Single(service.AvailableMasks, mask => mask.Name == "P-Cores").BoolMask);
+        }
+
         private static CoreMaskService CreateService(CpuTopologyModel topology, string masksFilePath)
         {
             var topologyService = new Mock<ICpuTopologyService>(MockBehavior.Strict);
@@ -312,6 +365,31 @@ namespace ThreadPilot.Core.Tests
                             ? firstLogicalCore + ((thread + 1) % threadsPerCore)
                             : null,
                         LogicalProcessorName = $"CPU{physicalCore}_T{thread}",
+                    });
+                }
+            }
+
+            return topology;
+        }
+
+        private static CpuTopologyModel CreateIntelHybridTopology(int performanceCores, int threadsPerPerformanceCore, int efficiencyCores)
+        {
+            var topology = new CpuTopologyModel { CpuBrand = "Intel(R) Core(TM)", TopologyDetectionSuccessful = true };
+            for (var core = 0; core < performanceCores + efficiencyCores; core++)
+            {
+                var isPerformance = core < performanceCores;
+                var threads = isPerformance ? threadsPerPerformanceCore : 1;
+                var first = topology.LogicalCores.Count;
+                for (var thread = 0; thread < threads; thread++)
+                {
+                    topology.LogicalCores.Add(new CpuCoreModel
+                    {
+                        LogicalCoreId = first + thread,
+                        PhysicalCoreId = core,
+                        CoreType = isPerformance ? CpuCoreType.PerformanceCore : CpuCoreType.EfficiencyCore,
+                        IsHyperThreaded = thread > 0,
+                        HyperThreadSibling = threads > 1 ? first + 1 - thread : null,
+                        LogicalProcessorName = $"CPU{core}_T{thread}",
                     });
                 }
             }

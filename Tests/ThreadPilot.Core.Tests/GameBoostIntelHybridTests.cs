@@ -5,7 +5,7 @@ namespace ThreadPilot.Core.Tests
 
     /// <summary>
     /// Intel hybrid generations. The i9-12900K case is the CPU Set table read from a real 12900K
-    /// (docs/validation/intel-hybrid-12900k.md); the others are synthetic and only show what the policy decides.
+    /// (docs/validation/intel-hybrid-12900k.md), the 258V one from a real 258V; the others are synthetic and only show what the policy decides.
     /// </summary>
     public sealed class GameBoostIntelHybridTests
     {
@@ -92,8 +92,9 @@ namespace ThreadPilot.Core.Tests
         [Fact]
         public void LunarLakeFourPCores_TooSmallForTheGame_DoesNothing()
         {
+            // Read from a real Core Ultra 7 258V: the LP E-cores have no L3 and report cache index 4.
             var cpuSets = Enumerable.Range(0, 8)
-                .Select(lp => ((uint)(256 + lp), lp, lp, lp < 4 ? 0 : 1, (byte)(lp < 4 ? 1 : 0)))
+                .Select(lp => ((uint)(256 + lp), lp, lp, lp < 4 ? 0 : 4, (byte)(lp < 4 ? 1 : 0)))
                 .ToArray();
 
             Assert.Equal(GameBoostDecision.None, GameBoostPolicy.Decide(FromCpuSets(cpuSets), "Intel(R) Core(TM) Ultra 7 258V", GameBoostMode.Automatic));
