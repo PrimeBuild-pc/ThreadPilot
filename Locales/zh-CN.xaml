@@ -912,6 +912,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">需要 Intel PresentMon 2.6.0（Program Files）。</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">游戏有多个副本在运行。请关闭多余的副本后重试。</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">等待帧超时。</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">捕获期间电脑进入了睡眠状态，因此已丢弃该捕获。请重新录制。</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">片段完成前游戏已关闭。</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">正在测量 30 秒…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">已检测到帧。准备好后开始片段。</sys:String>

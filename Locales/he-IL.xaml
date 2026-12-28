@@ -902,6 +902,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">נדרש Intel PresentMon 2.6.0 ‏(Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">פועלים כמה עותקים של המשחק. סגור את המיותרים ונסה שוב.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">תם הזמן בהמתנה לפריימים.</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">המחשב עבר למצב שינה במהלך הלכידה, ולכן היא נמחקה. יש להקליט אותה שוב.</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">המשחק נסגר לפני סיום הקטע.</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">מודד 30 שניות…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">אותרו פריימים. התחל את הקטע כשתהיה מוכן.</sys:String>

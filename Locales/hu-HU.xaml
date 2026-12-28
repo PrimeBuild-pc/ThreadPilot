@@ -902,6 +902,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 szükséges (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">A játék több példánya fut. Zárja be a fölöslegeseket, és próbálja újra.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Időtúllépés a képkockákra várakozás közben.</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">A számítógép a felvétel közben alvó állapotba lépett, ezért a felvételt elvetettük. Rögzítsd újra.</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">A játék a szakasz befejezése előtt bezárult.</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">30 mp mérése…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">Képkockák észlelve. Indítsa el a szakaszt, amikor készen áll.</sys:String>

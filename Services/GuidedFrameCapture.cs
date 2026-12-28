@@ -52,7 +52,19 @@ internal static class GuidedFrameCapture
 
             // A fresh session for the segment, so it never runs into the end of a waiting session.
             linked.CancelAfter(TimeSpan.FromSeconds(60));
-            return await RecordAsync(pid, 45, output, startSegment, status, linked.Token);
+            var mark = SuspendMark.Now();
+            try
+            {
+                var frames = await RecordAsync(pid, 45, output, startSegment, status, linked.Token);
+                if (!mark.Slept) return frames;
+            }
+            catch (Exception) when (!cancel.IsCancellationRequested && mark.Slept)
+            {
+                // A recorder or timeout error caused by the sleep is reported as the sleep.
+            }
+
+            // A sleep inside the segment shows up as one huge frame: the capture cannot be compared.
+            throw new InvalidOperationException("CaptureComparison_Suspended");
         }
         catch (OperationCanceledException) when (!cancel.IsCancellationRequested)
         {

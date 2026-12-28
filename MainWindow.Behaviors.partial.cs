@@ -1637,8 +1637,24 @@
         [System.Runtime.InteropServices.DllImport("kernel32.dll")]
         private static extern bool SetProcessWorkingSetSize(nint process, nint minimum, nint maximum);
 
+        private AppActivityState requestedRefreshState;
+        private bool isDisplayOff;
+
+        private nint OnPowerMessage(nint hwnd, int message, nint wParam, nint lParam, ref bool handled)
+        {
+            if (DisplayStateNotification.TryRead(message, wParam, lParam, out var isOff) && isOff != this.isDisplayOff)
+            {
+                this.isDisplayOff = isOff;
+                this.ApplyAppRefreshPolicy(this.requestedRefreshState);
+            }
+
+            return 0;
+        }
+
         private void ApplyAppRefreshPolicy(AppActivityState state)
         {
+            this.requestedRefreshState = state;
+            state = AppRefreshPolicy.Effective(state, this.isDisplayOff);
             if (!AppRefreshPolicy.ShouldApplyTransition(this.lastAppliedRefreshState, state))
             {
                 return;
@@ -1721,6 +1737,10 @@
             }
 
             this.EnsureDashboardVisibleOnScreen();
+
+            var handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+            System.Windows.Interop.HwndSource.FromHwnd(handle)?.AddHook(this.OnPowerMessage);
+            DisplayStateNotification.Register(handle); // Windows drops it with the window.
         }
 
         [System.Diagnostics.Conditional("DEBUG")]
