@@ -667,6 +667,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">Isolation also moves more secondary apps (launcher helpers, media players, office apps) and puts the selected background apps in efficiency mode (EcoQoS). On this CPU Windows still places the game.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">Raise game priority to Above Normal</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Experimental: measure it on your games. Never High or Realtime.</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Release background apps when you switch away</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">After 10 seconds in another window, background apps get their cores back until you return to the game.</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">Switched away from {0}: background apps released</sys:String>
     <sys:String x:Key="GameBoost_Lists">Games and apps</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">Games added by hand (one executable name or full path per line)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">Games never boosted</sys:String>

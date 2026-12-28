@@ -663,6 +663,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">Ізоляція також переміщує більше другорядних програм (помічники лаунчерів, медіаплеєри, офісні програми) та переводить вибрані фонові програми в режим ефективності (EcoQoS). На цьому процесорі місце гри й далі визначає Windows.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">Підвищити пріоритет гри до «Вище звичайного»</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Експериментально: виміряйте ефект у своїх іграх. Пріоритети «Високий» і «Реального часу» ніколи не використовуються.</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Звільняти фонові програми під час перемикання вікна</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">Через 10 секунд в іншому вікні фонові програми отримують свої ядра назад, доки ви не повернетеся до гри.</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">Вихід з {0}: фонові програми звільнено</sys:String>
     <sys:String x:Key="GameBoost_Lists">Ігри та програми</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">Ігри, додані вручну (по одній назві файлу або повному шляху в рядку)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">Ігри, які ніколи не прискорювати</sys:String>

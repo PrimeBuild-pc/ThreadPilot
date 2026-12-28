@@ -663,6 +663,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">隔離模式還會移開更多次要應用程式（啟動器輔助程式、媒體播放器、辦公軟體），並讓所選背景應用程式進入效率模式 (EcoQoS)。在此 CPU 上仍由 Windows 安排遊戲。</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">將遊戲優先順序提高為「高於標準」</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">實驗性功能：請在您的遊戲上實測。絕不使用「高」或「即時」。</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">切換到其他視窗時釋放背景應用程式</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">在其他視窗停留 10 秒後，背景應用程式會取回其核心，直到你返回遊戲。</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">已離開 {0}：背景應用程式已釋放</sys:String>
     <sys:String x:Key="GameBoost_Lists">遊戲與應用程式</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">手動新增的遊戲（每行一個可執行檔名稱或完整路徑）</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">永不加速的遊戲</sys:String>

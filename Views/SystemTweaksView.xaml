@@ -251,6 +251,27 @@
                                               AutomationProperties.Name="{DynamicResource GameBoost_AboveNormal_Name}"/>
                             </Grid>
 
+                            <Grid Margin="0,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource GameBoost_ReleaseOnSwitch_Name}" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{DynamicResource GameBoost_ReleaseOnSwitch_Description}"
+                                               FontSize="12"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1"
+                                              Style="{StaticResource Win11ToggleSwitchStyle}"
+                                              IsChecked="{Binding GameBoostReleaseOnSwitch, Mode=TwoWay}"
+                                              VerticalAlignment="Center"
+                                              Margin="10,0,0,0"
+                                              AutomationProperties.Name="{DynamicResource GameBoost_ReleaseOnSwitch_Name}"/>
+                            </Grid>
+
                             <Expander Header="{DynamicResource GameBoost_Lists}" Margin="0,12,0,0">
                                 <StackPanel Margin="0,8,0,0">
                                     <TextBlock Text="{DynamicResource GameBoost_ManualGames}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
