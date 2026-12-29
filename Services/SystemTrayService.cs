@@ -694,7 +694,7 @@ namespace ThreadPilot.Services
                 var streamInfo = System.Windows.Application.GetResourceStream(uri);
                 if (streamInfo != null)
                 {
-                    return new Icon(streamInfo.Stream);
+                    return new Icon(streamInfo.Stream, SystemInformation.SmallIconSize);
                 }
             }
             catch (Exception ex)
@@ -717,7 +717,7 @@ namespace ThreadPilot.Services
                 var iconPath = this.ResolveTrayIconPath();
                 if (iconPath != null)
                 {
-                    this.notifyIcon.Icon = new Icon(iconPath);
+                    this.notifyIcon.Icon = new Icon(iconPath, SystemInformation.SmallIconSize);
                     this.logger.LogDebug("Tray icon set from {IconPath}", iconPath);
                     return;
                 }
