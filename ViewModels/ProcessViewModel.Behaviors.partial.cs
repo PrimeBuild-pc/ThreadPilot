@@ -771,6 +771,15 @@ namespace ThreadPilot.ViewModels
                     ? await this.processService.GetActiveApplicationsAsync()
                     : await this.processService.GetProcessesAsync();
 
+                if (this.processIoSampler != null)
+                {
+                    await Task.Run(() =>
+                    {
+                        this.UpdateIoSampling();
+                        this.processIoSampler.Apply(currentProcesses);
+                    });
+                }
+
                 await InvokeOnUiAsync(() =>
                 {
                     var deltaResult = ProcessListDeltaUpdater.ApplyDelta(
@@ -2155,6 +2164,7 @@ namespace ThreadPilot.ViewModels
             if (!isActive)
             {
                 this.refreshTimer?.Stop();
+                this.UpdateIoSampling();
                 return;
             }
 
@@ -2183,6 +2193,7 @@ namespace ThreadPilot.ViewModels
             if (!enabled)
             {
                 this.refreshTimer?.Stop();
+                this.UpdateIoSampling();
                 return;
             }
 
@@ -2224,6 +2235,21 @@ namespace ThreadPilot.ViewModels
             _ = this.LogUserActionAsync(
                 "ProcessListLockChanged",
                 value ? "Lock process list enabled." : "Lock process list disabled.");
+        }
+
+        /// <summary>Follows the Columns menu: a hidden column is not measured.</summary>
+        public void SetIoColumns(bool network, bool disk)
+        {
+            this.showNetworkColumn = network;
+            this.showDiskColumn = disk;
+            this.UpdateIoSampling();
+        }
+
+        // Disk and network are measured only while somebody can see them.
+        private void UpdateIoSampling()
+        {
+            var visible = this.ShouldRunProcessUiRefresh();
+            this.processIoSampler?.SetActive(visible && this.showNetworkColumn, visible && this.showDiskColumn);
         }
 
         private bool ShouldRunProcessUiRefresh()
@@ -2637,6 +2663,7 @@ namespace ThreadPilot.ViewModels
             this.refreshTimer?.Stop();
             this.refreshTimer?.Dispose();
             this.refreshTimer = null;
+            this.processIoSampler?.Dispose();
 
             this.searchRefreshCoordinator.Dispose();
             this.filterRefreshCoordinator.Dispose();

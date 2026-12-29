@@ -399,6 +399,12 @@
     <sys:String x:Key="ProcessView_HasWindow">Имеет окно</sys:String>
     <sys:String x:Key="ProcessView_ID">идентификатор</sys:String>
     <sys:String x:Key="ProcessView_MemoryMb">Память (MB)</sys:String>
+    <sys:String x:Key="ProcessView_ColNetwork">Сеть</sys:String>
+    <sys:String x:Key="ProcessView_ColDisk">Диск</sys:String>
+    <sys:String x:Key="ProcessView_Download">Загрузка</sys:String>
+    <sys:String x:Key="ProcessView_Upload">Отдача</sys:String>
+    <sys:String x:Key="ProcessView_DiskRead">Чтение</sys:String>
+    <sys:String x:Key="ProcessView_DiskWrite">Запись</sys:String>
     <sys:String x:Key="ProcessView_Priority">Приоритет</sys:String>
     <sys:String x:Key="ProcessView_Rules">Правила</sys:String>
     <sys:String x:Key="ProcessView_Name">Имя</sys:String>

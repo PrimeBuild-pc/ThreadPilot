@@ -395,6 +395,12 @@
     <sys:String x:Key="ProcessView_HasWindow">له نافذة</sys:String>
     <sys:String x:Key="ProcessView_ID">ID</sys:String>
     <sys:String x:Key="ProcessView_MemoryMb">الذاكرة (MB)</sys:String>
+    <sys:String x:Key="ProcessView_ColNetwork">الشبكة</sys:String>
+    <sys:String x:Key="ProcessView_ColDisk">القرص</sys:String>
+    <sys:String x:Key="ProcessView_Download">تنزيل</sys:String>
+    <sys:String x:Key="ProcessView_Upload">رفع</sys:String>
+    <sys:String x:Key="ProcessView_DiskRead">قراءة</sys:String>
+    <sys:String x:Key="ProcessView_DiskWrite">كتابة</sys:String>
     <sys:String x:Key="ProcessView_Priority">الأولوية</sys:String>
     <sys:String x:Key="ProcessView_Rules">القواعد</sys:String>
     <sys:String x:Key="ProcessView_Name">الاسم</sys:String>

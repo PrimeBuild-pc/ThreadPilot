@@ -395,6 +395,12 @@
     <sys:String x:Key="ProcessView_HasWindow">창 있음</sys:String>
     <sys:String x:Key="ProcessView_ID">ID</sys:String>
     <sys:String x:Key="ProcessView_MemoryMb">메모리(MB)</sys:String>
+    <sys:String x:Key="ProcessView_ColNetwork">네트워크</sys:String>
+    <sys:String x:Key="ProcessView_ColDisk">디스크</sys:String>
+    <sys:String x:Key="ProcessView_Download">다운로드</sys:String>
+    <sys:String x:Key="ProcessView_Upload">업로드</sys:String>
+    <sys:String x:Key="ProcessView_DiskRead">읽기</sys:String>
+    <sys:String x:Key="ProcessView_DiskWrite">쓰기</sys:String>
     <sys:String x:Key="ProcessView_Priority">우선 순위</sys:String>
     <sys:String x:Key="ProcessView_Rules">규칙</sys:String>
     <sys:String x:Key="ProcessView_Name">이름</sys:String>

@@ -134,7 +134,8 @@ namespace ThreadPilot.Core.Tests
             grid.ItemsSource = processes;
             var name = grid.Columns[0];
             var id = grid.Columns[1];
-            var optional = new[] { grid.Columns[2], grid.Columns[3] };
+            // Window title, has window, network, disk.
+            var optional = new[] { grid.Columns[2], grid.Columns[3], grid.Columns[6], grid.Columns[7] };
             var priority = grid.Columns[^1];
             foreach (var column in optional)
             {
@@ -175,9 +176,10 @@ namespace ThreadPilot.Core.Tests
             Check("narrower");
             window.Width = 1900;
             Check("wider");
-            foreach (var visibility in new[] { Visibility.Visible, Visibility.Collapsed })
+            // One at a time: a small screen (CI) caps the window, and all of them together would not fit.
+            foreach (var column in optional)
             {
-                foreach (var column in optional)
+                foreach (var visibility in new[] { Visibility.Visible, Visibility.Collapsed })
                 {
                     column.Visibility = visibility;
                     Check($"optional column {visibility}");
@@ -413,7 +415,8 @@ namespace ThreadPilot.Core.Tests
             var resources = new XElement(
                 ui + "DataGrid.Resources",
                 document.Root!.Element(ui + "UserControl.Resources")!.Elements().Where(e =>
-                    (string?)e.Attribute(x + "Key") is "ProcessGroupHeaderStyle" or "BytesToMbConverter" or "CpuUsageDisplayConverter"));
+                    (string?)e.Attribute(x + "Key") is "ProcessGroupHeaderStyle" or "BytesToMbConverter" or "CpuUsageDisplayConverter"
+                        or "IoRateConverter" or "IoRateTextStyle" or "NetworkCellTemplate" or "DiskCellTemplate"));
             grid.AddFirst(resources);
             foreach (var declaration in document.Root.Attributes().Where(a => a.IsNamespaceDeclaration))
             {
@@ -424,6 +427,13 @@ namespace ThreadPilot.Core.Tests
                 }
 
                 grid.SetAttributeValue(declaration.Name, value);
+            }
+
+            // The app's own elements must use the same assembly-qualified namespace as the declarations above,
+            // or they are written with a default namespace that their bindings cannot resolve.
+            foreach (var element in grid.Descendants().Where(e => e.Name.NamespaceName.StartsWith("clr-namespace:ThreadPilot", StringComparison.Ordinal)))
+            {
+                element.Name = XName.Get(element.Name.LocalName, element.Name.NamespaceName + ";assembly=ThreadPilot");
             }
 
             // XamlReader only finds the ui: types once their assembly is loaded.

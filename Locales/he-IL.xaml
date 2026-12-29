@@ -395,6 +395,12 @@
     <sys:String x:Key="ProcessView_HasWindow">יש חלון</sys:String>
     <sys:String x:Key="ProcessView_ID">ID</sys:String>
     <sys:String x:Key="ProcessView_MemoryMb">זיכרון (MB)</sys:String>
+    <sys:String x:Key="ProcessView_ColNetwork">רשת</sys:String>
+    <sys:String x:Key="ProcessView_ColDisk">דיסק</sys:String>
+    <sys:String x:Key="ProcessView_Download">הורדה</sys:String>
+    <sys:String x:Key="ProcessView_Upload">העלאה</sys:String>
+    <sys:String x:Key="ProcessView_DiskRead">קריאה</sys:String>
+    <sys:String x:Key="ProcessView_DiskWrite">כתיבה</sys:String>
     <sys:String x:Key="ProcessView_Priority">עדיפות</sys:String>
     <sys:String x:Key="ProcessView_Rules">כללים</sys:String>
     <sys:String x:Key="ProcessView_Name">שם</sys:String>

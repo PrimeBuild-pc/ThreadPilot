@@ -30,6 +30,10 @@ namespace ThreadPilot.Services
 
         public bool ShowPidColumn { get; init; } = true;
 
+        public bool ShowNetworkColumn { get; init; } = true;
+
+        public bool ShowDiskColumn { get; init; } = true;
+
         public bool ShowWindowTitleColumn { get; init; }
 
         public bool ShowHasWindowColumn { get; init; }

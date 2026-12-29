@@ -63,6 +63,10 @@ namespace ThreadPilot.Models
         [ObservableProperty]
         private long memoryUsage;
 
+        /// <summary>Gets or sets the disk and network rates, filled only while the Processes list shows them.</summary>
+        [ObservableProperty]
+        private ProcessIo? io;
+
         [ObservableProperty]
         private ProcessPriorityClass priority;
 

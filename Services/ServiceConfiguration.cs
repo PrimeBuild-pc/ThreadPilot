@@ -73,6 +73,7 @@ namespace ThreadPilot.Services
             services.AddSingleton<IPassiveProcessErrorThrottle, PassiveProcessErrorThrottle>();
             services.AddSingleton<IProcessClassifier, ProcessClassifier>();
             services.AddSingleton<IProcessService, ProcessService>();
+            services.AddSingleton<IProcessIoSampler, ProcessIoSampler>();
             services.AddSingleton<IAffinityApplyService, AffinityApplyService>();
             services.AddSingleton<IProcessAffinityApplyCoordinator, ProcessAffinityApplyCoordinator>();
             services.AddSingleton<IProcessMemoryPriorityNativeApi>(ProcessMemoryPriorityNativeApi.Instance);

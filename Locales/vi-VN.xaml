@@ -395,6 +395,12 @@
     <sys:String x:Key="ProcessView_HasWindow">Có cửa sổ</sys:String>
     <sys:String x:Key="ProcessView_ID">ID</sys:String>
     <sys:String x:Key="ProcessView_MemoryMb">Bộ nhớ (MB)</sys:String>
+    <sys:String x:Key="ProcessView_ColNetwork">Mạng</sys:String>
+    <sys:String x:Key="ProcessView_ColDisk">Ổ đĩa</sys:String>
+    <sys:String x:Key="ProcessView_Download">Tải xuống</sys:String>
+    <sys:String x:Key="ProcessView_Upload">Tải lên</sys:String>
+    <sys:String x:Key="ProcessView_DiskRead">Đọc</sys:String>
+    <sys:String x:Key="ProcessView_DiskWrite">Ghi</sys:String>
     <sys:String x:Key="ProcessView_Priority">Ưu tiên</sys:String>
     <sys:String x:Key="ProcessView_Rules">Quy tắc</sys:String>
     <sys:String x:Key="ProcessView_Name">Tên</sys:String>

@@ -53,6 +53,8 @@ namespace ThreadPilot.Services
             {
                 "CpuUsage" => filtered.OrderByDescending(p => p.CpuUsage ?? double.NegativeInfinity),
                 "MemoryUsage" => filtered.OrderByDescending(p => p.MemoryUsage),
+                "NetworkUsage" => filtered.OrderByDescending(p => p.Io?.NetTotal ?? double.NegativeInfinity),
+                "DiskUsage" => filtered.OrderByDescending(p => p.Io?.DiskTotal ?? double.NegativeInfinity),
                 "Name" => filtered.OrderBy(p => p.Name),
                 "ProcessId" => filtered.OrderBy(p => p.ProcessId),
                 _ => filtered.OrderByDescending(p => p.CpuUsage ?? double.NegativeInfinity),

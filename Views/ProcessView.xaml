@@ -8,6 +8,7 @@
              xmlns:models="clr-namespace:ThreadPilot.Models"
              xmlns:sys="clr-namespace:System;assembly=mscorlib"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:views="clr-namespace:ThreadPilot.Views"
              xmlns:helpers="clr-namespace:ThreadPilot.Helpers"
              mc:Ignorable="d"
              KeyboardNavigation.TabNavigation="Cycle"
@@ -23,6 +24,78 @@
         <converters:AffinityMaskConverter x:Key="AffinityMaskConverter"/>
         <converters:BytesToMbConverter x:Key="BytesToMbConverter"/>
         <converters:CpuUsageDisplayConverter x:Key="CpuUsageDisplayConverter"/>
+        <converters:IoRateConverter x:Key="IoRateConverter"/>
+
+        <!-- Arrow and value dim together while that direction is idle, so traffic stands out. -->
+        <Style x:Key="IoRateTextStyle" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Width" Value="62"/>
+        </Style>
+        <DataTemplate x:Key="NetworkCellTemplate">
+            <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight" Background="Transparent">
+                <StackPanel.ToolTip>
+                    <ToolTip Visibility="{Binding PlacementTarget.DataContext.Io.NetTotal, RelativeSource={RelativeSource Self}, Converter={x:Static converters:IoRateConverter.Measured}, FallbackValue={x:Static Visibility.Collapsed}}">
+                        <StackPanel>
+                            <TextBlock>
+                                <Run Text="↓" Foreground="{DynamicResource IoDownloadBrush}"/>
+                                <Run Text="{DynamicResource ProcessView_Download}"/>
+                                <Run Text="{Binding Io.NetReceive, Mode=OneWay, Converter={StaticResource IoRateConverter}}"/>
+                            </TextBlock>
+                            <TextBlock>
+                                <Run Text="↑" Foreground="{DynamicResource IoUploadBrush}"/>
+                                <Run Text="{DynamicResource ProcessView_Upload}"/>
+                                <Run Text="{Binding Io.NetSend, Mode=OneWay, Converter={StaticResource IoRateConverter}}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </ToolTip>
+                </StackPanel.ToolTip>
+                <TextBlock x:Name="Down" Text="↓" Margin="0,0,4,0" FontWeight="Bold" VerticalAlignment="Center" Foreground="{DynamicResource IoDownloadBrush}"/>
+                <TextBlock x:Name="DownValue" Style="{StaticResource IoRateTextStyle}" Text="{Binding Io.NetReceive, Converter={StaticResource IoRateConverter}}"/>
+                <TextBlock x:Name="Up" Text="↑" Margin="8,0,4,0" FontWeight="Bold" VerticalAlignment="Center" Foreground="{DynamicResource IoUploadBrush}"/>
+                <TextBlock x:Name="UpValue" Style="{StaticResource IoRateTextStyle}" Text="{Binding Io.NetSend, Converter={StaticResource IoRateConverter}}"/>
+            </StackPanel>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Io.NetReceive, Converter={x:Static converters:IoRateConverter.Idle}}" Value="True">
+                    <Setter TargetName="Down" Property="Opacity" Value="0.3"/>
+                    <Setter TargetName="DownValue" Property="Opacity" Value="0.45"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Io.NetSend, Converter={x:Static converters:IoRateConverter.Idle}}" Value="True">
+                    <Setter TargetName="Up" Property="Opacity" Value="0.3"/>
+                    <Setter TargetName="UpValue" Property="Opacity" Value="0.45"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Io.NetTotal, Converter={x:Static converters:IoRateConverter.Measured}, FallbackValue={x:Static Visibility.Collapsed}}" Value="Collapsed">
+                    <Setter TargetName="Down" Property="Visibility" Value="Hidden"/>
+                    <Setter TargetName="Up" Property="Visibility" Value="Hidden"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <DataTemplate x:Key="DiskCellTemplate">
+            <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight" Background="Transparent">
+                <StackPanel.ToolTip>
+                    <ToolTip Visibility="{Binding PlacementTarget.DataContext.Io.DiskTotal, RelativeSource={RelativeSource Self}, Converter={x:Static converters:IoRateConverter.Measured}, FallbackValue={x:Static Visibility.Collapsed}}">
+                        <StackPanel>
+                            <TextBlock>
+                                <Run Text="{DynamicResource ProcessView_DiskRead}"/>
+                                <Run Text="{Binding Io.DiskRead, Mode=OneWay, Converter={StaticResource IoRateConverter}}"/>
+                            </TextBlock>
+                            <TextBlock>
+                                <Run Text="{DynamicResource ProcessView_DiskWrite}"/>
+                                <Run Text="{Binding Io.DiskWrite, Mode=OneWay, Converter={StaticResource IoRateConverter}}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </ToolTip>
+                </StackPanel.ToolTip>
+                <views:IoSparkline Width="52" Height="16" Margin="0,0,8,0" VerticalAlignment="Center"
+                                   Values="{Binding Io.DiskHistory}" Fill="{DynamicResource IoDiskBrush}"/>
+                <TextBlock x:Name="Total" Style="{StaticResource IoRateTextStyle}" Text="{Binding Io.DiskTotal, Converter={StaticResource IoRateConverter}}"/>
+            </StackPanel>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Io.DiskTotal, Converter={x:Static converters:IoRateConverter.Idle}}" Value="True">
+                    <Setter TargetName="Total" Property="Opacity" Value="0.45"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
         <sys:Double x:Key="ProcessFontSmall">13</sys:Double>
         <Style x:Key="ProcessContextMenuItemStyle" TargetType="{x:Type MenuItem}" BasedOn="{x:Null}">
             <Setter Property="OverridesDefaultStyle" Value="True"/>
@@ -260,6 +333,8 @@
                             <ui:DropDownButton.Flyout>
                                 <ContextMenu>
                                     <MenuItem x:Name="ShowPidColumn" Header="{DynamicResource ProcessView_ID}" IsCheckable="True" StaysOpenOnClick="True" IsChecked="True"/>
+                                    <MenuItem x:Name="ShowNetworkColumn" Header="{DynamicResource ProcessView_ColNetwork}" IsCheckable="True" StaysOpenOnClick="True" IsChecked="True"/>
+                                    <MenuItem x:Name="ShowDiskColumn" Header="{DynamicResource ProcessView_ColDisk}" IsCheckable="True" StaysOpenOnClick="True" IsChecked="True"/>
                                     <MenuItem x:Name="ShowWindowColumn" Header="{DynamicResource ProcessView_ColWindowTitle}" IsCheckable="True" StaysOpenOnClick="True"/>
                                     <MenuItem x:Name="ShowHasWindowColumn" Header="{DynamicResource ProcessView_HasWindow}" IsCheckable="True" StaysOpenOnClick="True"/>
                                 </ContextMenu>
@@ -273,6 +348,8 @@
                                   AutomationProperties.Name="{DynamicResource ProcessView_SortBy}">
                             <ComboBoxItem Content="{DynamicResource ProcessView_ColCpuUsage}" Tag="CpuUsage"/>
                             <ComboBoxItem Content="{DynamicResource ProcessView_ColMemory}" Tag="MemoryUsage"/>
+                            <ComboBoxItem Content="{DynamicResource ProcessView_ColNetwork}" Tag="NetworkUsage"/>
+                            <ComboBoxItem Content="{DynamicResource ProcessView_ColDisk}" Tag="DiskUsage"/>
                             <ComboBoxItem Content="{DynamicResource ProcessView_ColProcessName}" Tag="Name"/>
                             <ComboBoxItem Content="{DynamicResource ProcessView_ID}" Tag="ProcessId"/>
                         </ComboBox>
@@ -552,7 +629,7 @@
                             </Style>
                         </DataGrid.RowStyle>
                         <DataGrid.Columns>
-                            <DataGridTemplateColumn Header="{DynamicResource ProcessView_Name}" Width="184" CellStyle="{StaticResource TabStopCellStyle}"
+                            <DataGridTemplateColumn Header="{DynamicResource ProcessView_Name}" Width="184" MinWidth="184" CellStyle="{StaticResource TabStopCellStyle}"
                                                     SortMemberPath="Name" ClipboardContentBinding="{Binding Name}">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -563,12 +640,18 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn Header="{DynamicResource ProcessView_ID}" Binding="{Binding ProcessId}" Width="70" Visibility="{Binding IsChecked, Source={x:Reference ShowPidColumn}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                            <DataGridTextColumn Header="{DynamicResource ProcessView_ID}" Binding="{Binding ProcessId}" Width="70" MinWidth="70" Visibility="{Binding IsChecked, Source={x:Reference ShowPidColumn}, Converter={StaticResource BoolToVisibilityConverter}}"/>
                             <DataGridTextColumn Header="{DynamicResource ProcessView_ColWindowTitle}" Binding="{Binding MainWindowTitle}" Width="220" Visibility="{Binding IsChecked, Source={x:Reference ShowWindowColumn}, Converter={StaticResource BoolToVisibilityConverter}}"/>
                             <DataGridCheckBoxColumn Header="{DynamicResource ProcessView_HasWindow}" Binding="{Binding HasVisibleWindow}" Width="90" Visibility="{Binding IsChecked, Source={x:Reference ShowHasWindowColumn}, Converter={StaticResource BoolToVisibilityConverter}}"/>
                             <DataGridTextColumn Header="{DynamicResource ProcessView_ColCpuUsage}" Binding="{Binding CpuUsage, Converter={StaticResource CpuUsageDisplayConverter}}" Width="Auto" MinWidth="90"/>
                             <DataGridTextColumn Header="{DynamicResource ProcessView_MemoryMb}" Width="Auto" MinWidth="110"
                                                 Binding="{Binding MemoryUsage, Converter={StaticResource BytesToMbConverter}}"/>
+                            <DataGridTemplateColumn Header="{DynamicResource ProcessView_ColNetwork}" Width="176" MinWidth="176" SortMemberPath="Io.NetTotal"
+                                                    CellTemplate="{StaticResource NetworkCellTemplate}" ClipboardContentBinding="{Binding Io.NetTotal}"
+                                                    Visibility="{Binding IsChecked, Source={x:Reference ShowNetworkColumn}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                            <DataGridTemplateColumn Header="{DynamicResource ProcessView_ColDisk}" Width="150" MinWidth="150" SortMemberPath="Io.DiskTotal"
+                                                    CellTemplate="{StaticResource DiskCellTemplate}" ClipboardContentBinding="{Binding Io.DiskTotal}"
+                                                    Visibility="{Binding IsChecked, Source={x:Reference ShowDiskColumn}, Converter={StaticResource BoolToVisibilityConverter}}"/>
                             <DataGridTextColumn x:Name="PriorityColumn" Header="{DynamicResource ProcessView_Priority}" Binding="{Binding Priority}" Width="120"/>
                         </DataGrid.Columns>
                     </DataGrid>
