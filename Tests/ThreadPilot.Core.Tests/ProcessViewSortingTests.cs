@@ -101,6 +101,7 @@ namespace ThreadPilot.Core.Tests
             {
                 column.Attribute("Visibility")?.Remove();
                 column.Attribute("CellStyle")?.Remove();
+                column.Attribute("CellTemplate")?.Remove(); // lives in the view resources; sorting does not need it
                 column.Attribute(XName.Get("Name", "http://schemas.microsoft.com/winfx/2006/xaml"))?.Remove();
             }
 

@@ -399,6 +399,12 @@
     <sys:String x:Key="ProcessView_HasWindow">Hat Fenster</sys:String>
     <sys:String x:Key="ProcessView_ID">ID</sys:String>
     <sys:String x:Key="ProcessView_MemoryMb">Speicher (MB)</sys:String>
+    <sys:String x:Key="ProcessView_ColNetwork">Netzwerk</sys:String>
+    <sys:String x:Key="ProcessView_ColDisk">Datenträger</sys:String>
+    <sys:String x:Key="ProcessView_Download">Download</sys:String>
+    <sys:String x:Key="ProcessView_Upload">Upload</sys:String>
+    <sys:String x:Key="ProcessView_DiskRead">Lesen</sys:String>
+    <sys:String x:Key="ProcessView_DiskWrite">Schreiben</sys:String>
     <sys:String x:Key="ProcessView_Priority">Priorität</sys:String>
     <sys:String x:Key="ProcessView_Rules">Regeln</sys:String>
     <sys:String x:Key="ProcessView_Name">Name</sys:String>

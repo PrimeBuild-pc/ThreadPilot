@@ -395,6 +395,12 @@
     <sys:String x:Key="ProcessView_HasWindow">Має вікно</sys:String>
     <sys:String x:Key="ProcessView_ID">ID</sys:String>
     <sys:String x:Key="ProcessView_MemoryMb">Пам'ять (МБ)</sys:String>
+    <sys:String x:Key="ProcessView_ColNetwork">Мережа</sys:String>
+    <sys:String x:Key="ProcessView_ColDisk">Диск</sys:String>
+    <sys:String x:Key="ProcessView_Download">Завантаження</sys:String>
+    <sys:String x:Key="ProcessView_Upload">Вивантаження</sys:String>
+    <sys:String x:Key="ProcessView_DiskRead">Читання</sys:String>
+    <sys:String x:Key="ProcessView_DiskWrite">Запис</sys:String>
     <sys:String x:Key="ProcessView_Priority">Пріоритет</sys:String>
     <sys:String x:Key="ProcessView_Rules">Правила</sys:String>
     <sys:String x:Key="ProcessView_Name">Назва</sys:String>

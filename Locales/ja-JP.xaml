@@ -395,6 +395,12 @@
     <sys:String x:Key="ProcessView_HasWindow">ウィンドウあり</sys:String>
     <sys:String x:Key="ProcessView_ID">ID</sys:String>
     <sys:String x:Key="ProcessView_MemoryMb">メモリ (MB)</sys:String>
+    <sys:String x:Key="ProcessView_ColNetwork">ネットワーク</sys:String>
+    <sys:String x:Key="ProcessView_ColDisk">ディスク</sys:String>
+    <sys:String x:Key="ProcessView_Download">受信</sys:String>
+    <sys:String x:Key="ProcessView_Upload">送信</sys:String>
+    <sys:String x:Key="ProcessView_DiskRead">読み取り</sys:String>
+    <sys:String x:Key="ProcessView_DiskWrite">書き込み</sys:String>
     <sys:String x:Key="ProcessView_Priority">優先度</sys:String>
     <sys:String x:Key="ProcessView_Rules">ルール</sys:String>
     <sys:String x:Key="ProcessView_Name">名前</sys:String>

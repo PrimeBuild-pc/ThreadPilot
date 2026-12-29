@@ -395,6 +395,12 @@
     <sys:String x:Key="ProcessView_HasWindow">Punya jendela</sys:String>
     <sys:String x:Key="ProcessView_ID">ID</sys:String>
     <sys:String x:Key="ProcessView_MemoryMb">Memori (MB)</sys:String>
+    <sys:String x:Key="ProcessView_ColNetwork">Jaringan</sys:String>
+    <sys:String x:Key="ProcessView_ColDisk">Disk</sys:String>
+    <sys:String x:Key="ProcessView_Download">Unduh</sys:String>
+    <sys:String x:Key="ProcessView_Upload">Unggah</sys:String>
+    <sys:String x:Key="ProcessView_DiskRead">Baca</sys:String>
+    <sys:String x:Key="ProcessView_DiskWrite">Tulis</sys:String>
     <sys:String x:Key="ProcessView_Priority">Prioritas</sys:String>
     <sys:String x:Key="ProcessView_Rules">Aturan</sys:String>
     <sys:String x:Key="ProcessView_Name">Nama</sys:String>

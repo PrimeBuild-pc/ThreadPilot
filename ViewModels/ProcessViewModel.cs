@@ -24,6 +24,9 @@ namespace ThreadPilot.ViewModels
 
         private readonly IProcessService processService;
         private readonly ProcessFilterService processFilterService;
+        private readonly IProcessIoSampler? processIoSampler;
+        private bool showNetworkColumn = UiStateStore.Current.ShowNetworkColumn;
+        private bool showDiskColumn = UiStateStore.Current.ShowDiskColumn;
         private readonly IVirtualizedProcessService virtualizedProcessService;
         private readonly ICpuTopologyService cpuTopologyService;
         private readonly IPowerPlanService powerPlanService;
@@ -208,11 +211,13 @@ namespace ThreadPilot.ViewModels
             ILocalizationService? localizationService = null,
             IApplicationSettingsService? settingsService = null,
             ProcessPowerRequestService? powerRequestService = null,
-            IGameSessionService? gameSessionService = null)
+            IGameSessionService? gameSessionService = null,
+            IProcessIoSampler? processIoSampler = null)
             : base(logger, enhancedLoggingService, activityAuditService)
         {
             this.processService = processService ?? throw new ArgumentNullException(nameof(processService));
             this.processFilterService = processFilterService ?? throw new ArgumentNullException(nameof(processFilterService));
+            this.processIoSampler = processIoSampler;
             this.virtualizedProcessService = virtualizedProcessService ?? throw new ArgumentNullException(nameof(virtualizedProcessService));
             this.cpuTopologyService = cpuTopologyService ?? throw new ArgumentNullException(nameof(cpuTopologyService));
             this.powerPlanService = powerPlanService ?? throw new ArgumentNullException(nameof(powerPlanService));

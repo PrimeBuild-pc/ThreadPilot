@@ -16,16 +16,28 @@ namespace ThreadPilot.Views
             this.ShowPidColumn.IsChecked = state.ShowPidColumn;
             this.ShowWindowColumn.IsChecked = state.ShowWindowTitleColumn;
             this.ShowHasWindowColumn.IsChecked = state.ShowHasWindowColumn;
+            this.ShowNetworkColumn.IsChecked = state.ShowNetworkColumn;
+            this.ShowDiskColumn.IsChecked = state.ShowDiskColumn;
             System.Windows.RoutedEventHandler save = (_, _) => Services.UiStateStore.Update(s => s with
             {
                 ShowPidColumn = this.ShowPidColumn.IsChecked,
                 ShowWindowTitleColumn = this.ShowWindowColumn.IsChecked,
                 ShowHasWindowColumn = this.ShowHasWindowColumn.IsChecked,
+                ShowNetworkColumn = this.ShowNetworkColumn.IsChecked,
+                ShowDiskColumn = this.ShowDiskColumn.IsChecked,
             });
-            foreach (var item in new[] { this.ShowPidColumn, this.ShowWindowColumn, this.ShowHasWindowColumn })
+            System.Windows.RoutedEventHandler measure = (_, _) => (this.DataContext as ProcessViewModel)?.SetIoColumns(
+                this.ShowNetworkColumn.IsChecked, this.ShowDiskColumn.IsChecked);
+            foreach (var item in new[] { this.ShowPidColumn, this.ShowWindowColumn, this.ShowHasWindowColumn, this.ShowNetworkColumn, this.ShowDiskColumn })
             {
                 item.Checked += save;
                 item.Unchecked += save;
+            }
+
+            foreach (var item in new[] { this.ShowNetworkColumn, this.ShowDiskColumn })
+            {
+                item.Checked += measure;
+                item.Unchecked += measure;
             }
 
             KeepHeaderSortLive(this.ProcessList);

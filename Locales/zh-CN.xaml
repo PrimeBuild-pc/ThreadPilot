@@ -399,6 +399,12 @@
     <sys:String x:Key="ProcessView_HasWindow">有窗口</sys:String>
     <sys:String x:Key="ProcessView_ID">ID</sys:String>
     <sys:String x:Key="ProcessView_MemoryMb">内存 (MB)</sys:String>
+    <sys:String x:Key="ProcessView_ColNetwork">网络</sys:String>
+    <sys:String x:Key="ProcessView_ColDisk">磁盘</sys:String>
+    <sys:String x:Key="ProcessView_Download">下载</sys:String>
+    <sys:String x:Key="ProcessView_Upload">上传</sys:String>
+    <sys:String x:Key="ProcessView_DiskRead">读取</sys:String>
+    <sys:String x:Key="ProcessView_DiskWrite">写入</sys:String>
     <sys:String x:Key="ProcessView_Priority">优先级</sys:String>
     <sys:String x:Key="ProcessView_Rules">规则</sys:String>
     <sys:String x:Key="ProcessView_Name">名称</sys:String>

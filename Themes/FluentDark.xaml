@@ -88,6 +88,9 @@
     <SolidColorBrush x:Key="WarningBackgroundBrush" Color="#FF303030"/>
     <SolidColorBrush x:Key="WarningBorderBrush" Color="#FF4A4A4A"/>
     <SolidColorBrush x:Key="WarningTextBrush" Color="#FFFFD66B"/>
+    <SolidColorBrush x:Key="IoDownloadBrush" Color="#FF4CC2FF"/>
+    <SolidColorBrush x:Key="IoUploadBrush" Color="#FFFFA657"/>
+    <SolidColorBrush x:Key="IoDiskBrush" Color="#FFB18CFF"/>
 
     <SolidColorBrush x:Key="ErrorBackgroundBrush" Color="#FF303030"/>
     <SolidColorBrush x:Key="ErrorBorderBrush" Color="#FF4A4A4A"/>

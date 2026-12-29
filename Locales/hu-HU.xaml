@@ -395,6 +395,12 @@
     <sys:String x:Key="ProcessView_HasWindow">Van ablaka</sys:String>
     <sys:String x:Key="ProcessView_ID">ID</sys:String>
     <sys:String x:Key="ProcessView_MemoryMb">Memória (MB)</sys:String>
+    <sys:String x:Key="ProcessView_ColNetwork">Hálózat</sys:String>
+    <sys:String x:Key="ProcessView_ColDisk">Lemez</sys:String>
+    <sys:String x:Key="ProcessView_Download">Letöltés</sys:String>
+    <sys:String x:Key="ProcessView_Upload">Feltöltés</sys:String>
+    <sys:String x:Key="ProcessView_DiskRead">Olvasás</sys:String>
+    <sys:String x:Key="ProcessView_DiskWrite">Írás</sys:String>
     <sys:String x:Key="ProcessView_Priority">Prioritás</sys:String>
     <sys:String x:Key="ProcessView_Rules">Szabályok</sys:String>
     <sys:String x:Key="ProcessView_Name">Név</sys:String>
