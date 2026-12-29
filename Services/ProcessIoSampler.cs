@@ -137,7 +137,9 @@ namespace ThreadPilot.Services
                     BinaryPrimitives.ReadInt64LittleEndian(entry[(extension + 8)..]));
                 if (next == 0)
                 {
-                    return counters;
+                    // Windows can leave disk accounting off (Server editions): every counter then stays at
+                    // zero, which must read as "not measured" rather than as an idle disk.
+                    return counters.Values.Any(c => c.Item2 != 0 || c.Item3 != 0) ? counters : new();
                 }
 
                 offset += next;

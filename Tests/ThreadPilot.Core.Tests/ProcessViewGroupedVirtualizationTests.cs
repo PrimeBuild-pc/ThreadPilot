@@ -134,7 +134,8 @@ namespace ThreadPilot.Core.Tests
             grid.ItemsSource = processes;
             var name = grid.Columns[0];
             var id = grid.Columns[1];
-            var optional = new[] { grid.Columns[2], grid.Columns[3] };
+            // Window title, has window, network, disk.
+            var optional = new[] { grid.Columns[2], grid.Columns[3], grid.Columns[6], grid.Columns[7] };
             var priority = grid.Columns[^1];
             foreach (var column in optional)
             {
@@ -175,9 +176,10 @@ namespace ThreadPilot.Core.Tests
             Check("narrower");
             window.Width = 1900;
             Check("wider");
-            foreach (var visibility in new[] { Visibility.Visible, Visibility.Collapsed })
+            // One at a time: a small screen (CI) caps the window, and all of them together would not fit.
+            foreach (var column in optional)
             {
-                foreach (var column in optional)
+                foreach (var visibility in new[] { Visibility.Visible, Visibility.Collapsed })
                 {
                     column.Visibility = visibility;
                     Check($"optional column {visibility}");

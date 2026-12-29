@@ -56,6 +56,11 @@ namespace ThreadPilot.Core.Tests
             }
 
             using var sampler = new ProcessIoSampler(NullLogger<ProcessIoSampler>.Instance);
+            if (sampler.ReadDiskCounters().Count == 0)
+            {
+                return; // this Windows does not account disk traffic per process
+            }
+
             var process = new ProcessModel { ProcessId = Environment.ProcessId };
             sampler.SetActive(network: false, disk: true);
             sampler.Apply([process]);
