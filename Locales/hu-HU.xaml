@@ -861,6 +861,9 @@
     <sys:String x:Key="Rules_ChangedExternally">A szabály módosult a parancssorból: a mentés felülírja.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">A Game Boost listái módosultak a parancssorból: a mentés felülírja őket.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">ébren tartja a gépet</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">A Windows alkalmazza a prioritást, amikor a ThreadPilot be van zárva</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Minden ilyen fájlnevű programra vonatkozik, bármelyik mappából. Csak a CPU-prioritás és a legfeljebb Normál I/O-prioritás; minden máshoz továbbra is a ThreadPilot kell. A víruskereső vagy a csalásgátló reagálhat erre a Windows-beállításra.</sys:String>
+    <sys:String x:Key="Rules_AppliesViaWindows">a prioritást a Windows is beállítja</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">semmi</sys:String>
     <sys:String x:Key="Rules_Unnamed">(névtelen)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Globális billentyűparancsok</sys:String>
@@ -1605,6 +1608,15 @@
     <sys:String x:Key="Msg_ProcessRuleCreation_ThereIsNoSavedRule">Ehhez a folyamathoz nincs mentett szabály.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_TheCurrentAffinitySelectionCannot">A jelenlegi affinitáskijelölés nem menthető biztonságosan ezen a CPU-topológián.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_UpdatedSavedRuleFor">A mentett szabály frissítve ehhez: {0}.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NeedsExecutable">A Windows csak egyetlen programfájlra vonatkozó szabályhoz tud prioritást alkalmazni.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Protected">A(z) {0} védett vagy Windows-programfájl: a ThreadPilot nem módosítja, hogyan indítja a Windows.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NothingToApply">A Windows csak CPU-prioritást vagy legfeljebb Normál I/O-prioritást tud alkalmazni: előbb állítson be egyet.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Conflict">Egy másik szabály már eltérő prioritást kér a Windowstól ehhez: {0}. A Windows név alapján egyeztet, ezért csak az egyik érvényesülhet.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_SyncFailed">Nem sikerült frissíteni a mentett szabályokhoz a Windows által alkalmazott prioritásokat.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Failed">A(z) {0} Windows-prioritása nem frissült: {1}</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Foreign">A(z) {0} Windows-prioritása nem változott: egy másik program már beállította.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Removed">A Windows már nem alkalmaz prioritást erre: {0}.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Applied">A Windows mostantól minden {0} nevű programra alkalmazza a mentett prioritást, akkor is, ha a ThreadPilot be van zárva.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">A mentett szabály törölve ehhez: {0}.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">Szabály mentve ehhez: {0}.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">Rendszergazdai jogosultság szükséges.</sys:String>

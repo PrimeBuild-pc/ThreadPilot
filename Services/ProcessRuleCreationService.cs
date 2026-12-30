@@ -296,8 +296,14 @@ namespace ThreadPilot.Services
                         ApplyMemoryPriorityOnStart = rule.MemoryPriority.HasValue,
                         ApplyIoPriorityOnStart = rule.IoPriority.HasValue,
                         ApplyEfficiencyModeOnStart = rule.EfficiencyMode.HasValue,
+                        ApplyPriorityViaWindows = rule.ApplyPriorityViaWindows,
                         UpdatedAt = DateTime.UtcNow,
                     };
+
+                    if (updated.ApplyPriorityViaWindows && WindowsPriorityRulePolicy.Refusal(updated, rules) is { } refusal)
+                    {
+                        return ProcessRuleCreationResult.Failed("WindowsPriorityRefused", refusal);
+                    }
 
                     if (coreSelection != null)
                     {

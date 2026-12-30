@@ -861,6 +861,9 @@
     <sys:String x:Key="Rules_ChangedExternally">Aturan diubah dari baris perintah: menyimpan akan menimpanya.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Daftar Game Boost diubah dari baris perintah: menyimpan akan menimpanya.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">menjaga PC tetap terjaga</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">Biarkan Windows menerapkan prioritas saat ThreadPilot ditutup</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Berlaku untuk setiap program dengan nama file ini, dari folder mana pun. Hanya prioritas CPU dan prioritas I/O hingga Normal; selebihnya tetap memerlukan ThreadPilot. Antivirus atau anti-cheat dapat bereaksi terhadap pengaturan Windows ini.</sys:String>
+    <sys:String x:Key="Rules_AppliesViaWindows">prioritas juga diatur oleh Windows</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">tidak ada</sys:String>
     <sys:String x:Key="Rules_Unnamed">(tanpa nama)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Pintasan global</sys:String>
@@ -1605,6 +1608,15 @@
     <sys:String x:Key="Msg_ProcessRuleCreation_ThereIsNoSavedRule">Tidak ada aturan tersimpan untuk proses ini.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_TheCurrentAffinitySelectionCannot">Pilihan afinitas saat ini tidak dapat disimpan dengan aman pada topologi CPU ini.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_UpdatedSavedRuleFor">Aturan tersimpan untuk {0} diperbarui.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NeedsExecutable">Windows hanya dapat menerapkan prioritas untuk aturan satu file yang dapat dijalankan.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Protected">{0} adalah file terlindungi atau milik Windows: ThreadPilot tidak mengubah cara Windows memulainya.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NothingToApply">Windows hanya dapat menerapkan prioritas CPU, atau prioritas I/O hingga Normal: atur salah satu dahulu.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Conflict">Aturan lain sudah meminta prioritas berbeda dari Windows untuk {0}. Windows mencocokkan berdasarkan nama, jadi hanya satu yang dapat berlaku.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_SyncFailed">Tidak dapat memperbarui prioritas yang diterapkan Windows untuk aturan tersimpan.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Failed">Prioritas Windows untuk {0} tidak diperbarui: {1}</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Foreign">Prioritas Windows untuk {0} tidak diubah: program lain sudah mengaturnya.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Removed">Windows tidak lagi menerapkan prioritas pada {0}.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Applied">Windows kini menerapkan prioritas tersimpan pada setiap program bernama {0}, meski ThreadPilot ditutup.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">Aturan tersimpan untuk {0} dihapus.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">Aturan untuk {0} disimpan.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">Diperlukan hak administrator.</sys:String>

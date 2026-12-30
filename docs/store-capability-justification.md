@@ -29,6 +29,7 @@ Since the 2026-12-01 review the manifest excludes only `$(KnownFolder:RoamingApp
 | Area | Target | Written by / when |
 |---|---|---|
 | HKLM | `SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\<exe file name>\PerfOptions` value `CpuPriorityClass` (set or delete); also deletes a legacy `PriorityClass` value under `...\Image File Execution Options\<exe file name>` | `ProcessService.SetRegistryPriorityAsync`, only from the per-process "registry priority" toggle (`ProcessViewModel.Behaviors.partial.cs`). Real-time class is blocked. The key name is the file name only, so it applies to any program with that name |
+| HKLM | The same `PerfOptions` key, values `CpuPriorityClass` and `IoPriority` (set, restore, delete the keys it created once empty) | `WindowsPriorityRuleService`, only for saved rules where the user turned on "Let Windows apply the priority"; runs at start-up and when rules change. Protected and Windows executables are refused |
 | HKLM | `SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management\PrefetchParameters` value `EnablePrefetcher` | Tweaks page toggle (`SystemTweaksService`) |
 | HKLM | `SYSTEM\CurrentControlSet\Control\Power\PowerThrottling` value `PowerThrottlingOff` | Tweaks page toggle |
 | HKLM | `SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games` value `Scheduling Category` | Tweaks page toggle |
@@ -97,7 +98,7 @@ Evaluated on paper only (`ExcludedKeys`/`ExcludedDirectories`, which per Microso
 - Conclusion: a list of exact keys is not possible for IFEO (user-chosen executable names) and for per-adapter/per-device keys. A narrower filesystem scope plus excluded registry subtrees is a possible follow-up, not a current claim.
 
 ### 2.7 `unvirtualizedResources` only for documented, user-chosen operations
-For writes: yes by the code paths found. The setters for HKLM tweaks have a single production caller, `SystemTweaksViewModel` (a toggle the user clicks); the IFEO setter has a single caller, the per-process toggle; power-plan import/delete are triggered from the Power Plans page. Nothing writes those keys at start-up or in the background.
+For writes: yes by the code paths found. The setters for HKLM tweaks have a single production caller, `SystemTweaksViewModel` (a toggle the user clicks); the IFEO setters are the per-process toggle and the per-rule "Let Windows apply the priority" option (off by default, also re-checked at start-up); power-plan import/delete are triggered from the Power Plans page. Apart from that opted-in rule option, nothing writes those keys at start-up or in the background.
 
 Automatic behaviour that does exist, and is not a user click:
 - Re-registering the non-elevated `ThreadPilot_Store_Startup` task at an elevated start if it is missing or in an older format, **only while the user has "start with Windows" on**. The setting is off for new installs (`ApplicationSettingsModel.autostartWithWindows = false`); a profile saved by an earlier version keeps its value. A leftover `ThreadPilot_Store_Launch` is deleted in every case.

@@ -82,6 +82,17 @@ ThreadPilot.exe --smoke-test
 
 Exit code 0 means startup wiring and DI resolution succeeded.
 
+## Priorities Applied by Windows
+
+A rule with **Let Windows apply the priority when ThreadPilot is closed** writes `CpuPriorityClass` and `IoPriority` under `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\<file name>\PerfOptions`. Windows reads them when the program starts.
+
+- It matches by file name, so every program with that name gets the priority, from any folder.
+- Only CPU priority (never Realtime) and I/O priority up to Normal. Affinity, CPU Sets, memory priority and efficiency mode still need ThreadPilot.
+- While ThreadPilot runs, its rules are applied after Windows started the program, so the ThreadPilot rule wins.
+- A value another program had already set is left as it is, and Activity says so.
+- Some antivirus and anti-cheat software treats this registry location as suspicious. A game may also change its own priority afterwards.
+- Turning the option or the rule off, removing the rule and uninstalling ThreadPilot (with Windows recovery) remove the values. If ThreadPilot was deleted without its uninstaller, or uninstalled keeping Windows changes, delete those two values by hand with Registry Editor. ThreadPilot lists the file names it wrote under `HKLM\SOFTWARE\ThreadPilot\WindowsPriorityRules`.
+
 ## Uninstall Details
 
 - **Unattended Setup removal:** run the registered uninstaller with `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`. It restores tracked Windows changes and removes app data by default. Add `/PURGEDATA=0` to keep app data or `/RESTOREWINDOWS=0` to keep Windows changes. Warnings are written to `%WINDIR%\Temp\ThreadPilot-uninstall-*\cleanup.log`.

@@ -861,6 +861,9 @@
     <sys:String x:Key="Rules_ChangedExternally">Правило змінено з командного рядка: збереження перезапише його.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Списки Game Boost змінено з командного рядка: збереження перезапише їх.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">Не дає комп'ютеру засинати</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">Дозволити Windows застосовувати пріоритет, коли ThreadPilot закрито</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Діє на всі програми з цією назвою файлу з будь-якої папки. Лише пріоритет ЦП і пріоритет введення-виведення не вище звичайного; для решти все ще потрібен ThreadPilot. Антивірус або античит може відреагувати на цей параметр Windows.</sys:String>
+    <sys:String x:Key="Rules_AppliesViaWindows">пріоритет задає також Windows</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">Немає</sys:String>
     <sys:String x:Key="Rules_Unnamed">(без назви)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Глобальні комбінації клавіш</sys:String>
@@ -1605,6 +1608,15 @@
     <sys:String x:Key="Msg_ProcessRuleCreation_ThereIsNoSavedRule">Для цього процесу немає збереженого правила.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_TheCurrentAffinitySelectionCannot">Поточний вибір спорідненості неможливо безпечно зберегти в цій топології ЦП.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_UpdatedSavedRuleFor">Збережене правило для {0} оновлено.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NeedsExecutable">Windows може застосовувати пріоритет лише для правила одного виконуваного файлу.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Protected">{0} — захищений або системний файл Windows: ThreadPilot не змінює спосіб його запуску.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NothingToApply">Windows може застосовувати лише пріоритет ЦП або пріоритет введення-виведення не вище звичайного: спочатку задайте один із них.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Conflict">Інше правило вже вимагає від Windows інший пріоритет для {0}. Windows порівнює лише назву, тож може діяти тільки один.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_SyncFailed">Не вдалося оновити пріоритети, які Windows застосовує для збережених правил.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Failed">Пріоритет Windows для {0} не оновлено: {1}</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Foreign">Пріоритет Windows для {0} не змінено: його вже задала інша програма.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Removed">Windows більше не застосовує пріоритет до {0}.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Applied">Тепер Windows застосовує збережений пріоритет до всіх програм з назвою {0}, навіть коли ThreadPilot закрито.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">Збережене правило для {0} видалено.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">Правило для {0} збережено.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">Потрібні права адміністратора.</sys:String>

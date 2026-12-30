@@ -68,7 +68,7 @@ For a protected game ThreadPilot can still:
 - move the listed **background** (Steam, browsers, launchers) to other cores and EcoQoS – measured working on Call of
   Duty;
 - set a **launch-time priority** with IFEO `PerfOptions\CpuPriorityClass` (already in the app as "registry
-  priority"): Windows itself applies it when the process is created, so no handle to the game is needed. It is
+  priority", or the per-rule option that lets Windows apply it): Windows itself applies it when the process is created, so no handle to the game is needed. It is
   documented as not bypassing protection, and the game may still change its own priority later;
 - point the user at the game's own settings when they exist (e.g. Call of Duty's `RendererWorkerCount`).
 

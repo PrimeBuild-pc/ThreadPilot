@@ -263,6 +263,26 @@
                                           AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleIoPriority}"
                                           Margin="0,0,0,10"/>
 
+                                <StackPanel Margin="0,0,0,10">
+                                    <StackPanel.Style>
+                                        <Style TargetType="StackPanel">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedSavedProcessRule.Source.AppliesToAllGames}" Value="True">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </StackPanel.Style>
+                                    <CheckBox IsChecked="{Binding SavedRuleWindowsPriority, Mode=TwoWay}"
+                                              AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleWindowsPriority}"
+                                              AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint}">
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleWindowsPriority}" TextWrapping="Wrap"/>
+                                    </CheckBox>
+                                    <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint}"
+                                               TextWrapping="Wrap" FontSize="12" Margin="0,4,0,0"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                </StackPanel>
+
                                 <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode}" Margin="0,0,0,3"
                                            ToolTip="{DynamicResource ProcessView_EfficiencyModeTooltip}"/>
                                 <ComboBox ItemsSource="{Binding SavedRuleEfficiencyModeOptions}"

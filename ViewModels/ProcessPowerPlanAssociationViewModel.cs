@@ -382,6 +382,10 @@ namespace ThreadPilot.ViewModels
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(HasPendingRuleChanges))]
+        private bool savedRuleWindowsPriority;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasPendingRuleChanges))]
         private string savedRulePriority = NoneOption;
 
         [ObservableProperty]
@@ -471,6 +475,7 @@ namespace ThreadPilot.ViewModels
             var rule = value.Source;
             this.SavedRuleIsEnabled = rule.IsEnabled;
             this.SavedRulePreventSleep = rule.PreventSystemSleepWhileRunning;
+            this.SavedRuleWindowsPriority = rule.ApplyPriorityViaWindows;
             this.SavedRulePriority = rule.Priority?.ToString() ?? NoneOption;
             this.SavedRuleMemoryPriority = rule.MemoryPriority?.ToString() ?? NoneOption;
             this.SavedRuleIoPriority = rule.IoPriority?.ToString() ?? NoneOption;
@@ -492,6 +497,7 @@ namespace ThreadPilot.ViewModels
         public bool HasPendingRuleChanges => this.SelectedSavedProcessRule is { } selected &&
             (this.SavedRuleCoreMask != null || this.SavedRuleIsEnabled != selected.Source.IsEnabled ||
              this.SavedRulePreventSleep != selected.Source.PreventSystemSleepWhileRunning ||
+             this.SavedRuleWindowsPriority != selected.Source.ApplyPriorityViaWindows ||
              this.SavedRulePriority != (selected.Source.Priority?.ToString() ?? NoneOption) ||
              this.SavedRuleMemoryPriority != (selected.Source.MemoryPriority?.ToString() ?? NoneOption) ||
              this.SavedRuleIoPriority != (selected.Source.IoPriority?.ToString() ?? NoneOption) ||
@@ -527,6 +533,7 @@ namespace ThreadPilot.ViewModels
                 VerifyAffinityAfterStart = this.SavedRuleVerifyAffinityAfterStart,
                 AffinityVerificationDelaySeconds = delay,
                 PreventSystemSleepWhileRunning = this.SavedRulePreventSleep,
+                ApplyPriorityViaWindows = this.SavedRuleWindowsPriority,
                 Priority = ParseOption<System.Diagnostics.ProcessPriorityClass>(this.SavedRulePriority),
                 MemoryPriority = ParseOption<ProcessMemoryPriority>(this.SavedRuleMemoryPriority),
                 IoPriority = ParseOption<ProcessIoPriority>(this.SavedRuleIoPriority),
@@ -622,6 +629,11 @@ namespace ThreadPilot.ViewModels
                 if (rule.PreventSystemSleepWhileRunning)
                 {
                     applies.Add(text("Rules_AppliesKeepAwake", "keeps the PC awake"));
+                }
+
+                if (rule.ApplyPriorityViaWindows)
+                {
+                    applies.Add(text("Rules_AppliesViaWindows", "priority also set by Windows"));
                 }
 
                 return new SavedProcessRule(

@@ -163,6 +163,10 @@ namespace ThreadPilot.Services
             return isValidOperation;
         }
 
+        /// <summary>The name is on the protected list; needs no running process.</summary>
+        internal static bool IsProtectedName(string processName) =>
+            ProtectedProcesses.Contains(processName, StringComparer.OrdinalIgnoreCase);
+
         public bool IsProtected(Process process)
         {
             ArgumentNullException.ThrowIfNull(process);

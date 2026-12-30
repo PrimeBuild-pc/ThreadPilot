@@ -861,6 +861,9 @@
     <sys:String x:Key="Rules_ChangedExternally">Regułę zmieniono z wiersza polecenia: zapis ją nadpisze.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Listy Game Boost zmieniono z wiersza polecenia: zapis je nadpisze.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">nie pozwala uśpić komputera</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">Pozwól systemowi Windows stosować priorytet, gdy ThreadPilot jest zamknięty</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Dotyczy każdego programu o tej nazwie pliku, z dowolnego folderu. Tylko priorytet procesora i priorytet we/wy do Normalnego; reszta nadal wymaga ThreadPilot. Antywirus lub anti-cheat może zareagować na to ustawienie Windows.</sys:String>
+    <sys:String x:Key="Rules_AppliesViaWindows">priorytet ustawiany także przez Windows</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">nic</sys:String>
     <sys:String x:Key="Rules_Unnamed">(bez nazwy)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Skróty globalne</sys:String>
@@ -1605,6 +1608,15 @@
     <sys:String x:Key="Msg_ProcessRuleCreation_ThereIsNoSavedRule">Dla tego procesu nie ma zapisanej reguły.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_TheCurrentAffinitySelectionCannot">Bieżącego wyboru koligacji nie można bezpiecznie zapisać w tej topologii procesora.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_UpdatedSavedRuleFor">Zaktualizowano zapisaną regułę dla {0}.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NeedsExecutable">Windows może zastosować priorytet tylko dla reguły jednego pliku wykonywalnego.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Protected">{0} to plik chroniony lub należący do systemu Windows: ThreadPilot nie zmienia sposobu jego uruchamiania.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NothingToApply">Windows może zastosować tylko priorytet procesora lub priorytet we/wy do Normalnego: najpierw ustaw jeden z nich.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Conflict">Inna reguła już żąda od Windows innego priorytetu dla {0}. Windows porównuje nazwy, więc może obowiązywać tylko jeden.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_SyncFailed">Nie można zaktualizować priorytetów stosowanych przez Windows dla zapisanych reguł.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Failed">Priorytet Windows dla {0} nie został zaktualizowany: {1}</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Foreign">Priorytet Windows dla {0} nie został zmieniony: ustawił go już inny program.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Removed">Windows nie stosuje już priorytetu do {0}.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Applied">Windows stosuje teraz zapisany priorytet do każdego programu o nazwie {0}, także gdy ThreadPilot jest zamknięty.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">Usunięto zapisaną regułę dla {0}.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">Zapisano regułę dla {0}.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">Wymagane są uprawnienia administratora.</sys:String>
