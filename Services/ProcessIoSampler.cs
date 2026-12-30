@@ -19,7 +19,7 @@ namespace ThreadPilot.Services
     /// Per-process disk and network rates. Disk bytes come from one kernel snapshot per refresh (unlike
     /// GetProcessIoCounters, they leave out network and device I/O); network bytes from <see cref="NetworkUsageTrace"/>.
     /// </summary>
-    public sealed class ProcessIoSampler(ILogger<ProcessIoSampler> logger, IEnhancedLoggingService? appLog = null) : IProcessIoSampler
+    public sealed class ProcessIoSampler(ILogger<ProcessIoSampler> logger) : IProcessIoSampler
     {
         internal const int HistoryLength = 12;
 
@@ -158,7 +158,7 @@ namespace ThreadPilot.Services
             {
                 // Not retried: without rights or a free trace session it would fail on every refresh.
                 this.networkFailed = true;
-                this.Warn($"Network usage per process is not available: {ex.Message}", ex);
+                logger.LogWarning(ex, "Network usage per process is not available");
             }
         }
 
@@ -171,23 +171,11 @@ namespace ThreadPilot.Services
                 return;
             }
 
-            this.Warn("The network trace session was stopped outside ThreadPilot; starting it again");
+            logger.LogWarning("The network trace session was stopped outside ThreadPilot; starting it again");
             this.network.Dispose();
             this.network = null;
             this.lastRestart = Stopwatch.GetTimestamp();
             this.StartNetwork();
-        }
-
-        // ILogger has no provider in the app: only the second call reaches ThreadPilot.log.
-        private void Warn(string message, Exception? exception = null)
-        {
-            logger.LogWarning(exception, "{Message}", message);
-            if (appLog != null)
-            {
-                TaskSafety.FireAndForget(
-                    appLog.LogSystemEventAsync("NetworkTrace", message, LogLevel.Warning),
-                    ex => logger.LogDebug(ex, "Could not write the network trace warning"));
-            }
         }
 
         // With no interval yet (seconds is 0) it only takes the starting point.

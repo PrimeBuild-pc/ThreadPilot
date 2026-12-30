@@ -43,6 +43,8 @@ namespace ThreadPilot
             services.ConfigureApplicationServices();
 
             this.ServiceProvider = services.BuildServiceProvider();
+            this.ServiceProvider.GetRequiredService<FileLoggerProvider>()
+                .Attach(this.ServiceProvider.GetRequiredService<IEnhancedLoggingService>());
 
             // Validate service configuration
             // (not in the non-elevated copy: it only hands over to an elevated one and should do so quickly)

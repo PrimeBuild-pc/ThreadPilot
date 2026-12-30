@@ -33,7 +33,10 @@ namespace ThreadPilot.Services
         private static IServiceCollection ConfigureServiceInfrastructure(this IServiceCollection services)
         {
             // Logging infrastructure
-            services.AddLogging(builder => builder.SetMinimumLevel(LogLevel.Information));
+            // Warnings and errors also reach ThreadPilot.log once the provider is attached (see App).
+            var fileLogger = new FileLoggerProvider();
+            services.AddSingleton(fileLogger);
+            services.AddLogging(builder => builder.SetMinimumLevel(LogLevel.Information).AddProvider(fileLogger));
 
             // Enhanced logging service
             services.AddSingleton<IEnhancedLoggingService, EnhancedLoggingService>();

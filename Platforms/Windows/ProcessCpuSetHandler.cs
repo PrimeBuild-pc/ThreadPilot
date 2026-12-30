@@ -399,7 +399,7 @@ namespace ThreadPilot.Platforms.Windows
                 errorMessage += $" {ProcessOperationUserMessages.AdminClarification}";
             }
 
-            this.logger?.LogWarning(errorMessage);
+            this.logger?.LogWarning("{Message}", errorMessage);
             return this.CreateNativeFailureResult(operationName, error, errorMessage, handleOpened: true);
         }
 
