@@ -157,7 +157,9 @@ internal static class WindowsTweakHistory
             WriteSysMainAsync(entry.Original).GetAwaiter().GetResult();
             return true;
         });
-        RestoreSection(DevicePowerSavingService.HistorySection, (_, id) => DevicePowerSavingService.RestoreDevice(id));
+        // Null keeps the record: a device that is not connected can still be restored later.
+        RestoreSection(DevicePowerSavingService.HistorySection,
+            (_, id) => DevicePowerSavingService.RestoreDevice(id) ? true : null);
         RestoreSection("ImportedPlans", (history, id) =>
         {
             if (!Guid.TryParseExact(id, "D", out var scheme))
@@ -205,7 +207,7 @@ internal static class WindowsTweakHistory
             return true;
         });
 
-        void RestoreSection(string section, Func<RegistryKey, string, bool> restore)
+        void RestoreSection(string section, Func<RegistryKey, string, bool?> restore)
         {
             var path = $@"SOFTWARE\ThreadPilot\{section}\{RegistryTweakHistory.CurrentUserSid}";
             using (var history = Registry.LocalMachine.OpenSubKey(path, writable: true))
@@ -215,22 +217,7 @@ internal static class WindowsTweakHistory
                     return;
                 }
 
-                foreach (var id in history.GetValueNames())
-                {
-                    try
-                    {
-                        if (!restore(history, id))
-                        {
-                            residuals.Add($"{id}: a later change was preserved.");
-                        }
-
-                        history.DeleteValue(id);
-                    }
-                    catch (Exception ex)
-                    {
-                        failures.Add($"{id}: restore failed ({ex.Message}). Recovery entry retained.");
-                    }
-                }
+                RestoreEntries(history, restore, residuals, failures);
 
                 if (history.ValueCount != 0)
                 {
@@ -244,6 +231,38 @@ internal static class WindowsTweakHistory
             if (parent is { SubKeyCount: 0, ValueCount: 0 })
             {
                 Registry.LocalMachine.DeleteSubKey(sectionPath, throwOnMissingSubKey: false);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Restores each recorded value. True: restored, entry deleted. False: a later change was preserved, entry deleted.
+    /// Null: the device is not connected, entry kept.
+    /// </summary>
+    internal static void RestoreEntries(
+        RegistryKey history, Func<RegistryKey, string, bool?> restore, List<string> residuals, List<string> failures)
+    {
+        foreach (var id in history.GetValueNames())
+        {
+            try
+            {
+                var restored = restore(history, id);
+                if (restored == null)
+                {
+                    residuals.Add($"{id}: the device is not connected, so it was not restored. Recovery entry retained.");
+                    continue;
+                }
+
+                if (restored == false)
+                {
+                    residuals.Add($"{id}: a later change was preserved.");
+                }
+
+                history.DeleteValue(id);
+            }
+            catch (Exception ex)
+            {
+                failures.Add($"{id}: restore failed ({ex.Message}). Recovery entry retained.");
             }
         }
     }
