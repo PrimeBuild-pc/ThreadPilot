@@ -22,6 +22,7 @@ namespace ThreadPilot.Services
         {
             SystemTweak.GameMode => true,
             SystemTweak.PointerPrecision => false,
+            SystemTweak.AccessibilityShortcuts => false,
             SystemTweak.WindowedOptimizations => true,
             SystemTweak.Prefetch => true,
             _ => null,
@@ -39,6 +40,7 @@ namespace ThreadPilot.Services
                 SystemTweak.CStates => service.SetCStatesAsync(enabled),
                 SystemTweak.UsbSelectiveSuspend => service.SetUsbSelectiveSuspendAsync(enabled),
                 SystemTweak.PointerPrecision => service.SetPointerPrecisionAsync(enabled),
+                SystemTweak.AccessibilityShortcuts => service.SetAccessibilityShortcutsAsync(enabled),
                 SystemTweak.EthernetPowerSaving => service.SetEthernetPowerSavingAsync(enabled),
                 SystemTweak.InterruptModeration => service.SetInterruptModerationAsync(enabled),
                 SystemTweak.GpuMsiMode => service.SetGpuMsiModeAsync(enabled),

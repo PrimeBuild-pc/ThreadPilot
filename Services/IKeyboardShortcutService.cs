@@ -96,17 +96,15 @@ namespace ThreadPilot.Services
 
     public static class ShortcutActions
     {
-        public const string QuickApply = "QuickApply";
         public const string ToggleMonitoring = "ToggleMonitoring";
         public const string ShowMainWindow = "ShowMainWindow";
-        public const string HideToTray = "HideToTray";
-        public const string PowerPlanBalanced = "PowerPlanBalanced";
         public const string PowerPlanHighPerformance = "PowerPlanHighPerformance";
-        public const string PowerPlanPowerSaver = "PowerPlanPowerSaver";
         public const string OpenSettings = "OpenSettings";
         public const string OpenTrayMenu = "OpenTrayMenu";
         public const string OpenTweaks = "OpenTweaks";
         public const string ExitApplication = "ExitApplication";
+        public const string ApplyGameMask = "ApplyGameMask";
+        public const string ClearGameMask = "ClearGameMask";
     }
 }
 

@@ -161,6 +161,12 @@
                                             <Style TargetType="CheckBox">
                                                 <Setter Property="Content" Value="{Binding Description}"/>
                                                 <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding ActionName}" Value="ApplyGameMask">
+                                                        <Setter Property="Content" Value="{DynamicResource SettingsView_ShortcutApplyGameMask}"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding ActionName}" Value="ClearGameMask">
+                                                        <Setter Property="Content" Value="{DynamicResource SettingsView_ShortcutClearGameMask}"/>
+                                                    </DataTrigger>
                                                     <DataTrigger Binding="{Binding ActionName}" Value="ShowMainWindow">
                                                         <Setter Property="Content" Value="{DynamicResource SettingsView_ShortcutShowWindow}"/>
                                                     </DataTrigger>
@@ -194,6 +200,17 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+
+                <Border Style="{StaticResource SettingRowStyle}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource SettingsView_ShortcutCpuMask}" FontWeight="SemiBold"/>
+                        <TextBlock Text="{DynamicResource SettingsView_ShortcutCpuMaskHint}" TextWrapping="Wrap" Opacity="0.7" Margin="0,2,0,6"/>
+                        <ComboBox ItemsSource="{Binding ShortcutMasks}" DisplayMemberPath="Name" SelectedValuePath="Id"
+                                  SelectedValue="{Binding Settings.ShortcutCpuMaskId}" MinWidth="220" HorizontalAlignment="Left"
+                                  AutomationProperties.AutomationId="ShortcutCpuMask"
+                                  AutomationProperties.Name="{DynamicResource SettingsView_ShortcutCpuMask}"/>
+                    </StackPanel>
+                </Border>
 
                 <!-- Rules & automation -->
                 <TextBlock Text="{DynamicResource SettingsView_RulesAutomation}" Style="{StaticResource SectionHeaderStyle}"/>

@@ -148,6 +148,10 @@ namespace ThreadPilot.Models
         [ObservableProperty]
         private CpuAssignmentMode defaultCpuAssignmentMode = CpuAssignmentMode.AffinityMask;
 
+        /// <summary>The CPU mask the "apply to the foreground game" shortcut uses; empty until chosen.</summary>
+        [ObservableProperty]
+        private string shortcutCpuMaskId = string.Empty;
+
         // Set on a profile that has been through CpuAssignmentModeMigrationPolicy, so the one-time
         // move off Automatic never runs twice and never overrides a later deliberate choice.
         [ObservableProperty]
@@ -295,6 +299,7 @@ namespace ThreadPilot.Models
             this.LogRetentionDays = other.LogRetentionDays;
 
             // Keyboard Shortcuts
+            this.ShortcutCpuMaskId = other.ShortcutCpuMaskId ?? string.Empty;
             this.KeyboardShortcuts = other.KeyboardShortcuts?
                 .Where(shortcut => shortcut != null)
                 .Select(shortcut => shortcut.Clone())
