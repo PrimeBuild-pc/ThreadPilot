@@ -29,7 +29,10 @@ namespace ThreadPilot.Services
         internal const string IoValueName = "IoPriority";
 
         /// <summary>PerfOptions numbers; null for what Windows does not take from there (Realtime).</summary>
-        internal static int? CpuValue(PersistentProcessRule rule) => rule.ApplyPriorityOnStart ? rule.Priority switch
+        internal static int? CpuValue(PersistentProcessRule rule) =>
+            rule.ApplyPriorityOnStart && rule.Priority is { } priority ? CpuValue(priority) : null;
+
+        internal static int? CpuValue(ProcessPriorityClass priority) => priority switch
         {
             ProcessPriorityClass.Idle => 1,
             ProcessPriorityClass.Normal => 2,
@@ -37,8 +40,7 @@ namespace ThreadPilot.Services
             ProcessPriorityClass.BelowNormal => 5,
             ProcessPriorityClass.AboveNormal => 6,
             _ => null,
-        }
-        : null;
+        };
 
         /// <summary>Windows ignores a High I/O priority from PerfOptions, so it is never written.</summary>
         internal static int? IoValue(PersistentProcessRule rule) =>
@@ -85,7 +87,7 @@ namespace ThreadPilot.Services
                 : null;
         }
 
-        private static bool IsProtectedOrSystem(string exe, string? path)
+        internal static bool IsProtectedOrSystem(string exe, string? path)
         {
             var name = exe[..^4];
             if (SecurityService.IsProtectedName(name) || name.StartsWith("system", StringComparison.OrdinalIgnoreCase)
@@ -293,6 +295,54 @@ namespace ThreadPilot.Services
             {
                 this.gate.Release();
             }
+        }
+
+        /// <summary>
+        /// The per-process registry priority toggle, under the same ownership rules as saved rules. Returns why nothing
+        /// was changed; null on success. It leaves no mark: a mark without a rule is removed by the next sync.
+        /// </summary>
+        internal static string? SetToggle(IWindowsPriorityRegistry registry, string path, bool enable, int value)
+        {
+            const string name = WindowsPriorityRulePolicy.CpuValueName;
+            var exe = Path.GetFileName(path);
+            if (enable && !exe.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+            {
+                return UiText.Text("Msg_WindowsPriority_NeedsExecutable", "Windows can apply a priority only to a rule for one executable.");
+            }
+
+            if (enable && WindowsPriorityRulePolicy.IsProtectedOrSystem(exe, path))
+            {
+                return UiText.Text("Msg_WindowsPriority_Protected", "{0} is a protected or Windows executable: ThreadPilot does not change how Windows starts it.", exe);
+            }
+
+            if (registry.LoadMarks().TryGetValue(exe, out var mark) && mark.Cpu)
+            {
+                return UiText.Text("Msg_WindowsPriority_RuleManaged", "A saved rule sets the Windows priority for {0}: change it in the rule.", exe);
+            }
+
+            var foreign = UiText.Text("Msg_WindowsPriority_Foreign", "Windows priority for {0} was not changed: another program already set it.", exe);
+            var current = registry.Read(exe, name);
+            if (enable)
+            {
+                if (current != null && !registry.IsOwned(exe, name))
+                {
+                    return foreign;
+                }
+
+                registry.Write(exe, name, value);
+                return null;
+            }
+
+            var residuals = new List<string>();
+            var failures = new List<string>();
+            registry.Restore(exe, name, residuals, failures);
+            if (failures.Count != 0)
+            {
+                return string.Join(" ", failures);
+            }
+
+            // Restore touches only tracked writes, so a value that did not move is not ThreadPilot's.
+            return current != null && registry.Read(exe, name) == current ? foreign : null;
         }
 
         /// <summary>Removes everything ThreadPilot wrote for this account: uninstall.</summary>

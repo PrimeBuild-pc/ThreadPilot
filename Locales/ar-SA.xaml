@@ -1615,6 +1615,7 @@
     <sys:String x:Key="Msg_WindowsPriority_SyncFailed">تعذر تحديث الأولويات التي يطبقها Windows للقواعد المحفوظة.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Failed">لم تُحدَّث أولوية Windows لـ {0}: {1}</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Foreign">لم تتغير أولوية Windows لـ {0}: سبق أن ضبطها برنامج آخر.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_RuleManaged">تحدد قاعدة محفوظة أولوية Windows لـ {0}: غيّرها في القاعدة.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">لم يعد Windows يطبق أولوية على {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">يطبق Windows الآن الأولوية المحفوظة على كل برنامج باسم {0}، حتى عندما يكون ThreadPilot مغلقًا.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">تم حذف القاعدة المحفوظة لـ {0}.</sys:String>

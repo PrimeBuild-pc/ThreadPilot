@@ -1615,6 +1615,7 @@
     <sys:String x:Key="Msg_WindowsPriority_SyncFailed">Nem sikerült frissíteni a mentett szabályokhoz a Windows által alkalmazott prioritásokat.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Failed">A(z) {0} Windows-prioritása nem frissült: {1}</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Foreign">A(z) {0} Windows-prioritása nem változott: egy másik program már beállította.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_RuleManaged">Egy mentett szabály állítja be a(z) {0} Windows-prioritását: a szabályban módosítsa.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">A Windows már nem alkalmaz prioritást erre: {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">A Windows mostantól minden {0} nevű programra alkalmazza a mentett prioritást, akkor is, ha a ThreadPilot be van zárva.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">A mentett szabály törölve ehhez: {0}.</sys:String>

@@ -1615,6 +1615,7 @@
     <sys:String x:Key="Msg_WindowsPriority_SyncFailed">Kayıtlı kurallar için Windows'un uyguladığı öncelikler güncellenemedi.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Failed">{0} için Windows önceliği güncellenmedi: {1}</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Foreign">{0} için Windows önceliği değiştirilmedi: başka bir program zaten ayarlamış.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_RuleManaged">{0} için Windows önceliğini kayıtlı bir kural belirliyor: kuraldan değiştirin.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows artık {0} için öncelik uygulamıyor.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">Windows artık kayıtlı önceliği, ThreadPilot kapalı olsa bile {0} adlı her programa uyguluyor.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">{0} için kayıtlı kural silindi.</sys:String>

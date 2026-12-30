@@ -1625,6 +1625,7 @@
     <sys:String x:Key="Msg_WindowsPriority_SyncFailed">Could not update the priorities Windows applies for saved rules.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Failed">Windows priority for {0} was not updated: {1}</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Foreign">Windows priority for {0} was not changed: another program already set it.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_RuleManaged">A saved rule sets the Windows priority for {0}: change it in the rule.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows no longer applies a priority to {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">Windows now applies the saved priority to every program named {0}, even when ThreadPilot is closed.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">Deleted saved rule for {0}.</sys:String>

@@ -1615,6 +1615,7 @@
     <sys:String x:Key="Msg_WindowsPriority_SyncFailed">Không thể cập nhật mức ưu tiên mà Windows áp dụng cho các quy tắc đã lưu.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Failed">Chưa cập nhật mức ưu tiên Windows cho {0}: {1}</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Foreign">Không đổi mức ưu tiên Windows cho {0}: một chương trình khác đã đặt nó.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_RuleManaged">Một quy tắc đã lưu đang đặt mức ưu tiên Windows cho {0}: hãy thay đổi trong quy tắc.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows không còn áp dụng mức ưu tiên cho {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">Giờ đây Windows áp dụng mức ưu tiên đã lưu cho mọi chương trình tên {0}, kể cả khi ThreadPilot đã đóng.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">Đã xóa quy tắc đã lưu cho {0}.</sys:String>

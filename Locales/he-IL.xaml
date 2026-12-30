@@ -1615,6 +1615,7 @@
     <sys:String x:Key="Msg_WindowsPriority_SyncFailed">לא ניתן לעדכן את העדיפויות ש-Windows מחיל עבור כללים שמורים.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Failed">עדיפות Windows עבור {0} לא עודכנה: {1}</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Foreign">עדיפות Windows עבור {0} לא שונתה: תוכנית אחרת כבר קבעה אותה.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_RuleManaged">כלל שמור קובע את העדיפות של Windows עבור {0}: יש לשנות אותה בכלל.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows כבר אינו מחיל עדיפות על {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">Windows מחיל כעת את העדיפות השמורה על כל תוכנית בשם {0}, גם כש-ThreadPilot סגור.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">הכלל השמור עבור {0} נמחק.</sys:String>

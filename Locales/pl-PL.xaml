@@ -1615,6 +1615,7 @@
     <sys:String x:Key="Msg_WindowsPriority_SyncFailed">Nie można zaktualizować priorytetów stosowanych przez Windows dla zapisanych reguł.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Failed">Priorytet Windows dla {0} nie został zaktualizowany: {1}</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Foreign">Priorytet Windows dla {0} nie został zmieniony: ustawił go już inny program.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_RuleManaged">Zapisana reguła ustawia priorytet systemu Windows dla {0}: zmień go w regule.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows nie stosuje już priorytetu do {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">Windows stosuje teraz zapisany priorytet do każdego programu o nazwie {0}, także gdy ThreadPilot jest zamknięty.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">Usunięto zapisaną regułę dla {0}.</sys:String>

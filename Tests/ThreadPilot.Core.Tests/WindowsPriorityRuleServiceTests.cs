@@ -106,6 +106,64 @@ namespace ThreadPilot.Core.Tests
             Assert.Empty(failures);
         }
 
+        [Fact]
+        public async Task Toggle_SetsAndRemovesItsOwnValue()
+        {
+            var registry = new FakeRegistry();
+            var service = new ProcessService { PriorityRegistry = registry };
+
+            Assert.True(await service.SetRegistryPriorityAsync(Game(), enable: true, ProcessPriorityClass.High));
+            Assert.Equal("3", registry.Values[(Exe, Cpu)]);
+
+            Assert.True(await service.SetRegistryPriorityAsync(Game(), enable: false, ProcessPriorityClass.High));
+            Assert.Empty(registry.Values);
+            Assert.Empty(registry.Marks);
+        }
+
+        [Theory]
+        [InlineData(true, "1")]
+        [InlineData(true, "3")]
+        [InlineData(false, "1")]
+        public async Task Toggle_NeverOverwritesOrRemovesAForeignValue(bool enable, string foreign)
+        {
+            var registry = new FakeRegistry();
+            registry.Values[(Exe, Cpu)] = foreign;
+            var service = new ProcessService { PriorityRegistry = registry };
+
+            await Assert.ThrowsAsync<InvalidOperationException>(
+                () => service.SetRegistryPriorityAsync(Game(), enable, ProcessPriorityClass.High));
+
+            Assert.Equal(foreign, registry.Values[(Exe, Cpu)]);
+        }
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void Toggle_LeavesAValueASavedRuleManages(bool enable)
+        {
+            var registry = new FakeRegistry();
+            WindowsPriorityRuleService.Reconcile([Rule()], registry);
+
+            Assert.NotNull(WindowsPriorityRuleService.SetToggle(registry, Game().ExecutablePath, enable, 1));
+
+            Assert.Equal("3", registry.Values[(Exe, Cpu)]);
+        }
+
+        [Theory]
+        [InlineData(@"C:\Games\svchost.exe")]
+        [InlineData(@"C:\Games\notepad.exe")]
+        [InlineData(@"C:\Games\game.com")]
+        public void Toggle_RefusesProtectedSystemAndNonExecutables(string path)
+        {
+            var registry = new FakeRegistry();
+
+            Assert.NotNull(WindowsPriorityRuleService.SetToggle(registry, path, enable: true, 3));
+
+            Assert.Empty(registry.Values);
+        }
+
+        private static ProcessModel Game() => new() { ProcessId = 1234, Name = Exe, ExecutablePath = @"C:\Games\" + Exe };
+
         private static PersistentProcessRule Rule(ProcessPriorityClass? priority = ProcessPriorityClass.High, ProcessIoPriority? io = null) => new()
         {
             Id = "rule",
