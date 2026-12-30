@@ -5,6 +5,7 @@ namespace ThreadPilot.ViewModels
     using System.IO;
     using System.Linq;
     using System.Threading.Tasks;
+    using CommunityToolkit.Mvvm.Input;
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Helpers;
     using ThreadPilot.Models;
@@ -13,6 +14,9 @@ namespace ThreadPilot.ViewModels
     public partial class PerformanceViewModel
     {
         internal void OpenLatencyMon() => this.OpenExternalLink("https://www.resplendence.com/latencymon_using");
+
+        [RelayCommand]
+        private void OpenScsKiller() => this.OpenExternalLink("https://github.com/BlueHeisenberg/SCSKiller");
 
         internal async Task<string> GetCaptureContextAsync()
         {

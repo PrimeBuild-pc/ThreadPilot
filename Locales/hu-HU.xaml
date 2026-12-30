@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Játékbeállítások vizsgálata</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Két rögzítés összehasonlítása</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">Még mindig akad, amikor új effektek jelennek meg? Az ok a shaderfordítás lehet:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Szerkesztett jelentés mentése…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Rögzítse vagy töltse be ugyanazon jelenet két futását, majd hasonlítsa össze a képkockaidőket.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">CSV betöltése…</sys:String>

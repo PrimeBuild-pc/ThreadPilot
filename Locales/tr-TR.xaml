@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Oyun ayarlarını incele</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">İki yakalamayı karşılaştır</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">Yeni efektler belirdiğinde hâlâ takılma mı var? Nedeni shader derlemesi olabilir:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Düzenlenen raporu kaydet…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Aynı sahnenin iki çalıştırmasını kaydedin veya yükleyin, sonra kare sürelerini karşılaştırın.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">CSV yükle…</sys:String>

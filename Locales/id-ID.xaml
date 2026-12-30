@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Periksa pengaturan game</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Bandingkan dua tangkapan</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">Masih tersendat saat efek baru muncul? Penyebabnya bisa jadi kompilasi shader:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Simpan laporan yang diedit…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Rekam atau muat dua sesi dari adegan yang sama, lalu bandingkan waktu frame.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">Muat CSV…</sys:String>

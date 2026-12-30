@@ -881,6 +881,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Revisar ajustes del juego</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Comparar dos capturas</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">¿Sigue habiendo tirones al aparecer efectos nuevos? Puede ser la compilación de shaders:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Guardar informe editado…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Graba o carga dos pasadas de la misma escena y compara los tiempos de fotograma.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">Cargar CSV…</sys:String>

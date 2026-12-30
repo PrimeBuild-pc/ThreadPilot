@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">فحص إعدادات اللعبة</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">مقارنة لقطتين</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">ألا يزال التقطع يحدث عند ظهور تأثيرات جديدة؟ قد يكون السبب تجميع المظللات:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">حفظ التقرير المعدل…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">سجّل أو حمّل تشغيلين للمشهد نفسه، ثم قارن أزمنة الإطارات.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">تحميل CSV…</sys:String>

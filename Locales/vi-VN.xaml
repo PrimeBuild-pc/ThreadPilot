@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Xem cài đặt game</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">So sánh hai lần ghi</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">Vẫn bị giật khi có hiệu ứng mới? Nguyên nhân có thể là do biên dịch shader:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Lưu báo cáo đã sửa…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Ghi hoặc tải hai lần chạy cùng một cảnh, rồi so sánh thời gian khung hình.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">Tải CSV…</sys:String>

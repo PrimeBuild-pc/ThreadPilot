@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Inspecionar configurações do jogo</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Comparar duas capturas</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">Ainda há engasgos quando surgem efeitos novos? Pode ser a compilação de shaders:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Salvar relatório editado…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Grave ou carregue duas execuções da mesma cena e compare os tempos de quadro.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">Carregar CSV…</sys:String>
