@@ -1,9 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="300" height="60" viewBox="0 0 300 60" role="img" aria-label="Download ThreadPilot for Windows">
   <title>Download ThreadPilot for Windows</title>
-  <rect x="0.5" y="0.5" width="299" height="59" rx="10" fill="#0b0c0e" stroke="#4cc2ff"/>
-  <path d="M36 19v17m-7-7 7 7 7-7M27 43h18" fill="none" stroke="#4cc2ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="0.5" y="0.5" width="299" height="59" rx="8" fill="#133a5e" stroke="#3d74a8"/>
+  <g transform="translate(16 11) scale(0.05) translate(-150 -130)">
+    <path d="M170 525 468 298 640 410 850 180" fill="none" stroke="#fff" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M780 165 875 148 860 250ZM188 615Q350 440 512 432Q680 440 837 615L775 692Q512 670 250 692ZM260 728Q512 710 765 728Q740 875 512 878Q285 875 260 728Z" fill="#fff"/>
+    <circle cx="512" cy="575" r="52" fill="#133a5e"/>
+  </g>
   <g font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" text-anchor="middle">
-    <text x="166" y="27" font-size="16" font-weight="600" fill="#f2f6fb">Download for Windows</text>
-    <text x="166" y="45" font-size="11.5" fill="#93a4b5">Latest installer · free and open source</text>
+    <text x="174" y="27" font-size="16" font-weight="600" fill="#fff">Download for Windows</text>
+    <text x="174" y="45" font-size="11.5" fill="#c3d7ea">Latest installer · free and open source</text>
   </g>
 </svg>
