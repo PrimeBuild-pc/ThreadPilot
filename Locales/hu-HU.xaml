@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Játékbeállítások vizsgálata</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Két rögzítés összehasonlítása</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">Még mindig akad, amikor új effektek jelennek meg? Az ok a shaderfordítás lehet:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Szerkesztett jelentés mentése…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Rögzítse vagy töltse be ugyanazon jelenet két futását, majd hasonlítsa össze a képkockaidőket.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">CSV betöltése…</sys:String>
@@ -900,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">Játék kiválasztása…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Szakasz indítása</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">Képkockák észlelve. Indítsa el, amikor készen áll, vagy nyomja meg a Ctrl+Alt+F9 billentyűket a játékban.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 szükséges (Program Files).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 / 2.6.1 szükséges (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">A játék több példánya fut. Zárja be a fölöslegeseket, és próbálja újra.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Időtúllépés a képkockákra várakozás közben.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">A számítógép a felvétel közben alvó állapotba lépett, ezért a felvételt elvetettük. Rögzítsd újra.</sys:String>
@@ -1691,6 +1692,30 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">A javaslat szerint: {0} / {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">A játéktól elvett CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">{0} háttérbe helyezése</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">Nincs akadás: egyetlen képkocka sem lépte túl a(z) {0} ms-ot.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">{0} akadás: {1} ms feletti képkockák, összesen {2} képkockából.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">Az ütemezési nyomkövetés eseményeket veszített, ezért ezek az akadások nincsenek hozzárendelve.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">Az akadások nincsenek hozzárendelve: az ütemezési nyomkövetés nem futott.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{2} akadásból {1} egybeesik azzal, hogy a(z) {0} használta a processzort, miközben a játék várt rá (összesen {3} ms; a normál képkockák {4}%-ában is).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{2} akadásból {1} egybeesik a(z) {0} megszakításaival a játék processzorán (összesen {3} ms; a normál képkockák {4}%-ában is).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">{0} akadás: a játéknak megvolt a processzora. Az ok nem található.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">{0} akadás: maga a játék várakozott (GPU, lemez vagy zárolás). Az ok nem található.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">Az egybeesés nem bizonyítja az okot. Változtasson meg egy dolgot, rögzítsen újra, és hasonlítsa össze.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">Akadások</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">A(z) {0} bekerült a Game Boost háttéralkalmazásai közé</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">A(z) {0} bekerült a Game Boost háttéralkalmazásai közé. A Game Boost ki van kapcsolva: kapcsold be a beállításokban.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Anti-stutter séma létrehozása (ajánlott)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Az aktív séma másolata 100%-os processzorral, magparkolás nélkül. Nem aktiválódik: rendeld egy játékhoz.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">C-States nélküli séma létrehozása</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU mindig 100%-on (C-States kikapcsolva): melegebb és többet fogyaszt.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">A processzort 100%-on tartja, kikapcsolt magparkolással.&#10;&#10;Ez nem általános FPS-növelés: rendeld egyetlen játékhoz, és hasonlítsd össze. Az átlagos FPS kissé alacsonyabb lehet; az 1% low és a képkockaidő alapján ítéld meg.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Mint az Anti-stutter, de minden magot ébren is tart (C-States kikapcsolva).&#10;&#10;A nyugalmi hőmérséklet és fogyasztás magasabb, egyes CPU-k pedig alacsonyabb boostot érnek el. Akkumulátorról üzemelő laptopon kerüld. Játékonként teszteld; az ajánlott változat az Anti-stutter.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">Ryzen 5000 esetén a BIOS-javítások fontosabbak a sémánál: frissítsd az AGESA-t, állítsd be az XMP/EXPO-t 1:1 FCLK-kal és a Power Supply Idle Control = Typical Current Idle értéket.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">AMD-n a tisztább megoldás a BIOS Global C-State Control = Disabled beállítása: az AMD tétlenségi illesztője másképp kezeli ezt a beállítást.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Az Intel-tesztünk javulásának egy része ThrottleStop-beállításokból származott, amelyeket a ThreadPilot nem módosít.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">Létrehozod a sémát? Az aktív séma nem változik.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">{0} energiaséma létrehozása...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} létrehozva, nincs aktiválva. Rendeld játékhoz a Szabályok oldalon.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} már létezett: a beállításai újra ki lettek írva. Rendeld játékhoz a Szabályok oldalon.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Nem sikerült létrehozni a(z) {0} energiasémát</sys:String>
 </ResourceDictionary>

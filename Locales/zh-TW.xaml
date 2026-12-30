@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">檢查遊戲設定</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">比較兩次擷取</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">出現新特效時仍然卡頓？原因可能是著色器編譯：</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">儲存編輯後的報告…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">錄製或載入同一場景的兩次執行，然後比較畫格時間。</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">載入 CSV…</sys:String>
@@ -900,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">選擇遊戲…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">開始片段</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">偵測到畫格。準備好即可開始，或在遊戲中按 Ctrl+Alt+F9。</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">需要 Intel PresentMon 2.6.0（Program Files）。</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">需要 Intel PresentMon 2.6.0 / 2.6.1（Program Files）。</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">有多個遊戲執行個體在執行。請關閉多餘者後重試。</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">等待畫格逾時。</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">擷取期間電腦進入睡眠狀態，因此已捨棄該擷取。請重新錄製。</sys:String>
@@ -1691,6 +1692,30 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">符合建議: {0}/{1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">從遊戲搶走的 CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">將 {0} 移到背景</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">沒有卡頓：沒有超過 {0} ms 的影格。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">{0} 次卡頓：共 {2} 個影格，其中超過 {1} ms。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">排程追蹤遺失了事件，因此不對這些卡頓進行歸因。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">未對卡頓進行歸因：排程追蹤沒有執行。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{2} 次卡頓中有 {1} 次與 {0} 占用 CPU、遊戲在等待 CPU 的時間重疊（共 {3} ms；正常影格中也有 {4}%）。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{2} 次卡頓中有 {1} 次與遊戲所在 CPU 上 {0} 的中斷重疊（共 {3} ms；正常影格中也有 {4}%）。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">{0} 次卡頓：遊戲擁有 CPU。未找到原因。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">{0} 次卡頓：遊戲本身在等待（GPU、磁碟或鎖定）。未找到原因。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">同時發生並不能證明因果。只變更一項，重新擷取並比較。</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">卡頓</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">已將 {0} 加入 Game Boost 的背景應用程式</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">已將 {0} 加入 Game Boost 的背景應用程式。Game Boost 已關閉：請在調整頁面中開啟。</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">建立防卡頓計劃（建議）</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">使用中計劃的複本：處理器 100%，關閉核心停駐。不會啟用，請綁定到某個遊戲。</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">建立關閉 C-States 的計劃</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU 一律 100%（關閉 C-States）：溫度與耗電更高。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">讓處理器維持 100% 並關閉核心停駐。&#10;&#10;這不是通用的幀率提升：請只綁定到一個遊戲並比較。平均幀率可能略低，請以 1% low 與幀時間判斷。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">與防卡頓計劃相同，並讓所有核心保持喚醒（關閉 C-States）。&#10;&#10;閒置溫度與耗電更高，部分 CPU 的加速時脈會降低。筆電使用電池時請避免。請逐一測試遊戲；建議使用防卡頓計劃。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">在 Ryzen 5000 上，BIOS 修正比電源計劃更重要：更新 AGESA，將 XMP/EXPO 設為 FCLK 1:1，並設定 Power Supply Idle Control = Typical Current Idle。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">在 AMD 上，較乾淨的做法是在 BIOS 設定 Global C-State Control = Disabled：AMD 閒置驅動程式對此設定的處理方式不同。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">我們在 Intel 測試中的部分改善來自 ThrottleStop 設定，ThreadPilot 不會變更這些設定。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">要建立此計劃嗎？使用中的計劃不會變更。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">正在建立電源計劃 {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">已建立 {0}，未啟用。請在「規則」頁面將其綁定到遊戲。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} 已存在：已重新寫入其設定。請在「規則」頁面將其綁定到遊戲。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">無法建立電源計劃 {0}</sys:String>
 </ResourceDictionary>

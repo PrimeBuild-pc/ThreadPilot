@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">게임 설정 확인</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">두 캡처 비교</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">새 효과가 나타날 때 여전히 끊기나요? 셰이더 컴파일이 원인일 수 있습니다:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">편집한 보고서 저장…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">같은 장면을 두 번 녹화하거나 불러온 뒤 프레임 시간을 비교하세요.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">CSV 불러오기…</sys:String>
@@ -900,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">게임 선택…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">구간 시작</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">프레임이 감지되었습니다. 준비되면 시작하거나 게임에서 Ctrl+Alt+F9를 누르세요.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0(Program Files)이 필요합니다.</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 / 2.6.1(Program Files)이 필요합니다.</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">게임 인스턴스가 여러 개 실행 중입니다. 나머지를 닫고 다시 시도하세요.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">프레임 대기 시간이 초과되었습니다.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">캡처 중에 PC가 절전 모드로 전환되어 캡처를 폐기했습니다. 다시 기록하세요.</sys:String>
@@ -1691,6 +1692,30 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">권장 상태와 일치: {0}/{1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">게임에서 빼앗긴 CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">{0}을(를) 백그라운드로 이동</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">끊김 없음: {0}ms를 넘는 프레임이 없습니다.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">끊김 {0}건: 전체 {2}개 프레임 중 {1}ms 초과.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">스케줄링 추적에서 이벤트가 누락되어 이 끊김은 원인을 지정하지 않습니다.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">끊김의 원인을 지정하지 못했습니다: 스케줄링 추적이 실행되지 않았습니다.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">끊김 {2}건 중 {1}건이 게임이 CPU를 기다리는 동안 {0}이(가) CPU를 사용한 것과 겹칩니다(총 {3}ms, 정상 프레임의 {4}%에서도 발생).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">끊김 {2}건 중 {1}건이 게임 CPU에서 발생한 {0}의 인터럽트와 겹칩니다(총 {3}ms, 정상 프레임의 {4}%에서도 발생).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">끊김 {0}건: 게임이 CPU를 사용하고 있었습니다. 원인을 찾지 못했습니다.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">끊김 {0}건: 게임 자체가 대기 중이었습니다(GPU, 디스크 또는 잠금). 원인을 찾지 못했습니다.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">동시에 발생했다고 원인이 증명되지는 않습니다. 한 가지만 바꾸고 다시 캡처해 비교하세요.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">끊김</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0}을(를) Game Boost 백그라운드 앱에 추가했습니다</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0}을(를) Game Boost 백그라운드 앱에 추가했습니다. Game Boost가 꺼져 있습니다. 조정 화면에서 켜세요.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Anti-stutter 전원 계획 만들기(권장)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">현재 계획의 복사본으로, 프로세서 100% 및 코어 파킹 끔. 활성화하지 않습니다. 게임에 연결하세요.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">C-States 끔 계획 만들기</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU 항상 100%(C-States 끔): 발열과 전력 소모가 늘어납니다.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">프로세서를 100%로 유지하고 코어 파킹을 끕니다.&#10;&#10;전반적인 FPS 향상은 아닙니다. 게임 하나에 연결해 비교하세요. 평균 FPS는 약간 낮아질 수 있으니 1% low와 프레임 타임으로 판단하세요.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Anti-stutter와 같으며 모든 코어를 계속 깨워 둡니다(C-States 끔).&#10;&#10;유휴 온도와 전력 소모가 높아지고 일부 CPU는 부스트가 낮아집니다. 배터리로 쓰는 노트북에서는 피하세요. 게임별로 시험하세요. 권장 구성은 Anti-stutter입니다.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">Ryzen 5000에서는 계획보다 BIOS 조치가 더 중요합니다. AGESA를 업데이트하고 FCLK 1:1의 XMP/EXPO와 Power Supply Idle Control = Typical Current Idle을 설정하세요.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">AMD에서는 BIOS의 Global C-State Control = Disabled가 더 깔끔한 방법입니다. AMD 유휴 드라이버는 이 설정을 다르게 처리합니다.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Intel 테스트에서 개선의 일부는 ThrottleStop 설정 덕분이었으며, ThreadPilot은 이를 변경하지 않습니다.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">계획을 만들까요? 현재 계획은 바뀌지 않습니다.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">전원 계획 {0} 만드는 중...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0}을(를) 만들었습니다(비활성). 규칙 페이지에서 게임에 연결하세요.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0}이(가) 이미 있어 설정을 다시 기록했습니다. 규칙 페이지에서 게임에 연결하세요.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">전원 계획 {0}을(를) 만들지 못했습니다</sys:String>
 </ResourceDictionary>

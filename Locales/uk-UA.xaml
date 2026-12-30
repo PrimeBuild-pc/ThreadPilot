@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Перевірка налаштувань гри</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Порівняти два записи</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">Досі є ривки, коли з’являються нові ефекти? Причиною може бути компіляція шейдерів:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Зберегти відредагований звіт…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Запишіть або завантажте два прогони тієї самої сцени, потім порівняйте час кадру.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">Завантажити CSV…</sys:String>
@@ -900,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">Вибрати гру…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Почати відрізок</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">Кадри виявлено. Почніть, коли будете готові, або натисніть Ctrl+Alt+F9 у грі.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Потрібен Intel PresentMon 2.6.0 (у Program Files).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Потрібен Intel PresentMon 2.6.0 / 2.6.1 (у Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Запущено кілька копій гри. Закрийте зайві та спробуйте ще раз.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Час очікування кадрів минув.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">Під час захоплення комп’ютер перейшов у сплячий режим, тому запис відкинуто. Запишіть його ще раз.</sys:String>
@@ -1691,6 +1692,30 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Як рекомендовано: {0} з {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU, відібраний у гри</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Перевести {0} у фон</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">Ривків немає: жоден кадр не перевищив {0} мс.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">Ривків: {0} (кадри довші за {1} мс, усього кадрів {2}).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">Трасування планувальника втратило події, тому ці ривки не зіставляються.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">Ривки не зіставлено: трасування планувальника не працювало.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} з {2} ривків збігаються з тим, що {0} займав процесор, поки гра на нього чекала (усього {3} мс; також у {4}% звичайних кадрів).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} з {2} ривків збігаються з перериваннями {0} на процесорі гри (усього {3} мс; також у {4}% звичайних кадрів).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">Ривки, коли процесор був у гри: {0}. Причину не знайдено.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">Ривки, коли сама гра чогось чекала (GPU, диск або блокування): {0}. Причину не знайдено.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">Збіг у часі не доводить причину. Змініть щось одне, запишіть знову та порівняйте.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">Ривки</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} додано до фонових програм Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} додано до фонових програм Game Boost. Game Boost вимкнено: увімкніть його в налаштуваннях.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Створити схему Anti-stutter (рекомендовано)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Копія активної схеми: процесор на 100 %, паркування ядер вимкнено. Не вмикається: прив'яжіть до гри.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Створити схему без C-States</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">ЦП завжди на 100 % (C-States вимкнено): більше гріється та споживає.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Тримає процесор на 100 % і вимикає паркування ядер.&#10;&#10;Це не загальне підвищення FPS: прив'яжіть схему до однієї гри та порівняйте. Середній FPS може бути трохи нижчим; оцінюйте за 1% low і часом кадру.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Те саме, що Anti-stutter, і ще не дає ядрам засинати (C-States вимкнено).&#10;&#10;Температура та споживання в простої вищі, а деякі процесори мають нижчий буст. Не використовуйте на ноутбуці від батареї. Перевіряйте в кожній грі; рекомендований варіант — Anti-stutter.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">На Ryzen 5000 виправлення в BIOS важливіші за схему: оновіть AGESA, налаштуйте XMP/EXPO з FCLK 1:1 і Power Supply Idle Control = Typical Current Idle.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">На AMD чистіше вимкнути Global C-State Control у BIOS (Disabled): драйвер простою AMD обробляє це налаштування інакше.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Частину покращення в нашому тесті на Intel дали налаштування ThrottleStop, які ThreadPilot не змінює.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">Створити схему? Активна схема не зміниться.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">Створення схеми живлення {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">Схему {0} створено, але не ввімкнено. Прив'яжіть її до гри на сторінці «Правила».</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">Схема {0} вже існувала: налаштування записано знову. Прив'яжіть її до гри на сторінці «Правила».</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Не вдалося створити схему живлення {0}</sys:String>
 </ResourceDictionary>

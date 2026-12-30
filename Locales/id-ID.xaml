@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Periksa pengaturan game</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Bandingkan dua tangkapan</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">Masih tersendat saat efek baru muncul? Penyebabnya bisa jadi kompilasi shader:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Simpan laporan yang diedit…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Rekam atau muat dua sesi dari adegan yang sama, lalu bandingkan waktu frame.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">Muat CSV…</sys:String>
@@ -900,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">Pilih game…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Mulai segmen</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">Frame terdeteksi. Mulai saat siap, atau tekan Ctrl+Alt+F9 di dalam game.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 diperlukan (Program Files).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 / 2.6.1 diperlukan (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Beberapa salinan game sedang berjalan. Tutup yang berlebih lalu coba lagi.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Waktu habis menunggu frame.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">PC masuk mode tidur selama perekaman, sehingga rekaman dibuang. Rekam lagi.</sys:String>
@@ -1691,6 +1692,30 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Sesuai saran: {0} dari {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU yang diambil dari game</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Pindahkan {0} ke latar belakang</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">Tidak ada stutter: tidak ada frame di atas {0} md.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">{0} stutter: frame di atas {1} md, dari {2}.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">Pelacakan penjadwalan kehilangan peristiwa, jadi stutter ini tidak diatribusikan.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">Stutter tidak diatribusikan: pelacakan penjadwalan tidak berjalan.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} dari {2} stutter bertepatan dengan {0} memakai CPU saat game menunggunya (total {3} md; juga pada {4}% frame normal).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} dari {2} stutter bertepatan dengan interupsi {0} pada CPU game (total {3} md; juga pada {4}% frame normal).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">{0} stutter: game mendapat CPU-nya. Penyebab tidak ditemukan.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">{0} stutter: game sendiri sedang menunggu (GPU, disk, atau lock). Penyebab tidak ditemukan.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">Terjadi bersamaan tidak membuktikan penyebab. Ubah satu hal, rekam lagi, lalu bandingkan.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">Stutter</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} ditambahkan ke aplikasi latar belakang Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} ditambahkan ke aplikasi latar belakang Game Boost. Game Boost mati: aktifkan di pengaturan.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Buat rencana Anti-stutter (disarankan)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Salinan rencana aktif dengan prosesor 100% dan core parking mati. Tidak diaktifkan: kaitkan ke satu game.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Buat rencana tanpa C-States</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU selalu 100% (C-States mati): lebih panas dan boros daya.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Menjaga prosesor di 100% dengan core parking dimatikan.&#10;&#10;Ini bukan penambah FPS secara umum: kaitkan ke satu game lalu bandingkan. FPS rata-rata bisa sedikit lebih rendah; nilai dari 1% low dan frame time.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Sama seperti Anti-stutter, dan juga menjaga semua core tetap terjaga (C-States mati).&#10;&#10;Suhu dan konsumsi daya saat diam lebih tinggi, dan sebagian CPU mencapai boost lebih rendah. Hindari pada laptop dengan baterai. Uji per game; varian yang disarankan adalah Anti-stutter.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">Pada Ryzen 5000, perbaikan BIOS lebih penting daripada rencana: perbarui AGESA, atur XMP/EXPO dengan FCLK 1:1 dan Power Supply Idle Control = Typical Current Idle.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">Pada AMD, cara yang lebih bersih adalah opsi BIOS Global C-State Control = Disabled: driver idle AMD menangani pengaturan ini secara berbeda.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Sebagian peningkatan pada pengujian Intel kami berasal dari pengaturan ThrottleStop, yang tidak diubah oleh ThreadPilot.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">Buat rencana? Rencana aktif tidak diubah.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">Membuat rencana daya {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} dibuat, tidak diaktifkan. Kaitkan ke game di halaman Aturan.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} sudah ada: pengaturannya ditulis ulang. Kaitkan ke game di halaman Aturan.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Gagal membuat rencana daya {0}</sys:String>
 </ResourceDictionary>

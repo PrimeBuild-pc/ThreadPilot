@@ -881,6 +881,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Revisar ajustes del juego</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Comparar dos capturas</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">¿Sigue habiendo tirones al aparecer efectos nuevos? Puede ser la compilación de shaders:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Guardar informe editado…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Graba o carga dos pasadas de la misma escena y compara los tiempos de fotograma.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">Cargar CSV…</sys:String>
@@ -910,7 +911,7 @@
     <sys:String x:Key="CaptureComparison_Arm">Elegir juego…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Iniciar segmento</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">Fotogramas detectados. Empieza cuando estés listo o pulsa Ctrl+Alt+F9 en el juego.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Se necesita Intel PresentMon 2.6.0 (Archivos de programa).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Se necesita Intel PresentMon 2.6.0 / 2.6.1 (Archivos de programa).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Hay varias copias del juego abiertas. Cierra las demás y vuelve a intentarlo.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Tiempo agotado esperando fotogramas.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">El PC se suspendió durante la captura, así que se ha descartado. Vuelve a grabarla.</sys:String>
@@ -1691,6 +1692,30 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Según lo sugerido: {0} de {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU quitada al juego</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Pasar {0} a segundo plano</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">Sin tirones: ningún fotograma por encima de {0} ms.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">{0} tirones: fotogramas por encima de {1} ms, de un total de {2}.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">La traza del planificador perdió eventos, por lo que estos tirones no se atribuyen.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">No se atribuyeron los tirones: la traza del planificador no se ejecutó.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} de {2} tirones coinciden con {0} usando la CPU mientras el juego la esperaba ({3} ms en total; también en el {4}% de los fotogramas normales).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} de {2} tirones coinciden con interrupciones de {0} en la CPU del juego ({3} ms en total; también en el {4}% de los fotogramas normales).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">{0} tirones: el juego tenía su CPU. Causa no encontrada.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">{0} tirones: era el propio juego el que esperaba (GPU, disco o un bloqueo). Causa no encontrada.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">Que coincidan no demuestra la causa. Cambia una cosa, captura de nuevo y compara.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">Tirones</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} se ha añadido a las apps en segundo plano de Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} se ha añadido a las apps en segundo plano de Game Boost. Game Boost está desactivado: actívalo en Ajustes.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Crear plan Anti-stutter (recomendado)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Copia del plan activo con el procesador al 100 % y sin core parking. No se activa: asígnalo a un juego.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Crear plan sin C-States</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU siempre al 100 % (C-States desactivados): más calor y más consumo.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Mantiene el procesador al 100 % con el core parking desactivado.&#10;&#10;No es una mejora general de FPS: asígnalo a un solo juego y compara. Los FPS medios pueden ser algo menores; júzgalo por el 1 % low y el frame time.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Igual que Anti-stutter, y además mantiene despiertos todos los núcleos (C-States desactivados).&#10;&#10;La temperatura y el consumo en reposo son mayores y algunas CPU alcanzan un boost menor. Evítalo en un portátil con batería. Pruébalo juego a juego; la variante recomendada es Anti-stutter.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">En Ryzen 5000 las correcciones de BIOS importan más que el plan: actualiza AGESA, configura XMP/EXPO con FCLK 1:1 y Power Supply Idle Control = Typical Current Idle.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">En AMD la forma más limpia es la opción de BIOS Global C-State Control = Disabled: el controlador de inactividad de AMD trata este ajuste de otra manera.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Parte de la mejora en nuestra prueba con Intel vino de ajustes de ThrottleStop, que ThreadPilot no cambia.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">¿Crear el plan? El plan activo no se cambia.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">Creando el plan de energía {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} creado, sin activar. Asígnalo a un juego en la página Reglas.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} ya existía: sus ajustes se han vuelto a escribir. Asígnalo a un juego en la página Reglas.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">No se pudo crear el plan de energía {0}</sys:String>
 </ResourceDictionary>

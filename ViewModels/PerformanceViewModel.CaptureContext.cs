@@ -5,6 +5,7 @@ namespace ThreadPilot.ViewModels
     using System.IO;
     using System.Linq;
     using System.Threading.Tasks;
+    using CommunityToolkit.Mvvm.Input;
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Helpers;
     using ThreadPilot.Models;
@@ -13,6 +14,9 @@ namespace ThreadPilot.ViewModels
     public partial class PerformanceViewModel
     {
         internal void OpenLatencyMon() => this.OpenExternalLink("https://www.resplendence.com/latencymon_using");
+
+        [RelayCommand]
+        private void OpenScsKiller() => this.OpenExternalLink("https://github.com/BlueHeisenberg/SCSKiller");
 
         internal async Task<string> GetCaptureContextAsync()
         {
@@ -71,7 +75,7 @@ namespace ThreadPilot.ViewModels
         // Who waited the game for at least this long in a 30 s capture is worth an action.
         private const double MinimumWaitMs = 20;
 
-        internal string[] BackgroundCandidates(IEnumerable<ProcessWait> waits)
+        internal string[] BackgroundCandidates(IEnumerable<ProcessWait> waits, double minimumMs = MinimumWaitMs)
         {
             var settings = this.settingsService?.Settings;
             if (settings == null)
@@ -82,7 +86,7 @@ namespace ThreadPilot.ViewModels
             var system = new ProcessFilterService();
             return waits
                 .GroupBy(w => GameBoostProcessLists.Normalize(w.Name), w => w.Ms, StringComparer.OrdinalIgnoreCase)
-                .Where(g => g.Max() >= MinimumWaitMs
+                .Where(g => g.Max() >= minimumMs
                     && !g.Key.StartsWith("PID ", StringComparison.Ordinal)
                     && !g.Key.StartsWith("PresentMon", StringComparison.OrdinalIgnoreCase)
                     && !g.Key.Equals("ThreadPilot", StringComparison.OrdinalIgnoreCase)

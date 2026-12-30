@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">בדוק הגדרות משחק</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">השווה שתי לכידות</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">עדיין יש גמגומים כשמופיעים אפקטים חדשים? ייתכן שהסיבה היא הידור שיידרים:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">שמור דוח ערוך…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">הקלט או טען שתי הרצות של אותה סצנה, ואז השווה זמני פריימים.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">טען CSV…</sys:String>
@@ -900,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">בחר משחק…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">התחל קטע</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">אותרו פריימים. התחל כשתהיה מוכן, או לחץ Ctrl+Alt+F9 במשחק.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">נדרש Intel PresentMon 2.6.0 ‏(Program Files).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">נדרש Intel PresentMon 2.6.0 / 2.6.1 ‏(Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">פועלים כמה עותקים של המשחק. סגור את המיותרים ונסה שוב.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">תם הזמן בהמתנה לפריימים.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">המחשב עבר למצב שינה במהלך הלכידה, ולכן היא נמחקה. יש להקליט אותה שוב.</sys:String>
@@ -1691,6 +1692,30 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">לפי ההמלצה: {0} מתוך {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">מעבד שנלקח מהמשחק</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">העברת {0} לרקע</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">אין גמגומים: אין פריים מעל {0} מ״ש.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">גמגומים: {0} (פריימים מעל {1} מ״ש, מתוך {2}).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">מעקב התזמון איבד אירועים, ולכן הגמגומים האלה לא משויכים.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">הגמגומים לא שויכו: מעקב התזמון לא פעל.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} מתוך {2} גמגומים חופפים לשימוש של {0} במעבד בזמן שהמשחק המתין לו ({3} מ״ש בסך הכול; קורה גם ב־{4}% מהפריימים הרגילים).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} מתוך {2} גמגומים חופפים לפסיקות של {0} במעבד של המשחק ({3} מ״ש בסך הכול; קורה גם ב־{4}% מהפריימים הרגילים).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">גמגומים שבהם המעבד היה זמין למשחק: {0}. הסיבה לא נמצאה.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">גמגומים שבהם המשחק עצמו המתין (GPU, דיסק או נעילה): {0}. הסיבה לא נמצאה.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">חפיפה בזמן אינה מוכיחה סיבה. שנו דבר אחד, הקליטו שוב והשוו.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">גמגומים</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} נוסף ליישומי הרקע של Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} נוסף ליישומי הרקע של Game Boost. ‏Game Boost כבוי: אפשר להפעיל אותו בהגדרות.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">יצירת תוכנית Anti-stutter (מומלץ)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">עותק של התוכנית הפעילה עם מעבד ב-100% וללא חניית ליבות. לא מופעלת: יש לשייך אותה למשחק.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">יצירת תוכנית ללא C-States</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">המעבד תמיד ב-100% (C-States כבוי): חם יותר וצורך יותר חשמל.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">משאירה את המעבד ב-100% כשחניית הליבות כבויה.&#10;&#10;זו אינה הגדלת FPS כללית: שייכו אותה למשחק אחד והשוו. ה-FPS הממוצע עשוי לרדת מעט; שפטו לפי 1% low וזמן פריים.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">כמו Anti-stutter, וגם משאירה את כל הליבות ערות (C-States כבוי).&#10;&#10;הטמפרטורה וצריכת החשמל במנוחה גבוהות יותר, ויש מעבדים שמגיעים ל-boost נמוך יותר. הימנעו ממנה במחשב נייד על סוללה. בדקו לכל משחק בנפרד; הגרסה המומלצת היא Anti-stutter.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">ב-Ryzen 5000 תיקוני BIOS חשובים יותר מהתוכנית: עדכנו AGESA, הגדירו XMP/EXPO עם FCLK 1:1 ו-Power Supply Idle Control = Typical Current Idle.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">ב-AMD הדרך הנקייה יותר היא אפשרות ה-BIOS ‏Global C-State Control = Disabled: מנהל ההתקן של AMD למצב סרק מטפל בהגדרה זו אחרת.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">חלק מהשיפור בבדיקה שלנו על Intel הגיע מהגדרות ThrottleStop, ש-ThreadPilot אינו משנה.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">ליצור את התוכנית? התוכנית הפעילה לא תשתנה.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">יוצר את תוכנית החשמל {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} נוצרה ולא הופעלה. שייכו אותה למשחק בדף הכללים.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} כבר הייתה קיימת: ההגדרות נכתבו מחדש. שייכו אותה למשחק בדף הכללים.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">יצירת תוכנית החשמל {0} נכשלה</sys:String>
 </ResourceDictionary>

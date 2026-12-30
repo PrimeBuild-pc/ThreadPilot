@@ -881,6 +881,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Spieleinstellungen prüfen</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Zwei Aufzeichnungen vergleichen</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">Ruckelt es noch, wenn neue Effekte erscheinen? Die Shader-Kompilierung kann die Ursache sein:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Bearbeiteten Bericht speichern…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Zwei Läufe derselben Szene aufnehmen oder laden, dann Frametimes vergleichen.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">CSV laden…</sys:String>
@@ -910,7 +911,7 @@
     <sys:String x:Key="CaptureComparison_Arm">Spiel wählen…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Segment starten</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">Frames erkannt. Starte, wenn bereit, oder drücke Strg+Alt+F9 im Spiel.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 wird benötigt (Programme).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 / 2.6.1 wird benötigt (Programme).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Mehrere Instanzen des Spiels laufen. Schließe die übrigen und versuche es erneut.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Zeitüberschreitung beim Warten auf Frames.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">Der PC ist während der Aufnahme in den Ruhezustand gewechselt, daher wurde sie verworfen. Nimm sie erneut auf.</sys:String>
@@ -1691,6 +1692,30 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Wie empfohlen: {0} von {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">Dem Spiel entzogene CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">{0} in den Hintergrund verschieben</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">Keine Ruckler: kein Frame über {0} ms.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">{0} Ruckler: Frames über {1} ms, von {2}.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">Die Scheduling-Aufzeichnung hat Ereignisse verloren; diese Ruckler werden nicht zugeordnet.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">Ruckler wurden nicht zugeordnet: Die Scheduling-Aufzeichnung lief nicht.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} von {2} Rucklern fallen damit zusammen, dass {0} die CPU nutzte, während das Spiel darauf wartete (insgesamt {3} ms; auch in {4} % der normalen Frames).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} von {2} Rucklern fallen mit Interrupts von {0} auf der CPU des Spiels zusammen (insgesamt {3} ms; auch in {4} % der normalen Frames).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">{0} Ruckler: Das Spiel hatte seine CPU. Ursache nicht gefunden.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">{0} Ruckler: Das Spiel selbst wartete (GPU, Datenträger oder Sperre). Ursache nicht gefunden.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">Gleichzeitigkeit beweist keine Ursache. Ändern Sie eine Sache, nehmen Sie erneut auf und vergleichen Sie.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">Ruckler</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} wurde zu den Hintergrund-Apps von Game Boost hinzugefügt</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} wurde zu den Hintergrund-Apps von Game Boost hinzugefügt. Game Boost ist aus: unter Optimierungen einschalten.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Anti-Stutter-Plan erstellen (empfohlen)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Kopie des aktiven Plans mit Prozessor auf 100 % und ohne Core Parking. Wird nicht aktiviert: einem Spiel zuordnen.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Plan ohne C-States erstellen</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU immer auf 100 % (C-States aus): heißer und höherer Verbrauch.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Hält den Prozessor auf 100 % und schaltet Core Parking ab.&#10;&#10;Das ist kein allgemeiner FPS-Gewinn: einem einzelnen Spiel zuordnen und vergleichen. Die durchschnittlichen FPS können etwas niedriger sein; nach 1%-Lows und Frametime beurteilen.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Wie Anti-Stutter, hält zusätzlich alle Kerne wach (C-States aus).&#10;&#10;Leerlauftemperatur und Verbrauch sind höher, und manche CPUs boosten niedriger. Auf einem Laptop im Akkubetrieb vermeiden. Pro Spiel testen; empfohlen ist Anti-Stutter.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">Bei Ryzen 5000 zählen BIOS-Korrekturen mehr als der Plan: AGESA aktualisieren, XMP/EXPO mit FCLK 1:1 und Power Supply Idle Control = Typical Current Idle einstellen.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">Bei AMD ist die BIOS-Option Global C-State Control = Disabled der sauberere Weg: Der AMD-Leerlauftreiber behandelt diese Einstellung anders.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Ein Teil der Verbesserung in unserem Intel-Test stammte von ThrottleStop-Einstellungen, die ThreadPilot nicht ändert.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">Plan erstellen? Der aktive Plan wird nicht geändert.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">Energiesparplan {0} wird erstellt...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} erstellt, nicht aktiviert. Auf der Seite „Regeln“ einem Spiel zuordnen.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} war bereits vorhanden: Die Einstellungen wurden neu geschrieben. Auf der Seite „Regeln“ einem Spiel zuordnen.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Energiesparplan {0} konnte nicht erstellt werden</sys:String>
 </ResourceDictionary>

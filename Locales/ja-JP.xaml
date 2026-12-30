@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">ゲーム設定を確認</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">2 つのキャプチャを比較</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">新しいエフェクトが出るとまだカクつきますか? シェーダーのコンパイルが原因かもしれません:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">編集したレポートを保存…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">同じシーンを 2 回記録または読み込み、フレーム時間を比較します。</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">CSV を読み込む…</sys:String>
@@ -900,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">ゲームを選択…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">区間を開始</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">フレームを検出しました。準備ができたら開始するか、ゲーム内で Ctrl+Alt+F9 を押してください。</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 (Program Files) が必要です。</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 / 2.6.1 (Program Files) が必要です。</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">ゲームが複数起動しています。余分なものを閉じて再試行してください。</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">フレームの待機がタイムアウトしました。</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">キャプチャ中に PC がスリープしたため、破棄しました。もう一度記録してください。</sys:String>
@@ -1691,6 +1692,30 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">推奨どおり: {0}/{1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">ゲームから奪われた CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">{0} をバックグラウンドに移す</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">カクつきなし：{0} ms を超えるフレームはありません。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">カクつき {0} 件：{2} フレーム中、{1} ms を超えたもの。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">スケジューリングのトレースでイベントが失われたため、これらのカクつきは割り当てません。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">カクつきは割り当てられませんでした：スケジューリングのトレースが実行されませんでした。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">カクつき {2} 件中 {1} 件は、ゲームが CPU を待つ間に {0} が CPU を使っていた時期と重なります（合計 {3} ms、通常フレームでも {4}%）。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">カクつき {2} 件中 {1} 件は、ゲームの CPU 上の {0} の割り込みと重なります（合計 {3} ms、通常フレームでも {4}%）。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">カクつき {0} 件：ゲームは CPU を確保していました。原因は見つかりませんでした。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">カクつき {0} 件：ゲーム自体が待機していました（GPU、ディスク、ロック）。原因は見つかりませんでした。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">同時に起きても原因の証明にはなりません。1 つだけ変更して再度キャプチャし、比較してください。</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">カクつき</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} を Game Boost のバックグラウンドアプリに追加しました</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} を Game Boost のバックグラウンドアプリに追加しました。Game Boost はオフです。調整画面でオンにしてください。</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Anti-stutter プランを作成（推奨）</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">現在のプランのコピーで、プロセッサ100%・コアパーキング無効。有効化はしません。ゲームに割り当ててください。</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">C-States オフのプランを作成</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU を常に100%（C-States オフ）：発熱と消費電力が増えます。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">プロセッサを100%に保ち、コアパーキングを無効にします。&#10;&#10;全体的な FPS 向上ではありません。1 つのゲームに割り当てて比較してください。平均 FPS はやや下がることがあります。1% low とフレームタイムで判断してください。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Anti-stutter と同じ設定に加え、すべてのコアを起こしたままにします（C-States オフ）。&#10;&#10;アイドル時の温度と消費電力が上がり、ブーストが下がる CPU もあります。バッテリー駆動のノート PC では避けてください。ゲームごとに確認してください。推奨は Anti-stutter です。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">Ryzen 5000 ではプランより BIOS の対策が重要です：AGESA を更新し、FCLK 1:1 の XMP/EXPO と Power Supply Idle Control = Typical Current Idle を設定してください。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">AMD では BIOS の Global C-State Control = Disabled がより確実です。AMD のアイドルドライバーはこの設定の扱いが異なります。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Intel での検証の改善の一部は ThrottleStop の設定によるもので、ThreadPilot はそれを変更しません。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">プランを作成しますか？現在のプランは変更されません。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">電源プラン {0} を作成しています...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} を作成しました（未有効化）。「ルール」ページでゲームに割り当ててください。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} は既に存在するため、設定を書き直しました。「ルール」ページでゲームに割り当ててください。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">電源プラン {0} を作成できませんでした</sys:String>
 </ResourceDictionary>

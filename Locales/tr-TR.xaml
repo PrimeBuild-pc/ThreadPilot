@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Oyun ayarlarını incele</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">İki yakalamayı karşılaştır</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">Yeni efektler belirdiğinde hâlâ takılma mı var? Nedeni shader derlemesi olabilir:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Düzenlenen raporu kaydet…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Aynı sahnenin iki çalıştırmasını kaydedin veya yükleyin, sonra kare sürelerini karşılaştırın.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">CSV yükle…</sys:String>
@@ -900,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">Oyun seç…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Bölümü başlat</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">Kareler algılandı. Hazır olduğunuzda başlatın veya oyunda Ctrl+Alt+F9 tuşlarına basın.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 gerekli (Program Files).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 / 2.6.1 gerekli (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Oyunun birkaç kopyası çalışıyor. Fazlalarını kapatıp yeniden deneyin.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Kare beklerken zaman aşımı oldu.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">Yakalama sırasında bilgisayar uyku moduna geçti, bu yüzden yakalama atıldı. Yeniden kaydedin.</sys:String>
@@ -1691,6 +1692,30 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Önerildiği gibi: {0} / {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">Oyundan alınan CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">{0} uygulamasını arka plana al</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">Takılma yok: {0} ms üzerinde kare yok.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">{0} takılma: {2} kare içinde {1} ms üzerindekiler.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">Zamanlama izlemesi olay kaybetti, bu nedenle bu takılmalar ilişkilendirilmiyor.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">Takılmalar ilişkilendirilmedi: zamanlama izlemesi çalışmadı.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{2} takılmadan {1} tanesi, oyun işlemciyi beklerken {0} uygulamasının işlemciyi kullanmasıyla çakışıyor (toplam {3} ms; normal karelerin %{4} kadarında da var).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{2} takılmadan {1} tanesi, oyunun işlemcisindeki {0} kesmeleriyle çakışıyor (toplam {3} ms; normal karelerin %{4} kadarında da var).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">{0} takılma: oyunun işlemcisi elindeydi. Neden bulunamadı.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">{0} takılma: bekleyen oyunun kendisiydi (GPU, disk veya kilit). Neden bulunamadı.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">Aynı anda olması nedeni kanıtlamaz. Tek bir şeyi değiştirin, yeniden kaydedin ve karşılaştırın.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">Takılmalar</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0}, Game Boost arka plan uygulamalarına eklendi</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0}, Game Boost arka plan uygulamalarına eklendi. Game Boost kapalı: ayarlardan açın.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Anti-stutter planı oluştur (önerilen)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">İşlemcisi %100 ve çekirdek park etme kapalı etkin plan kopyası. Etkinleştirilmez: bir oyuna bağlayın.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">C-States kapalı plan oluştur</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU sürekli %100 (C-States kapalı): daha sıcak çalışır ve daha çok güç harcar.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">İşlemciyi %100'de tutar ve çekirdek park etmeyi kapatır.&#10;&#10;Bu genel bir FPS artışı değildir: tek bir oyuna bağlayıp karşılaştırın. Ortalama FPS biraz düşebilir; %1 low ve kare süresine göre değerlendirin.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Anti-stutter ile aynıdır, ayrıca tüm çekirdekleri uyanık tutar (C-States kapalı).&#10;&#10;Boştaki sıcaklık ve güç tüketimi artar, bazı işlemciler daha düşük boost yapar. Pille çalışan dizüstünde kullanmayın. Her oyunda ayrı deneyin; önerilen seçenek Anti-stutter'dır.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">Ryzen 5000'de BIOS düzeltmeleri plandan daha önemlidir: AGESA'yı güncelleyin, FCLK 1:1 ile XMP/EXPO ve Power Supply Idle Control = Typical Current Idle ayarlayın.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">AMD'de daha temiz yol BIOS'ta Global C-State Control = Disabled seçeneğidir: AMD boşta sürücüsü bu ayarı farklı işler.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Intel testimizdeki iyileşmenin bir kısmı ThreadPilot'un değiştirmediği ThrottleStop ayarlarından geldi.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">Plan oluşturulsun mu? Etkin plan değiştirilmez.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">{0} güç planı oluşturuluyor...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} oluşturuldu, etkinleştirilmedi. Kurallar sayfasında bir oyuna bağlayın.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} zaten vardı: ayarları yeniden yazıldı. Kurallar sayfasında bir oyuna bağlayın.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">{0} güç planı oluşturulamadı</sys:String>
 </ResourceDictionary>

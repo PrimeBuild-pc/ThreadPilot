@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Sprawdź ustawienia gry</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Porównaj dwa przechwycenia</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">Nadal przycina, gdy pojawiają się nowe efekty? Przyczyną może być kompilacja shaderów:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Zapisz edytowany raport…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Nagraj lub wczytaj dwa przebiegi tej samej sceny, a potem porównaj czasy klatek.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">Wczytaj CSV…</sys:String>
@@ -900,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">Wybierz grę…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Rozpocznij segment</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">Wykryto klatki. Rozpocznij, gdy będziesz gotowy, lub naciśnij Ctrl+Alt+F9 w grze.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Wymagany jest Intel PresentMon 2.6.0 (Program Files).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Wymagany jest Intel PresentMon 2.6.0 / 2.6.1 (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Działa kilka kopii gry. Zamknij nadmiarowe i spróbuj ponownie.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Upłynął limit czasu oczekiwania na klatki.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">Komputer przeszedł w stan uśpienia podczas przechwytywania, więc zostało ono odrzucone. Nagraj je ponownie.</sys:String>
@@ -1691,6 +1692,30 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Zgodne z sugestią: {0} z {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU zabrane grze</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Przenieś {0} w tło</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">Brak przycięć: żadna klatka nie przekroczyła {0} ms.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">Przycięcia: {0} (klatki powyżej {1} ms, z {2}).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">Śledzenie planisty zgubiło zdarzenia, więc te przycięcia nie są przypisywane.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">Nie przypisano przycięć: śledzenie planisty nie działało.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} z {2} przycięć zbiega się z użyciem procesora przez {0}, gdy gra na niego czekała (łącznie {3} ms; także w {4}% zwykłych klatek).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} z {2} przycięć zbiega się z przerwaniami {0} na procesorze gry (łącznie {3} ms; także w {4}% zwykłych klatek).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">Przycięcia, przy których gra miała procesor: {0}. Nie znaleziono przyczyny.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">Przycięcia, przy których sama gra czekała (GPU, dysk lub blokada): {0}. Nie znaleziono przyczyny.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">Zbieżność w czasie nie dowodzi przyczyny. Zmień jedną rzecz, nagraj ponownie i porównaj.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">Przycięcia</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">Dodano {0} do aplikacji w tle Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">Dodano {0} do aplikacji w tle Game Boost. Game Boost jest wyłączony: włącz go w ustawieniach.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Utwórz plan Anti-stutter (zalecany)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Kopia aktywnego planu z procesorem na 100% i bez parkowania rdzeni. Nie jest włączana: przypisz ją do gry.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Utwórz plan bez C-States</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">Procesor zawsze na 100% (C-States wyłączone): cieplej i większy pobór mocy.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Utrzymuje procesor na 100% z wyłączonym parkowaniem rdzeni.&#10;&#10;To nie jest ogólne zwiększenie FPS: przypisz plan do jednej gry i porównaj. Średni FPS może być nieco niższy; oceniaj po 1% low i czasie klatki.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Jak Anti-stutter, a dodatkowo nie usypia żadnego rdzenia (C-States wyłączone).&#10;&#10;Temperatura i pobór mocy w spoczynku są wyższe, a niektóre procesory osiągają niższy boost. Unikaj na laptopie zasilanym z baterii. Testuj osobno w każdej grze; zalecany wariant to Anti-stutter.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">Na Ryzen 5000 poprawki w BIOS-ie są ważniejsze niż plan: zaktualizuj AGESA, ustaw XMP/EXPO z FCLK 1:1 oraz Power Supply Idle Control = Typical Current Idle.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">Na AMD czystszym rozwiązaniem jest opcja BIOS Global C-State Control = Disabled: sterownik bezczynności AMD traktuje to ustawienie inaczej.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Część poprawy w naszym teście na Intelu wynikała z ustawień ThrottleStop, których ThreadPilot nie zmienia.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">Utworzyć plan? Aktywny plan nie zostanie zmieniony.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">Tworzenie planu zasilania {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">Utworzono {0}, bez włączania. Przypisz go do gry na stronie Reguły.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} już istniał: ustawienia zapisano ponownie. Przypisz go do gry na stronie Reguły.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Nie udało się utworzyć planu zasilania {0}</sys:String>
 </ResourceDictionary>

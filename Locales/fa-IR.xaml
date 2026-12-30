@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">بررسی پیکربندی بازی</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">مقایسه دو ضبط</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">هنوز هنگام ظاهر شدن جلوه‌های تازه پرش دارید؟ علت می‌تواند کامپایل شیدرها باشد:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">ذخیره گزارش ویرایش‌شده…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">دو اجرای همان صحنه را ضبط یا بارگذاری کنید و سپس زمان فریم‌ها را مقایسه کنید.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">بارگذاری CSV…</sys:String>
@@ -900,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">انتخاب بازی…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">شروع بازه</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">فریم‌ها شناسایی شدند. هر وقت آماده بودید شروع کنید یا در بازی Ctrl+Alt+F9 را بزنید.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">به Intel PresentMon 2.6.0 (در Program Files) نیاز است.</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">به Intel PresentMon 2.6.0 / 2.6.1 (در Program Files) نیاز است.</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">چند نمونه از بازی در حال اجراست. موارد اضافی را ببندید و دوباره تلاش کنید.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">مهلت انتظار برای فریم‌ها تمام شد.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">رایانه هنگام ضبط به خواب رفت، بنابراین ضبط کنار گذاشته شد. دوباره ضبط کنید.</sys:String>
@@ -1691,6 +1692,30 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">مطابق پیشنهاد: {0} از {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU گرفته‌شده از بازی</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">انتقال {0} به پس‌زمینه</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">لکنتی نیست: هیچ فریمی بالاتر از {0} میلی‌ثانیه نبود.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">تعداد لکنت‌ها: {0} (فریم‌های بالاتر از {1} میلی‌ثانیه، از {2}).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">ردیابی زمان‌بندی رویدادهایی را از دست داد، بنابراین این لکنت‌ها نسبت داده نمی‌شوند.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">لکنت‌ها نسبت داده نشدند: ردیابی زمان‌بندی اجرا نشد.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} لکنت از {2} همزمان است با استفادهٔ {0} از پردازنده در حالی که بازی منتظر آن بود (در مجموع {3} میلی‌ثانیه؛ در {4}٪ فریم‌های عادی نیز).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} لکنت از {2} همزمان است با وقفه‌های {0} روی پردازندهٔ بازی (در مجموع {3} میلی‌ثانیه؛ در {4}٪ فریم‌های عادی نیز).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">لکنت‌هایی که بازی پردازنده را در اختیار داشت: {0}. علت پیدا نشد.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">لکنت‌هایی که خود بازی منتظر بود (پردازندهٔ گرافیکی، دیسک یا قفل): {0}. علت پیدا نشد.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">همزمانی علت را ثابت نمی‌کند. فقط یک چیز را تغییر دهید، دوباره ضبط کنید و مقایسه کنید.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">لکنت‌ها</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} به برنامه‌های پس‌زمینهٔ Game Boost اضافه شد</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} به برنامه‌های پس‌زمینهٔ Game Boost اضافه شد. Game Boost خاموش است: آن را از تنظیمات روشن کنید.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">ساخت طرح Anti-stutter (پیشنهادی)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">رونوشت طرح فعال با پردازنده ۱۰۰٪ و پارک هسته خاموش. فعال نمی‌شود: آن را به یک بازی وصل کنید.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">ساخت طرح بدون C-States</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">پردازنده همیشه ۱۰۰٪ (C-States خاموش): دما و مصرف بالاتر.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">پردازنده را روی ۱۰۰٪ نگه می‌دارد و پارک هسته را خاموش می‌کند.&#10;&#10;این افزایش کلی FPS نیست: آن را فقط به یک بازی وصل و مقایسه کنید. میانگین FPS ممکن است کمی کمتر شود؛ با 1% low و زمان فریم بسنجید.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">مانند Anti-stutter است و همه هسته‌ها را هم بیدار نگه می‌دارد (C-States خاموش).&#10;&#10;دما و مصرف در حالت بیکار بالاتر است و برخی پردازنده‌ها بوست کمتری دارند. روی لپ‌تاپ با باتری استفاده نکنید. برای هر بازی آزمایش کنید؛ گزینه پیشنهادی Anti-stutter است.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">در Ryzen 5000 اصلاحات BIOS مهم‌تر از طرح است: AGESA را به‌روز کنید، XMP/EXPO را با FCLK 1:1 و Power Supply Idle Control = Typical Current Idle تنظیم کنید.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">در AMD راه تمیزتر گزینه BIOS یعنی Global C-State Control = Disabled است: درایور بیکاری AMD با این تنظیم متفاوت رفتار می‌کند.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">بخشی از بهبود در آزمایش Intel ما از تنظیمات ThrottleStop بود که ThreadPilot آن‌ها را تغییر نمی‌دهد.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">طرح ساخته شود؟ طرح فعال تغییر نمی‌کند.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">در حال ساخت طرح توان {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} ساخته شد و فعال نشده است. آن را در صفحه قوانین به یک بازی وصل کنید.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} از قبل وجود داشت: تنظیماتش دوباره نوشته شد. آن را در صفحه قوانین به یک بازی وصل کنید.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">ساخت طرح توان {0} ناموفق بود</sys:String>
 </ResourceDictionary>

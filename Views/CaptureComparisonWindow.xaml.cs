@@ -68,6 +68,9 @@ public partial class CaptureComparisonWindow : Window
         Task<CaptureContext>? context = null;
         ProcessLoadRecorder? load = null;
         CpuWaitRecorder? waits = null;
+        var presented = new List<(FrameStream Stream, CapturedFrame Frame)>();
+        this.ShowStutter(null, null);
+        this.StutterSummary.Text = "";
         var handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
         var hotkey = RegisterHotKey(handle, StartHotkey, 0x4003, 0x78); // MOD_NOREPEAT | Ctrl | Alt, VK_F9
         try
@@ -79,7 +82,6 @@ public partial class CaptureComparisonWindow : Window
                 {
                     context ??= vm?.StartCaptureContextAsync(processId);
                     load ??= ProcessLoadRecorder.Start(processId);
-                    waits ??= CpuWaitRecorder.Start(processId);
                 }
 
                 this.StartMeasurement.IsEnabled = this.recording != null && message == GuidedFrameCapture.ReadyStatus;
@@ -88,18 +90,24 @@ public partial class CaptureComparisonWindow : Window
             using (var output = System.IO.File.CreateText(temp))
             {
                 var startTask = this.start.Task;
-                await Task.Run(() => GuidedFrameCapture.RunAsync(game.FileName, output, startTask, progress, source.Token, id => processId = id));
+                await Task.Run(() => GuidedFrameCapture.RunAsync(game.FileName, output, startTask, progress, source.Token, id => processId = id,
+                    () => waits = CpuWaitRecorder.Start(processId), (stream, frame) => presented.Add((stream, frame))));
             }
 
             var samples = load == null ? null : await load.StopAsync();
             var waited = waits == null ? null : await waits.StopAsync();
             source.Token.ThrowIfCancellationRequested();
+            // The swap chain that presented the most frames is the game's picture.
+            var shown = presented.GroupBy(p => p.Stream).MaxBy(g => g.Count());
+            var stutter = waited == null || shown == null ? null
+                : await Task.Run(() => waits!.Attribute(shown.Select(p => p.Frame).ToList()));
+            this.ShowStutter(stutter, shown?.Key.Application);
             // Closed here, before the save dialog, so the window of the capture does not include the time spent in it.
             CaptureContext? metadata = null;
             if (vm != null && context != null)
             {
                 using var measured = System.IO.File.OpenRead(temp);
-                metadata = await vm.EndCaptureContextAsync(await context, CaptureContext.CaptureId(measured)) with { Load = samples, Waits = waited };
+                metadata = await vm.EndCaptureContextAsync(await context, CaptureContext.CaptureId(measured)) with { Load = samples, Waits = waited, Stutter = stutter };
             }
 
             var save = new SaveFileDialog { Filter = "PresentMon CSV|*.csv", FileName = "GameBoost-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") };
@@ -396,6 +404,7 @@ public partial class CaptureComparisonWindow : Window
         string? Waits(CaptureContext c) => c.Waits == null ? null : OrNothing(string.Join(", ", c.Waits.Take(3)
             .Select(p => $"{p.Name} {p.Ms:0.#} ms")));
         Field("CaptureComparison_ContextCpuWaits", Waits, compare: false);
+        Field("CaptureComparison_ContextStutter", c => c.Stutter is { } s ? Summary(s) : null, compare: false);
         this.ShowCpuWaitActions([.. a.Context?.Waits ?? [], .. b.Context?.Waits ?? []]);
         string? Cause(CaptureContext c, CaptureResult? result)
         {
@@ -410,24 +419,56 @@ public partial class CaptureComparisonWindow : Window
         Add(Helpers.UiText.Get("CaptureComparison_ContextSlowCause"), causeA ?? unavailable, causeB ?? unavailable, false);
     }
 
+    private static string Summary(StutterReport report) =>
+        string.Join(Environment.NewLine, StutterAttribution.Describe(report, Helpers.UiText.Get));
+
+    // The finding right after the capture, with the actions ThreadPilot already has for it.
+    private void ShowStutter(StutterReport? report, string? game)
+    {
+        this.StutterActions.Children.Clear();
+        this.StutterStatus.Text = "";
+        this.StutterSummary.Text = report == null ? Helpers.UiText.Get("CaptureComparison_StutterUnavailable") : Summary(report);
+        if (report == null || this.DataContext is not ViewModels.PerformanceViewModel vm) return;
+
+        // Once is not a pattern: actions only for what came back.
+        var repeated = report.Culprits.Where(c => c.Frames >= 2).ToArray();
+        if (repeated.Length == 0) return;
+        var processes = repeated.Where(c => !c.Driver).Select(c => new ProcessWait(c.Name, c.Ms));
+        this.AddBackgroundButtons(vm, vm.BackgroundCandidates(processes, 0), this.StutterActions, this.StutterStatus);
+        void Action(string key, Action click)
+        {
+            var button = new Button { Content = Helpers.UiText.Get(key), Margin = new Thickness(0, 8, 8, 0) };
+            button.Click += (_, _) => click();
+            this.StutterActions.Children.Add(button);
+        }
+
+        if (repeated.Any(c => !c.Driver) && game != null) Action("CaptureComparison_ReviewRule", () => { this.RuleTarget = game; this.Close(); });
+        if (repeated.Any(c => c.Driver)) Action("CaptureComparison_OpenInterrupts", () => this.OpenInterrupts(this, new RoutedEventArgs()));
+    }
+
     // One button per process worth moving: the capture's finding goes straight into Game Boost's background list.
     private void ShowCpuWaitActions(ProcessWait[] waits)
     {
         if (this.DataContext is not ViewModels.PerformanceViewModel vm) return;
-        foreach (var name in vm.BackgroundCandidates(waits))
+        this.AddBackgroundButtons(vm, vm.BackgroundCandidates(waits), this.CpuWaitActions, this.CpuWaitStatus);
+    }
+
+    private void AddBackgroundButtons(ViewModels.PerformanceViewModel vm, string[] names, Panel panel, TextBlock status)
+    {
+        foreach (var name in names)
         {
             var button = new Button { Content = Helpers.UiText.Get("CaptureComparison_AddToBackground", name), Margin = new Thickness(0, 8, 8, 0) };
             button.Click += async (_, _) =>
             {
                 button.IsEnabled = false;
-                try { this.CpuWaitStatus.Text = await vm.AddBackgroundProcessAsync(name); }
+                try { status.Text = await vm.AddBackgroundProcessAsync(name); }
                 catch (Exception ex)
                 {
-                    this.CpuWaitStatus.Text = ex.Message;
+                    status.Text = ex.Message;
                     button.IsEnabled = true;
                 }
             };
-            this.CpuWaitActions.Children.Add(button);
+            panel.Children.Add(button);
         }
     }
 

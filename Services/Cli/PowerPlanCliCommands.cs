@@ -20,8 +20,23 @@ namespace ThreadPilot.Services.Cli
             CliCommandDispatcher dispatcher,
             IPowerPlanService powerPlans,
             IProcessPowerPlanAssociationService associations,
-            IProcessMonitorManagerService monitor)
+            IProcessMonitorManagerService monitor,
+            ICpuTopologyProvider cpuTopology)
         {
+            dispatcher.RegisterWrite("powerplan.antistutter", async (args, dryRun, _) =>
+            {
+                var cStatesOff = CliArgs.Bool(args, "cstatesOff");
+                var name = AntiStutterPreset.NameFor(cStatesOff);
+                if (dryRun)
+                {
+                    return new[] { CliChange.Planned(name, "power plan", null, "created from the active plan, not activated") };
+                }
+
+                var topology = await cpuTopology.GetTopologySnapshotAsync().ConfigureAwait(false);
+                var result = await powerPlans.CreateAntiStutterPlanAsync(cStatesOff, topology).ConfigureAwait(false);
+                return new[] { new CliChange(name, "power plan", null, result.Success ? (result.AlreadyExisted ? "settings written again" : "created") : null, result.Success ? CliChange.Applied : CliChange.Failed, result.Success ? null : "Windows could not create this power plan.") };
+            });
+
             dispatcher.Register("powerplan.list", CliAccess.Read, async (_, _) =>
                 (await powerPlans.GetPowerPlansAsync().ConfigureAwait(false))
                     .Select(p => new PowerPlanRowDto(p.Guid, p.Name, p.IsActive, string.IsNullOrEmpty(p.Description) ? null : p.Description))

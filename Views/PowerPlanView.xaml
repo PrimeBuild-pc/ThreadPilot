@@ -57,6 +57,7 @@
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <TextBlock Grid.Row="0"
                                    Text="{DynamicResource PowerPlanView_SelectActiveTip}"
@@ -74,6 +75,18 @@
                                     Content="{DynamicResource PowerPlanView_Refresh}"
                                     Padding="10,5"
                                     ToolTip="{DynamicResource PowerPlanView_RefreshTooltip}"/>
+                        </WrapPanel>
+                        <WrapPanel Grid.Row="2">
+                            <Button Command="{Binding CreateAntiStutterPlanCommand}"
+                                    Content="{DynamicResource PowerPlanView_CreateAntiStutter}"
+                                    Padding="10,5"
+                                    Margin="0,8,8,0"
+                                    ToolTip="{DynamicResource PowerPlanView_CreateAntiStutterTooltip}"/>
+                            <Button Command="{Binding CreateCStatesOffPlanCommand}"
+                                    Content="{DynamicResource PowerPlanView_CreateCStatesOff}"
+                                    Padding="10,5"
+                                    Margin="0,8,0,0"
+                                    ToolTip="{DynamicResource PowerPlanView_CreateCStatesOffTooltip}"/>
                         </WrapPanel>
                     </Grid>
 

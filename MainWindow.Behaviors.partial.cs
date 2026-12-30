@@ -1,4 +1,4 @@
-﻿namespace ThreadPilot
+namespace ThreadPilot
 {
     using System;
     using System.Collections.Generic;
@@ -728,7 +728,7 @@
                 this.serviceProvider.GetRequiredService<IApplicationSettingsService>(),
                 onUi);
             Services.Cli.RuleCliCommands.RegisterActions(dispatcher, this.serviceProvider.GetRequiredService<IPersistentProcessRuleStore>(), this.serviceProvider.GetRequiredService<IPersistentRuleAutoApplyService>(), this.serviceProvider.GetRequiredService<IProcessService>());
-            Services.Cli.PowerPlanCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IPowerPlanService>(), this.serviceProvider.GetRequiredService<IProcessPowerPlanAssociationService>(), this.serviceProvider.GetRequiredService<IProcessMonitorManagerService>());
+            Services.Cli.PowerPlanCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IPowerPlanService>(), this.serviceProvider.GetRequiredService<IProcessPowerPlanAssociationService>(), this.serviceProvider.GetRequiredService<IProcessMonitorManagerService>(), this.serviceProvider.GetRequiredService<ICpuTopologyProvider>());
             Services.Cli.TweakCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<ISystemTweaksService>(), this.serviceProvider.GetRequiredService<IGameSessionService>(), this.serviceProvider.GetRequiredService<IApplicationSettingsService>(), this.serviceProvider.GetRequiredService<IPowerPlanService>());
             Services.Cli.SettingsCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IApplicationSettingsService>(), this.serviceProvider.GetRequiredService<ConfigurationBackupService>(), this.serviceProvider.GetRequiredService<IUpdateService>());
             Services.Cli.DiagnosticsCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IPerformanceMonitoringService>(), this.serviceProvider.GetRequiredService<IEnhancedLoggingService>(), this.serviceProvider.GetRequiredService<IApplicationSettingsService>(), this.serviceProvider.GetRequiredService<IActivityAuditService>());

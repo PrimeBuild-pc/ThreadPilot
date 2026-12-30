@@ -3,7 +3,7 @@ namespace ThreadPilot.Cli
     using System.CommandLine;
     using ThreadPilot.Cli.Protocol;
 
-    /// <summary>tp powerplan list | active | set | default, tp monitor status | start | stop.</summary>
+    /// <summary>tp powerplan list | active | set | default | import | delete | anti-stutter, tp monitor status | start | stop.</summary>
     internal static class PowerPlanCommands
     {
         public static Command PowerPlan()
@@ -15,6 +15,7 @@ namespace ThreadPilot.Cli
             group.Subcommands.Add(PlanCommand("default", "Set the plan ThreadPilot restores when no associated process runs.", "powerplan.default"));
             group.Subcommands.Add(Import());
             group.Subcommands.Add(Delete());
+            group.Subcommands.Add(AntiStutter());
             return group;
         }
 
@@ -38,6 +39,17 @@ namespace ThreadPilot.Cli
 
                 return CliOutput.RunWriteAsync(parsed, "powerplan.import", ct, ("name", Path.GetFileName(path)), ("content", Convert.ToBase64String(File.ReadAllBytes(path))));
             });
+            return command;
+        }
+
+        private static Command AntiStutter()
+        {
+            var cStatesOff = new Option<bool>("--cstates-off") { Description = "Create the C-States off variant: hotter, more power, can lower boost; avoid on laptops on battery. Not the recommended one." };
+            var command = new Command(
+                "anti-stutter",
+                "Create a power plan from a copy of the active one that keeps the processor at 100% with core parking off. Not activated: bind it to one game and compare, average FPS can be slightly lower.")
+            { cStatesOff, CliOutput.DryRunOption };
+            command.SetAction((parsed, ct) => CliOutput.RunWriteAsync(parsed, "powerplan.antistutter", ct, ("cstatesOff", parsed.GetValue(cStatesOff))));
             return command;
         }
 

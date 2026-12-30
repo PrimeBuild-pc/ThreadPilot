@@ -881,6 +881,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Examiner les réglages du jeu</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Comparer deux captures</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">Encore des saccades à l’apparition de nouveaux effets ? La compilation des shaders peut en être la cause :</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Enregistrer le rapport modifié…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Enregistrez ou chargez deux passages de la même scène, puis comparez les temps d'image.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">Charger un CSV…</sys:String>
@@ -910,7 +911,7 @@
     <sys:String x:Key="CaptureComparison_Arm">Choisir le jeu…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Démarrer le segment</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">Images détectées. Démarrez quand vous êtes prêt, ou appuyez sur Ctrl+Alt+F9 en jeu.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 est requis (Program Files).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 / 2.6.1 est requis (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Plusieurs copies du jeu sont ouvertes. Fermez les autres et réessayez.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Délai dépassé en attendant les images.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">Le PC s’est mis en veille pendant la capture, elle a donc été rejetée. Recommencez l’enregistrement.</sys:String>
@@ -1691,6 +1692,30 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Conformes à la suggestion : {0} sur {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU prise au jeu</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Mettre {0} en arrière-plan</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">Aucune saccade : aucune image au-dessus de {0} ms.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">{0} saccades : images au-dessus de {1} ms, sur {2}.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">La trace de l'ordonnanceur a perdu des événements : ces saccades ne sont pas attribuées.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">Saccades non attribuées : la trace de l'ordonnanceur n'a pas fonctionné.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} saccades sur {2} coïncident avec {0} utilisant le processeur pendant que le jeu l'attendait ({3} ms au total ; aussi dans {4} % des images normales).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} saccades sur {2} coïncident avec des interruptions de {0} sur le processeur du jeu ({3} ms au total ; aussi dans {4} % des images normales).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">{0} saccades : le jeu avait son processeur. Cause non trouvée.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">{0} saccades : c'est le jeu qui attendait (GPU, disque ou verrou). Cause non trouvée.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">Une coïncidence ne prouve pas la cause. Changez une seule chose, capturez à nouveau et comparez.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">Saccades</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} a été ajouté aux applications en arrière-plan de Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} a été ajouté aux applications en arrière-plan de Game Boost. Game Boost est désactivé : activez-le dans les réglages.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Créer le mode Anti-saccades (recommandé)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Copie du mode actif avec le processeur à 100 % et sans core parking. Non activé : associez-le à un jeu.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Créer le mode sans C-States</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU toujours à 100 % (C-States désactivés) : plus chaud et plus gourmand.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Maintient le processeur à 100 % avec le core parking désactivé.&#10;&#10;Ce n'est pas un gain général de FPS : associez-le à un seul jeu et comparez. Les FPS moyens peuvent être un peu plus bas ; jugez sur les 1 % low et le temps d'image.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Comme Anti-saccades, et garde en plus tous les cœurs éveillés (C-States désactivés).&#10;&#10;La température et la consommation au repos sont plus élevées, et certains CPU montent moins haut en boost. À éviter sur un portable sur batterie. Testez jeu par jeu ; la variante recommandée est Anti-saccades.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">Sur Ryzen 5000, les correctifs du BIOS comptent plus que le mode : mettez AGESA à jour, réglez XMP/EXPO avec FCLK 1:1 et Power Supply Idle Control = Typical Current Idle.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">Sur AMD, l'option BIOS Global C-State Control = Disabled est plus propre : le pilote d'inactivité AMD traite ce réglage différemment.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Une partie du gain lors de notre test Intel venait de réglages ThrottleStop, que ThreadPilot ne modifie pas.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">Créer le mode ? Le mode actif n'est pas changé.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">Création du mode de gestion de l'alimentation {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} créé, non activé. Associez-le à un jeu sur la page Règles.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} existait déjà : ses réglages ont été réécrits. Associez-le à un jeu sur la page Règles.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Impossible de créer le mode {0}</sys:String>
 </ResourceDictionary>

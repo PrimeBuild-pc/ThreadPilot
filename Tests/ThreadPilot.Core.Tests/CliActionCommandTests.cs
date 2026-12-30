@@ -124,7 +124,7 @@ namespace ThreadPilot.Core.Tests
             associations.Setup(a => a.SetDefaultPowerPlanAsync(balanced.Guid, "Balanced")).ReturnsAsync(true);
             var monitor = new Mock<IProcessMonitorManagerService>();
             var dispatcher = NewDispatcher();
-            PowerPlanCliCommands.Register(dispatcher, plans.Object, associations.Object, monitor.Object);
+            PowerPlanCliCommands.Register(dispatcher, plans.Object, associations.Object, monitor.Object, new Mock<ICpuTopologyProvider>().Object);
 
             var dry = (await OkAsync(dispatcher, "powerplan.set", """{"plan":"ultimate performance","dryRun":true}"""))[0];
             Assert.Equal((CliChange.WouldChange, "Balanced", "Ultimate Performance"), (Str(dry, "status"), Str(dry, "before"), Str(dry, "after")));
@@ -160,7 +160,7 @@ namespace ThreadPilot.Core.Tests
             try
             {
                 var dispatcher = NewDispatcher();
-                PowerPlanCliCommands.Register(dispatcher, plans.Object, new Mock<IProcessPowerPlanAssociationService>().Object, new Mock<IProcessMonitorManagerService>().Object);
+                PowerPlanCliCommands.Register(dispatcher, plans.Object, new Mock<IProcessPowerPlanAssociationService>().Object, new Mock<IProcessMonitorManagerService>().Object, new Mock<ICpuTopologyProvider>().Object);
                 var content = Convert.ToBase64String("regf-plan"u8.ToArray());
 
                 await OkAsync(dispatcher, "powerplan.import", $$"""{"name":"C:\\x\\gaming.pow","content":"{{content}}","dryRun":true}""");
@@ -194,7 +194,7 @@ namespace ThreadPilot.Core.Tests
             plans.Setup(p => p.GetActivePowerPlan()).ReturnsAsync(balanced);
             plans.Setup(p => p.DeletePowerPlanAsync(gaming.Guid)).ReturnsAsync(true);
             var dispatcher = NewDispatcher();
-            PowerPlanCliCommands.Register(dispatcher, plans.Object, new Mock<IProcessPowerPlanAssociationService>().Object, new Mock<IProcessMonitorManagerService>().Object);
+            PowerPlanCliCommands.Register(dispatcher, plans.Object, new Mock<IProcessPowerPlanAssociationService>().Object, new Mock<IProcessMonitorManagerService>().Object, new Mock<ICpuTopologyProvider>().Object);
 
             Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(dispatcher, "powerplan.delete", """{"plan":"balanced"}""")).Error!.Code);
             await OkAsync(dispatcher, "powerplan.delete", """{"plan":"gaming","dryRun":true}""");

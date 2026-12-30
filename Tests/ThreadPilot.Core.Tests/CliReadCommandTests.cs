@@ -178,7 +178,7 @@ namespace ThreadPilot.Core.Tests
             var monitor = new Mock<IProcessMonitorManagerService>();
             monitor.SetupGet(m => m.IsRunning).Returns(true);
             monitor.SetupGet(m => m.Status).Returns("Running");
-            var dispatcher = Dispatcher(d => PowerPlanCliCommands.Register(d, plans.Object, associations.Object, monitor.Object));
+            var dispatcher = Dispatcher(d => PowerPlanCliCommands.Register(d, plans.Object, associations.Object, monitor.Object, new Mock<ICpuTopologyProvider>().Object));
 
             Assert.True((await OkAsync(dispatcher, "powerplan.list", "{}"))[0].GetProperty("active").GetBoolean());
             var active = await OkAsync(dispatcher, "powerplan.active", "{}");
