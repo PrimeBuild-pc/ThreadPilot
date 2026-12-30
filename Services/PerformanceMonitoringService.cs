@@ -19,9 +19,9 @@ namespace ThreadPilot.Services
         private readonly IEnhancedLoggingService enhancedLoggingService;
         private readonly Queue<SystemPerformanceMetrics> historicalData;
         private readonly object counterInitializationLock = new();
-        private PerformanceCounter? totalCpuCounter;
+        private ProcessorCycleSampler? totalCpuSampler;
         private PerformanceCounter? memoryCounter;
-        private readonly List<(int LogicalProcessorIndex, PerformanceCounter Counter)> cpuCoreCounters;
+        private ProcessorCycleSampler? cpuCoreSampler;
         private System.Threading.Timer? monitoringTimer;
         private readonly object totalMemoryCacheLock = new();
         private readonly TimeSpan totalPhysicalMemoryCacheDuration = TimeSpan.FromMinutes(5);
@@ -57,8 +57,6 @@ namespace ThreadPilot.Services
         private static readonly TimeSpan FirstMonitoringTickDelay = TimeSpan.FromSeconds(1);
         private const int HistoricalDataCapacity = 1000;
         private const double Gen2PauseAlertThresholdMs = 100;
-        private const int LegacyProcessorCategoryInstanceLimit = 64;
-        private const string GroupAwareProcessorCategory = "Processor Information";
 
         public event EventHandler<PerformanceMetricsUpdatedEventArgs>? MetricsUpdated;
 
@@ -75,7 +73,6 @@ namespace ThreadPilot.Services
             this.settingsService = settingsService;
             this.enhancedLoggingService = enhancedLoggingService;
             this.historicalData = new Queue<SystemPerformanceMetrics>(HistoricalDataCapacity);
-            this.cpuCoreCounters = new List<(int LogicalProcessorIndex, PerformanceCounter Counter)>();
         }
 
         // Creating and reading performance counters and querying WMI block: never do it on the caller's (UI) thread.
@@ -143,19 +140,12 @@ namespace ThreadPilot.Services
 
             try
             {
-                this.EnsureCpuCoreCountersInitialized();
+                var sampler = this.EnsureCpuCoreSamplerInitialized();
                 var topology = await this.cpuTopologyService.DetectTopologyAsync().ConfigureAwait(false);
-
-                (int LogicalProcessorIndex, PerformanceCounter Counter)[] counters;
-                lock (this.counterInitializationLock)
-                {
-                    counters = this.cpuCoreCounters.ToArray();
-                }
-
                 await WaitForFirstSampleAsync(this.coreCountersPrimedAtMs).ConfigureAwait(false);
 
                 coreUsages.AddRange(BuildCpuCoreUsages(
-                    counters.Select(counter => (counter.LogicalProcessorIndex, (double)counter.Counter.NextValue())),
+                    sampler?.Sample().Select((usage, index) => (index, usage)) ?? [],
                     topology));
             }
             catch (Exception ex)
@@ -169,14 +159,23 @@ namespace ThreadPilot.Services
         internal static List<CpuCoreUsage> BuildCpuCoreUsages(
             IEnumerable<(int LogicalProcessorIndex, double Usage)> samples,
             CpuTopologyModel? topology) =>
-            samples.Select(sample => new CpuCoreUsage
+            samples.Select(sample =>
             {
-                CoreId = sample.LogicalProcessorIndex,
-                CoreName = $"Core {sample.LogicalProcessorIndex}",
-                Usage = sample.Usage,
-                CoreType = DetermineCoreType(sample.LogicalProcessorIndex, topology),
-                IsHyperThreaded = IsHyperThreadedCore(sample.LogicalProcessorIndex, topology),
-                PhysicalCoreId = GetPhysicalCoreId(sample.LogicalProcessorIndex, topology),
+                var core = topology?.LogicalCores.FirstOrDefault(item => item.LogicalCoreId == sample.LogicalProcessorIndex);
+                return new CpuCoreUsage
+                {
+                    CoreId = sample.LogicalProcessorIndex,
+                    CoreName = $"Core {sample.LogicalProcessorIndex}",
+                    Usage = sample.Usage,
+                    CoreType = core?.CoreType switch
+                    {
+                        CpuCoreType.PerformanceCore => "P-Core",
+                        CpuCoreType.EfficiencyCore => "E-Core",
+                        _ => "Standard",
+                    },
+                    IsHyperThreaded = core?.IsHyperThreaded == true,
+                    PhysicalCoreId = core?.PhysicalCoreId ?? sample.LogicalProcessorIndex,
+                };
             }).ToList();
 
         public Task<MemoryUsageInfo> GetMemoryUsageAsync() => Task.Run(this.CollectMemoryUsage);
@@ -388,125 +387,38 @@ namespace ThreadPilot.Services
             return Task.CompletedTask;
         }
 
-        private void InitializeCpuCoreCounters()
-        {
-            var tempCounters = new List<(int LogicalProcessorIndex, PerformanceCounter Counter)>();
-
-            try
-            {
-                var coreCount = Environment.ProcessorCount;
-
-                var useGroupAwareCategory = coreCount > LegacyProcessorCategoryInstanceLimit &&
-                    PerformanceCounterCategory.Exists(GroupAwareProcessorCategory);
-
-                for (int i = 0; i < coreCount; i++)
-                {
-                    var instanceName = useGroupAwareCategory
-                        ? $"{i / LegacyProcessorCategoryInstanceLimit},{i % LegacyProcessorCategoryInstanceLimit}"
-                        : i.ToString();
-                    var categoryName = useGroupAwareCategory
-                        ? GroupAwareProcessorCategory
-                        : "Processor";
-
-                    try
-                    {
-                        tempCounters.Add((i, this.CreatePrimedCounter(categoryName, "% Processor Time", instanceName)));
-                    }
-                    catch (Exception ex) when (ex is InvalidOperationException or UnauthorizedAccessException)
-                    {
-                        this.logger.LogWarning(
-                            ex,
-                            "Skipping CPU core counter for instance '{Instance}' in category '{Category}'",
-                            instanceName,
-                            categoryName);
-                    }
-                }
-
-                if (tempCounters.Count == 0)
-                {
-                    this.logger.LogWarning("No CPU core performance counters could be initialized");
-                    return;
-                }
-
-                this.coreCountersPrimedAtMs = Environment.TickCount64;
-                this.cpuCoreCounters.Clear();
-                this.cpuCoreCounters.AddRange(tempCounters);
-
-                this.logger.LogInformation(
-                    "Initialized {CounterCount} of {CoreCount} CPU core performance counters (category: {Category})",
-                    tempCounters.Count,
-                    coreCount,
-                    useGroupAwareCategory ? GroupAwareProcessorCategory : "Processor");
-            }
-            catch (Exception ex)
-            {
-                this.logger.LogError(ex, "Error initializing CPU core counters");
-                foreach (var counter in tempCounters)
-                {
-                    try
-                    {
-                        counter.Counter.Dispose();
-                    }
-                    catch
-                    {
-                        // Best effort cleanup for partially initialized counters.
-                    }
-                }
-
-                throw;
-            }
-        }
-
         private void EnsureSystemCountersInitialized()
         {
-            if (this.disposed || (this.totalCpuCounter != null && this.memoryCounter != null))
+            if (this.disposed || (this.totalCpuSampler != null && this.memoryCounter != null))
             {
                 return;
             }
 
             lock (this.counterInitializationLock)
             {
-                if (this.disposed || (this.totalCpuCounter != null && this.memoryCounter != null))
+                if (this.disposed || (this.totalCpuSampler != null && this.memoryCounter != null))
                 {
                     return;
                 }
 
-                PerformanceCounter? totalCpu = null;
-                PerformanceCounter? memory = null;
-
-                try
-                {
-                    totalCpu = this.CreatePrimedCounter("Processor", "% Processor Time", "_Total");
-                    memory = this.CreatePrimedCounter("Memory", "Available MBytes");
-
-                    this.systemCountersPrimedAtMs = Environment.TickCount64;
-                    this.totalCpuCounter = totalCpu;
-                    this.memoryCounter = memory;
-                }
-                catch
-                {
-                    totalCpu?.Dispose();
-                    memory?.Dispose();
-                    throw;
-                }
+                var memory = this.CreatePrimedCounter("Memory", "Available MBytes");
+                this.totalCpuSampler = new ProcessorCycleSampler();
+                this.systemCountersPrimedAtMs = Environment.TickCount64;
+                this.memoryCounter = memory;
             }
         }
 
-        private void EnsureCpuCoreCountersInitialized()
+        private ProcessorCycleSampler? EnsureCpuCoreSamplerInitialized()
         {
-            if (this.disposed || this.cpuCoreCounters.Count > 0)
-            {
-                return;
-            }
-
             lock (this.counterInitializationLock)
             {
-                if (this.disposed || this.cpuCoreCounters.Count > 0)
+                if (!this.disposed && this.cpuCoreSampler == null)
                 {
-                    return;
+                    this.cpuCoreSampler = new ProcessorCycleSampler();
+                    this.coreCountersPrimedAtMs = Environment.TickCount64;
                 }
 
-                this.InitializeCpuCoreCounters();
+                return this.cpuCoreSampler;
             }
         }
 
@@ -545,7 +457,7 @@ namespace ThreadPilot.Services
             {
                 this.EnsureSystemCountersInitialized();
                 await WaitForFirstSampleAsync(this.systemCountersPrimedAtMs).ConfigureAwait(false);
-                return this.totalCpuCounter?.NextValue() ?? 0;
+                return this.totalCpuSampler?.Sample().Average() ?? 0;
             }
             catch (Exception ex)
             {
@@ -775,45 +687,6 @@ namespace ThreadPilot.Services
             return pauseDurations[pauseDurations.Length - 1].TotalMilliseconds;
         }
 
-        private static string DetermineCoreType(int coreId, CpuTopologyModel? topology)
-        {
-            if (topology?.HasIntelHybrid == true)
-            {
-                // Intel hybrid architecture
-                if (coreId < topology.PerformanceCores.Count())
-                {
-                    return "P-Core";
-                }
-                else
-                {
-                    return "E-Core";
-                }
-            }
-
-            return "Standard";
-        }
-
-        private static bool IsHyperThreadedCore(int coreId, CpuTopologyModel? topology)
-        {
-            if (topology?.HasHyperThreading != true)
-            {
-                return false;
-            }
-
-            // Simplified logic - in reality this would be more complex
-            return coreId >= topology.TotalPhysicalCores;
-        }
-
-        private static int GetPhysicalCoreId(int coreId, CpuTopologyModel? topology)
-        {
-            if (topology?.HasHyperThreading == true)
-            {
-                return coreId / 2; // Simplified - assumes 2 threads per core
-            }
-
-            return coreId;
-        }
-
         public void Dispose()
         {
             if (this.disposed)
@@ -831,17 +704,11 @@ namespace ThreadPilot.Services
 
             lock (this.counterInitializationLock)
             {
-                this.totalCpuCounter?.Dispose();
-                this.totalCpuCounter = null;
+                this.totalCpuSampler = null;
                 this.memoryCounter?.Dispose();
                 this.memoryCounter = null;
 
-                foreach (var counter in this.cpuCoreCounters)
-                {
-                    counter.Counter.Dispose();
-                }
-
-                this.cpuCoreCounters.Clear();
+                this.cpuCoreSampler = null;
             }
         }
     }

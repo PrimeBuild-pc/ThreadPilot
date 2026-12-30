@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">עדיפות זיכרון</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">עדיפות I/O</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">מצב הקצאת מעבד</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">בדוק שוב את זיקת המעבד פעם אחת לאחר ההפעלה</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">השהיה בשניות (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">בחר ליבות מעבד והשתמש במצב ״מסכת זיקה״. אם הזיקה השתנתה, הבדיקה תשחזר את המסכה השמורה.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">הזן מספר שלם של שניות בין 1 ל־3600.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">השאר את המערכת ערה כשהתהליך פועל</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">בחר מסכת מעבד שמורה לליבות של כלל זה. מסכות נערכות בדף מסכות המעבד.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">מסכת מעבד (קובעת את הליבות; המצב שלמעלה קובע CPU Sets או זיקה)</sys:String>
@@ -325,7 +329,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">מעבד אידיאלי {0} (לא המעבד שבו הוא רץ).</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">הזיקה הקשיחה אינה כוללת הקצאה זו.</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">החל ליבות</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">החלת בחירת המעבדים הממתינה במצב שנבחר ואימות המצב ב-Windows</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">החל הקצאת מעבד ושמור ככלל</sys:String>
     
     <sys:String x:Key="ProcessView_SetCpuPriority">הגדר עדיפות מעבד</sys:String>
@@ -339,7 +342,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">מחק כלל שמור</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">מסיר את הכלל השמור של התהליך, כך ש-ThreadPilot יפסיק להחיל אותו בהפעלתו.</sys:String>
     
-    <sys:String x:Key="ProcessView_LastAction">הפעולה האחרונה של ThreadPilot:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">הפעולה האחרונה של ThreadPilot</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">רענון רשימת התהליכים</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">טען עוד</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">טעינת תהליכים נוספים</sys:String>
@@ -364,7 +367,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">פתח את מיקום קובץ ההפעלה</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">נקה CPU Sets</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">בחירת המסכה הממתינה לפעולות זיקה בתפריט ההקשר של השורה</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">  עדיפות</sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">מעבד: לא זמין</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">זיכרון: לא זמין</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">עדיפות מעבד: לא זמינה</sys:String>
@@ -386,16 +388,19 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">מעל הרגיל</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">מתחת לרגיל</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">גבוהה</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">במנוחה</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">נמוכה</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">רגילה</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">זמן אמת</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">אצווה</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">מותאם אישית</sys:String>
     
     <sys:String x:Key="ProcessView_HasWindow">יש חלון</sys:String>
     <sys:String x:Key="ProcessView_ID">ID</sys:String>
     <sys:String x:Key="ProcessView_MemoryMb">זיכרון (MB)</sys:String>
+    <sys:String x:Key="ProcessView_ColNetwork">רשת</sys:String>
+    <sys:String x:Key="ProcessView_ColDisk">דיסק</sys:String>
+    <sys:String x:Key="ProcessView_Download">הורדה</sys:String>
+    <sys:String x:Key="ProcessView_Upload">העלאה</sys:String>
+    <sys:String x:Key="ProcessView_DiskRead">קריאה</sys:String>
+    <sys:String x:Key="ProcessView_DiskWrite">כתיבה</sys:String>
     <sys:String x:Key="ProcessView_Priority">עדיפות</sys:String>
     <sys:String x:Key="ProcessView_Rules">כללים</sys:String>
     <sys:String x:Key="ProcessView_Name">שם</sys:String>
@@ -424,7 +429,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">אירועי ניטור תהליכים</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">התראות שגיאה</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">התראות Game Boost</sys:String>
-    <sys:String x:Key="SettingsView_Duration">משך (ms):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">בדוק התראה</sys:String>
     
     <sys:String x:Key="SettingsView_SystemTray">מגש המערכת</sys:String>
@@ -659,6 +663,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">בידוד מעביר גם יישומים משניים נוספים (כלי עזר של משגרים, נגני מדיה, יישומי משרד) ומעביר את יישומי הרקע הנבחרים למצב יעילות (EcoQoS). במעבד זה Windows עדיין ממקם את המשחק.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">העלה את עדיפות המשחק ל„מעל הרגיל”</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">ניסיוני: מדוד זאת במשחקים שלך. אף פעם לא High או Realtime.</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">שחרור יישומי רקע במעבר לחלון אחר</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">אחרי 10 שניות בחלון אחר, יישומי הרקע מקבלים בחזרה את הליבות שלהם עד שתחזרו למשחק.</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">יציאה מ-{0}: יישומי הרקע שוחררו</sys:String>
     <sys:String x:Key="GameBoost_Lists">משחקים ויישומים</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">משחקים שנוספו ידנית (שם קובץ הפעלה או נתיב מלא בכל שורה)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">משחקים שלעולם לא יואצו</sys:String>
@@ -818,12 +825,11 @@
     <sys:String x:Key="Settings_ImportReplaceRules">החלף ב-{0} כללים מיובאים</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">החל</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">האוטומציה מושהית. שינויים ידניים עדיין פועלים; כללים שמורים אינם מוחלים עד לחידוש הניטור.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">בטל את השינוי האחרון</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">תהליכים מוצגים</sys:String>
     <sys:String x:Key="Rules_PendingChanges">שינויים שלא נשמרו</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">העדיפות הקודמת שוחזרה.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">ההגדרות הקודמות שוחזרו.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">מצב יעילות (EcoQoS)</sys:String>
@@ -841,7 +847,6 @@
     <sys:String x:Key="ProcessView_Columns">עמודות</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">עדיפות</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">ליבות מעבד</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">כלל</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">מעבד</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">זיכרון</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
@@ -898,6 +903,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">נדרש Intel PresentMon 2.6.0 ‏(Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">פועלים כמה עותקים של המשחק. סגור את המיותרים ונסה שוב.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">תם הזמן בהמתנה לפריימים.</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">המחשב עבר למצב שינה במהלך הלכידה, ולכן היא נמחקה. יש להקליט אותה שוב.</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">המשחק נסגר לפני סיום הקטע.</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">מודד 30 שניות…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">אותרו פריימים. התחל את הקטע כשתהיה מוכן.</sys:String>
@@ -906,6 +912,35 @@
     <sys:String x:Key="CaptureComparison_CancelCapture">ביטול</sys:String>
     <sys:String x:Key="CaptureComparison_GameFilter">קובץ ההפעלה של המשחק</sys:String>
     <sys:String x:Key="CaptureComparison_Saved">{0} נשמר</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextHeading">הקשר הלכידה</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextNote">להפרש שנמדד יכולות להיות כמה סיבות. השורות המודגשות השתנו בין A ל-B, אך זה לא מוכיח שהן גרמו לתוצאה.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextProcess">תהליך</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMeasured">נמדד</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextPriority">עדיפות</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextAffinity">זיקת מעבד</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuSets">CPU Sets</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextRules">כללים שמורים</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextGameBoost">Game Boost</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextPowerPlan">תוכנית צריכת חשמל</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextChanges">שינויים במהלך המדידה</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextAppVersion">גרסת ThreadPilot</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextUnavailable">לא זמין</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">התהליכים האחרים העמוסים ביותר (ממוצע מעבד)</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">הגורם הסביר לפריימים איטיים</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">אין פריימים איטיים</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: ‏{1}% מעבד בשניות עם פריימים איטיים, {2}% בשאר הזמן</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">הגורם לא נמצא</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextNothing">אין</sys:String>
+    <sys:String x:Key="CaptureComparison_On">פעיל</sys:String>
+    <sys:String x:Key="CaptureComparison_Off">כבוי</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMissing">אין קובץ הקשר ליד קובץ ה-CSV הזה. עדיין אפשר להשוות את מדדי הפריימים.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextInvalid">לא ניתן לקרוא את קובץ ההקשר. עדיין אפשר להשוות את מדדי הפריימים.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextUnsupported">גרסת קובץ ההקשר אינה נתמכת. עדיין אפשר להשוות את מדדי הפריימים.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMismatch">קובץ ההקשר שייך לקובץ CSV אחר. עדיין אפשר להשוות את מדדי הפריימים.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSaveFailed">{0} נשמר ללא קובץ ההקשר. עדיין אפשר להשוות את ה-CSV.</sys:String>
+    <sys:String x:Key="CaptureComparison_CompanionText">בבעיות פסיקות של מנהלי התקנים (ISR/DPC), בדקו גם את הדף Interrupts ומדדו בעצמכם עם LatencyMon.</sys:String>
+    <sys:String x:Key="CaptureComparison_OpenInterrupts">פתיחת Interrupts</sys:String>
+    <sys:String x:Key="CaptureComparison_OpenLatencyMon">מדריך LatencyMon (אינטרנט)</sys:String>
     <sys:String x:Key="CaptureComparison_Discarded">הלכידה בוטלה ונמחקה.</sys:String>
     <sys:String x:Key="CaptureComparison_Cancelled">הלכידה בוטלה.</sys:String>
     <sys:String x:Key="CaptureComparison_DetectionTimeout">תם הזמן לאיתור המשחק.</sys:String>
@@ -954,7 +989,7 @@
     <sys:String x:Key="InterruptsView_Restore">שחזר</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">פריסה מוצעת</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">פריסה מוצעת</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">ליבה אחת לכל תפקיד (גרפיקה, USB, רשת, שמע), אף פעם לא מעבד 0 ובמרחק מהליבות ש-Game Boost מקצה למשחק הפועל.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">ליבה אחת לכל תפקיד (גרפיקה, USB, רשת, שמע), אף פעם לא מעבד 0 ובמרחק מהליבות ש-Game Boost מקצה למשחק הפועל. אם Windows מדרג את הליבות, הליבות המועדפות משמשות אחרונות.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">החל פריסה</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">RSS ברשת</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling מחלק את עבודת קליטת הרשת בין ליבות. ThreadPilot מעביר את הליבה הראשונה שלו ממעבד 0 ומליבות המשחק.</sys:String>
@@ -980,8 +1015,14 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">ההתקן מושבת או אינו פועל.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">אין קישור למתאם הרשת. חבר אותו קודם.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">מנהל ההתקן אינו חושף MSI, ולכן לא ניתן להחליף.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">החומרה אינה תומכת ב-MSI, ולכן לא ניתן להפעיל אותו.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI כובה מחוץ ל-ThreadPilot, בדרך כלל על ידי חבילת מנהל ההתקן, ולכן ThreadPilot אינו כופה אותו.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">החומרה תומכת רק ב-MSI, ללא פסיקות מבוססות קו, ולכן לא ניתן לכבות את MSI.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">חומרה: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">חומרה: {0} · עד {1} הודעות</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">כבר מוגדר</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">יוגדר</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. בליבת השמע, כי מחובר אליו {1} ללא עכבר או מקלדת</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">תוכניות {0:F1}% · מנהלי התקנים {1:F1}% · {2:N0} פסיקות/שנייה</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">מבוסס קו</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">לא חשוף</sys:String>
@@ -1423,7 +1464,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">מוצגת הקצאת המעבדים הרכה הנוכחית. בחרו מסכת ליבות כדי להכין שינוי.</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">מסכת ליבות ממתינה: 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">מסכת ליבות ממתינה: לא נבחרו ליבות</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">בחירת המעבדים מוכנה. השתמשו ב"החל הקצאת מעבדים" כדי להחיל אותה.</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">בחירת המעבד ממתינה. השתמש ב"החל" כדי להחיל אותה.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">כללים קבועים אינם זמינים.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">שגיאה בהחלת הקצאת המעבדים: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">שגיאה בהגדרת העדיפות: {0}</sys:String>
@@ -1518,6 +1559,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot לא הצליח למנוע את מצב השינה של המערכת עבור תהליך זה.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">הכלל הקבוע הוחל.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot לא הצליח להחיל את כלל עדיפות הזיכרון השמור.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot לא הצליח לשחזר את זיקת המעבד השמורה לאחר ההפעלה: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot ביקש את העדיפות השמורה, אך התהליך דיווח על עדיפות אחרת.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot ביקש את העדיפות השמורה, אך לא הצליח לאמת את עדיפות התהליך.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot לא הצליח להחיל את כלל העדיפות השמור.</sys:String>
@@ -1586,7 +1628,6 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">נדרש שם תוכנית צריכת החשמל</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">ליבות פיזיות ({0}) - {1} ליבות</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">ניקוי ThreadPilot לפני הסרת ההתקנה</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">בחירת מסכה כאן רק עורכת את ההגדרה הקבועה מראש. זיקת המעבד לא משתנה עד שתחיל אותה על תהליך או תשמור אותה בכלל תהליך.</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">בחירת מסכה כאן רק עורכת את ההגדרה הקבועה מראש. זיקת המעבד לא משתנה עד שתחיל אותה על תהליך או תשמור אותה בכלל תהליך.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">בשימוש</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">מדדים חיים:</sys:String>
@@ -1603,4 +1644,53 @@
     <sys:String x:Key="Rules_StatusFailedFormat">נכשל: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">הגישה נדחתה</sys:String>
     <sys:String x:Key="Rules_StatusProtected">נחסם על ידי הגנת התהליך</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">אפליקציות</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">תהליכי רקע</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">תהליכי Windows</sys:String>
+    <sys:String x:Key="ProcessView_Summary">פועלים: {0} · עם כללים: {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">‏Game Boost פעיל</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">‏Game Boost כבוי</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">החל ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">הוחל: {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">לא הוחל: {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">בטל</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">הגדרה מוכנה או מסכה שמורה ככלל</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">הגדרת מעבד מוכנה או מסכה שמורה</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">שמור כלל</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">שמור והחל עכשיו</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">פרטי מעבד</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">לא זמין מעל 64 מעבדים לוגיים, השתמש במסכה שמורה</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">תוכנית: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">מעבדים לוגיים ({0}): {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">מצב הקצאה: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">עדיין אין כלל: ייווצר כלל חדש.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">מעדכן את הכלל "{0}": רק הקצאת המעבד משתנה.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">הכלל כבוי כעת ויופעל.</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">הוחל על התהליך הפועל.</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">לא הוחל על התהליך הפועל: {0}</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">הצגת ההתקנים המוגדרים בכל מעבד</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">הצגת פרטי ההתקן: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">עומס ISR/DPC שנמדד: לא זמין</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">עומס ISR/DPC שנמדד: {0:F2}% · {1:N0} פסיקות/שנ'</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">מוגדרים במעבד זה:</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">הגדרה: אין התקן שהוקצה למעבד זה</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">מנהלי התקנים שרצו בעיקר כאן (שיוך לא ודאי): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0} (לקריאה בלבד)</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">מוצגים {0} מתוך {1} מעבדים לוגיים (קבוצת מעבדים 0). העומס נלקח מדגימה אחת של {2} שניות.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">ההגדרה היא מה ש-Windows הוגדר להשתמש בו: שינוי נכנס לתוקף אחרי הפעלה מחדש של ההתקן או של Windows.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">השיוך למנהלי התקנים אינו ודאי: מנהל התקן מופיע רק ליד המעבד שבו רץ הכי הרבה, והוא יכול לרוץ גם באחרים.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">השיוך למנהלי התקנים אינו זמין: נדרשת מדידה שבה המעקב אחר מנהלי ההתקנים הצליח.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">ברירת המחדל של מנהל ההתקן (Windows בוחר, ללא מעבד קבוע): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">מפוזרים בין המעבדים על ידי מנהל ההתקן, ללא מעבד קבוע: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">מדיניות הקצאה אחרת של Windows, ללא מעבד נבחר: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">RSS של הרשת, בנפרד מזיקת הפסיקות: {0}</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">ליבות: {0} · תהליכונים: {1} · SMT פעיל</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">ליבות: {0} · תהליכונים: {1} · SMT כבוי</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">כללים: {0} · הוחלו: {1} · נכשלו: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">פעילה: {0} · תוכניות: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">לפי ההמלצה: {0} מתוך {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">מעבד שנלקח מהמשחק</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">העברת {0} לרקע</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">{0} נוסף ליישומי הרקע של Game Boost</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} נוסף ליישומי הרקע של Game Boost. ‏Game Boost כבוי: אפשר להפעיל אותו בהגדרות.</sys:String>
 </ResourceDictionary>

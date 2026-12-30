@@ -268,6 +268,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Приоритет памяти</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Приоритет ввода-вывода</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Режим назначения ЦП</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Повторно проверить привязку к ядрам один раз после запуска</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Задержка в секундах (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">Выберите ядра и режим «Маска привязки». Если привязка изменится, при проверке будет восстановлена сохранённая маска.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Введите целое число секунд от 1 до 3600.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Не давать системе засыпать, пока процесс работает</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Выберите сохранённую маску CPU для ядер этого правила. Маски редактируются на странице «Маски CPU».</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Шаблон маски ЦП (задаёт ядра; режим выше определяет CPU Sets или привязку)</sys:String>
@@ -329,7 +333,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">Идеальный ЦП {0} (не тот, на котором поток выполняется).</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">Жёсткая affinity не включает это назначение.</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">Применить ядра</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">Применяет выбор ЦП в выбранном режиме и проверяет состояние Windows.</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">Применить назначение ЦП и сохранить правило</sys:String>
 
     <sys:String x:Key="ProcessView_SetCpuPriority">Установить приоритет CPU</sys:String>
@@ -343,7 +346,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">Удалить сохранённое правило</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">Удаляет сохранённое правило для этого процесса, чтобы ThreadPilot больше не применял его при запуске процесса.</sys:String>
 
-    <sys:String x:Key="ProcessView_LastAction">Последнее действие ThreadPilot:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">Последнее действие ThreadPilot</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">Обновить список процессов</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">Загрузить больше</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">Загрузить больше процессов</sys:String>
@@ -368,7 +371,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">Открыть расположение исполняемого файла</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">Очистить наборы CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">Выберите ожидающую маску для действий привязки контекстного меню строки.</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">Приоритет</sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">CPU: недоступен</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">Память: недоступна</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">CPU приоритет: недоступен</sys:String>
@@ -390,16 +392,19 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">Выше нормы</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">Ниже нормы</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">Высокий</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">Простой</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">Низкий</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">Нормальный</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">В реальном времени</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">Пакетный</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">Пользовательский</sys:String>
 
     <sys:String x:Key="ProcessView_HasWindow">Имеет окно</sys:String>
     <sys:String x:Key="ProcessView_ID">идентификатор</sys:String>
     <sys:String x:Key="ProcessView_MemoryMb">Память (MB)</sys:String>
+    <sys:String x:Key="ProcessView_ColNetwork">Сеть</sys:String>
+    <sys:String x:Key="ProcessView_ColDisk">Диск</sys:String>
+    <sys:String x:Key="ProcessView_Download">Загрузка</sys:String>
+    <sys:String x:Key="ProcessView_Upload">Отдача</sys:String>
+    <sys:String x:Key="ProcessView_DiskRead">Чтение</sys:String>
+    <sys:String x:Key="ProcessView_DiskWrite">Запись</sys:String>
     <sys:String x:Key="ProcessView_Priority">Приоритет</sys:String>
     <sys:String x:Key="ProcessView_Rules">Правила</sys:String>
     <sys:String x:Key="ProcessView_Name">Имя</sys:String>
@@ -428,7 +433,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">События мониторинга процесса</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">Уведомления об ошибках</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">Уведомления Game Boost</sys:String>
-    <sys:String x:Key="SettingsView_Duration">Длительность (мс):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">Тестовое уведомление</sys:String>
 
     <sys:String x:Key="SettingsView_SystemTray">Системный трей</sys:String>
@@ -663,6 +667,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">Изоляция также переносит другие второстепенные приложения (помощники лаунчеров, медиаплееры, офисные приложения) и включает для выбранных фоновых приложений режим эффективности (EcoQoS). На этом ЦП игру размещает Windows.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">Повысить приоритет игры до «Выше среднего»</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Экспериментально: проверьте на своих играх. Никогда «Высокий» или «Реального времени».</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Освобождать фоновые приложения при переключении окна</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">Через 10 секунд в другом окне фоновые приложения получают свои ядра обратно, пока вы не вернётесь в игру.</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">Выход из {0}: фоновые приложения освобождены</sys:String>
     <sys:String x:Key="GameBoost_Lists">Игры и приложения</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">Игры, добавленные вручную (имя исполняемого файла или полный путь, по одному в строке)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">Игры, которые никогда не ускоряются</sys:String>
@@ -822,12 +829,11 @@
     <sys:String x:Key="Settings_ImportReplaceRules">заменить {0} импортированными правилами</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">Применить</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">Автоматизация приостановлена. Ручные изменения работают; сохранённые правила не применяются до возобновления мониторинга.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Отменить последнее изменение</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">процессов показано</sys:String>
     <sys:String x:Key="Rules_PendingChanges">Несохранённые изменения</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">Предыдущий приоритет восстановлен.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">Предыдущие настройки восстановлены.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Режим эффективности (EcoQoS)</sys:String>
@@ -845,7 +851,6 @@
     <sys:String x:Key="ProcessView_Columns">Столбцы</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">Приоритет</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">Ядра CPU</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">Правило</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">Память</sys:String>
     <sys:String x:Key="ProcessView_RowIo">Ввод-вывод</sys:String>
@@ -908,6 +913,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">Требуется Intel PresentMon 2.6.0 (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Запущено несколько копий игры. Закройте лишние и повторите.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Истекло время ожидания кадров.</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">Во время захвата компьютер перешёл в спящий режим, поэтому запись отброшена. Запишите её ещё раз.</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">Игра закрылась до окончания отрезка.</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">Измерение 30 с…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">Кадры обнаружены. Начните отрезок, когда будете готовы.</sys:String>
@@ -916,6 +922,35 @@
     <sys:String x:Key="CaptureComparison_CancelCapture">Отмена</sys:String>
     <sys:String x:Key="CaptureComparison_GameFilter">Исполняемый файл игры</sys:String>
     <sys:String x:Key="CaptureComparison_Saved">Сохранено: {0}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextHeading">Условия захвата</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextNote">У измеренной разницы может быть несколько причин. Выделенные строки изменились между A и B, но это не доказывает, что именно они повлияли на результат.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextProcess">Процесс</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMeasured">Время измерения</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextPriority">Приоритет</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextAffinity">Привязка к процессорам</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuSets">CPU Sets</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextRules">Сохранённые правила</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextGameBoost">Game Boost</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextPowerPlan">Схема электропитания</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextChanges">Изменения во время измерения</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextAppVersion">Версия ThreadPilot</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextUnavailable">Недоступно</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">Самые нагруженные другие процессы (средняя загрузка ЦП)</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">Вероятная причина медленных кадров</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">Медленных кадров нет</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: {1}% ЦП в секунды с медленными кадрами, {2}% в остальное время</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">Причина не найдена</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextNothing">Нет</sys:String>
+    <sys:String x:Key="CaptureComparison_On">Вкл.</sys:String>
+    <sys:String x:Key="CaptureComparison_Off">Выкл.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMissing">Рядом с этим CSV нет файла условий. Показатели кадров всё равно можно сравнить.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextInvalid">Не удаётся прочитать файл условий. Показатели кадров всё равно можно сравнить.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextUnsupported">Версия файла условий не поддерживается. Показатели кадров всё равно можно сравнить.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMismatch">Файл условий относится к другому CSV. Показатели кадров всё равно можно сравнить.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSaveFailed">{0} сохранён без файла условий. CSV всё равно можно сравнить.</sys:String>
+    <sys:String x:Key="CaptureComparison_CompanionText">При проблемах с прерываниями драйверов (ISR/DPC) проверьте также страницу Interrupts и выполните замер в LatencyMon.</sys:String>
+    <sys:String x:Key="CaptureComparison_OpenInterrupts">Открыть Interrupts</sys:String>
+    <sys:String x:Key="CaptureComparison_OpenLatencyMon">Руководство по LatencyMon (веб)</sys:String>
     <sys:String x:Key="CaptureComparison_Discarded">Захват отброшен.</sys:String>
     <sys:String x:Key="CaptureComparison_Cancelled">Захват отменён.</sys:String>
     <sys:String x:Key="CaptureComparison_DetectionTimeout">Истекло время обнаружения игры.</sys:String>
@@ -964,7 +999,7 @@
     <sys:String x:Key="InterruptsView_Restore">Восстановить</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">Рекомендуемая схема</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">Предлагаемая схема</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">Одно ядро на роль (графика, USB, сеть, звук), никогда не CPU 0 и в стороне от ядер, которые Game Boost отдаёт запущенной игре.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">Одно ядро на роль (графика, USB, сеть, звук), никогда не CPU 0 и в стороне от ядер, которые Game Boost отдаёт запущенной игре. Если Windows ранжирует ядра, предпочтительные используются последними.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">Применить схему</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">Сетевой RSS</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling распределяет приём сетевых данных по ядрам. ThreadPilot уводит его первое ядро с CPU 0 и с ядер игры.</sys:String>
@@ -990,8 +1025,14 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">Устройство отключено или не работает.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">У сетевого адаптера нет соединения. Сначала подключите его.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">Драйвер не предоставляет MSI, поэтому его нельзя переключить.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Оборудование не поддерживает MSI, поэтому его нельзя включить.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI отключён вне ThreadPilot, обычно пакетом драйвера, поэтому ThreadPilot не включает его принудительно.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">Оборудование поддерживает только MSI, без линейных (line-based) прерываний, поэтому MSI нельзя отключить.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">Оборудование: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">Оборудование: {0} · до {1} сообщений</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Уже задано</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Будет задано</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. На ядре звука: к контроллеру подключено {1}, а мыши и клавиатуры нет</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Программы {0:F1}% · драйверы {1:F1}% · {2:N0} прерываний/с</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Линейные (line-based)</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Не предоставлено</sys:String>
@@ -1433,7 +1474,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">Показано текущее мягкое назначение процессоров. Выберите маску ядер, чтобы подготовить изменение.</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">Ожидающая маска ядер: 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">Ожидающая маска ядер: ядра не выбраны</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Выбор процессоров подготовлен. Нажмите «Применить назначение процессоров».</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Выбор ЦП ожидает. Нажмите «Применить».</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Постоянные правила недоступны.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Ошибка применения назначения процессоров: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Ошибка установки приоритета: {0}</sys:String>
@@ -1528,6 +1569,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot не смог запретить системе переходить в спящий режим для этого процесса.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Постоянное правило применено.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot не смог применить сохранённое правило приоритета памяти.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot не удалось восстановить сохранённое соответствие процессоров после запуска: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot запросил сохранённый приоритет, но процесс сообщил другой.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot запросил сохранённый приоритет, но не смог проверить приоритет процесса.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot не смог применить сохранённое правило приоритета.</sys:String>
@@ -1596,11 +1638,59 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">Требуется имя схемы электропитания</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Физические ядра ({0}) — ядер: {1}</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Очистить ThreadPilot перед удалением</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">Выбор маски здесь только изменяет шаблон. Привязка к ЦП не меняется, пока вы не примените маску к процессу или не сохраните её в правиле процесса.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">использовано</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Метрики в реальном времени:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Последнее обновление метрик:</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsActive">Активны</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">Остановлены</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">Замеров: {0}</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">Приложения</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">Фоновые процессы</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Процессы Windows</sys:String>
+    <sys:String x:Key="ProcessView_Summary">Запущено: {0} · С правилами: {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost включён</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost выключен</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">Применить ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">Применено: {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">Не применено: {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">Отменить</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">Пресет или сохранённая маска как правило</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">Пресет ЦП или сохранённая маска</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">Сохранить правило</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">Сохранить и применить сейчас</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">Сведения о ЦП</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">недоступно при более чем 64 логических процессорах, используйте сохранённую маску</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">Программа: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">Логические процессоры ({0}): {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">Режим назначения: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">Правила ещё нет: будет создано новое.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">Обновляет правило «{0}»: меняется только назначение ЦП.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">Правило сейчас отключено и будет включено.</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">Применено к запущенному процессу.</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">Не применено к запущенному процессу: {0}</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">Показывать настроенные устройства на каждом процессоре</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">Показать сведения об устройстве: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">Измеренная нагрузка ISR/DPC: нет данных</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">Измеренная нагрузка ISR/DPC: {0:F2}% · {1:N0} прерываний/с</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">Назначены на этот процессор:</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">Настройка: на этот процессор не назначено ни одного устройства</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">Драйверы, работавшие в основном здесь (неоднозначно): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0} (только чтение)</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">Показано {0} из {1} логических процессоров (группа процессоров 0). Нагрузка получена из одного замера длительностью {2} с.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">Настройка — это то, что задано для Windows: изменение действует после перезапуска устройства или Windows.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">Связь с драйверами неоднозначна: драйвер указан только у процессора, где он работал больше всего, но может работать и на других.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">Связь с драйверами недоступна: нужен замер с успешной трассировкой драйверов.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">По умолчанию драйвера (выбирает Windows, без привязки к процессору): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">Распределяются драйвером между процессорами, без привязки: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">Другая политика назначения Windows, без выбранного процессора: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">Сетевой RSS, отдельно от привязки прерываний: {0}</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Ядра: {0} · Потоки: {1} · SMT включён</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Ядра: {0} · Потоки: {1} · SMT выключен</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Правила: {0} · Применено: {1} · С ошибкой: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">Активна: {0} · Схемы: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">Как рекомендуется: {0} из {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU, отнятый у игры</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">Перевести {0} в фон</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">{0} добавлен в фоновые приложения Game Boost</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} добавлен в фоновые приложения Game Boost. Game Boost выключен: включите его в настройках.</sys:String>
 </ResourceDictionary>

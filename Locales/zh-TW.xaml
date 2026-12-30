@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">記憶體優先順序</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">I/O 優先順序</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU 指派模式</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">啟動後再檢查一次 CPU 親和性</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">延遲秒數（1–3600）</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">選取 CPU 核心並使用「親和性遮罩」模式。若親和性已變更，重新檢查時會還原已儲存的遮罩。</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">請輸入 1 到 3600 之間的整數秒數。</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">此處理程序執行時讓系統保持喚醒</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">為此規則的核心選擇已儲存的 CPU 遮罩。遮罩在「CPU 遮罩」頁面編輯。</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU 遮罩組合（決定核心；上方模式決定使用 CPU Sets 或親和性）</sys:String>
@@ -325,7 +329,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">理想 CPU {0}（並非目前執行所在的 CPU）。</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">硬性親和性不包含此指派。</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">套用核心</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">以所選模式套用待定的 CPU 選取，並驗證 Windows 狀態</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">套用 CPU 指派並儲存為規則</sys:String>
     
     <sys:String x:Key="ProcessView_SetCpuPriority">設定 CPU 優先順序</sys:String>
@@ -339,7 +342,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">刪除已儲存的規則</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">移除此處理程序的已儲存規則，ThreadPilot 便不會在其啟動時重新套用。</sys:String>
     
-    <sys:String x:Key="ProcessView_LastAction">ThreadPilot 上次動作：</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">ThreadPilot 上次動作</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">重新整理處理程序清單</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">載入更多</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">載入更多處理程序</sys:String>
@@ -364,7 +367,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">開啟可執行檔位置</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">清除 CPU Sets</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">選取供列右鍵功能表親和性操作使用的待套用遮罩</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">  優先順序</sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">CPU：無法使用</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">記憶體：無法使用</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">CPU 優先順序：無法使用</sys:String>
@@ -386,16 +388,19 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">高於標準</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">低於標準</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">高</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">閒置</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">低</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">標準</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">即時</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">批次</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">自訂</sys:String>
     
     <sys:String x:Key="ProcessView_HasWindow">有視窗</sys:String>
     <sys:String x:Key="ProcessView_ID">ID</sys:String>
     <sys:String x:Key="ProcessView_MemoryMb">記憶體 (MB)</sys:String>
+    <sys:String x:Key="ProcessView_ColNetwork">網路</sys:String>
+    <sys:String x:Key="ProcessView_ColDisk">磁碟</sys:String>
+    <sys:String x:Key="ProcessView_Download">下載</sys:String>
+    <sys:String x:Key="ProcessView_Upload">上傳</sys:String>
+    <sys:String x:Key="ProcessView_DiskRead">讀取</sys:String>
+    <sys:String x:Key="ProcessView_DiskWrite">寫入</sys:String>
     <sys:String x:Key="ProcessView_Priority">優先順序</sys:String>
     <sys:String x:Key="ProcessView_Rules">規則</sys:String>
     <sys:String x:Key="ProcessView_Name">名稱</sys:String>
@@ -424,7 +429,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">處理程序監控事件</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">錯誤通知</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost 通知</sys:String>
-    <sys:String x:Key="SettingsView_Duration">持續時間 (ms)：</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">測試通知</sys:String>
     
     <sys:String x:Key="SettingsView_SystemTray">系統匣</sys:String>
@@ -659,6 +663,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">隔離模式還會移開更多次要應用程式（啟動器輔助程式、媒體播放器、辦公軟體），並讓所選背景應用程式進入效率模式 (EcoQoS)。在此 CPU 上仍由 Windows 安排遊戲。</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">將遊戲優先順序提高為「高於標準」</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">實驗性功能：請在您的遊戲上實測。絕不使用「高」或「即時」。</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">切換到其他視窗時釋放背景應用程式</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">在其他視窗停留 10 秒後，背景應用程式會取回其核心，直到你返回遊戲。</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">已離開 {0}：背景應用程式已釋放</sys:String>
     <sys:String x:Key="GameBoost_Lists">遊戲與應用程式</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">手動新增的遊戲（每行一個可執行檔名稱或完整路徑）</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">永不加速的遊戲</sys:String>
@@ -818,12 +825,11 @@
     <sys:String x:Key="Settings_ImportReplaceRules">以 {0} 條匯入的規則取代</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">套用</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">自動化已暫停。手動變更仍可使用；監控恢復前不會套用已儲存的規則。</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">復原上次變更</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">個處理程序顯示中</sys:String>
     <sys:String x:Key="Rules_PendingChanges">未儲存的變更</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">已還原先前的優先順序。</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">已還原先前的設定。</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">效率模式 (EcoQoS)</sys:String>
@@ -841,7 +847,6 @@
     <sys:String x:Key="ProcessView_Columns">欄</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">優先順序</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">CPU 核心</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">規則</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">記憶體</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
@@ -898,6 +903,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">需要 Intel PresentMon 2.6.0（Program Files）。</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">有多個遊戲執行個體在執行。請關閉多餘者後重試。</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">等待畫格逾時。</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">擷取期間電腦進入睡眠狀態，因此已捨棄該擷取。請重新錄製。</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">遊戲在片段完成前已關閉。</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">正在量測 30 秒…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">偵測到畫格。準備好即可開始片段。</sys:String>
@@ -906,6 +912,35 @@
     <sys:String x:Key="CaptureComparison_CancelCapture">取消</sys:String>
     <sys:String x:Key="CaptureComparison_GameFilter">遊戲可執行檔</sys:String>
     <sys:String x:Key="CaptureComparison_Saved">已儲存 {0}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextHeading">擷取環境</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextNote">測得的差異可能有多種原因。醒目提示的列在 A 與 B 之間發生了變化，但這無法證明結果是由它們造成的。</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextProcess">處理程序</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMeasured">測量時間</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextPriority">優先順序</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextAffinity">CPU 親和性</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuSets">CPU 集合</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextRules">已儲存的規則</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextGameBoost">Game Boost</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextPowerPlan">電源計畫</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextChanges">測量期間的變更</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextAppVersion">ThreadPilot 版本</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextUnavailable">無法取得</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">負載最高的其他處理程序（平均 CPU）</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">慢速影格的可能原因</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">沒有慢速影格</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}：出現慢速影格的秒數內使用 CPU {1}%，其他時間 {2}%</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">找不到原因</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextNothing">無</sys:String>
+    <sys:String x:Key="CaptureComparison_On">開</sys:String>
+    <sys:String x:Key="CaptureComparison_Off">關</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMissing">此 CSV 旁沒有環境檔案。仍可比較畫格指標。</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextInvalid">無法讀取環境檔案。仍可比較畫格指標。</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextUnsupported">環境檔案的版本不受支援。仍可比較畫格指標。</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMismatch">環境檔案屬於另一個 CSV。仍可比較畫格指標。</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSaveFailed">已儲存 {0}，但沒有環境檔案。CSV 仍可比較。</sys:String>
+    <sys:String x:Key="CaptureComparison_CompanionText">遇到驅動程式中斷（ISR/DPC）問題時，請同時查看 Interrupts 頁面，並自行使用 LatencyMon 測量。</sys:String>
+    <sys:String x:Key="CaptureComparison_OpenInterrupts">開啟 Interrupts</sys:String>
+    <sys:String x:Key="CaptureComparison_OpenLatencyMon">LatencyMon 指南（網頁）</sys:String>
     <sys:String x:Key="CaptureComparison_Discarded">已捨棄擷取。</sys:String>
     <sys:String x:Key="CaptureComparison_Cancelled">已取消擷取。</sys:String>
     <sys:String x:Key="CaptureComparison_DetectionTimeout">偵測遊戲逾時。</sys:String>
@@ -954,7 +989,7 @@
     <sys:String x:Key="InterruptsView_Restore">還原</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">建議配置</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">建議配置</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">每個角色一個核心（顯示、USB、網路、音訊），絕不使用 CPU 0，並避開 Game Boost 分配給執行中遊戲的核心。</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">每個角色一個核心（顯示、USB、網路、音訊），絕不使用 CPU 0，並避開 Game Boost 分配給執行中遊戲的核心。如果 Windows 對核心進行了排名，則最後使用偏好的核心。</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">套用配置</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">網路 RSS</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">接收端調整 (RSS) 將網路接收工作分散到多個核心。ThreadPilot 將其第一個核心移離 CPU 0 與遊戲的核心。</sys:String>
@@ -980,8 +1015,14 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">裝置已停用或無法運作。</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">網路介面卡沒有連線。請先連接。</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">驅動程式未公開 MSI，因此無法切換。</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">硬體不支援 MSI，因此無法開啟。</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI 已在 ThreadPilot 之外被關閉（通常由驅動程式套件關閉），因此 ThreadPilot 不會強制開啟。</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">硬體僅支援 MSI，沒有線路型中斷，因此無法關閉 MSI。</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">硬體：{0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">硬體：{0} · 最多 {1} 則訊息</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">已設定</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">將設定</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}。使用音訊核心，因為它連接了 {1}，且沒有滑鼠或鍵盤</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">程式 {0:F1}% · 驅動程式 {1:F1}% · {2:N0} 次中斷/秒</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">線路型</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">未公開</sys:String>
@@ -1423,7 +1464,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">目前顯示的是軟性 CPU 指派。選取核心遮罩以暫存變更。</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">待套用的核心遮罩：0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">待套用的核心遮罩：未選取核心</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU 選取已暫存。請使用「套用 CPU 指派」使其生效。</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU 選取待套用。按「套用」使其生效。</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">無法使用持續性規則。</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">套用 CPU 指派時發生錯誤：{0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">設定優先順序時發生錯誤：{0}</sys:String>
@@ -1518,6 +1559,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot 無法為此處理程序防止系統睡眠。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">已套用持續性規則。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot 無法套用已儲存的記憶體優先順序規則。</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot 無法在啟動後還原已儲存的 CPU 相似性：{0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot 要求了已儲存的優先順序，但處理程序回報的優先順序不同。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot 要求了已儲存的優先順序，但無法驗證處理程序的優先順序。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot 無法套用已儲存的優先順序規則。</sys:String>
@@ -1586,7 +1628,6 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">必須填寫電源計劃名稱</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">實體核心 ({0}) - {1} 個核心</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">解除安裝前清理 ThreadPilot</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">在此選取遮罩只會編輯預設集。將其套用到處理程序或儲存到處理程序規則之後，CPU 親和性才會變更。</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">在此選取遮罩只會編輯預設集。將其套用到處理程序或儲存到處理程序規則之後，CPU 親和性才會變更。</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">已使用</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">即時指標：</sys:String>
@@ -1603,4 +1644,53 @@
     <sys:String x:Key="Rules_StatusFailedFormat">失敗：{0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">存取被拒</sys:String>
     <sys:String x:Key="Rules_StatusProtected">遭處理程序保護封鎖</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">應用程式</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">背景處理程序</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Windows 處理程序</sys:String>
+    <sys:String x:Key="ProcessView_Summary">執行中：{0} · 有規則：{1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost 已開啟</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost 已關閉</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">套用 ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">已套用：{0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">未套用：{0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">捨棄</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">將預設組合或已儲存的遮罩設為規則</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">CPU 預設組合或已儲存的遮罩</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">儲存規則</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">儲存並立即套用</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">CPU 詳細資料</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">超過 64 個邏輯 CPU 時無法使用，請使用已儲存的遮罩</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">程式：{0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">邏輯 CPU（{0}）：{1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">指派模式：{0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">尚無規則：將建立新規則。</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">更新規則「{0}」：僅變更其 CPU 指派。</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">此規則目前已停用，將會啟用。</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">已套用至執行中的處理程序。</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">未能套用至執行中的處理程序：{0}</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">顯示每個 CPU 上設定的裝置</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">顯示裝置詳細資料：{0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">實測 ISR/DPC 負載：無法取得</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">實測 ISR/DPC 負載：{0:F2}% · {1:N0} 次中斷/秒</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">設定到此 CPU：</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">設定：沒有裝置指定到此 CPU</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">主要在此執行的驅動程式（歸屬不確定）：{0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0}（唯讀）</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">顯示 {1} 個邏輯 CPU 中的 {0} 個（處理器群組 0）。負載來自一次 {2} 秒的取樣。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">「設定」是 Windows 設定要使用的值：變更在重新啟動裝置或 Windows 後生效。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">驅動程式歸屬不確定：驅動程式只列在它執行最多的 CPU 上，也可能在其他 CPU 上執行。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">無法提供驅動程式歸屬：需要一次成功追蹤驅動程式的量測。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">驅動程式預設值（由 Windows 選擇，不固定於某個 CPU）：{0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">由驅動程式分散到多個 CPU，不固定於某一個：{0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">其他 Windows 指派原則，未指定 CPU：{0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">網路 RSS（與中斷親和性分開）：{0}</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">核心: {0} · 執行緒: {1} · SMT 已開啟</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">核心: {0} · 執行緒: {1} · SMT 已關閉</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">規則: {0} · 已套用: {1} · 失敗: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">使用中: {0} · 計劃數: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">符合建議: {0}/{1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">從遊戲搶走的 CPU</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">將 {0} 移到背景</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">已將 {0} 加入 Game Boost 的背景應用程式</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">已將 {0} 加入 Game Boost 的背景應用程式。Game Boost 已關閉：請在調整頁面中開啟。</sys:String>
 </ResourceDictionary>

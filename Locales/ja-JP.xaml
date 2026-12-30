@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">メモリ優先度</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">I/O 優先度</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU 割り当てモード</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">起動後に CPU アフィニティを 1 回だけ再確認する</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">遅延時間（1～3600 秒）</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">CPU コアを選択し、「アフィニティ マスク」モードを使用してください。アフィニティが変更されている場合は、再確認時に保存済みのマスクを復元します。</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">秒数は 1 から 3600 までの整数で入力してください。</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">このプロセスの実行中はシステムをスリープさせない</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">このルールのコアに使う保存済み CPU マスクを選択します。マスクは CPU マスク ページで編集します。</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU マスクのプリセット (コアを決めます。CPU Sets かアフィニティかは上のモードで決まります)</sys:String>
@@ -325,7 +329,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">理想 CPU {0} (実行中の CPU ではありません)。</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">固定アフィニティにこの割り当ては含まれていません。</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">コアを適用</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">適用待ちの CPU 選択を選んだモードで適用し、Windows の状態を確認します</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">CPU の割り当てを適用してルールとして保存</sys:String>
     
     <sys:String x:Key="ProcessView_SetCpuPriority">CPU 優先度を設定</sys:String>
@@ -339,7 +342,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">保存済みルールを削除</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">このプロセスの保存済みルールを削除し、開始時に ThreadPilot が再適用しないようにします。</sys:String>
     
-    <sys:String x:Key="ProcessView_LastAction">ThreadPilot の直前の操作:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">ThreadPilot の直前の操作</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">プロセス一覧を更新</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">さらに読み込む</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">プロセスをさらに読み込みます</sys:String>
@@ -364,7 +367,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">実行ファイルの場所を開く</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">CPU Sets を解除</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">行の右クリック メニューのアフィニティ操作に使う適用待ちマスクの選択</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">  優先度</sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">CPU: 取得不可</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">メモリ: 取得不可</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">CPU 優先度: 取得不可</sys:String>
@@ -386,16 +388,19 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">通常以上</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">通常以下</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">高</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">アイドル</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">低</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">通常</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">リアルタイム</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">バッチ</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">カスタム</sys:String>
     
     <sys:String x:Key="ProcessView_HasWindow">ウィンドウあり</sys:String>
     <sys:String x:Key="ProcessView_ID">ID</sys:String>
     <sys:String x:Key="ProcessView_MemoryMb">メモリ (MB)</sys:String>
+    <sys:String x:Key="ProcessView_ColNetwork">ネットワーク</sys:String>
+    <sys:String x:Key="ProcessView_ColDisk">ディスク</sys:String>
+    <sys:String x:Key="ProcessView_Download">受信</sys:String>
+    <sys:String x:Key="ProcessView_Upload">送信</sys:String>
+    <sys:String x:Key="ProcessView_DiskRead">読み取り</sys:String>
+    <sys:String x:Key="ProcessView_DiskWrite">書き込み</sys:String>
     <sys:String x:Key="ProcessView_Priority">優先度</sys:String>
     <sys:String x:Key="ProcessView_Rules">ルール</sys:String>
     <sys:String x:Key="ProcessView_Name">名前</sys:String>
@@ -424,7 +429,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">プロセス監視イベント</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">エラー通知</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost の通知</sys:String>
-    <sys:String x:Key="SettingsView_Duration">表示時間 (ms):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">通知をテスト</sys:String>
     
     <sys:String x:Key="SettingsView_SystemTray">通知領域</sys:String>
@@ -659,6 +663,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">分離モードでは、さらに多くの副次的なアプリ (ランチャーの補助ツール、メディア プレーヤー、オフィス アプリ) も移し、選択したバックグラウンド アプリを効率モード (EcoQoS) にします。この CPU では、ゲームの配置は引き続き Windows が行います。</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">ゲームの優先度を「通常以上」に上げる</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">実験的な機能です。お使いのゲームで計測してください。「高」や「リアルタイム」は使いません。</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">別のウィンドウに切り替えたらバックグラウンドアプリを解放する</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">別のウィンドウで 10 秒経つと、ゲームに戻るまでバックグラウンドアプリにコアを返します。</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">{0} から切り替え: バックグラウンドアプリを解放しました</sys:String>
     <sys:String x:Key="GameBoost_Lists">ゲームとアプリ</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">手動で追加したゲーム (1 行に実行ファイル名かフル パスを 1 つ)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">ブーストしないゲーム</sys:String>
@@ -818,12 +825,11 @@
     <sys:String x:Key="Settings_ImportReplaceRules">インポートしたルール {0} 件に置き換える</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">適用</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">自動化は一時停止中です。手動の変更は引き続き行えます。監視を再開するまで保存済みルールは適用されません。</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">直前の変更を元に戻す</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">件のプロセスを表示中</sys:String>
     <sys:String x:Key="Rules_PendingChanges">未保存の変更</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">以前の優先度を復元しました。</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">以前の設定を復元しました。</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">効率モード (EcoQoS)</sys:String>
@@ -841,7 +847,6 @@
     <sys:String x:Key="ProcessView_Columns">列</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">優先度</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">CPU コア</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">ルール</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">メモリ</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
@@ -898,6 +903,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 (Program Files) が必要です。</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">ゲームが複数起動しています。余分なものを閉じて再試行してください。</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">フレームの待機がタイムアウトしました。</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">キャプチャ中に PC がスリープしたため、破棄しました。もう一度記録してください。</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">区間が完了する前にゲームが終了しました。</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">30 秒間計測しています…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">フレームを検出しました。準備ができたら区間を開始してください。</sys:String>
@@ -906,6 +912,35 @@
     <sys:String x:Key="CaptureComparison_CancelCapture">キャンセル</sys:String>
     <sys:String x:Key="CaptureComparison_GameFilter">ゲームの実行ファイル</sys:String>
     <sys:String x:Key="CaptureComparison_Saved">{0} を保存しました</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextHeading">キャプチャの状況</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextNote">測定された差には複数の原因が考えられます。強調表示の行は A と B の間で変化していますが、それが結果の原因であることの証明にはなりません。</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextProcess">プロセス</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMeasured">測定日時</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextPriority">優先度</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextAffinity">CPU の関係</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuSets">CPU Sets</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextRules">保存済みルール</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextGameBoost">Game Boost</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextPowerPlan">電源プラン</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextChanges">測定中の変更</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextAppVersion">ThreadPilot のバージョン</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextUnavailable">取得できません</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">負荷の高い他のプロセス（平均 CPU）</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">遅いフレームの原因（推定）</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">遅いフレームはありません</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: 遅いフレームのある秒は CPU {1}%、それ以外は {2}%</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">原因は特定できません</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextNothing">なし</sys:String>
+    <sys:String x:Key="CaptureComparison_On">オン</sys:String>
+    <sys:String x:Key="CaptureComparison_Off">オフ</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMissing">この CSV の横に状況ファイルがありません。フレームの指標は比較できます。</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextInvalid">状況ファイルを読み取れません。フレームの指標は比較できます。</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextUnsupported">状況ファイルのバージョンに対応していません。フレームの指標は比較できます。</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMismatch">状況ファイルは別の CSV のものです。フレームの指標は比較できます。</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSaveFailed">{0} を保存しました（状況ファイルなし）。CSV は比較できます。</sys:String>
+    <sys:String x:Key="CaptureComparison_CompanionText">ドライバーの割り込み（ISR/DPC）の問題では、Interrupts ページも確認し、LatencyMon で測定してください。</sys:String>
+    <sys:String x:Key="CaptureComparison_OpenInterrupts">Interrupts を開く</sys:String>
+    <sys:String x:Key="CaptureComparison_OpenLatencyMon">LatencyMon ガイド（Web）</sys:String>
     <sys:String x:Key="CaptureComparison_Discarded">キャプチャを破棄しました。</sys:String>
     <sys:String x:Key="CaptureComparison_Cancelled">キャプチャをキャンセルしました。</sys:String>
     <sys:String x:Key="CaptureComparison_DetectionTimeout">ゲームの検出がタイムアウトしました。</sys:String>
@@ -954,7 +989,7 @@
     <sys:String x:Key="InterruptsView_Restore">元に戻す</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">推奨レイアウト</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">推奨レイアウト</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">役割 (ディスプレイ、USB、ネットワーク、オーディオ) ごとに 1 コアを使い、CPU 0 は使わず、Game Boost が実行中のゲームに割り当てたコアも避けます。</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">役割 (ディスプレイ、USB、ネットワーク、オーディオ) ごとに 1 コアを使い、CPU 0 は使わず、Game Boost が実行中のゲームに割り当てたコアも避けます。Windows がコアに順位を付けている場合、優先コアは最後に使います。</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">レイアウトを適用</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">ネットワーク RSS</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling はネットワークの受信処理を複数のコアに分散します。ThreadPilot は最初のコアを CPU 0 とゲームのコア以外に移します。</sys:String>
@@ -980,8 +1015,14 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">デバイスは無効か、動作していません。</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">ネットワーク アダプターがリンクしていません。先に接続してください。</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">ドライバーが MSI を公開していないため、切り替えできません。</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">ハードウェアが MSI に対応していないため、オンにできません。</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI は ThreadPilot 以外 (通常はドライバー パッケージ) によってオフにされているため、ThreadPilot は強制的にオンにしません。</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">ハードウェアが対応しているのは MSI のみで、ライン ベースの割り込みがないため、MSI をオフにできません。</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">ハードウェア: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">ハードウェア: {0} · 最大 {1} メッセージ</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">設定済み</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">設定予定</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}。{1} が接続され、マウスやキーボードがないため、オーディオのコアを使います</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">プログラム {0:F1}% · ドライバー {1:F1}% · 割り込み {2:N0} 回/秒</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">ライン ベース</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">非公開</sys:String>
@@ -1423,7 +1464,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">現在のソフト CPU 割り当てを表示しています。コア マスクを選択すると変更を準備できます。</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">保留中のコア マスク: 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">保留中のコア マスク: コア未選択</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU の選択を準備しました。「CPU 割り当てを適用」で反映します。</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU の選択は保留中です。「適用」で反映します。</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">永続ルールは利用できません。</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">CPU 割り当ての適用エラー: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">優先度の設定エラー: {0}</sys:String>
@@ -1518,6 +1559,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot はこのプロセスのためにシステムのスリープを防げませんでした。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">永続ルールを適用しました。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot は保存したメモリ優先度ルールを適用できませんでした。</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot は起動後に保存済みの CPU アフィニティを復元できませんでした: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot は保存した優先度を要求しましたが、プロセスは異なる優先度を報告しました。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot は保存した優先度を要求しましたが、プロセスの優先度を確認できませんでした。</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot は保存した優先度ルールを適用できませんでした。</sys:String>
@@ -1586,7 +1628,6 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">電源プラン名が必要です</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">物理コア ({0}) - {1} コア</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">アンインストール前に ThreadPilot をクリーンアップ</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">ここでマスクを選択しても、プリセットが編集されるだけです。プロセスに適用するか、プロセス ルールに保存するまで、CPU アフィニティは変わりません。</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">ここでマスクを選択しても、プリセットが編集されるだけです。プロセスに適用するか、プロセス ルールに保存するまで、CPU アフィニティは変わりません。</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">使用中</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">リアルタイム指標:</sys:String>
@@ -1603,4 +1644,53 @@
     <sys:String x:Key="Rules_StatusFailedFormat">失敗: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">アクセス拒否</sys:String>
     <sys:String x:Key="Rules_StatusProtected">プロセス保護によりブロック</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">アプリ</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">バックグラウンド プロセス</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Windows プロセス</sys:String>
+    <sys:String x:Key="ProcessView_Summary">実行中: {0} · ルールあり: {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost オン</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost オフ</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">適用 ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">適用しました: {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">適用できませんでした: {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">破棄</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">プリセットまたは保存済みマスクをルールにする</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">CPU プリセットまたは保存済みマスク</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">ルールを保存</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">保存して今すぐ適用</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">CPU の詳細</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">論理 CPU が 64 を超える環境では使用できません。保存済みマスクを使用してください</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">プログラム: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">論理 CPU ({0}): {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">割り当てモード: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">ルールはまだありません。新しく作成されます。</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">ルール「{0}」を更新します。CPU の割り当てのみ変わります。</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">このルールは現在無効です。有効になります。</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">実行中のプロセスに適用しました。</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">実行中のプロセスに適用できませんでした: {0}</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">各 CPU に構成されたデバイスを表示</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">デバイスの詳細を表示: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">測定した ISR/DPC 負荷: 利用できません</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">測定した ISR/DPC 負荷: {0:F2}% · {1:N0} 割り込み/秒</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">この CPU に構成:</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">構成: この CPU に割り当てられたデバイスはありません</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">主にこの CPU で実行されたドライバー (特定は不確実): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0} (読み取り専用)</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">論理 CPU {1} 個中 {0} 個を表示しています (プロセッサ グループ 0)。負荷は {2} 秒間の 1 回のサンプルによるものです。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">構成は Windows が使用するように設定された値です。変更はデバイスまたは Windows の再起動後に反映されます。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">ドライバーの対応付けは不確実です。ドライバーは最も多く実行された CPU にのみ表示され、他の CPU でも実行されることがあります。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">ドライバーの対応付けは利用できません。ドライバーのトレースに成功した測定が必要です。</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">ドライバーの既定値 (Windows が選択、CPU は固定されません): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">ドライバーが複数の CPU に分散 (固定されません): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">CPU を指定しない別の Windows 割り当てポリシー: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">ネットワーク RSS (割り込みアフィニティとは別): {0}</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">コア: {0} · スレッド: {1} · SMT オン</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">コア: {0} · スレッド: {1} · SMT オフ</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">ルール: {0} · 適用済み: {1} · 失敗: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">使用中: {0} · プラン数: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">推奨どおり: {0}/{1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">ゲームから奪われた CPU</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">{0} をバックグラウンドに移す</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">{0} を Game Boost のバックグラウンドアプリに追加しました</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} を Game Boost のバックグラウンドアプリに追加しました。Game Boost はオフです。調整画面でオンにしてください。</sys:String>
 </ResourceDictionary>

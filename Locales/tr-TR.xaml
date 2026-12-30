@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Bellek önceliği</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">G/Ç önceliği</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU atama modu</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Başlatıldıktan sonra CPU benzeşimini bir kez daha denetle</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Saniye cinsinden gecikme (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">CPU çekirdeklerini seçin ve “Benzeşim maskesi” modunu kullanın. Benzeşim değiştiyse denetim sırasında kayıtlı maske geri yüklenir.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Saniye değerini 1 ile 3600 arasında bir tam sayı olarak girin.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Bu işlem çalışırken sistemi uyanık tut</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Bu kuralın çekirdekleri için kayıtlı bir CPU maskesi seçin. Maskeler CPU maskeleri sayfasında düzenlenir.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU maskesi ön ayarı (çekirdekleri belirler; CPU Sets veya benzeşim kararını yukarıdaki mod verir)</sys:String>
@@ -325,7 +329,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">İdeal CPU {0} (üzerinde çalıştığı CPU değildir).</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">Katı benzeşim bu atamayı içermiyor.</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">Çekirdekleri uygula</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">Bekleyen CPU seçimini seçili modla uygula ve Windows durumunu doğrula</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">CPU atamasını uygula ve kural olarak kaydet</sys:String>
     
     <sys:String x:Key="ProcessView_SetCpuPriority">CPU önceliğini ayarla</sys:String>
@@ -339,7 +342,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">Kayıtlı kuralı sil</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">Bu işlemin kayıtlı kuralını kaldırır; ThreadPilot işlem başladığında artık uygulamaz.</sys:String>
     
-    <sys:String x:Key="ProcessView_LastAction">Son ThreadPilot eylemi:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">Son ThreadPilot eylemi</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">İşlem listesini yenile</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">Daha fazla yükle</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">Daha fazla işlem yükle</sys:String>
@@ -364,7 +367,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">Yürütülebilir dosya konumunu aç</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">CPU Sets'i temizle</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">Satır bağlam menüsündeki benzeşim eylemleri için bekleyen maskeyi seçin</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">  Öncelik</sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">CPU: kullanılamıyor</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">Bellek: kullanılamıyor</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">CPU önceliği: kullanılamıyor</sys:String>
@@ -386,16 +388,19 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">Normalin üstü</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">Normalin altı</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">Yüksek</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">Boşta</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">Düşük</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">Normal</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">Gerçek zamanlı</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">Toplu iş</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">Özel</sys:String>
     
     <sys:String x:Key="ProcessView_HasWindow">Penceresi var</sys:String>
     <sys:String x:Key="ProcessView_ID">ID</sys:String>
     <sys:String x:Key="ProcessView_MemoryMb">Bellek (MB)</sys:String>
+    <sys:String x:Key="ProcessView_ColNetwork">Ağ</sys:String>
+    <sys:String x:Key="ProcessView_ColDisk">Disk</sys:String>
+    <sys:String x:Key="ProcessView_Download">İndirme</sys:String>
+    <sys:String x:Key="ProcessView_Upload">Yükleme</sys:String>
+    <sys:String x:Key="ProcessView_DiskRead">Okuma</sys:String>
+    <sys:String x:Key="ProcessView_DiskWrite">Yazma</sys:String>
     <sys:String x:Key="ProcessView_Priority">Öncelik</sys:String>
     <sys:String x:Key="ProcessView_Rules">Kurallar</sys:String>
     <sys:String x:Key="ProcessView_Name">Ad</sys:String>
@@ -424,7 +429,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">İşlem izleme olayları</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">Hata bildirimleri</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost bildirimleri</sys:String>
-    <sys:String x:Key="SettingsView_Duration">Süre (ms):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">Bildirimi sına</sys:String>
     
     <sys:String x:Key="SettingsView_SystemTray">Bildirim alanı</sys:String>
@@ -659,6 +663,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">Yalıtım, daha fazla ikincil uygulamayı da (başlatıcı yardımcıları, medya oynatıcılar, ofis uygulamaları) taşır ve seçilen arka plan uygulamalarını verimlilik moduna (EcoQoS) alır. Bu CPU'da oyunu yine Windows yerleştirir.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">Oyun önceliğini Normalin üstü'ne yükselt</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Deneysel: oyunlarınızda ölçün. Asla Yüksek veya Gerçek zamanlı değil.</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Pencere değiştirince arka plan uygulamalarını serbest bırak</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">Başka bir pencerede 10 saniye kaldıktan sonra, oyuna dönene kadar arka plan uygulamaları çekirdeklerini geri alır.</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">{0} penceresinden çıkıldı: arka plan uygulamaları serbest bırakıldı</sys:String>
     <sys:String x:Key="GameBoost_Lists">Oyunlar ve uygulamalar</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">Elle eklenen oyunlar (her satıra bir yürütülebilir dosya adı veya tam yol)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">Asla hızlandırılmayacak oyunlar</sys:String>
@@ -818,12 +825,11 @@
     <sys:String x:Key="Settings_ImportReplaceRules">içe aktarılan {0} kuralla değiştir</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">Uygula</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">Otomasyon duraklatıldı. Elle yapılan değişiklikler çalışmaya devam eder; kayıtlı kurallar izleme sürene kadar uygulanmaz.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Son değişikliği geri al</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">işlem gösteriliyor</sys:String>
     <sys:String x:Key="Rules_PendingChanges">Kaydedilmemiş değişiklikler</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">Önceki öncelik geri yüklendi.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">Önceki ayarlar geri yüklendi.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Verimlilik modu (EcoQoS)</sys:String>
@@ -841,7 +847,6 @@
     <sys:String x:Key="ProcessView_Columns">Sütunlar</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">Öncelik</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">CPU çekirdekleri</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">Kural</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">Bellek</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
@@ -898,6 +903,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 gerekli (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Oyunun birkaç kopyası çalışıyor. Fazlalarını kapatıp yeniden deneyin.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Kare beklerken zaman aşımı oldu.</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">Yakalama sırasında bilgisayar uyku moduna geçti, bu yüzden yakalama atıldı. Yeniden kaydedin.</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">Oyun, bölüm bitmeden kapandı.</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">30 sn ölçülüyor…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">Kareler algılandı. Hazır olduğunuzda bölümü başlatın.</sys:String>
@@ -906,6 +912,35 @@
     <sys:String x:Key="CaptureComparison_CancelCapture">İptal</sys:String>
     <sys:String x:Key="CaptureComparison_GameFilter">Oyun yürütülebilir dosyası</sys:String>
     <sys:String x:Key="CaptureComparison_Saved">{0} kaydedildi</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextHeading">Yakalama bağlamı</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextNote">Ölçülen bir farkın birden çok nedeni olabilir. Vurgulanan satırlar A ile B arasında değişti, ancak bu sonuca onların yol açtığını kanıtlamaz.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextProcess">İşlem</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMeasured">Ölçüm zamanı</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextPriority">Öncelik</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextAffinity">CPU benzeşimi</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuSets">CPU Sets</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextRules">Kayıtlı kurallar</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextGameBoost">Game Boost</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextPowerPlan">Güç planı</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextChanges">Ölçüm sırasındaki değişiklikler</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextAppVersion">ThreadPilot sürümü</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextUnavailable">Kullanılamıyor</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">En yoğun diğer işlemler (ortalama CPU)</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">Yavaş karelerin olası nedeni</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">Yavaş kare yok</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: yavaş kareli saniyelerde %{1} CPU, diğerlerinde %{2}</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">Neden bulunamadı</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextNothing">Yok</sys:String>
+    <sys:String x:Key="CaptureComparison_On">Açık</sys:String>
+    <sys:String x:Key="CaptureComparison_Off">Kapalı</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMissing">Bu CSV’nin yanında bağlam dosyası yok. Kare ölçümleri yine de karşılaştırılabilir.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextInvalid">Bağlam dosyası okunamıyor. Kare ölçümleri yine de karşılaştırılabilir.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextUnsupported">Bağlam dosyasının sürümü desteklenmiyor. Kare ölçümleri yine de karşılaştırılabilir.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMismatch">Bağlam dosyası başka bir CSV’ye ait. Kare ölçümleri yine de karşılaştırılabilir.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSaveFailed">{0} bağlam dosyası olmadan kaydedildi. CSV yine de karşılaştırılabilir.</sys:String>
+    <sys:String x:Key="CaptureComparison_CompanionText">Sürücü kesmesi (ISR/DPC) sorunlarında Interrupts sayfasını da denetleyin ve LatencyMon ile kendiniz ölçün.</sys:String>
+    <sys:String x:Key="CaptureComparison_OpenInterrupts">Interrupts’ı aç</sys:String>
+    <sys:String x:Key="CaptureComparison_OpenLatencyMon">LatencyMon kılavuzu (web)</sys:String>
     <sys:String x:Key="CaptureComparison_Discarded">Yakalama atıldı.</sys:String>
     <sys:String x:Key="CaptureComparison_Cancelled">Yakalama iptal edildi.</sys:String>
     <sys:String x:Key="CaptureComparison_DetectionTimeout">Oyun algılama zaman aşımına uğradı.</sys:String>
@@ -954,7 +989,7 @@
     <sys:String x:Key="InterruptsView_Restore">Geri yükle</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">Önerilen düzen</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">Önerilen düzen</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">Her rol için bir çekirdek (grafik, USB, ağ, ses); asla CPU 0 değil ve Game Boost'un çalışan oyuna verdiği çekirdeklerden uzakta.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">Her rol için bir çekirdek (grafik, USB, ağ, ses); asla CPU 0 değil ve Game Boost'un çalışan oyuna verdiği çekirdeklerden uzakta. Windows çekirdekleri sıralıyorsa tercih edilenler en son kullanılır.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">Düzeni uygula</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">Ağ RSS</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling, ağ alım işini çekirdeklere dağıtır. ThreadPilot ilk çekirdeğini CPU 0'dan ve oyunun çekirdeklerinden uzaklaştırır.</sys:String>
@@ -980,8 +1015,14 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">Aygıt devre dışı veya çalışmıyor.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">Ağ bağdaştırıcısında bağlantı yok. Önce bağlayın.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">Sürücü MSI sunmuyor, bu yüzden değiştirilemez.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Donanım MSI desteklemiyor, bu yüzden açılamaz.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI, ThreadPilot dışında, genellikle sürücü paketi tarafından kapatılmış; bu yüzden ThreadPilot onu zorla açmaz.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">Donanım yalnızca MSI destekliyor, hat tabanlı kesme yok; bu yüzden MSI kapatılamaz.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">Donanım: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">Donanım: {0} · en fazla {1} ileti</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Zaten ayarlı</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Ayarlanacak</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. Ses çekirdeğinde, çünkü {1} buna bağlı; fare veya klavye bağlı değil</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programlar %{0:F1} · sürücüler %{1:F1} · {2:N0} kesme/sn</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Hat tabanlı</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Sunulmuyor</sys:String>
@@ -1423,7 +1464,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">Geçerli esnek CPU ataması gösteriliyor. Değişiklik hazırlamak için bir çekirdek maskesi seçin.</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">Bekleyen çekirdek maskesi: 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">Bekleyen çekirdek maskesi: seçili çekirdek yok</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU seçimi hazırlandı. Uygulamak için CPU Atamasını Uygula'yı kullanın.</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU seçimi bekliyor. Uygulamak için Uygula'yı kullanın.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Kalıcı kurallar kullanılamıyor.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">CPU ataması uygulanırken hata: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Öncelik ayarlanırken hata: {0}</sys:String>
@@ -1518,6 +1559,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot bu işlem için sistemin uykuya geçmesini engelleyemedi.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Kalıcı kural uygulandı.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot kayıtlı bellek önceliği kuralını uygulayamadı.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot, başlangıçtan sonra kayıtlı CPU benzeşimini geri yükleyemedi: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot kayıtlı önceliği istedi ancak işlem farklı bir öncelik bildirdi.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot kayıtlı önceliği istedi ancak işlem önceliğini doğrulayamadı.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot kayıtlı öncelik kuralını uygulayamadı.</sys:String>
@@ -1586,7 +1628,6 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">Güç planı adı gerekli</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Fiziksel çekirdekler ({0}) - {1} çekirdek</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Kaldırmadan önce ThreadPilot'ı temizle</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">Burada bir maske seçmek yalnızca ön ayarı düzenler. Maskeyi bir işleme uygulamadıkça veya bir işlem kuralına kaydetmedikçe CPU benzeşimi değişmez.</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Burada bir maske seçmek yalnızca ön ayarı düzenler. Maskeyi bir işleme uygulamadıkça veya bir işlem kuralına kaydetmedikçe CPU benzeşimi değişmez.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">kullanılıyor</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Canlı ölçümler:</sys:String>
@@ -1603,4 +1644,53 @@
     <sys:String x:Key="Rules_StatusFailedFormat">Başarısız: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">erişim engellendi</sys:String>
     <sys:String x:Key="Rules_StatusProtected">işlem koruması engelledi</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">Uygulamalar</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">Arka plan işlemleri</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Windows işlemleri</sys:String>
+    <sys:String x:Key="ProcessView_Summary">Çalışan: {0} · Kuralı olan: {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost açık</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost kapalı</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">Uygula ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">Uygulandı: {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">Uygulanmadı: {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">Vazgeç</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">Kural olarak ön ayar veya kayıtlı maske</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">CPU ön ayarı veya kayıtlı maske</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">Kuralı kaydet</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">Kaydet ve şimdi uygula</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">CPU ayrıntıları</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">64 mantıksal CPU üzerinde kullanılamaz, kayıtlı bir maske kullanın</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">Program: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">Mantıksal CPU'lar ({0}): {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">Atama modu: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">Henüz kural yok: yeni bir kural oluşturulacak.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">"{0}" kuralını günceller: yalnızca CPU ataması değişir.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">Kural şu anda kapalı ve açılacak.</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">Çalışan işleme uygulandı.</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">Çalışan işleme uygulanmadı: {0}</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">Her CPU'da yapılandırılmış aygıtları göster</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">Aygıt ayrıntılarını göster: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">Ölçülen ISR/DPC yükü: yok</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">Ölçülen ISR/DPC yükü: {0:F2}% · {1:N0} kesme/sn</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">Bu CPU'ya yapılandırılanlar:</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">Yapılandırma: bu CPU'ya atanmış aygıt yok</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">Çoğunlukla burada çalışan sürücüler (belirsiz): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0} (salt okunur)</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">{1} mantıksal CPU'nun {0} tanesi gösteriliyor (işlemci grubu 0). Yük, {2} saniyelik tek bir örnekten alınır.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">Yapılandırma, Windows'un kullanmak üzere ayarlandığı değerdir: değişiklik, aygıt veya Windows yeniden başlatıldıktan sonra geçerli olur.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">Sürücü eşlemesi belirsizdir: bir sürücü yalnızca en çok çalıştığı CPU'da listelenir, diğerlerinde de çalışabilir.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">Sürücü eşlemesi yok: sürücü izlemenin başarılı olduğu bir ölçüm gerekir.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">Sürücü varsayılanı (Windows seçer, sabit CPU yok): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">Sürücü tarafından CPU'lara dağıtılır, sabit CPU yok: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">Seçili CPU'su olmayan başka bir Windows atama ilkesi: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">Ağ RSS'si, kesme benzeşiminden ayrıdır: {0}</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Çekirdek: {0} · İş parçacığı: {1} · SMT açık</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Çekirdek: {0} · İş parçacığı: {1} · SMT kapalı</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Kural: {0} · Uygulanan: {1} · Başarısız: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">Etkin: {0} · Plan: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">Önerildiği gibi: {0} / {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">Oyundan alınan CPU</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">{0} uygulamasını arka plana al</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">{0}, Game Boost arka plan uygulamalarına eklendi</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0}, Game Boost arka plan uygulamalarına eklendi. Game Boost kapalı: ayarlardan açın.</sys:String>
 </ResourceDictionary>

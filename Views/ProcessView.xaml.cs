@@ -16,19 +16,32 @@ namespace ThreadPilot.Views
             this.ShowPidColumn.IsChecked = state.ShowPidColumn;
             this.ShowWindowColumn.IsChecked = state.ShowWindowTitleColumn;
             this.ShowHasWindowColumn.IsChecked = state.ShowHasWindowColumn;
+            this.ShowNetworkColumn.IsChecked = state.ShowNetworkColumn;
+            this.ShowDiskColumn.IsChecked = state.ShowDiskColumn;
             System.Windows.RoutedEventHandler save = (_, _) => Services.UiStateStore.Update(s => s with
             {
                 ShowPidColumn = this.ShowPidColumn.IsChecked,
                 ShowWindowTitleColumn = this.ShowWindowColumn.IsChecked,
                 ShowHasWindowColumn = this.ShowHasWindowColumn.IsChecked,
+                ShowNetworkColumn = this.ShowNetworkColumn.IsChecked,
+                ShowDiskColumn = this.ShowDiskColumn.IsChecked,
             });
-            foreach (var item in new[] { this.ShowPidColumn, this.ShowWindowColumn, this.ShowHasWindowColumn })
+            System.Windows.RoutedEventHandler measure = (_, _) => (this.DataContext as ProcessViewModel)?.SetIoColumns(
+                this.ShowNetworkColumn.IsChecked, this.ShowDiskColumn.IsChecked);
+            foreach (var item in new[] { this.ShowPidColumn, this.ShowWindowColumn, this.ShowHasWindowColumn, this.ShowNetworkColumn, this.ShowDiskColumn })
             {
                 item.Checked += save;
                 item.Unchecked += save;
             }
 
+            foreach (var item in new[] { this.ShowNetworkColumn, this.ShowDiskColumn })
+            {
+                item.Checked += measure;
+                item.Unchecked += measure;
+            }
+
             KeepHeaderSortLive(this.ProcessList);
+            GroupProcesses(this.ProcessList);
 
             // The table follows its columns when one is shown, hidden or resized by the user.
             foreach (var column in this.ProcessList.Columns)
@@ -43,6 +56,36 @@ namespace ThreadPilot.Views
 
         // The list is updated in place, so without live sorting a column sort kept the order it had when clicked.
         internal static void KeepHeaderSortLive(DataGrid grid) => grid.Items.IsLiveSorting = true;
+
+        // CustomSort fixes the group order whatever column the rows are sorted by. Not GroupNames: those keep
+        // empty groups alive, and an empty group in a virtualized grid crashes or loops its layout.
+        internal static void GroupProcesses(DataGrid grid)
+        {
+            var groups = new System.Windows.Data.PropertyGroupDescription(
+                nameof(Models.ProcessModel.ListGroup), new ProcessGroupConverter());
+            groups.CustomSort = new ProcessGroupOrder();
+
+            grid.Items.GroupDescriptions.Add(groups);
+            grid.Items.LiveGroupingProperties.Add(nameof(Models.ProcessModel.ListGroup));
+            grid.Items.IsLiveGrouping = true;
+        }
+
+        private sealed class ProcessGroupOrder : System.Collections.IComparer
+        {
+            public int Compare(object? x, object? y) => Kind(x).CompareTo(Kind(y));
+
+            private static Models.ProcessListGroup Kind(object? group) =>
+                ((Models.ProcessGroup)((System.Windows.Data.CollectionViewGroup)group!).Name).Kind;
+        }
+
+        private sealed class ProcessGroupConverter : System.Windows.Data.IValueConverter
+        {
+            public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture) =>
+                Models.ProcessGroup.All[(int)(Models.ProcessListGroup)value];
+
+            public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture) =>
+                System.Windows.Data.Binding.DoNothing;
+        }
 
         private const double DetailMinWidth = 400;
 

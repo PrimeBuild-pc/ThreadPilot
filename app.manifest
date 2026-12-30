@@ -4,8 +4,9 @@
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
     <security>
       <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
-        <!-- Require administrator privileges at startup. -->
-        <requestedExecutionLevel level="requireAdministrator" uiAccess="false" />
+        <!-- ThreadPilot still runs only elevated: App.OnStartup hands over to an elevated instance, through the launch task
+             when it exists (no prompt), otherwise with a UAC prompt. The Store build uses app.store.manifest. -->
+        <requestedExecutionLevel level="asInvoker" uiAccess="false" />
       </requestedPrivileges>
     </security>
   </trustInfo>

@@ -103,8 +103,8 @@ namespace ThreadPilot.Core.Tests
         [Fact]
         public async Task LegacyRunEntryAlone_DoesNotCountAsAutostart()
         {
-            // Windows does not start an admin-only exe from HKCU\Run at logon, so a leftover entry from an
-            // old version must not stop the scheduled task from being created or show autostart as on.
+            // A leftover HKCU\Run entry from an old version starts a non-elevated copy that exits without a prompt, so it must
+            // not stop the scheduled task from being created or show autostart as on.
             var elevatedTask = new Mock<IElevatedTaskService>(MockBehavior.Loose);
             elevatedTask.Setup(x => x.IsAutostartTaskRegisteredAsync()).ReturnsAsync(false);
             var service = new LegacyRunEntryAutostartService(new Mock<IElevationService>().Object, elevatedTask.Object);

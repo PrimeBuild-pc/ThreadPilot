@@ -75,6 +75,12 @@ namespace ThreadPilot.ViewModels
         private bool? restartPendingAtOpen;
 
         [ObservableProperty]
+        private bool showPlacement;
+
+        [ObservableProperty]
+        private string placementNotes = string.Empty;
+
+        [ObservableProperty]
         private bool isSampling;
 
         [ObservableProperty]
@@ -310,7 +316,7 @@ namespace ThreadPilot.ViewModels
 
             try
             {
-                this.SetLayoutPlan(InterruptPolicy.PlanLayout(this.topology, this.devices, this.gameMask));
+                this.SetLayoutPlan(InterruptPolicy.PlanLayout(this.topology, this.devices, this.gameMask, await this.ReadUsbAudioAsync()));
             }
             catch (Exception ex)
             {
@@ -355,7 +361,7 @@ namespace ThreadPilot.ViewModels
             }
 
             var reset = this.tweaks.GetResetByDriverInstanceIds().ToHashSet(StringComparer.OrdinalIgnoreCase);
-            var changes = InterruptPolicy.PlanLayout(this.topology, this.devices, this.gameMask)
+            var changes = InterruptPolicy.PlanLayout(this.topology, this.devices, this.gameMask, await this.ReadUsbAudioAsync())
                 .Where(row => row.Skip == null && !row.AlreadySet && reset.Contains(row.Device.InstanceId))
                 .Select(row => new InterruptChange(row.Device, row.Mask, null))
                 .ToList();
@@ -416,6 +422,9 @@ namespace ThreadPilot.ViewModels
             InterruptGuardResult.DeviceNotWorking => this.Localize("Interrupts_GuardNotWorking", "The device is disabled or not working."),
             InterruptGuardResult.NetworkWithoutLink => this.Localize("Interrupts_GuardNoLink", "The network adapter has no link. Connect it first."),
             InterruptGuardResult.MsiNotExposedByDriver => this.Localize("Interrupts_GuardNoMsi", "The driver does not expose MSI, so it cannot be switched."),
+            InterruptGuardResult.MsiNotSupportedByHardware => this.Localize("Interrupts_GuardNoHardwareMsi", "The hardware does not support MSI, so it cannot be turned on."),
+            InterruptGuardResult.MsiOffByDriver => this.Localize("Interrupts_GuardMsiOffByDriver", "MSI was turned off outside ThreadPilot, usually by the driver package, so ThreadPilot does not force it on."),
+            InterruptGuardResult.MsiOnlyHardware => this.Localize("Interrupts_GuardMsiOnly", "The hardware supports only MSI, without line-based interrupts, so MSI cannot be turned off."),
             _ => result.ToString(),
         };
 
@@ -459,6 +468,7 @@ namespace ThreadPilot.ViewModels
                 ModeText = !device.MsiCapable
                     ? this.Localize("Interrupts_ModeNotExposed", "Not exposed")
                     : device.MsiEnabled ? "MSI" : this.Localize("Interrupts_ModeLine", "Line-based"),
+                HardwareText = this.DescribeHardware(device),
                 AffinityText = device.HasAffinity ? FormatCpus(device.AffinityMask) : driverDefault,
                 StatusKind = device.ProblemCode == 0 ? DeviceStatusKind.Ok : DeviceStatusKind.Error,
                 StatusText = device.IsDisabled ? this.Localize("Interrupts_StatusDisabled", "Disabled")
@@ -488,6 +498,32 @@ namespace ThreadPilot.ViewModels
             row.ToggleEnabledCommand = new AsyncRelayCommand(() => this.ToggleEnabledAsync(row));
             row.RestoreCommand = new AsyncRelayCommand(() => this.RestoreAsync(row.Device.InstanceId, row.Name, row.Device));
             return row;
+        }
+
+        private string DescribeHardware(InterruptDevice device)
+        {
+            var support = device.HardwareSupport ?? InterruptSupport.None;
+            var types = new List<string>();
+            if (support.HasFlag(InterruptSupport.LineBased))
+            {
+                types.Add(this.Localize("Interrupts_ModeLine", "Line-based"));
+            }
+
+            if (support.HasFlag(InterruptSupport.Msi))
+            {
+                types.Add("MSI");
+            }
+
+            if (support.HasFlag(InterruptSupport.MsiX))
+            {
+                types.Add("MSI-X");
+            }
+
+            var text = string.Join(", ", types);
+            return types.Count == 0 ? string.Empty
+                : device.HardwareMaxMessages is > 0 and var max && (support & (InterruptSupport.Msi | InterruptSupport.MsiX)) != 0
+                    ? this.Localize("Interrupts_HardwareMaxFormat", "Hardware: {0} · up to {1} messages", text, max)
+                    : this.Localize("Interrupts_HardwareFormat", "Hardware: {0}", text);
         }
 
         internal void SetLayoutPlan(IReadOnlyList<InterruptLayoutRow>? plan)
@@ -542,6 +578,20 @@ namespace ThreadPilot.ViewModels
                 .Aggregate(0UL, (mask, index) => mask | (1UL << index)) ?? 0;
         }
 
+        /// <summary>Read for every plan, because the default audio device can change while the page is open; null when unreadable.</summary>
+        private async Task<IReadOnlyDictionary<string, string>?> ReadUsbAudioAsync()
+        {
+            try
+            {
+                return await this.diagnostics.GetUsbAudioControllersAsync();
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogWarning(ex, "USB audio controllers could not be read; they stay on the USB core");
+                return null;
+            }
+        }
+
         private async Task RefreshDevicesAsync()
         {
             try
@@ -572,13 +622,13 @@ namespace ThreadPilot.ViewModels
         private void BuildLoadRows()
         {
             this.CpuLoads.Clear();
+            this.BuildPlacementNotes();
             if (this.loads.Count == 0)
             {
                 // Before the first measurement the chart is shown switched off, one empty row per CPU.
-                var count = this.topology?.LogicalProcessors.Count ?? 0;
-                foreach (var cpu in Enumerable.Range(0, Math.Min(count, 64)))
+                foreach (var cpu in Enumerable.Range(0, this.CoveredCpuCount()))
                 {
-                    this.CpuLoads.Add(new CpuLoadRow("CPU " + cpu.ToString(CultureInfo.InvariantCulture), 0, 0, "–", false, true, DeltaBadge.None));
+                    this.CpuLoads.Add(this.WithPlacement(new CpuLoadRow("CPU " + cpu.ToString(CultureInfo.InvariantCulture), 0, 0, "–", false, true, DeltaBadge.None), cpu, null));
                 }
 
                 this.VerdictText = this.Localize("Interrupts_VerdictNotMeasured", "Press Measure to see which core carries the driver work.");
@@ -600,18 +650,125 @@ namespace ThreadPilot.ViewModels
                 var driver = DriverPercent(load);
                 var programs = Math.Max(0, load.BusyPercent - driver);
                 var previous = baselineByCpu != null && baselineByCpu.TryGetValue(load.Cpu, out var old) ? DriverPercent(old) : (double?)null;
-                this.CpuLoads.Add(new CpuLoadRow(
+                var row = new CpuLoadRow(
                     "CPU " + load.Cpu.ToString(CultureInfo.InvariantCulture),
                     programs * BarPixelsPerPercent,
                     driver * BarPixelsPerPercent,
                     this.Localize("Interrupts_LoadDetailFormat", "Programs {0:F1}% · drivers {1:F1}% · {2:N0} interrupts/s", programs, driver, load.InterruptsPerSecond),
                     hot?.Cpu == load.Cpu,
                     false,
-                    this.IsComparing ? CompareToBaseline(previous, driver, DriverPercentNoiseFloor) : DeltaBadge.None));
+                    this.IsComparing ? CompareToBaseline(previous, driver, DriverPercentNoiseFloor) : DeltaBadge.None);
+                this.CpuLoads.Add(this.WithPlacement(row, load.Cpu, load));
             }
 
             this.VerdictText = this.DescribeVerdict(hot);
             this.BuildSummary();
+        }
+
+        /// <summary>Only processor group 0 is sampled, and an affinity mask cannot reach beyond its 64 CPUs.</summary>
+        private int CoveredCpuCount() => Math.Min(this.topology?.LogicalProcessors.Count(processor => processor.Group == 0) ?? 0, 64);
+
+        /// <summary>Adds what is configured on a CPU next to what was measured there. Reads only.</summary>
+        private CpuLoadRow WithPlacement(CpuLoadRow row, int cpu, CpuInterruptLoad? load)
+        {
+            var placed = this.devices
+                .Where(device => IsListed(device) && device.HasAffinity && (device.AffinityMask & (1UL << cpu)) != 0)
+                .Select(device =>
+                {
+                    var name = this.PlacementName(device);
+                    return new PlacementDevice(
+                        device.InstanceId,
+                        name,
+                        this.Localize("Interrupts_PlacementShowDeviceFormat", "Show device details: {0}", name));
+                })
+                .ToList();
+
+            // The trace knows only each driver's busiest CPU, so this never says how much of the CPU's load is its own.
+            var drivers = (this.trace?.Drivers ?? [])
+                .Where(driver => driver.BusiestCpu == cpu && driver.IsrMilliseconds + driver.DpcMilliseconds > 0)
+                .Select(driver => driver.Driver)
+                .ToList();
+            var names = string.Join(", ", drivers.Take(MaxDriverRows)) + (drivers.Count > MaxDriverRows ? ", …" : string.Empty);
+
+            return row with
+            {
+                Devices = placed,
+                MeasuredText = load == null
+                    ? this.Localize("Interrupts_PlacementNotMeasured", "Measured ISR/DPC load: not available")
+                    : this.Localize("Interrupts_PlacementLoadFormat", "Measured ISR/DPC load: {0:F2}% · {1:N0} interrupts/s", DriverPercent(load), load.InterruptsPerSecond),
+                ConfiguredText = placed.Count > 0
+                    ? this.Localize("Interrupts_PlacementConfigured", "Configured on this CPU:")
+                    : this.devices.Count > 0 ? this.Localize("Interrupts_PlacementNoDevice", "Configured: no device is set to this CPU") : string.Empty,
+                DriversText = drivers.Count > 0
+                    ? this.Localize("Interrupts_PlacementDriversFormat", "Drivers that ran mostly here (ambiguous): {0}", names)
+                    : string.Empty,
+            };
+        }
+
+        private string PlacementName(InterruptDevice device)
+        {
+            var role = InterruptPolicy.RoleOf(device) switch
+            {
+                InterruptRole.Gpu => this.Localize("Interrupts_RoleGpu", "Graphics"),
+                InterruptRole.Usb => this.Localize("Interrupts_RoleUsb", "USB"),
+                InterruptRole.Network => this.Localize("Interrupts_RoleNetwork", "Network"),
+                InterruptRole.Audio => this.Localize("Interrupts_RoleAudio", "Audio"),
+                _ => this.Localize("Interrupts_RoleOther", "Other"),
+            };
+            var name = role + " · " + this.DisplayName(device);
+            return InterruptPolicy.IsStorage(device)
+                ? this.Localize("Interrupts_PlacementReadOnlyFormat", "{0} (read-only)", name)
+                : name;
+        }
+
+        /// <summary>Coverage, attribution limits, and everything that is not tied to one CPU.</summary>
+        private void BuildPlacementNotes()
+        {
+            var lines = new List<string>
+            {
+                this.Localize(
+                    "Interrupts_PlacementCoverageFormat",
+                    "Shows {0} of {1} logical CPUs (processor group 0). Load comes from one {2}-second sample.",
+                    this.CoveredCpuCount(),
+                    this.topology?.LogicalProcessors.Count ?? 0,
+                    (int)MeasureDuration.TotalSeconds),
+                this.Localize("Interrupts_PlacementConfiguredNote", "Configured is what Windows is set to use: a change applies after the device or Windows restarts."),
+                this.trace?.Drivers.Count > 0
+                    ? this.Localize("Interrupts_PlacementAttributionAmbiguous", "Driver attribution is ambiguous: a driver is listed only on the CPU where it ran most, and it can run on others too.")
+                    : this.Localize("Interrupts_PlacementAttributionUnavailable", "Driver attribution is not available: it needs a measurement with a successful driver trace."),
+            };
+
+            void AddDevices(string key, string fallback, Func<InterruptDevice, bool> match)
+            {
+                var names = this.devices.Where(device => IsListed(device) && !device.HasAffinity && match(device)).Select(this.PlacementName).ToList();
+                if (names.Count > 0)
+                {
+                    lines.Add(this.Localize(key, fallback, string.Join(", ", names)));
+                }
+            }
+
+            AddDevices(
+                "Interrupts_PlacementDefaultFormat",
+                "Driver default (Windows chooses, not tied to a CPU): {0}",
+                device => device.Policy is 0 or InterruptDevice.SpecifiedProcessorsPolicy);
+            AddDevices(
+                "Interrupts_PlacementSpreadFormat",
+                "Spread across CPUs by the driver, not tied to one: {0}",
+                device => device.Policy == InterruptDevice.SpreadMessagesPolicy);
+            AddDevices(
+                "Interrupts_PlacementOtherPolicyFormat",
+                "Another Windows placement policy, not tied to a chosen CPU: {0}",
+                device => device.Policy is not (0 or InterruptDevice.SpecifiedProcessorsPolicy or InterruptDevice.SpreadMessagesPolicy));
+
+            if (this.RssRows.Count > 0)
+            {
+                lines.Add(this.Localize(
+                    "Interrupts_PlacementRssFormat",
+                    "Network RSS, separate from interrupt affinity: {0}",
+                    string.Join("; ", this.RssRows.Select(row => row.Name + ": " + row.StateText))));
+            }
+
+            this.PlacementNotes = string.Join(Environment.NewLine, lines);
         }
 
         /// <summary>Gets a value indicating whether there is a baseline older than the measurement on screen.</summary>
@@ -622,8 +779,14 @@ namespace ThreadPilot.ViewModels
         {
             if (this.loads.Count == 0)
             {
-                this.HotCpuText = this.AverageDriverText = this.InterruptsText = this.TopDriverText = "–";
-                this.HotValueText = this.TopDriverDetail = this.BaselineText = string.Empty;
+                this.HotCpuText = this.AverageDriverText = this.InterruptsText = "–";
+                this.HotValueText = this.BaselineText = string.Empty;
+                if (this.trace?.Drivers.Count is not > 0)
+                {
+                    this.TopDriverText = "–";
+                    this.TopDriverDetail = string.Empty;
+                }
+
                 this.HotDelta = this.AverageDelta = this.InterruptsDelta = DeltaBadge.None;
                 this.HotCoreIsAlert = false;
                 return;
@@ -733,14 +896,13 @@ namespace ThreadPilot.ViewModels
                 // Device-level guards do not depend on the core; probe with the last one, the core a user would pick.
                 var probe = 1UL << (Math.Clamp(count, 1, 64) - 1);
 
-                // Bridges and root ports have no driver-level interrupt settings worth showing.
-                foreach (var device in this.devices.Where(device => device.MsiCapable || device.DeviceClass != "System"))
+                foreach (var device in this.devices.Where(IsListed))
                 {
                     this.DeviceRows.Add(this.CreateDeviceRow(
                         device,
                         InterruptPolicy.RoleOf(device),
                         InterruptPolicy.CheckAffinity(device, probe, this.topology),
-                        InterruptPolicy.CheckMsi(device),
+                        InterruptPolicy.CheckMsi(device, enable: !device.MsiEnabled),
                         managed.Contains(device.InstanceId),
                         count));
                 }
@@ -777,7 +939,13 @@ namespace ThreadPilot.ViewModels
                         "{0} sends its interrupts to {1}, cores the running game uses.",
                         conflict.Device.Name,
                         FormatCpus(conflict.OverlapMask))));
+
+            // The per-CPU summary shows configuration too, so it follows every apply and restore.
+            this.BuildLoadRows();
         }
+
+        /// <summary>Bridges and root ports have no driver-level interrupt settings worth showing.</summary>
+        private static bool IsListed(InterruptDevice device) => device.MsiCapable || device.DeviceClass != "System";
 
         private NetworkRssRow CreateRssRow(NetworkRssInfo adapter, int? suggested, bool managed)
         {
@@ -824,6 +992,15 @@ namespace ThreadPilot.ViewModels
                     _ when row.AlreadySet => this.Localize("Interrupts_LayoutAlreadySet", "Already set"),
                     _ => this.Localize("Interrupts_LayoutWillSet", "Will be set"),
                 };
+                if (row.Skip == null && row.UsbAudio != null)
+                {
+                    status = this.Localize(
+                        "Interrupts_LayoutUsbAudioFormat",
+                        "{0}. On the audio core because it carries {1} and no mouse or keyboard",
+                        status,
+                        row.UsbAudio);
+                }
+
                 this.LayoutRows.Add(new InterruptLayoutPreviewRow(
                     this.DisplayName(row.Device),
                     row.Device.HasAffinity ? FormatCpus(row.Device.AffinityMask) : driverDefault,
@@ -1161,7 +1338,19 @@ namespace ThreadPilot.ViewModels
         public override string ToString() => this.Label;
     }
 
-    public sealed record CpuLoadRow(string CpuText, double ProgramsWidth, double DriverWidth, string DetailText, bool IsHot, bool IsPlaceholder, DeltaBadge Delta);
+    public sealed record CpuLoadRow(string CpuText, double ProgramsWidth, double DriverWidth, string DetailText, bool IsHot, bool IsPlaceholder, DeltaBadge Delta)
+    {
+        public IReadOnlyList<PlacementDevice> Devices { get; init; } = [];
+
+        public string MeasuredText { get; init; } = string.Empty;
+
+        public string ConfiguredText { get; init; } = string.Empty;
+
+        public string DriversText { get; init; } = string.Empty;
+    }
+
+    /// <summary>A device whose explicit affinity includes a CPU; the id links to its card.</summary>
+    public sealed record PlacementDevice(string InstanceId, string Name, string LinkName);
 
     public sealed record DriverLoadRow(string Driver, string DevicesText, string TimeText, string DetailText, double ShareWidth);
 
@@ -1184,6 +1373,9 @@ namespace ThreadPilot.ViewModels
         public string RoleText { get; init; } = string.Empty;
 
         public string ModeText { get; init; } = string.Empty;
+
+        /// <summary>Gets the interrupt types the hardware reports; empty when Windows does not say.</summary>
+        public string HardwareText { get; init; } = string.Empty;
 
         public string AffinityText { get; init; } = string.Empty;
 

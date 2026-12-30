@@ -68,6 +68,7 @@ namespace ThreadPilot
         private double previousAppContentOpacity = 1;
         private TaskCompletionSource<MessageBoxResult>? unsavedSettingsDialogCompletionSource;
         private bool isSilentStartupMode;
+        private bool showRequestedDuringSilentStartup;
         private bool showStartupMinimizedSuggestionOnReady;
         private IPowerPlanService? trayPowerPlanService;
 
@@ -169,7 +170,7 @@ namespace ThreadPilot
             this.ClearUIContentBlur();
 
             this.isSystemTrayUpdatesSuspended = true;
-            this.lastAppliedRefreshState = AppActivityState.TrayHidden;
+            this.lastAppliedRefreshState = this.requestedRefreshState = AppActivityState.TrayHidden;
             this.processViewModel.SetProcessViewActive(false);
             this.processViewModel.ApplyRefreshDecision(AppRefreshPolicy.Evaluate(AppActivityState.TrayHidden));
             this.powerPlanViewModel.PauseAutoRefresh();
@@ -180,6 +181,8 @@ namespace ThreadPilot
             await this.NavMenuItem_ClickAsync(this.NavProcess, new RoutedEventArgs());
             this.processViewModel.SearchText = System.IO.Path.GetFileNameWithoutExtension(executable);
         }
+
+        internal Task OpenInterruptsAsync() => this.NavMenuItem_ClickAsync(this.NavInterrupts, new RoutedEventArgs());
 
         private PerformanceViewModel GetPerformanceViewModel()
         {

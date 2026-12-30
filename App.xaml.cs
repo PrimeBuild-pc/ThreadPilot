@@ -20,11 +20,14 @@ namespace ThreadPilot
 
     public partial class App : System.Windows.Application
     {
+        // Marks the copy started with a UAC prompt: if it is still not elevated it must not ask again.
         private const string RegisterLaunchTaskArgument = "--register-launch-task";
         private const string LaunchedViaTaskArgument = "--launched-via-task";
 
         private Mutex? singleInstanceMutex;
         private EventWaitHandle? uninstallShutdownSignal;
+        private EventWaitHandle? showWindowSignal;
+        private RegisteredWaitHandle? showWindowWait;
         private string[]? storeCleanupArguments;
         private bool serviceProviderDisposed;
         private int uiExceptionDialogOpen;
@@ -42,7 +45,10 @@ namespace ThreadPilot
             this.ServiceProvider = services.BuildServiceProvider();
 
             // Validate service configuration
-            if (!Environment.GetCommandLineArgs().Contains(UninstallCleanup.Argument))
+            // (not in the non-elevated copy: it only hands over to an elevated one and should do so quickly)
+            var arguments = Environment.GetCommandLineArgs();
+            if (!arguments.Contains(UninstallCleanup.Argument)
+                && (Environment.IsPrivilegedProcess || arguments.Any(arg => arg.ToLowerInvariant() is "--smoke-test" or "--test")))
             {
                 ServiceConfiguration.ValidateServiceConfiguration(this.ServiceProvider);
             }
@@ -71,6 +77,16 @@ namespace ThreadPilot
             if (e.Args.Contains(UninstallCleanup.Argument))
             {
                 this.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+                if (!Environment.IsPrivilegedProcess)
+                {
+                    // Started from a normal prompt (portable uninstall.bat). The caller reads the exit code, so wait for it;
+                    // 2 means the cleanup did not run.
+                    this.Shutdown(e.Args.Contains(RegisterLaunchTaskArgument)
+                        ? 2
+                        : ElevationService.RunElevatedAndWait(e.Args.Append(RegisterLaunchTaskArgument)) ?? 2);
+                    return;
+                }
+
                 var result = UninstallCleanup.Run(
                     e.Args,
                     () => this.ServiceProvider.GetRequiredService<IGameSessionService>().RecoverForUninstallAsync(),
@@ -120,7 +136,10 @@ namespace ThreadPilot
             {
                 if (startupMode.LaunchedViaTask)
                 {
+                    // Whoever ran the task (the shortcut's copy, tp) sees no elevated instance and asks for UAC itself.
                     logger.LogError("Application was launched via managed task marker but is still not elevated.");
+                    this.Shutdown(1);
+                    return;
                 }
 #if DEBUG
                 else if (!startupMode.IsTestMode)
@@ -128,20 +147,23 @@ namespace ThreadPilot
                 else
 #endif
                 {
-                    var launchedElevatedInstance = Task.Run(async () => await elevatedTaskService.TryRunLaunchTaskAsync()).GetAwaiter().GetResult();
-                    if (launchedElevatedInstance)
-                    {
-                        logger.LogInformation("Managed elevated launch task started successfully. Exiting current non-elevated instance.");
-                        this.Shutdown();
-                        return;
-                    }
-
                     if (!startupMode.RegisterLaunchTask)
                     {
-                        logger.LogInformation("Managed elevated launch task is unavailable. Requesting one-time elevation to bootstrap persistent launch.");
-                        var restartInitiated = Task.Run(async () => await elevationService.RestartWithElevation(new[] { RegisterLaunchTaskArgument })).GetAwaiter().GetResult();
-                        if (restartInitiated)
+                        var handoff = new LaunchHandoff
                         {
+                            RunTask = () => Task.Run(elevatedTaskService.TryRunLaunchTaskAsync).GetAwaiter().GetResult(),
+                            StartWithUac = () => elevationService.StartElevatedCopy(RegisterLaunchTaskArgument),
+                        }.Run(startupMode.StartMinimized, startupMode.IsAutostart);
+                        logger.LogInformation("Non-elevated launch handed over: {Result}", handoff);
+
+                        if (handoff == LaunchHandoffResult.RunningInstanceUnreachable)
+                        {
+                            ShowAlreadyRunningMessage();
+                        }
+
+                        if (handoff != LaunchHandoffResult.Failed)
+                        {
+                            this.Shutdown(handoff == LaunchHandoffResult.Declined ? 1 : 0);
                             return;
                         }
                     }
@@ -164,7 +186,7 @@ namespace ThreadPilot
             bool createdNew;
             try
             {
-                this.singleInstanceMutex = new Mutex(initiallyOwned: true, name: "Global\\ThreadPilot_SingleInstance", createdNew: out createdNew);
+                this.singleInstanceMutex = new Mutex(initiallyOwned: true, name: ThreadPilot.Cli.Protocol.AppInstance.MutexName, createdNew: out createdNew);
             }
             catch (UnauthorizedAccessException)
             {
@@ -174,14 +196,23 @@ namespace ThreadPilot
 
             if (!createdNew)
             {
-                ThreadPilot.Helpers.AppMessageBox.Show(
-                    UiText.Text("Msg_App_ThreadpilotIsAlreadyRunning", "ThreadPilot is already running."),
-                    UiText.Text("Msg_App_InstanceAlreadyOpen", "Instance already open"),
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
+                // Opened again as administrator, or two starts at once. A tray start has nothing to show.
+                if (!startupMode.StartMinimized && !startupMode.IsAutostart && !ShowWindowSignal.TrySend())
+                {
+                    ShowAlreadyRunningMessage();
+                }
 
                 this.Shutdown();
                 return;
+            }
+
+            try
+            {
+                this.showWindowSignal = ShowWindowSignal.Create();
+            }
+            catch (Exception ex) when (ex is UnauthorizedAccessException or System.IO.IOException or WaitHandleCannotBeOpenedException)
+            {
+                logger.LogWarning(ex, "Could not register the show-window signal: a second launch will only say that ThreadPilot is running");
             }
 
             base.OnStartup(e);
@@ -236,8 +267,8 @@ namespace ThreadPilot
             if (isRunningAsAdministrator)
             {
                 // Off the UI thread. Both scheduled tasks (logon and UAC-free launch) exist only while the user
-                // has autostart on: EnsureAutostartAsync re-points them at this copy (after an update or a portable
-                // copy installing itself in Program Files); otherwise the launch task is removed.
+                // has autostart on: EnsureAutostartAsync registers them again when they are missing, altered or of an
+                // earlier version; otherwise they are removed. The Store build's sign-in task follows the setting only.
                 var autostartService = this.ServiceProvider.GetRequiredService<IAutostartService>();
                 var wantsAutostart = loadedSettings?.AutostartWithWindows == true;
                 var autostartMinimized = loadedSettings?.StartMinimized ?? true;
@@ -251,6 +282,10 @@ namespace ThreadPilot
                         else
                         {
                             await elevatedTaskService.RemoveLaunchTaskAsync();
+                            if (loadedSettings != null && !StoreDistribution.IsStoreBuild)
+                            {
+                                await elevatedTaskService.RemoveAutostartTaskAsync();
+                            }
                         }
 
                         new UpdateTempDirectoryProvider().CleanupStale(TimeSpan.FromDays(1));
@@ -309,6 +344,13 @@ namespace ThreadPilot
                         mainWindow.EnsureDashboardVisibleOnScreen();
                         mainWindow.Activate();
                     }
+                }
+
+                if (this.showWindowSignal != null)
+                {
+                    this.showWindowWait = ShowWindowSignal.Listen(
+                        this.showWindowSignal,
+                        () => this.Dispatcher.BeginInvoke(new Action(mainWindow.ShowForSecondLaunch)));
                 }
 
                 logger.LogInformation("Startup window behavior applied successfully");
@@ -433,6 +475,8 @@ namespace ThreadPilot
             this.DispatcherUnhandledException -= this.OnDispatcherUnhandledException;
             TaskScheduler.UnobservedTaskException -= this.OnUnobservedTaskException;
 
+            this.showWindowWait?.Unregister(null);
+            this.showWindowSignal?.Dispose();
             this.uninstallShutdownSignal?.Dispose();
             this.DisposeServiceProvider();
             if (this.storeCleanupArguments != null)
@@ -480,6 +524,13 @@ namespace ThreadPilot
         [System.Runtime.InteropServices.DllImport("kernel32.dll")]
         private static extern bool AllocConsole();
 #endif
+
+        private static void ShowAlreadyRunningMessage() =>
+            ThreadPilot.Helpers.AppMessageBox.Show(
+                UiText.Text("Msg_App_ThreadpilotIsAlreadyRunning", "ThreadPilot is already running."),
+                UiText.Text("Msg_App_InstanceAlreadyOpen", "Instance already open"),
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
 
         private void ShowElevationRequiredMessage()
         {

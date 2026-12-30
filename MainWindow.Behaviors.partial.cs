@@ -27,6 +27,9 @@
             // Set DataContext for the main window
             this.DataContext = this.mainWindowViewModel;
 
+            // The pane footer does not inherit it, and a binding by element name stays empty after a tray start
+            this.CpuFooter.DataContext = this.mainWindowViewModel;
+
             // Set DataContext for the power plans view
             this.PowerPlanViewControl.DataContext = this.powerPlanViewModel;
 
@@ -240,7 +243,15 @@
                     }
 
                     this.ClearUIContentBlur();
+                    // ConfigureStartupMode already marked the window as hidden, which would skip the
+                    // memory release and the low-impact mode that hiding it later applies.
+                    this.lastAppliedRefreshState = null;
                     this.ApplyAppRefreshPolicy(AppActivityState.TrayHidden);
+                    if (this.showRequestedDuringSilentStartup)
+                    {
+                        this.ShowWindowFromTray();
+                    }
+
                     return;
                 }
 
@@ -748,6 +759,24 @@
             }
         }
 
+        // ThreadPilot was opened again while running. A silent start ends by pausing the hidden window's refreshes, so a
+        // window shown before that would stay frozen: wait for the end of the start.
+        internal void ShowForSecondLaunch()
+        {
+            if (this.isPerformingShutdown)
+            {
+                return;
+            }
+
+            if (this.isSilentStartupMode && !this.isInitializationComplete)
+            {
+                this.showRequestedDuringSilentStartup = true;
+                return;
+            }
+
+            this.ShowWindowFromTray();
+        }
+
         private void OnShowMainWindowRequested(object? sender, EventArgs e)
         {
             this.ShowWindowFromTray();
@@ -1091,6 +1120,7 @@
 
                 if (selectedProcess != null)
                 {
+                    this.serviceProvider.GetRequiredService<IProcessAffinityApplyCoordinator>().CancelPendingRuleCheck(selectedProcess.ProcessId);
                     var success = await processService.LoadProcessProfile(e.ProfileName, selectedProcess);
 
                     if (success)
@@ -1613,8 +1643,24 @@
         [System.Runtime.InteropServices.DllImport("kernel32.dll")]
         private static extern bool SetProcessWorkingSetSize(nint process, nint minimum, nint maximum);
 
+        private AppActivityState requestedRefreshState;
+        private bool isDisplayOff;
+
+        private nint OnPowerMessage(nint hwnd, int message, nint wParam, nint lParam, ref bool handled)
+        {
+            if (DisplayStateNotification.TryRead(message, wParam, lParam, out var isOff) && isOff != this.isDisplayOff)
+            {
+                this.isDisplayOff = isOff;
+                this.ApplyAppRefreshPolicy(this.requestedRefreshState);
+            }
+
+            return 0;
+        }
+
         private void ApplyAppRefreshPolicy(AppActivityState state)
         {
+            this.requestedRefreshState = state;
+            state = AppRefreshPolicy.Effective(state, this.isDisplayOff);
             if (!AppRefreshPolicy.ShouldApplyTransition(this.lastAppliedRefreshState, state))
             {
                 return;
@@ -1697,6 +1743,10 @@
             }
 
             this.EnsureDashboardVisibleOnScreen();
+
+            var handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+            System.Windows.Interop.HwndSource.FromHwnd(handle)?.AddHook(this.OnPowerMessage);
+            DisplayStateNotification.Register(handle); // Windows drops it with the window.
         }
 
         [System.Diagnostics.Conditional("DEBUG")]

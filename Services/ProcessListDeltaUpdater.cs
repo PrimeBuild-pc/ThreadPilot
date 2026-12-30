@@ -130,6 +130,7 @@ namespace ThreadPilot.Services
             target.CpuUsage = source.CpuUsage;
             target.StartTimeUtc = source.StartTimeUtc;
             target.MemoryUsage = source.MemoryUsage;
+            target.Io = source.Io;
             target.Priority = source.Priority;
             target.ProcessorAffinity = source.ProcessorAffinity;
             target.MainWindowHandle = source.MainWindowHandle;

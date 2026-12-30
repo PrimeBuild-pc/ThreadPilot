@@ -61,6 +61,8 @@ namespace ThreadPilot.ViewModels
                     this.PendingEfficiencyMode = summary.EfficiencyMode;
                     break;
             }
+
+            this.UpdatePendingChanges();
         }
 
         [RelayCommand]
@@ -72,11 +74,11 @@ namespace ThreadPilot.ViewModels
         [RelayCommand]
         private Task SetContextEfficiencySystemManaged(ProcessModel? process) => this.SetContextEfficiencyModeAsync(process, ProcessEfficiencyMode.SystemManaged);
 
-        private async Task SetContextEfficiencyModeAsync(ProcessModel? process, ProcessEfficiencyMode mode)
+        private async Task<bool> SetContextEfficiencyModeAsync(ProcessModel? process, ProcessEfficiencyMode mode)
         {
             if (process == null || this.memoryPriorityService == null)
             {
-                return;
+                return false;
             }
 
             var previous = await this.memoryPriorityService.GetEfficiencyModeAsync(process);
@@ -90,7 +92,7 @@ namespace ThreadPilot.ViewModels
                     result.UserMessage,
                     $"Process: {process.Name}, PID: {process.ProcessId}, Mode: {mode}");
                 await this.UpdateSelectedProcessSummaryAsync(process);
-                return;
+                return false;
             }
 
             this.RememberPriority(undo);
@@ -100,6 +102,7 @@ namespace ThreadPilot.ViewModels
                 $"Efficiency mode changed for {process.Name}: {mode}",
                 $"PID: {process.ProcessId}");
             await this.UpdateSelectedProcessSummaryAsync(process);
+            return true;
         }
 
         private bool CanUndoPriority() => this.priorityUndo != null;
@@ -121,7 +124,7 @@ namespace ThreadPilot.ViewModels
 
             try
             {
-                var error = await undo.RestoreAsync(this.processService, this.memoryPriorityService);
+                var error = await undo.RestoreAsync(this.processService, this.memoryPriorityService, this.processAffinityApplyCoordinator);
                 if (error != null)
                 {
                     if (error == ProcessOperationUserMessages.ProcessExited)
@@ -134,7 +137,12 @@ namespace ThreadPilot.ViewModels
                 }
 
                 this.RememberPriority(null);
-                this.SetStatus(this.UiText("ProcessView_PriorityRestored", Helpers.UiText.Text("Msg_Process_PreviousPriorityRestored", "Previous priority restored.")), false);
+                if (undo.Affinity.HasValue && this.SelectedProcess is { } selected && selected.ProcessId == undo.ProcessId)
+                {
+                    await this.HandleSelectedProcessChangedAsync(selected);
+                }
+
+                this.SetStatus(this.UiText("ProcessView_PriorityRestored", Helpers.UiText.Text("Msg_Process_PreviousPriorityRestored", "Previous settings restored.")), false);
                 await this.LogUserActionAsync("ProcessPriorityRestored", $"Previous priority restored for {undo.Name}", $"PID: {undo.ProcessId}");
                 if (this.SelectedProcess?.ProcessId == undo.ProcessId)
                 {

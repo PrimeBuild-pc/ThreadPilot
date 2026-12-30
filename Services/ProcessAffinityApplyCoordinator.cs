@@ -9,10 +9,21 @@ namespace ThreadPilot.Services
 
     public interface IProcessAffinityApplyCoordinator
     {
+        /// <summary>The user is changing this process's cores: drop the delayed recheck of a saved rule.
+        /// Applies made through this interface do it themselves.</summary>
+        void CancelPendingRuleCheck(int processId);
+
         Task<AffinityApplyResult> ApplyCoreMaskAsync(
             ProcessModel process,
             CoreMask coreMask,
             CancellationToken cancellationToken = default);
+
+        Task<AffinityApplyResult> ApplyCoreMaskAsync(
+            ProcessModel process,
+            CoreMask coreMask,
+            CpuAssignmentMode mode,
+            CancellationToken cancellationToken = default) =>
+            this.ApplyCoreMaskAsync(process, coreMask, cancellationToken);
 
         Task<AffinityApplyResult> ApplyCoreSelectionAsync(
             ProcessModel process,
@@ -35,35 +46,51 @@ namespace ThreadPilot.Services
         private readonly ICpuTopologyProvider? cpuTopologyProvider;
         private readonly CpuSelectionMigrationService cpuSelectionMigrationService;
         private readonly ILogger<ProcessAffinityApplyCoordinator> logger;
+        private readonly PersistentRuleAffinityVerificationService? affinityVerification;
 
         public ProcessAffinityApplyCoordinator(
             IAffinityApplyService affinityApplyService,
             ICpuTopologyProvider? cpuTopologyProvider,
             CpuSelectionMigrationService cpuSelectionMigrationService,
-            ILogger<ProcessAffinityApplyCoordinator> logger)
+            ILogger<ProcessAffinityApplyCoordinator> logger,
+            PersistentRuleAffinityVerificationService? affinityVerification = null)
         {
+            this.affinityVerification = affinityVerification;
             this.affinityApplyService = affinityApplyService ?? throw new ArgumentNullException(nameof(affinityApplyService));
             this.cpuTopologyProvider = cpuTopologyProvider;
             this.cpuSelectionMigrationService = cpuSelectionMigrationService ?? throw new ArgumentNullException(nameof(cpuSelectionMigrationService));
             this.logger = logger ?? throw new ArgumentNullException(nameof(logger));
         }
 
+        public void CancelPendingRuleCheck(int processId) => this.affinityVerification?.CancelPending(processId);
+
         public Task<AffinityApplyResult> ApplyCoreMaskAsync(
             ProcessModel process,
             CoreMask coreMask,
+            CancellationToken cancellationToken = default) =>
+            this.ApplyCoreMaskAsync(process, coreMask, CpuAssignmentMode.Automatic, cancellationToken);
+
+        public Task<AffinityApplyResult> ApplyCoreMaskAsync(
+            ProcessModel process,
+            CoreMask coreMask,
+            CpuAssignmentMode mode,
             CancellationToken cancellationToken = default)
         {
             ArgumentNullException.ThrowIfNull(coreMask);
 
             if (HasSelectionPayload(coreMask.CpuSelection))
             {
-                return this.affinityApplyService.ApplyAsync(process, coreMask.CpuSelection!);
+                this.CancelPendingRuleCheck(process.ProcessId);
+                return mode == CpuAssignmentMode.Automatic
+                    ? this.affinityApplyService.ApplyAsync(process, coreMask.CpuSelection!)
+                    : this.affinityApplyService.ApplyAsync(process, coreMask.CpuSelection!, mode);
             }
 
             return this.ApplyCoreSelectionAsync(
                 process,
                 coreMask.BoolMask.ToList(),
                 $"Manual Process tab mask '{coreMask.Name}'",
+                mode,
                 cancellationToken);
         }
 
@@ -100,6 +127,8 @@ namespace ThreadPilot.Services
                     isInvalidTopology: true,
                     failureReason: AffinityApplyFailureReason.InvalidMask);
             }
+
+            this.CancelPendingRuleCheck(process.ProcessId);
 
             var migratedSelection = await this.TryMigrateToCpuSelectionAsync(
                 boolMask,

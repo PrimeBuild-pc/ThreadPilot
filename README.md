@@ -62,7 +62,7 @@ Releases are not code-signed yet: signing through SignPath Foundation is in prog
 - **CPU masks:** reusable core selections built from the real topology (Intel P/E-cores, AMD CCDs and L3 groups).
 - **Rules:** save a process setup and apply it automatically when the process starts; switch power plans when chosen apps start or stop.
 - **Game Boost** (off by default): keeps the game on the best cores, moves background apps away, and restores everything when the game closes. Validated on an [Intel i9-12900K](docs/validation/intel-hybrid-12900k.md); dual-CCD Ryzen testing is [ongoing](https://github.com/PrimeBuild-pc/ThreadPilot/issues/133). An **Intel APO mode** leaves listed games to Intel Application Optimization (not yet tested on APO hardware, [#149](https://github.com/PrimeBuild-pc/ThreadPilot/issues/149)).
-- **Interrupts and latency:** press **Measure** to see which core carries driver work (interrupts and DPCs, the "busy core" LatencyMon reports) and which driver causes it, then compare every later run with the first one. Move a device's interrupts to another core, switch MSI, enable or disable a device, or set the network RSS base; the **suggested layout** previews one core per role (graphics, USB, network, audio), away from CPU 0 and the game's cores, and can restart the changed devices so it works without restarting Windows. Storage is never moved, and every change is tracked and restorable (also from Safe Mode). `tp latency` gives the same reading.
+- **Interrupts and latency:** press **Measure** to see which core carries driver work (interrupts and DPCs, the "busy core" LatencyMon reports) and which driver causes it, then compare every later run with the first one. Move a device's interrupts to another core, switch MSI (when the hardware supports it), enable or disable a device, or set the network RSS base; the **suggested layout** previews one core per role (graphics, USB, network, audio), away from CPU 0 and the game's cores and with the cores Windows favours used last, and can restart the changed devices so it works without restarting Windows. Storage is never moved, and every change is tracked and restorable (also from Safe Mode). `tp latency` gives the same reading.
 - **Diagnostics:** a game settings report and **Compare two captures**, which records two 30 s runs with Intel PresentMon and compares FPS, 1% low, P99 and a smoothness score.
 - **Tray and shortcuts:** starts with Windows in the tray (installed copies, can be turned off), tray menu, global shortcuts; Activity log with export.
 - **Command line:** `tp` does everything the window does from any terminal, with `--json` for scripts and AI agents, a live `tp top` and a full-screen `tp dashboard`. Changes need an administrator terminal. See [docs/cli.md](docs/cli.md).
@@ -161,6 +161,8 @@ Releases are unsigned until SignPath code signing is active. Compare the file's 
 <summary><strong>Why does it need administrator rights?</strong></summary>
 
 To change settings of other processes. If you decline the UAC prompt, the app exits.
+
+The installed version opens without a UAC prompt while **Start with Windows** is on: it uses a scheduled task that exists only then. With it off, and always for the portable and Microsoft Store versions, Windows asks at every start. See [Troubleshooting](docs/TROUBLESHOOTING.md#uac-prompt-and-elevation).
 </details>
 
 <details>
@@ -173,6 +175,14 @@ It uses standard Windows APIs (CPU Sets, priority, EcoQoS) and injects nothing. 
 <summary><strong>How do I undo a change?</strong></summary>
 
 **Undo last change** on the Processes page; disable or delete a rule on the Rules page; turn off Game Boost in Tweaks (it also restores when the game closes). Changes on a running process end when it exits. Use **Settings → Export Configuration** for a backup.
+</details>
+
+<details>
+<summary><strong>What if a game resets its CPU affinity while loading?</strong></summary>
+
+After a saved **Affinity Mask** rule applies at startup, ThreadPilot checks the mask once, by default 90 seconds after the process started. If it changed, ThreadPilot tries to restore it once. A change made with another tool during startup is undone too; changing the cores from ThreadPilot (Processes page or `tp`) cancels the check. If the restore fails, the rule's Status shows **Failed** with the reason. In **Rules → Process rules**, turn off **Recheck CPU affinity once after launch** for that rule or choose a delay of 1–3600 seconds.
+
+This is enabled by default for existing and new hard affinity rules that fit in a single process mask in processor group 0. It skips CPU Sets, Automatic and Ideal Processor. Stopping monitoring or exiting the process cancels the check.
 </details>
 
 <details>

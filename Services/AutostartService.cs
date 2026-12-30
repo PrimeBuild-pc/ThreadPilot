@@ -36,18 +36,19 @@ namespace ThreadPilot.Services
             });
         }
 
-        public bool IsAutostartSupported => ElevatedTaskService.IsProtectedInstallPath(this.GetExecutablePath());
+        public bool IsAutostartSupported => InstallPath.IsProtected(this.GetExecutablePath());
 
         public async Task EnsureAutostartAsync(bool startMinimized)
         {
-            // A Store update installs into a new versioned folder, so a task that still exists may point at a removed exe.
+            // A Store update installs into a new versioned folder, so a task that still exists may point at a removed exe. For the
+            // installed app, a task that is missing, altered or of an earlier version is reported as not pointing here.
             if (this.IsAutostartSupported && !await this.AutostartTaskTargetsCurrentExecutableAsync())
             {
                 await this.EnableAutostartAsync(startMinimized);
                 return;
             }
 
-            // Refreshes the launch task's path; also drops ThreadPilot tasks outside Program Files.
+            // Registers the launch task when it is missing or altered; also drops the tasks of earlier versions.
             await this.elevatedTaskService.EnsureLaunchTaskAsync();
         }
 
@@ -56,7 +57,7 @@ namespace ThreadPilot.Services
             var taskPath = await this.elevatedTaskService.GetAutostartTaskExecutablePathAsync();
 
             // The Store task activates the package by app ID, which survives updates; an older task that ran the exe by path does not match.
-            var currentPath = StoreDistribution.IsStoreBuild ? ElevatedTaskService.StoreActivationLauncherPath : this.GetExecutablePath();
+            var currentPath = StoreDistribution.IsStoreBuild ? StoreTaskService.StoreActivationLauncherPath : this.GetExecutablePath();
             if (string.IsNullOrWhiteSpace(taskPath) || string.IsNullOrWhiteSpace(currentPath))
             {
                 return false;
@@ -198,7 +199,8 @@ namespace ThreadPilot.Services
                 var taskRegistered = await this.elevatedTaskService.IsAutostartTaskRegisteredAsync();
                 var legacyRegistryValue = this.TryReadLegacyRegistryAutostart();
 
-                // Only the task starts an admin-only exe at logon; a leftover HKCU\Run entry does not.
+                // Only the task starts the app elevated at logon. A leftover HKCU\Run entry starts a normal copy, which never
+                // asks for UAC at logon (LaunchHandoff) and so exits when there is no launch task.
                 this.isAutostartEnabled = taskRegistered;
                 this.autostartPath = taskRegistered
                     ? $"task://{this.elevatedTaskService.AutostartTaskName}"

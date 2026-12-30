@@ -25,6 +25,13 @@ namespace ThreadPilot.Services
             return previousState != nextState;
         }
 
+        // With the screen off nobody sees a window, so an open one is treated like a minimized one.
+        // Only UI refreshes stop: process monitoring, rules and Game Boost keep running.
+        public static AppActivityState Effective(AppActivityState requested, bool displayOff)
+        {
+            return displayOff && requested != AppActivityState.TrayHidden ? AppActivityState.Minimized : requested;
+        }
+
         public static AppRefreshDecision Evaluate(AppActivityState state)
         {
             return state switch

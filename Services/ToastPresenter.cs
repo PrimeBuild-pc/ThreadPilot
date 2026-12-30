@@ -153,20 +153,18 @@ namespace ThreadPilot.Services
             try
             {
                 var path = System.IO.Path.Combine(StoragePaths.AppDataRoot, "toast-icon.png");
-                if (!System.IO.File.Exists(path))
+                // Rewritten on every registration, so an updated app icon replaces the cached one.
+                var resource = System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/assets/icons/ico.ico"));
+                if (resource == null)
                 {
-                    var resource = System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/assets/icons/ico.ico"));
-                    if (resource == null)
-                    {
-                        return null;
-                    }
-
-                    System.IO.Directory.CreateDirectory(StoragePaths.AppDataRoot);
-                    using var stream = resource.Stream;
-                    using var icon = new System.Drawing.Icon(stream, 256, 256);
-                    using var bitmap = icon.ToBitmap();
-                    bitmap.Save(path, System.Drawing.Imaging.ImageFormat.Png);
+                    return null;
                 }
+
+                System.IO.Directory.CreateDirectory(StoragePaths.AppDataRoot);
+                using var stream = resource.Stream;
+                using var icon = new System.Drawing.Icon(stream, 256, 256);
+                using var bitmap = icon.ToBitmap();
+                bitmap.Save(path, System.Drawing.Imaging.ImageFormat.Png);
 
                 return path;
             }

@@ -60,5 +60,29 @@ namespace ThreadPilot.Core.Tests
         {
             Assert.Equal(expected, AppRefreshPolicy.ShouldApplyTransition(previousState, nextState));
         }
+
+        [Theory]
+        [InlineData(AppActivityState.ForegroundProcessView, true, AppActivityState.Minimized)]
+        [InlineData(AppActivityState.ForegroundDiagnosticsView, true, AppActivityState.Minimized)]
+        [InlineData(AppActivityState.TrayHidden, true, AppActivityState.TrayHidden)]
+        [InlineData(AppActivityState.ForegroundPowerPlanView, false, AppActivityState.ForegroundPowerPlanView)]
+        public void Effective_PausesAnOpenWindowWhileTheDisplayIsOff(
+            AppActivityState requested,
+            bool displayOff,
+            AppActivityState expected)
+        {
+            Assert.Equal(expected, AppRefreshPolicy.Effective(requested, displayOff));
+        }
+
+        [Theory]
+        [InlineData(30_000, 30_000, false)]
+        [InlineData(30_900, 30_000, false)]
+        [InlineData(90_000, 30_000, true)]
+        public void SleptBetween_ComparesElapsedAndAwakeTime(long elapsedMs, long awakeMs, bool expected)
+        {
+            var start = new SuspendMark(5_000, 40_000);
+            var end = new SuspendMark(5_000 + elapsedMs, 40_000 + (ulong)(awakeMs * TimeSpan.TicksPerMillisecond));
+            Assert.Equal(expected, SuspendMark.SleptBetween(start, end));
+        }
     }
 }

@@ -264,6 +264,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Độ ưu tiên bộ nhớ</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Độ ưu tiên I/O</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Chế độ gán CPU</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Kiểm tra lại CPU affinity một lần sau khi khởi chạy</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Độ trễ tính bằng giây (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">Chọn các lõi CPU và dùng chế độ “Mặt nạ affinity”. Nếu affinity đã thay đổi, lần kiểm tra này sẽ khôi phục mặt nạ đã lưu.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Nhập số giây là một số nguyên từ 1 đến 3600.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Giữ hệ thống thức khi tiến trình này đang chạy</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Chọn mặt nạ CPU đã lưu làm lõi cho quy tắc này. Mặt nạ được sửa ở trang Mặt nạ CPU.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Mẫu mặt nạ CPU (quyết định lõi; chế độ phía trên quyết định CPU Sets hay affinity)</sys:String>
@@ -325,7 +329,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">CPU lý tưởng {0} (không phải CPU đang chạy).</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">Affinity cứng không bao gồm phép gán này.</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">Áp dụng lõi</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">Áp dụng lựa chọn CPU đang chờ bằng chế độ đã chọn và xác minh trạng thái Windows</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">Áp dụng gán CPU và lưu thành quy tắc</sys:String>
     
     <sys:String x:Key="ProcessView_SetCpuPriority">Đặt độ ưu tiên CPU</sys:String>
@@ -339,7 +342,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">Xóa quy tắc đã lưu</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">Xóa quy tắc đã lưu của tiến trình này, để ThreadPilot không áp dụng lại khi tiến trình khởi động.</sys:String>
     
-    <sys:String x:Key="ProcessView_LastAction">Thao tác gần nhất của ThreadPilot:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">Thao tác gần nhất của ThreadPilot</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">Làm mới danh sách tiến trình</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">Tải thêm</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">Tải thêm tiến trình</sys:String>
@@ -364,7 +367,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">Mở vị trí tệp thực thi</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">Xóa CPU Sets</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">Chọn mặt nạ đang chờ cho các thao tác affinity trong menu chuột phải</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">  Độ ưu tiên</sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">CPU: không khả dụng</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">Bộ nhớ: không khả dụng</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">Độ ưu tiên CPU: không khả dụng</sys:String>
@@ -386,16 +388,19 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">Trên bình thường</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">Dưới bình thường</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">Cao</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">Nhàn rỗi</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">Thấp</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">Bình thường</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">Realtime</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">Theo lô</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">Tùy chỉnh</sys:String>
     
     <sys:String x:Key="ProcessView_HasWindow">Có cửa sổ</sys:String>
     <sys:String x:Key="ProcessView_ID">ID</sys:String>
     <sys:String x:Key="ProcessView_MemoryMb">Bộ nhớ (MB)</sys:String>
+    <sys:String x:Key="ProcessView_ColNetwork">Mạng</sys:String>
+    <sys:String x:Key="ProcessView_ColDisk">Ổ đĩa</sys:String>
+    <sys:String x:Key="ProcessView_Download">Tải xuống</sys:String>
+    <sys:String x:Key="ProcessView_Upload">Tải lên</sys:String>
+    <sys:String x:Key="ProcessView_DiskRead">Đọc</sys:String>
+    <sys:String x:Key="ProcessView_DiskWrite">Ghi</sys:String>
     <sys:String x:Key="ProcessView_Priority">Ưu tiên</sys:String>
     <sys:String x:Key="ProcessView_Rules">Quy tắc</sys:String>
     <sys:String x:Key="ProcessView_Name">Tên</sys:String>
@@ -424,7 +429,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">Sự kiện giám sát tiến trình</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">Thông báo lỗi</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">Thông báo Game Boost</sys:String>
-    <sys:String x:Key="SettingsView_Duration">Thời lượng (ms):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">Thử thông báo</sys:String>
     
     <sys:String x:Key="SettingsView_SystemTray">Khay hệ thống</sys:String>
@@ -659,6 +663,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">Cách ly còn chuyển thêm ứng dụng phụ (trình hỗ trợ launcher, trình phát media, ứng dụng văn phòng) và đưa các ứng dụng nền đã chọn vào chế độ hiệu quả (EcoQoS). Trên CPU này Windows vẫn tự sắp xếp game.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">Nâng độ ưu tiên game lên Trên bình thường</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Thử nghiệm: hãy đo trên game của bạn. Không bao giờ dùng High hay Realtime.</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Trả lại ứng dụng nền khi chuyển cửa sổ</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">Sau 10 giây ở cửa sổ khác, ứng dụng nền được trả lại nhân cho đến khi bạn quay lại trò chơi.</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">Đã rời {0}: ứng dụng nền được trả lại</sys:String>
     <sys:String x:Key="GameBoost_Lists">Game và ứng dụng</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">Game thêm thủ công (mỗi dòng một tên tệp thực thi hoặc đường dẫn đầy đủ)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">Game không bao giờ tăng tốc</sys:String>
@@ -818,12 +825,11 @@
     <sys:String x:Key="Settings_ImportReplaceRules">thay bằng {0} quy tắc đã nhập</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">Áp dụng</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">Tự động hóa đang tạm dừng. Thay đổi thủ công vẫn dùng được; quy tắc đã lưu không được áp dụng cho đến khi giám sát tiếp tục.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Hoàn tác thay đổi cuối</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">tiến trình đang hiển thị</sys:String>
     <sys:String x:Key="Rules_PendingChanges">Thay đổi chưa lưu</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">Đã khôi phục độ ưu tiên trước đó.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">Đã khôi phục cài đặt trước đó.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Chế độ hiệu quả (EcoQoS)</sys:String>
@@ -841,7 +847,6 @@
     <sys:String x:Key="ProcessView_Columns">Cột</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">Ưu tiên</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">Lõi CPU</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">Quy tắc</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">Bộ nhớ</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
@@ -898,6 +903,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">Cần Intel PresentMon 2.6.0 (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Có nhiều bản game đang chạy. Đóng các bản thừa rồi thử lại.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Hết thời gian chờ khung hình.</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">Máy tính đã chuyển sang chế độ ngủ trong khi ghi nên bản ghi đã bị loại bỏ. Hãy ghi lại.</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">Game đóng trước khi đoạn ghi kết thúc.</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">Đang đo 30 giây…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">Đã phát hiện khung hình. Bắt đầu đoạn khi sẵn sàng.</sys:String>
@@ -906,6 +912,35 @@
     <sys:String x:Key="CaptureComparison_CancelCapture">Hủy</sys:String>
     <sys:String x:Key="CaptureComparison_GameFilter">Tệp thực thi của game</sys:String>
     <sys:String x:Key="CaptureComparison_Saved">Đã lưu {0}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextHeading">Bối cảnh ghi</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextNote">Khác biệt đo được có thể do nhiều nguyên nhân. Các hàng được tô sáng đã thay đổi giữa A và B, nhưng điều đó không chứng minh chúng gây ra kết quả.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextProcess">Tiến trình</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMeasured">Thời điểm đo</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextPriority">Mức ưu tiên</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextAffinity">Ái lực CPU</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuSets">CPU Sets</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextRules">Quy tắc đã lưu</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextGameBoost">Game Boost</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextPowerPlan">Chế độ nguồn</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextChanges">Thay đổi trong lúc đo</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextAppVersion">Phiên bản ThreadPilot</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextUnavailable">Không có</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">Các tiến trình khác nặng nhất (CPU trung bình)</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">Nguyên nhân có thể gây khung hình chậm</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">Không có khung hình chậm</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: {1}% CPU trong các giây có khung hình chậm, {2}% ở thời điểm khác</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">Không tìm thấy nguyên nhân</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextNothing">Không</sys:String>
+    <sys:String x:Key="CaptureComparison_On">Bật</sys:String>
+    <sys:String x:Key="CaptureComparison_Off">Tắt</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMissing">Không có tệp bối cảnh cạnh CSV này. Vẫn so sánh được các chỉ số khung hình.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextInvalid">Không đọc được tệp bối cảnh. Vẫn so sánh được các chỉ số khung hình.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextUnsupported">Phiên bản tệp bối cảnh không được hỗ trợ. Vẫn so sánh được các chỉ số khung hình.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMismatch">Tệp bối cảnh thuộc về CSV khác. Vẫn so sánh được các chỉ số khung hình.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSaveFailed">Đã lưu {0} nhưng không có tệp bối cảnh. Vẫn so sánh được CSV.</sys:String>
+    <sys:String x:Key="CaptureComparison_CompanionText">Với sự cố ngắt của trình điều khiển (ISR/DPC), hãy xem thêm trang Interrupts và tự đo bằng LatencyMon.</sys:String>
+    <sys:String x:Key="CaptureComparison_OpenInterrupts">Mở Interrupts</sys:String>
+    <sys:String x:Key="CaptureComparison_OpenLatencyMon">Hướng dẫn LatencyMon (web)</sys:String>
     <sys:String x:Key="CaptureComparison_Discarded">Đã bỏ bản ghi.</sys:String>
     <sys:String x:Key="CaptureComparison_Cancelled">Đã hủy ghi.</sys:String>
     <sys:String x:Key="CaptureComparison_DetectionTimeout">Hết thời gian phát hiện game.</sys:String>
@@ -954,7 +989,7 @@
     <sys:String x:Key="InterruptsView_Restore">Khôi phục</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">Bố trí gợi ý</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">Bố trí gợi ý</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">Mỗi vai trò một lõi (đồ họa, USB, mạng, âm thanh), không bao giờ là CPU 0 và tránh các lõi Game Boost cấp cho game đang chạy.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">Mỗi vai trò một lõi (đồ họa, USB, mạng, âm thanh), không bao giờ là CPU 0 và tránh các lõi Game Boost cấp cho game đang chạy. Nếu Windows xếp hạng các lõi, các lõi ưu tiên được dùng sau cùng.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">Áp dụng bố trí</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">RSS mạng</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling chia công việc nhận mạng ra nhiều lõi. ThreadPilot chuyển lõi đầu tiên khỏi CPU 0 và các lõi của game.</sys:String>
@@ -980,8 +1015,14 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">Thiết bị bị tắt hoặc không hoạt động.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">Card mạng không có kết nối. Hãy kết nối trước.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">Trình điều khiển không hỗ trợ MSI nên không chuyển được.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Phần cứng không hỗ trợ MSI nên không bật được.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI đã bị tắt bên ngoài ThreadPilot, thường do gói trình điều khiển, nên ThreadPilot không ép bật.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">Phần cứng chỉ hỗ trợ MSI, không có ngắt theo đường ngắt, nên không tắt được MSI.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">Phần cứng: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">Phần cứng: {0} · tối đa {1} thông điệp</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Đã đặt sẵn</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Sẽ được đặt</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. Trên lõi âm thanh vì có {1} và không có chuột hay bàn phím</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Chương trình {0:F1}% · trình điều khiển {1:F1}% · {2:N0} ngắt/giây</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Theo đường ngắt</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Không hỗ trợ</sys:String>
@@ -1423,7 +1464,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">Đang hiển thị việc gán CPU mềm hiện tại. Chọn một mặt nạ lõi để chuẩn bị thay đổi.</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">Mặt nạ lõi đang chờ: 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">Mặt nạ lõi đang chờ: chưa chọn lõi nào</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Đã chuẩn bị lựa chọn CPU. Dùng Áp dụng gán CPU để áp dụng.</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">Lựa chọn CPU đang chờ. Dùng Áp dụng để thực hiện.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Quy tắc cố định không khả dụng.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Lỗi khi áp dụng gán CPU: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Lỗi khi đặt mức ưu tiên: {0}</sys:String>
@@ -1518,6 +1559,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot không ngăn được hệ thống ngủ cho tiến trình này.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Đã áp dụng quy tắc cố định.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot không áp dụng được quy tắc ưu tiên bộ nhớ đã lưu.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot không thể khôi phục mức độ ưu tiên CPU (affinity) đã lưu sau khi khởi động: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot đã yêu cầu mức ưu tiên đã lưu, nhưng tiến trình báo mức khác.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot đã yêu cầu mức ưu tiên đã lưu, nhưng không xác minh được mức ưu tiên của tiến trình.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot không áp dụng được quy tắc ưu tiên đã lưu.</sys:String>
@@ -1586,7 +1628,6 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">Cần có tên kế hoạch nguồn</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Lõi vật lý ({0}) - {1} lõi</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Dọn dẹp ThreadPilot trước khi gỡ cài đặt</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">Chọn mặt nạ ở đây chỉ chỉnh sửa mẫu đặt sẵn. CPU affinity không thay đổi cho đến khi bạn áp dụng mặt nạ cho một tiến trình hoặc lưu vào quy tắc tiến trình.</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Chọn mặt nạ ở đây chỉ chỉnh sửa mẫu đặt sẵn. CPU affinity không thay đổi cho đến khi bạn áp dụng mặt nạ cho một tiến trình hoặc lưu vào quy tắc tiến trình.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">đã dùng</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Số liệu trực tiếp:</sys:String>
@@ -1603,4 +1644,53 @@
     <sys:String x:Key="Rules_StatusFailedFormat">Thất bại: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">truy cập bị từ chối</sys:String>
     <sys:String x:Key="Rules_StatusProtected">bị cơ chế bảo vệ tiến trình chặn</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">Ứng dụng</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">Tiến trình nền</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Tiến trình Windows</sys:String>
+    <sys:String x:Key="ProcessView_Summary">Đang chạy: {0} · Có quy tắc: {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost đang bật</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost đang tắt</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">Áp dụng ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">Đã áp dụng: {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">Chưa áp dụng: {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">Hủy bỏ</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">Cấu hình sẵn hoặc mặt nạ đã lưu làm quy tắc</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">Cấu hình CPU hoặc mặt nạ đã lưu</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">Lưu quy tắc</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">Lưu và áp dụng ngay</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">Chi tiết CPU</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">không khả dụng khi có hơn 64 CPU logic, hãy dùng mặt nạ đã lưu</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">Chương trình: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">CPU logic ({0}): {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">Chế độ gán: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">Chưa có quy tắc: một quy tắc mới sẽ được tạo.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">Cập nhật quy tắc "{0}": chỉ việc gán CPU thay đổi.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">Quy tắc đang tắt và sẽ được bật.</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">Đã áp dụng cho tiến trình đang chạy.</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">Chưa áp dụng cho tiến trình đang chạy: {0}</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">Hiện thiết bị đã cấu hình trên từng CPU</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">Hiện chi tiết thiết bị: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">Tải ISR/DPC đo được: không có</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">Tải ISR/DPC đo được: {0:F2}% · {1:N0} ngắt/giây</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">Được cấu hình trên CPU này:</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">Cấu hình: không có thiết bị nào được gán cho CPU này</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">Trình điều khiển chạy chủ yếu ở đây (chưa chắc chắn): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0} (chỉ đọc)</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">Hiển thị {0} trên {1} CPU logic (nhóm bộ xử lý 0). Tải lấy từ một mẫu dài {2} giây.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">Cấu hình là giá trị Windows được đặt để dùng: thay đổi có hiệu lực sau khi khởi động lại thiết bị hoặc Windows.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">Việc gán trình điều khiển chưa chắc chắn: mỗi trình điều khiển chỉ được liệt kê ở CPU nó chạy nhiều nhất và có thể chạy cả trên CPU khác.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">Không có thông tin trình điều khiển: cần một lần đo có theo dõi trình điều khiển thành công.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">Mặc định của trình điều khiển (Windows chọn, không gắn với CPU nào): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">Được trình điều khiển phân bổ trên nhiều CPU, không gắn với CPU nào: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">Chính sách phân bổ khác của Windows, không gắn với CPU được chọn: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">RSS mạng, tách biệt với ái lực ngắt: {0}</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Nhân: {0} · Luồng: {1} · SMT bật</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Nhân: {0} · Luồng: {1} · SMT tắt</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Quy tắc: {0} · Đã áp dụng: {1} · Thất bại: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">Đang dùng: {0} · Gói nguồn: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">Đúng như đề xuất: {0}/{1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU bị lấy khỏi trò chơi</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">Chuyển {0} xuống nền</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">Đã thêm {0} vào ứng dụng nền của Game Boost</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">Đã thêm {0} vào ứng dụng nền của Game Boost. Game Boost đang tắt: hãy bật trong phần tinh chỉnh.</sys:String>
 </ResourceDictionary>

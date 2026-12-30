@@ -268,6 +268,10 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Speicherpriorität</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">E/A-Priorität</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU-Zuweisungsmodus</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityAfterStart">CPU-Affinität nach dem Start einmal prüfen</sys:String>
+    <sys:String x:Key="Rules_AffinityDelaySeconds">Verzögerung in Sekunden (1–3600)</sys:String>
+    <sys:String x:Key="Rules_VerifyAffinityHint">Wählen Sie CPU-Kerne und den Modus „Affinitätsmaske“. Bei einer Änderung stellt die Prüfung die gespeicherte Maske wieder her.</sys:String>
+    <sys:String x:Key="Rules_InvalidAffinityDelay">Geben Sie eine ganze Zahl von 1 bis 3600 Sekunden ein.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">System wach halten, solange dieser Prozess läuft</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Wählen Sie eine gespeicherte CPU-Maske für die Kerne dieser Regel. Masken werden auf der Seite „CPU-Masken“ bearbeitet.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU-Masken-Vorlage (legt die Kerne fest; der Modus oben entscheidet CPU-Sets oder Affinität)</sys:String>
@@ -329,7 +333,6 @@
     <sys:String x:Key="ProcessView_CpuSetDiag_Ideal">Ideale CPU {0} (nicht die CPU, auf der er läuft).</sys:String>
     <sys:String x:Key="ProcessView_CpuSetDiag_RigidAffinity">Die harte Affinität enthält diese Zuweisung nicht.</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinity">Kerne anwenden</sys:String>
-    <sys:String x:Key="ProcessView_ApplyAffinityTooltip">Wendet die CPU-Auswahl im gewählten Modus an und überprüft den Windows-Status</sys:String>
     <sys:String x:Key="ProcessView_ApplyAffinitySaveRule">CPU-Zuweisung anwenden und als Regel speichern</sys:String>
 
     <sys:String x:Key="ProcessView_SetCpuPriority">Legen Sie die Priorität CPU fest</sys:String>
@@ -343,7 +346,7 @@
     <sys:String x:Key="ProcessView_DeleteSavedRule">Gespeicherte Regel löschen</sys:String>
     <sys:String x:Key="ProcessView_DeleteSavedRuleTooltip">Entfernt die gespeicherte Regel für diesen Prozess, damit ThreadPilot sie beim Start des Prozesses nicht mehr anwendet.</sys:String>
 
-    <sys:String x:Key="ProcessView_LastAction">Letzte ThreadPilot-Aktion:</sys:String>
+    <sys:String x:Key="ProcessView_LastAction">Letzte ThreadPilot-Aktion</sys:String>
     <sys:String x:Key="ProcessView_RefreshTooltip">Aktualisieren Sie die Prozessliste</sys:String>
     <sys:String x:Key="ProcessView_LoadMore">Mehr laden</sys:String>
     <sys:String x:Key="ProcessView_LoadMoreTooltip">Laden Sie weitere Prozesse</sys:String>
@@ -368,7 +371,6 @@
     <sys:String x:Key="ProcessView_OpenLocation">Öffnen Sie den Speicherort der ausführbaren Datei</sys:String>
     <sys:String x:Key="ProcessView_ClearCpuSets">CPU-Sätze löschen</sys:String>
     <sys:String x:Key="ProcessView_RowMaskTooltip">Wählen Sie die ausstehende Maske für Affinitätsaktionen im Zeilenkontextmenü aus</sys:String>
-    <sys:String x:Key="ProcessView_PriorityInlineLabel">Priorität</sys:String>
     <sys:String x:Key="ProcessSummary_CpuUnavailable">CPU: nicht verfügbar</sys:String>
     <sys:String x:Key="ProcessSummary_MemoryUnavailable">Speicher: nicht verfügbar</sys:String>
     <sys:String x:Key="ProcessSummary_CpuPriorityUnavailable">CPU Priorität: nicht verfügbar</sys:String>
@@ -390,16 +392,19 @@
     <sys:String x:Key="ProcessView_PriorityAboveNormal">Über dem Normalwert</sys:String>
     <sys:String x:Key="ProcessView_PriorityBelowNormal">Unterhalb des Normalwerts</sys:String>
     <sys:String x:Key="ProcessView_PriorityHigh">Hoch</sys:String>
-    <sys:String x:Key="ProcessView_PriorityIdle">Leerlauf</sys:String>
     <sys:String x:Key="ProcessView_PriorityLow">Niedrig</sys:String>
     <sys:String x:Key="ProcessView_PriorityNormal">Normal</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRealtime">Echtzeit</sys:String>
-    <sys:String x:Key="ProcessView_PriorityBatch">Stapelverarbeitung</sys:String>
     <sys:String x:Key="ProcessView_PriorityCustom">Benutzerdefiniert</sys:String>
 
     <sys:String x:Key="ProcessView_HasWindow">Hat Fenster</sys:String>
     <sys:String x:Key="ProcessView_ID">ID</sys:String>
     <sys:String x:Key="ProcessView_MemoryMb">Speicher (MB)</sys:String>
+    <sys:String x:Key="ProcessView_ColNetwork">Netzwerk</sys:String>
+    <sys:String x:Key="ProcessView_ColDisk">Datenträger</sys:String>
+    <sys:String x:Key="ProcessView_Download">Download</sys:String>
+    <sys:String x:Key="ProcessView_Upload">Upload</sys:String>
+    <sys:String x:Key="ProcessView_DiskRead">Lesen</sys:String>
+    <sys:String x:Key="ProcessView_DiskWrite">Schreiben</sys:String>
     <sys:String x:Key="ProcessView_Priority">Priorität</sys:String>
     <sys:String x:Key="ProcessView_Rules">Regeln</sys:String>
     <sys:String x:Key="ProcessView_Name">Name</sys:String>
@@ -428,7 +433,6 @@
     <sys:String x:Key="SettingsView_NotifyProcess">Prozessüberwachungsereignisse</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">Fehlermeldungen</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost-Benachrichtigungen</sys:String>
-    <sys:String x:Key="SettingsView_Duration">Dauer (ms):</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">Testbenachrichtigung</sys:String>
 
     <sys:String x:Key="SettingsView_SystemTray">Systemablage</sys:String>
@@ -663,6 +667,9 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">Isolation verschiebt zusätzlich weitere Neben-Apps (Launcher-Helfer, Mediaplayer, Office-Apps) und versetzt die ausgewählten Hintergrund-Apps in den Effizienzmodus (EcoQoS). Auf dieser CPU platziert Windows das Spiel.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">Spielpriorität auf Höher als normal setzen</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Experimentell: in deinen Spielen messen. Niemals Hoch oder Echtzeit.</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Hintergrund-Apps beim Fensterwechsel freigeben</sys:String>
+    <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">Nach 10 Sekunden in einem anderen Fenster erhalten Hintergrund-Apps ihre Kerne zurück, bis Sie zum Spiel zurückkehren.</sys:String>
+    <sys:String x:Key="Msg_GameSession_SwitchedAway">{0} verlassen: Hintergrund-Apps freigegeben</sys:String>
     <sys:String x:Key="GameBoost_Lists">Spiele und Apps</sys:String>
     <sys:String x:Key="GameBoost_ManualGames">Manuell hinzugefügte Spiele (ein Programmname oder vollständiger Pfad pro Zeile)</sys:String>
     <sys:String x:Key="GameBoost_ExcludedGames">Spiele, die nie geboostet werden</sys:String>
@@ -822,12 +829,11 @@
     <sys:String x:Key="Settings_ImportReplaceRules">durch {0} importierte Regeln ersetzen</sys:String>
 
     <!-- Process editor and rules editor -->
-    <sys:String x:Key="ProcessView_ApplyNow">Anwenden</sys:String>
     <sys:String x:Key="ProcessView_AutomationPaused">Automatisierung pausiert. Manuelle Änderungen funktionieren weiterhin; gespeicherte Regeln werden erst nach Fortsetzen der Überwachung angewendet.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Letzte Änderung rückgängig</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">Prozesse angezeigt</sys:String>
     <sys:String x:Key="Rules_PendingChanges">Nicht gespeicherte Änderungen</sys:String>
-    <sys:String x:Key="ProcessView_PriorityRestored">Vorherige Priorität wiederhergestellt.</sys:String>
+    <sys:String x:Key="ProcessView_PriorityRestored">Vorherige Einstellungen wiederhergestellt.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Effizienzmodus (EcoQoS)</sys:String>
@@ -845,7 +851,6 @@
     <sys:String x:Key="ProcessView_Columns">Spalten</sys:String>
     <sys:String x:Key="ProcessView_PrioritySection">Priorität</sys:String>
     <sys:String x:Key="ProcessView_CoresSection">CPU-Kerne</sys:String>
-    <sys:String x:Key="ProcessView_RuleSection">Regel</sys:String>
     <sys:String x:Key="ProcessView_RowCpu">CPU</sys:String>
     <sys:String x:Key="ProcessView_RowMemory">Speicher</sys:String>
     <sys:String x:Key="ProcessView_RowIo">E/A</sys:String>
@@ -908,6 +913,7 @@
     <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 wird benötigt (Programme).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Mehrere Instanzen des Spiels laufen. Schließe die übrigen und versuche es erneut.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Zeitüberschreitung beim Warten auf Frames.</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspended">Der PC ist während der Aufnahme in den Ruhezustand gewechselt, daher wurde sie verworfen. Nimm sie erneut auf.</sys:String>
     <sys:String x:Key="CaptureComparison_GameExited">Das Spiel wurde vor Ende des Segments geschlossen.</sys:String>
     <sys:String x:Key="CaptureComparison_Measuring">Messe 30 s…</sys:String>
     <sys:String x:Key="CaptureComparison_Ready">Frames erkannt. Starte das Segment, wenn du bereit bist.</sys:String>
@@ -916,6 +922,35 @@
     <sys:String x:Key="CaptureComparison_CancelCapture">Abbrechen</sys:String>
     <sys:String x:Key="CaptureComparison_GameFilter">Spieldatei</sys:String>
     <sys:String x:Key="CaptureComparison_Saved">{0} gespeichert</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextHeading">Kontext der Aufnahmen</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextNote">Ein gemessener Unterschied kann mehrere Ursachen haben. Hervorgehobene Zeilen haben sich zwischen A und B geändert, das beweist aber nicht, dass sie das Ergebnis verursacht haben.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextProcess">Prozess</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMeasured">Gemessen</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextPriority">Priorität</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextAffinity">CPU-Affinität</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuSets">CPU-Sätze</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextRules">Gespeicherte Regeln</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextGameBoost">Game Boost</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextPowerPlan">Energiesparplan</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextChanges">Änderungen während der Messung</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextAppVersion">ThreadPilot-Version</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextUnavailable">Nicht verfügbar</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextBusiest">Aktivste andere Prozesse (mittlere CPU)</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSlowCause">Wahrscheinliche Ursache langsamer Frames</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSlowFrames">Keine langsamen Frames</sys:String>
+    <sys:String x:Key="CaptureComparison_Suspect">{0}: {1}% CPU in Sekunden mit langsamen Frames, sonst {2}%</sys:String>
+    <sys:String x:Key="CaptureComparison_NoSuspect">Ursache nicht gefunden</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextNothing">Keine</sys:String>
+    <sys:String x:Key="CaptureComparison_On">Ein</sys:String>
+    <sys:String x:Key="CaptureComparison_Off">Aus</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMissing">Keine Kontextdatei neben dieser CSV. Die Frame-Werte lassen sich trotzdem vergleichen.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextInvalid">Die Kontextdatei kann nicht gelesen werden. Die Frame-Werte lassen sich trotzdem vergleichen.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextUnsupported">Die Kontextdatei hat eine nicht unterstützte Version. Die Frame-Werte lassen sich trotzdem vergleichen.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextMismatch">Die Kontextdatei gehört zu einer anderen CSV. Die Frame-Werte lassen sich trotzdem vergleichen.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextSaveFailed">{0} gespeichert, ohne Kontextdatei. Die CSV kann trotzdem verglichen werden.</sys:String>
+    <sys:String x:Key="CaptureComparison_CompanionText">Bei Problemen mit Treiber-Interrupts (ISR/DPC) auch die Seite „Interrupts“ prüfen und selbst mit LatencyMon messen.</sys:String>
+    <sys:String x:Key="CaptureComparison_OpenInterrupts">Interrupts öffnen</sys:String>
+    <sys:String x:Key="CaptureComparison_OpenLatencyMon">LatencyMon-Anleitung (Web)</sys:String>
     <sys:String x:Key="CaptureComparison_Discarded">Aufnahme verworfen.</sys:String>
     <sys:String x:Key="CaptureComparison_Cancelled">Aufnahme abgebrochen.</sys:String>
     <sys:String x:Key="CaptureComparison_DetectionTimeout">Zeitüberschreitung bei der Spielerkennung.</sys:String>
@@ -964,7 +999,7 @@
     <sys:String x:Key="InterruptsView_Restore">Wiederherstellen</sys:String>
     <sys:String x:Key="InterruptsView_ShowLayout">Vorgeschlagenes Layout</sys:String>
     <sys:String x:Key="InterruptsView_LayoutTitle">Vorgeschlagene Verteilung</sys:String>
-    <sys:String x:Key="InterruptsView_LayoutDescription">Ein Kern pro Rolle (Grafik, USB, Netzwerk, Audio), nie CPU 0 und abseits der Kerne, die Game Boost dem laufenden Spiel gibt.</sys:String>
+    <sys:String x:Key="InterruptsView_LayoutDescription">Ein Kern pro Rolle (Grafik, USB, Netzwerk, Audio), nie CPU 0 und abseits der Kerne, die Game Boost dem laufenden Spiel gibt. Wenn Windows die Kerne einstuft, werden die bevorzugten zuletzt verwendet.</sys:String>
     <sys:String x:Key="InterruptsView_ApplyLayout">Verteilung anwenden</sys:String>
     <sys:String x:Key="InterruptsView_RssTitle">Netzwerk-RSS</sys:String>
     <sys:String x:Key="InterruptsView_RssDescription">Receive Side Scaling verteilt den Netzwerkempfang auf mehrere Kerne. ThreadPilot verlegt seinen ersten Kern weg von CPU 0 und den Kernen des Spiels.</sys:String>
@@ -990,8 +1025,14 @@
     <sys:String x:Key="Interrupts_GuardNotWorking">Das Gerät ist deaktiviert oder funktioniert nicht.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoLink">Der Netzwerkadapter hat keine Verbindung. Schließen Sie ihn zuerst an.</sys:String>
     <sys:String x:Key="Interrupts_GuardNoMsi">Der Treiber stellt MSI nicht bereit, daher lässt es sich nicht umschalten.</sys:String>
+    <sys:String x:Key="Interrupts_GuardNoHardwareMsi">Die Hardware unterstützt MSI nicht, daher lässt es sich nicht einschalten.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOffByDriver">MSI wurde außerhalb von ThreadPilot ausgeschaltet, meist durch das Treiberpaket. ThreadPilot erzwingt es daher nicht.</sys:String>
+    <sys:String x:Key="Interrupts_GuardMsiOnly">Die Hardware unterstützt nur MSI und keine leitungsbasierten Interrupts, daher lässt sich MSI nicht ausschalten.</sys:String>
+    <sys:String x:Key="Interrupts_HardwareFormat">Hardware: {0}</sys:String>
+    <sys:String x:Key="Interrupts_HardwareMaxFormat">Hardware: {0} · bis zu {1} Nachrichten</sys:String>
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Bereits gesetzt</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Wird gesetzt</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. Auf dem Audiokern, weil {1} daran angeschlossen ist, aber weder Maus noch Tastatur</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programme {0:F1} % · Treiber {1:F1} % · {2:N0} Interrupts/s</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Leitungsbasiert</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Nicht bereitgestellt</sys:String>
@@ -1433,7 +1474,7 @@
     <sys:String x:Key="Msg_Process_CurrentSoftCpuAssignmentIs">Die aktuelle weiche CPU-Zuweisung wird angezeigt. Wählen Sie eine Kernmaske, um eine Änderung vorzumerken.</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskX">Ausstehende Kernmaske: 0x{0:X}</sys:String>
     <sys:String x:Key="Msg_Process_PendingCoreMaskNoCores">Ausstehende Kernmaske: keine Kerne ausgewählt</sys:String>
-    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU-Auswahl vorgemerkt. Wenden Sie sie mit „CPU-Zuweisung anwenden“ an.</sys:String>
+    <sys:String x:Key="Msg_Process_CpuSelectionStagedUseApply">CPU-Auswahl vorgemerkt. Mit Übernehmen anwenden.</sys:String>
     <sys:String x:Key="Msg_Process_PersistentRulesAreUnavailable">Dauerhafte Regeln sind nicht verfügbar.</sys:String>
     <sys:String x:Key="Msg_Process_ErrorApplyingCpuAssignment">Fehler beim Anwenden der CPU-Zuweisung: {0}</sys:String>
     <sys:String x:Key="Msg_Process_ErrorSettingPriority">Fehler beim Festlegen der Priorität: {0}</sys:String>
@@ -1528,6 +1569,7 @@
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotPreventSystem">ThreadPilot konnte den Energiesparzustand des Systems für diesen Prozess nicht verhindern.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_PersistentRuleApplied">Dauerhafte Regel angewendet.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe">ThreadPilot konnte die gespeicherte Speicherprioritätsregel nicht anwenden.</sys:String>
+    <sys:String x:Key="Msg_PersistentRulesEngine_AffinityRestoreFailed">ThreadPilot konnte die gespeicherte CPU-Affinität nach dem Start nicht wiederherstellen: {0}</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority">ThreadPilot hat die gespeicherte Priorität angefordert, aber der Prozess meldete eine andere Priorität.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotRequestedTheSavedPriority2">ThreadPilot hat die gespeicherte Priorität angefordert, konnte die Prozesspriorität aber nicht überprüfen.</sys:String>
     <sys:String x:Key="Msg_PersistentRulesEngine_ThreadpilotCouldNotApplyThe2">ThreadPilot konnte die gespeicherte Prioritätsregel nicht anwenden.</sys:String>
@@ -1596,11 +1638,59 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanNameIsRequired">Der Name des Energiesparplans ist erforderlich</sys:String>
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Physische Kerne ({0}) - {1} Kerne</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">ThreadPilot vor der Deinstallation bereinigen</sys:String>
-    <sys:String x:Key="MasksView_PresetEditHint">Wenn Sie hier eine Maske auswählen, wird nur die Vorlage bearbeitet. Die CPU-Affinität ändert sich erst, wenn Sie die Maske auf einen Prozess anwenden oder in einer Prozessregel speichern.</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">belegt</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Live-Metriken:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Letzte Aktualisierung der Metriken:</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsActive">Aktiv</sys:String>
     <sys:String x:Key="Msg_Performance_MetricsStopped">Angehalten</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} Messwerte</sys:String>
+    <sys:String x:Key="ProcessView_GroupApps">Apps</sys:String>
+    <sys:String x:Key="ProcessView_GroupBackground">Hintergrundprozesse</sys:String>
+    <sys:String x:Key="ProcessView_GroupWindows">Windows-Prozesse</sys:String>
+    <sys:String x:Key="ProcessView_Summary">Aktiv: {0} · Mit Regeln: {1} · {2}</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost an</sys:String>
+    <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost aus</sys:String>
+    <sys:String x:Key="ProcessView_ApplyCount">Übernehmen ({0})</sys:String>
+    <sys:String x:Key="ProcessView_ApplyDone">Übernommen: {0}</sys:String>
+    <sys:String x:Key="ProcessView_ApplyFailed">Nicht übernommen: {0}</sys:String>
+    <sys:String x:Key="ProcessView_Discard">Verwerfen</sys:String>
+    <sys:String x:Key="ProcessView_RuleFlowHeader">Voreinstellung oder gespeicherte Maske als Regel</sys:String>
+    <sys:String x:Key="ProcessView_RuleSource">CPU-Voreinstellung oder gespeicherte Maske</sys:String>
+    <sys:String x:Key="ProcessView_RuleSave">Regel speichern</sys:String>
+    <sys:String x:Key="ProcessView_RuleSaveApply">Speichern und jetzt anwenden</sys:String>
+    <sys:String x:Key="ProcessView_CpuDetails">CPU-Details</sys:String>
+    <sys:String x:Key="ProcessView_RulePresetOver64">über 64 logischen CPUs nicht verfügbar, gespeicherte Maske verwenden</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewProgram">Programm: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewCpus">Logische CPUs ({0}): {1}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewMode">Zuweisungsmodus: {0}</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewNew">Es gibt noch keine Regel: eine neue wird angelegt.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewUpdate">Aktualisiert die Regel "{0}": nur die CPU-Zuweisung ändert sich.</sys:String>
+    <sys:String x:Key="ProcessView_RulePreviewEnables">Die Regel ist deaktiviert und wird eingeschaltet.</sys:String>
+    <sys:String x:Key="ProcessView_RuleAppliedNow">Auf den laufenden Prozess angewendet.</sys:String>
+    <sys:String x:Key="ProcessView_RuleNotAppliedNow">Nicht auf den laufenden Prozess angewendet: {0}</sys:String>
+    <sys:String x:Key="InterruptsView_ShowPlacement">Konfigurierte Geräte je CPU anzeigen</sys:String>
+    <sys:String x:Key="Interrupts_PlacementShowDeviceFormat">Gerätedetails anzeigen: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNotMeasured">Gemessene ISR/DPC-Last: nicht verfügbar</sys:String>
+    <sys:String x:Key="Interrupts_PlacementLoadFormat">Gemessene ISR/DPC-Last: {0:F2}% · {1:N0} Interrupts/s</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfigured">Für diese CPU konfiguriert:</sys:String>
+    <sys:String x:Key="Interrupts_PlacementNoDevice">Konfiguration: Dieser CPU ist kein Gerät zugewiesen</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDriversFormat">Treiber, die überwiegend hier liefen (nicht eindeutig): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementReadOnlyFormat">{0} (schreibgeschützt)</sys:String>
+    <sys:String x:Key="Interrupts_PlacementCoverageFormat">Zeigt {0} von {1} logischen CPUs (Prozessorgruppe 0). Die Last stammt aus einer einzelnen Messung von {2} Sekunden.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementConfiguredNote">Konfiguriert ist, was Windows verwenden soll: Eine Änderung gilt nach einem Neustart des Geräts oder von Windows.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionAmbiguous">Die Treiberzuordnung ist nicht eindeutig: Ein Treiber steht nur bei der CPU, auf der er am meisten lief, und kann auch auf anderen laufen.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementAttributionUnavailable">Keine Treiberzuordnung verfügbar: Dafür ist eine Messung mit erfolgreicher Treiberverfolgung nötig.</sys:String>
+    <sys:String x:Key="Interrupts_PlacementDefaultFormat">Treibervorgabe (Windows wählt, an keine CPU gebunden): {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementSpreadFormat">Vom Treiber auf mehrere CPUs verteilt, an keine gebunden: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementOtherPolicyFormat">Andere Windows-Zuweisungsrichtlinie ohne gewählte CPU: {0}</sys:String>
+    <sys:String x:Key="Interrupts_PlacementRssFormat">Netzwerk-RSS, getrennt von der Interrupt-Affinität: {0}</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Kerne: {0} · Threads: {1} · SMT an</sys:String>
+    <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Kerne: {0} · Threads: {1} · SMT aus</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Regeln: {0} · Angewendet: {1} · Fehlgeschlagen: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SummaryFormat">Aktiv: {0} · Pläne: {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">Wie empfohlen: {0} von {1}</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextCpuWaits">Dem Spiel entzogene CPU</sys:String>
+    <sys:String x:Key="CaptureComparison_AddToBackground">{0} in den Hintergrund verschieben</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackground">{0} wurde zu den Hintergrund-Apps von Game Boost hinzugefügt</sys:String>
+    <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} wurde zu den Hintergrund-Apps von Game Boost hinzugefügt. Game Boost ist aus: unter Optimierungen einschalten.</sys:String>
 </ResourceDictionary>

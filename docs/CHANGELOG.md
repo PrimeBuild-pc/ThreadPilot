@@ -2,18 +2,47 @@
 
 All notable changes to this project are documented in this file.
 
-## v1.12.0 - One rule for all games, suggested tweaks and 20 languages
+## v1.12.0 - One rule for all games, contention ranking and 20 languages
 
-- One saved rule for every recognized game, and a Status column with the last result of each saved rule.
-- Tweaks show whether each one matches the suggested state, with Apply suggested and Undo apply.
-- Processes page: app icons, full-width list, tray apps in "Active apps only", sorting and layout fixes. CPU Masks: correct counts and physical core labels.
-- Diagnostics no longer freezes on first open and shows local times; accent buttons are readable; page headers are shorter.
+- The CPU core and thread summary under the sidebar is no longer missing when ThreadPilot started in the tray.
+- A Windows colour or theme change (including turning High Contrast on and off) no longer replaces the light or dark theme chosen in Settings.
+- A saved CPU affinity is checked once more after a process starts (90 seconds by default) and restored if the process changed it, as some games do while loading. On by default, also for existing rules; each rule can turn it off or change the delay (#257).
+- ThreadPilot closes again when Windows or an installer asks it to (sign out, shutdown, update): the window went away but the process stayed running, so Setup could not update it.
+- A guided capture now ranks the processes that made the game wait for the CPU, in milliseconds, and can move one to Game Boost's background apps with a click.
+- A guided capture during which the PC went to sleep is now discarded with a message, instead of being saved with one huge frame.
+- While the screen is off, an open window stops refreshing. Process monitoring, rules and Game Boost keep running.
 - 13 new interface languages (20 in total): Vietnamese, Traditional Chinese, Hebrew, Korean, Japanese, Polish, Brazilian Portuguese, Turkish, Arabic, Indonesian, Persian, Hungarian and Ukrainian.
 - Hebrew, Arabic and Persian use a right-to-left layout; paths, commands and graphs stay left to right.
 - The Windows display language now selects the matching interface language, including Traditional or Simplified Chinese.
-- Many messages that were only in English are now translated.
+- Messages that were only in English are now translated in every language.
+- Installed version: with Start with Windows on, opening ThreadPilot no longer shows a UAC prompt. If the launch task does not work, the normal prompt appears. The portable and Store versions still ask at every start.
+- Security: with Start with Windows on, the scheduled tasks of versions up to 1.11.0 let a program of the same user gain administrator rights. The tasks now start ThreadPilot with a clean environment, only administrators can change them, and each user has their own. Setup replaces the old ones; turn Start with Windows off before going back to an older version.
+- Opening ThreadPilot while it is running brings its window to the front, also from the tray, instead of showing a message.
+- Setup opens ThreadPilot at the end without a second UAC prompt.
+- Interrupts page: an optional view under the core load shows, per CPU, the devices configured on it next to the measured interrupt load (read-only).
+- Intel hybrid CPUs: the built-in P-Cores mask selected the E-cores and the E-Cores mask was missing. Both are now correct, and a saved wrong P-Cores mask is repaired. Rules saved from that mask keep their old cores: save them again.
+- Core Ultra CPUs with LP E-cores: the Interrupts page suggests a layout again, and the game diagnostic report shows the cores without L3. Tested on a Core Ultra 7 258V ([details](validation/core-ultra-7-258v.md)).
+- Interrupts page: the suggested layout uses the cores Windows favours (CPPC2 / Turbo Boost Max ranking) last, and the RSS suggestion avoids them and the graphics, USB and audio cores. When the ranking is missing or equal, the layout is the same as before.
+- Interrupts page: the suggested layout puts a USB controller that carries the default playback or recording device, and no mouse or keyboard, on the audio core instead of the USB core, and the preview says why. A headset's media keys do not count as a keyboard. If Windows does not report enough to be sure, the controller stays on the USB core.
+- Interrupts page: the suggested layout preview shows device names in full, so two USB controllers with the same name can be told apart.
+- Interrupts page: each device shows the interrupt types its hardware supports (line-based, MSI, MSI-X) and the maximum number of messages. MSI can no longer be turned on when the hardware does not support it, or when something other than ThreadPilot, usually the driver package, turned it off.
+- Interrupts page: MSI can no longer be turned off on devices whose hardware has only MSI or MSI-X, because they would have no other interrupt type to use. Restore still puts back the original value.
+- GPU MSI Mode now checks the hardware too. It does not turn MSI on for a GPU without MSI support, or off for a GPU that has only MSI, and it skips GPUs that are disabled or not working. It can still turn MSI on when the driver left it off. When nothing can be switched, the card says why.
+- Prevent Core Parking now also works, and shows its real state, while the Windows power mode is Best performance or Best power efficiency. Before, the switch could show On while Windows kept parking cores.
+- Guided captures also note, once per second, which other processes used the most CPU. The comparison shows the busiest ones and, when one rose during the seconds with slow frames, names it as the probable cause. Process names only, saved next to the capture; nothing is recorded outside a capture.
+- Started straight to the tray (start with Windows), ThreadPilot now releases its memory and enters low-impact mode, as it already did when the window was hidden later.
+- CPU usage, total and per core, is now read from processor cycle counters: short bursts that the previous Windows counter missed or doubled are measured correctly.
+- Game Boost releases the background apps when you stay in another window for 10 seconds, and moves them again when you return to the game. On by default; turn it off in Tweaks.
+- Process list: new optional Network (download and upload) and Disk (current rate with a short history) columns, measured only while the list is on screen.
+- The app icon stays sharp on the desktop and in the tray.
+- Processes page: app icons, full-width list, groups with one Apply, a rule flow, tray apps in "Active apps only", sorting and layout fixes. CPU Masks: correct counts and physical core labels.
+- One saved rule for every recognized game, and a Status column with the last result of each saved rule.
+- Tweaks show whether each one matches the suggested state, with Apply suggested and Undo apply.
+- Guided captures save their context (settings and hardware) and can be compared A/B.
+- The sidebar shows the CPU, and pages show live summaries; page headers are shorter.
+- Diagnostics no longer freezes on first open and shows local times; accent buttons are readable.
 - Processes and Rules work with the keyboard and a screen reader.
-- Fixes to uninstall, power plan import, tool timeouts and the Interrupts page.
+- Fixes to uninstall, power plan import, tool timeouts and the Interrupts page (disable, rollback and MSI type handling).
 - Installer and portable executable are unsigned. [Full release notes](releases/v1.12.0.md).
 
 ## v1.11.0 - Interrupts and latency page

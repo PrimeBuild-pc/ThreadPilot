@@ -15,6 +15,7 @@ namespace ThreadPilot.Services.Cli
         bool Enabled,
         string Mode,
         bool AboveNormalPriority,
+        bool ReleaseOnSwitch,
         string? ActiveGame,
         string Topology,
         CpuSelection? GameCpus,
@@ -67,6 +68,7 @@ namespace ThreadPilot.Services.Cli
                     s.GameBoostEnabled,
                     s.GameBoostMode.ToString(),
                     s.GameBoostAboveNormalPriority,
+                    s.GameBoostReleaseOnSwitch,
                     gameSession.ActiveGameName,
                     decision.Kind.ToString(),
                     decision.GameSelection,
@@ -103,6 +105,12 @@ namespace ThreadPilot.Services.Cli
                     // As the System Tweaks card: ThreadPilot does not write this one, it opens the Windows Settings page.
                     var opened = !dryRun && await tweaks.OpenSettingsAsync(tweak).ConfigureAwait(false);
                     return new[] { new CliChange(name, "state", OnOff(before), OnOff(before), CliChange.Unchanged, dryRun ? "Changed in Windows Settings; tp would open the page." : opened ? "Changed in Windows Settings: the page is open." : "Changed in Windows Settings.") };
+                }
+
+                // Locked on (GPU MSI Mode on MSI-only hardware): it cannot be switched, but "on" is already true.
+                if (!before.IsAvailable && enabled && before.IsEnabled)
+                {
+                    return new[] { new CliChange(name, "state", "on", "on", CliChange.Unchanged, before.ErrorMessage) };
                 }
 
                 if (!before.IsAvailable)

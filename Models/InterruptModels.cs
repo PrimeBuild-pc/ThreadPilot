@@ -16,7 +16,21 @@ namespace ThreadPilot.Models
         Audio,
     }
 
-    /// <summary>A present PCI device and its interrupt settings as read from the registry.</summary>
+    /// <summary>Interrupt types a PCI function supports in hardware (DevProp_PciDevice_InterruptType_* in pciprop.h).</summary>
+    [System.Flags]
+    public enum InterruptSupport
+    {
+        None = 0,
+        LineBased = 1,
+        Msi = 2,
+        MsiX = 4,
+    }
+
+    /// <summary>
+    /// A present PCI device and its interrupt settings as read from the registry. MsiCapable means the driver declares the MSI
+    /// key; HardwareSupport and HardwareMaxMessages are what the device itself reports, null when Windows does not say.
+    /// MsiOffByDriver: MSISupported is 0 and ThreadPilot did not write it.
+    /// </summary>
     public sealed record InterruptDevice(
         string InstanceId,
         string Name,
@@ -33,7 +47,10 @@ namespace ThreadPilot.Models
         bool? NetConnected = null,
         bool AudioInUse = true,
         int ProblemCode = 0,
-        string? Service = null)
+        string? Service = null,
+        InterruptSupport? HardwareSupport = null,
+        int? HardwareMaxMessages = null,
+        bool MsiOffByDriver = false)
     {
         /// <summary>IrqPolicySpecifiedProcessors: interrupts go only to the CPUs in AssignmentSetOverride.</summary>
         public const int SpecifiedProcessorsPolicy = 4;
@@ -69,14 +86,24 @@ namespace ThreadPilot.Models
         AudioUnused,
     }
 
-    /// <summary>One device of a suggested layout and whether its affinity already matches.</summary>
+    /// <summary>
+    /// A present device of the Windows device tree. ContainerId is shared by every function of one physical device.
+    /// Null values could not be read, or Windows has none.
+    /// </summary>
+    public sealed record DeviceNode(string InstanceId, string? ParentId, System.Guid? ClassGuid, System.Guid? ContainerId, string Name);
+
+    /// <summary>
+    /// One device of a suggested layout and whether its affinity already matches. UsbAudio names the default audio devices
+    /// that put a USB controller on the audio core.
+    /// </summary>
     public sealed record InterruptLayoutRow(
         InterruptDevice Device,
         InterruptRole Role,
         int Cpu,
         ulong Mask,
         bool AlreadySet,
-        InterruptLayoutSkip? Skip = null);
+        InterruptLayoutSkip? Skip = null,
+        string? UsbAudio = null);
 
     /// <summary>Why a write is refused; Allowed when it may proceed.</summary>
     public enum InterruptGuardResult
@@ -90,6 +117,9 @@ namespace ThreadPilot.Models
         DeviceNotWorking,
         NetworkWithoutLink,
         MsiNotExposedByDriver,
+        MsiNotSupportedByHardware,
+        MsiOffByDriver,
+        MsiOnlyHardware,
     }
 
     /// <summary>A device whose interrupt cores overlap the cores given to the running game.</summary>
