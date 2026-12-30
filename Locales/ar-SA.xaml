@@ -861,6 +861,9 @@
     <sys:String x:Key="Rules_ChangedExternally">تغيرت القاعدة من سطر الأوامر: سيؤدي الحفظ إلى الكتابة فوقها.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">عُدِّلت قوائم Game Boost من سطر الأوامر: سيؤدي الحفظ إلى الكتابة فوقها.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">يُبقي الجهاز مستيقظًا</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">دع Windows يطبق الأولوية عندما يكون ThreadPilot مغلقًا</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">ينطبق على كل برنامج بهذا الاسم، من أي مجلد. أولوية المعالج وأولوية الإدخال/الإخراج حتى «عادية» فقط؛ كل ما عدا ذلك يحتاج إلى ThreadPilot. قد تتفاعل برامج مكافحة الفيروسات أو الغش مع إعداد Windows هذا.</sys:String>
+    <sys:String x:Key="Rules_AppliesViaWindows">يضبط Windows الأولوية أيضًا</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">لا شيء</sys:String>
     <sys:String x:Key="Rules_Unnamed">(بلا اسم)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">الاختصارات العامة</sys:String>
@@ -1605,6 +1608,15 @@
     <sys:String x:Key="Msg_ProcessRuleCreation_ThereIsNoSavedRule">لا توجد قاعدة محفوظة لهذه العملية.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_TheCurrentAffinitySelectionCannot">لا يمكن حفظ تحديد التقارب الحالي بأمان على بنية المعالج هذه.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_UpdatedSavedRuleFor">تم تحديث القاعدة المحفوظة لـ {0}.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NeedsExecutable">يمكن لـ Windows تطبيق الأولوية فقط على قاعدة لملف تنفيذي واحد.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Protected">{0} ملف تنفيذي محمي أو تابع لـ Windows: لا يغيّر ThreadPilot طريقة تشغيله.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NothingToApply">يمكن لـ Windows تطبيق أولوية المعالج أو أولوية إدخال/إخراج حتى «عادية» فقط: اضبط إحداهما أولًا.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Conflict">تطلب قاعدة أخرى من Windows أولوية مختلفة لـ {0}. يطابق Windows الاسم فقط، لذا لا تنطبق إلا واحدة.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_SyncFailed">تعذر تحديث الأولويات التي يطبقها Windows للقواعد المحفوظة.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Failed">لم تُحدَّث أولوية Windows لـ {0}: {1}</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Foreign">لم تتغير أولوية Windows لـ {0}: سبق أن ضبطها برنامج آخر.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Removed">لم يعد Windows يطبق أولوية على {0}.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Applied">يطبق Windows الآن الأولوية المحفوظة على كل برنامج باسم {0}، حتى عندما يكون ThreadPilot مغلقًا.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">تم حذف القاعدة المحفوظة لـ {0}.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">تم حفظ القاعدة لـ {0}.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">يلزم امتلاك صلاحيات المسؤول.</sys:String>

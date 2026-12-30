@@ -861,6 +861,9 @@
     <sys:String x:Key="Rules_ChangedExternally">規則已從命令列變更：儲存將覆寫它。</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Game Boost 清單已從命令列修改：儲存將覆寫它們。</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">讓電腦保持喚醒</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">ThreadPilot 關閉時由 Windows 套用優先順序</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">適用於任何資料夾中所有使用此檔案名稱的程式。僅限 CPU 優先順序和不高於「一般」的 I/O 優先順序；其他設定仍需要 ThreadPilot。防毒軟體或反作弊軟體可能會對此 Windows 設定作出反應。</sys:String>
+    <sys:String x:Key="Rules_AppliesViaWindows">優先順序同時由 Windows 設定</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">無</sys:String>
     <sys:String x:Key="Rules_Unnamed">（未命名）</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">全域快速鍵</sys:String>
@@ -1605,6 +1608,15 @@
     <sys:String x:Key="Msg_ProcessRuleCreation_ThereIsNoSavedRule">此處理程序沒有已儲存的規則。</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_TheCurrentAffinitySelectionCannot">在此 CPU 拓撲上無法安全儲存目前的相關性選取。</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_UpdatedSavedRuleFor">已更新 {0} 的已儲存規則。</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NeedsExecutable">Windows 只能為單一執行檔的規則套用優先順序。</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Protected">{0} 是受保護的或 Windows 的執行檔：ThreadPilot 不會變更 Windows 啟動它的方式。</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NothingToApply">Windows 只能套用 CPU 優先順序，或不高於「一般」的 I/O 優先順序：請先設定其中一項。</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Conflict">另一條規則已要求 Windows 為 {0} 使用不同的優先順序。Windows 依名稱比對，因此只能套用一個。</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_SyncFailed">無法更新 Windows 為已儲存規則套用的優先順序。</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Failed">未更新 {0} 的 Windows 優先順序：{1}</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Foreign">未變更 {0} 的 Windows 優先順序：其他程式已設定。</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Removed">Windows 不再為 {0} 套用優先順序。</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Applied">現在即使 ThreadPilot 已關閉，Windows 也會將儲存的優先順序套用到所有名為 {0} 的程式。</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">已刪除 {0} 的已儲存規則。</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">已為 {0} 儲存規則。</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">需要系統管理員權限。</sys:String>

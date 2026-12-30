@@ -861,6 +861,9 @@
     <sys:String x:Key="Rules_ChangedExternally">Kural komut satırından değiştirildi: kaydetmek üzerine yazacaktır.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Game Boost listeleri komut satırından değiştirildi: kaydetmek üzerlerine yazacaktır.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">bilgisayarı uyanık tutar</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">ThreadPilot kapalıyken önceliği Windows uygulasın</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Hangi klasörde olursa olsun bu dosya adına sahip her programa uygulanır. Yalnızca CPU önceliği ve Normal'e kadar G/Ç önceliği; diğer her şey için ThreadPilot gerekir. Antivirüs veya hile koruma yazılımı bu Windows ayarına tepki verebilir.</sys:String>
+    <sys:String x:Key="Rules_AppliesViaWindows">öncelik Windows tarafından da ayarlanıyor</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">hiçbiri</sys:String>
     <sys:String x:Key="Rules_Unnamed">(adsız)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Genel kısayollar</sys:String>
@@ -1605,6 +1608,15 @@
     <sys:String x:Key="Msg_ProcessRuleCreation_ThereIsNoSavedRule">Bu işlem için kayıtlı kural yok.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_TheCurrentAffinitySelectionCannot">Geçerli benzeşim seçimi bu CPU topolojisinde güvenle kaydedilemez.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_UpdatedSavedRuleFor">{0} için kayıtlı kural güncellendi.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NeedsExecutable">Windows yalnızca tek bir yürütülebilir dosyaya ait kurala öncelik uygulayabilir.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Protected">{0} korumalı veya Windows'a ait bir dosya: ThreadPilot, Windows'un onu başlatma biçimini değiştirmez.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NothingToApply">Windows yalnızca CPU önceliği veya Normal'e kadar G/Ç önceliği uygulayabilir: önce birini ayarlayın.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Conflict">Başka bir kural {0} için Windows'tan zaten farklı bir öncelik istiyor. Windows ada göre eşleştirdiğinden yalnızca biri geçerli olabilir.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_SyncFailed">Kayıtlı kurallar için Windows'un uyguladığı öncelikler güncellenemedi.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Failed">{0} için Windows önceliği güncellenmedi: {1}</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Foreign">{0} için Windows önceliği değiştirilmedi: başka bir program zaten ayarlamış.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Removed">Windows artık {0} için öncelik uygulamıyor.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Applied">Windows artık kayıtlı önceliği, ThreadPilot kapalı olsa bile {0} adlı her programa uyguluyor.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">{0} için kayıtlı kural silindi.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">{0} için kural kaydedildi.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">Yönetici ayrıcalıkları gerekir.</sys:String>

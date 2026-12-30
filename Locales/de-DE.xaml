@@ -865,6 +865,9 @@
     <sys:String x:Key="Rules_ChangedExternally">Regel wurde über die Befehlszeile geändert: Speichern überschreibt sie.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Game-Boost-Listen wurden über die Befehlszeile geändert: Speichern überschreibt sie.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">hält den PC wach</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">Windows die Priorität anwenden lassen, wenn ThreadPilot geschlossen ist</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Gilt für jedes Programm mit diesem Dateinamen, aus jedem Ordner. Nur CPU-Priorität und E/A-Priorität bis Normal; alles andere braucht weiterhin ThreadPilot. Antivirus- oder Anti-Cheat-Software kann auf diese Windows-Einstellung reagieren.</sys:String>
+    <sys:String x:Key="Rules_AppliesViaWindows">Priorität auch von Windows gesetzt</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">nichts</sys:String>
     <sys:String x:Key="Rules_Unnamed">(ohne Namen)</sys:String>
     <sys:String x:Key="Rules_AllGames">Alle Spiele</sys:String>
@@ -1615,6 +1618,15 @@
     <sys:String x:Key="Msg_ProcessRuleCreation_ThereIsNoSavedRule">Für diesen Prozess gibt es keine gespeicherte Regel.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_TheCurrentAffinitySelectionCannot">Die aktuelle Affinitätsauswahl kann auf dieser CPU-Topologie nicht sicher gespeichert werden.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_UpdatedSavedRuleFor">Gespeicherte Regel für {0} aktualisiert.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NeedsExecutable">Windows kann eine Priorität nur für eine Regel mit einer einzelnen ausführbaren Datei anwenden.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Protected">{0} ist eine geschützte oder zu Windows gehörende Datei: ThreadPilot ändert nicht, wie Windows sie startet.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NothingToApply">Windows kann nur eine CPU-Priorität oder eine E/A-Priorität bis Normal anwenden: Legen Sie zuerst eine fest.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Conflict">Eine andere Regel verlangt von Windows bereits eine andere Priorität für {0}. Windows vergleicht nur den Namen, daher kann nur eine gelten.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_SyncFailed">Die von Windows angewendeten Prioritäten gespeicherter Regeln konnten nicht aktualisiert werden.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Failed">Die Windows-Priorität für {0} wurde nicht aktualisiert: {1}</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Foreign">Die Windows-Priorität für {0} wurde nicht geändert: Ein anderes Programm hat sie bereits gesetzt.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Removed">Windows wendet keine Priorität mehr auf {0} an.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Applied">Windows wendet die gespeicherte Priorität jetzt auf jedes Programm namens {0} an, auch wenn ThreadPilot geschlossen ist.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">Gespeicherte Regel für {0} gelöscht.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">Regel für {0} gespeichert.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">Administratorrechte sind erforderlich.</sys:String>

@@ -476,6 +476,10 @@ namespace ThreadPilot
 
             this.InitializeCliControl();
 
+            TaskSafety.FireAndForget(
+                this.serviceProvider.GetRequiredService<Services.WindowsPriorityRuleService>().StartAsync(),
+                ex => this.LogDebug($"Could not update the priorities Windows applies for saved rules: {ex.Message}"));
+
             this.LogDebug("About to initialize notifications...");
             this.InitializeNotifications();
             this.LogDebug("Notifications initialized successfully");

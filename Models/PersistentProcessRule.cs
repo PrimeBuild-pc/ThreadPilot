@@ -57,6 +57,12 @@ namespace ThreadPilot.Models
 
         public bool PreventSystemSleepWhileRunning { get; init; }
 
+        /// <summary>
+        /// Opt-in: Windows applies the CPU and I/O priority itself (IFEO PerfOptions) to every program with this
+        /// executable name, also when ThreadPilot is closed.
+        /// </summary>
+        public bool ApplyPriorityViaWindows { get; init; }
+
         public DateTime CreatedAt { get; init; } = DateTime.UtcNow;
 
         public DateTime UpdatedAt { get; init; } = DateTime.UtcNow;

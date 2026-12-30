@@ -8,7 +8,7 @@ namespace ThreadPilot.Services.Cli
     using ThreadPilot.Cli.Protocol;
     using ThreadPilot.Models;
 
-    public sealed record RuleRowDto(string Id, string Name, bool Enabled, string Process, string? Cpu, string? Priority, string? Io, string? Memory, string? Efficiency);
+    public sealed record RuleRowDto(string Id, string Name, bool Enabled, string Process, string? Cpu, string? Priority, string? Io, string? Memory, string? Efficiency, bool WindowsPriority);
 
     public sealed record AssocRowDto(string Id, string Executable, string? Path, string PowerPlan, string? Mask, string? Priority, bool Enabled, int Order);
 
@@ -28,7 +28,8 @@ namespace ThreadPilot.Services.Cli
                         r.Priority?.ToString(),
                         r.IoPriority?.ToString(),
                         r.MemoryPriority?.ToString(),
-                        r.EfficiencyMode?.ToString()))
+                        r.EfficiencyMode?.ToString(),
+                        r.ApplyPriorityViaWindows))
                     .ToList());
 
             // The stored rule as is: the same shape the rules file and settings export use.

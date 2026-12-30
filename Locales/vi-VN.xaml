@@ -861,6 +861,9 @@
     <sys:String x:Key="Rules_ChangedExternally">Quy tắc đã bị đổi từ dòng lệnh: lưu sẽ ghi đè.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Danh sách Game Boost đã bị sửa từ dòng lệnh: lưu sẽ ghi đè.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">giữ máy không ngủ</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">Để Windows áp dụng mức ưu tiên khi ThreadPilot đã đóng</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Áp dụng cho mọi chương trình có tên tệp này, ở bất kỳ thư mục nào. Chỉ ưu tiên CPU và ưu tiên I/O tối đa mức Bình thường; những thiết lập khác vẫn cần ThreadPilot. Phần mềm diệt virus hoặc chống gian lận có thể phản ứng với thiết lập này của Windows.</sys:String>
+    <sys:String x:Key="Rules_AppliesViaWindows">mức ưu tiên cũng do Windows đặt</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">không có gì</sys:String>
     <sys:String x:Key="Rules_Unnamed">(không tên)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Phím tắt toàn cục</sys:String>
@@ -1605,6 +1608,15 @@
     <sys:String x:Key="Msg_ProcessRuleCreation_ThereIsNoSavedRule">Tiến trình này không có quy tắc đã lưu.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_TheCurrentAffinitySelectionCannot">Không thể lưu an toàn lựa chọn mối quan hệ hiện tại trên cấu trúc CPU này.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_UpdatedSavedRuleFor">Đã cập nhật quy tắc đã lưu cho {0}.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NeedsExecutable">Windows chỉ có thể áp dụng mức ưu tiên cho quy tắc của một tệp thực thi.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Protected">{0} là tệp được bảo vệ hoặc của Windows: ThreadPilot không thay đổi cách Windows khởi chạy nó.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NothingToApply">Windows chỉ áp dụng được ưu tiên CPU, hoặc ưu tiên I/O tối đa mức Bình thường: hãy đặt một mức trước.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Conflict">Một quy tắc khác đã yêu cầu Windows mức ưu tiên khác cho {0}. Windows so khớp theo tên nên chỉ một mức được áp dụng.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_SyncFailed">Không thể cập nhật mức ưu tiên mà Windows áp dụng cho các quy tắc đã lưu.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Failed">Chưa cập nhật mức ưu tiên Windows cho {0}: {1}</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Foreign">Không đổi mức ưu tiên Windows cho {0}: một chương trình khác đã đặt nó.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Removed">Windows không còn áp dụng mức ưu tiên cho {0}.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Applied">Giờ đây Windows áp dụng mức ưu tiên đã lưu cho mọi chương trình tên {0}, kể cả khi ThreadPilot đã đóng.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">Đã xóa quy tắc đã lưu cho {0}.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">Đã lưu quy tắc cho {0}.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">Cần quyền quản trị viên.</sys:String>

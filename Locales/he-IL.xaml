@@ -861,6 +861,9 @@
     <sys:String x:Key="Rules_ChangedExternally">הכלל שונה משורת הפקודה: שמירה תדרוס אותו.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">רשימות Game Boost שונו משורת הפקודה: שמירה תדרוס אותן.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">משאיר את המחשב ער</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">אפשר ל-Windows להחיל את העדיפות כש-ThreadPilot סגור</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">חל על כל תוכנית בעלת שם קובץ זה, מכל תיקייה. רק עדיפות מעבד ועדיפות קלט/פלט עד רגילה; כל השאר עדיין דורש את ThreadPilot. אנטי-וירוס או תוכנת מניעת רמאות עשויים להגיב להגדרה זו של Windows.</sys:String>
+    <sys:String x:Key="Rules_AppliesViaWindows">העדיפות נקבעת גם על ידי Windows</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">כלום</sys:String>
     <sys:String x:Key="Rules_Unnamed">(ללא שם)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">קיצורי דרך גלובליים</sys:String>
@@ -1605,6 +1608,15 @@
     <sys:String x:Key="Msg_ProcessRuleCreation_ThereIsNoSavedRule">אין כלל שמור לתהליך זה.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_TheCurrentAffinitySelectionCannot">לא ניתן לשמור בבטחה את בחירת הזיקה הנוכחית בטופולוגיית מעבד זו.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_UpdatedSavedRuleFor">הכלל השמור עבור {0} עודכן.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NeedsExecutable">Windows יכול להחיל עדיפות רק על כלל לקובץ הפעלה אחד.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Protected">{0} הוא קובץ מוגן או של Windows: ‏ThreadPilot אינו משנה את אופן ההפעלה שלו.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NothingToApply">Windows יכול להחיל רק עדיפות מעבד, או עדיפות קלט/פלט עד רגילה: הגדר אחת תחילה.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Conflict">כלל אחר כבר מבקש מ-Windows עדיפות שונה עבור {0}. ‏Windows משווה לפי שם, ולכן רק אחת יכולה לחול.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_SyncFailed">לא ניתן לעדכן את העדיפויות ש-Windows מחיל עבור כללים שמורים.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Failed">עדיפות Windows עבור {0} לא עודכנה: {1}</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Foreign">עדיפות Windows עבור {0} לא שונתה: תוכנית אחרת כבר קבעה אותה.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Removed">Windows כבר אינו מחיל עדיפות על {0}.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Applied">Windows מחיל כעת את העדיפות השמורה על כל תוכנית בשם {0}, גם כש-ThreadPilot סגור.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">הכלל השמור עבור {0} נמחק.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">הכלל עבור {0} נשמר.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">נדרשות הרשאות מנהל מערכת.</sys:String>

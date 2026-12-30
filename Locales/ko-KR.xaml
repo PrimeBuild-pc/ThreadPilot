@@ -861,6 +861,9 @@
     <sys:String x:Key="Rules_ChangedExternally">명령줄에서 규칙이 변경되었습니다. 저장하면 덮어씁니다.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">명령줄에서 Game Boost 목록이 수정되었습니다. 저장하면 덮어씁니다.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">PC 절전 방지</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">ThreadPilot이 닫혀 있어도 Windows가 우선 순위를 적용하도록 허용</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">폴더와 관계없이 이 파일 이름의 모든 프로그램에 적용됩니다. CPU 우선 순위와 '보통'까지의 I/O 우선 순위만 해당하며 나머지는 ThreadPilot이 필요합니다. 백신이나 안티치트가 이 Windows 설정에 반응할 수 있습니다.</sys:String>
+    <sys:String x:Key="Rules_AppliesViaWindows">우선 순위를 Windows에서도 설정</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">없음</sys:String>
     <sys:String x:Key="Rules_Unnamed">(이름 없음)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">전역 바로 가기 키</sys:String>
@@ -1605,6 +1608,15 @@
     <sys:String x:Key="Msg_ProcessRuleCreation_ThereIsNoSavedRule">이 프로세스에 저장된 규칙이 없습니다.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_TheCurrentAffinitySelectionCannot">이 CPU 토폴로지에서는 현재 선호도 선택을 안전하게 저장할 수 없습니다.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_UpdatedSavedRuleFor">{0}의 저장된 규칙을 업데이트했습니다.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NeedsExecutable">Windows는 실행 파일 하나에 대한 규칙에만 우선 순위를 적용할 수 있습니다.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Protected">{0}은(는) 보호되었거나 Windows의 실행 파일입니다. ThreadPilot은 실행 방식을 변경하지 않습니다.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NothingToApply">Windows는 CPU 우선 순위 또는 '보통'까지의 I/O 우선 순위만 적용할 수 있습니다. 먼저 하나를 설정하세요.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Conflict">다른 규칙이 이미 {0}에 대해 다른 우선 순위를 Windows에 요청합니다. Windows는 이름으로 일치시키므로 하나만 적용됩니다.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_SyncFailed">저장된 규칙에 대해 Windows가 적용하는 우선 순위를 업데이트할 수 없습니다.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Failed">{0}의 Windows 우선 순위가 업데이트되지 않았습니다: {1}</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Foreign">{0}의 Windows 우선 순위를 변경하지 않았습니다. 다른 프로그램이 이미 설정했습니다.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Removed">Windows가 더 이상 {0}에 우선 순위를 적용하지 않습니다.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Applied">이제 ThreadPilot이 닫혀 있어도 Windows가 {0}이라는 모든 프로그램에 저장된 우선 순위를 적용합니다.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">{0}의 저장된 규칙을 삭제했습니다.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">{0}의 규칙을 저장했습니다.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">관리자 권한이 필요합니다.</sys:String>

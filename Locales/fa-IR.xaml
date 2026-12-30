@@ -861,6 +861,9 @@
     <sys:String x:Key="Rules_ChangedExternally">قانون از خط فرمان تغییر کرده است: ذخیره کردن آن را بازنویسی می‌کند.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">فهرست‌های Game Boost از خط فرمان تغییر کرده‌اند: ذخیره کردن آن‌ها را بازنویسی می‌کند.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">رایانه را بیدار نگه می‌دارد</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">وقتی ThreadPilot بسته است، اولویت را Windows اعمال کند</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">برای هر برنامه‌ای با این نام فایل، از هر پوشه‌ای، اعمال می‌شود. فقط اولویت CPU و اولویت ورودی/خروجی تا «عادی»؛ بقیه تنظیمات همچنان به ThreadPilot نیاز دارند. ممکن است آنتی‌ویروس یا ضدتقلب به این تنظیم Windows واکنش نشان دهد.</sys:String>
+    <sys:String x:Key="Rules_AppliesViaWindows">اولویت توسط Windows هم تنظیم می‌شود</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">هیچ‌کدام</sys:String>
     <sys:String x:Key="Rules_Unnamed">(بی‌نام)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">میان‌برهای سراسری</sys:String>
@@ -1605,6 +1608,15 @@
     <sys:String x:Key="Msg_ProcessRuleCreation_ThereIsNoSavedRule">قانون ذخیره‌شده‌ای برای این فرایند نیست.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_TheCurrentAffinitySelectionCannot">انتخاب وابستگی فعلی را نمی‌توان در این ساختار CPU با ایمنی ذخیره کرد.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_UpdatedSavedRuleFor">قانون ذخیره‌شده برای {0} به‌روز شد.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NeedsExecutable">Windows فقط برای قانونِ یک فایل اجرایی می‌تواند اولویت اعمال کند.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Protected">{0} یک فایل اجرایی محافظت‌شده یا متعلق به Windows است: ThreadPilot نحوه اجرای آن را تغییر نمی‌دهد.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NothingToApply">Windows فقط اولویت CPU یا اولویت ورودی/خروجی تا «عادی» را اعمال می‌کند: ابتدا یکی را تنظیم کنید.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Conflict">قانون دیگری از قبل اولویت متفاوتی برای {0} از Windows خواسته است. Windows فقط نام را مقایسه می‌کند، پس تنها یکی اعمال می‌شود.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_SyncFailed">به‌روزرسانی اولویت‌هایی که Windows برای قوانین ذخیره‌شده اعمال می‌کند ممکن نشد.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Failed">اولویت Windows برای {0} به‌روز نشد: {1}</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Foreign">اولویت Windows برای {0} تغییر نکرد: برنامه دیگری قبلاً آن را تنظیم کرده است.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Removed">Windows دیگر اولویتی به {0} اعمال نمی‌کند.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Applied">اکنون Windows اولویت ذخیره‌شده را به هر برنامه‌ای با نام {0} اعمال می‌کند، حتی وقتی ThreadPilot بسته است.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">قانون ذخیره‌شده برای {0} حذف شد.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">قانون برای {0} ذخیره شد.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">دسترسی مدیر لازم است.</sys:String>

@@ -72,9 +72,12 @@ namespace ThreadPilot.Services
 
             var processName = NormalizeProcessName(process.Name);
 
-            return SystemProcessNames.Any(sp => processName.Equals(NormalizeProcessName(sp), StringComparison.OrdinalIgnoreCase)) ||
+            return IsSystemName(processName) ||
                    processName.StartsWith("system", StringComparison.OrdinalIgnoreCase);
         }
+
+        internal static bool IsSystemName(string processName) =>
+            SystemProcessNames.Any(sp => NormalizeProcessName(processName).Equals(NormalizeProcessName(sp), StringComparison.OrdinalIgnoreCase));
 
         private static string NormalizeProcessName(string processName)
         {

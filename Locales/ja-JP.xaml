@@ -861,6 +861,9 @@
     <sys:String x:Key="Rules_ChangedExternally">ルールがコマンド ラインから変更されました。保存すると上書きされます。</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Game Boost の一覧がコマンド ラインから変更されました。保存すると上書きされます。</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">PC をスリープさせない</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">ThreadPilot を閉じていても Windows に優先度を適用させる</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">フォルダーに関係なく、このファイル名のすべてのプログラムに適用されます。CPU 優先度と「通常」までの I/O 優先度のみで、それ以外は引き続き ThreadPilot が必要です。ウイルス対策やアンチチートがこの Windows 設定に反応する場合があります。</sys:String>
+    <sys:String x:Key="Rules_AppliesViaWindows">優先度は Windows でも設定</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">なし</sys:String>
     <sys:String x:Key="Rules_Unnamed">(名称未設定)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">グローバル ショートカット</sys:String>
@@ -1605,6 +1608,15 @@
     <sys:String x:Key="Msg_ProcessRuleCreation_ThereIsNoSavedRule">このプロセスの保存済みルールはありません。</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_TheCurrentAffinitySelectionCannot">この CPU トポロジでは、現在のアフィニティ選択を安全に保存できません。</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_UpdatedSavedRuleFor">{0} の保存済みルールを更新しました。</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NeedsExecutable">Windows が優先度を適用できるのは、1 つの実行ファイルに対するルールだけです。</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Protected">{0} は保護された、または Windows の実行ファイルです。ThreadPilot は起動方法を変更しません。</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_NothingToApply">Windows が適用できるのは CPU 優先度か「通常」までの I/O 優先度だけです。先にどちらかを設定してください。</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Conflict">別のルールがすでに {0} に異なる優先度を Windows へ指定しています。Windows は名前で照合するため、適用できるのは 1 つだけです。</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_SyncFailed">保存されたルールの Windows 優先度を更新できませんでした。</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Failed">{0} の Windows 優先度は更新されませんでした: {1}</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Foreign">{0} の Windows 優先度は変更されませんでした。別のプログラムがすでに設定しています。</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Removed">Windows は {0} に優先度を適用しなくなりました。</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_Applied">ThreadPilot を閉じていても、{0} という名前のすべてのプログラムに保存した優先度が Windows により適用されます。</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">{0} の保存済みルールを削除しました。</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">{0} のルールを保存しました。</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">管理者権限が必要です。</sys:String>

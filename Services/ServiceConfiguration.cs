@@ -81,6 +81,7 @@ namespace ThreadPilot.Services
             services.AddSingleton<IProcessMemoryPriorityService, ProcessMemoryPriorityService>();
             services.AddSingleton<ProcessPowerRequestService>();
             services.AddSingleton<IPersistentProcessRuleStore, PersistentProcessRuleJsonStore>();
+            services.AddSingleton<WindowsPriorityRuleService>();
             services.AddSingleton<IPersistentProcessRuleMatcher, PersistentProcessRuleMatcher>();
             services.AddSingleton<ProcessPolicyApplyGate>();
             services.AddSingleton<IPersistentRulesEngine, PersistentRulesEngine>();

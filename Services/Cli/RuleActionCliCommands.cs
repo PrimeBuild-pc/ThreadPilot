@@ -45,9 +45,15 @@ namespace ThreadPilot.Services.Cli
                 }
 
                 EnsureAllowed(priority);
+                var windowsPriority = CliArgs.OptionalBool(args, "windowsPriority");
                 var cpus = await ResolveCoresAsync(affinityText, masks, topology, onUi).ConfigureAwait(false);
                 if (CliArgs.Bool(args, "allGames"))
                 {
+                    if (windowsPriority == true)
+                    {
+                        throw new ArgumentException("--windows-priority needs a rule for one executable, not --all-games.");
+                    }
+
                     var saved_ = await rules.LoadAsync().ConfigureAwait(false);
                     var existing = saved_.FirstOrDefault(r => r.AppliesToAllGames);
                     EnsureRuleNameFree(saved_, name, r => r.AppliesToAllGames);
@@ -114,6 +120,11 @@ namespace ThreadPilot.Services.Cli
                     values.Add(("affinity", cpus.Label));
                 }
 
+                if (windowsPriority is { } asked)
+                {
+                    values.Add(("windows priority", YesNo(asked)));
+                }
+
                 if (dryRun)
                 {
                     return values.Select(v => CliChange.Planned(process.Name, v.Setting, null, v.Value)).ToList();
@@ -140,7 +151,16 @@ namespace ThreadPilot.Services.Cli
                     rule = rule with { Name = name };
                 }
 
-                return values.Select(v => new CliChange(rule.Name, v.Setting, null, v.Value, CliChange.Applied, saved.Updated ? "merged into the existing rule" : null)).ToList();
+                string? refused = null;
+                if (windowsPriority is { } viaWindows)
+                {
+                    var opted = await creation.EditRuleAsync(rule.Id, r => r with { ApplyPriorityViaWindows = viaWindows }, null, ct).ConfigureAwait(false);
+                    refused = opted.Success ? null : opted.UserMessage;
+                }
+
+                return values.Select(v => v.Setting == "windows priority" && refused is not null
+                    ? new CliChange(rule.Name, v.Setting, null, v.Value, CliChange.Failed, refused)
+                    : new CliChange(rule.Name, v.Setting, null, v.Value, CliChange.Applied, saved.Updated ? "merged into the existing rule" : null)).ToList();
             });
 
             dispatcher.RegisterWrite("rule.edit", async (args, dryRun, ct) =>
@@ -153,9 +173,10 @@ namespace ThreadPilot.Services.Cli
                 var enabled = CliArgs.OptionalBool(args, "enabled");
                 var name = CliArgs.String(args, "name")?.Trim();
                 var affinityText = CliArgs.String(args, "affinity");
-                if (priority is null && memory is null && io is null && efficiency is null && enabled is null && name is null && affinityText is null)
+                var windowsPriority = CliArgs.OptionalBool(args, "windowsPriority");
+                if (priority is null && memory is null && io is null && efficiency is null && enabled is null && name is null && affinityText is null && windowsPriority is null)
                 {
-                    throw new ArgumentException("Nothing to change: give --name, --enabled, --priority, --affinity, --io, --memory or --efficiency.");
+                    throw new ArgumentException("Nothing to change: give --name, --enabled, --priority, --affinity, --io, --memory, --efficiency or --windows-priority.");
                 }
 
                 EnsureAllowed(priority?.Value);
@@ -207,6 +228,11 @@ namespace ThreadPilot.Services.Cli
                     changes.Add(("affinity", null, cpus.Label));
                 }
 
+                if (windowsPriority is { } asked)
+                {
+                    changes.Add(("windows priority", YesNo(rule.ApplyPriorityViaWindows), YesNo(asked)));
+                }
+
                 if (dryRun)
                 {
                     return changes.Select(c => CliChange.Planned(rule.Name, c.Setting, c.Before, c.After)).ToList();
@@ -222,6 +248,7 @@ namespace ThreadPilot.Services.Cli
                         MemoryPriority = memory is null ? saved.MemoryPriority : memory.Value,
                         IoPriority = io is null ? saved.IoPriority : io.Value,
                         EfficiencyMode = efficiency is null ? saved.EfficiencyMode : efficiency.Value,
+                        ApplyPriorityViaWindows = windowsPriority ?? saved.ApplyPriorityViaWindows,
                     },
                     cpus?.Selection,
                     ct).ConfigureAwait(false);
