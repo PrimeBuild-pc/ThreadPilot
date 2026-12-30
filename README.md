@@ -3,24 +3,28 @@
   <h1>ThreadPilot ✈️</h1>
   <p><strong>Free, open-source CPU scheduling control for Windows 11: CPU Sets, priorities and saved rules, with no limits or nags.</strong><br>Built for the CPUs where scheduling matters: Intel hybrid and AMD X3D / multi-CCD.</p>
   <p>
-    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/PrimeBuild-pc/ThreadPilot?style=plastic&amp;logo=git&amp;logoColor=white"></a>
-    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/PrimeBuild-pc/ThreadPilot?style=plastic&amp;logo=github"></a>
-    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/PrimeBuild-pc/ThreadPilot?style=plastic&amp;logo=github"></a>
-    <a href="https://discord.gg/FCKQz3yXA4"><img alt="Join the Prime Build Discord" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FFCKQz3yXA4%3Fwith_counts%3Dtrue&amp;query=%24.approximate_presence_count&amp;suffix=%20online&amp;label=Discord&amp;style=plastic&amp;logo=discord&amp;logoColor=white&amp;color=5865F2"></a>
+    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest"><img src="assets/download.svg" alt="Download ThreadPilot for Windows (latest release)" width="300" height="60"></a><br>
+    <sub><a href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest">Portable ZIP, release notes and SHA-256 checksums</a></sub>
   </p>
   <p>
-    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/actions/workflows/ci-devsecops.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/PrimeBuild-pc/ThreadPilot/ci-devsecops.yml?branch=main&amp;style=plastic&amp;logo=githubactions&amp;label=build"></a>
-    <a href="https://app.codecov.io/gh/PrimeBuild-pc/ThreadPilot"><img alt="Coverage" src="https://img.shields.io/codecov/c/github/PrimeBuild-pc/ThreadPilot/main?style=plastic&amp;logo=codecov"></a>
-    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/PrimeBuild-pc/ThreadPilot?style=plastic&amp;logo=github"></a>
-    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/PrimeBuild-pc/ThreadPilot/total?style=plastic&amp;logo=github&amp;label=downloads&amp;color=2ea44f"></a>
-    <a href="https://github.com/microsoft/winget-pkgs/tree/master/manifests/p/PrimeBuild/ThreadPilot"><img alt="WinGet version" src="https://img.shields.io/winget/v/PrimeBuild.ThreadPilot?style=plastic&amp;label=winget"></a>
-    <a href="https://community.chocolatey.org/packages/threadpilot"><img alt="Chocolatey version" src="https://img.shields.io/chocolatey/v/threadpilot?style=plastic&amp;label=chocolatey"></a>
+    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/PrimeBuild-pc/ThreadPilot?logo=git&amp;style=flat-square&amp;labelColor=0b0c0e&amp;color=23272e&amp;logoColor=4cc2ff"></a>
+    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/PrimeBuild-pc/ThreadPilot?logo=github&amp;style=flat-square&amp;labelColor=0b0c0e&amp;color=23272e&amp;logoColor=4cc2ff"></a>
+    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/PrimeBuild-pc/ThreadPilot?logo=github&amp;style=flat-square&amp;labelColor=0b0c0e&amp;color=23272e&amp;logoColor=4cc2ff"></a>
+    <a href="https://discord.gg/FCKQz3yXA4"><img alt="Join the Prime Build Discord" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FFCKQz3yXA4%3Fwith_counts%3Dtrue&amp;query=%24.approximate_presence_count&amp;suffix=%20online&amp;label=Discord&amp;logo=discord&amp;style=flat-square&amp;labelColor=0b0c0e&amp;color=23272e&amp;logoColor=4cc2ff"></a>
   </p>
   <p>
-    <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D4?style=plastic&amp;logo=windows&amp;logoColor=white">
-    <img alt=".NET 8" src="https://img.shields.io/badge/.NET-8-512BD4?style=plastic&amp;logo=dotnet&amp;logoColor=white">
-    <a href="Locales/"><img alt="20 interface languages" src="https://img.shields.io/badge/UI%20languages-20-5B5FC7?style=plastic&amp;logo=googletranslate&amp;logoColor=white"></a>
-    <a href="LICENSE"><img alt="AGPL v3 license" src="https://img.shields.io/badge/license-AGPLv3-2ea44f?style=plastic"></a>
+    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/actions/workflows/ci-devsecops.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/PrimeBuild-pc/ThreadPilot/ci-devsecops.yml?branch=main&amp;logo=githubactions&amp;label=build&amp;style=flat-square&amp;labelColor=0b0c0e&amp;logoColor=4cc2ff"></a>
+    <a href="https://app.codecov.io/gh/PrimeBuild-pc/ThreadPilot"><img alt="Coverage" src="https://img.shields.io/codecov/c/github/PrimeBuild-pc/ThreadPilot/main?logo=codecov&amp;style=flat-square&amp;labelColor=0b0c0e&amp;logoColor=4cc2ff"></a>
+    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/PrimeBuild-pc/ThreadPilot?logo=github&amp;style=flat-square&amp;labelColor=0b0c0e&amp;color=23272e&amp;logoColor=4cc2ff"></a>
+    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/PrimeBuild-pc/ThreadPilot/total?logo=github&amp;label=downloads&amp;style=flat-square&amp;labelColor=0b0c0e&amp;color=23272e&amp;logoColor=4cc2ff"></a>
+    <a href="https://github.com/microsoft/winget-pkgs/tree/master/manifests/p/PrimeBuild/ThreadPilot"><img alt="WinGet version" src="https://img.shields.io/winget/v/PrimeBuild.ThreadPilot?label=winget&amp;style=flat-square&amp;labelColor=0b0c0e&amp;color=23272e"></a>
+    <a href="https://community.chocolatey.org/packages/threadpilot"><img alt="Chocolatey version" src="https://img.shields.io/chocolatey/v/threadpilot?label=chocolatey&amp;style=flat-square&amp;labelColor=0b0c0e&amp;color=23272e"></a>
+  </p>
+  <p>
+    <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D4?logo=windows&amp;style=flat-square&amp;labelColor=0b0c0e&amp;color=23272e&amp;logoColor=4cc2ff">
+    <img alt=".NET 8" src="https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&amp;style=flat-square&amp;labelColor=0b0c0e&amp;color=23272e&amp;logoColor=4cc2ff">
+    <a href="Locales/"><img alt="20 interface languages" src="https://img.shields.io/badge/UI%20languages-20-5B5FC7?logo=googletranslate&amp;style=flat-square&amp;labelColor=0b0c0e&amp;color=23272e&amp;logoColor=4cc2ff"></a>
+    <a href="LICENSE"><img alt="AGPL v3 license" src="https://img.shields.io/badge/license-AGPLv3-2ea44f?style=flat-square&labelColor=0b0c0e&color=23272e"></a>
   </p>
   <p><a href="#-install">Install</a> · <a href="#-features">Features</a> · <a href="#-how-it-compares">How it compares</a> · <a href="#-screenshots">Screenshots</a> · <a href="#-faq">FAQ</a> · <a href="#-build-from-source">Build</a> · <a href="#-support-the-project">Support</a></p>
 
@@ -59,7 +63,7 @@ Releases are not code-signed yet: signing through SignPath Foundation is in prog
 ## ✨ Features
 
 - **Processes:** live list with filters; priority, memory and I/O priority, efficiency mode (EcoQoS) and core selection, with **Undo last change**. High priority warns, Realtime is blocked.
-- **CPU masks:** reusable core selections built from the real topology (Intel P/E-cores, AMD CCDs and L3 groups).
+- **CPU masks:** reusable core selections built from the real topology (Intel P/E-cores, AMD CCDs and L3 groups), also applied to the game in front with a global shortcut.
 - **Rules:** save a process setup and apply it automatically when the process starts; switch power plans when chosen apps start or stop.
 - **Anti-stutter power plans:** one click copies the active plan and keeps the processor at 100% with core parking off, for one game. See [docs/anti-stutter.md](docs/anti-stutter.md) for the trade-offs.
 - **Game Boost** (off by default): keeps the game on the best cores, moves background apps away, and restores everything when the game closes. Validated on an [Intel i9-12900K](docs/validation/intel-hybrid-12900k.md); dual-CCD Ryzen testing is [ongoing](https://github.com/PrimeBuild-pc/ThreadPilot/issues/133). An **Intel APO mode** leaves listed games to Intel Application Optimization (not yet tested on APO hardware, [#149](https://github.com/PrimeBuild-pc/ThreadPilot/issues/149)).
@@ -270,7 +274,7 @@ Licensed under the **GNU Affero General Public License v3.0** ([`LICENSE`](LICEN
 
 [![GitHub Issues](https://img.shields.io/badge/Report%20a%20Bug-GitHub%20Issues-d73a49?logo=github)](https://github.com/PrimeBuild-pc/ThreadPilot/issues)
 [![Discord](https://img.shields.io/badge/Ask%20a%20Question-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/FCKQz3yXA4)
-[![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?style=plastic&logo=ko-fi&logoColor=white)](https://ko-fi.com/primebuild) [![PayPal](https://img.shields.io/badge/Support-PayPal-0070BA?style=plastic&logo=paypal&logoColor=white)](https://paypal.me/PrimeBuildOfficial?country.x=IT&locale.x=it_IT)
+[![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?logo=ko-fi&style=flat-square&labelColor=0b0c0e&color=23272e&logoColor=4cc2ff)](https://ko-fi.com/primebuild) [![PayPal](https://img.shields.io/badge/Support-PayPal-0070BA?logo=paypal&style=flat-square&labelColor=0b0c0e&color=23272e&logoColor=4cc2ff)](https://paypal.me/PrimeBuildOfficial?country.x=IT&locale.x=it_IT)
 
 If ThreadPilot is useful to you, a star, an issue or a small donation helps.
 

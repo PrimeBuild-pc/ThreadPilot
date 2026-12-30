@@ -244,6 +244,7 @@ namespace ThreadPilot.Services.Cli
             [SystemTweak.WindowedOptimizations] = t.GetWindowedOptimizationsStatusAsync,
             [SystemTweak.UsbSelectiveSuspend] = t.GetUsbSelectiveSuspendStatusAsync,
             [SystemTweak.PointerPrecision] = t.GetPointerPrecisionStatusAsync,
+            [SystemTweak.AccessibilityShortcuts] = t.GetAccessibilityShortcutsStatusAsync,
             [SystemTweak.EthernetPowerSaving] = t.GetEthernetPowerSavingStatusAsync,
             [SystemTweak.InterruptModeration] = t.GetInterruptModerationStatusAsync,
             [SystemTweak.GpuMsiMode] = t.GetGpuMsiModeStatusAsync,
