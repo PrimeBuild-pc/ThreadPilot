@@ -34,7 +34,7 @@ namespace ThreadPilot.Services.Cli
 
                 var topology = await cpuTopology.GetTopologySnapshotAsync().ConfigureAwait(false);
                 var result = await powerPlans.CreateAntiStutterPlanAsync(cStatesOff, topology).ConfigureAwait(false);
-                return new[] { new CliChange(name, "power plan", null, result.Success ? (result.AlreadyExisted ? "settings written again" : "created") : null, result.Success ? CliChange.Applied : CliChange.Failed, result.Success ? null : "Windows could not create this power plan.") };
+                return new[] { new CliChange(name, "power plan", null, result.Success ? (result.AlreadyExisted ? "settings written again" : "created") + (result.SkippedSettings > 0 ? $" ({result.SkippedSettings} settings not on this PC skipped)" : string.Empty) : null, result.Success ? CliChange.Applied : CliChange.Failed, result.Success ? null : "Windows could not create this power plan.") };
             });
 
             dispatcher.Register("powerplan.list", CliAccess.Read, async (_, _) =>

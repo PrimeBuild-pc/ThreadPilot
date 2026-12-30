@@ -93,6 +93,7 @@ namespace ThreadPilot.Services
             services.AddSingleton<ProcessFilterService>();
             services.AddSingleton<IVirtualizedProcessService, VirtualizedProcessService>();
             services.AddSingleton<IPowerPlanService, PowerPlanService>();
+            services.AddSingleton<IDevicePowerSavingService, DevicePowerSavingService>();
             services.AddSingleton<PowerPlanTransitionGate>();
             services.AddSingleton<ICpuTopologyService, CpuTopologyService>();
             services.AddSingleton<ICpuTopologyProvider, WindowsCpuTopologyProvider>();

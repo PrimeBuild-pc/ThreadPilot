@@ -1714,12 +1714,27 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">גמגומים</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} נוסף ליישומי הרקע של Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} נוסף ליישומי הרקע של Game Boost. ‏Game Boost כבוי: אפשר להפעיל אותו בהגדרות.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">יצירת תוכנית Anti-stutter (מומלץ)</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">עותק של התוכנית הפעילה עם מעבד ב-100% וללא חניית ליבות. לא מופעלת: יש לשייך אותה למשחק.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">יצירת תוכנית Anti-stutter</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">עותק של התוכנית הפעילה עם מעבד ב-100%, בלי core parking ובלי חיסכון בחשמל של התוכנית. לא מופעלת: קשרו אותה למשחק.</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">יצירת תוכנית ללא C-States</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">המעבד תמיד ב-100% (C-States כבוי): חם יותר וצורך יותר חשמל.</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">משאירה את המעבד ב-100% כשחניית הליבות כבויה.&#10;&#10;זו אינה הגדלת FPS כללית: שייכו אותה למשחק אחד והשוו. ה-FPS הממוצע עשוי לרדת מעט; שפטו לפי 1% low וזמן פריים.</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">כמו Anti-stutter, וגם משאירה את כל הליבות ערות (C-States כבוי).&#10;&#10;הטמפרטורה וצריכת החשמל במנוחה גבוהות יותר, ויש מעבדים שמגיעים ל-boost נמוך יותר. הימנעו ממנה במחשב נייד על סוללה. בדקו לכל משחק בנפרד; הגרסה המומלצת היא Anti-stutter.</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">אודות תוכנית Anti-stutter</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">מה היא עושה: יוצרת עותק של תוכנית החשמל הפעילה שמחזיק את המעבד ב-100% עם core parking כבוי ומבקש ממנו להעדיף ביצועים. היא גם מכבה את החיסכון בחשמל של אותה תוכנית: USB, PCI Express, דיסקים, מתאם אלחוטי, מסך, שינה ומצב שינה עמוקה.&#10;&#10;הכפתור הנפרד „כיבוי חיסכון בחשמל בהתקנים” מונע מ-Windows לכבות התקני USB, רשת ואחרים. הוא פועל כל הזמן, לא רק בזמן משחק, עד לשחזור.&#10;&#10;למה לא לצפות: ה-FPS הממוצע לא יעלה ועשוי לרדת מעט. צפו ליותר חום, יותר צריכת חשמל וחיי סוללה קצרים יותר.&#10;&#10;היא פותרת בעיה מסוימת במקרים מסוימים, כגון גמגום במפת הלובי העמוסה של Fiesta Online. נסו אותה כשתוכנית Windows הרגילה משאירה גמגום נראה לעין או זמני פריים לא אחידים, והשוו עם ובלי.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerOff" xml:space="preserve">כיבוי חיסכון בחשמל בהתקנים</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">מונע מ-Windows לכבות התקני USB, רשת ואחרים כדי לחסוך בחשמל. פועל כל הזמן עד לשחזור.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">שחזור חיסכון בחשמל בהתקנים</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">מפעיל מחדש את החיסכון בחשמל רק בהתקנים ש-ThreadPilot שינה.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">מחזיקה את המעבד ב-100% עם core parking כבוי, ומכבה את החיסכון בחשמל של התוכנית (USB, PCI Express, דיסקים, אלחוט, מסך, שינה).&#10;&#10;זו אינה האצת FPS כללית: קשרו אותה למשחק אחד והשוו. ה-FPS הממוצע עשוי להיות מעט נמוך יותר; שפטו לפי 1% low וזמן פריים. צפו ליותר חום וצריכת חשמל.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">כמו Anti-stutter, וגם משאירה את כל הליבות ערות (C-States כבוי).&#10;&#10;הטמפרטורה וצריכת החשמל במנוחה גבוהות יותר, ויש מעבדים שמגיעים ל-boost נמוך יותר. הימנעו ממנה במחשב נייד על סוללה. בדקו לכל משחק בנפרד.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">כרגע Windows רשאי לכבות {0} התקנים כדי לחסוך בחשמל (USB, רשת ואחרים).&#10;&#10;לבטל זאת? זה לא חלק מתוכנית חשמל: זה פועל כל הזמן, גם בלי משחק, עד שתשחזרו כאן.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerNone" xml:space="preserve">אין התקן שמאפשר ל-Windows לכבות אותו: אין מה לשנות.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerOffDone" xml:space="preserve">החיסכון בחשמל כובה ב-{0} התקנים.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerNothingToRestore" xml:space="preserve">ThreadPilot לא כיבה חיסכון בחשמל באף התקן: אין מה לשחזר.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerRestored" xml:space="preserve">החיסכון בחשמל שוחזר ב-{0} התקנים.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerRefused" xml:space="preserve">{0} התקנים סירבו לשינוי.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerMissing" xml:space="preserve">{0} התקנים אינם מחוברים: שחזרו שוב כשיחוברו.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerFailed" xml:space="preserve">שינוי החיסכון בחשמל בהתקנים נכשל</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_SettingsSkipped" xml:space="preserve">הגדרות שאינן קיימות במחשב זה ודולגו: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">ב-Ryzen 5000 תיקוני BIOS חשובים יותר מהתוכנית: עדכנו AGESA, הגדירו XMP/EXPO עם FCLK 1:1 ו-Power Supply Idle Control = Typical Current Idle.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">ב-AMD הדרך הנקייה יותר היא אפשרות ה-BIOS ‏Global C-State Control = Disabled: מנהל ההתקן של AMD למצב סרק מטפל בהגדרה זו אחרת.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">חלק מהשיפור בבדיקה שלנו על Intel הגיע מהגדרות ThrottleStop, ש-ThreadPilot אינו משנה.</sys:String>

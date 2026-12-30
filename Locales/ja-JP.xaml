@@ -1714,12 +1714,27 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">カクつき</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} を Game Boost のバックグラウンドアプリに追加しました</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} を Game Boost のバックグラウンドアプリに追加しました。Game Boost はオフです。調整画面でオンにしてください。</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Anti-stutter プランを作成（推奨）</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">現在のプランのコピーで、プロセッサ100%・コアパーキング無効。有効化はしません。ゲームに割り当ててください。</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Anti-stutter プランを作成</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">現在のプランをコピーし、プロセッサを 100%、コアパーキングとプランの省電力をオフにします。有効化はしません。ゲームに割り当ててください。</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">C-States オフのプランを作成</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU を常に100%（C-States オフ）：発熱と消費電力が増えます。</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">プロセッサを100%に保ち、コアパーキングを無効にします。&#10;&#10;全体的な FPS 向上ではありません。1 つのゲームに割り当てて比較してください。平均 FPS はやや下がることがあります。1% low とフレームタイムで判断してください。</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Anti-stutter と同じ設定に加え、すべてのコアを起こしたままにします（C-States オフ）。&#10;&#10;アイドル時の温度と消費電力が上がり、ブーストが下がる CPU もあります。バッテリー駆動のノート PC では避けてください。ゲームごとに確認してください。推奨は Anti-stutter です。</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">Anti-stutter プランについて</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">内容: 現在の電源プランのコピーを作り、コアパーキングをオフにしてプロセッサを 100% に保ち、パフォーマンス優先を指定します。そのプランの省電力（USB、PCI Express、ディスク、無線アダプター、画面、スリープ、休止状態）もオフにします。&#10;&#10;別のボタン「デバイスの省電力をオフ」は、Windows が USB やネットワークなどのデバイスの電源を切るのを止めます。ゲーム中だけでなく、元に戻すまで常に有効です。&#10;&#10;期待できないこと: 平均 FPS は上がらず、わずかに下がることがあります。発熱と消費電力が増え、バッテリー駆動時間は短くなります。&#10;&#10;特定の場面の特定の問題を解決します。たとえば Fiesta Online の混雑したロビーマップでのカクつきです。通常の Windows プランで目に見えるカクつきやフレームタイムの乱れが残るときに試し、有無を比較してください。</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerOff" xml:space="preserve">デバイスの省電力をオフ</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">省電力のために Windows が USB やネットワークなどのデバイスの電源を切るのを止めます。元に戻すまで常に有効です。</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">デバイスの省電力を元に戻す</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">ThreadPilot が変更したデバイスだけ、省電力を再び有効にします。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">コアパーキングをオフにしてプロセッサを 100% に保ち、このプランの省電力（USB、PCI Express、ディスク、無線、画面、スリープ）をオフにします。&#10;&#10;全般的な FPS 向上策ではありません。1 つのゲームに割り当てて比較してください。平均 FPS はわずかに下がることがあります。1% low とフレームタイムで判断してください。発熱と消費電力は増えます。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Anti-stutter と同じ設定に加え、すべてのコアを起こしたままにします（C-States オフ）。&#10;&#10;アイドル時の温度と消費電力が上がり、ブーストが下がる CPU もあります。バッテリー駆動のノート PC では避けてください。ゲームごとに確認してください。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">現在、Windows は省電力のために {0} 台のデバイス（USB、ネットワークなど）の電源を切ることができます。&#10;&#10;これを無効にしますか？電源プランの一部ではなく、ゲームをしていないときも、ここで元に戻すまで常に有効です。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerNone" xml:space="preserve">Windows が電源を切れるデバイスはありません。変更するものはありません。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerOffDone" xml:space="preserve">{0} 台のデバイスで省電力をオフにしました。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerNothingToRestore" xml:space="preserve">ThreadPilot が省電力をオフにしたデバイスはありません。元に戻すものはありません。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerRestored" xml:space="preserve">{0} 台のデバイスで省電力を元に戻しました。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerRefused" xml:space="preserve">{0} 台のデバイスが変更を拒否しました。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerMissing" xml:space="preserve">{0} 台のデバイスが未接続です。接続してからもう一度元に戻してください。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerFailed" xml:space="preserve">デバイスの省電力を変更できませんでした</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_SettingsSkipped" xml:space="preserve">この PC にないためスキップした設定: {0}。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">Ryzen 5000 ではプランより BIOS の対策が重要です：AGESA を更新し、FCLK 1:1 の XMP/EXPO と Power Supply Idle Control = Typical Current Idle を設定してください。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">AMD では BIOS の Global C-State Control = Disabled がより確実です。AMD のアイドルドライバーはこの設定の扱いが異なります。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Intel での検証の改善の一部は ThrottleStop の設定によるもので、ThreadPilot はそれを変更しません。</sys:String>

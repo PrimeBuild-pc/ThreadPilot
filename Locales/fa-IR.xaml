@@ -1714,12 +1714,27 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">لکنت‌ها</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} به برنامه‌های پس‌زمینهٔ Game Boost اضافه شد</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} به برنامه‌های پس‌زمینهٔ Game Boost اضافه شد. Game Boost خاموش است: آن را از تنظیمات روشن کنید.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">ساخت طرح Anti-stutter (پیشنهادی)</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">رونوشت طرح فعال با پردازنده ۱۰۰٪ و پارک هسته خاموش. فعال نمی‌شود: آن را به یک بازی وصل کنید.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">ساخت طرح Anti-stutter</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">رونوشت طرح فعال با پردازنده ۱۰۰٪، بدون core parking و بدون صرفه‌جویی انرژی طرح. فعال نمی‌شود: آن را به یک بازی متصل کنید.</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">ساخت طرح بدون C-States</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">پردازنده همیشه ۱۰۰٪ (C-States خاموش): دما و مصرف بالاتر.</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">پردازنده را روی ۱۰۰٪ نگه می‌دارد و پارک هسته را خاموش می‌کند.&#10;&#10;این افزایش کلی FPS نیست: آن را فقط به یک بازی وصل و مقایسه کنید. میانگین FPS ممکن است کمی کمتر شود؛ با 1% low و زمان فریم بسنجید.</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">مانند Anti-stutter است و همه هسته‌ها را هم بیدار نگه می‌دارد (C-States خاموش).&#10;&#10;دما و مصرف در حالت بیکار بالاتر است و برخی پردازنده‌ها بوست کمتری دارند. روی لپ‌تاپ با باتری استفاده نکنید. برای هر بازی آزمایش کنید؛ گزینه پیشنهادی Anti-stutter است.</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">درباره طرح Anti-stutter</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">کارکرد: رونوشتی از طرح انرژی فعال می‌سازد که پردازنده را بدون core parking روی ۱۰۰٪ نگه می‌دارد و از آن می‌خواهد کارایی را ترجیح دهد. صرفه‌جویی انرژی همان طرح را هم خاموش می‌کند: USB، PCI Express، دیسک‌ها، کارت بی‌سیم، صفحه‌نمایش، خواب و هایبرنیت.&#10;&#10;دکمه جداگانه «خاموش‌کردن صرفه‌جویی انرژی دستگاه‌ها» مانع خاموش‌شدن دستگاه‌های USB، شبکه و دیگر دستگاه‌ها توسط Windows می‌شود. تا وقتی بازیابی نکنید همیشه برقرار است، نه فقط هنگام بازی.&#10;&#10;انتظار نداشته باشید: FPS میانگین بالاتر نمی‌رود و ممکن است کمی کمتر شود. گرما و مصرف بیشتر و عمر باتری کمتر است.&#10;&#10;یک مشکل مشخص را در موارد مشخص حل می‌کند، مانند لکنت در نقشه شلوغ لابی Fiesta Online. وقتی طرح معمولی Windows لکنت آشکار یا زمان فریم نامنظم دارد امتحانش کنید و با و بدون آن مقایسه کنید.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerOff" xml:space="preserve">خاموش‌کردن صرفه‌جویی انرژی دستگاه‌ها</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">مانع خاموش‌شدن USB، شبکه و دیگر دستگاه‌ها برای صرفه‌جویی انرژی می‌شود. تا بازیابی همیشه برقرار است.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">بازیابی صرفه‌جویی انرژی دستگاه‌ها</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">صرفه‌جویی انرژی را فقط برای دستگاه‌هایی که ThreadPilot تغییر داده دوباره روشن می‌کند.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">پردازنده را بدون core parking روی ۱۰۰٪ نگه می‌دارد و صرفه‌جویی انرژی این طرح (USB، PCI Express، دیسک، بی‌سیم، صفحه‌نمایش، خواب) را خاموش می‌کند.&#10;&#10;این افزایش کلی FPS نیست: آن را به یک بازی متصل و مقایسه کنید. FPS میانگین ممکن است کمی کمتر شود؛ با 1% low و زمان فریم قضاوت کنید. گرما و مصرف بیشتر خواهد بود.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">مانند Anti-stutter است و همه هسته‌ها را هم بیدار نگه می‌دارد (C-States خاموش).&#10;&#10;دما و مصرف در حالت بیکار بالاتر است و برخی پردازنده‌ها بوست کمتری دارند. روی لپ‌تاپ با باتری استفاده نکنید. برای هر بازی آزمایش کنید.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">اکنون Windows می‌تواند {0} دستگاه (USB، شبکه و دیگر) را برای صرفه‌جویی انرژی خاموش کند.&#10;&#10;این کار غیرفعال شود؟ بخشی از طرح انرژی نیست: همیشه، حتی بدون بازی، برقرار است تا اینجا بازیابی‌اش کنید.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerNone" xml:space="preserve">هیچ دستگاهی اجازه خاموش‌شدن به Windows نمی‌دهد: چیزی برای تغییر نیست.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerOffDone" xml:space="preserve">صرفه‌جویی انرژی در {0} دستگاه خاموش شد.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerNothingToRestore" xml:space="preserve">ThreadPilot صرفه‌جویی انرژی هیچ دستگاهی را خاموش نکرده است: چیزی برای بازیابی نیست.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerRestored" xml:space="preserve">صرفه‌جویی انرژی در {0} دستگاه بازیابی شد.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerRefused" xml:space="preserve">{0} دستگاه تغییر را نپذیرفت.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerMissing" xml:space="preserve">{0} دستگاه متصل نیست: پس از اتصال دوباره بازیابی کنید.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerFailed" xml:space="preserve">تغییر صرفه‌جویی انرژی دستگاه‌ها ناموفق بود</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_SettingsSkipped" xml:space="preserve">تنظیماتی که این رایانه ندارد و رد شدند: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">در Ryzen 5000 اصلاحات BIOS مهم‌تر از طرح است: AGESA را به‌روز کنید، XMP/EXPO را با FCLK 1:1 و Power Supply Idle Control = Typical Current Idle تنظیم کنید.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">در AMD راه تمیزتر گزینه BIOS یعنی Global C-State Control = Disabled است: درایور بیکاری AMD با این تنظیم متفاوت رفتار می‌کند.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">بخشی از بهبود در آزمایش Intel ما از تنظیمات ThrottleStop بود که ThreadPilot آن‌ها را تغییر نمی‌دهد.</sys:String>
