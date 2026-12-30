@@ -21,7 +21,7 @@ namespace ThreadPilot.Core.Tests
 
                 Assert.False(await service.SetDefaultPowerPlanAsync("balanced", "Balanced"));
                 Assert.False(await service.AddAssociationAsync(association));
-                Assert.False(await service.SaveMonitoringSettingsAsync(false, 321));
+                Assert.False(await service.SaveMonitoringSettingsAsync(321));
                 Assert.False(await service.ReplaceConfigurationAsync(proposed));
                 Assert.Empty(service.Configuration.Associations);
                 Assert.Empty(service.Configuration.DefaultPowerPlanGuid);

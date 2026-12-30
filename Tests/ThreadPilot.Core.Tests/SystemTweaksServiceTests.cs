@@ -5,15 +5,16 @@ namespace ThreadPilot.Core.Tests
     public sealed class SystemTweaksServiceTests
     {
         [Theory]
-        [InlineData(true, null, 100u)]
-        [InlineData(true, 0u, 100u)]
-        [InlineData(false, 0u, 0u)]
-        [InlineData(false, 5u, 5u)]
-        [InlineData(false, null, 10u)]
-        [InlineData(false, 100u, 10u)]
-        public void GetCoreParkingAcValue_WhenDisabled_RestoresRecordedOriginal(bool enabled, uint? original, uint expected)
+        [InlineData(true, null, 25u, 100u)]
+        [InlineData(true, 0u, 0u, 100u)]
+        [InlineData(false, 0u, 100u, 0u)]
+        [InlineData(false, 5u, 100u, 5u)]
+        [InlineData(false, null, 100u, 10u)]
+        [InlineData(false, 100u, 100u, 10u)]
+        [InlineData(false, null, 25u, 25u)] // already allows parking, and ThreadPilot never changed it
+        public void GetCoreParkingValue_WhenDisabled_RestoresRecordedOriginal(bool enabled, uint? original, uint current, uint expected)
         {
-            Assert.Equal(expected, SystemTweaksService.GetCoreParkingAcValue(enabled, original));
+            Assert.Equal(expected, SystemTweaksService.GetCoreParkingValue(enabled, original, current));
         }
 
         [Fact]

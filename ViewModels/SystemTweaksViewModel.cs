@@ -54,6 +54,11 @@ namespace ThreadPilot.ViewModels
                 settingsService.SettingsChanged += this.OnGameBoostSettingsChanged;
             }
 
+            if (powerPlanService != null)
+            {
+                powerPlanService.PowerPlanChanged += this.OnPowerPlanChanged;
+            }
+
             this.InitializeTweakItems();
         }
 
@@ -155,12 +160,20 @@ namespace ThreadPilot.ViewModels
                 };
 
                 item.IsUnset = status.IsUnset;
+                item.PowerSources = status.PowerSources;
                 item.IsEnabled = status.IsEnabled;
                 item.IsAvailable = status.IsAvailable;
                 item.ErrorMessage = status.ErrorMessage;
-                item.StatusText = status.StatusText == SystemTweaksService.HagsRestartPendingStatus
-                    ? this.Localize("SystemTweaks_StatusRestartRequired", "Restart required")
-                    : status.StatusText ?? this.GetStatusText(status);
+                item.StatusText = status.StatusText switch
+                {
+                    null => this.GetStatusText(status),
+                    SystemTweaksService.HagsRestartPendingStatus => this.Localize("SystemTweaks_StatusRestartRequired", "Restart required"),
+                    SystemTweaksService.RecordingEnabledStatus => this.EnabledText(true),
+                    SystemTweaksService.RecordingDisabledStatus => this.EnabledText(false),
+                    SystemTweaksService.RecordingUnknownStatus => this.Localize("SystemTweaks_StatusRecordingUnknown", "Unknown (check Windows Captures)"),
+                    SystemTweaksService.RecordingUnknownPolicyStatus => this.Localize("SystemTweaks_StatusRecordingUnknownPolicy", "Unknown Windows policy"),
+                    var text => text,
+                };
             }
             catch (Exception ex)
             {
@@ -283,14 +296,14 @@ namespace ThreadPilot.ViewModels
                 {
                     SystemTweak.BackgroundRecording => ("SystemTweak_Recording_Name", "Background recording", "SystemTweak_Recording_Desc", "Open Windows Captures to change background recording for this user."),
                     SystemTweak.GameMode => ("SystemTweak_GameMode_Name", "Game Mode", "SystemTweak_GameMode_Desc", "Windows Game Mode scheduling optimizations"),
-                    SystemTweak.CoreParking => ("SystemTweak_CoreParking_Name", "Prevent Core Parking", "SystemTweak_CoreParking_Desc", "Keeps all logical processors unparked for the active power plan while plugged in."),
-                    SystemTweak.CStates => ("SystemTweak_CStates_Name", "C-States", "SystemTweak_CStates_Desc", "Controls CPU C-States for power management"),
+                    SystemTweak.CoreParking => ("SystemTweak_CoreParking_Name", "Prevent Core Parking", "SystemTweak_CoreParking_Desc", "Keeps all logical processors unparked for the active power plan, plugged in and on battery."),
+                    SystemTweak.CStates => ("SystemTweak_CStates_Name", "C-States", "SystemTweak_CStates_Desc", "Lets idle CPU cores sleep (C-States), plugged in and on battery. Turning this off raises temperature and power use, and drains a battery faster."),
                     SystemTweak.MemoryIntegrity => ("SystemTweak_MemoryIntegrity_Name", "Memory Integrity (HVCI)", "SystemTweak_MemoryIntegrity_Desc", "Opens Windows Security. Disabling this protection reduces system security and may require a restart."),
                     SystemTweak.Hags when SystemTweakActions.IsGuided(SystemTweak.Hags) => ("SystemTweak_Hags_Name", "Hardware-accelerated GPU scheduling", "SystemTweak_Hags_Desc", "Opens Windows graphics settings to let you review HAGS."),
                     SystemTweak.Hags => ("SystemTweak_Hags_Name", "Hardware-accelerated GPU scheduling", "SystemTweak_Hags_ToggleDesc", "Same switch as Windows graphics settings. A restart is required to apply it."),
                     SystemTweak.WindowedOptimizations when SystemTweakActions.IsGuided(SystemTweak.WindowedOptimizations) => ("SystemTweak_WindowedOptimizations_Name", "Optimizations for windowed games", "SystemTweak_WindowedOptimizations_Desc", "Opens Windows graphics settings to manage Flip Model optimizations."),
                     SystemTweak.WindowedOptimizations => ("SystemTweak_WindowedOptimizations_Name", "Optimizations for windowed games", "SystemTweak_WindowedOptimizations_ToggleDesc", "Flip Model for DirectX 10 and 11 games in windowed and borderless mode. Applies to games started afterwards."),
-                    SystemTweak.UsbSelectiveSuspend => ("SystemTweak_UsbSelectiveSuspend_Name", "USB Selective Suspend", "SystemTweak_UsbSelectiveSuspend_Desc", "Controls USB selective suspend for the active power plan while plugged in."),
+                    SystemTweak.UsbSelectiveSuspend => ("SystemTweak_UsbSelectiveSuspend_Name", "USB Selective Suspend", "SystemTweak_UsbSelectiveSuspend_Desc", "Controls USB selective suspend for the active power plan, plugged in and on battery."),
                     SystemTweak.PointerPrecision => ("SystemTweak_PointerPrecision_Name", "Enhance pointer precision", "SystemTweak_PointerPrecision_Desc", "Controls Windows mouse acceleration."),
                     SystemTweak.AccessibilityShortcuts => ("SystemTweak_AccessibilityShortcuts_Name", "Accessibility shortcut popups", "SystemTweak_AccessibilityShortcuts_Desc", "Sticky, Toggle and Filter keys popups after Shift, Num Lock or a held Shift. Turning this off blocks only the shortcuts; features you use stay as they are."),
                     SystemTweak.EthernetPowerSaving => ("SystemTweak_EthernetPowerSaving_Name", "Disable Ethernet power saving", "SystemTweak_EthernetPowerSaving_Desc", "Disables supported EEE, Green Ethernet and power-saving driver properties on physical Ethernet adapters."),
@@ -309,7 +322,7 @@ namespace ThreadPilot.ViewModels
                 if (!string.IsNullOrEmpty(item.StatusText) && item.TweakType is not SystemTweak.Hags and not SystemTweak.BackgroundRecording
                     && !(item.TweakType is SystemTweak.WindowedOptimizations && SystemTweakActions.IsGuided(SystemTweak.WindowedOptimizations)))
                 {
-                    item.StatusText = this.GetStatusText(new TweakStatus { IsAvailable = item.IsAvailable, IsEnabled = item.IsEnabled });
+                    item.StatusText = this.GetStatusText(new TweakStatus { IsAvailable = item.IsAvailable, IsEnabled = item.IsEnabled, PowerSources = item.PowerSources });
                 }
             }
 
@@ -329,7 +342,12 @@ namespace ThreadPilot.ViewModels
 
         private string GetStatusText(TweakStatus status) => !status.IsAvailable
             ? this.Localize("SystemTweaks_StatusNotAvailable", "Not available")
-            : this.Localize(status.IsEnabled ? "SystemTweaks_StatusEnabled" : "SystemTweaks_StatusDisabled", status.IsEnabled ? "Enabled" : "Disabled");
+            : status.PowerSources is { } sources
+                ? this.Localize("SystemTweaks_StatusPowerSourcesFormat", "Plugged in: {0} · On battery: {1}", this.EnabledText(sources.PluggedIn), this.EnabledText(sources.OnBattery))
+                : this.EnabledText(status.IsEnabled);
+
+        private string EnabledText(bool enabled) =>
+            this.Localize(enabled ? "SystemTweaks_StatusEnabled" : "SystemTweaks_StatusDisabled", enabled ? "Enabled" : "Disabled");
 
         private void OnLanguageChanged(object? sender, string language)
         {
@@ -338,6 +356,21 @@ namespace ThreadPilot.ViewModels
             this.OnPropertyChanged(nameof(this.PageSummary));
             TaskSafety.FireAndForget(this.RefreshGameBoostDecisionTextAsync(), ex => this.Logger.LogDebug(ex, "Game Boost text refresh failed"));
         }
+
+        // These three belong to the active plan: another plan has its own values.
+        private void OnPowerPlanChanged(object? sender, PowerPlanChangedEventArgs e) =>
+            TaskSafety.FireAndForget(
+                InvokeOnUiAsync(() =>
+                {
+                    foreach (var item in this.TweakItems.Where(item =>
+                        item.TweakType is SystemTweak.CoreParking or SystemTweak.CStates or SystemTweak.UsbSelectiveSuspend))
+                    {
+                        TaskSafety.FireAndForget(
+                            this.UpdateTweakItemStatusAsync(item),
+                            ex => this.Logger.LogError(ex, "Error refreshing {TweakName} after a power plan change", item.Name));
+                    }
+                }),
+                ex => this.Logger.LogError(ex, "Error dispatching a power plan change to the tweaks"));
 
         private void OnTweakStatusChanged(object? sender, TweakStatusChangedEventArgs e)
         {
@@ -355,6 +388,7 @@ namespace ThreadPilot.ViewModels
                 if (item != null)
                 {
                     item.IsUnset = e.Status.IsUnset;
+                    item.PowerSources = e.Status.PowerSources;
                     item.IsEnabled = e.Status.IsEnabled;
                     item.IsAvailable = e.Status.IsAvailable;
                     item.ErrorMessage = e.Status.ErrorMessage;
@@ -371,6 +405,11 @@ namespace ThreadPilot.ViewModels
         {
             this.systemTweaksService.TweakStatusChanged -= this.OnTweakStatusChanged;
             this.localizationService.LanguageChanged -= this.OnLanguageChanged;
+            if (this.powerPlanService != null)
+            {
+                this.powerPlanService.PowerPlanChanged -= this.OnPowerPlanChanged;
+            }
+
             base.OnDispose();
         }
     }
@@ -409,6 +448,9 @@ namespace ThreadPilot.ViewModels
         private bool isGuidedAction;
 
         public bool IsUnset { get; set; }
+
+        /// <summary>See <see cref="TweakStatus.PowerSources"/>.</summary>
+        public (bool PluggedIn, bool OnBattery)? PowerSources { get; set; }
 
         [ObservableProperty]
         private TweakSuggestion suggestion;

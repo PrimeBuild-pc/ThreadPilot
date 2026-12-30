@@ -239,7 +239,6 @@
     
     <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">Automation Monitoring Settings</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Power Plan Change Delay (ms):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PreventDuplicates">Prevent Duplicate Power Plan Changes</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">Save Configuration</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">No automation rules yet</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Status">Status:</sys:String>
@@ -603,9 +602,9 @@
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">Prevent Core Parking</sys:String>
-    <sys:String x:Key="SystemTweak_CoreParking_Desc">Keeps all logical processors unparked for the active power plan while plugged in.</sys:String>
+    <sys:String x:Key="SystemTweak_CoreParking_Desc">Keeps all logical processors unparked for the active power plan, plugged in and on battery.</sys:String>
     <sys:String x:Key="SystemTweak_CStates_Name">C-States</sys:String>
-    <sys:String x:Key="SystemTweak_CStates_Desc">Controls CPU C-States for power management</sys:String>
+    <sys:String x:Key="SystemTweak_CStates_Desc">Lets idle CPU cores sleep (C-States), plugged in and on battery. Turning this off raises temperature and power use, and drains a battery faster.</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Name">SysMain Service</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Desc">Windows Superfetch/SysMain service for memory management</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
@@ -629,7 +628,7 @@
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">Opens Windows graphics settings to manage Flip Model optimizations.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_ToggleDesc">Flip Model for DirectX 10 and 11 games in windowed and borderless mode. Applies to games started afterwards.</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">USB Selective Suspend</sys:String>
-    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">Controls USB selective suspend for the active power plan while plugged in.</sys:String>
+    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">Controls USB selective suspend for the active power plan, plugged in and on battery.</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Name">Enhance pointer precision</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Desc">Controls Windows mouse acceleration.</sys:String>
     <sys:String x:Key="SystemTweak_AccessibilityShortcuts_Name">Accessibility shortcut popups</sys:String>
@@ -721,6 +720,9 @@
     <sys:String x:Key="SystemTweaks_StatusErrorTogglingFormat">Error toggling {0}</sys:String>
     <sys:String x:Key="SystemTweaks_StatusEnabled">Enabled</sys:String>
     <sys:String x:Key="SystemTweaks_StatusDisabled">Disabled</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusPowerSourcesFormat">Plugged in: {0} · On battery: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknown">Unknown (check Windows Captures)</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknownPolicy">Unknown Windows policy</sys:String>
     <sys:String x:Key="SystemTweaks_StatusNotAvailable">Not Available</sys:String>
 
     <!-- SystemTray Context Menu & Status -->

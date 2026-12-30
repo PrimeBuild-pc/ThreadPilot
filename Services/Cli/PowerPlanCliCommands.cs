@@ -169,12 +169,12 @@ namespace ThreadPilot.Services.Cli
             }
         }
 
-        /// <summary>A plan by GUID or by name, any case.</summary>
+        /// <summary>A plan by GUID or by name, any case. Invisible characters in either name do not matter.</summary>
         internal static async Task<PowerPlanModel> FindAsync(IPowerPlanService powerPlans, string key)
         {
             var plans = await powerPlans.GetPowerPlansAsync().ConfigureAwait(false);
             return plans.FirstOrDefault(p => string.Equals(p.Guid, key.Trim('{', '}'), StringComparison.OrdinalIgnoreCase))
-                ?? plans.FirstOrDefault(p => string.Equals(p.Name, key, StringComparison.OrdinalIgnoreCase))
+                ?? plans.FirstOrDefault(p => string.Equals(PowerPlanService.CleanPlanName(p.Name), PowerPlanService.CleanPlanName(key), StringComparison.OrdinalIgnoreCase))
                 ?? throw new CliCommandException(CliErrorCodes.NotFound, $"No power plan named '{key}'. See 'tp powerplan list'.");
         }
 

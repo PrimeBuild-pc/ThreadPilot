@@ -711,7 +711,8 @@ namespace ThreadPilot
                 this.serviceProvider.GetRequiredService<IProcessRuleCreationService>(),
                 this.serviceProvider.GetRequiredService<ICoreMaskService>(),
                 this.serviceProvider.GetRequiredService<ICpuTopologyService>(),
-                this.serviceProvider.GetRequiredService<IApplicationSettingsService>());
+                this.serviceProvider.GetRequiredService<IApplicationSettingsService>(),
+                this.serviceProvider.GetRequiredService<ISecurityService>());
             Func<Func<Task>, Task> onUi = work => this.Dispatcher.InvokeAsync(work).Task.Unwrap();
             Services.Cli.TopologyCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<ICpuTopologyService>(), this.serviceProvider.GetRequiredService<ICoreMaskService>(), onUi);
             Services.Cli.MaskActionCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<ICoreMaskService>(), this.serviceProvider.GetRequiredService<ICpuTopologyService>(), onUi);
@@ -2299,6 +2300,15 @@ namespace ThreadPilot
                 TaskSafety.FireAndForget(this.associationViewModel.RefreshSavedProcessRulesAsync(), ex =>
                 {
                     this.LogDebug($"Refreshing saved process rules failed: {ex.Message}");
+                });
+            }
+
+            if (string.Equals(tag, "Tweaks", StringComparison.Ordinal) && this.initializedSections.Contains(tag))
+            {
+                // The page is loaded once at startup, and the power plan or Windows Settings may have changed a tweak since.
+                TaskSafety.FireAndForget(this.systemTweaksViewModel.RefreshAllTweaksAsync(), ex =>
+                {
+                    this.LogDebug($"Refreshing system tweaks failed: {ex.Message}");
                 });
             }
 

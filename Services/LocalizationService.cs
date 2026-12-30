@@ -5,6 +5,7 @@ namespace ThreadPilot.Services
     using System.Globalization;
     using System.Windows;
     using Microsoft.Extensions.Logging;
+    using ThreadPilot.Helpers;
 
     public class LocalizationService : ILocalizationService
     {
@@ -167,7 +168,7 @@ namespace ThreadPilot.Services
             {
                 this.CurrentLanguage = normalizedLanguage;
                 this.activeLocaleUri = targetUri;
-                this.LanguageChanged?.Invoke(this, normalizedLanguage);
+                this.RaiseLanguageChanged(normalizedLanguage);
                 return;
             }
 
@@ -178,13 +179,19 @@ namespace ThreadPilot.Services
                 this.CurrentLanguage = normalizedLanguage;
                 this.activeLocaleUri = targetUri;
                 this.logger.LogInformation("Applied display language {Language}", normalizedLanguage);
-                this.LanguageChanged?.Invoke(this, normalizedLanguage);
+                this.RaiseLanguageChanged(normalizedLanguage);
             }
             catch (Exception ex)
             {
                 this.logger.LogError(ex, "Failed to apply language {Language}", normalizedLanguage);
                 this.ApplyEnglishFallback(appResources, normalizedLanguage);
             }
+        }
+
+        private void RaiseLanguageChanged(string language)
+        {
+            LocalizedTexts.Instance.Refresh();
+            this.LanguageChanged?.Invoke(this, language);
         }
 
         public string GetString(string key)
@@ -410,14 +417,14 @@ namespace ThreadPilot.Services
 
                 this.CurrentLanguage = DefaultLanguage;
                 this.activeLocaleUri = fallbackUri;
-                this.LanguageChanged?.Invoke(this, DefaultLanguage);
+                this.RaiseLanguageChanged(DefaultLanguage);
             }
             catch (Exception fallbackException)
             {
                 this.CurrentLanguage = DefaultLanguage;
                 this.activeLocaleUri = fallbackUri;
                 this.logger.LogError(fallbackException, "Failed to apply English fallback language");
-                this.LanguageChanged?.Invoke(this, DefaultLanguage);
+                this.RaiseLanguageChanged(DefaultLanguage);
             }
         }
 

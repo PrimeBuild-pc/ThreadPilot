@@ -237,7 +237,6 @@
     
     <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">Otomasyon izleme ayarları</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Güç planı değiştirme gecikmesi (ms):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PreventDuplicates">Yinelenen güç planı değişikliklerini önle</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">Yapılandırmayı kaydet</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Henüz otomasyon kuralı yok</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Status">Durum:</sys:String>
@@ -599,9 +598,9 @@
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">Çekirdek park etmeyi önle</sys:String>
-    <sys:String x:Key="SystemTweak_CoreParking_Desc">Fişe takılıyken etkin güç planında tüm mantıksal işlemcileri park edilmemiş tutar.</sys:String>
+    <sys:String x:Key="SystemTweak_CoreParking_Desc">Etkin güç planında tüm mantıksal işlemcileri, fişe takılıyken ve pilde, park edilmemiş tutar.</sys:String>
     <sys:String x:Key="SystemTweak_CStates_Name">C-States</sys:String>
-    <sys:String x:Key="SystemTweak_CStates_Desc">Güç yönetimi için CPU C-States durumlarını denetler</sys:String>
+    <sys:String x:Key="SystemTweak_CStates_Desc">Boştaki CPU çekirdeklerinin uyumasına izin verir (C-States), fişe takılıyken ve pilde. Kapatmak sıcaklığı ve güç tüketimini artırır, pili daha hızlı bitirir.</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Name">SysMain hizmeti</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Desc">Bellek yönetimi için Windows Superfetch/SysMain hizmeti</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
@@ -625,7 +624,7 @@
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">Flip Model iyileştirmelerini yönetmek için Windows grafik ayarlarını açar.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_ToggleDesc">Pencereli ve kenarlıksız modda DirectX 10 ve 11 oyunları için Flip Model. Sonradan başlatılan oyunlara uygulanır.</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">USB seçmeli askıya alma</sys:String>
-    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">Fişe takılıyken etkin güç planında USB seçmeli askıya almayı denetler.</sys:String>
+    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">Etkin güç planında USB seçmeli askıya almayı, fişe takılıyken ve pilde, denetler.</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Name">İşaretçi hassasiyetini artır</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Desc">Windows fare ivmesini denetler.</sys:String>
     <sys:String x:Key="SystemTweak_AccessibilityShortcuts_Name">Erişilebilirlik kısayolu pencereleri</sys:String>
@@ -717,6 +716,9 @@
     <sys:String x:Key="SystemTweaks_StatusErrorTogglingFormat">{0} değiştirilirken hata</sys:String>
     <sys:String x:Key="SystemTweaks_StatusEnabled">Etkin</sys:String>
     <sys:String x:Key="SystemTweaks_StatusDisabled">Devre dışı</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusPowerSourcesFormat">Fişe takılı: {0} · Pilde: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknown">Bilinmiyor (Windows Yakalamalar'ı kontrol edin)</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknownPolicy">Bilinmeyen Windows ilkesi</sys:String>
     <sys:String x:Key="SystemTweaks_StatusNotAvailable">Kullanılamıyor</sys:String>
 
     <!-- SystemTray Context Menu & Status -->

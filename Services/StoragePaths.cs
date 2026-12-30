@@ -5,7 +5,8 @@ namespace ThreadPilot.Services
 
     internal static class StoragePaths
     {
-        public static string AppDataRoot { get; } = Path.Combine(
+        /// <summary>Gets the folder of the user's settings; only the tests set another one.</summary>
+        public static string AppDataRoot { get; internal set; } = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             "ThreadPilot");
 

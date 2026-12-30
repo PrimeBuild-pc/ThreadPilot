@@ -19,8 +19,10 @@ namespace ThreadPilot.Services
         public static readonly Guid IdleDisable = new("5d76a2ca-e8c0-402f-a133-2158492d58ad");
         public static readonly Guid MinProcessorState = new("893dee8e-2bef-41e0-89c6-b55d0929964c");
         public static readonly Guid MinProcessorStateClass1 = new("893dee8e-2bef-41e0-89c6-b55d0929964d");
+        public static readonly Guid MinProcessorStateClass2 = new("893dee8e-2bef-41e0-89c6-b55d0929964e");
         public static readonly Guid MaxProcessorState = new("bc5038f7-23e0-4960-96da-33abaf5935ec");
         public static readonly Guid MaxProcessorStateClass1 = new("bc5038f7-23e0-4960-96da-33abaf5935ed");
+        public static readonly Guid MaxProcessorStateClass2 = new("bc5038f7-23e0-4960-96da-33abaf5935ee");
         public static readonly Guid MinCores = new("0cc5b647-c1df-4637-891a-dec35c318583");
         public static readonly Guid MinCoresClass1 = new("0cc5b647-c1df-4637-891a-dec35c318584");
         public static readonly Guid MaxCores = new("ea062031-0e34-4ff1-9b6d-eb1059334028");
@@ -101,8 +103,8 @@ namespace ThreadPilot.Services
             }
 
             // Efficiency class 1, the P-cores on CPUs with two core types, has its own processor state and parking minimum:
-            // without the class 1 state only the E-cores are held at 100% (#197, #217). Not covered: CPUs with three classes,
-            // where the P-cores are class 2.
+            // without the class 1 state only the E-cores are held at 100% (#197, #217). With three core types the P-cores are
+            // class 2; that part follows Windows' description of the settings and was not measured on such a CPU.
             var efficiencyClasses = topology.LogicalProcessors
                 .Select(processor => topology.TryGetEfficiencyClass(processor, out var value) ? value : (byte)0)
                 .Distinct()
@@ -113,6 +115,12 @@ namespace ThreadPilot.Services
                 values.Add(Processor(MaxProcessorStateClass1, 100));
                 values.Add(Processor(MinCoresClass1, 100));
                 values.Add(Processor(EnergyPerformanceClass1, 0));
+            }
+
+            if (IsIntel(cpuBrand) && efficiencyClasses > 2)
+            {
+                values.Add(Processor(MinProcessorStateClass2, 100));
+                values.Add(Processor(MaxProcessorStateClass2, 100));
             }
 
             return values;

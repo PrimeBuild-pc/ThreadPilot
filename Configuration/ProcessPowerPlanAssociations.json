@@ -1,7 +1,6 @@
 {
   "DefaultPowerPlanGuid": "",
   "DefaultPowerPlanName": "",
-  "PreventDuplicatePowerPlanChanges": true,
   "PowerPlanChangeDelayMs": 250,
   "Associations": [
     {

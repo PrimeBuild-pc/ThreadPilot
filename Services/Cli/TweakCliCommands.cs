@@ -120,12 +120,18 @@ namespace ThreadPilot.Services.Cli
 
                 if (dryRun)
                 {
-                    return new[] { CliChange.Planned(name, "state", OnOff(before), after) };
+                    // On for one power source only counts as off (or on), but setting that state still changes the other source.
+                    return new[]
+                    {
+                        before.PowerSources == null
+                            ? CliChange.Planned(name, "state", OnOff(before), after)
+                            : new CliChange(name, "state", OnOff(before), after, CliChange.WouldChange, PowerSourceText(before)),
+                    };
                 }
 
                 var ok = await tweaks.SetAsync(tweak, enabled).ConfigureAwait(false);
                 var now = await readers[tweak]().ConfigureAwait(false);
-                return new[] { new CliChange(name, "state", OnOff(before), OnOff(now), ok ? CliChange.Applied : CliChange.Failed, now.ErrorMessage ?? now.StatusText) };
+                return new[] { new CliChange(name, "state", OnOff(before), OnOff(now), ok ? CliChange.Applied : CliChange.Failed, now.ErrorMessage ?? now.StatusText ?? PowerSourceText(now)) };
             });
 
             dispatcher.Register("gameboost.lists.show", CliAccess.Read, (_, _) => Task.FromResult<object?>(
@@ -232,7 +238,11 @@ namespace ThreadPilot.Services.Cli
                 : throw new CliCommandException(CliErrorCodes.NotFound, $"Unknown tweak '{name}'. See 'tp tweak list'.");
 
         private static TweakDto Dto(SystemTweak tweak, TweakStatus status) =>
-            new(Name(tweak), status.IsEnabled, status.IsAvailable, status.StatusText, status.ErrorMessage);
+            new(Name(tweak), status.IsEnabled, status.IsAvailable, status.StatusText ?? PowerSourceText(status), status.ErrorMessage);
+
+        private static string? PowerSourceText(TweakStatus status) => status.PowerSources is { } sources
+            ? $"{(sources.PluggedIn ? "on" : "off")} while plugged in, {(sources.OnBattery ? "on" : "off")} on battery"
+            : null;
 
         private static Dictionary<SystemTweak, Func<Task<TweakStatus>>> Readers(ISystemTweaksService t) => new()
         {

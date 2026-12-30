@@ -97,6 +97,9 @@ namespace ThreadPilot.Services
         public string? ErrorMessage { get; set; }
 
         public string? StatusText { get; set; }
+
+        /// <summary>The state per power source, set only when plugged in and on battery differ.</summary>
+        public (bool PluggedIn, bool OnBattery)? PowerSources { get; set; }
     }
 
     public class TweakStatusChangedEventArgs : EventArgs

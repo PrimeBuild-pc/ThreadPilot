@@ -82,7 +82,11 @@ namespace ThreadPilot.Core.Tests
         private static PowerPlanService CreateService()
         {
             var enhancedLogger = new Mock<IEnhancedLoggingService>(MockBehavior.Loose);
-            return new PowerPlanService(NullLogger<PowerPlanService>.Instance, enhancedLogger.Object);
+            return new PowerPlanService(NullLogger<PowerPlanService>.Instance, enhancedLogger.Object)
+            {
+                ReadPlanName = _ => null,
+                ForgetPlan = _ => { },
+            };
         }
     }
 }

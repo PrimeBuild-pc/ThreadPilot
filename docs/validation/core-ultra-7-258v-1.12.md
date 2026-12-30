@@ -246,6 +246,30 @@ Both names match what ThreadPilot searches for, "Innovation Platform Framework" 
   is elevated. ThreadPilot always runs elevated, so users are not affected; contributors who run the tests from a normal terminal are.
   Not changed: it is a decision about the security of the pipe.
 
+## Follow-up: what was corrected afterwards
+
+Same laptop, same day, on mains, starting from `4570126` (`main` with PR 298). Each row was tried with the untouched build and with the corrected one.
+
+| Point above | Untouched build (HW) | Corrected build (HW) |
+|---|---|---|
+| Bug 1 and Bug 2, as merged in PR 298 | The bound plan came back after an outside change and on the second start; both P-core values stay at 100 / 100 in the preset | Same |
+| The switches write only AC | C-States off stored 1 / 0, USB suspend off 0 / 1, both shown as applied | 1 / 1 and 0 / 0. When the two values differ, the card and `tp` say which one is on |
+| Core parking and the power mode | Only the mode in use now was written | Windows keeps one mode for mains and one for battery; each value goes to the mode selected for its power source |
+| Off writes 10 | Also to a value that already let cores park | Only where the recorded original and the present value would keep them unparked |
+| Tweaks page after a plan change | C-States still "Disabled" after switching to a plan where they are on | Follows the plan |
+| OEM plan with U+200E | `?` in the name, NotFound by name | Clean name, found by name |
+| `ImportedPlans` after a delete | Record left behind | Removed, with the plan's `PowerSettings` records |
+| "Prevent Duplicate Power Plan Changes" | Same sequence of plans with the option on and off | Option removed |
+| Preset created again while active | Depends on the platform driver: a value written to the plan in use was applied at once in one run and not within 3 s in another | The plan is set active again, so the values apply |
+| Uninstall after the preset was used | **The plan stayed**, "a later change was preserved": the driver leaves other energy preference, frequency limit, heterogeneous policy and parking times in it | Removed, also while in use; kept when a screen timeout was changed by hand |
+| CPUs with three core types | P-core values not written | `PROCTHROTTLEMIN2` / `PROCTHROTTLEMAX2` written where Windows has them (Test only: no such CPU here) |
+| Tests from a normal terminal | 3 failed | All pass. The permissions of the pipe are unchanged; only its comment and the tests were wrong |
+
+An **imported** `.pow` plan that was used is still kept at uninstall on this laptop, for the same reason: ThreadPilot does not know which of its
+processor values were the user's, so it does not delete it.
+
+Not checked: the effective value on battery, because the laptop stayed plugged in. The stored battery values were read back from Windows.
+
 ## Still open
 
 | Point | Needs |
@@ -254,5 +278,4 @@ Both names match what ThreadPilot searches for, "Innovation Platform Framework" 
 | Effective `SYSCOOLPOL` reads 1 on battery and 0 on mains, the opposite of the stored 1 (AC) / 0 (DC) | Not explained; it does not involve ThreadPilot, which leaves the value alone on Intel |
 | Does the preset help frame pacing on a hybrid CPU? | A CPU-bound game and PresentMon, 3 + 3 runs |
 | P-core placement, Isolation with CPU Sets | At least 6 P-cores |
-| Should the preset warn when its values are rewritten, and should the switches write DC? | Product decision |
-| Uninstall while the preset is active or rewritten | Not run here, to leave the laptop unchanged |
+| Should the preset warn when its values are rewritten? | Product decision |

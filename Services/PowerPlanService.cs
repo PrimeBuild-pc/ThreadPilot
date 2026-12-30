@@ -111,22 +111,35 @@ namespace ThreadPilot.Services
 
             foreach (Match match in matches)
             {
-                var guid = match.Groups[1].Value.Trim();
-                var name = match.Groups[2].Value.Trim();
-
-                var plan = new PowerPlanModel
-                {
-                    Guid = guid,
-                    Name = name,
-                    IsActive = match.Groups[3].Success,
-                    IsCustomPlan = false,
-                };
-
-                powerPlans.Add(plan);
+                powerPlans.Add(this.ToPlan(match, match.Groups[3].Success));
             }
 
             return powerPlans;
         }
+
+        /// <summary>Gets the full name of a plan by GUID, or null to use the one powercfg printed; tests replace it.</summary>
+        internal Func<string, string?> ReadPlanName { get; init; } = WindowsPowerSettings.ReadPlanName;
+
+        // powercfg prints in the console code page: a character that is not in it, such as the invisible left-to-right
+        // mark at the end of some manufacturers' plan names, arrives here as "?".
+        private PowerPlanModel ToPlan(Match match, bool isActive)
+        {
+            var guid = match.Groups[1].Value.Trim();
+            var name = this.ReadPlanName(guid);
+            return new PowerPlanModel
+            {
+                Guid = guid,
+                Name = CleanPlanName(string.IsNullOrWhiteSpace(name) ? match.Groups[2].Value : name),
+                IsActive = isActive,
+            };
+        }
+
+        /// <summary>
+        /// A plan name without invisible formatting characters (text direction marks and the like), which nobody can see or
+        /// type. The two joiners stay: they change how some scripts are written.
+        /// </summary>
+        internal static string CleanPlanName(string name) => string.Concat(name.Where(c =>
+            c is '\u200C' or '\u200D' || char.GetUnicodeCategory(c) != System.Globalization.UnicodeCategory.Format)).Trim();
 
         public async Task<ObservableCollection<PowerPlanModel>> GetCustomPowerPlansAsync()
         {
@@ -250,12 +263,7 @@ namespace ThreadPilot.Services
 
                 if (match.Success)
                 {
-                    return new PowerPlanModel
-                    {
-                        Guid = match.Groups[1].Value.Trim(),
-                        Name = match.Groups[2].Value.Trim(),
-                        IsActive = true,
-                    };
+                    return this.ToPlan(match, isActive: true);
                 }
 
                 this.logger.LogWarning("Could not parse active power plan from powercfg output.");
@@ -297,7 +305,10 @@ namespace ThreadPilot.Services
         }
 
         /// <summary>Gets records a created plan so uninstall can remove it, like an imported one; tests replace it.</summary>
-        internal Func<string, IProcessRunner, Task> TrackCreatedPlanAsync { get; init; } = WindowsTweakHistory.TrackPlanAsync;
+        internal Func<string, IReadOnlyList<(Guid Setting, uint Value)>, IProcessRunner, Task> TrackCreatedPlanAsync { get; init; } = WindowsTweakHistory.TrackPlanAsync;
+
+        /// <summary>Gets what drops the records of a deleted plan; tests replace it.</summary>
+        internal Action<string> ForgetPlan { get; init; } = WindowsTweakHistory.ForgetPlan;
 
         /// <summary>Gets the processor name that selects the vendor settings; tests replace it.</summary>
         internal Func<string> CpuBrand { get; init; } = AntiStutterPreset.ReadCpuBrand;
@@ -309,6 +320,7 @@ namespace ThreadPilot.Services
             var guid = AntiStutterPreset.GuidFor(cStatesOff);
             var name = AntiStutterPreset.NameFor(cStatesOff);
             var exists = false;
+            var isActive = false;
             var created = false;
             var success = false;
             var skipped = 0;
@@ -316,7 +328,9 @@ namespace ThreadPilot.Services
             try
             {
                 var plans = await this.GetPowerPlansAsync().ConfigureAwait(false);
-                exists = plans.Any(plan => string.Equals(plan.Guid, guid, StringComparison.OrdinalIgnoreCase));
+                var existing = plans.FirstOrDefault(plan => string.Equals(plan.Guid, guid, StringComparison.OrdinalIgnoreCase));
+                exists = existing != null;
+                isActive = existing?.IsActive == true;
                 if (!exists)
                 {
                     var active = plans.FirstOrDefault(plan => plan.IsActive);
@@ -327,18 +341,30 @@ namespace ThreadPilot.Services
 
                     await this.RunRequiredPowerCfgAsync("/duplicatescheme", active.Guid, guid).ConfigureAwait(false);
                     created = true;
+                    this.ForgetDeletedPlan(guid); // the preset keeps its GUID: records of an earlier copy deleted elsewhere are not about this one
                     await this.RunRequiredPowerCfgAsync("/changename", guid, name).ConfigureAwait(false);
                 }
 
+                var written = new List<(Guid Setting, uint Value)>();
                 foreach (var value in AntiStutterPreset.Values(topology, this.CpuBrand(), cStatesOff))
                 {
-                    if (!await this.TryWritePlanValueAsync(guid, value).ConfigureAwait(false))
+                    if (await this.TryWritePlanValueAsync(guid, value).ConfigureAwait(false))
+                    {
+                        written.Add((value.Setting, value.Value));
+                    }
+                    else
                     {
                         skipped++;
                     }
                 }
 
-                await this.TrackCreatedPlanAsync(guid, this.processRunner).ConfigureAwait(false);
+                await this.TrackCreatedPlanAsync(guid, written, this.processRunner).ConfigureAwait(false);
+                if (isActive)
+                {
+                    // Windows uses new values of the active plan only once it is set again.
+                    await this.RunRequiredPowerCfgAsync("/setactive", guid).ConfigureAwait(false);
+                }
+
                 success = true;
 
                 await this.enhancedLogger.LogUserActionAsync(
@@ -482,6 +508,7 @@ namespace ThreadPilot.Services
 
                 if (success)
                 {
+                    this.ForgetDeletedPlan(powerPlanGuid);
                     this.logger.LogInformation("Deleted power plan '{PowerPlan}' ({PowerPlanGuid})", targetPlan?.Name ?? "Unknown", powerPlanGuid);
                     await this.enhancedLogger.LogUserActionAsync(
                         "PowerPlanDeleted",
@@ -510,6 +537,19 @@ namespace ThreadPilot.Services
                 await this.enhancedLogger.LogErrorAsync(ex, "PowerPlanService.DeletePowerPlanAsync",
                     new Dictionary<string, object> { ["PowerPlanGuid"] = powerPlanGuid }).ConfigureAwait(false);
                 return false;
+            }
+        }
+
+        // Best effort: a record left behind is dropped at uninstall, so it must not turn a deleted plan into a failure.
+        private void ForgetDeletedPlan(string powerPlanGuid)
+        {
+            try
+            {
+                this.ForgetPlan(powerPlanGuid);
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogWarning(ex, "Could not remove the records of the deleted power plan {PowerPlanGuid}", powerPlanGuid);
             }
         }
 

@@ -127,14 +127,14 @@
                                             CommandParameter="{Binding SelectedSavedProcessRule}"/>
                             </DataGrid.InputBindings>
                             <DataGrid.Columns>
-                                <DataGridCheckBoxColumn Header="{DynamicResource MasksView_Enabled}"
+                                <DataGridCheckBoxColumn Header="{helpers:ColumnText MasksView_Enabled}"
                                                        Binding="{Binding IsEnabled}"
                                                        Width="60"
                                                        MinWidth="60"/>
                                 <!-- Each star weight equals its MinWidth, so all four reach the minimum together. Otherwise WPF
                                      stops shrinking them when the first one gets there, and the table scrolls sideways.
                                      The other columns have a MinWidth too: without it a narrow window squeezes Delete. -->
-                                <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleProcess}"
+                                <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_SavedRuleProcess}"
                                                    Binding="{Binding ProcessName}"
                                                    Width="112*"
                                                    MinWidth="112"
@@ -146,7 +146,7 @@
                                         </Style>
                                     </DataGridTextColumn.ElementStyle>
                                 </DataGridTextColumn>
-                                <DataGridTextColumn Header="{DynamicResource LogViewerView_HeaderStatus}"
+                                <DataGridTextColumn Header="{helpers:ColumnText LogViewerView_HeaderStatus}"
                                                    Binding="{Binding Status.Text, Mode=OneWay}"
                                                    Width="112*"
                                                    MinWidth="112">
@@ -168,7 +168,7 @@
                                         </Style>
                                     </DataGridTextColumn.CellStyle>
                                 </DataGridTextColumn>
-                                <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleApplies}"
+                                <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_SavedRuleApplies}"
                                                    Binding="{Binding Applies}"
                                                    Width="110*"
                                                    MinWidth="110">
@@ -178,7 +178,7 @@
                                         </Style>
                                     </DataGridTextColumn.ElementStyle>
                                 </DataGridTextColumn>
-                                <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMode}"
+                                <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_SavedRuleMode}"
                                                    Binding="{Binding Mode}"
                                                    Width="72*"
                                                    MinWidth="72">
@@ -191,7 +191,7 @@
                                         </Style>
                                     </DataGridTextColumn.ElementStyle>
                                 </DataGridTextColumn>
-                                <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleUpdated}"
+                                <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_SavedRuleUpdated}"
                                                    Binding="{Binding UpdatedAt, StringFormat=g}"
                                                    Width="92"
                                                    MinWidth="92">
@@ -406,7 +406,7 @@
                                      HeadersVisibility="Column"
                                      BorderThickness="1">
                                 <DataGrid.Columns>
-                                    <DataGridTemplateColumn Header="{DynamicResource MasksView_Enabled}" Width="60">
+                                    <DataGridTemplateColumn Header="{helpers:ColumnText MasksView_Enabled}" Width="60">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <CheckBox IsChecked="{Binding IsEnabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -414,26 +414,26 @@
                                             </DataTemplate>
                                         </DataGridTemplateColumn.CellTemplate>
                                     </DataGridTemplateColumn>
-                                    <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_Executable}"
+                                    <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_Executable}"
                                                        Binding="{Binding ExecutableName}"
                                                        Width="150"
                                                        CellStyle="{StaticResource TabStopCellStyle}"/>
-                                    <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_PowerPlan}"
+                                    <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_PowerPlan}"
                                                        Binding="{Binding PowerPlanName}"
                                                        Width="120"/>
-                                    <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_CpuMask}"
+                                    <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_CpuMask}"
                                                        Binding="{Binding CoreMaskName}"
                                                        Width="100"/>
-                                    <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_Priority}"
-                                                       Binding="{Binding ProcessPriority}"
+                                    <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_Priority}"
+                                                       Binding="{helpers:PriorityText ProcessPriority}" SortMemberPath="ProcessPriority"
                                                        Width="80"/>
-                                     <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_RulePriority}"
+                                     <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_RulePriority}"
                                                         Binding="{Binding Priority}"
                                                         Width="60"/>
-                                    <DataGridCheckBoxColumn Header="{DynamicResource ProcessPowerPlanAssociationView_MatchByPath}"
+                                    <DataGridCheckBoxColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_MatchByPath}"
                                                            Binding="{Binding MatchByPath}"
                                                            Width="100"/>
-                                    <DataGridTextColumn Header="{DynamicResource ProcessPowerPlanAssociationView_Description}"
+                                    <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_Description}"
                                                        Binding="{Binding Description}"
                                                        Width="*"/>
                                 </DataGrid.Columns>
@@ -652,10 +652,6 @@
                         <!-- Automation Monitoring Settings -->
                         <GroupBox Header="{DynamicResource ProcessPowerPlanAssociationView_SettingsTitle}" Margin="0,0,0,15">
                             <StackPanel>
-                                <CheckBox Content="{DynamicResource ProcessPowerPlanAssociationView_PreventDuplicates}"
-                                         IsChecked="{Binding PreventDuplicatePowerPlanChanges}"
-                                         Margin="0,0,0,10"/>
-
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
                                     <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_ChangeDelay}"
                                               VerticalAlignment="Center" Margin="0,0,10,0"/>

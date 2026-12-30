@@ -658,7 +658,7 @@ namespace ThreadPilot.Services
                 }
 
                 this.powerPlanTransitionGate.RecordAttempt(planGuid);
-                if (!await this.powerPlanService.SetActivePowerPlanByGuidAsync(planGuid, configuration.PreventDuplicatePowerPlanChanges))
+                if (!await this.powerPlanService.SetActivePowerPlanByGuidAsync(planGuid))
                 {
                     this.logger.LogWarning("Failed to change power plan to {PowerPlanGuid}", planGuid);
                     return;

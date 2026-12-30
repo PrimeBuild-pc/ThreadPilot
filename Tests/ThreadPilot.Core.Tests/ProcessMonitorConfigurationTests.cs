@@ -13,7 +13,8 @@ namespace ThreadPilot.Core.Tests
                   "isEventBasedMonitoringEnabled": false,
                   "isFallbackPollingEnabled": false,
                   "pollingIntervalSeconds": 1,
-                  "preventDuplicatePowerPlanChanges": false
+                  "preventDuplicatePowerPlanChanges": false,
+                  "powerPlanChangeDelayMs": 321
                 }
                 """;
 
@@ -23,13 +24,14 @@ namespace ThreadPilot.Core.Tests
             });
 
             Assert.NotNull(configuration);
-            Assert.False(configuration.PreventDuplicatePowerPlanChanges);
+            Assert.Equal(321, configuration.PowerPlanChangeDelayMs);
         }
 
         [Theory]
         [InlineData("IsEventBasedMonitoringEnabled")]
         [InlineData("IsFallbackPollingEnabled")]
         [InlineData("PollingIntervalSeconds")]
+        [InlineData("PreventDuplicatePowerPlanChanges")]
         public void DoesNotExposeDuplicateMonitoringProperties(string propertyName)
         {
             Assert.Null(typeof(ProcessMonitorConfiguration).GetProperty(propertyName));

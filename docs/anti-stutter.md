@@ -23,6 +23,7 @@ Processor:
 | System cooling policy | Active | Active |
 | AMD only: boost mode | Aggressive | Aggressive |
 | Hybrid Intel only: minimum / maximum state, parking minimum and energy preference of efficiency class 1 (the P-cores on CPUs with two core types) | 100 %, 0 | 100 %, 0 |
+| Intel with three core types only, where Windows has the settings: minimum / maximum state of efficiency class 2 (the P-cores there; not measured yet) | 100 % | 100 % |
 
 Power saving, the same in both variants:
 
@@ -58,8 +59,8 @@ In the same test, made before the plan also turned off power saving, **C-States 
 52–60 °C and about 24 W with no stutter. With C-States off some processors keep their single-core boost and others lower
 it, because Turbo Boost Max 3.0 and Precision Boost rely on idle cores. Avoid it on a laptop on battery.
 
-Creating a variant again rewrites the same plan, so games already bound to it stay bound; do it once to update a plan
-made by an earlier version. To undo the plan, delete the
+Creating a variant again rewrites the same plan, so games already bound to it stay bound; if that plan is active, the new
+values apply at once. Do it once to update a plan made by an earlier version. To undo the plan, delete the
 plan on the Power plans page (it must not be the active one). Uninstalling ThreadPilot also removes it if you did not
 change it.
 

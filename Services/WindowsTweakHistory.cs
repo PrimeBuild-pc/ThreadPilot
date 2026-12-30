@@ -13,12 +13,13 @@ internal static class WindowsTweakHistory
     private static readonly TimeSpan CommandTimeout = TimeSpan.FromSeconds(25);
     private static readonly Guid Balanced = new("381b4222-f694-41f0-9685-ff5bb260df2e");
     private const string PowerSchemes = @"SYSTEM\CurrentControlSet\Control\Power\User\PowerSchemes";
+    private const string BatterySuffix = "/battery";
     private const string SysMainPath = @"SYSTEM\CurrentControlSet\Services\SysMain";
 
     internal static RegistryKey Open(string section) =>
         Registry.LocalMachine.CreateSubKey($@"SOFTWARE\ThreadPilot\{section}\{RegistryTweakHistory.CurrentUserSid}");
 
-    internal static void RecordPowerSetting(Guid scheme, Guid subgroup, Guid setting, uint current, uint desired)
+    internal static void RecordPowerSetting(PowerSettingId setting, uint current, uint desired)
     {
         if (current == desired)
         {
@@ -26,27 +27,86 @@ internal static class WindowsTweakHistory
         }
 
         using var history = Open("PowerSettings");
-        var id = $"{scheme:D}/{subgroup:D}/{setting:D}";
+        var id = PowerSettingName(setting);
         var previous = Read<PowerSettingChange>(history, id);
         var original = previous?.Written == current || previous?.PreviousWritten == current ? previous.Original : current;
         var entry = new PowerSettingChange(original, desired, original == current ? null : current);
         Store(history, id, entry);
     }
 
-    internal static uint? ReadPowerSettingOriginal(Guid scheme, Guid subgroup, Guid setting)
+    internal static uint? ReadPowerSettingOriginal(PowerSettingId setting)
     {
         using var history = Registry.LocalMachine.OpenSubKey($@"SOFTWARE\ThreadPilot\PowerSettings\{RegistryTweakHistory.CurrentUserSid}");
-        return history == null ? null : Read<PowerSettingChange>(history, $"{scheme:D}/{subgroup:D}/{setting:D}")?.Original;
+        return history == null ? null : Read<PowerSettingChange>(history, PowerSettingName(setting))?.Original;
     }
 
-    internal static void ConfirmPowerSetting(Guid scheme, Guid subgroup, Guid setting, uint written)
+    internal static void ConfirmPowerSetting(PowerSettingId setting, uint written)
     {
         using var history = Open("PowerSettings");
-        var id = $"{scheme:D}/{subgroup:D}/{setting:D}";
+        var id = PowerSettingName(setting);
         var change = Read<PowerSettingChange>(history, id);
         if (change?.Written == written && change.PreviousWritten.HasValue)
         {
             Store(history, id, change with { PreviousWritten = null });
+        }
+    }
+
+    /// <summary>The name of a recorded setting. Plugged-in values keep the name of versions that wrote only those.</summary>
+    internal static string PowerSettingName(PowerSettingId id) =>
+        $"{id.Scheme:D}/{id.Subgroup:D}/{id.Setting:D}{(id.Source == PowerSource.OnBattery ? BatterySuffix : string.Empty)}";
+
+    internal static PowerSettingId? ParsePowerSettingName(string name)
+    {
+        var onBattery = name.EndsWith(BatterySuffix, StringComparison.Ordinal);
+        var parts = (onBattery ? name[..^BatterySuffix.Length] : name).Split('/');
+        return parts.Length == 3 && Guid.TryParse(parts[0], out var scheme)
+            && Guid.TryParse(parts[1], out var subgroup) && Guid.TryParse(parts[2], out var setting)
+                ? new PowerSettingId(scheme, subgroup, setting, onBattery ? PowerSource.OnBattery : PowerSource.PluggedIn)
+                : null;
+    }
+
+    /// <summary>Drops what was recorded about a plan that no longer exists: a new plan with the same GUID starts clean.</summary>
+    internal static void ForgetPlan(string planGuid)
+    {
+        using (var root = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\ThreadPilot", writable: true))
+        {
+            if (root != null)
+            {
+                ForgetPlan(root, RegistryTweakHistory.CurrentUserSid, planGuid);
+            }
+        }
+    }
+
+    internal static void ForgetPlan(RegistryKey root, string userSid, string planGuid)
+    {
+        foreach (var section in new[] { "ImportedPlans", "PowerSettings" })
+        {
+            using (var history = root.OpenSubKey($@"{section}\{userSid}", writable: true))
+            {
+                if (history == null)
+                {
+                    continue;
+                }
+
+                foreach (var name in history.GetValueNames().Where(name =>
+                    name.Equals(planGuid, StringComparison.OrdinalIgnoreCase)
+                    || name.StartsWith(planGuid + "/", StringComparison.OrdinalIgnoreCase)))
+                {
+                    history.DeleteValue(name, throwOnMissingValue: false);
+                }
+
+                if (history.ValueCount != 0 || history.SubKeyCount != 0)
+                {
+                    continue;
+                }
+            }
+
+            root.DeleteSubKey($@"{section}\{userSid}", throwOnMissingSubKey: false);
+            using var parent = root.OpenSubKey(section);
+            if (parent is { SubKeyCount: 0, ValueCount: 0 })
+            {
+                root.DeleteSubKey(section, throwOnMissingSubKey: false);
+            }
         }
     }
 
@@ -86,12 +146,99 @@ internal static class WindowsTweakHistory
         }
     }
 
-    /// <summary>Records a plan ThreadPilot created itself, so uninstall removes it like an imported one.</summary>
-    internal static async Task TrackPlanAsync(string id, IProcessRunner runner)
+    /// <summary>
+    /// Records a plan ThreadPilot created itself, so uninstall removes it like an imported one. The settings
+    /// ThreadPilot wrote are recorded too: see <see cref="OwnFingerprint"/>.
+    /// </summary>
+    internal static async Task TrackPlanAsync(string id, IReadOnlyList<(Guid Setting, uint Value)> written, IProcessRunner runner)
     {
         var fingerprint = await FingerprintAsync(id, runner).ConfigureAwait(false);
+        var values = written.ToDictionary(item => item.Setting, item => item.Value);
         using var history = Open("ImportedPlans");
-        Store(history, id, new ImportedPlan(fingerprint));
+        Store(history, id, new ImportedPlan(fingerprint, ReadOwnFingerprint(id, values.Keys, values), [.. values.Keys]));
+    }
+
+    /// <summary>
+    /// Identifies a plan by what a user would change in it: its name, every setting outside the processor group and the
+    /// processor settings ThreadPilot wrote. The other processor settings do not count, because platform drivers change them
+    /// when the plan is used and leave other values behind (energy preference, heterogeneous policy, frequency limits and
+    /// parking times on a Core Ultra 7 258V): with them, a plan that was used once would never be recognized again.
+    /// </summary>
+    /// <param name="plan">The registry key of the plan.</param>
+    /// <param name="written">The processor settings ThreadPilot wrote.</param>
+    /// <param name="values">
+    /// When the plan is recorded: the values written, used in place of the ones read. A driver can replace them in the plan in
+    /// use before they are read back, and puts them in again when the plan is left.
+    /// </param>
+    internal static string OwnFingerprint(RegistryKey plan, IReadOnlyCollection<Guid> written, IReadOnlyDictionary<Guid, uint>? values = null)
+    {
+        var text = new System.Text.StringBuilder().Append(plan.GetValue("FriendlyName", null, RegistryValueOptions.DoNotExpandEnvironmentNames)).Append('\n');
+        Add(plan, string.Empty, inProcessorGroup: false);
+        return Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(text.ToString())));
+
+        void Add(RegistryKey parent, string path, bool inProcessorGroup)
+        {
+            foreach (var name in parent.GetSubKeyNames().Order(StringComparer.OrdinalIgnoreCase))
+            {
+                var isGuid = Guid.TryParse(name, out var setting);
+                if (inProcessorGroup && !(isGuid && written.Contains(setting)))
+                {
+                    continue;
+                }
+
+                using var key = parent.OpenSubKey(name);
+                if (key == null)
+                {
+                    continue;
+                }
+
+                var keyPath = $"{path}/{name.ToLowerInvariant()}";
+                object? recorded = isGuid && values != null && values.TryGetValue(setting, out var own) ? own : null;
+                if ((recorded ?? key.GetValue("ACSettingIndex")) is { } pluggedIn)
+                {
+                    text.Append(keyPath).Append(" AC ").Append(pluggedIn).Append('\n');
+                }
+
+                if ((recorded ?? key.GetValue("DCSettingIndex")) is { } onBattery)
+                {
+                    text.Append(keyPath).Append(" DC ").Append(onBattery).Append('\n');
+                }
+
+                Add(key, keyPath, isGuid && setting == AntiStutterPreset.ProcessorSubgroup);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Deletes a plan ThreadPilot added and answers true, or answers false when it was changed. A plan in use can also differ
+    /// because a driver keeps rewriting it, so it is compared again once Balanced is active, and used again if it stays.
+    /// </summary>
+    internal static bool RemovePlanIfUnchanged(Func<bool> isUnchanged, bool isActive, Action useBalanced, Action useAgain, Action delete, TimeSpan settleTime)
+    {
+        var unchanged = isUnchanged();
+        if (!unchanged && !isActive)
+        {
+            return false;
+        }
+
+        if (isActive)
+        {
+            useBalanced();
+            var waited = System.Diagnostics.Stopwatch.StartNew();
+            while (!unchanged && !(unchanged = isUnchanged()) && waited.Elapsed < settleTime)
+            {
+                Thread.Sleep(250);
+            }
+
+            if (!unchanged)
+            {
+                useAgain();
+                return false;
+            }
+        }
+
+        delete();
+        return true;
     }
 
     internal static async Task SetSysMainAsync(bool enabled)
@@ -115,20 +262,14 @@ internal static class WindowsTweakHistory
     {
         RestoreSection("PowerSettings", (history, id) =>
         {
-            var parts = id.Split('/');
-            if (parts.Length != 3 || !Guid.TryParse(parts[0], out var scheme)
-                || !Guid.TryParse(parts[1], out var subgroup) || !Guid.TryParse(parts[2], out var setting))
-            {
-                throw new InvalidDataException("Invalid recorded power setting.");
-            }
-
-            if (!PowerPlanExists(parts[0]))
+            var setting = ParsePowerSettingName(id) ?? throw new InvalidDataException("Invalid recorded power setting.");
+            if (!PowerPlanExists(setting.Scheme.ToString("D")))
             {
                 return true;
             }
 
             var entry = Read<PowerSettingChange>(history, id) ?? throw new InvalidDataException(id);
-            return SystemTweaksService.RestorePowerSetting(scheme, subgroup, setting, entry.Original, entry.Written, entry.PreviousWritten);
+            return SystemTweaksService.RestorePowerSetting(WindowsPowerSettings.Instance, setting, entry.Original, entry.Written, entry.PreviousWritten);
         });
         RestoreSection("ServiceSettings", (history, id) =>
         {
@@ -178,34 +319,39 @@ internal static class WindowsTweakHistory
                 throw new InvalidDataException("The imported plan fingerprint is missing.");
             }
 
-            if (FingerprintAsync(id, Runner).GetAwaiter().GetResult() != entry.Fingerprint)
-            {
-                return false;
-            }
-
-            if (!SystemTweaksService.TryGetActivePowerScheme(out var active, out var error))
+            if (!WindowsPowerSettings.Instance.TryGetActivePlan(out var active, out var error))
             {
                 throw new InvalidOperationException(error);
             }
 
-            if (active == scheme)
-            {
-                var fallback = Balanced.ToString("D");
-                if (!PowerPlanExists(fallback)
-                    || PowerCfg(Runner, "/setactive", fallback).GetAwaiter().GetResult().ExitCode != 0
-                    || !SystemTweaksService.TryGetActivePowerScheme(out active, out _) || active != Balanced)
+            return RemovePlanIfUnchanged(
+                () => FingerprintAsync(id, Runner).GetAwaiter().GetResult() == entry.Fingerprint
+                    || (entry is { OwnFingerprint: not null, Written: not null } && ReadOwnFingerprint(id, entry.Written) == entry.OwnFingerprint),
+                active == scheme,
+                () => Activate(Balanced),
+                () => Activate(scheme),
+                () =>
                 {
-                    throw new InvalidOperationException("Could not activate the Balanced plan before removal.");
-                }
-            }
-
-            if (PowerCfg(Runner, "/delete", id).GetAwaiter().GetResult().ExitCode != 0 || PowerPlanExists(id))
-            {
-                throw new InvalidOperationException("Windows did not remove the imported power plan.");
-            }
-
-            return true;
+                    if (PowerCfg(Runner, "/delete", id).GetAwaiter().GetResult().ExitCode != 0 || PowerPlanExists(id))
+                    {
+                        throw new InvalidOperationException("Windows did not remove the imported power plan.");
+                    }
+                },
+                TimeSpan.FromSeconds(5));
         });
+
+        static void Activate(Guid plan)
+        {
+            var id = plan.ToString("D");
+            if (!PowerPlanExists(id)
+                || PowerCfg(Runner, "/setactive", id).GetAwaiter().GetResult().ExitCode != 0
+                || !WindowsPowerSettings.Instance.TryGetActivePlan(out var active, out _) || active != plan)
+            {
+                throw new InvalidOperationException(plan == Balanced
+                    ? "Could not activate the Balanced plan before removal."
+                    : "Could not activate the changed power plan again.");
+            }
+        }
 
         void RestoreSection(string section, Func<RegistryKey, string, bool?> restore)
         {
@@ -334,6 +480,13 @@ internal static class WindowsTweakHistory
         return key != null;
     }
 
+    private static string ReadOwnFingerprint(string id, IReadOnlyCollection<Guid> written, IReadOnlyDictionary<Guid, uint>? values = null)
+    {
+        using var plan = Registry.LocalMachine.OpenSubKey(PowerSchemes + "\\" + id)
+            ?? throw new InvalidOperationException("Windows could not read back the power plan.");
+        return OwnFingerprint(plan, written, values);
+    }
+
     private static async Task<string> FingerprintAsync(string id, IProcessRunner runner)
     {
         var result = await PowerCfg(runner, "/qh", id).ConfigureAwait(false);
@@ -359,7 +512,7 @@ internal static class WindowsTweakHistory
 
     private sealed record PowerSettingChange(uint Original, uint Written, uint? PreviousWritten);
 
-    private sealed record ImportedPlan(string? Fingerprint);
+    private sealed record ImportedPlan(string? Fingerprint, string? OwnFingerprint = null, IReadOnlyList<Guid>? Written = null);
 
     private sealed record SysMainChange(SysMainState Original, SysMainState Written, SysMainState? PreviousWritten);
 

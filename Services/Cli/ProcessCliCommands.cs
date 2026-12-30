@@ -2,6 +2,7 @@ namespace ThreadPilot.Services.Cli
 {
     using System;
     using System.Collections.Generic;
+    using System.Diagnostics;
     using System.Globalization;
     using System.Linq;
     using System.Threading;
@@ -10,7 +11,7 @@ namespace ThreadPilot.Services.Cli
     using ThreadPilot.Models;
     using ThreadPilot.Platforms.Windows;
 
-    public sealed record ProcessRowDto(int Pid, string Name, double? Cpu, double MemoryMb, string Priority, string Affinity, bool Window, bool Foreground);
+    public sealed record ProcessRowDto(int Pid, string Name, double? Cpu, double MemoryMb, string? Priority, string Affinity, bool Window, bool Foreground);
 
     public sealed record ProcessDetailDto(
         int Pid,
@@ -18,7 +19,7 @@ namespace ThreadPilot.Services.Cli
         string Path,
         double? Cpu,
         double MemoryMb,
-        string Priority,
+        string? Priority,
         string Affinity,
         IReadOnlyList<int>? CpuSets,
         string Classification,
@@ -61,7 +62,7 @@ namespace ThreadPilot.Services.Cli
                     .Where(p => string.IsNullOrEmpty(filter) || p.Name.Contains(filter, StringComparison.OrdinalIgnoreCase))
                     .OrderBy(key)
                     .Take(top)
-                    .Select(p => new ProcessRowDto(p.ProcessId, p.Name, RoundCpu(p.CpuUsage), Mb(p.MemoryUsage), p.Priority.ToString(), Hex(p.ProcessorAffinity), p.HasVisibleWindow, p.IsForeground))
+                    .Select(p => new ProcessRowDto(p.ProcessId, p.Name, RoundCpu(p.CpuUsage), Mb(p.MemoryUsage), PriorityText(p.Priority), Hex(p.ProcessorAffinity), p.HasVisibleWindow, p.IsForeground))
                     .ToList();
             });
 
@@ -81,7 +82,7 @@ namespace ThreadPilot.Services.Cli
                         p.ExecutablePath,
                         RoundCpu(p.CpuUsage),
                         Mb(p.MemoryUsage),
-                        p.Priority.ToString(),
+                        PriorityText(p.Priority),
                         Hex(p.ProcessorAffinity),
                         sets is { Count: > 0 } ? sets : null,
                         p.Classification.ToString(),
@@ -118,6 +119,9 @@ namespace ThreadPilot.Services.Cli
                 ? result
                 : throw new CliCommandException(CliErrorCodes.NotFound, $"No running process matches '{target}'{(string.IsNullOrEmpty(path) ? string.Empty : $" at {path}")}.");
         }
+
+        // 0 is not a priority: Windows did not let ThreadPilot read it.
+        internal static string? PriorityText(ProcessPriorityClass priority) => priority == default ? null : priority.ToString();
 
         internal static string Hex(long mask) => "0x" + mask.ToString("X", CultureInfo.InvariantCulture);
 

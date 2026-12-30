@@ -59,6 +59,21 @@ namespace ThreadPilot.Core.Tests
             Assert.DoesNotContain(new Guid(setting), AntiStutterPreset.Values(Amd, IntelBrand, cStatesOff: false).Select(v => v.Setting)); // one core type
         }
 
+        [Fact]
+        public void Values_WithThreeIntelCoreTypes_AlsoHoldClass2()
+        {
+            var threeTypes = CpuTopologySnapshot.Create(
+                Hybrid.LogicalProcessors,
+                efficiencyClasses: Hybrid.LogicalProcessors.ToDictionary(p => p, p => (byte)(p.GlobalIndex % 3)));
+            var class2 = new[] { AntiStutterPreset.MinProcessorStateClass2, AntiStutterPreset.MaxProcessorStateClass2 };
+            List<Guid> Class2(CpuTopologySnapshot topology) => AntiStutterPreset
+                .Values(topology, IntelBrand, cStatesOff: false).Where(v => v.Value == 100).Select(v => v.Setting).Intersect(class2).ToList();
+
+            Assert.Equal(class2, Class2(threeTypes));
+            Assert.Empty(Class2(Hybrid));
+            Assert.All(class2, setting => Assert.False(AntiStutterPreset.IsRequired(setting))); // older Windows lacks them: skipped
+        }
+
         [Theory]
         [InlineData("48e6b7a6-50f5-4782-a5d4-53bb8f07e226")] // USB selective suspend
         [InlineData("d4e98f31-5ffe-4ce1-be31-1b38b384c009")] // USB 3 link power management
@@ -177,11 +192,41 @@ namespace ThreadPilot.Core.Tests
             plans.Verify(p => p.CreateAntiStutterPlanAsync(It.IsAny<bool>(), It.IsAny<CpuTopologySnapshot>()), Times.Never);
         }
 
-        private static PowerPlanService Service(IProcessRunner runner, List<string> tracked) =>
+        [Fact]
+        public async Task Create_ForgetsRecordsOfAnEarlierCopy_ButKeepsThoseOfAnExistingPreset()
+        {
+            var guid = AntiStutterPreset.GuidFor(false);
+            var forgotten = new List<string>();
+
+            Assert.True((await Service(new FakePowerCfg { ExtraPlan = guid }, [], forgotten).CreateAntiStutterPlanAsync(false, Amd)).Success);
+            Assert.Empty(forgotten);
+
+            Assert.True((await Service(new FakePowerCfg(), [], forgotten).CreateAntiStutterPlanAsync(false, Amd)).Success);
+            Assert.Equal([guid], forgotten);
+        }
+
+        // Windows keeps running the old values of the active plan until it is set active again.
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task Create_WhenThePresetIsActive_AppliesTheNewValues(bool active)
+        {
+            var guid = AntiStutterPreset.GuidFor(false);
+            var runner = new FakePowerCfg { ExtraPlan = guid, ExtraPlanIsActive = active };
+
+            Assert.True((await Service(runner, []).CreateAntiStutterPlanAsync(false, Amd)).Success);
+
+            Assert.Equal(active, runner.Commands[^1] == $"/setactive {guid}");
+            Assert.Equal(active ? 1 : 0, runner.Commands.Count(command => command.StartsWith("/setactive", StringComparison.Ordinal)));
+        }
+
+        private static PowerPlanService Service(IProcessRunner runner, List<string> tracked, List<string>? forgotten = null) =>
             new(NullLogger<PowerPlanService>.Instance, new Mock<IEnhancedLoggingService>().Object, runner)
             {
                 CpuBrand = () => AmdBrand,
-                TrackCreatedPlanAsync = (id, _) =>
+                ReadPlanName = _ => null,
+                ForgetPlan = id => forgotten?.Add(id),
+                TrackCreatedPlanAsync = (id, _, _) =>
                 {
                     tracked.Add(id);
                     return Task.CompletedTask;
@@ -193,6 +238,8 @@ namespace ThreadPilot.Core.Tests
             public List<string> Commands { get; } = [];
 
             public string? ExtraPlan { get; init; }
+
+            public bool ExtraPlanIsActive { get; init; }
 
             public string? FailingVerb { get; init; }
 
@@ -208,10 +255,10 @@ namespace ThreadPilot.Core.Tests
                 var output = string.Empty;
                 if (arguments[0] == "/list")
                 {
-                    output = $"Power Scheme GUID: {ActivePlan}  (Balanced) *";
+                    output = $"Power Scheme GUID: {ActivePlan}  (Balanced){(this.ExtraPlanIsActive ? string.Empty : " *")}";
                     if (this.ExtraPlan != null)
                     {
-                        output += $"\nPower Scheme GUID: {this.ExtraPlan}  (ThreadPilot Anti-stutter)";
+                        output += $"\nPower Scheme GUID: {this.ExtraPlan}  (ThreadPilot Anti-stutter){(this.ExtraPlanIsActive ? " *" : string.Empty)}";
                     }
                 }
 

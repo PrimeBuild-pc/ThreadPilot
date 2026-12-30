@@ -61,6 +61,18 @@ Run **Diagnostics → Compare two captures → Arm for game**. After the 30 s se
 - A process that started and ended during the capture can appear as `PID` and a number.
 - It needs Intel PresentMon 2.6.0 or 2.6.1 and uses a kernel trace while the segment records (about 2% of one core on a Ryzen 7 5800X3D).
 
+## Prevent Core Parking, C-States or USB Selective Suspend Is Not What I Set
+
+These three switches are values of the **active power plan**, and Windows keeps one for mains and one for battery.
+
+| What you see | Why | What you can do |
+|---|---|---|
+| The switch changed after another plan became active | Each plan has its own values; the card shows the plan in use | Set the switch again with that plan active |
+| The card says **Plugged in: … · On battery: …** | The two values differ, for example because version 1.12.0 or earlier wrote only the plugged-in one | Use the switch once: it writes both |
+| Prevent Core Parking goes back to Off within seconds | On some laptops a manufacturer or Intel platform component rewrites the value of the active plan ([measurements](validation/core-ultra-7-258v-1.12.md)). ThreadPilot does not fight or disable it | With the Windows power mode **Best performance** the value was kept on the laptop we measured |
+
+C-States off keeps the processor awake all the time: on the laptop we measured it used 7 to 21 W more when idle. Turn it back on before you work on battery.
+
 ## Smoke Test Command
 For CI or local validation:
 

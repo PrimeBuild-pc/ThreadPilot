@@ -147,7 +147,7 @@ namespace ThreadPilot.Services
             }
 
             // Classic hard affinity has no check of its own, so protected processes are refused here.
-            if (this.IsBlocked(process))
+            if (IsBlocked(this.security, process, "SetProcessAffinity"))
             {
                 return (null, Fail(UiText.Text("Msg_MaskShortcut_Protected", "{0} is protected: ThreadPilot does not change it.", process.Name)));
             }
@@ -155,9 +155,9 @@ namespace ThreadPilot.Services
             return (process, null);
         }
 
-        private bool IsBlocked(ProcessModel process)
+        internal static bool IsBlocked(ISecurityService security, ProcessModel process, string operation)
         {
-            if (!this.security.ValidateProcessOperation(process.Name, "SetProcessAffinity"))
+            if (!security.ValidateProcessOperation(process.Name, operation))
             {
                 return true;
             }
@@ -165,7 +165,7 @@ namespace ThreadPilot.Services
             try
             {
                 using var live = Process.GetProcessById(process.ProcessId);
-                return this.security.IsProtected(live);
+                return security.IsProtected(live);
             }
             catch (ArgumentException)
             {

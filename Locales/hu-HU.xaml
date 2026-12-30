@@ -237,7 +237,6 @@
     
     <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">Automatizálási figyelés beállításai</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Energiaséma-váltás késleltetése (ms):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PreventDuplicates">Ismételt energiaséma-váltások megakadályozása</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">Konfiguráció mentése</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Még nincsenek automatizálási szabályok</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Status">Állapot:</sys:String>
@@ -599,9 +598,9 @@
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">Magparkolás megakadályozása</sys:String>
-    <sys:String x:Key="SystemTweak_CoreParking_Desc">Hálózati tápellátásnál az aktív energiasémában minden logikai processzort ébren (nem parkolva) tart.</sys:String>
+    <sys:String x:Key="SystemTweak_CoreParking_Desc">Az aktív energiasémában minden logikai processzort ébren (nem parkolva) tart, hálózati tápellátásnál és akkumulátorról is.</sys:String>
     <sys:String x:Key="SystemTweak_CStates_Name">C-States</sys:String>
-    <sys:String x:Key="SystemTweak_CStates_Desc">A CPU C-állapotait vezérli az energiagazdálkodáshoz</sys:String>
+    <sys:String x:Key="SystemTweak_CStates_Desc">Engedi aludni a tétlen CPU-magokat (C-állapotok), hálózati tápellátásnál és akkumulátorról is. Kikapcsolva nő a hőmérséklet és a fogyasztás, és gyorsabban merül az akkumulátor.</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Name">SysMain szolgáltatás</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Desc">A Windows Superfetch/SysMain szolgáltatása a memóriakezeléshez</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
@@ -625,7 +624,7 @@
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">Megnyitja a Windows grafikus beállításait a Flip Model optimalizálások kezeléséhez.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_ToggleDesc">Flip Model ablakos és keret nélküli módban futó DirectX 10 és 11 játékokhoz. Az ezután indított játékokra érvényes.</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">USB szelektív felfüggesztés</sys:String>
-    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">Az USB szelektív felfüggesztést vezérli az aktív energiasémában, hálózati tápellátásnál.</sys:String>
+    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">Az USB szelektív felfüggesztést vezérli az aktív energiasémában, hálózati tápellátásnál és akkumulátorról is.</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Name">Mutatópontosság növelése</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Desc">A Windows egérgyorsítását vezérli.</sys:String>
     <sys:String x:Key="SystemTweak_AccessibilityShortcuts_Name">Akadálymentességi gyorsbillentyűk ablakai</sys:String>
@@ -717,6 +716,9 @@
     <sys:String x:Key="SystemTweaks_StatusErrorTogglingFormat">Hiba az átkapcsoláskor: {0}</sys:String>
     <sys:String x:Key="SystemTweaks_StatusEnabled">Bekapcsolva</sys:String>
     <sys:String x:Key="SystemTweaks_StatusDisabled">Kikapcsolva</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusPowerSourcesFormat">Hálózatról: {0} · Akkumulátorról: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknown">Ismeretlen (ellenőrizze a Windows Rögzítések beállítását)</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknownPolicy">Ismeretlen Windows-házirend</sys:String>
     <sys:String x:Key="SystemTweaks_StatusNotAvailable">Nem elérhető</sys:String>
 
     <!-- SystemTray Context Menu & Status -->

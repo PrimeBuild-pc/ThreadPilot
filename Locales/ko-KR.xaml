@@ -237,7 +237,6 @@
     
     <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">자동화 모니터링 설정</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">옵션 변경 지연(ms):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PreventDuplicates">중복 옵션 변경 방지</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">구성 저장</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">아직 자동화 규칙이 없습니다</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Status">상태:</sys:String>
@@ -599,9 +598,9 @@
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">코어 파킹</sys:String>
-    <sys:String x:Key="SystemTweak_CoreParking_Desc">전원에 연결되어 있을 때 활성 전원 관리 옵션의 모든 논리 프로세서를 파킹하지 않습니다.</sys:String>
+    <sys:String x:Key="SystemTweak_CoreParking_Desc">전원에 연결되어 있을 때와 배터리 사용 시 모두 활성 전원 관리 옵션의 모든 논리 프로세서를 파킹하지 않습니다.</sys:String>
     <sys:String x:Key="SystemTweak_CStates_Name">C-States</sys:String>
-    <sys:String x:Key="SystemTweak_CStates_Desc">전원 관리를 위한 CPU C-States 제어</sys:String>
+    <sys:String x:Key="SystemTweak_CStates_Desc">전원에 연결되어 있을 때와 배터리 사용 시 모두 유휴 CPU 코어가 절전 상태(C-States)로 들어가게 합니다. 끄면 온도와 전력 소비가 늘고 배터리가 더 빨리 닳습니다.</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Name">SysMain 서비스</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Desc">메모리 관리를 위한 Windows Superfetch/SysMain 서비스</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
@@ -625,7 +624,7 @@
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">Flip Model 최적화를 관리하는 Windows 그래픽 설정을 엽니다.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_ToggleDesc">창 모드 및 테두리 없는 DirectX 10/11 게임용 Flip Model입니다. 이후에 실행하는 게임에 적용됩니다.</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">USB 선택적 절전 모드</sys:String>
-    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">전원에 연결되어 있을 때 활성 전원 관리 옵션의 USB 선택적 절전 모드를 제어합니다.</sys:String>
+    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">전원에 연결되어 있을 때와 배터리 사용 시 모두 활성 전원 관리 옵션의 USB 선택적 절전 모드를 제어합니다.</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Name">포인터 정확도 향상</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Desc">Windows 마우스 가속을 제어합니다.</sys:String>
     <sys:String x:Key="SystemTweak_AccessibilityShortcuts_Name">접근성 단축키 팝업</sys:String>
@@ -717,6 +716,9 @@
     <sys:String x:Key="SystemTweaks_StatusErrorTogglingFormat">{0} 전환 오류</sys:String>
     <sys:String x:Key="SystemTweaks_StatusEnabled">사용</sys:String>
     <sys:String x:Key="SystemTweaks_StatusDisabled">사용 안 함</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusPowerSourcesFormat">전원 연결: {0} · 배터리 사용: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknown">알 수 없음(Windows의 '캡처'를 확인하세요)</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknownPolicy">알 수 없는 Windows 정책</sys:String>
     <sys:String x:Key="SystemTweaks_StatusNotAvailable">사용할 수 없음</sys:String>
 
     <!-- SystemTray Context Menu & Status -->

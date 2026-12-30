@@ -239,7 +239,6 @@
 
     <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">Impostazioni di monitoraggio dell'automazione</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Ritardo modifica piano di alimentazione (ms):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PreventDuplicates">Previeni modifiche duplicate del piano di alimentazione</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">Salva configurazione</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Nessuna regola di automazione ancora</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Status">Stato:</sys:String>
@@ -603,9 +602,9 @@
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">Impedisci il parcheggio dei core</sys:String>
-    <sys:String x:Key="SystemTweak_CoreParking_Desc">Mantiene attivi tutti i processori logici nel piano di alimentazione corrente quando il PC è collegato alla rete.</sys:String>
+    <sys:String x:Key="SystemTweak_CoreParking_Desc">Mantiene attivi tutti i processori logici nel piano di alimentazione corrente, con il PC collegato alla rete e a batteria.</sys:String>
     <sys:String x:Key="SystemTweak_CStates_Name">C-States</sys:String>
-    <sys:String x:Key="SystemTweak_CStates_Desc">Controlla CPU C-States per la gestione dell'alimentazione</sys:String>
+    <sys:String x:Key="SystemTweak_CStates_Desc">Lascia dormire i core inattivi (C-States), con il PC collegato alla rete e a batteria. Disattivarlo aumenta temperatura e consumo e scarica prima la batteria.</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Name">SysMain Servizio</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Desc">Windows Superfetch/SysMain servizio per la gestione della memoria</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
@@ -629,7 +628,7 @@
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">Apre le impostazioni grafiche di Windows per gestire le ottimizzazioni Flip Model.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_ToggleDesc">Flip Model per i giochi DirectX 10 e 11 in finestra e senza bordi. Vale per i giochi avviati dopo.</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">Sospensione selettiva USB</sys:String>
-    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">Controlla la sospensione selettiva USB del piano attivo quando il PC è collegato alla rete elettrica.</sys:String>
+    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">Controlla la sospensione selettiva USB del piano attivo, con il PC collegato alla rete e a batteria.</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Name">Aumenta precisione puntatore</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Desc">Controlla l'accelerazione del mouse di Windows.</sys:String>
     <sys:String x:Key="SystemTweak_AccessibilityShortcuts_Name">Popup delle scorciatoie di accessibilità</sys:String>
@@ -721,6 +720,9 @@
     <sys:String x:Key="SystemTweaks_StatusErrorTogglingFormat">Errore durante l'attivazione/disattivazione di {0}</sys:String>
     <sys:String x:Key="SystemTweaks_StatusEnabled">Abilitato</sys:String>
     <sys:String x:Key="SystemTweaks_StatusDisabled">Disabilitato</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusPowerSourcesFormat">Collegato alla rete: {0} · A batteria: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknown">Sconosciuto (controlla Acquisizioni di Windows)</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknownPolicy">Criterio di Windows sconosciuto</sys:String>
     <sys:String x:Key="SystemTweaks_StatusNotAvailable">Non disponibile</sys:String>
 
     <!-- SystemTray Context Menu & Status -->
