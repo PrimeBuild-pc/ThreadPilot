@@ -98,6 +98,21 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public void GameRunTime_IsSummedByMillisecondWithoutKeepingEverySwitch()
+        {
+            var trace = new CpuWaitAccumulator(Game, 10_000); // 10 ticks per millisecond
+            trace.Thread(1, Game);
+            trace.Switch(0, 100, newThread: 1, oldThread: 0, Waiting);
+            Finish(trace, 135);
+
+            Assert.Equal((1, 35L), Assert.Single(trace.RunTotals()));
+            Assert.Equal(10, trace.Ran(1, 110, 120));
+            Assert.Equal(5, trace.Ran(1, 130, 200));
+            Assert.Equal(0, trace.Ran(1, 200, 300));
+            Assert.False(trace.Truncated);
+        }
+
+        [Fact]
         public void LostEvents_NameNothing()
         {
             var trace = Create();

@@ -34,7 +34,8 @@ internal static class StutterAttribution
     internal static StutterReport? Analyze(IReadOnlyList<CapturedFrame> frames, CpuWaitAccumulator trace,
         IReadOnlyDictionary<int, string> names, Func<ulong, string> driverOf, long ticksPerSecond, long lost)
     {
-        if (frames.Count == 0 || trace.Runs.Count == 0) return null;
+        var runTime = trace.RunTotals().ToDictionary(t => t.Thread, t => t.Ticks);
+        if (frames.Count == 0 || runTime.Count == 0) return null;
         var perMs = ticksPerSecond / 1000.0;
         var sorted = frames.Select(f => f.Ms).Order().ToArray();
         var median = (sorted[(sorted.Length - 1) / 2] + sorted[sorted.Length / 2]) / 2;
@@ -45,7 +46,6 @@ internal static class StutterAttribution
         var dropped = lost + (trace.Truncated ? 1 : 0);
         if (dropped > 0) return new(frames.Count, slow, 0, Math.Round(threshold, 1), [], 0, 0, dropped);
 
-        var runTime = trace.Runs.GroupBy(r => r.Thread).ToDictionary(g => g.Key, g => g.Sum(r => r.End - r.Start));
         var busiest = runTime.MaxBy(t => t.Value);
         var busy = runTime.Where(t => t.Value >= busiest.Value * BusyThreadShare).Select(t => t.Key).ToHashSet();
 
@@ -57,7 +57,6 @@ internal static class StutterAttribution
             if (!drivers.TryGetValue(i.Routine, out var name)) drivers[i.Routine] = name = driverOf(i.Routine);
             return (i.Start, i.End, (i.Thread, name));
         }));
-        var mainRuns = new Intervals<int>(trace.Runs.Where(r => r.Thread == busiest.Key).Select(r => (r.Start, r.End, r.Thread)));
 
         // Time each name took from each busy thread inside the frame; the worst hit thread counts.
         Dictionary<(string Name, bool Driver), double> Taken(long start, long end)
@@ -105,7 +104,7 @@ internal static class StutterAttribution
             }
 
             if (named) continue;
-            var ran = mainRuns.Overlapping(start, frame.End).Sum(o => o.Ticks);
+            var ran = trace.Ran(busiest.Key, start, frame.End);
             if (ran * 2 >= frame.End - start) running++;
             else waiting++;
         }
