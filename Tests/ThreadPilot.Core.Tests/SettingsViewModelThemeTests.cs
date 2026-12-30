@@ -95,6 +95,22 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public void LanguageChange_UpdatesTheUpdateTexts()
+        {
+            var harness = new Harness();
+            var language = "en";
+            harness.Localization.Setup(service => service.GetString(It.IsAny<string>())).Returns<string>(key => $"{language}:{key}");
+            var viewModel = harness.CreateViewModel();
+            Assert.Equal("en:Settings_UpdateNotChecked", viewModel.LatestUpdateVersion);
+
+            language = "it";
+            harness.Localization.Raise(service => service.LanguageChanged += null, harness.Localization.Object, "it-IT");
+
+            Assert.Equal("it:Settings_UpdateNotChecked", viewModel.LatestUpdateVersion);
+            Assert.Equal("it:Settings_UpdateLastCheckedNever", viewModel.LastUpdateCheckText);
+        }
+
+        [Fact]
         public async Task ChangingLanguage_AppliesLanguageAndLogsVisibleActivityEntry()
         {
             var harness = new Harness();

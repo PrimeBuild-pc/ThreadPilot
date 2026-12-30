@@ -84,11 +84,10 @@ namespace ThreadPilot.Services
             return true;
         }
 
-        public Task<bool> SaveMonitoringSettingsAsync(bool preventDuplicateChanges, int delayMs) =>
+        public Task<bool> SaveMonitoringSettingsAsync(int delayMs) =>
             this.CommitAsync(
                 config =>
                 {
-                    config.PreventDuplicatePowerPlanChanges = preventDuplicateChanges;
                     config.PowerPlanChangeDelayMs = delayMs;
                     return config;
                 },

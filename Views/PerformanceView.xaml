@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              xmlns:converters="clr-namespace:ThreadPilot.Converters"
+             xmlns:helpers="clr-namespace:ThreadPilot.Helpers"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d"
@@ -266,12 +267,12 @@
                                        MinHeight="220"
                                        MaxHeight="380">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="{DynamicResource PerformanceView_Process}" Binding="{Binding ProcessName}" Width="2*" CellStyle="{StaticResource TabStopCellStyle}"/>
-                                    <DataGridTextColumn Header="{DynamicResource PerformanceView_CpuPercent}" Binding="{Binding CpuUsage, Converter={StaticResource CpuUsageDisplayConverter}, ConverterParameter=NoPercent}" Width="90"/>
-                                    <DataGridTextColumn Header="{DynamicResource PerformanceView_Memory}" Binding="{Binding MemoryUsage, Converter={StaticResource BytesToStringConverter}}" Width="110"/>
-                                    <DataGridTextColumn Header="{DynamicResource PerformanceView_Threads}" Binding="{Binding ThreadCount}" Width="80"/>
-                                    <DataGridTextColumn Header="{DynamicResource PerformanceView_Priority}" Binding="{Binding Priority}" Width="110"/>
-                                    <DataGridTextColumn Header="{DynamicResource PerformanceView_Window}" Binding="{Binding WindowTitle}" Width="3*"/>
+                                    <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Process}" Binding="{Binding ProcessName}" Width="2*" CellStyle="{StaticResource TabStopCellStyle}"/>
+                                    <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_CpuPercent}" Binding="{Binding CpuUsage, Converter={StaticResource CpuUsageDisplayConverter}, ConverterParameter=NoPercent}" Width="90"/>
+                                    <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Memory}" Binding="{Binding MemoryUsage, Converter={StaticResource BytesToStringConverter}}" Width="110"/>
+                                    <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Threads}" Binding="{Binding ThreadCount}" Width="80"/>
+                                    <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Priority}" Binding="{helpers:PriorityText Priority}" SortMemberPath="Priority" Width="110"/>
+                                    <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Window}" Binding="{Binding WindowTitle}" Width="3*"/>
                                 </DataGrid.Columns>
                             </DataGrid>
 
@@ -392,10 +393,10 @@
                                                   MaxHeight="280"
                                                   MinHeight="220">
                                             <DataGrid.Columns>
-                                                <DataGridTextColumn Header="{DynamicResource PerformanceView_Time}" Binding="{Binding Timestamp, StringFormat={}{0:HH:mm:ss}}" Width="80"/>
-                                                <DataGridTextColumn Header="{DynamicResource PerformanceView_Category}" Binding="{Binding Category}" Width="110"/>
-                                                <DataGridTextColumn Header="{DynamicResource PerformanceView_Severity}" Binding="{Binding Severity}" Width="90"/>
-                                                <DataGridTextColumn Header="{DynamicResource PerformanceView_Detail}" Binding="{Binding Detail}" Width="*"/>
+                                                <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Time}" Binding="{Binding Timestamp, StringFormat={}{0:HH:mm:ss}}" Width="80"/>
+                                                <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Category}" Binding="{Binding Category}" Width="110"/>
+                                                <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Severity}" Binding="{Binding Severity}" Width="90"/>
+                                                <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Detail}" Binding="{Binding Detail}" Width="*"/>
                                             </DataGrid.Columns>
                                         </DataGrid>
                                     </TabItem>
@@ -410,11 +411,11 @@
                                                   MaxHeight="280"
                                                   MinHeight="220">
                                             <DataGrid.Columns>
-                                                <DataGridTextColumn Header="{DynamicResource PerformanceView_Time}" Binding="{Binding LocalTimestamp, StringFormat={}{0:HH:mm:ss}}" Width="80"/>
-                                                <DataGridTextColumn Header="{DynamicResource PerformanceView_CpuPercent}" Binding="{Binding TotalCpuUsage, StringFormat={}{0:F1}}" Width="70"/>
-                                                <DataGridTextColumn Header="{DynamicResource PerformanceView_MemPercent}" Binding="{Binding MemoryUsagePercentage, StringFormat={}{0:F1}}" Width="70"/>
-                                                <DataGridTextColumn Header="{DynamicResource PerformanceView_Processes}" Binding="{Binding ActiveProcessCount}" Width="90"/>
-                                                <DataGridTextColumn Header="{DynamicResource PerformanceView_MemoryUsed}" Binding="{Binding TotalMemoryUsage, Converter={StaticResource BytesToStringConverter}}" Width="110"/>
+                                                <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Time}" Binding="{Binding LocalTimestamp, StringFormat={}{0:HH:mm:ss}}" Width="80"/>
+                                                <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_CpuPercent}" Binding="{Binding TotalCpuUsage, StringFormat={}{0:F1}}" Width="70"/>
+                                                <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_MemPercent}" Binding="{Binding MemoryUsagePercentage, StringFormat={}{0:F1}}" Width="70"/>
+                                                <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Processes}" Binding="{Binding ActiveProcessCount}" Width="90"/>
+                                                <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_MemoryUsed}" Binding="{Binding TotalMemoryUsage, Converter={StaticResource BytesToStringConverter}}" Width="110"/>
                                             </DataGrid.Columns>
                                         </DataGrid>
                                     </TabItem>

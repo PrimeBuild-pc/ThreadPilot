@@ -21,6 +21,7 @@
   <ItemGroup>
     <Compile Include="..\..\Cli\DashboardState.cs" Link="Cli\DashboardState.cs" />
     <Compile Include="..\..\Cli\ShellLine.cs" Link="Cli\ShellLine.cs" />
+    <Compile Include="..\..\Cli\TableColumns.cs" Link="Cli\TableColumns.cs" />
   </ItemGroup>
 
   <ItemGroup>

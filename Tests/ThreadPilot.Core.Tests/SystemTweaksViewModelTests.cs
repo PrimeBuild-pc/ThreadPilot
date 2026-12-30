@@ -15,6 +15,24 @@ namespace ThreadPilot.Core.Tests
         public void RecordingReflectsPolicyAndExplicitValues(int? policy, int? capture, int? store, int? history, string expected)
             => Assert.Equal(expected, SystemTweaksService.DescribeRecording(policy, capture, store, history));
 
+        [Theory]
+        [InlineData("Disabled", "SystemTweaks_StatusDisabled")]
+        [InlineData("Enabled", "SystemTweaks_StatusEnabled")]
+        [InlineData("Unknown (check Windows Captures)", "SystemTweaks_StatusRecordingUnknown")]
+        [InlineData("Unknown Windows policy", "SystemTweaks_StatusRecordingUnknownPolicy")]
+        public async Task RecordingStatus_IsShownInTheDisplayLanguage(string status, string key)
+        {
+            var harness = new Harness();
+            harness.Localization.Setup(service => service.GetString(key)).Returns("translated");
+            harness.Tweaks.Setup(service => service.GetBackgroundRecordingStatusAsync())
+                .ReturnsAsync(new TweakStatus { IsAvailable = true, StatusText = status });
+            var viewModel = harness.CreateViewModel();
+
+            await viewModel.LoadAsync();
+
+            Assert.Equal("translated", viewModel.TweakItems.Single(item => item.TweakType == SystemTweak.BackgroundRecording).StatusText);
+        }
+
         [Fact]
         public void LocalDiagnosticSnapshotIncludesParking()
             => Assert.Contains("parked logical processors", GameDiagnosticReport.Read());
@@ -327,6 +345,52 @@ namespace ThreadPilot.Core.Tests
             Assert.True(Enum.IsDefined(typeof(Wpf.Ui.Controls.SymbolRegular), "ArrowUndo24"));
         }
 
+        [Fact]
+        public async Task ATweakOnForOnePowerSourceOnly_SaysWhich_AlsoAfterALanguageChange()
+        {
+            var harness = new Harness();
+            harness.Tweaks.Setup(service => service.GetCoreParkingStatusAsync())
+                .ReturnsAsync(new TweakStatus { IsAvailable = true, IsEnabled = false, PowerSources = (true, false) });
+            var viewModel = harness.CreateViewModel();
+            await viewModel.LoadAsync();
+            var card = viewModel.TweakItems.Single(item => item.TweakType == SystemTweak.CoreParking);
+
+            Assert.False(card.IsEnabled);
+            Assert.Equal("Plugged in: Enabled · On battery: Disabled", card.StatusText);
+
+            harness.Localization.Raise(service => service.LanguageChanged += null, harness.Localization.Object, "en-US");
+            Assert.Equal("Plugged in: Enabled · On battery: Disabled", card.StatusText);
+        }
+
+        [Fact]
+        public async Task APowerPlanChange_ReadsAgainOnlyTheTweaksThatLiveInThePlan()
+        {
+            var harness = new Harness();
+            var parkingOff = true;
+            harness.Tweaks.Setup(service => service.GetCoreParkingStatusAsync()).ReturnsAsync(() => new TweakStatus { IsAvailable = true, IsEnabled = parkingOff });
+            var on = new TweakStatus { IsAvailable = true, IsEnabled = true };
+            harness.Tweaks.Setup(service => service.GetCStatesStatusAsync()).ReturnsAsync(on);
+            harness.Tweaks.Setup(service => service.GetUsbSelectiveSuspendStatusAsync()).ReturnsAsync(on);
+            harness.Tweaks.Setup(service => service.GetPrefetchStatusAsync()).ReturnsAsync(on);
+            var plans = new Mock<IPowerPlanService>();
+            var viewModel = harness.CreateViewModel(plans.Object);
+            await viewModel.LoadAsync();
+            var card = viewModel.TweakItems.Single(item => item.TweakType == SystemTweak.CoreParking);
+            Assert.True(card.IsEnabled);
+
+            parkingOff = false;
+            plans.Raise(service => service.PowerPlanChanged += null, plans.Object, new PowerPlanChangedEventArgs(null, null, "test"));
+
+            Assert.False(card.IsEnabled);
+            harness.Tweaks.Verify(service => service.GetCStatesStatusAsync(), Times.Exactly(2));
+            harness.Tweaks.Verify(service => service.GetUsbSelectiveSuspendStatusAsync(), Times.Exactly(2));
+            harness.Tweaks.Verify(service => service.GetPrefetchStatusAsync(), Times.Once);
+
+            viewModel.Dispose();
+            plans.Raise(service => service.PowerPlanChanged += null, plans.Object, new PowerPlanChangedEventArgs(null, null, "test"));
+            harness.Tweaks.Verify(service => service.GetCStatesStatusAsync(), Times.Exactly(2));
+        }
+
         /// <summary>Game Mode off and pointer precision on (both against the suggestion), Prefetch already on.</summary>
         private static Harness SuggestionHarness(out List<string> writes)
         {
@@ -492,14 +556,15 @@ namespace ThreadPilot.Core.Tests
                 }
             }
 
-            public SystemTweaksViewModel CreateViewModel() =>
+            public SystemTweaksViewModel CreateViewModel(IPowerPlanService? plans = null) =>
                 new(
                     this.Tweaks.Object,
                     this.Notifications.Object,
                     this.Localization.Object,
                     NullLogger<SystemTweaksViewModel>.Instance,
                     this.Logging.Object,
-                    this.Audit);
+                    this.Audit,
+                    powerPlanService: plans);
 
             private static TweakStatus CreateEnabledStatus() =>
                 new() { IsEnabled = true, IsAvailable = true };

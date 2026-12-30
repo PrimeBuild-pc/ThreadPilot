@@ -193,7 +193,8 @@ namespace ThreadPilot.Cli
                     var table = new Table().Border(TableBorder.Simple);
                     foreach (var column in columns)
                     {
-                        table.AddColumn(Markup.Escape(column));
+                        var values = data.EnumerateArray().Select(row => row.TryGetProperty(column, out var value) ? Cell(value) : string.Empty);
+                        table.AddColumn(new TableColumn(Markup.Escape(column)) { NoWrap = TableColumns.KeepOnOneLine(column, values) });
                     }
 
                     foreach (var row in data.EnumerateArray())

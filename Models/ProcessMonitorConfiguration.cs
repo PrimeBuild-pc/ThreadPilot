@@ -13,9 +13,6 @@ namespace ThreadPilot.Models
         private string defaultPowerPlanName = string.Empty;
 
         [ObservableProperty]
-        private bool preventDuplicatePowerPlanChanges = true;
-
-        [ObservableProperty]
         private int powerPlanChangeDelayMs = 250;
 
         [ObservableProperty]

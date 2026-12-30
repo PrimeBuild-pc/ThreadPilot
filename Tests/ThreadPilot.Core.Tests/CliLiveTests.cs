@@ -72,7 +72,7 @@ namespace ThreadPilot.Core.Tests
                 }
             });
             dispatcher.Register("x.read", CliAccess.Read, (_, _) => Task.FromResult<object?>("ok"));
-            using var server = new ControlPipeServer(dispatcher, NullLogger<ControlPipeServer>.Instance, pipeName, _ => false);
+            using var server = new ControlPipeServer(dispatcher, NullLogger<ControlPipeServer>.Instance, pipeName, _ => false) { Security = CliControlTests.TestPipeSecurity };
             server.Start();
 
             using (var streaming = await CliPipeClient.ConnectAsync(pipeName, 2000, false, CancellationToken.None))

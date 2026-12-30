@@ -184,13 +184,27 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(["CPU 0", "CPU 1 (L1/PH0)"], viewModel.CoreBits.Select(b => b.Label));
         }
 
-        private static MasksViewModel CreateViewModel(CpuTopologyModel? topology)
+        [Fact]
+        public void LanguageChange_UpdatesTheSelectedCoreCount()
+        {
+            var localization = new Mock<ILocalizationService>();
+            var viewModel = CreateViewModel(topology: null, localization.Object);
+            viewModel.SelectedCoreMask = CoreMask.CreateAllCoresMask(2);
+            viewModel.StatusMessage = "text in the old language";
+
+            localization.Raise(service => service.LanguageChanged += null, localization.Object, "it-IT");
+
+            Assert.Equal("2 of 2 cores selected", viewModel.StatusMessage);
+        }
+
+        private static MasksViewModel CreateViewModel(CpuTopologyModel? topology, ILocalizationService? localization = null)
         {
             var masks = new Mock<ICoreMaskService>();
             masks.Setup(m => m.AvailableMasks).Returns([]);
             var cpu = new Mock<ICpuTopologyService>();
             cpu.Setup(c => c.CurrentTopology).Returns(topology);
-            return new MasksViewModel(masks.Object, cpu.Object, NullLogger<MasksViewModel>.Instance);
+            masks.Setup(m => m.MasksNeedingTopologyReview).Returns([]);
+            return new MasksViewModel(masks.Object, cpu.Object, NullLogger<MasksViewModel>.Instance, localization);
         }
 
         private static XDocument LoadMasksViewXaml()

@@ -239,7 +239,6 @@
 
     <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">Paramètres de surveillance de l'automatisation</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Délai de changement de mode d'alimentation (ms) :</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PreventDuplicates">Empêcher les modifications du plan d'alimentation en double</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">Enregistrer la configuration</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Aucune règle d'automatisation pour l'instant</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Status">Statut :</sys:String>
@@ -603,9 +602,9 @@
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">Empêcher le stationnement des cœurs</sys:String>
-    <sys:String x:Key="SystemTweak_CoreParking_Desc">Maintient tous les processeurs logiques actifs pour le mode d’alimentation actuel lorsque l’ordinateur est branché.</sys:String>
+    <sys:String x:Key="SystemTweak_CoreParking_Desc">Maintient tous les processeurs logiques actifs pour le mode d’alimentation actuel, sur secteur et sur batterie.</sys:String>
     <sys:String x:Key="SystemTweak_CStates_Name">C-States</sys:String>
-    <sys:String x:Key="SystemTweak_CStates_Desc">Contrôle CPU C-States pour la gestion de l'alimentation</sys:String>
+    <sys:String x:Key="SystemTweak_CStates_Desc">Laisse les cœurs inactifs se mettre en veille (C-States), sur secteur et sur batterie. Désactivé, la température et la consommation augmentent et la batterie se vide plus vite.</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Name">Service SysMain</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Desc">Service Windows Superfetch/SysMain pour la gestion de la mémoire</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
@@ -629,7 +628,7 @@
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">Ouvre les paramètres graphiques Windows pour gérer les optimisations Flip Model.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_ToggleDesc">Flip Model pour les jeux DirectX 10 et 11 en mode fenêtré et sans bordure. S’applique aux jeux lancés ensuite.</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">Suspension sélective USB</sys:String>
-    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">Contrôle la suspension sélective USB du mode d'alimentation actif sur secteur.</sys:String>
+    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">Contrôle la suspension sélective USB du mode d'alimentation actif, sur secteur et sur batterie.</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Name">Améliorer la précision du pointeur</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Desc">Contrôle l'accélération de la souris Windows.</sys:String>
     <sys:String x:Key="SystemTweak_AccessibilityShortcuts_Name">Fenêtres des raccourcis d’accessibilité</sys:String>
@@ -721,6 +720,9 @@
     <sys:String x:Key="SystemTweaks_StatusErrorTogglingFormat">Erreur lors du basculement de {0}</sys:String>
     <sys:String x:Key="SystemTweaks_StatusEnabled">Activé</sys:String>
     <sys:String x:Key="SystemTweaks_StatusDisabled">Désactivé</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusPowerSourcesFormat">Sur secteur : {0} · Sur batterie : {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknown">Inconnu (vérifiez Captures de Windows)</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknownPolicy">Stratégie Windows inconnue</sys:String>
     <sys:String x:Key="SystemTweaks_StatusNotAvailable">Non disponible</sys:String>
 
     <!-- SystemTray Context Menu & Status -->

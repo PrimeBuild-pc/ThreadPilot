@@ -107,8 +107,13 @@ namespace ThreadPilot.Core.Tests
         {
             var source = File.ReadAllText(GetRepositoryFilePath("Services", "SystemTweaksService.cs"));
 
-            Assert.Contains("PowerReadACValueIndex", source, StringComparison.Ordinal);
-            Assert.Contains("PowerWriteACValueIndex", source, StringComparison.Ordinal);
+            var native = File.ReadAllText(GetRepositoryFilePath("Services", "WindowsPowerSettings.cs"));
+
+            foreach (var function in new[] { "PowerReadACValueIndex", "PowerReadDCValueIndex", "PowerWriteACValueIndex", "PowerWriteDCValueIndex" })
+            {
+                Assert.Contains(function, native, StringComparison.Ordinal);
+            }
+
             Assert.DoesNotContain("useplatformclock", source, StringComparison.OrdinalIgnoreCase);
             Assert.DoesNotContain("bcdedit", source, StringComparison.OrdinalIgnoreCase);
         }

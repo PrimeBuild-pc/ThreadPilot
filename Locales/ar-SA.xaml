@@ -237,7 +237,6 @@
     
     <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">إعدادات مراقبة الأتمتة</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">تأخير تغيير خطة الطاقة (مللي ثانية):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PreventDuplicates">منع تكرار تغييرات خطة الطاقة</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">حفظ التكوين</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">لا توجد قواعد أتمتة بعد</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Status">الحالة:</sys:String>
@@ -599,9 +598,9 @@
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">منع ركن الأنوية</sys:String>
-    <sys:String x:Key="SystemTweak_CoreParking_Desc">يُبقي جميع المعالجات المنطقية غير مركونة في خطة الطاقة النشطة أثناء التوصيل بالكهرباء.</sys:String>
+    <sys:String x:Key="SystemTweak_CoreParking_Desc">يُبقي جميع المعالجات المنطقية غير مركونة في خطة الطاقة النشطة، أثناء التوصيل بالكهرباء وعلى البطارية.</sys:String>
     <sys:String x:Key="SystemTweak_CStates_Name">C-States</sys:String>
-    <sys:String x:Key="SystemTweak_CStates_Desc">يتحكم في حالات C للمعالج لإدارة الطاقة</sys:String>
+    <sys:String x:Key="SystemTweak_CStates_Desc">يسمح للأنوية الخاملة بالنوم (حالات C)، أثناء التوصيل بالكهرباء وعلى البطارية. إيقافه يرفع الحرارة واستهلاك الطاقة ويستنزف البطارية أسرع.</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Name">خدمة SysMain</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Desc">خدمة Superfetch/SysMain في Windows لإدارة الذاكرة</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
@@ -625,7 +624,7 @@
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">يفتح إعدادات الرسومات في Windows لإدارة تحسينات Flip Model.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_ToggleDesc">Flip Model لألعاب DirectX 10 و11 في وضعي النافذة وبلا حدود. ينطبق على الألعاب التي تُشغَّل بعد ذلك.</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">الإيقاف الانتقائي لـ USB</sys:String>
-    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">يتحكم في الإيقاف الانتقائي لـ USB في خطة الطاقة النشطة أثناء التوصيل بالكهرباء.</sys:String>
+    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">يتحكم في الإيقاف الانتقائي لـ USB في خطة الطاقة النشطة، أثناء التوصيل بالكهرباء وعلى البطارية.</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Name">تحسين دقة المؤشر</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Desc">يتحكم في تسارع الماوس في Windows.</sys:String>
     <sys:String x:Key="SystemTweak_AccessibilityShortcuts_Name">نوافذ اختصارات إمكانية الوصول</sys:String>
@@ -717,6 +716,9 @@
     <sys:String x:Key="SystemTweaks_StatusErrorTogglingFormat">خطأ أثناء تبديل {0}</sys:String>
     <sys:String x:Key="SystemTweaks_StatusEnabled">مفعّل</sys:String>
     <sys:String x:Key="SystemTweaks_StatusDisabled">معطّل</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusPowerSourcesFormat">عند التوصيل بالكهرباء: {0} · على البطارية: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknown">غير معروف (تحقق من «اللقطات» في Windows)</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknownPolicy">نهج Windows غير معروف</sys:String>
     <sys:String x:Key="SystemTweaks_StatusNotAvailable">غير متاح</sys:String>
 
     <!-- SystemTray Context Menu & Status -->

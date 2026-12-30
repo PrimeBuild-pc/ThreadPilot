@@ -28,6 +28,9 @@ namespace ThreadPilot.Services.Cli
         private CancellationTokenSource? stopping;
         private Task? acceptLoop;
 
+        /// <summary>Gets the access list of every pipe instance; tests that run without elevation replace it.</summary>
+        internal Func<PipeSecurity> Security { get; init; } = CreateSecurity;
+
         public bool IsRunning
         {
             get
@@ -101,11 +104,13 @@ namespace ThreadPilot.Services.Cli
 
         public void Dispose() => this.Stop();
 
-        private static PipeSecurity CreateSecurity()
+        internal static PipeSecurity CreateSecurity()
         {
             var security = new PipeSecurity();
-            // ReadWrite includes CreateNewInstance (= FILE_APPEND_DATA, part of the GENERIC_WRITE clients open with), so a program
-            // of the user could add its own server instance; tp refuses any server that is not elevated (CliPipeClient).
+            // ReadWrite lets this user's programs connect, but does not include CreateNewInstance (0x4): one that is not
+            // elevated cannot add its own server instance. The server needs that right for every instance after the first and
+            // has it from the Administrators rule, so it only works elevated, as ThreadPilot always is. A program that takes
+            // the name first is still possible: Start then fails, and tp refuses any server that is not elevated (CliPipeClient).
             security.AddAccessRule(new PipeAccessRule(WindowsIdentity.GetCurrent().User!, PipeAccessRights.ReadWrite, AccessControlType.Allow));
             security.AddAccessRule(new PipeAccessRule(new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null), PipeAccessRights.FullControl, AccessControlType.Allow));
             security.AddAccessRule(new PipeAccessRule(new SecurityIdentifier(WellKnownSidType.NetworkSid, null), PipeAccessRights.FullControl, AccessControlType.Deny));
@@ -122,7 +127,7 @@ namespace ThreadPilot.Services.Cli
                 PipeOptions.Asynchronous | extra,
                 0,
                 0,
-                CreateSecurity());
+                this.Security());
 
         private async Task AcceptLoopAsync(NamedPipeServerStream next, CancellationToken cancellationToken)
         {

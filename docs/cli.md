@@ -51,10 +51,12 @@ A process given by name means every running instance with that name; use a PID f
 ### Common options
 
 - `--json` on any command: machine-readable output. Live views (`top`, `perf live`, `log tail -f`) print one JSON object per line.
-- `--dry-run` on every change: shows what would change (`before`, `after`, `would-change`) and changes nothing.
+- `--dry-run` on every change: shows what would change (`before`, `after`, `would-change`) and changes nothing. A priority or affinity change on a protected process is reported as `failed`, as the real command does.
 - `--yes` on commands that delete or replace data. Without it `tp` asks; when input is redirected it stops with exit code 2.
 
 Changes report one row per setting with a `status` of `applied`, `unchanged`, `would-change` or `failed`.
+
+`powerplan` finds a plan by GUID or by the name `powerplan list` prints. `tweak set core-parking`, `c-states` and `usb-selective-suspend` write the active plan for mains and for battery; when the two values differ, `tweak list` and `tweak get` add for example `on while plugged in, off on battery`.
 
 ## Exit codes
 

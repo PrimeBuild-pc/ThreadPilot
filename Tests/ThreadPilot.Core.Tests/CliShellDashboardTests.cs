@@ -13,6 +13,15 @@ namespace ThreadPilot.Core.Tests
                 .WithRows(Enumerable.Range(1, rows).Select(i => new DashRow(i, $"p{i}", i, i, "Normal", "0-3")).ToList());
 
         [Theory]
+        [InlineData("name", "windowed-optimizations", true)]
+        [InlineData("guid", "381b4222-f694-41f0-9685-ff5bb260df2e", true)]
+        [InlineData("name", "HP Optimized (Modern Standby)", false)] // wraps between words
+        [InlineData("name", "a-name-somebody-typed-that-is-longer-than-forty", false)]
+        [InlineData("error", "C:\\Windows\\System32", false)]
+        public void TableColumns_KeepNamesAndIdsWhole(string column, string value, bool expected) =>
+            Assert.Equal(expected, ThreadPilot.Cli.TableColumns.KeepOnOneLine(column, ["hags", value]));
+
+        [Theory]
         [InlineData("process list", new[] { "process", "list" })]
         [InlineData("  a   b  ", new[] { "a", "b" })]
         [InlineData("rule add --name \"My Game\" x", new[] { "rule", "add", "--name", "My Game", "x" })]

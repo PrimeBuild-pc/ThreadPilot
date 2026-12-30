@@ -4,6 +4,8 @@
 namespace ThreadPilot.Core.Tests
 {
     using System.IO.Pipes;
+    using System.Security.AccessControl;
+    using System.Security.Principal;
     using System.Text;
     using System.Text.Json;
     using System.Text.RegularExpressions;
@@ -216,7 +218,7 @@ namespace ThreadPilot.Core.Tests
             var pipeName = TestPipeName();
             var (dispatcher, _) = CreateDispatcher();
             dispatcher.Register("x.read", CliAccess.Read, (_, _) => Task.FromResult<object?>(1));
-            using var server = new ControlPipeServer(dispatcher, NullLogger<ControlPipeServer>.Instance, pipeName, _ => false);
+            using var server = new ControlPipeServer(dispatcher, NullLogger<ControlPipeServer>.Instance, pipeName, _ => false) { Security = TestPipeSecurity };
             server.Start();
 
             Assert.Equal(CliErrorCodes.InvalidRequest, (await SendRawAsync(pipeName, Encoding.UTF8.GetBytes(payload))).Error!.Code);
@@ -255,6 +257,26 @@ namespace ThreadPilot.Core.Tests
             Assert.Contains("it's 2026-12-11T00:30+01:00", line, StringComparison.Ordinal);
         }
 
+        /// <summary>
+        /// Only an elevated program may add a server instance. That includes the server's own next instance, so tests that
+        /// connect twice use <see cref="TestPipeSecurity"/>: they must also pass in a normal terminal.
+        /// </summary>
+        [Fact]
+        public void PipeSecurity_LetsTheUserConnect_ButOnlyAdministratorsAddAnInstance_AndNoNetwork()
+        {
+            var rules = ControlPipeServer.CreateSecurity().GetAccessRules(true, false, typeof(SecurityIdentifier)).Cast<PipeAccessRule>()
+                .ToDictionary(rule => (SecurityIdentifier)rule.IdentityReference);
+
+            var user = rules[WindowsIdentity.GetCurrent().User!];
+            var administrators = rules[new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null)];
+            var network = rules[new SecurityIdentifier(WellKnownSidType.NetworkSid, null)];
+            Assert.Equal(3, rules.Count);
+            Assert.Equal((AccessControlType.Allow, PipeAccessRights.ReadWrite | PipeAccessRights.Synchronize), (user.AccessControlType, user.PipeAccessRights));
+            Assert.False(user.PipeAccessRights.HasFlag(PipeAccessRights.CreateNewInstance));
+            Assert.Equal((AccessControlType.Allow, PipeAccessRights.FullControl), (administrators.AccessControlType, administrators.PipeAccessRights));
+            Assert.Equal((AccessControlType.Deny, PipeAccessRights.FullControl), (network.AccessControlType, network.PipeAccessRights));
+        }
+
         [Fact]
         public void PipeServer_RefusesToStartWhenAnotherProcessAlreadyOwnsTheName()
         {
@@ -280,6 +302,14 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(
                 Version(Path.Combine(root!.FullName, "ThreadPilot.csproj")),
                 Version(Path.Combine(root.FullName, "Cli", "ThreadPilot.Cli.csproj")));
+        }
+
+        /// <summary>The access list of the app, plus the right to add an instance that the app has from being elevated.</summary>
+        internal static PipeSecurity TestPipeSecurity()
+        {
+            var security = ControlPipeServer.CreateSecurity();
+            security.AddAccessRule(new PipeAccessRule(WindowsIdentity.GetCurrent().User!, PipeAccessRights.CreateNewInstance, AccessControlType.Allow));
+            return security;
         }
 
         private static CliRequest Request(string command) => new(CliProtocol.Version, 1, command);

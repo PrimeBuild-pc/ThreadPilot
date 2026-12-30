@@ -239,7 +239,6 @@
 
     <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">Настройки мониторинга автоматизации</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Задержка изменения плана электропитания (мс):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PreventDuplicates">Предотвращение дублирования изменений плана электропитания</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">Сохранить конфигурацию</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Правил автоматизации пока нет</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Status">Статус:</sys:String>
@@ -603,9 +602,9 @@
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">Отключить парковку ядер</sys:String>
-    <sys:String x:Key="SystemTweak_CoreParking_Desc">Не позволяет парковать логические процессоры в активной схеме электропитания при работе от сети.</sys:String>
+    <sys:String x:Key="SystemTweak_CoreParking_Desc">Не позволяет парковать логические процессоры в активной схеме электропитания при работе от сети и от батареи.</sys:String>
     <sys:String x:Key="SystemTweak_CStates_Name">C-States</sys:String>
-    <sys:String x:Key="SystemTweak_CStates_Desc">Элементы управления CPU C-States для управления питанием</sys:String>
+    <sys:String x:Key="SystemTweak_CStates_Desc">Разрешает простаивающим ядрам процессора засыпать (C-States) при работе от сети и от батареи. Отключение повышает температуру и энергопотребление и быстрее разряжает батарею.</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Name">SysMain Сервис</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Desc">Windows Superfetch/SysMain сервис управления памятью</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
@@ -629,7 +628,7 @@
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">Открывает параметры графики Windows для управления Flip Model.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_ToggleDesc">Flip Model для игр DirectX 10 и 11 в оконном и безрамочном режиме. Действует для игр, запущенных после изменения.</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">Выборочная приостановка USB</sys:String>
-    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">Управляет приостановкой USB в активном плане при питании от сети.</sys:String>
+    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">Управляет выборочной приостановкой USB в активной схеме электропитания при работе от сети и от батареи.</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Name">Повышенная точность указателя</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Desc">Управляет ускорением мыши Windows.</sys:String>
     <sys:String x:Key="SystemTweak_AccessibilityShortcuts_Name">Всплывающие окна специальных возможностей</sys:String>
@@ -721,6 +720,9 @@
     <sys:String x:Key="SystemTweaks_StatusErrorTogglingFormat">Ошибка переключения {0}</sys:String>
     <sys:String x:Key="SystemTweaks_StatusEnabled">Включено</sys:String>
     <sys:String x:Key="SystemTweaks_StatusDisabled">Отключено</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusPowerSourcesFormat">От сети: {0} · От батареи: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknown">Неизвестно (проверьте раздел «Клипы» Windows)</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknownPolicy">Неизвестная политика Windows</sys:String>
     <sys:String x:Key="SystemTweaks_StatusNotAvailable">Недоступно</sys:String>
 
     <!-- SystemTray Context Menu & Status -->

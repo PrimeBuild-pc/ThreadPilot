@@ -239,7 +239,6 @@
 
     <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">Einstellungen für die Automatisierungsüberwachung</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Verzögerung der Energieplanänderung (ms):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PreventDuplicates">Verhindern Sie doppelte Energieplanänderungen</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">Konfiguration speichern</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Noch keine Automatisierungsregeln</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Status">Status:</sys:String>
@@ -603,9 +602,9 @@
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">Core-Parking verhindern</sys:String>
-    <sys:String x:Key="SystemTweak_CoreParking_Desc">Hält alle logischen Prozessoren im aktiven Energiesparplan im Netzbetrieb aktiv.</sys:String>
+    <sys:String x:Key="SystemTweak_CoreParking_Desc">Hält alle logischen Prozessoren im aktiven Energiesparplan aktiv, im Netz- und im Akkubetrieb.</sys:String>
     <sys:String x:Key="SystemTweak_CStates_Name">C-States</sys:String>
-    <sys:String x:Key="SystemTweak_CStates_Desc">Steuert CPU C-States für die Energieverwaltung</sys:String>
+    <sys:String x:Key="SystemTweak_CStates_Desc">Lässt untätige CPU-Kerne schlafen (C-States), im Netz- und im Akkubetrieb. Ausgeschaltet steigen Temperatur und Stromverbrauch, und der Akku leert sich schneller.</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Name">SysMain-Dienst</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Desc">Windows Superfetch/SysMain Dienst für die Speicherverwaltung</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
@@ -629,7 +628,7 @@
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">Öffnet die Windows-Grafikeinstellungen für Flip-Model-Optimierungen.</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_ToggleDesc">Flip Model für DirectX-10- und -11-Spiele im Fenster- und randlosen Modus. Gilt für danach gestartete Spiele.</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">Selektives USB-Energiesparen</sys:String>
-    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">Steuert selektives USB-Energiesparen im aktiven Netzstromplan.</sys:String>
+    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">Steuert selektives USB-Energiesparen im aktiven Energiesparplan, im Netz- und im Akkubetrieb.</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Name">Zeigerbeschleunigung</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Desc">Steuert die Windows-Mausbeschleunigung.</sys:String>
     <sys:String x:Key="SystemTweak_AccessibilityShortcuts_Name">Popups der Eingabehilfe-Tastenkürzel</sys:String>
@@ -721,6 +720,9 @@
     <sys:String x:Key="SystemTweaks_StatusErrorTogglingFormat">Fehler beim Umschalten von {0}</sys:String>
     <sys:String x:Key="SystemTweaks_StatusEnabled">Aktiviert</sys:String>
     <sys:String x:Key="SystemTweaks_StatusDisabled">Deaktiviert</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusPowerSourcesFormat">Netzbetrieb: {0} · Akkubetrieb: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknown">Unbekannt (Windows-Aufnahmeeinstellungen prüfen)</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknownPolicy">Unbekannte Windows-Richtlinie</sys:String>
     <sys:String x:Key="SystemTweaks_StatusNotAvailable">Nicht verfügbar</sys:String>
 
     <!-- SystemTray Context Menu & Status -->

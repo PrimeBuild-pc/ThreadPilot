@@ -31,6 +31,23 @@ namespace ThreadPilot.Core.Tests
             fx.Priorities.Verify(p => p.SetMemoryPriorityAsync(It.IsAny<ProcessModel>(), It.IsAny<ProcessMemoryPriority>()), Times.Never);
         }
 
+        // The dry run promised a change that the command then refused, from a priority "0" that does not exist.
+        [Fact]
+        public async Task ProcessSet_DryRun_OnAProtectedProcess_SaysItIsRefused()
+        {
+            var fx = new ProcessFixture();
+            fx.Process.Priority = default;
+            fx.Security.Setup(s => s.ValidateProcessOperation("testhost", It.IsAny<string>())).Returns(false);
+
+            var data = await OkAsync(fx.Dispatcher, "process.set", $$"""{"target":"{{Pid}}","priority":"high","affinity":"0-1","memory":"low","dryRun":true}""");
+
+            Assert.Equal(
+                new[] { ("priority", CliChange.Failed), ("memory", CliChange.WouldChange), ("affinity", CliChange.Failed) },
+                data.EnumerateArray().Select(c => (Str(c, "setting"), Str(c, "status"))));
+            Assert.Equal(System.Text.Json.JsonValueKind.Null, data[0].GetProperty("before").ValueKind);
+            Assert.Contains("testhost is protected", Str(data[0], "message"), StringComparison.Ordinal);
+        }
+
         [Fact]
         public async Task ProcessSet_AppliesEachSetting_ReportsFailuresPerSetting_AndUndoRestores()
         {
@@ -135,6 +152,11 @@ namespace ThreadPilot.Core.Tests
 
             Assert.Equal(CliChange.Applied, Str((await OkAsync(dispatcher, "powerplan.default", """{"plan":"Balanced"}"""))[0], "status"));
             Assert.Equal(CliErrorCodes.NotFound, (await DispatchAsync(dispatcher, "powerplan.set", """{"plan":"Turbo"}""")).Error!.Code);
+
+            // Copied from Windows, or read by an older version: an invisible mark on either side does not matter.
+            Assert.Equal(CliChange.WouldChange, Str((await OkAsync(dispatcher, "powerplan.set", """{"plan":"Ultimate Performance\u200E","dryRun":true}"""))[0], "status"));
+            ultimate.Name = "Ultimate Performance\u200E";
+            Assert.Equal(CliChange.WouldChange, Str((await OkAsync(dispatcher, "powerplan.set", """{"plan":"Ultimate Performance","dryRun":true}"""))[0], "status"));
 
             await OkAsync(dispatcher, "monitor.stop", "{}");
             monitor.Verify(m => m.SetAutomationMonitoringEnabledAsync(false), Times.Once);
@@ -318,6 +340,24 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(8, CliExitCodes.FromErrorCode(CliErrorCodes.UpdatesManagedByStore));
             Assert.Equal(CliExitCodes.UpdatesManagedByStore, CliExitCodes.FromErrorCode("UpdatesManagedByStore"));
             Assert.Equal(CliExitCodes.Error, CliExitCodes.FromErrorCode(CliErrorCodes.Internal));
+        }
+
+        [Fact]
+        public async Task Tweak_OnForOnePowerSourceOnly_SaysWhich_AndADryRunStillPlansTheOther()
+        {
+            var tweaks = new Mock<ISystemTweaksService>();
+            tweaks.Setup(t => t.GetCoreParkingStatusAsync()).ReturnsAsync(new TweakStatus { IsAvailable = true, IsEnabled = false, PowerSources = (true, false) });
+            var dispatcher = NewDispatcher();
+            TweakCliCommands.Register(dispatcher, tweaks.Object, new Mock<IGameSessionService>().Object, new Mock<IApplicationSettingsService>().Object, new Mock<IPowerPlanService>().Object);
+
+            var status = await OkAsync(dispatcher, "tweak.get", """{"name":"core-parking"}""");
+            Assert.Equal((false, "on while plugged in, off on battery"), (status.GetProperty("enabled").GetBoolean(), Str(status, "status")));
+
+            foreach (var state in new[] { "on", "off" })
+            {
+                var planned = (await OkAsync(dispatcher, "tweak.set", $$"""{"name":"core-parking","state":"{{state}}","dryRun":true}"""))[0];
+                Assert.Equal((CliChange.WouldChange, state), (Str(planned, "status"), Str(planned, "after")));
+            }
         }
 
         [Fact]
@@ -643,8 +683,8 @@ namespace ThreadPilot.Core.Tests
         {
             public ProcessFixture()
             {
-                var process = new ProcessModel { ProcessId = Pid, Name = "testhost", Priority = ProcessPriorityClass.Normal, ProcessorAffinity = 0xF };
-                this.Processes.Setup(p => p.GetProcessByIdAsync(Pid)).ReturnsAsync(process);
+                this.Processes.Setup(p => p.GetProcessByIdAsync(Pid)).ReturnsAsync(this.Process);
+                this.Security.Setup(s => s.ValidateProcessOperation(It.IsAny<string>(), It.IsAny<string>())).Returns(true);
                 this.Processes.Setup(p => p.RefreshProcessInfo(It.IsAny<ProcessModel>())).Returns(Task.CompletedTask);
                 this.Processes.Setup(p => p.SetProcessPriority(It.IsAny<ProcessModel>(), It.IsAny<ProcessPriorityClass>(), It.IsAny<ProcessPriorityWriteSource>()))
                     .Callback<ProcessModel, ProcessPriorityClass, ProcessPriorityWriteSource>((m, p, _) => m.Priority = p)
@@ -664,8 +704,13 @@ namespace ThreadPilot.Core.Tests
                     this.Rules.Object,
                     this.Masks.Object,
                     this.Topology.Object,
-                    this.SettingsService.Object);
+                    this.SettingsService.Object,
+                    this.Security.Object);
             }
+
+            public ProcessModel Process { get; } = new() { ProcessId = Pid, Name = "testhost", Priority = ProcessPriorityClass.Normal, ProcessorAffinity = 0xF };
+
+            public Mock<ISecurityService> Security { get; } = new();
 
             public Mock<IProcessService> Processes { get; } = new();
 

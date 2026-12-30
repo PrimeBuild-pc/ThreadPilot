@@ -98,9 +98,6 @@ namespace ThreadPilot.ViewModels
         private PowerPlanModel? defaultPowerPlan;
 
         [ObservableProperty]
-        private bool preventDuplicatePowerPlanChanges = true;
-
-        [ObservableProperty]
         private int powerPlanChangeDelayMs = 250;
 
         [ObservableProperty]
@@ -819,7 +816,6 @@ namespace ThreadPilot.ViewModels
 
                 // Load configuration settings
                 var config = this.associationService.Configuration;
-                this.PreventDuplicatePowerPlanChanges = config.PreventDuplicatePowerPlanChanges;
                 this.PowerPlanChangeDelayMs = config.PowerPlanChangeDelayMs;
 
                 // Load default power plan
@@ -1067,8 +1063,7 @@ namespace ThreadPilot.ViewModels
             {
                 this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_SavingConfiguration", "Saving configuration..."));
 
-                var success = await this.associationService.SaveMonitoringSettingsAsync(
-                    this.PreventDuplicatePowerPlanChanges, this.PowerPlanChangeDelayMs);
+                var success = await this.associationService.SaveMonitoringSettingsAsync(this.PowerPlanChangeDelayMs);
                 if (success)
                 {
                     this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_ConfigurationSavedAndActive", "Configuration saved and active."), false);

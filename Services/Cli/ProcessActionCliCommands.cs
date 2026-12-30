@@ -8,6 +8,7 @@ namespace ThreadPilot.Services.Cli
     using System.Linq;
     using System.Threading.Tasks;
     using ThreadPilot.Cli.Protocol;
+    using ThreadPilot.Helpers;
     using ThreadPilot.Models;
 
     /// <summary>
@@ -24,7 +25,8 @@ namespace ThreadPilot.Services.Cli
             IProcessRuleCreationService rules,
             ICoreMaskService masks,
             ICpuTopologyService topology,
-            IApplicationSettingsService settings)
+            IApplicationSettingsService settings,
+            ISecurityService security)
         {
             // What tp changed on each process since the app started; "process undo" puts it back.
             var undo = new ConcurrentDictionary<int, ProcessUndoSnapshot>();
@@ -63,13 +65,23 @@ namespace ThreadPilot.Services.Cli
 
                     if (dryRun)
                     {
-                        Add(changes, label, "priority", process.Priority.ToString(), priority);
+                        if (priority.HasValue && ForegroundMaskShortcutService.IsBlocked(security, process, "SetProcessPriority"))
+                        {
+                            changes.Add(Refused(process, label, "priority", ProcessCliCommands.PriorityText(process.Priority)));
+                        }
+                        else
+                        {
+                            Add(changes, label, "priority", ProcessCliCommands.PriorityText(process.Priority), priority);
+                        }
+
                         Add(changes, label, "memory", memoryBefore?.ToString(), memory);
                         Add(changes, label, "io", ioBefore?.ToString(), io);
                         Add(changes, label, "efficiency", efficiencyBefore?.ToString(), efficiency);
                         if (cpus != null)
                         {
-                            changes.Add(CliChange.Planned(label, "affinity", affinityBefore, cpus.Label));
+                            changes.Add(ForegroundMaskShortcutService.IsBlocked(security, process, "SetProcessAffinity")
+                                ? Refused(process, label, "affinity", affinityBefore)
+                                : CliChange.Planned(label, "affinity", affinityBefore, cpus.Label));
                         }
 
                         continue;
@@ -86,7 +98,7 @@ namespace ThreadPilot.Services.Cli
 
                     if (priority is { } p)
                     {
-                        changes.Add(await RunAsync(label, "priority", process.Priority.ToString(), async () =>
+                        changes.Add(await RunAsync(label, "priority", ProcessCliCommands.PriorityText(process.Priority), async () =>
                         {
                             await processes.SetProcessPriority(process, p, ProcessPriorityWriteSource.ManualUiAction).ConfigureAwait(false);
                             await processes.RefreshProcessInfo(process).ConfigureAwait(false);
@@ -335,6 +347,10 @@ namespace ThreadPilot.Services.Cli
         }
 
         /// <summary>One setting on one process: a failure is reported in the change, so the other settings still run.</summary>
+        // A dry run gives the answer the real change would get.
+        private static CliChange Refused(ProcessModel process, string label, string setting, string? before) =>
+            new(label, setting, before, null, CliChange.Failed, UiText.Text("Msg_MaskShortcut_Protected", "{0} is protected: ThreadPilot does not change it.", process.Name));
+
         private static async Task<CliChange> RunAsync(string label, string setting, string? before, Func<Task<(string After, string? Message)>> apply)
         {
             try

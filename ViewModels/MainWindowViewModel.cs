@@ -93,7 +93,11 @@ namespace ThreadPilot
 
             if (localizationService != null)
             {
-                localizationService.LanguageChanged += (_, _) => this.ShowCpu();
+                localizationService.LanguageChanged += (_, _) =>
+                {
+                    this.ShowCpu();
+                    this.UpdateElevationStatus();
+                };
             }
         }
 

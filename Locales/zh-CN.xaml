@@ -239,7 +239,6 @@
     
     <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">自动化监控设置</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">电源计划切换延迟 (毫秒):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PreventDuplicates">防止重复更改电源计划</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">保存配置</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">尚无自动化规则</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Status">状态:</sys:String>
@@ -603,9 +602,9 @@
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">禁止核心停驻</sys:String>
-    <sys:String x:Key="SystemTweak_CoreParking_Desc">接通电源时，使当前电源计划中的所有逻辑处理器保持活动状态。</sys:String>
+    <sys:String x:Key="SystemTweak_CoreParking_Desc">无论接通电源还是使用电池，都使当前电源计划中的所有逻辑处理器保持活动状态。</sys:String>
     <sys:String x:Key="SystemTweak_CStates_Name">C-States 状态</sys:String>
-    <sys:String x:Key="SystemTweak_CStates_Desc">控制 CPU C-States 以进行节能电源管理</sys:String>
+    <sys:String x:Key="SystemTweak_CStates_Desc">无论接通电源还是使用电池，都允许空闲的 CPU 核心休眠 (C-States)。关闭后温度和功耗会升高，电池消耗更快。</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Name">SysMain 服务</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Desc">Windows Superfetch/SysMain 服务，用于内存管理</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Name">预取 (Prefetch)</sys:String>
@@ -629,7 +628,7 @@
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">打开 Windows 图形设置以管理 Flip Model 优化。</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_ToggleDesc">为窗口和无边框模式下的 DirectX 10 和 11 游戏启用 Flip Model。对之后启动的游戏生效。</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">USB 选择性暂停</sys:String>
-    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">控制接通电源时当前电源计划的 USB 选择性暂停。</sys:String>
+    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">控制当前电源计划在接通电源和使用电池时的 USB 选择性暂停。</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Name">提高指针精确度</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Desc">控制 Windows 鼠标加速。</sys:String>
     <sys:String x:Key="SystemTweak_AccessibilityShortcuts_Name">辅助功能快捷键弹窗</sys:String>
@@ -721,6 +720,9 @@
     <sys:String x:Key="SystemTweaks_StatusErrorTogglingFormat">切换 {0} 出错</sys:String>
     <sys:String x:Key="SystemTweaks_StatusEnabled">已启用</sys:String>
     <sys:String x:Key="SystemTweaks_StatusDisabled">已禁用</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusPowerSourcesFormat">接通电源：{0} · 使用电池：{1}</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknown">未知（请检查 Windows 捕获设置）</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknownPolicy">未知的 Windows 策略</sys:String>
     <sys:String x:Key="SystemTweaks_StatusNotAvailable">不可用</sys:String>
 
     <!-- SystemTray Context Menu & Status -->

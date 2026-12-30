@@ -5,7 +5,19 @@ All notable changes to this project are documented in this file.
 ## Unreleased
 
 - A power plan bound to a program is applied again when something else changed the plan in the meantime.
+- Prevent Core Parking, C-States and USB Selective Suspend now also change the battery value on a PC with a battery. Before, they wrote only the plugged-in value, and both the page and `tp` showed the switch as applied on battery too. When the two values differ, the card and `tp tweak` say which one is on. C-States off on battery raises heat and drains it faster: the card says so.
+- Turning Prevent Core Parking off no longer lowers a value that already lets Windows park cores and that ThreadPilot did not change.
+- The power plan switches on the Tweaks page are read again when the power plan changes and each time the page is opened.
+- Power plan names are read from Windows instead of the `powercfg` text: names with characters outside the console code page are no longer garbled, and `tp powerplan set` finds a manufacturer plan whose name ends with an invisible character.
+- `tp process set --dry-run` says when a process is protected and the change would be refused, and a priority Windows does not let ThreadPilot read is left empty instead of shown as `0`.
+- Changing the language also updates the texts that stayed in the old one until a restart: table headers, the administrator status, the count of selected cores, the reserved CPU Sets and update lines. CPU priorities in the tables and the background recording status are now translated.
+- `tp` tables no longer cut names and IDs in the middle in an 80-column window.
+- Deleting a power plan in ThreadPilot also removes what was recorded about it for uninstall.
+- Uninstall also removes an Anti-stutter plan that was used on a laptop whose platform driver changes processor settings of the plan in use. Before, those changes looked like yours and the plan stayed. A plan you changed is still kept. Create the plan again once to update its record.
+- Creating an Anti-stutter plan again while it is the active plan now applies the new values at once.
+- Removed the **Prevent Duplicate Power Plan Changes** option: a plan that is already active was skipped with either setting, so it changed nothing. Existing configuration files keep working.
 - Anti-stutter plans now also hold the P-cores of Intel CPUs with two core types at 100 %: create the plan again to update it (#217).
+- On Intel CPUs with three core types (P, E and LP E-cores) the Anti-stutter plans also write the P-core settings of Windows (efficiency class 2). Not tried on such a CPU yet: please report (#217).
 - Anti-stutter plans are now complete: they also turn off the plan's power saving (USB, PCI Express, disks, wireless, screen, sleep and hibernate), set the energy performance preference to performance and the cooling policy to active on every CPU. Settings a PC does not have are skipped. Create the plan again to update it ([details](anti-stutter.md)).
 - Power plans page: **Turn off device power saving** stops Windows from switching off USB, network and other devices, and **Restore device power saving** puts back exactly what was changed. It is separate from the plans and applies until restored.
 - Power plans page: an info button explains what the Anti-stutter plan does, what not to expect and when to try it.

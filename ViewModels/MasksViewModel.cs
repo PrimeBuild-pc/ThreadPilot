@@ -72,11 +72,21 @@ namespace ThreadPilot.ViewModels
         public MasksViewModel(
             ICoreMaskService coreMaskService,
             ICpuTopologyService cpuTopologyService,
-            ILogger<MasksViewModel> logger)
+            ILogger<MasksViewModel> logger,
+            ILocalizationService? localizationService = null)
         {
             this.coreMaskService = coreMaskService ?? throw new ArgumentNullException(nameof(coreMaskService));
             this.cpuTopologyService = cpuTopologyService ?? throw new ArgumentNullException(nameof(cpuTopologyService));
             this.logger = logger ?? throw new ArgumentNullException(nameof(logger));
+
+            if (localizationService != null)
+            {
+                localizationService.LanguageChanged += (_, _) =>
+                {
+                    this.UpdateSelectionStatus();
+                    this.UpdateTopologyReviewMessage();
+                };
+            }
 
             // Initialize
             _ = this.InitializeAsync();
@@ -100,14 +110,7 @@ namespace ThreadPilot.ViewModels
                 // Select the default mask
                 this.SelectedCoreMask = this.coreMaskService.DefaultMask;
 
-                // Custom masks built for a different CPU are resized automatically where that is
-                // unambiguous. What lands here is what ThreadPilot refused to decide: a mask that
-                // would be left selecting nothing, or one an automation rule is using, where a
-                // silent resize would quietly change what that rule does.
-                var needingReview = this.coreMaskService.MasksNeedingTopologyReview;
-                this.TopologyReviewMessage = needingReview.Count == 0
-                    ? string.Empty
-                    : UiText.Text("Msg_Masks_ThisCpuHasADifferent", "This CPU has a different number of logical processors than when these custom masks were made, and ThreadPilot did not change them on its own - either an automation rule is using them, or they would be left selecting no CPU that still exists: {0}. Open each one, check the cores, and save it again.", string.Join(", ", needingReview));
+                this.UpdateTopologyReviewMessage();
 
                 this.logger.LogInformation("MasksViewModel initialized with {Count} masks", this.CoreMasks.Count);
             }
@@ -339,6 +342,18 @@ namespace ThreadPilot.ViewModels
                 var label = cores?.FirstOrDefault(c => c.LogicalCoreId == i)?.Label;
                 this.CoreBits.Add(new CoreBitViewModel(this.SelectedCoreMask.BoolMask, i, label));
             }
+        }
+
+        private void UpdateTopologyReviewMessage()
+        {
+            // Custom masks built for a different CPU are resized automatically where that is
+            // unambiguous. What lands here is what ThreadPilot refused to decide: a mask that
+            // would be left selecting nothing, or one an automation rule is using, where a
+            // silent resize would quietly change what that rule does.
+            var needingReview = this.coreMaskService.MasksNeedingTopologyReview;
+            this.TopologyReviewMessage = needingReview.Count == 0
+                ? string.Empty
+                : UiText.Text("Msg_Masks_ThisCpuHasADifferent", "This CPU has a different number of logical processors than when these custom masks were made, and ThreadPilot did not change them on its own - either an automation rule is using them, or they would be left selecting no CPU that still exists: {0}. Open each one, check the cores, and save it again.", string.Join(", ", needingReview));
         }
 
         private void UpdateSelectionStatus()

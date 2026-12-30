@@ -237,7 +237,6 @@
     
     <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">自動化の監視設定</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">プラン切り替えの遅延 (ms):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PreventDuplicates">重複するプラン切り替えを防ぐ</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">構成を保存</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">自動化ルールはまだありません</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Status">状態:</sys:String>
@@ -599,9 +598,9 @@
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">コア パーキング</sys:String>
-    <sys:String x:Key="SystemTweak_CoreParking_Desc">電源接続時、使用中の電源プランですべての論理プロセッサをパーク解除のまま維持します。</sys:String>
+    <sys:String x:Key="SystemTweak_CoreParking_Desc">使用中の電源プランで、電源接続時もバッテリー駆動時もすべての論理プロセッサをパーク解除のまま維持します。</sys:String>
     <sys:String x:Key="SystemTweak_CStates_Name">C-States</sys:String>
-    <sys:String x:Key="SystemTweak_CStates_Desc">電源管理用の CPU C-States を制御</sys:String>
+    <sys:String x:Key="SystemTweak_CStates_Desc">電源接続時もバッテリー駆動時も、アイドル状態の CPU コアをスリープさせます (C-States)。無効にすると温度と消費電力が上がり、バッテリーの減りが早くなります。</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Name">SysMain サービス</sys:String>
     <sys:String x:Key="SystemTweak_SysMain_Desc">メモリ管理を行う Windows の Superfetch/SysMain サービス</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
@@ -625,7 +624,7 @@
     <sys:String x:Key="SystemTweak_WindowedOptimizations_Desc">Flip Model の最適化を管理する Windows のグラフィック設定を開きます。</sys:String>
     <sys:String x:Key="SystemTweak_WindowedOptimizations_ToggleDesc">ウィンドウ表示やボーダーレスの DirectX 10/11 ゲーム向けの Flip Model です。以降に起動するゲームに適用されます。</sys:String>
     <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Name">USB のセレクティブ サスペンド</sys:String>
-    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">電源接続時の使用中の電源プランで、USB のセレクティブ サスペンドを制御します。</sys:String>
+    <sys:String x:Key="SystemTweak_UsbSelectiveSuspend_Desc">使用中の電源プランで、電源接続時とバッテリー駆動時の USB のセレクティブ サスペンドを制御します。</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Name">ポインターの精度を高める</sys:String>
     <sys:String x:Key="SystemTweak_PointerPrecision_Desc">Windows のマウス加速を制御します。</sys:String>
     <sys:String x:Key="SystemTweak_AccessibilityShortcuts_Name">アクセシビリティのショートカット画面</sys:String>
@@ -717,6 +716,9 @@
     <sys:String x:Key="SystemTweaks_StatusErrorTogglingFormat">{0} の切り替えエラー</sys:String>
     <sys:String x:Key="SystemTweaks_StatusEnabled">有効</sys:String>
     <sys:String x:Key="SystemTweaks_StatusDisabled">無効</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusPowerSourcesFormat">電源接続時: {0} · バッテリー駆動時: {1}</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknown">不明（Windows の「キャプチャ」を確認してください）</sys:String>
+    <sys:String x:Key="SystemTweaks_StatusRecordingUnknownPolicy">不明な Windows ポリシー</sys:String>
     <sys:String x:Key="SystemTweaks_StatusNotAvailable">使用不可</sys:String>
 
     <!-- SystemTray Context Menu & Status -->

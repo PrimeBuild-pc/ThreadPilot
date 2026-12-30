@@ -94,6 +94,10 @@ namespace ThreadPilot.ViewModels
 
         public bool CanDownloadAndInstallUpdate => this.IsUpdateAvailable && !this.IsLoading;
 
+        // Kept apart from the text shown, which follows the language.
+        private string? latestUpdateVersionNumber;
+        private bool latestUpdateVersionChecked;
+
         public SettingsViewModel(
             ILogger<SettingsViewModel> logger,
             IApplicationSettingsService settingsService,
@@ -141,7 +145,7 @@ namespace ThreadPilot.ViewModels
             this.settings = this.settingsService.Settings.Clone();
             this.savedSettingsSnapshot = this.settings.Clone();
             this.appliedThemePreference = this.settings.UseDarkTheme;
-            this.LatestUpdateVersion = this.GetLocalizedString("Settings_UpdateNotChecked", "Not checked");
+            this.ShowLatestUpdateVersion(null, isChecked: false);
             this.ReservedCpuSetsStatus = this.GetLocalizedString("SettingsView_ReservedCpuSetsUnknown", "Reserved CPU Sets: status unavailable.");
             this.UpdateLastCheckedText();
 
@@ -161,6 +165,8 @@ namespace ThreadPilot.ViewModels
             // Subscribe to property changes to track unsaved changes
             this.Settings.PropertyChanged += this.OnSettingsPropertyChanged;
             this.RefreshShortcutRows();
+
+            this.localizationService.LanguageChanged += this.OnLanguageChanged;
 
             // Keep viewmodel in sync with persisted settings
             this.settingsService.SettingsChanged += this.OnSettingsServiceSettingsChanged;
@@ -785,7 +791,15 @@ namespace ThreadPilot.ViewModels
         {
             this.Settings.PropertyChanged -= this.OnSettingsPropertyChanged;
             this.settingsService.SettingsChanged -= this.OnSettingsServiceSettingsChanged;
+            this.localizationService.LanguageChanged -= this.OnLanguageChanged;
             base.OnDispose();
+        }
+
+        private void OnLanguageChanged(object? sender, string language)
+        {
+            this.UpdateLastCheckedText();
+            this.ShowLatestUpdateVersion(this.latestUpdateVersionNumber, this.latestUpdateVersionChecked);
+            TaskSafety.FireAndForget(this.RefreshReservedCpuSetsStatusAsync(), ex => this.Logger.LogDebug(ex, "Could not translate the reserved CPU Set state"));
         }
 
         private async Task RefreshPowerPlansAsync()
@@ -853,7 +867,7 @@ namespace ThreadPilot.ViewModels
             this.IsUpdateAvailable = release != null;
             if (release != null)
             {
-                this.LatestUpdateVersion = $"v{release.Version}";
+                this.ShowLatestUpdateVersion($"v{release.Version}", isChecked: true);
             }
 
             this.UpdateLastCheckedText();
@@ -890,7 +904,7 @@ namespace ThreadPilot.ViewModels
                 else
                 {
                     this.availableUpdate = null;
-                    this.LatestUpdateVersion = result.Release != null ? $"v{result.Release.Version}" : this.GetLocalizedString("Settings_UpdateLatestUnknown", "Unknown");
+                    this.ShowLatestUpdateVersion(result.Release != null ? $"v{result.Release.Version}" : null, isChecked: true);
                     this.IsUpdateAvailable = false;
                     this.StatusMessage = this.GetLocalizedString("Settings_StatusUpToDateFormat", "Application is up to date. Installed version: {0}", this.ApplicationVersion);
                     await this.notificationService.ShowSuccessNotificationAsync(
@@ -973,6 +987,15 @@ namespace ThreadPilot.ViewModels
             {
                 this.IsLoading = false;
             }
+        }
+
+        private void ShowLatestUpdateVersion(string? version, bool isChecked)
+        {
+            this.latestUpdateVersionNumber = version;
+            this.latestUpdateVersionChecked = isChecked;
+            this.LatestUpdateVersion = version ?? (isChecked
+                ? this.GetLocalizedString("Settings_UpdateLatestUnknown", "Unknown")
+                : this.GetLocalizedString("Settings_UpdateNotChecked", "Not checked"));
         }
 
         private void UpdateLastCheckedText()

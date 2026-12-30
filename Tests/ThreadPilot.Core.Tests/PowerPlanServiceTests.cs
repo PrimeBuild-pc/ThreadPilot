@@ -291,16 +291,85 @@ namespace ThreadPilot.Core.Tests
             }
         }
 
+        // powercfg writes in the console code page (850 here), where the mark HP ends its plan name with becomes "?".
+        [Fact]
+        public async Task PlanNames_ComeFromWindows_WithoutTheInvisibleMarksPowerCfgTurnsIntoQuestionMarks()
+        {
+            const string hp = "fb5220ff-7e1a-47aa-9a42-50ffbf45c673";
+            const string unknown = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee";
+            var runner = new RecordingProcessRunner
+            {
+                ResultFactory = invocation => new ProcessRunResult(
+                    0,
+                    invocation.Arguments[0] == "/list"
+                        ? $"Power Scheme GUID: {hp}  (HP Optimized (Modern Standby)?) *\nPower Scheme GUID: {unknown}  (My plan?)"
+                        : $"Power Scheme GUID: {hp}  (HP Optimized (Modern Standby)?)",
+                    string.Empty),
+            };
+            var service = CreateService(runner, readPlanName: guid => guid == hp ? "HP Optimized (Modern Standby)\u200E" : null);
+
+            var plans = await service.GetPowerPlansAsync();
+
+            Assert.Equal("HP Optimized (Modern Standby)", plans[0].Name);
+            Assert.Equal("My plan?", plans[1].Name); // no answer from Windows: what powercfg printed
+            Assert.Equal("HP Optimized (Modern Standby)", (await service.GetActivePowerPlan())!.Name);
+        }
+
+        [Theory]
+        [InlineData("HP Optimized (Modern Standby)\u200E", "HP Optimized (Modern Standby)")]
+        [InlineData("\u202AGaming\u202C \uFEFF", "Gaming")]
+        [InlineData("Équilibré 省電力", "Équilibré 省電力")]
+        [InlineData("\u0646\u0645\u06CC\u200C\u0634\u0648\u062F", "\u0646\u0645\u06CC\u200C\u0634\u0648\u062F")] // a joiner is part of the word
+        public void CleanPlanName_DropsOnlyWhatNobodyCanSee(string name, string expected) =>
+            Assert.Equal(expected, PowerPlanService.CleanPlanName(name));
+
+        [Theory]
+        [InlineData(0, true)]
+        [InlineData(1, false)] // powercfg refused: the plan and its records stay
+        public async Task DeletePowerPlanAsync_ForgetsThePlan_OnlyWhenItIsGone(int deleteExitCode, bool forgotten)
+        {
+            const string deleteGuid = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee";
+            var records = new List<string>();
+            var runner = new RecordingProcessRunner
+            {
+                ResultFactory = invocation => invocation.Arguments[0] == "/delete"
+                    ? new ProcessRunResult(deleteExitCode, string.Empty, string.Empty)
+                    : new ProcessRunResult(0, "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)", string.Empty),
+            };
+
+            Assert.Equal(forgotten, await CreateService(runner, forgetPlan: records.Add).DeletePowerPlanAsync(deleteGuid));
+
+            Assert.Equal(forgotten ? [deleteGuid] : Array.Empty<string>(), records);
+        }
+
+        [Fact]
+        public async Task DeletePowerPlanAsync_SucceedsWhenItsRecordsCannotBeRemoved()
+        {
+            var runner = new RecordingProcessRunner
+            {
+                ResultFactory = _ => new ProcessRunResult(0, "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)", string.Empty),
+            };
+            var service = CreateService(runner, forgetPlan: _ => throw new UnauthorizedAccessException());
+
+            Assert.True(await service.DeletePowerPlanAsync("aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"));
+        }
+
         private static PowerPlanService CreateService(
             IProcessRunner runner,
-            Func<string>? powerPlansPathProvider = null)
+            Func<string>? powerPlansPathProvider = null,
+            Func<string, string?>? readPlanName = null,
+            Action<string>? forgetPlan = null)
         {
             var enhancedLogger = new Mock<IEnhancedLoggingService>(MockBehavior.Loose);
             return new PowerPlanService(
                 NullLogger<PowerPlanService>.Instance,
                 enhancedLogger.Object,
                 runner,
-                powerPlansPathProvider);
+                powerPlansPathProvider)
+            {
+                ReadPlanName = readPlanName ?? (_ => null),
+                ForgetPlan = forgetPlan ?? (_ => { }),
+            };
         }
 
         private sealed class RecordingProcessRunner : IProcessRunner
