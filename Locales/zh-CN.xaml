@@ -881,6 +881,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">检查游戏设置</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">比较两次捕获</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">出现新特效时仍然卡顿？原因可能是着色器编译：</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">保存编辑后的报告…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">录制或加载同一场景的两次运行，然后比较帧时间。</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">加载 CSV…</sys:String>

@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">בדוק הגדרות משחק</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">השווה שתי לכידות</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">עדיין יש גמגומים כשמופיעים אפקטים חדשים? ייתכן שהסיבה היא הידור שיידרים:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">שמור דוח ערוך…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">הקלט או טען שתי הרצות של אותה סצנה, ואז השווה זמני פריימים.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">טען CSV…</sys:String>

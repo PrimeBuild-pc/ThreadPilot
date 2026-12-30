@@ -881,6 +881,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Examiner les réglages du jeu</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Comparer deux captures</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">Encore des saccades à l’apparition de nouveaux effets ? La compilation des shaders peut en être la cause :</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Enregistrer le rapport modifié…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Enregistrez ou chargez deux passages de la même scène, puis comparez les temps d'image.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">Charger un CSV…</sys:String>

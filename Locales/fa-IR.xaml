@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">بررسی پیکربندی بازی</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">مقایسه دو ضبط</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">هنوز هنگام ظاهر شدن جلوه‌های تازه پرش دارید؟ علت می‌تواند کامپایل شیدرها باشد:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">ذخیره گزارش ویرایش‌شده…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">دو اجرای همان صحنه را ضبط یا بارگذاری کنید و سپس زمان فریم‌ها را مقایسه کنید.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">بارگذاری CSV…</sys:String>

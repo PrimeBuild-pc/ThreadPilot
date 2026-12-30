@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Sprawdź ustawienia gry</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Porównaj dwa przechwycenia</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">Nadal przycina, gdy pojawiają się nowe efekty? Przyczyną może być kompilacja shaderów:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Zapisz edytowany raport…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Nagraj lub wczytaj dwa przebiegi tej samej sceny, a potem porównaj czasy klatek.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">Wczytaj CSV…</sys:String>
