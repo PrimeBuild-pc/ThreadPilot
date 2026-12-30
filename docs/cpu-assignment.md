@@ -64,6 +64,17 @@ tp gameboost status
 
 Undo with `tp gameboost off`. Use a manual recipe when you want different CPUs, or a program that is not a game. Game Boost leaves the CPUs of a game alone when one of your rules already sets them.
 
+### Network priority (optional)
+
+Off by default: Tweaks > Game Boost, or `tp settings set gameBoostNetworkPriority true`. While a Game Boost session runs, ThreadPilot adds a temporary Windows QoS policy for the game's executable that marks its outgoing packets with DSCP 46 (expedited forwarding).
+
+- It changes nothing unless your router or network honours DSCP. Many home routers and internet providers ignore or clear the mark, and it never affects incoming traffic. No latency or ping gain has been measured.
+- Only connections opened after ThreadPilot detects the game are marked. A connection that was already open stays unmarked until the game reconnects.
+- The policy is removed when the game closes, when you turn the option or Game Boost off, when ThreadPilot exits, at the next start after a crash, and at uninstall. It is kept in memory only, so a restart of Windows removes it too.
+- If a QoS policy already targets the same program, ThreadPilot adds none. It never changes or deletes policies it did not create.
+
+Checked with a packet capture on one Windows 11 PC outside a domain: the packets left the network adapter with DSCP 46. It was not checked on your network or with a real game.
+
 ## Recipe: Intel P-cores and E-cores
 
 Example: Core i9-12900K, where CPUs 0-15 are the P-cores and 16-23 the E-cores.

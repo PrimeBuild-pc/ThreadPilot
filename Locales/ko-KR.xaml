@@ -664,6 +664,8 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">격리 모드는 더 많은 보조 앱(런처 도우미, 미디어 플레이어, 오피스 앱)도 옮기고 선택한 백그라운드 앱을 효율성 모드(EcoQoS)로 전환합니다. 이 CPU에서는 게임 배치를 여전히 Windows가 결정합니다.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">게임 우선 순위를 '높은 우선 순위'로 올리기</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">실험적 기능입니다. 사용하는 게임에서 직접 측정하세요. '높음'이나 '실시간'은 절대 사용하지 않습니다.</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Name">게임 네트워크 우선순위 (DSCP)</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Description">세션이 끝나면 제거되는 임시 Windows QoS 정책입니다. 게임이 감지된 후에 연 연결에만 태그를 지정하며, 라우터나 네트워크가 DSCP를 따를 때만 의미가 있습니다. 지연 시간 개선은 측정되지 않았습니다.</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">다른 창으로 전환하면 백그라운드 앱 해제</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">다른 창에서 10초가 지나면 게임으로 돌아올 때까지 백그라운드 앱이 코어를 되찾습니다.</sys:String>
     <sys:String x:Key="Msg_GameSession_SwitchedAway">{0}에서 전환: 백그라운드 앱을 해제했습니다</sys:String>

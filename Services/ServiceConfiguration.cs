@@ -85,6 +85,7 @@ namespace ThreadPilot.Services
             services.AddSingleton<ProcessPolicyApplyGate>();
             services.AddSingleton<IPersistentRulesEngine, PersistentRulesEngine>();
             services.AddSingleton<IGameBoostProcessProbe, GameBoostProcessProbe>();
+            services.AddSingleton<IGameQosPolicy, GameQosPolicy>();
             services.AddSingleton<IGameSessionService, GameSessionService>();
             services.AddSingleton<IPersistentRulePriorityVerificationService, PersistentRulePriorityVerificationService>();
             services.AddSingleton<PersistentRuleAffinityVerificationService>();

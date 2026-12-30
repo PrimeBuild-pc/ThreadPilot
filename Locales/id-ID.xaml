@@ -664,6 +664,8 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">Isolasi juga memindahkan lebih banyak aplikasi sekunder (pembantu launcher, pemutar media, aplikasi kantor) dan menempatkan aplikasi latar belakang terpilih ke mode efisiensi (EcoQoS). Di CPU ini, Windows tetap menempatkan game.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">Naikkan prioritas game ke Di atas normal</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Eksperimental: ukur di game Anda. Tidak pernah Tinggi atau Realtime.</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Name">Prioritas jaringan untuk game (DSCP)</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Description">Kebijakan QoS Windows sementara yang dihapus saat sesi berakhir. Hanya menandai koneksi yang dibuka game setelah terdeteksi, dan hanya berpengaruh jika router atau jaringan menghormati DSCP. Belum ada peningkatan latensi yang terukur.</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Lepaskan aplikasi latar belakang saat berpindah jendela</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">Setelah 10 detik di jendela lain, aplikasi latar belakang mendapatkan core-nya kembali sampai Anda kembali ke game.</sys:String>
     <sys:String x:Key="Msg_GameSession_SwitchedAway">Beralih dari {0}: aplikasi latar belakang dilepaskan</sys:String>

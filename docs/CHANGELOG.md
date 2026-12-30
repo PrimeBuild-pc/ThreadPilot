@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- Game Boost can give the game network priority (off by default): a temporary Windows QoS policy marks the connections the game opens with DSCP 46 and is removed when the session ends, when ThreadPilot closes, after a crash and at uninstall. It only matters if your router or network honours DSCP; no latency gain has been measured. Also `tp settings set gameBoostNetworkPriority true` ([details](cpu-assignment.md#network-priority-optional), #199).
 - A power plan bound to a program is applied again when something else changed the plan in the meantime.
 - Prevent Core Parking, C-States and USB Selective Suspend now also change the battery value on a PC with a battery. Before, they wrote only the plugged-in value, and both the page and `tp` showed the switch as applied on battery too. When the two values differ, the card and `tp tweak` say which one is on. C-States off on battery raises heat and drains it faster: the card says so.
 - Turning Prevent Core Parking off no longer lowers a value that already lets Windows park cores and that ThreadPilot did not change.

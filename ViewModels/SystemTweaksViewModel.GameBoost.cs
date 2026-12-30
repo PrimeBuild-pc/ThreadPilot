@@ -78,6 +78,9 @@ namespace ThreadPilot.ViewModels
         private bool gameBoostAboveNormal;
 
         [ObservableProperty]
+        private bool gameBoostNetworkPriority;
+
+        [ObservableProperty]
         private bool gameBoostReleaseOnSwitch = true;
 
         [ObservableProperty]
@@ -113,6 +116,7 @@ namespace ThreadPilot.ViewModels
                     this.GameBoostEnabled = settings.GameBoostEnabled;
                     this.SelectMode(settings.GameBoostMode);
                     this.GameBoostAboveNormal = settings.GameBoostAboveNormalPriority;
+                    this.GameBoostNetworkPriority = settings.GameBoostNetworkPriority;
                     this.GameBoostReleaseOnSwitch = settings.GameBoostReleaseOnSwitch;
                     this.GameBoostManualGamesText = string.Join(Environment.NewLine, settings.GameBoostManualGames);
                     this.GameBoostExcludedGamesText = string.Join(Environment.NewLine, settings.GameBoostExcludedGames);
@@ -212,6 +216,7 @@ namespace ThreadPilot.ViewModels
                 this.GameBoostEnabled = settings.GameBoostEnabled;
                 this.SelectMode(settings.GameBoostMode);
                 this.GameBoostAboveNormal = settings.GameBoostAboveNormalPriority;
+                this.GameBoostNetworkPriority = settings.GameBoostNetworkPriority;
                 this.GameBoostReleaseOnSwitch = settings.GameBoostReleaseOnSwitch;
                 var kept = false;
                 kept |= this.ReloadList(0, this.GameBoostManualGamesText, settings.GameBoostManualGames, text => this.GameBoostManualGamesText = text);
@@ -246,6 +251,8 @@ namespace ThreadPilot.ViewModels
         partial void OnGameBoostEnabledChanged(bool value) => this.QueueGameBoostSave();
 
         partial void OnGameBoostAboveNormalChanged(bool value) => this.QueueGameBoostSave();
+
+        partial void OnGameBoostNetworkPriorityChanged(bool value) => this.QueueGameBoostSave();
 
         partial void OnGameBoostReleaseOnSwitchChanged(bool value) => this.QueueGameBoostSave();
 
@@ -293,6 +300,7 @@ namespace ThreadPilot.ViewModels
                 : this.GameBoostIsolation ? GameBoostMode.Isolation
                 : GameBoostMode.Automatic;
             var aboveNormal = this.GameBoostAboveNormal;
+            var networkPriority = this.GameBoostNetworkPriority;
             var releaseOnSwitch = this.GameBoostReleaseOnSwitch;
             var manualGames = SplitLines(this.GameBoostManualGamesText);
             var excludedGames = SplitLines(this.GameBoostExcludedGamesText);
@@ -304,6 +312,7 @@ namespace ThreadPilot.ViewModels
                 draft.GameBoostEnabled = enabled;
                 draft.GameBoostMode = mode;
                 draft.GameBoostAboveNormalPriority = aboveNormal;
+                draft.GameBoostNetworkPriority = networkPriority;
                 draft.GameBoostReleaseOnSwitch = releaseOnSwitch;
                 draft.GameBoostManualGames = manualGames;
                 draft.GameBoostExcludedGames = excludedGames;

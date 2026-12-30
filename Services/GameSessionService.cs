@@ -20,6 +20,9 @@ namespace ThreadPilot.Services
         CpuSets = 0,
         Priority = 1,
         EfficiencyMode = 2,
+
+        /// <summary>A temporary QoS policy for the game: not a process setting, it outlives the game.</summary>
+        NetworkPriority = 3,
     }
 
     /// <summary>
@@ -43,6 +46,8 @@ namespace ThreadPilot.Services
         public ProcessPriorityClass? AppliedPriority { get; init; }
 
         public ProcessEfficiencyMode? AppliedEfficiencyMode { get; init; }
+
+        public string? PolicyName { get; init; }
 
         public bool Confirmed { get; init; }
     }
@@ -239,6 +244,7 @@ namespace ThreadPilot.Services
         private readonly ILogger<GameSessionService> logger;
         private readonly IActivityAuditService? activityAuditService;
         private readonly INotificationService? notificationService;
+        private readonly IGameQosPolicy? qosPolicy;
         private readonly string journalPath;
         private readonly SemaphoreSlim stateLock = new(1, 1);
         private readonly HashSet<(int ProcessId, long StartTimeUtcTicks, GameBoostSetting Setting)> attempted = new();
@@ -288,7 +294,8 @@ namespace ThreadPilot.Services
             string? journalPath = null,
             IActivityAuditService? activityAuditService = null,
             TimeProvider? timeProvider = null,
-            INotificationService? notificationService = null)
+            INotificationService? notificationService = null,
+            IGameQosPolicy? qosPolicy = null)
         {
             this.settingsService = settingsService ?? throw new ArgumentNullException(nameof(settingsService));
             this.topologyProvider = topologyProvider ?? throw new ArgumentNullException(nameof(topologyProvider));
@@ -307,6 +314,7 @@ namespace ThreadPilot.Services
             this.journalPath = journalPath ?? Path.Combine(StoragePaths.AppDataRoot, "game_boost_journal.json");
             this.activityAuditService = activityAuditService;
             this.notificationService = notificationService;
+            this.qosPolicy = qosPolicy;
 
             this.settingsService.SettingsChanged += this.OnSettingsChanged;
         }
@@ -700,6 +708,11 @@ namespace ThreadPilot.Services
                 {
                     await this.TryApplyAboveNormalAsync(game, startTicks, rules).ConfigureAwait(false);
                 }
+
+                if (this.Settings.GameBoostNetworkPriority)
+                {
+                    await this.TryApplyNetworkPriorityAsync(game, startTicks).ConfigureAwait(false);
+                }
             }
 
             var useEcoQos = this.Settings.GameBoostMode == GameBoostMode.Isolation;
@@ -929,6 +942,55 @@ namespace ThreadPilot.Services
             ApplyOutcome.Unreadable or ApplyOutcome.Failed => this.AuditAsync(ActivityAuditSeverity.Warning, $"{game}: QoS not changed", reason),
             _ => Task.CompletedTask,
         };
+
+        // The policy matches the executable, so a protected game that hides its path is matched by file name.
+        private async Task TryApplyNetworkPriorityAsync(ProcessModel game, long startTicks)
+        {
+            if (this.qosPolicy == null || this.journal.Any(e => e.Setting == GameBoostSetting.NetworkPriority))
+            {
+                return;
+            }
+
+            var executable = !string.IsNullOrWhiteSpace(game.ExecutablePath)
+                ? game.ExecutablePath
+                : game.Name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? game.Name : game.Name + ".exe";
+            var entry = new GameBoostJournalEntry
+            {
+                ProcessId = game.ProcessId,
+                StartTimeUtcTicks = startTicks,
+                ProcessName = game.Name,
+                Setting = GameBoostSetting.NetworkPriority,
+                PolicyName = GameQosPolicy.NewName(),
+            };
+
+            try
+            {
+                if (await Task.Run(() => this.qosPolicy.Targets(executable)).ConfigureAwait(false))
+                {
+                    await this.AuditAsync(ActivityAuditSeverity.Info, $"{game.Name}: network priority left to the existing QoS policy").ConfigureAwait(false);
+                    return;
+                }
+
+                if (!await this.TryAddJournalEntryAsync(entry).ConfigureAwait(false))
+                {
+                    await this.AuditAsync(ActivityAuditSeverity.Warning, $"{game.Name}: network priority not set", "Could not save recovery data").ConfigureAwait(false);
+                    return;
+                }
+
+                await Task.Run(() => this.qosPolicy.Add(entry.PolicyName, executable)).ConfigureAwait(false);
+                await this.ConfirmJournalEntryAsync(entry).ConfigureAwait(false);
+                await this.AuditAsync(
+                    ActivityAuditSeverity.Success,
+                    $"{game.Name}: network priority policy added (DSCP {GameQosPolicy.Dscp})",
+                    "Connections the game opens from now on are tagged. It matters only if your router or network honours DSCP").ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                // The entry, if written, stays: the add may have half succeeded, and the restore removes it by name.
+                this.logger.LogWarning(ex, "Game Boost could not add the network priority policy for {Game}", game.Name);
+                await this.AuditAsync(ActivityAuditSeverity.Warning, $"{game.Name}: network priority not set", ex.Message).ConfigureAwait(false);
+            }
+        }
 
         // A game listed for Intel APO counts as a game even outside the game libraries; IsApoGame already honors exclusions.
         private bool IsGame(ProcessModel process) =>
@@ -1223,7 +1285,7 @@ namespace ThreadPilot.Services
                         left++;
                         break;
                     default:
-                        failed.Add($"{entry.ProcessName} {entry.Setting switch { GameBoostSetting.CpuSets => "CPU Sets", GameBoostSetting.EfficiencyMode => "efficiency mode", _ => "priority" }}");
+                        failed.Add($"{entry.ProcessName} {entry.Setting switch { GameBoostSetting.CpuSets => "CPU Sets", GameBoostSetting.EfficiencyMode => "efficiency mode", GameBoostSetting.NetworkPriority => "network priority", _ => "priority" }}");
                         break;
                 }
 
@@ -1241,6 +1303,20 @@ namespace ThreadPilot.Services
         // and that no user rule has claimed since.
         private async Task<RestoreOutcome> RestoreAsync(GameBoostJournalEntry entry, IReadOnlyList<PersistentProcessRule> rules)
         {
+            // The policy is Windows state, not the process's: it is removed whether or not the game still runs.
+            if (entry.Setting == GameBoostSetting.NetworkPriority)
+            {
+                if (this.qosPolicy == null || entry.PolicyName == null)
+                {
+                    return RestoreOutcome.Failed;
+                }
+
+                var policyName = entry.PolicyName;
+                return await Task.Run(() => this.qosPolicy.Remove(policyName)).ConfigureAwait(false)
+                    ? RestoreOutcome.Restored
+                    : RestoreOutcome.LeftAlone;
+            }
+
             if (!this.IsSameProcessAlive(entry.ProcessId, entry.StartTimeUtcTicks))
             {
                 return RestoreOutcome.LeftAlone;
@@ -1373,6 +1449,7 @@ namespace ThreadPilot.Services
                 || oldSettings.GameBoostMode != newSettings.GameBoostMode
                 || oldSettings.GameBoostAboveNormalPriority != newSettings.GameBoostAboveNormalPriority
                 || oldSettings.GameBoostReleaseOnSwitch != newSettings.GameBoostReleaseOnSwitch
+                || oldSettings.GameBoostNetworkPriority != newSettings.GameBoostNetworkPriority
                 || !oldSettings.GameBoostBackgroundProcesses.SequenceEqual(newSettings.GameBoostBackgroundProcesses)
                 || !oldSettings.GameBoostManualGames.SequenceEqual(newSettings.GameBoostManualGames)
                 || !oldSettings.GameBoostExcludedGames.SequenceEqual(newSettings.GameBoostExcludedGames)

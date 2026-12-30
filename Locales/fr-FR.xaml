@@ -668,6 +668,8 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">L'isolation déplace aussi d'autres applications secondaires (assistants de lanceurs, lecteurs multimédias, applications bureautiques) et met les applications d'arrière-plan sélectionnées en mode efficacité (EcoQoS). Sur ce CPU, Windows place le jeu.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">Passer la priorité du jeu à Supérieure à la normale</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Expérimental : mesurez-le sur vos jeux. Jamais Haute ni Temps réel.</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Name">Priorité réseau pour le jeu (DSCP)</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Description">Stratégie QoS temporaire de Windows, supprimée à la fin de la session. Elle ne marque que les connexions ouvertes par le jeu après sa détection et ne compte que si votre routeur ou réseau respecte DSCP. Aucun gain de latence n'a été mesuré.</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Libérer les applications en arrière-plan quand vous changez de fenêtre</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">Après 10 secondes dans une autre fenêtre, les applications en arrière-plan récupèrent leurs cœurs jusqu'à votre retour au jeu.</sys:String>
     <sys:String x:Key="Msg_GameSession_SwitchedAway">{0} quitté : applications en arrière-plan libérées</sys:String>

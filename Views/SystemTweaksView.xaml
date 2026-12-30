@@ -257,6 +257,27 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource GameBoost_NetworkPriority_Name}" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{DynamicResource GameBoost_NetworkPriority_Description}"
+                                               FontSize="12"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1"
+                                              Style="{StaticResource Win11ToggleSwitchStyle}"
+                                              IsChecked="{Binding GameBoostNetworkPriority, Mode=TwoWay}"
+                                              VerticalAlignment="Center"
+                                              Margin="10,0,0,0"
+                                              AutomationProperties.Name="{DynamicResource GameBoost_NetworkPriority_Name}"/>
+                            </Grid>
+
+                            <Grid Margin="0,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
                                     <TextBlock Text="{DynamicResource GameBoost_ReleaseOnSwitch_Name}" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
                                     <TextBlock Text="{DynamicResource GameBoost_ReleaseOnSwitch_Description}"
                                                FontSize="12"
