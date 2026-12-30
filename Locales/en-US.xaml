@@ -668,6 +668,8 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">Isolation also moves more secondary apps (launcher helpers, media players, office apps) and puts the selected background apps in efficiency mode (EcoQoS). On this CPU Windows still places the game.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">Raise game priority to Above Normal</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Experimental: measure it on your games. Never High or Realtime.</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Name">Network priority for the game (DSCP)</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Description">Temporary Windows QoS policy, removed when the session ends. It tags only connections the game opens after it is detected, and matters only if your router or network honours DSCP. No latency gain has been measured.</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Release background apps when you switch away</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">After 10 seconds in another window, background apps get their cores back until you return to the game.</sys:String>
     <sys:String x:Key="Msg_GameSession_SwitchedAway">Switched away from {0}: background apps released</sys:String>

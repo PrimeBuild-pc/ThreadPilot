@@ -23,6 +23,7 @@ namespace ThreadPilot.Core.Tests
         private readonly List<PersistentProcessRule> rules = new();
         private readonly ActivityAuditService audit = new(NullLogger<ActivityAuditService>.Instance);
         private readonly FakeClock clock = new();
+        private readonly FakeQos qos = new();
         private int? foregroundPid = GamePid;
 
         public GameSessionServiceTests()
@@ -903,6 +904,125 @@ namespace ThreadPilot.Core.Tests
             }
         }
 
+        [Fact]
+        public async Task NetworkPriority_OffByDefault_NoPolicy()
+        {
+            using var service = this.CreateService();
+
+            await service.TickAsync();
+
+            Assert.Empty(this.qos.Policies);
+        }
+
+        [Fact]
+        public async Task NetworkPriority_PolicyForTheGame_RemovedWhenTheGameExits()
+        {
+            this.settings.GameBoostNetworkPriority = true;
+            using var service = this.CreateService();
+
+            await service.TickAsync();
+            await service.TickAsync();
+
+            var policy = Assert.Single(this.qos.Policies);
+            Assert.True(GameQosPolicy.IsOwnName(policy.Key));
+            Assert.Equal(@"D:\SteamLibrary\steamapps\common\Game\Game.exe", policy.Value);
+
+            this.processes.Exit(GamePid);
+            await service.TickAsync();
+
+            Assert.Empty(this.qos.Policies);
+            Assert.False(File.Exists(this.journalPath));
+        }
+
+        [Fact]
+        public async Task NetworkPriority_RemovedWhenTheAppStops_OrTheOptionIsTurnedOff()
+        {
+            this.settings.GameBoostNetworkPriority = true;
+            using var service = this.CreateService();
+            await service.TickAsync();
+
+            this.settings.GameBoostNetworkPriority = false;
+            await service.ReapplyAsync();
+            Assert.Empty(this.qos.Policies);
+
+            this.settings.GameBoostNetworkPriority = true;
+            await service.ReapplyAsync();
+            Assert.Single(this.qos.Policies);
+            await service.StopAsync();
+            Assert.Empty(this.qos.Policies);
+        }
+
+        [Fact]
+        public async Task NetworkPriority_AfterACrash_RemovedEvenWithTheGameGone()
+        {
+            this.settings.GameBoostNetworkPriority = true;
+            using (var crashed = this.CreateService())
+            {
+                await crashed.TickAsync();
+            }
+
+            this.processes.Exit(GamePid);
+            this.foregroundPid = null;
+            using var service = this.CreateService();
+            await service.StartAsync();
+
+            Assert.Empty(this.qos.Policies);
+        }
+
+        [Fact]
+        public async Task NetworkPriority_FailedRemoval_StaysInTheJournal()
+        {
+            this.settings.GameBoostNetworkPriority = true;
+            using var service = this.CreateService();
+            await service.TickAsync();
+
+            this.qos.Fail = true;
+            await service.StopAsync();
+            Assert.True(File.Exists(this.journalPath));
+
+            this.qos.Fail = false;
+            using var next = this.CreateService();
+            this.foregroundPid = null;
+            await next.StartAsync();
+
+            Assert.Empty(this.qos.Policies);
+            Assert.False(File.Exists(this.journalPath));
+        }
+
+        [Fact]
+        public async Task NetworkPriority_SomeoneElsesPolicyForTheGame_LeftAlone()
+        {
+            this.settings.GameBoostNetworkPriority = true;
+            this.qos.Policies["Mine"] = "game.exe";
+            using var service = this.CreateService();
+
+            await service.TickAsync();
+            await service.StopAsync();
+
+            Assert.Equal("Mine", Assert.Single(this.qos.Policies).Key);
+        }
+
+        [Fact]
+        public async Task NetworkPriority_WindowsRefusesThePolicy_SessionGoesOn()
+        {
+            this.settings.GameBoostNetworkPriority = true;
+            this.qos.Fail = true;
+            using var service = this.CreateService();
+
+            await service.TickAsync();
+
+            Assert.Equal(VCacheCpus, this.processes.CpuSets[GamePid]);
+            Assert.Contains(await this.audit.GetEntriesAsync(), entry => entry.Message.Contains("network priority", StringComparison.Ordinal));
+        }
+
+        [Theory]
+        [InlineData("ThreadPilot-GameBoost-0123456789abcdef0123456789ABCDEF", true)]
+        [InlineData("threadpilot-gameboost-0123456789abcdef0123456789abcdef", true)]
+        [InlineData("ThreadPilot-GameBoost-mine", false)]
+        [InlineData("Game", false)]
+        public void NetworkPriority_OnlyOurOwnPolicyNamesAreRemovedAtUninstall(string name, bool own) =>
+            Assert.Equal(own, GameQosPolicy.IsOwnName(name));
+
         private GameSessionService CreateService(CpuTopologySnapshot? topology = null)
         {
             var snapshot = topology ?? TopologyFixtures.Amd([8, 8], [96 * MB, 32 * MB]);
@@ -931,7 +1051,39 @@ namespace ThreadPilot.Core.Tests
                 NullLogger<GameSessionService>.Instance,
                 this.journalPath,
                 this.audit,
-                this.clock);
+                this.clock,
+                qosPolicy: this.qos);
+        }
+
+        /// <summary>QoS policies by name, with the executable each one targets.</summary>
+        private sealed class FakeQos : IGameQosPolicy
+        {
+            public Dictionary<string, string> Policies { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+            public bool Fail { get; set; }
+
+            public bool Targets(string executable) =>
+                this.Policies.Values.Any(target => string.Equals(Path.GetFileName(target), Path.GetFileName(executable), StringComparison.OrdinalIgnoreCase));
+
+            public void Add(string name, string executable)
+            {
+                this.ThrowIfAsked();
+                this.Policies.Add(name, executable);
+            }
+
+            public bool Remove(string name)
+            {
+                this.ThrowIfAsked();
+                return this.Policies.Remove(name);
+            }
+
+            private void ThrowIfAsked()
+            {
+                if (this.Fail)
+                {
+                    throw new InvalidOperationException("denied");
+                }
+            }
         }
 
         /// <summary>Timestamps in TimeSpan ticks, moved by hand.</summary>

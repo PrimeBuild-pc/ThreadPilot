@@ -664,6 +664,8 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">Izolacja przenosi też więcej aplikacji drugorzędnych (pomocnicze programy launcherów, odtwarzacze multimediów, aplikacje biurowe) i przełącza wybrane aplikacje w tle w tryb wydajności energetycznej (EcoQoS). Na tym CPU grę nadal rozmieszcza Windows.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">Podnieś priorytet gry do „Powyżej normalnego”</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Funkcja eksperymentalna: zmierz efekt w swoich grach. Nigdy „Wysoki” ani „Czas rzeczywisty”.</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Name">Priorytet sieciowy dla gry (DSCP)</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Description">Tymczasowa zasada QoS systemu Windows, usuwana po zakończeniu sesji. Oznacza tylko połączenia otwarte przez grę po jej wykryciu i ma znaczenie tylko wtedy, gdy router lub sieć honoruje DSCP. Nie zmierzono żadnego zysku opóźnienia.</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Zwalniaj aplikacje w tle po zmianie okna</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">Po 10 sekundach w innym oknie aplikacje w tle odzyskują rdzenie, dopóki nie wrócisz do gry.</sys:String>
     <sys:String x:Key="Msg_GameSession_SwitchedAway">Opuszczono {0}: zwolniono aplikacje w tle</sys:String>

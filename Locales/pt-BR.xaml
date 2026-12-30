@@ -664,6 +664,8 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">O isolamento também move mais aplicativos secundários (auxiliares de launchers, players de mídia, apps de escritório) e coloca os aplicativos em segundo plano selecionados no modo de eficiência (EcoQoS). Nesta CPU, o Windows continua posicionando o jogo.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">Elevar a prioridade do jogo para Acima do normal</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Experimental: meça nos seus jogos. Nunca Alta nem Tempo real.</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Name">Prioridade de rede para o jogo (DSCP)</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Description">Política QoS temporária do Windows, removida ao fim da sessão. Marca apenas as conexões que o jogo abre depois de ser detectado e só importa se o roteador ou a rede respeitarem DSCP. Nenhum ganho de latência foi medido.</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Liberar apps em segundo plano ao trocar de janela</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">Após 10 segundos em outra janela, os apps em segundo plano recuperam seus núcleos até você voltar ao jogo.</sys:String>
     <sys:String x:Key="Msg_GameSession_SwitchedAway">Você saiu de {0}: apps em segundo plano liberados</sys:String>

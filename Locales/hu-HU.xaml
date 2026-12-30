@@ -664,6 +664,8 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">Az Elkülönítés több másodlagos alkalmazást is (indítósegédek, médialejátszók, irodai alkalmazások) átmozgat, és a kiválasztott háttéralkalmazásokat hatékonysági módba (EcoQoS) teszi. Ezen a CPU-n a játék helyét továbbra is a Windows választja meg.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">A játék prioritásának emelése a normálnál magasabbra</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Kísérleti: mérje le a saját játékaival. Soha nem Magas vagy Valós idejű.</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Name">Hálózati prioritás a játéknak (DSCP)</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Description">Ideiglenes Windows QoS-házirend, amely a munkamenet végén törlődik. Csak a játék felismerése után nyitott kapcsolatokat jelöli meg, és csak akkor számít, ha az útválasztó vagy a hálózat figyelembe veszi a DSCP-t. Késleltetésjavulást nem mértünk.</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Háttéralkalmazások felszabadítása ablakváltáskor</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">Ha 10 másodpercig másik ablakban vagy, a háttéralkalmazások visszakapják magjaikat, amíg vissza nem térsz a játékba.</sys:String>
     <sys:String x:Key="Msg_GameSession_SwitchedAway">Elhagyva: {0}. A háttéralkalmazások felszabadítva</sys:String>

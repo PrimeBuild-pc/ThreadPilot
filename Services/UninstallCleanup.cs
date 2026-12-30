@@ -113,6 +113,12 @@ internal static partial class UninstallCleanup
                 : IsStoreInstalled() || (installedPath != null && !SamePath(installedPath, executable));
 
             RemoveStartup(executable, sameUser, residuals);
+
+            // Policies live only until a restart and are ours by name: removed whatever the choices above.
+            if (!shared)
+            {
+                Attempt("Game Boost network priority policies", residuals, () => new GameQosPolicy().RemoveAll());
+            }
             if (!sameUser)
             {
                 residuals.Add("User data and Windows recovery were retained because the elevated account differs from the signed-in account, or no interactive account is available.");

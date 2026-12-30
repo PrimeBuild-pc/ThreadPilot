@@ -664,6 +664,8 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">«جداسازی» برنامه‌های جانبی بیشتری (دستیارهای لانچر، پخش‌کننده‌ها، برنامه‌های اداری) را نیز جابه‌جا می‌کند و برنامه‌های پس‌زمینه انتخاب‌شده را در حالت کارایی (EcoQoS) قرار می‌دهد. روی این پردازنده ویندوز همچنان محل بازی را تعیین می‌کند.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">افزایش اولویت بازی به بالاتر از عادی</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">آزمایشی: اثر آن را در بازی‌های خودتان اندازه بگیرید. «بالا» و Real Time هرگز استفاده نمی‌شوند.</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Name">اولویت شبکه برای بازی (DSCP)</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Description">سیاست موقت QoS ویندوز که با پایان نشست حذف می‌شود. فقط اتصال‌هایی را علامت می‌زند که بازی پس از شناسایی باز می‌کند و تنها وقتی اهمیت دارد که روتر یا شبکه DSCP را رعایت کند. هیچ بهبودی در تأخیر اندازه‌گیری نشده است.</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">آزاد کردن برنامه‌های پس‌زمینه هنگام رفتن به پنجرهٔ دیگر</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">پس از ۱۰ ثانیه در پنجره‌ای دیگر، برنامه‌های پس‌زمینه هسته‌های خود را تا بازگشت شما به بازی پس می‌گیرند.</sys:String>
     <sys:String x:Key="Msg_GameSession_SwitchedAway">خروج از {0}: برنامه‌های پس‌زمینه آزاد شدند</sys:String>

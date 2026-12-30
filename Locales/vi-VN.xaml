@@ -664,6 +664,8 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">Cách ly còn chuyển thêm ứng dụng phụ (trình hỗ trợ launcher, trình phát media, ứng dụng văn phòng) và đưa các ứng dụng nền đã chọn vào chế độ hiệu quả (EcoQoS). Trên CPU này Windows vẫn tự sắp xếp game.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">Nâng độ ưu tiên game lên Trên bình thường</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">Thử nghiệm: hãy đo trên game của bạn. Không bao giờ dùng High hay Realtime.</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Name">Ưu tiên mạng cho trò chơi (DSCP)</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Description">Chính sách QoS tạm thời của Windows, bị gỡ khi phiên kết thúc. Chỉ đánh dấu các kết nối trò chơi mở sau khi được phát hiện và chỉ có tác dụng nếu router hoặc mạng tôn trọng DSCP. Chưa đo được mức cải thiện độ trễ nào.</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">Trả lại ứng dụng nền khi chuyển cửa sổ</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">Sau 10 giây ở cửa sổ khác, ứng dụng nền được trả lại nhân cho đến khi bạn quay lại trò chơi.</sys:String>
     <sys:String x:Key="Msg_GameSession_SwitchedAway">Đã rời {0}: ứng dụng nền được trả lại</sys:String>

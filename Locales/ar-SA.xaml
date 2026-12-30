@@ -664,6 +664,8 @@
     <sys:String x:Key="GameBoost_Isolation_Generic">ينقل العزل أيضًا مزيدًا من التطبيقات الثانوية (مساعدات المشغلات، مشغلات الوسائط، تطبيقات المكتب) ويضع تطبيقات الخلفية المحددة في وضع الكفاءة (EcoQoS). على هذا المعالج يظل Windows هو من يحدد مكان اللعبة.</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Name">رفع أولوية اللعبة إلى أعلى من العادية</sys:String>
     <sys:String x:Key="GameBoost_AboveNormal_Description">تجريبي: قِس تأثيره على ألعابك. لا يُستخدم أبدًا مستوى عالية أو الوقت الحقيقي.</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Name">أولوية الشبكة للعبة (DSCP)</sys:String>
+    <sys:String x:Key="GameBoost_NetworkPriority_Description">سياسة QoS مؤقتة في Windows تُزال عند انتهاء الجلسة. تضع العلامة على الاتصالات التي تفتحها اللعبة بعد اكتشافها فقط، ولا تؤثر إلا إذا كان الموجّه أو الشبكة يراعي DSCP. لم يُقَس أي تحسن في زمن الاستجابة.</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Name">تحرير تطبيقات الخلفية عند الانتقال إلى نافذة أخرى</sys:String>
     <sys:String x:Key="GameBoost_ReleaseOnSwitch_Description">بعد 10 ثوانٍ في نافذة أخرى، تستعيد تطبيقات الخلفية أنويتها حتى تعود إلى اللعبة.</sys:String>
     <sys:String x:Key="Msg_GameSession_SwitchedAway">الانتقال من {0}: تم تحرير تطبيقات الخلفية</sys:String>
