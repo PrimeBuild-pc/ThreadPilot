@@ -25,8 +25,8 @@ namespace ThreadPilot.Services
         private const ulong InvalidProcessTraceHandle = ulong.MaxValue;
 
         // Blocks until the duration ends or stop is cancelled. The callback gets state as EVENT_RECORD.UserContext.
-        // Returns a message for the user when the session cannot start.
-        internal static string? Run(string sessionName, uint flags, nint callback, object state, TimeSpan duration, CancellationToken stop)
+        // Returns a message for the user when the session cannot start. lost gets the events and buffers ETW dropped.
+        internal static string? Run(string sessionName, uint flags, nint callback, object state, TimeSpan duration, CancellationToken stop, Action<long>? lost = null)
         {
             StopSession(sessionName); // a session left behind by a crash keeps the name busy
 
@@ -75,7 +75,8 @@ namespace ThreadPilot.Services
             {
                 if (started)
                 {
-                    StopSession(sessionName); // flushes the last buffers, then ProcessTrace returns
+                    var dropped = StopSession(sessionName); // flushes the last buffers, then ProcessTrace returns
+                    lost?.Invoke(dropped);
                 }
 
                 processThread?.Join(TimeSpan.FromSeconds(5));
@@ -95,12 +96,15 @@ namespace ThreadPilot.Services
             }
         }
 
-        private static void StopSession(string sessionName)
+        // Returns EventsLost + RealTimeBuffersLost of the stopped session.
+        private static long StopSession(string sessionName)
         {
             var properties = NewProperties(0);
             try
             {
-                _ = ControlTraceW(0, sessionName, properties, ControlTraceStop);
+                return ControlTraceW(0, sessionName, properties, ControlTraceStop) == 0
+                    ? (long)Marshal.ReadInt32(properties, 88) + Marshal.ReadInt32(properties, 100)
+                    : 0;
             }
             finally
             {

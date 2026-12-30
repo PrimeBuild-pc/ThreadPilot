@@ -901,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">ゲームを選択…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">区間を開始</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">フレームを検出しました。準備ができたら開始するか、ゲーム内で Ctrl+Alt+F9 を押してください。</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 (Program Files) が必要です。</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 / 2.6.1 (Program Files) が必要です。</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">ゲームが複数起動しています。余分なものを閉じて再試行してください。</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">フレームの待機がタイムアウトしました。</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">キャプチャ中に PC がスリープしたため、破棄しました。もう一度記録してください。</sys:String>
@@ -1692,6 +1692,16 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">推奨どおり: {0}/{1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">ゲームから奪われた CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">{0} をバックグラウンドに移す</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">カクつきなし：{0} ms を超えるフレームはありません。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">カクつき {0} 件：{2} フレーム中、{1} ms を超えたもの。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">スケジューリングのトレースでイベントが失われたため、これらのカクつきは割り当てません。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">カクつきは割り当てられませんでした：スケジューリングのトレースが実行されませんでした。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">カクつき {2} 件中 {1} 件は、ゲームが CPU を待つ間に {0} が CPU を使っていた時期と重なります（合計 {3} ms、通常フレームでも {4}%）。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">カクつき {2} 件中 {1} 件は、ゲームの CPU 上の {0} の割り込みと重なります（合計 {3} ms、通常フレームでも {4}%）。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">カクつき {0} 件：ゲームは CPU を確保していました。原因は見つかりませんでした。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">カクつき {0} 件：ゲーム自体が待機していました（GPU、ディスク、ロック）。原因は見つかりませんでした。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">同時に起きても原因の証明にはなりません。1 つだけ変更して再度キャプチャし、比較してください。</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">カクつき</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} を Game Boost のバックグラウンドアプリに追加しました</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} を Game Boost のバックグラウンドアプリに追加しました。Game Boost はオフです。調整画面でオンにしてください。</sys:String>
     <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Anti-stutter プランを作成（推奨）</sys:String>

@@ -901,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">選擇遊戲…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">開始片段</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">偵測到畫格。準備好即可開始，或在遊戲中按 Ctrl+Alt+F9。</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">需要 Intel PresentMon 2.6.0（Program Files）。</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">需要 Intel PresentMon 2.6.0 / 2.6.1（Program Files）。</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">有多個遊戲執行個體在執行。請關閉多餘者後重試。</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">等待畫格逾時。</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">擷取期間電腦進入睡眠狀態，因此已捨棄該擷取。請重新錄製。</sys:String>
@@ -1692,6 +1692,16 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">符合建議: {0}/{1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">從遊戲搶走的 CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">將 {0} 移到背景</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">沒有卡頓：沒有超過 {0} ms 的影格。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">{0} 次卡頓：共 {2} 個影格，其中超過 {1} ms。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">排程追蹤遺失了事件，因此不對這些卡頓進行歸因。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">未對卡頓進行歸因：排程追蹤沒有執行。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{2} 次卡頓中有 {1} 次與 {0} 占用 CPU、遊戲在等待 CPU 的時間重疊（共 {3} ms；正常影格中也有 {4}%）。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{2} 次卡頓中有 {1} 次與遊戲所在 CPU 上 {0} 的中斷重疊（共 {3} ms；正常影格中也有 {4}%）。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">{0} 次卡頓：遊戲擁有 CPU。未找到原因。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">{0} 次卡頓：遊戲本身在等待（GPU、磁碟或鎖定）。未找到原因。</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">同時發生並不能證明因果。只變更一項，重新擷取並比較。</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">卡頓</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">已將 {0} 加入 Game Boost 的背景應用程式</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">已將 {0} 加入 Game Boost 的背景應用程式。Game Boost 已關閉：請在調整頁面中開啟。</sys:String>
     <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">建立防卡頓計劃（建議）</sys:String>

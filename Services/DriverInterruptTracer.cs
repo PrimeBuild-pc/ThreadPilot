@@ -136,7 +136,7 @@ namespace ThreadPilot.Services
             accumulator.Add(isr, routine, record[80], *(long*)(record + 16) - initialTime);
         }
 
-        private static (ulong[] Bases, string[] Names)? ReadDriverModules()
+        internal static (ulong[] Bases, string[] Names)? ReadDriverModules()
         {
             // Windows 11 24H2+ hides kernel addresses from processes without SeDebugPrivilege enabled.
             var debugMode = false;

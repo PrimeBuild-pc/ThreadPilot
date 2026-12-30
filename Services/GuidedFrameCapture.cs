@@ -10,19 +10,22 @@ using Microsoft.VisualBasic.FileIO;
 internal static class GuidedFrameCapture
 {
     // The containing app is elevated. Execute only the tested upstream console from Program Files.
-    internal static readonly string RecorderPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
-        @"Intel\PresentMon\PresentMonConsoleApplication\PresentMon-2.6.0-x64.exe");
     internal const string ReadyStatus = "CaptureComparison_Ready";
-    private const string RecorderHash = "B2A706BC6AD475749E3B7E3409263AA1E6906D45BDCF993F6DBC0F660188F1AF";
+
+    // The accepted console builds, newest first: 2.6.1 is what winget installs today.
+    private static readonly (string Version, string Hash)[] Recorders =
+    [
+        ("2.6.1", "809C339627136CB618B1C702A330045614D90BED42A9A4C74F0D817D8142845A"),
+        ("2.6.0", "B2A706BC6AD475749E3B7E3409263AA1E6906D45BDCF993F6DBC0F660188F1AF"),
+    ];
 
     internal static async Task<int> RunAsync(string executable, TextWriter output, Task startSegment,
-        IProgress<string> status, CancellationToken cancel, Action<int>? onTarget = null)
+        IProgress<string> status, CancellationToken cancel, Action<int>? onTarget = null,
+        Action? onSegment = null, Action<FrameStream, CapturedFrame>? onFrame = null)
     {
         // Status and error texts are resource keys; the window translates them.
-        if (!File.Exists(RecorderPath)) throw new InvalidDataException("CaptureComparison_RecorderMissing");
-        using var image = File.OpenRead(RecorderPath);
-        if (Convert.ToHexString(await SHA256.HashDataAsync(image, cancel)) != RecorderHash)
-            throw new InvalidDataException("CaptureComparison_RecorderMissing");
+        using var image = await OpenRecorderAsync(cancel);
+        var path = image.Name;
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancel);
         deadline.CancelAfter(TimeSpan.FromMinutes(2));
         var probe = new GameBoostProcessProbe();
@@ -47,15 +50,17 @@ internal static class GuidedFrameCapture
             {
                 waiting.CancelAfter(TimeSpan.FromMinutes(10));
                 while (!startSegment.IsCompletedSuccessfully)
-                    await RecordAsync(pid, 125, null, startSegment, status, waiting.Token);
+                    await RecordAsync(path, pid, 125, null, startSegment, status, waiting.Token);
             }
 
             // A fresh session for the segment, so it never runs into the end of a waiting session.
             linked.CancelAfter(TimeSpan.FromSeconds(60));
+            // Before the recorder starts, so whatever watches the segment covers every frame of it.
+            onSegment?.Invoke();
             var mark = SuspendMark.Now();
             try
             {
-                var frames = await RecordAsync(pid, 45, output, startSegment, status, linked.Token);
+                var frames = await RecordAsync(path, pid, 45, output, startSegment, status, linked.Token, onFrame);
                 if (!mark.Slept) return frames;
             }
             catch (Exception) when (!cancel.IsCancellationRequested && mark.Slept)
@@ -72,14 +77,30 @@ internal static class GuidedFrameCapture
         }
     }
 
+    // The handle stays open for the whole capture, so the checked file cannot be replaced while it is used.
+    private static async Task<FileStream> OpenRecorderAsync(CancellationToken cancel)
+    {
+        foreach (var (version, hash) in Recorders)
+        {
+            var path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+                $@"Intel\PresentMon\PresentMonConsoleApplication\PresentMon-{version}-x64.exe");
+            if (!File.Exists(path)) continue;
+            var image = File.OpenRead(path);
+            if (Convert.ToHexString(await SHA256.HashDataAsync(image, cancel)) == hash) return image;
+            image.Dispose();
+        }
+
+        throw new InvalidDataException("CaptureComparison_RecorderMissing");
+    }
+
     // Without output: report frames and return once the segment is requested or the session ends.
     // With output: write 30 seconds from the first frame and return the interval count.
-    private static async Task<int> RecordAsync(int pid, int seconds, TextWriter? output, Task startSegment,
-        IProgress<string> status, CancellationToken token)
+    private static async Task<int> RecordAsync(string path, int pid, int seconds, TextWriter? output, Task startSegment,
+        IProgress<string> status, CancellationToken token, Action<FrameStream, CapturedFrame>? onFrame = null)
     {
         string session = $"ThreadPilot-{Guid.NewGuid():N}";
-        using var recorder = StartRecorder(session, "--process_id", pid.ToString(CultureInfo.InvariantCulture),
-            "--output_stdout", "--no_console_stats", "--v1_metrics", "--terminate_on_proc_exit",
+        using var recorder = StartRecorder(path, session, "--process_id", pid.ToString(CultureInfo.InvariantCulture),
+            "--output_stdout", "--no_console_stats", "--v1_metrics", "--qpc_time", "--terminate_on_proc_exit",
             "--timed", seconds.ToString(CultureInfo.InvariantCulture), "--terminate_after_timed");
         var errors = recorder.StandardError.ReadToEndAsync();
         try
@@ -90,6 +111,9 @@ internal static class GuidedFrameCapture
             var columns = new FrameColumns(names);
             int timeIndex = Array.IndexOf(names, "TimeInSeconds");
             if (timeIndex < 0) throw new InvalidDataException("PresentMon capture timestamp is missing.");
+            // The present's start on the kernel trace's clock (--qpc_time).
+            int qpcIndex = Array.IndexOf(names, "QPCTime");
+            if (qpcIndex < 0) throw new InvalidDataException("PresentMon capture timestamp is missing.");
             double? first = null;
             bool ready = false;
             int frames = 0;
@@ -121,6 +145,8 @@ internal static class GuidedFrameCapture
                 }
                 if (time - first >= 30) return frames;
                 await output.WriteLineAsync(line);
+                if (long.TryParse(fields[qpcIndex], NumberStyles.None, CultureInfo.InvariantCulture, out var qpc))
+                    onFrame?.Invoke(frame.Stream, new(qpc, frame.Ms));
                 frames++;
             }
 
@@ -133,7 +159,7 @@ internal static class GuidedFrameCapture
             {
                 // Ask upstream to close only our unique ETW session before releasing the consumer.
                 var remainingOutput = recorder.StandardOutput.BaseStream.CopyToAsync(Stream.Null);
-                using var stop = StartRecorder(session, "--terminate_existing_session");
+                using var stop = StartRecorder(path, session, "--terminate_existing_session");
                 var stopOutput = stop.StandardOutput.ReadToEndAsync();
                 var stopErrors = stop.StandardError.ReadToEndAsync();
                 await WaitOrKillAsync(stop);
@@ -145,12 +171,12 @@ internal static class GuidedFrameCapture
         }
     }
 
-    private static Process StartRecorder(string session, params string[] args)
+    private static Process StartRecorder(string path, string session, params string[] args)
     {
-        var info = new ProcessStartInfo(RecorderPath)
+        var info = new ProcessStartInfo(path)
         {
             CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true,
-            WorkingDirectory = Path.GetDirectoryName(RecorderPath)!,
+            WorkingDirectory = Path.GetDirectoryName(path)!,
         };
         info.ArgumentList.Add("--session_name");
         info.ArgumentList.Add(session);

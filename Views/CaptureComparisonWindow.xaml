@@ -47,6 +47,9 @@
       <Button x:Name="StopCapture" Style="{StaticResource WhileBusy}" Content="{DynamicResource CaptureComparison_CancelCapture}" Click="CancelCapture" IsEnabled="False"/>
      </WrapPanel>
      <TextBlock x:Name="RecorderStatus" Style="{StaticResource Status}" Margin="0,8,0,0"/>
+     <TextBlock x:Name="StutterSummary" Style="{StaticResource Status}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,0"/>
+     <WrapPanel x:Name="StutterActions"/>
+     <TextBlock x:Name="StutterStatus" Style="{StaticResource Status}" Margin="0,8,0,0"/>
     </StackPanel>
    </Border>
 

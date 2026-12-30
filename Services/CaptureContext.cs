@@ -49,6 +49,9 @@ internal sealed record CaptureContext
     // Processes that made the game wait for the CPU, longest first.
     public ProcessWait[]? Waits { get; init; }
 
+    // What the slow frames coincide with.
+    public StutterReport? Stutter { get; init; }
+
     internal static string PathFor(string csvPath) => csvPath + ".context.json";
 
     internal static Guid CaptureId(Stream csv) => new(System.Security.Cryptography.SHA256.HashData(csv).AsSpan(0, 16));

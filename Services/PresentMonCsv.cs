@@ -24,7 +24,7 @@ internal sealed class FrameColumns
         this.ms = Array.FindIndex(header, h => string.Equals(h, "msBetweenPresents", StringComparison.OrdinalIgnoreCase));
         this.dropped = Array.IndexOf(header, "Dropped");
         if (new[] { this.app, this.pid, this.chain, this.ms }.Min() < 0 || header.Distinct(StringComparer.OrdinalIgnoreCase).Count() != header.Length)
-            throw new InvalidDataException("Expected PresentMon 2.6.0 --v1_metrics (Application, ProcessID, SwapChainAddress, MsBetweenPresents).");
+            throw new InvalidDataException("Expected PresentMon 2.6 --v1_metrics (Application, ProcessID, SwapChainAddress, MsBetweenPresents).");
     }
 
     internal FrameSample Read(string[] row)

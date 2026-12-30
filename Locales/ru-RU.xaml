@@ -911,7 +911,7 @@
     <sys:String x:Key="CaptureComparison_Arm">Выбрать игру…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Начать отрезок</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">Кадры обнаружены. Начните, когда будете готовы, или нажмите Ctrl+Alt+F9 в игре.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Требуется Intel PresentMon 2.6.0 (Program Files).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Требуется Intel PresentMon 2.6.0 / 2.6.1 (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Запущено несколько копий игры. Закройте лишние и повторите.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Истекло время ожидания кадров.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">Во время захвата компьютер перешёл в спящий режим, поэтому запись отброшена. Запишите её ещё раз.</sys:String>
@@ -1692,6 +1692,16 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Как рекомендуется: {0} из {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU, отнятый у игры</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Перевести {0} в фон</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">Подтормаживаний нет: ни один кадр не превысил {0} мс.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">Подтормаживаний: {0} (кадры дольше {1} мс, всего кадров {2}).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">Трассировка планировщика потеряла события, поэтому эти подтормаживания не сопоставляются.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">Подтормаживания не сопоставлены: трассировка планировщика не работала.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} из {2} подтормаживаний совпадают с тем, что {0} занимал процессор, пока игра его ждала (всего {3} мс; также в {4}% обычных кадров).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} из {2} подтормаживаний совпадают с прерываниями {0} на процессоре игры (всего {3} мс; также в {4}% обычных кадров).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">Подтормаживания, когда процессор был у игры: {0}. Причина не найдена.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">Подтормаживания, когда сама игра чего-то ждала (GPU, диск или блокировка): {0}. Причина не найдена.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">Совпадение не доказывает причину. Измените что-то одно, запишите снова и сравните.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">Подтормаживания</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} добавлен в фоновые приложения Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} добавлен в фоновые приложения Game Boost. Game Boost выключен: включите его в настройках.</sys:String>
     <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Создать схему Anti-stutter (рекомендуется)</sys:String>

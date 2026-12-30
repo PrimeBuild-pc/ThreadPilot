@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## Unreleased
+
+- A guided capture now looks at every stutter (a frame at least twice the typical one and 4 ms slower) and says what it coincides with: a process that had the CPU while the game waited for it, or a driver interrupt on the game's CPU. When neither did, it says whether the game was running or waiting and that the cause was not found. Coinciding is not proof of cause.
+- Guided capture also accepts PresentMon 2.6.1, the version winget installs.
+
 ## v1.12.0 - One rule for all games, contention ranking and 20 languages
 
 - Power plans page: **Anti-stutter** plan (recommended) and a **C-States off** variant, made from a copy of the active plan, not activated, to bind to one game. Average FPS can be slightly lower; C-States off also raises idle temperature and power. Also `tp powerplan anti-stutter` (#217, [details](anti-stutter.md)).

@@ -911,7 +911,7 @@
     <sys:String x:Key="CaptureComparison_Arm">Scegli gioco…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Avvia segmento</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">Frame rilevati. Avvia quando sei pronto, o premi Ctrl+Alt+F9 nel gioco.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Serve Intel PresentMon 2.6.0 (Programmi).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Serve Intel PresentMon 2.6.0 / 2.6.1 (Programmi).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Sono aperte più copie del gioco. Chiudi quelle in più e riprova.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Tempo scaduto in attesa dei frame.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">Il PC è andato in sospensione durante la cattura, che è stata scartata. Registrala di nuovo.</sys:String>
@@ -1692,6 +1692,16 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Come suggerito: {0} su {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU tolta al gioco</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Sposta {0} in background</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">Nessuno scatto: nessun frame sopra {0} ms.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">{0} scatti: frame sopra {1} ms, su {2}.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">La traccia dello scheduler ha perso eventi: questi scatti non vengono attribuiti.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">Scatti non attribuiti: la traccia dello scheduler non è partita.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} scatti su {2} coincidono con {0} che usava la CPU mentre il gioco la aspettava ({3} ms in totale; succede anche nel {4}% dei frame normali).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} scatti su {2} coincidono con interrupt di {0} sulla CPU del gioco ({3} ms in totale; succede anche nel {4}% dei frame normali).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">{0} scatti: il gioco aveva la sua CPU. Causa non trovata.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">{0} scatti: era il gioco ad aspettare (GPU, disco o un lock). Causa non trovata.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">La coincidenza non dimostra la causa. Cambia una cosa sola, rifai la cattura e confronta.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">Scatti</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} aggiunto alle app in background di Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} aggiunto alle app in background di Game Boost. Game Boost è spento: attivalo in Ottimizzazioni.</sys:String>
     <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Crea piano Anti-stutter (consigliato)</sys:String>

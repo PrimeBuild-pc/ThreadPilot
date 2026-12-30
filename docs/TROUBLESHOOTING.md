@@ -44,6 +44,23 @@ What to do:
 - Ensure Performance Logs and Alerts services are healthy.
 - Validate that perflib counters are enabled on the machine.
 
+## Why Did a Frame Stutter?
+
+Run **Diagnostics → Compare two captures → Arm for game**. After the 30 s segment, ThreadPilot reports the stutters: frames at least twice the typical frame time and at least 4 ms slower.
+
+| The summary says | What happened | What you can try |
+|---|---|---|
+| A **process** was using the CPU while the game waited for it | A busy game thread was ready to run, and that process had its CPU | Add it to Game Boost's background apps, or review the game's rule (priority, CPU Set) |
+| **Interrupts** of a driver on the game's CPU | The driver's interrupt work ran on the CPU the game was using | Move the device's interrupts on the Interrupts page |
+| The game had its CPU | The game kept running; nothing took the CPU from it | The cause is not found: it may be the game's own work |
+| The game itself was waiting | It was blocked (GPU, disk or a lock) | The cause is not found by this capture |
+
+- Coinciding is not proof of cause. Change one thing, capture again and compare. Each line also says how often the same happened in normal frames.
+- Shader compilation, video memory, disk, audio and SMI are not looked at.
+- If Windows drops trace events, nothing is attributed.
+- A process that started and ended during the capture can appear as `PID` and a number.
+- It needs Intel PresentMon 2.6.0 or 2.6.1 and uses a kernel trace while the segment records (about 2% of one core on a Ryzen 7 5800X3D).
+
 ## Smoke Test Command
 For CI or local validation:
 

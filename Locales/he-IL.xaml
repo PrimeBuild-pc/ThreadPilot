@@ -901,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">בחר משחק…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">התחל קטע</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">אותרו פריימים. התחל כשתהיה מוכן, או לחץ Ctrl+Alt+F9 במשחק.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">נדרש Intel PresentMon 2.6.0 ‏(Program Files).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">נדרש Intel PresentMon 2.6.0 / 2.6.1 ‏(Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">פועלים כמה עותקים של המשחק. סגור את המיותרים ונסה שוב.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">תם הזמן בהמתנה לפריימים.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">המחשב עבר למצב שינה במהלך הלכידה, ולכן היא נמחקה. יש להקליט אותה שוב.</sys:String>
@@ -1692,6 +1692,16 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">לפי ההמלצה: {0} מתוך {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">מעבד שנלקח מהמשחק</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">העברת {0} לרקע</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">אין גמגומים: אין פריים מעל {0} מ״ש.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">גמגומים: {0} (פריימים מעל {1} מ״ש, מתוך {2}).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">מעקב התזמון איבד אירועים, ולכן הגמגומים האלה לא משויכים.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">הגמגומים לא שויכו: מעקב התזמון לא פעל.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} מתוך {2} גמגומים חופפים לשימוש של {0} במעבד בזמן שהמשחק המתין לו ({3} מ״ש בסך הכול; קורה גם ב־{4}% מהפריימים הרגילים).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} מתוך {2} גמגומים חופפים לפסיקות של {0} במעבד של המשחק ({3} מ״ש בסך הכול; קורה גם ב־{4}% מהפריימים הרגילים).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">גמגומים שבהם המעבד היה זמין למשחק: {0}. הסיבה לא נמצאה.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">גמגומים שבהם המשחק עצמו המתין (GPU, דיסק או נעילה): {0}. הסיבה לא נמצאה.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">חפיפה בזמן אינה מוכיחה סיבה. שנו דבר אחד, הקליטו שוב והשוו.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">גמגומים</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} נוסף ליישומי הרקע של Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} נוסף ליישומי הרקע של Game Boost. ‏Game Boost כבוי: אפשר להפעיל אותו בהגדרות.</sys:String>
     <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">יצירת תוכנית Anti-stutter (מומלץ)</sys:String>

@@ -911,7 +911,7 @@
     <sys:String x:Key="CaptureComparison_Arm">Choose game…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Start segment</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">Frames detected. Start when ready, or press Ctrl+Alt+F9 in-game.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 is required (Program Files).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 / 2.6.1 is required (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Several copies of the game are running. Close the extras and try again.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Timed out waiting for frames.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">The PC went to sleep during the capture, so it was discarded. Record it again.</sys:String>
@@ -1692,6 +1692,16 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">As suggested: {0} of {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU taken from the game</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Move {0} to the background</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">No stutters: no frame above {0} ms.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">{0} stutters: frames above {1} ms, out of {2}.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">The scheduling trace lost events, so these stutters are not attributed.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">Stutters were not attributed: the scheduling trace did not run.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} of {2} stutters coincide with {0} using the CPU while the game waited for it ({3} ms in total; also in {4}% of normal frames).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} of {2} stutters coincide with interrupts of {0} on the game's CPU ({3} ms in total; also in {4}% of normal frames).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">{0} stutters: the game had its CPU. Cause not found.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">{0} stutters: the game itself was waiting (GPU, disk or a lock). Cause not found.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">Happening together does not prove the cause. Change one thing, capture again and compare.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">Stutters</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} was added to Game Boost's background apps</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} was added to Game Boost's background apps. Game Boost is off: turn it on in Tweaks.</sys:String>
     <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Create Anti-stutter plan (recommended)</sys:String>

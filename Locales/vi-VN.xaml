@@ -901,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">Chọn game…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Bắt đầu đoạn</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">Đã phát hiện khung hình. Bắt đầu khi sẵn sàng, hoặc nhấn Ctrl+Alt+F9 trong game.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Cần Intel PresentMon 2.6.0 (Program Files).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Cần Intel PresentMon 2.6.0 / 2.6.1 (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Có nhiều bản game đang chạy. Đóng các bản thừa rồi thử lại.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Hết thời gian chờ khung hình.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">Máy tính đã chuyển sang chế độ ngủ trong khi ghi nên bản ghi đã bị loại bỏ. Hãy ghi lại.</sys:String>
@@ -1692,6 +1692,16 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Đúng như đề xuất: {0}/{1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU bị lấy khỏi trò chơi</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Chuyển {0} xuống nền</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">Không giật: không có khung hình nào vượt quá {0} ms.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">{0} lần giật: khung hình trên {1} ms, trong tổng số {2}.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">Bản ghi lập lịch bị mất sự kiện nên các lần giật này không được quy cho đâu.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">Chưa quy được nguyên nhân giật: bản ghi lập lịch không chạy.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} trên {2} lần giật trùng với lúc {0} dùng CPU trong khi trò chơi đang chờ (tổng {3} ms; cũng xảy ra ở {4}% khung hình bình thường).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} trên {2} lần giật trùng với các ngắt của {0} trên CPU của trò chơi (tổng {3} ms; cũng xảy ra ở {4}% khung hình bình thường).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">{0} lần giật: trò chơi vẫn có CPU. Không tìm thấy nguyên nhân.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">{0} lần giật: chính trò chơi đang chờ (GPU, ổ đĩa hoặc khóa). Không tìm thấy nguyên nhân.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">Xảy ra cùng lúc không chứng minh được nguyên nhân. Hãy đổi một thứ, ghi lại và so sánh.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">Giật hình</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">Đã thêm {0} vào ứng dụng nền của Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">Đã thêm {0} vào ứng dụng nền của Game Boost. Game Boost đang tắt: hãy bật trong phần tinh chỉnh.</sys:String>
     <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Tạo gói Anti-stutter (khuyên dùng)</sys:String>

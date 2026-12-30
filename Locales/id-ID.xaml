@@ -901,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">Pilih game…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Mulai segmen</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">Frame terdeteksi. Mulai saat siap, atau tekan Ctrl+Alt+F9 di dalam game.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 diperlukan (Program Files).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 / 2.6.1 diperlukan (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Beberapa salinan game sedang berjalan. Tutup yang berlebih lalu coba lagi.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Waktu habis menunggu frame.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">PC masuk mode tidur selama perekaman, sehingga rekaman dibuang. Rekam lagi.</sys:String>
@@ -1692,6 +1692,16 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Sesuai saran: {0} dari {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU yang diambil dari game</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Pindahkan {0} ke latar belakang</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">Tidak ada stutter: tidak ada frame di atas {0} md.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">{0} stutter: frame di atas {1} md, dari {2}.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">Pelacakan penjadwalan kehilangan peristiwa, jadi stutter ini tidak diatribusikan.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">Stutter tidak diatribusikan: pelacakan penjadwalan tidak berjalan.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} dari {2} stutter bertepatan dengan {0} memakai CPU saat game menunggunya (total {3} md; juga pada {4}% frame normal).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} dari {2} stutter bertepatan dengan interupsi {0} pada CPU game (total {3} md; juga pada {4}% frame normal).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">{0} stutter: game mendapat CPU-nya. Penyebab tidak ditemukan.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">{0} stutter: game sendiri sedang menunggu (GPU, disk, atau lock). Penyebab tidak ditemukan.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">Terjadi bersamaan tidak membuktikan penyebab. Ubah satu hal, rekam lagi, lalu bandingkan.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">Stutter</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} ditambahkan ke aplikasi latar belakang Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} ditambahkan ke aplikasi latar belakang Game Boost. Game Boost mati: aktifkan di pengaturan.</sys:String>
     <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Buat rencana Anti-stutter (disarankan)</sys:String>
