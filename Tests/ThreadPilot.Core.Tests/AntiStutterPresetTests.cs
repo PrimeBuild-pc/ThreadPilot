@@ -1,0 +1,163 @@
+/*
+ * ThreadPilot - Anti-stutter power plan preset tests (issue #217).
+ */
+namespace ThreadPilot.Core.Tests
+{
+    using Microsoft.Extensions.Logging.Abstractions;
+    using Moq;
+    using ThreadPilot.Models;
+    using ThreadPilot.Services;
+    using ThreadPilot.Services.Abstractions;
+    using ThreadPilot.ViewModels;
+
+    public sealed class AntiStutterPresetTests
+    {
+        private const string ActivePlan = "381b4222-f694-41f0-9685-ff5bb260df2e";
+
+        private const string AmdBrand = "AMD Ryzen 7 5800X3D 8-Core Processor";
+        private const string IntelBrand = "Intel(R) Core(TM) Ultra 7 258V";
+
+        private static readonly CpuTopologySnapshot Amd = TopologyFixtures.Amd([8], null);
+        private static readonly CpuTopologySnapshot Hybrid = TopologyFixtures.IntelHybrid(4, 4);
+
+        [Theory]
+        [InlineData(false, 0u)]
+        [InlineData(true, 1u)]
+        public void Values_OnAmd_AddCoolingAndBoostAndOnlyIdleDisableDiffers(bool cStatesOff, uint idleDisable)
+        {
+            var values = AntiStutterPreset.Values(Amd, AmdBrand, cStatesOff).ToDictionary(v => v.Setting, v => v.Value);
+
+            Assert.Equal(idleDisable, values[AntiStutterPreset.IdleDisable]);
+            Assert.Equal(100u, values[AntiStutterPreset.MinProcessorState]);
+            Assert.Equal(100u, values[AntiStutterPreset.MaxProcessorState]);
+            Assert.Equal(100u, values[AntiStutterPreset.MinCores]);
+            Assert.Equal(100u, values[AntiStutterPreset.MaxCores]);
+            Assert.Equal(1u, values[AntiStutterPreset.CoolingPolicy]);
+            Assert.Equal(2u, values[AntiStutterPreset.BoostMode]);
+            Assert.False(values.ContainsKey(AntiStutterPreset.MinCoresClass1));
+        }
+
+        [Fact]
+        public void Values_OnHybridIntel_ParkBothCoreClassesAndLeaveAmdSettingsAlone()
+        {
+            var settings = AntiStutterPreset.Values(Hybrid, IntelBrand, cStatesOff: false).Select(v => v.Setting).ToList();
+
+            Assert.Contains(AntiStutterPreset.MinCoresClass1, settings);
+            Assert.DoesNotContain(AntiStutterPreset.CoolingPolicy, settings);
+            Assert.DoesNotContain(AntiStutterPreset.BoostMode, settings);
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task Create_CopiesTheActivePlanAndWritesAcAndDcWithoutActivating(bool cStatesOff)
+        {
+            var runner = new FakePowerCfg();
+            var tracked = new List<string>();
+            var guid = AntiStutterPreset.GuidFor(cStatesOff);
+
+            var result = await Service(runner, tracked).CreateAntiStutterPlanAsync(cStatesOff, Amd);
+
+            Assert.True(result.Success);
+            Assert.False(result.AlreadyExisted);
+            Assert.Contains($"/duplicatescheme {ActivePlan} {guid}", runner.Commands);
+            foreach (var (setting, value) in AntiStutterPreset.Values(Amd, AmdBrand, cStatesOff))
+            {
+                var tail = $"{guid} {AntiStutterPreset.ProcessorSubgroup} {setting} {value}";
+                Assert.Contains($"/setacvalueindex {tail}", runner.Commands);
+                Assert.Contains($"/setdcvalueindex {tail}", runner.Commands);
+            }
+
+            Assert.DoesNotContain(runner.Commands, c => c.StartsWith("/setactive", StringComparison.Ordinal));
+            Assert.DoesNotContain(runner.Commands, c => c.StartsWith("/set", StringComparison.Ordinal) && c.Contains(ActivePlan, StringComparison.Ordinal));
+            Assert.Equal([guid], tracked);
+        }
+
+        [Fact]
+        public async Task Create_WhenThePlanExists_RewritesItInsteadOfAddingACopy()
+        {
+            var guid = AntiStutterPreset.GuidFor(false);
+            var runner = new FakePowerCfg { ExtraPlan = guid };
+
+            var result = await Service(runner, []).CreateAntiStutterPlanAsync(false, Amd);
+
+            Assert.True(result.Success);
+            Assert.True(result.AlreadyExisted);
+            Assert.DoesNotContain(runner.Commands, c => c.StartsWith("/duplicatescheme", StringComparison.Ordinal));
+            Assert.Contains(runner.Commands, c => c.StartsWith("/setacvalueindex " + guid, StringComparison.Ordinal));
+        }
+
+        [Fact]
+        public async Task Create_WhenAValueCannotBeWritten_DeletesTheNewCopy()
+        {
+            var runner = new FakePowerCfg { FailingVerb = "/setdcvalueindex" };
+            var tracked = new List<string>();
+
+            var result = await Service(runner, tracked).CreateAntiStutterPlanAsync(false, Amd);
+
+            Assert.False(result.Success);
+            Assert.Contains($"/delete {AntiStutterPreset.GuidFor(false)}", runner.Commands);
+            Assert.Empty(tracked);
+        }
+
+        [Fact]
+        public async Task CreateCommand_AsksWithTheWarningsAndDoesNothingWhenDeclined()
+        {
+            var plans = new Mock<IPowerPlanService>();
+            var topology = new Mock<ICpuTopologyProvider>();
+            topology.Setup(t => t.GetTopologySnapshotAsync(It.IsAny<CancellationToken>())).ReturnsAsync(Amd);
+            string? asked = null;
+            var viewModel = new PowerPlanViewModel(NullLogger<PowerPlanViewModel>.Instance, plans.Object, cpuTopologyProvider: topology.Object)
+            {
+                CpuBrand = () => AmdBrand,
+                Confirm = (message, _) =>
+                {
+                    asked = message;
+                    return false;
+                },
+            };
+
+            await viewModel.CreateCStatesOffPlanCommand.ExecuteAsync(null);
+
+            Assert.Contains("C-States", asked, StringComparison.Ordinal);
+            Assert.Contains("Global C-State Control", asked, StringComparison.Ordinal);
+            plans.Verify(p => p.CreateAntiStutterPlanAsync(It.IsAny<bool>(), It.IsAny<CpuTopologySnapshot>()), Times.Never);
+        }
+
+        private static PowerPlanService Service(IProcessRunner runner, List<string> tracked) =>
+            new(NullLogger<PowerPlanService>.Instance, new Mock<IEnhancedLoggingService>().Object, runner)
+            {
+                CpuBrand = () => AmdBrand,
+                TrackCreatedPlanAsync = (id, _) =>
+                {
+                    tracked.Add(id);
+                    return Task.CompletedTask;
+                },
+            };
+
+        private sealed class FakePowerCfg : IProcessRunner
+        {
+            public List<string> Commands { get; } = [];
+
+            public string? ExtraPlan { get; init; }
+
+            public string? FailingVerb { get; init; }
+
+            public Task<ProcessRunResult> RunAsync(string fileName, IReadOnlyList<string> arguments, TimeSpan timeout)
+            {
+                this.Commands.Add(string.Join(' ', arguments));
+                var output = string.Empty;
+                if (arguments[0] == "/list")
+                {
+                    output = $"Power Scheme GUID: {ActivePlan}  (Balanced) *";
+                    if (this.ExtraPlan != null)
+                    {
+                        output += $"\nPower Scheme GUID: {this.ExtraPlan}  (ThreadPilot Anti-stutter)";
+                    }
+                }
+
+                return Task.FromResult(new ProcessRunResult(arguments[0] == this.FailingVerb ? 1 : 0, output, string.Empty));
+            }
+        }
+    }
+}

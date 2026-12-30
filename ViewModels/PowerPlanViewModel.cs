@@ -1,6 +1,7 @@
 namespace ThreadPilot.ViewModels
 {
     using System;
+    using System.Collections.Generic;
     using System.Collections.ObjectModel;
     using System.Linq;
     using System.Threading;
@@ -19,6 +20,7 @@ namespace ThreadPilot.ViewModels
     {
         internal const string MorePlansUrl = "https://discord.gg/EmPfb57Kfr";
         private readonly IPowerPlanService powerPlanService;
+        private readonly ICpuTopologyProvider? cpuTopologyProvider;
         private System.Timers.Timer? refreshTimer;
         private bool isAutoRefreshPaused = true;
         private int isRefreshInProgress;
@@ -49,10 +51,12 @@ namespace ThreadPilot.ViewModels
             IPowerPlanService powerPlanService,
             IEnhancedLoggingService? enhancedLoggingService = null,
             IActivityAuditService? activityAuditService = null,
-            ILocalizationService? localizationService = null)
+            ILocalizationService? localizationService = null,
+            ICpuTopologyProvider? cpuTopologyProvider = null)
             : base(logger, enhancedLoggingService, activityAuditService)
         {
             this.powerPlanService = powerPlanService;
+            this.cpuTopologyProvider = cpuTopologyProvider;
             if (localizationService != null)
             {
                 localizationService.LanguageChanged += (_, _) => this.OnPropertyChanged(nameof(this.PageSummary));
@@ -149,6 +153,82 @@ namespace ThreadPilot.ViewModels
 
         [RelayCommand]
         private void OpenMorePlans() => this.OpenExternalLink(MorePlansUrl);
+
+        /// <summary>Gets the yes/no question asked with the variant's warnings before a plan is created; tests replace it.</summary>
+        internal Func<string, string, bool> Confirm { get; init; } = (message, title) =>
+            AppMessageBox.Show(message, title, System.Windows.MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Warning)
+                == System.Windows.MessageBoxResult.Yes;
+
+        /// <summary>Gets the processor name that selects the vendor warnings; tests replace it.</summary>
+        internal Func<string> CpuBrand { get; init; } = AntiStutterPreset.ReadCpuBrand;
+
+        [RelayCommand]
+        private Task CreateAntiStutterPlan() => this.CreatePresetPlanAsync(cStatesOff: false);
+
+        [RelayCommand]
+        private Task CreateCStatesOffPlan() => this.CreatePresetPlanAsync(cStatesOff: true);
+
+        private async Task CreatePresetPlanAsync(bool cStatesOff)
+        {
+            var name = AntiStutterPreset.NameFor(cStatesOff);
+            try
+            {
+                if (this.cpuTopologyProvider == null)
+                {
+                    return;
+                }
+
+                var topology = await this.cpuTopologyProvider.GetTopologySnapshotAsync();
+                if (!this.Confirm(PresetWarnings(this.CpuBrand(), cStatesOff), name))
+                {
+                    return;
+                }
+
+                this.SetStatus(UiText.Text("Msg_PowerPlan_CreatingPlan", "Creating power plan {0}...", name));
+                var result = await this.powerPlanService.CreateAntiStutterPlanAsync(cStatesOff, topology);
+                if (!result.Success)
+                {
+                    await this.SetOperationFailedAsync(UiText.Text("Msg_PowerPlan_CreatePlanFailed", "Failed to create power plan {0}", name), "PowerPlanCreateFailed");
+                    return;
+                }
+
+                await this.RefreshPowerPlansCoreAsync(reportStatus: false);
+                this.SetStatus(
+                    result.AlreadyExisted
+                        ? UiText.Text("Msg_PowerPlan_PlanUpdated", "{0} already existed: its settings were written again. Bind it to a game in Rules.", name)
+                        : UiText.Text("Msg_PowerPlan_PlanCreated", "{0} created, not activated. Bind it to a game in Rules.", name),
+                    false);
+            }
+            catch (Exception ex)
+            {
+                await this.SetOperationFailedAsync(UiText.Text("Msg_PowerPlan_CreatePlanFailed", "Failed to create power plan {0}", name) + ": " + ex.Message, "PowerPlanCreateFailed");
+            }
+        }
+
+        private static string PresetWarnings(string cpuBrand, bool cStatesOff)
+        {
+            var amd = AntiStutterPreset.IsAmd(cpuBrand);
+            var parts = new List<string>
+            {
+                cStatesOff
+                    ? UiText.Text("Msg_PowerPlan_CStatesOffWarning", "Keeps every core awake (C-States off), at 100%.")
+                    : UiText.Text("Msg_PowerPlan_AntiStutterWarning", "Keeps the processor at 100% with core parking off."),
+            };
+
+            if (amd)
+            {
+                parts.Add(cStatesOff
+                    ? UiText.Text("Msg_PowerPlan_AmdCStatesNote", "On AMD, the BIOS option Global C-State Control = Disabled is the cleaner way.")
+                    : UiText.Text("Msg_PowerPlan_AmdNote", "On Ryzen 5000, BIOS fixes matter more than the plan."));
+            }
+            else if (AntiStutterPreset.IsIntel(cpuBrand))
+            {
+                parts.Add(UiText.Text("Msg_PowerPlan_IntelNote", "Part of the fix in our test came from ThrottleStop, which ThreadPilot cannot do."));
+            }
+
+            parts.Add(UiText.Text("Msg_PowerPlan_CreatePlanQuestion", "Create the plan? The active plan is not changed."));
+            return string.Join(Environment.NewLine + Environment.NewLine, parts);
+        }
 
         [RelayCommand]
         public async Task LoadPowerPlans()

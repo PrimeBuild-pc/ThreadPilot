@@ -303,6 +303,83 @@ namespace ThreadPilot.Services
             }
         }
 
+        /// <summary>Gets records a created plan so uninstall can remove it, like an imported one; tests replace it.</summary>
+        internal Func<string, IProcessRunner, Task> TrackCreatedPlanAsync { get; init; } = WindowsTweakHistory.TrackPlanAsync;
+
+        /// <summary>Gets the processor name that selects the vendor settings; tests replace it.</summary>
+        internal Func<string> CpuBrand { get; init; } = AntiStutterPreset.ReadCpuBrand;
+
+        public async Task<AntiStutterPlanResult> CreateAntiStutterPlanAsync(bool cStatesOff, CpuTopologySnapshot topology)
+        {
+            ArgumentNullException.ThrowIfNull(topology);
+
+            var guid = AntiStutterPreset.GuidFor(cStatesOff);
+            var name = AntiStutterPreset.NameFor(cStatesOff);
+            var exists = false;
+            var created = false;
+            var success = false;
+
+            try
+            {
+                var plans = await this.GetPowerPlansAsync().ConfigureAwait(false);
+                exists = plans.Any(plan => string.Equals(plan.Guid, guid, StringComparison.OrdinalIgnoreCase));
+                if (!exists)
+                {
+                    var active = plans.FirstOrDefault(plan => plan.IsActive);
+                    if (active == null)
+                    {
+                        return new AntiStutterPlanResult(false, false, guid, name);
+                    }
+
+                    await this.RunRequiredPowerCfgAsync("/duplicatescheme", active.Guid, guid).ConfigureAwait(false);
+                    created = true;
+                    await this.RunRequiredPowerCfgAsync("/changename", guid, name).ConfigureAwait(false);
+                }
+
+                var subgroup = AntiStutterPreset.ProcessorSubgroup.ToString("D");
+                foreach (var (setting, value) in AntiStutterPreset.Values(topology, this.CpuBrand(), cStatesOff))
+                {
+                    var text = value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    await this.RunRequiredPowerCfgAsync("/setacvalueindex", guid, subgroup, setting.ToString("D"), text).ConfigureAwait(false);
+                    await this.RunRequiredPowerCfgAsync("/setdcvalueindex", guid, subgroup, setting.ToString("D"), text).ConfigureAwait(false);
+                }
+
+                await this.TrackCreatedPlanAsync(guid, this.processRunner).ConfigureAwait(false);
+                success = true;
+
+                await this.enhancedLogger.LogUserActionAsync(
+                    "PowerPlanCreated",
+                    $"Created power plan {name}",
+                    $"Guid: {guid}").ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogError(ex, "Failed to create the power plan '{PowerPlan}'", name);
+                await this.enhancedLogger.LogErrorAsync(ex, "PowerPlanService.CreateAntiStutterPlanAsync",
+                    new Dictionary<string, object> { ["PowerPlanGuid"] = guid }).ConfigureAwait(false);
+            }
+            finally
+            {
+                // A half-written copy must not stay behind under a name that promises the preset.
+                if (created && !success)
+                {
+                    await this.RunPowerCfgAsync("/delete", guid).ConfigureAwait(false);
+                }
+            }
+
+            return new AntiStutterPlanResult(success, exists, guid, name);
+        }
+
+        private async Task RunRequiredPowerCfgAsync(params string[] arguments)
+        {
+            var result = await this.RunPowerCfgAsync(arguments).ConfigureAwait(false);
+            if (result.ExitCode != 0)
+            {
+                throw new InvalidOperationException(
+                    $"powercfg {string.Join(' ', arguments)} failed with exit code {result.ExitCode}: {result.StandardError.Trim()}");
+            }
+        }
+
         public async Task<bool> AddCustomPowerPlanFileAsync(string filePath)
         {
             if (!this.TryNormalizePowerPlanPath(filePath, out var normalizedPath, out var validationError))

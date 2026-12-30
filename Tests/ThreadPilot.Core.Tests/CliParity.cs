@@ -30,6 +30,8 @@ namespace ThreadPilot.Core.Tests
             ["PerformanceViewModel.ToggleCoreDetailsCommand"] = "excluded: GUI layout",
             ["PerformanceViewModel.ToggleProcessDetailsCommand"] = "excluded: GUI layout",
             ["PowerPlanViewModel.AddCustomPlanFileCommand"] = "powerplan import",
+            ["PowerPlanViewModel.CreateAntiStutterPlanCommand"] = "powerplan anti-stutter",
+            ["PowerPlanViewModel.CreateCStatesOffPlanCommand"] = "powerplan anti-stutter --cstates-off",
             ["PowerPlanViewModel.DeletePowerPlanCommand"] = "powerplan delete",
             ["PowerPlanViewModel.ImportCustomPlanCommand"] = "powerplan import",
             ["PowerPlanViewModel.LoadPowerPlansCommand"] = "powerplan list",

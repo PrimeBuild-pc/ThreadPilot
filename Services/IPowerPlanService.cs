@@ -32,7 +32,15 @@ namespace ThreadPilot.Services
         Task<PowerPlanModel?> GetPowerPlanByGuidAsync(string powerPlanGuid);
 
         Task<bool> IsPowerPlanChangeNeededAsync(string targetPowerPlanGuid);
+
+        /// <summary>
+        /// Creates (or rewrites) an Anti-stutter plan as a copy of the active plan, without activating it.
+        /// See <see cref="AntiStutterPreset"/>.
+        /// </summary>
+        Task<AntiStutterPlanResult> CreateAntiStutterPlanAsync(bool cStatesOff, CpuTopologySnapshot topology);
     }
+
+    public sealed record AntiStutterPlanResult(bool Success, bool AlreadyExisted, string Guid, string Name);
 
     public class PowerPlanChangedEventArgs : EventArgs
     {

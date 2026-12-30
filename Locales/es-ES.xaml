@@ -1693,4 +1693,18 @@
     <sys:String x:Key="CaptureComparison_AddToBackground">Pasar {0} a segundo plano</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} se ha añadido a las apps en segundo plano de Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} se ha añadido a las apps en segundo plano de Game Boost. Game Boost está desactivado: actívalo en Ajustes.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Crear plan Anti-stutter (recomendado)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Copia del plan activo con el procesador al 100 % y sin core parking. No se activa: asígnalo a un juego.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Crear plan sin C-States</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU siempre al 100 % (C-States desactivados): más calor y más consumo.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Mantiene el procesador al 100 % con el core parking desactivado.&#10;&#10;No es una mejora general de FPS: asígnalo a un solo juego y compara. Los FPS medios pueden ser algo menores; júzgalo por el 1 % low y el frame time.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Igual que Anti-stutter, y además mantiene despiertos todos los núcleos (C-States desactivados).&#10;&#10;La temperatura y el consumo en reposo son mayores y algunas CPU alcanzan un boost menor. Evítalo en un portátil con batería. Pruébalo juego a juego; la variante recomendada es Anti-stutter.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">En Ryzen 5000 las correcciones de BIOS importan más que el plan: actualiza AGESA, configura XMP/EXPO con FCLK 1:1 y Power Supply Idle Control = Typical Current Idle.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">En AMD la forma más limpia es la opción de BIOS Global C-State Control = Disabled: el controlador de inactividad de AMD trata este ajuste de otra manera.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Parte de la mejora en nuestra prueba con Intel vino de ajustes de ThrottleStop, que ThreadPilot no cambia.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">¿Crear el plan? El plan activo no se cambia.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">Creando el plan de energía {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} creado, sin activar. Asígnalo a un juego en la página Reglas.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} ya existía: sus ajustes se han vuelto a escribir. Asígnalo a un juego en la página Reglas.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">No se pudo crear el plan de energía {0}</sys:String>
 </ResourceDictionary>

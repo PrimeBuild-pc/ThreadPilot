@@ -1693,4 +1693,18 @@
     <sys:String x:Key="CaptureComparison_AddToBackground">Move {0} to the background</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} was added to Game Boost's background apps</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} was added to Game Boost's background apps. Game Boost is off: turn it on in Tweaks.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Create Anti-stutter plan (recommended)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Copy of the active plan with the processor at 100% and core parking off. Not activated: bind it to one game.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Create C-States off plan</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU always at 100% (C-States off): hotter and uses more power.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Keeps the processor at 100% with core parking off.&#10;&#10;This is not a general FPS boost: bind it to one game and compare. Average FPS can be slightly lower; judge it by 1% lows and frame time.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Same as Anti-stutter, and also keeps every core awake (C-States off).&#10;&#10;Idle temperature and power draw are higher, and some CPUs boost lower. Avoid it on a laptop on battery. Test it per game; Anti-stutter is the recommended variant.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">On Ryzen 5000, BIOS fixes matter more than the plan: update AGESA, set XMP/EXPO with FCLK 1:1 and Power Supply Idle Control = Typical Current Idle.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">On AMD, the BIOS option Global C-State Control = Disabled is the cleaner way: the AMD idle driver handles this setting differently.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Part of the improvement in our Intel test came from ThrottleStop settings, which ThreadPilot does not change.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">Create the plan? The active plan is not changed.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">Creating power plan {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} created, not activated. Bind it to a game on the Rules page.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} already existed: its settings were written again. Bind it to a game on the Rules page.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Failed to create power plan {0}</sys:String>
 </ResourceDictionary>

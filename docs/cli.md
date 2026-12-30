@@ -32,7 +32,7 @@ Run `tp --help` or `tp <command> --help` for every option.
 | `mask` | `list`, `show`, `create`, `edit`, `duplicate`, `delete` |
 | `rule` | `list`, `show`, `add [--from-pid N \| --process name]`, `edit`, `remove`, `apply-now` |
 | `assoc` | `list`, `add <exe> --plan`, `edit`, `remove` (process → power plan) |
-| `powerplan` | `list`, `active`, `set`, `default`, `import <file.pow>`, `delete` |
+| `powerplan` | `list`, `active`, `set`, `default`, `import <file.pow>`, `delete`, `anti-stutter [--cstates-off]` |
 | `monitor` | `status`, `start`, `stop` |
 | `tweak` | `list`, `get <name>`, `set <name> on\|off` |
 | `gameboost` | `status`, `inspect`, `on`, `off`, `lists show\|add\|remove` |
