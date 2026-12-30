@@ -3,7 +3,7 @@
   <h1>ThreadPilot ✈️</h1>
   <p><strong>Free, open-source CPU scheduling control for Windows 11: CPU Sets, priorities and saved rules, with no limits or nags.</strong><br>Built for the CPUs where scheduling matters: Intel hybrid and AMD X3D / multi-CCD.</p>
   <p>
-    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest/download/Install-ThreadPilot.exe"><img src="assets/download.svg" alt="Download ThreadPilot for Windows (latest installer)" width="300" height="60"></a><br>
+    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest"><img src="assets/download.svg" alt="Download ThreadPilot for Windows (latest release)" width="300" height="60"></a><br>
     <sub><a href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest">Portable ZIP, release notes and SHA-256 checksums</a></sub>
   </p>
   <p>
