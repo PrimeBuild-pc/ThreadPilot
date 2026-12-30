@@ -1615,6 +1615,7 @@
     <sys:String x:Key="Msg_WindowsPriority_SyncFailed">Não foi possível atualizar as prioridades que o Windows aplica às regras salvas.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Failed">A prioridade do Windows para {0} não foi atualizada: {1}</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Foreign">A prioridade do Windows para {0} não foi alterada: outro programa já a definiu.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_RuleManaged">Uma regra salva define a prioridade do Windows para {0}: altere-a na regra.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">O Windows não aplica mais prioridade a {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">O Windows agora aplica a prioridade salva a todo programa chamado {0}, mesmo com o ThreadPilot fechado.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">Regra salva excluída para {0}.</sys:String>

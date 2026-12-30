@@ -1615,6 +1615,7 @@
     <sys:String x:Key="Msg_WindowsPriority_SyncFailed">保存されたルールの Windows 優先度を更新できませんでした。</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Failed">{0} の Windows 優先度は更新されませんでした: {1}</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Foreign">{0} の Windows 優先度は変更されませんでした。別のプログラムがすでに設定しています。</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_RuleManaged">{0} の Windows 優先度は保存済みのルールで設定されています。ルール側で変更してください。</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows は {0} に優先度を適用しなくなりました。</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">ThreadPilot を閉じていても、{0} という名前のすべてのプログラムに保存した優先度が Windows により適用されます。</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">{0} の保存済みルールを削除しました。</sys:String>

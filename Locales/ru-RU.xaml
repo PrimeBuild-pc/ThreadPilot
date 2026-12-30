@@ -1625,6 +1625,7 @@
     <sys:String x:Key="Msg_WindowsPriority_SyncFailed">Не удалось обновить приоритеты, которые Windows применяет для сохранённых правил.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Failed">Приоритет Windows для {0} не обновлён: {1}</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Foreign">Приоритет Windows для {0} не изменён: его уже задала другая программа.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_RuleManaged">Приоритет Windows для {0} задаётся сохранённым правилом: измените его в правиле.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows больше не применяет приоритет к {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">Теперь Windows применяет сохранённый приоритет ко всем программам с именем {0}, даже когда ThreadPilot закрыт.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">Сохранённое правило для {0} удалено.</sys:String>

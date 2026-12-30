@@ -1615,6 +1615,7 @@
     <sys:String x:Key="Msg_WindowsPriority_SyncFailed">Tidak dapat memperbarui prioritas yang diterapkan Windows untuk aturan tersimpan.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Failed">Prioritas Windows untuk {0} tidak diperbarui: {1}</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Foreign">Prioritas Windows untuk {0} tidak diubah: program lain sudah mengaturnya.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_RuleManaged">Aturan tersimpan menetapkan prioritas Windows untuk {0}: ubah di aturan tersebut.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows tidak lagi menerapkan prioritas pada {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">Windows kini menerapkan prioritas tersimpan pada setiap program bernama {0}, meski ThreadPilot ditutup.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">Aturan tersimpan untuk {0} dihapus.</sys:String>

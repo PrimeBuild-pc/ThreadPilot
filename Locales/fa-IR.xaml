@@ -1615,6 +1615,7 @@
     <sys:String x:Key="Msg_WindowsPriority_SyncFailed">به‌روزرسانی اولویت‌هایی که Windows برای قوانین ذخیره‌شده اعمال می‌کند ممکن نشد.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Failed">اولویت Windows برای {0} به‌روز نشد: {1}</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Foreign">اولویت Windows برای {0} تغییر نکرد: برنامه دیگری قبلاً آن را تنظیم کرده است.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_RuleManaged">یک قانون ذخیره‌شده اولویت Windows را برای {0} تعیین می‌کند: آن را در قانون تغییر دهید.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows دیگر اولویتی به {0} اعمال نمی‌کند.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">اکنون Windows اولویت ذخیره‌شده را به هر برنامه‌ای با نام {0} اعمال می‌کند، حتی وقتی ThreadPilot بسته است.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">قانون ذخیره‌شده برای {0} حذف شد.</sys:String>

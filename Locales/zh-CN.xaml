@@ -1625,6 +1625,7 @@
     <sys:String x:Key="Msg_WindowsPriority_SyncFailed">无法更新 Windows 为已保存规则应用的优先级。</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Failed">未更新 {0} 的 Windows 优先级：{1}</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Foreign">未更改 {0} 的 Windows 优先级：其他程序已设置。</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_RuleManaged">已保存的规则设置了 {0} 的 Windows 优先级：请在规则中更改。</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows 不再为 {0} 应用优先级。</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">现在，即使 ThreadPilot 已关闭，Windows 也会将保存的优先级应用于所有名为 {0} 的程序。</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">已删除 {0} 的已保存规则。</sys:String>

@@ -1625,6 +1625,7 @@
     <sys:String x:Key="Msg_WindowsPriority_SyncFailed">Impossible de mettre à jour les priorités que Windows applique pour les règles enregistrées.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Failed">La priorité Windows de {0} n'a pas été mise à jour : {1}</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Foreign">La priorité Windows de {0} n'a pas été modifiée : un autre programme l'a déjà définie.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_RuleManaged">Une règle enregistrée définit la priorité Windows de {0} : modifiez-la dans la règle.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows n'applique plus de priorité à {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">Windows applique désormais la priorité enregistrée à tout programme nommé {0}, même quand ThreadPilot est fermé.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">Règle enregistrée supprimée pour {0}.</sys:String>

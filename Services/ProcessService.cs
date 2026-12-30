@@ -1093,6 +1093,9 @@ namespace ThreadPilot.Services
             }).ConfigureAwait(false);
         }
 
+        /// <summary>Replaced by a fake in tests.</summary>
+        internal IWindowsPriorityRegistry PriorityRegistry { get; init; } = new WindowsPriorityRegistry();
+
         public async Task<bool> SetRegistryPriorityAsync(ProcessModel process, bool enable, ProcessPriorityClass priority)
         {
             ArgumentNullException.ThrowIfNull(process);
@@ -1118,36 +1121,27 @@ namespace ThreadPilot.Services
                 return false;
             }
 
-            return await Task.Run(() =>
+            var (refusal, success) = await Task.Run<(string?, bool)>(() =>
             {
                 try
                 {
-                    var imageKeyPath = @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\" + imageName;
-                    var priorityValue = priority switch
-                    {
-                        ProcessPriorityClass.Idle => 1,
-                        ProcessPriorityClass.BelowNormal => 5,
-                        ProcessPriorityClass.AboveNormal => 6,
-                        ProcessPriorityClass.High => 3,
-                        _ => 2,
-                    };
-                    RegistryTweakHistory.Write(
-                        Microsoft.Win32.Registry.LocalMachine,
-                        imageKeyPath + @"\PerfOptions",
-                        "CpuPriorityClass",
-                        enable ? priorityValue : null,
-                        Microsoft.Win32.RegistryValueKind.DWord);
-
-                    this.AuditProcessOperation("SetProcessPriority", process.Name, success: true);
-
-                    return true;
+                    var reason = WindowsPriorityRuleService.SetToggle(
+                        this.PriorityRegistry,
+                        process.ExecutablePath,
+                        enable,
+                        WindowsPriorityRulePolicy.CpuValue(priority) ?? 2);
+                    return (reason, reason == null);
                 }
                 catch (Exception)
                 {
-                    this.AuditProcessOperation("SetProcessPriority", process.Name, success: false);
-                    return false;
+                    return (null, false);
                 }
             }).ConfigureAwait(false);
+
+            this.AuditProcessOperation("SetProcessPriority", process.Name, success);
+
+            // The caller shows the message, so the user learns why nothing changed.
+            return refusal == null ? success : throw new InvalidOperationException(refusal);
         }
 
         // A plain file name: no folders, no "..", nothing Windows rejects in a file name.

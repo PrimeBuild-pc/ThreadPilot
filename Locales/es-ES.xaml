@@ -1625,6 +1625,7 @@
     <sys:String x:Key="Msg_WindowsPriority_SyncFailed">No se pudieron actualizar las prioridades que Windows aplica a las reglas guardadas.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Failed">No se actualizó la prioridad de Windows para {0}: {1}</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Foreign">No se cambió la prioridad de Windows para {0}: otro programa ya la había fijado.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_RuleManaged">Una regla guardada define la prioridad de Windows para {0}: cámbiela en la regla.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows ya no aplica ninguna prioridad a {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">Windows aplica ahora la prioridad guardada a todos los programas llamados {0}, incluso con ThreadPilot cerrado.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">Regla guardada eliminada para {0}.</sys:String>

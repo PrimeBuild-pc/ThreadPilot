@@ -1615,6 +1615,7 @@
     <sys:String x:Key="Msg_WindowsPriority_SyncFailed">저장된 규칙에 대해 Windows가 적용하는 우선 순위를 업데이트할 수 없습니다.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Failed">{0}의 Windows 우선 순위가 업데이트되지 않았습니다: {1}</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Foreign">{0}의 Windows 우선 순위를 변경하지 않았습니다. 다른 프로그램이 이미 설정했습니다.</sys:String>
+    <sys:String x:Key="Msg_WindowsPriority_RuleManaged">저장된 규칙이 {0}의 Windows 우선순위를 설정합니다. 규칙에서 변경하세요.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows가 더 이상 {0}에 우선 순위를 적용하지 않습니다.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">이제 ThreadPilot이 닫혀 있어도 Windows가 {0}이라는 모든 프로그램에 저장된 우선 순위를 적용합니다.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">{0}의 저장된 규칙을 삭제했습니다.</sys:String>
