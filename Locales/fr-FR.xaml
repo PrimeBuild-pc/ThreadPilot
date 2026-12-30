@@ -911,7 +911,7 @@
     <sys:String x:Key="CaptureComparison_Arm">Choisir le jeu…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Démarrer le segment</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">Images détectées. Démarrez quand vous êtes prêt, ou appuyez sur Ctrl+Alt+F9 en jeu.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 est requis (Program Files).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 / 2.6.1 est requis (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Plusieurs copies du jeu sont ouvertes. Fermez les autres et réessayez.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Délai dépassé en attendant les images.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">Le PC s’est mis en veille pendant la capture, elle a donc été rejetée. Recommencez l’enregistrement.</sys:String>
@@ -1692,6 +1692,16 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Conformes à la suggestion : {0} sur {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU prise au jeu</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Mettre {0} en arrière-plan</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">Aucune saccade : aucune image au-dessus de {0} ms.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">{0} saccades : images au-dessus de {1} ms, sur {2}.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">La trace de l'ordonnanceur a perdu des événements : ces saccades ne sont pas attribuées.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">Saccades non attribuées : la trace de l'ordonnanceur n'a pas fonctionné.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} saccades sur {2} coïncident avec {0} utilisant le processeur pendant que le jeu l'attendait ({3} ms au total ; aussi dans {4} % des images normales).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} saccades sur {2} coïncident avec des interruptions de {0} sur le processeur du jeu ({3} ms au total ; aussi dans {4} % des images normales).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">{0} saccades : le jeu avait son processeur. Cause non trouvée.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">{0} saccades : c'est le jeu qui attendait (GPU, disque ou verrou). Cause non trouvée.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">Une coïncidence ne prouve pas la cause. Changez une seule chose, capturez à nouveau et comparez.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">Saccades</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} a été ajouté aux applications en arrière-plan de Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} a été ajouté aux applications en arrière-plan de Game Boost. Game Boost est désactivé : activez-le dans les réglages.</sys:String>
     <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Créer le mode Anti-saccades (recommandé)</sys:String>

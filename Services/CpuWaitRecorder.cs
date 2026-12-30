@@ -17,15 +17,19 @@ internal sealed class CpuWaitRecorder : IDisposable
     private const uint ThreadFlag = 0x00000002;
     private const uint ContextSwitchFlag = 0x00000010;
     private const uint DispatcherFlag = 0x00000800; // ReadyThread
+    private const uint DpcFlag = 0x00000020;
+    private const uint InterruptFlag = 0x00000040;
 
     private const int TopCount = 5;
 
     private static readonly Guid ThreadGuid = new("3d6fa8d1-fe05-11d0-9dda-00c04fd7ba7c");
+    private static readonly Guid PerfInfoGuid = new("ce1dbfb4-137e-4da6-87b0-3f59aa102cbc");
 
     private readonly CancellationTokenSource stop = new();
     private readonly CpuWaitAccumulator accumulator;
     private readonly Dictionary<int, string> names = new();
     private readonly Task<string?> session;
+    private long lost;
 
     private CpuWaitRecorder(int gamePid)
     {
@@ -46,6 +50,15 @@ internal sealed class CpuWaitRecorder : IDisposable
         return this.accumulator.Top(this.names, TopCount);
     }
 
+    // For the capture's slow frames, after StopAsync returned a result. Null when there is nothing to match.
+    internal StutterReport? Attribute(IReadOnlyList<CapturedFrame> frames)
+    {
+        var modules = DriverInterruptTracer.ReadDriverModules();
+        return StutterAttribution.Analyze(frames, this.accumulator, this.names,
+            routine => modules is { } m ? DriverInterruptTracer.FindModule(routine, m.Bases, m.Names) : DriverInterruptTracer.UnknownDriver,
+            System.Diagnostics.Stopwatch.Frequency, this.lost);
+    }
+
     public void Dispose() => this.stop.Cancel();
 
     private void AddNames()
@@ -62,8 +75,8 @@ internal sealed class CpuWaitRecorder : IDisposable
         }
 
         // A capture lasts 30 seconds; the limit only covers a recorder that was never stopped.
-        return KernelTraceSession.Run(SessionName, ProcessFlag | ThreadFlag | ContextSwitchFlag | DispatcherFlag,
-            callback, this.accumulator, TimeSpan.FromMinutes(2), this.stop.Token);
+        return KernelTraceSession.Run(SessionName, ProcessFlag | ThreadFlag | ContextSwitchFlag | DispatcherFlag | DpcFlag | InterruptFlag,
+            callback, this.accumulator, TimeSpan.FromMinutes(2), this.stop.Token, dropped => this.lost = dropped);
     }
 
     /// <summary>EVENT_RECORD callback on the ProcessTrace thread. Must not throw.</summary>
@@ -71,7 +84,9 @@ internal sealed class CpuWaitRecorder : IDisposable
     private static unsafe void OnEvent(byte* record)
     {
         // EVENT_RECORD (x64): TimeStamp 16, ProviderId 24, Opcode 45, ProcessorNumber 80, UserDataLength 86, UserData 96, UserContext 104
-        if (*(Guid*)(record + 24) != ThreadGuid)
+        var provider = *(Guid*)(record + 24);
+        var thread = provider == ThreadGuid;
+        if (!thread && provider != PerfInfoGuid)
         {
             return;
         }
@@ -82,7 +97,15 @@ internal sealed class CpuWaitRecorder : IDisposable
         // Flag 0x200 (processor index): the CPU number takes both bytes, otherwise only the first.
         var processor = (*(ushort*)(record + 4) & 0x200) != 0 ? *(ushort*)(record + 80) : record[80];
         var accumulator = (CpuWaitAccumulator)GCHandle.FromIntPtr(*(nint*)(record + 104)).Target!;
-        if (opcode == 36 && length >= 15)        // CSwitch: new thread, old thread, ..., old thread state at 14
+        if (!thread)
+        {
+            // ISR, ISR-MSI, ThreadDPC, DPC, TimerDPC: InitialTime and routine, as in DriverInterruptTracer.
+            if (opcode is 50 or 66 or 67 or 68 or 69 && length >= 16)
+            {
+                accumulator.Interrupt(processor, *(long*)data, *(long*)(record + 16), *(ulong*)(data + 8));
+            }
+        }
+        else if (opcode == 36 && length >= 15)        // CSwitch: new thread, old thread, ..., old thread state at 14
         {
             accumulator.Switch(processor, *(long*)(record + 16), *(int*)data, *(int*)(data + 4), data[14]);
         }
@@ -112,6 +135,25 @@ internal sealed class CpuWaitAccumulator
     private readonly Dictionary<int, long> waited = new();      // process -> ticks it made the game wait
     private readonly Dictionary<int, Cpu> cpus = new();
 
+    // Per-frame attribution. A capture is short, so these stay in memory; the cap only covers a runaway trace.
+    private const int MaxIntervals = 4_000_000;
+
+    // A game thread that could run, while this process had the CPU it then got.
+    internal List<(long Start, long End, int Thread, int Process)> Delays { get; } = new();
+
+    // A game thread on a CPU.
+    internal List<(long Start, long End, int Thread)> Runs { get; } = new();
+
+    // A driver's ISR or DPC on a CPU a game thread was holding: the thread is stopped without a context switch.
+    internal List<(long Start, long End, int Thread, ulong Routine)> Interrupts { get; } = new();
+
+    internal long FirstSwitch { get; private set; }
+
+    internal long LastSwitch { get; private set; }
+
+    // True when a list reached its cap: the end of the capture is missing.
+    internal bool Truncated { get; private set; }
+
     internal CpuWaitAccumulator(int gamePid, long ticksPerSecond)
     {
         this.gamePid = gamePid;
@@ -132,13 +174,19 @@ internal sealed class CpuWaitAccumulator
         this.Switches++;
         if (!this.cpus.TryGetValue(processor, out var cpu)) this.cpus[processor] = cpu = new();
 
+        if (this.FirstSwitch == 0) this.FirstSwitch = time;
+        this.LastSwitch = Math.Max(this.LastSwitch, time);
+
         if (cpu.Since != 0)
         {
-            cpu.Slices[cpu.Next] = (this.threads.GetValueOrDefault(oldThread), cpu.Since, time);
+            var old = this.threads.GetValueOrDefault(oldThread);
+            cpu.Slices[cpu.Next] = (old, cpu.Since, time);
             cpu.Next = (cpu.Next + 1) % History;
+            if (old == this.gamePid) this.Add(this.Runs, (cpu.Since, time, oldThread));
         }
 
         cpu.Since = time;
+        cpu.Thread = newThread;
 
         if (this.runnable.Remove(newThread, out var since))
         {
@@ -151,6 +199,7 @@ internal sealed class CpuWaitAccumulator
                 if (process != 0 && process != this.gamePid)
                 {
                     this.waited[process] = this.waited.GetValueOrDefault(process) + (end - Math.Max(start, since));
+                    this.Add(this.Delays, (Math.Max(start, since), end, newThread, process));
                 }
             }
         }
@@ -160,6 +209,20 @@ internal sealed class CpuWaitAccumulator
         {
             this.runnable[oldThread] = time;
         }
+    }
+
+    internal void Interrupt(int processor, long start, long end, ulong routine)
+    {
+        if (end > start && this.cpus.TryGetValue(processor, out var cpu) && this.threads.GetValueOrDefault(cpu.Thread) == this.gamePid)
+        {
+            this.Add(this.Interrupts, (start, end, cpu.Thread, routine));
+        }
+    }
+
+    private void Add<T>(List<T> list, T item)
+    {
+        if (list.Count < MaxIntervals) list.Add(item);
+        else this.Truncated = true;
     }
 
     internal ProcessWait[] Top(IReadOnlyDictionary<int, string> names, int count) =>
@@ -176,5 +239,6 @@ internal sealed class CpuWaitAccumulator
         public readonly (int Process, long Start, long End)[] Slices = new (int, long, long)[History];
         public int Next;
         public long Since;
+        public int Thread;
     }
 }

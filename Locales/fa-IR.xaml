@@ -901,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">انتخاب بازی…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">شروع بازه</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">فریم‌ها شناسایی شدند. هر وقت آماده بودید شروع کنید یا در بازی Ctrl+Alt+F9 را بزنید.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">به Intel PresentMon 2.6.0 (در Program Files) نیاز است.</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">به Intel PresentMon 2.6.0 / 2.6.1 (در Program Files) نیاز است.</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">چند نمونه از بازی در حال اجراست. موارد اضافی را ببندید و دوباره تلاش کنید.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">مهلت انتظار برای فریم‌ها تمام شد.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">رایانه هنگام ضبط به خواب رفت، بنابراین ضبط کنار گذاشته شد. دوباره ضبط کنید.</sys:String>
@@ -1692,6 +1692,16 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">مطابق پیشنهاد: {0} از {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU گرفته‌شده از بازی</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">انتقال {0} به پس‌زمینه</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">لکنتی نیست: هیچ فریمی بالاتر از {0} میلی‌ثانیه نبود.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">تعداد لکنت‌ها: {0} (فریم‌های بالاتر از {1} میلی‌ثانیه، از {2}).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">ردیابی زمان‌بندی رویدادهایی را از دست داد، بنابراین این لکنت‌ها نسبت داده نمی‌شوند.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">لکنت‌ها نسبت داده نشدند: ردیابی زمان‌بندی اجرا نشد.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} لکنت از {2} همزمان است با استفادهٔ {0} از پردازنده در حالی که بازی منتظر آن بود (در مجموع {3} میلی‌ثانیه؛ در {4}٪ فریم‌های عادی نیز).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} لکنت از {2} همزمان است با وقفه‌های {0} روی پردازندهٔ بازی (در مجموع {3} میلی‌ثانیه؛ در {4}٪ فریم‌های عادی نیز).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">لکنت‌هایی که بازی پردازنده را در اختیار داشت: {0}. علت پیدا نشد.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">لکنت‌هایی که خود بازی منتظر بود (پردازندهٔ گرافیکی، دیسک یا قفل): {0}. علت پیدا نشد.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">همزمانی علت را ثابت نمی‌کند. فقط یک چیز را تغییر دهید، دوباره ضبط کنید و مقایسه کنید.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">لکنت‌ها</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} به برنامه‌های پس‌زمینهٔ Game Boost اضافه شد</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} به برنامه‌های پس‌زمینهٔ Game Boost اضافه شد. Game Boost خاموش است: آن را از تنظیمات روشن کنید.</sys:String>
     <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">ساخت طرح Anti-stutter (پیشنهادی)</sys:String>

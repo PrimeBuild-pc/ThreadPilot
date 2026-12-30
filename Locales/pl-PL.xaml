@@ -901,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">Wybierz grę…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Rozpocznij segment</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">Wykryto klatki. Rozpocznij, gdy będziesz gotowy, lub naciśnij Ctrl+Alt+F9 w grze.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Wymagany jest Intel PresentMon 2.6.0 (Program Files).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Wymagany jest Intel PresentMon 2.6.0 / 2.6.1 (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Działa kilka kopii gry. Zamknij nadmiarowe i spróbuj ponownie.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Upłynął limit czasu oczekiwania na klatki.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">Komputer przeszedł w stan uśpienia podczas przechwytywania, więc zostało ono odrzucone. Nagraj je ponownie.</sys:String>
@@ -1692,6 +1692,16 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Zgodne z sugestią: {0} z {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU zabrane grze</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Przenieś {0} w tło</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">Brak przycięć: żadna klatka nie przekroczyła {0} ms.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">Przycięcia: {0} (klatki powyżej {1} ms, z {2}).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">Śledzenie planisty zgubiło zdarzenia, więc te przycięcia nie są przypisywane.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">Nie przypisano przycięć: śledzenie planisty nie działało.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} z {2} przycięć zbiega się z użyciem procesora przez {0}, gdy gra na niego czekała (łącznie {3} ms; także w {4}% zwykłych klatek).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} z {2} przycięć zbiega się z przerwaniami {0} na procesorze gry (łącznie {3} ms; także w {4}% zwykłych klatek).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">Przycięcia, przy których gra miała procesor: {0}. Nie znaleziono przyczyny.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">Przycięcia, przy których sama gra czekała (GPU, dysk lub blokada): {0}. Nie znaleziono przyczyny.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">Zbieżność w czasie nie dowodzi przyczyny. Zmień jedną rzecz, nagraj ponownie i porównaj.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">Przycięcia</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">Dodano {0} do aplikacji w tle Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">Dodano {0} do aplikacji w tle Game Boost. Game Boost jest wyłączony: włącz go w ustawieniach.</sys:String>
     <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Utwórz plan Anti-stutter (zalecany)</sys:String>

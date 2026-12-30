@@ -75,7 +75,7 @@ namespace ThreadPilot.ViewModels
         // Who waited the game for at least this long in a 30 s capture is worth an action.
         private const double MinimumWaitMs = 20;
 
-        internal string[] BackgroundCandidates(IEnumerable<ProcessWait> waits)
+        internal string[] BackgroundCandidates(IEnumerable<ProcessWait> waits, double minimumMs = MinimumWaitMs)
         {
             var settings = this.settingsService?.Settings;
             if (settings == null)
@@ -86,7 +86,7 @@ namespace ThreadPilot.ViewModels
             var system = new ProcessFilterService();
             return waits
                 .GroupBy(w => GameBoostProcessLists.Normalize(w.Name), w => w.Ms, StringComparer.OrdinalIgnoreCase)
-                .Where(g => g.Max() >= MinimumWaitMs
+                .Where(g => g.Max() >= minimumMs
                     && !g.Key.StartsWith("PID ", StringComparison.Ordinal)
                     && !g.Key.StartsWith("PresentMon", StringComparison.OrdinalIgnoreCase)
                     && !g.Key.Equals("ThreadPilot", StringComparison.OrdinalIgnoreCase)

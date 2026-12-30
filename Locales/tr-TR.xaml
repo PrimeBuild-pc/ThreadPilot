@@ -901,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">Oyun seç…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Bölümü başlat</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">Kareler algılandı. Hazır olduğunuzda başlatın veya oyunda Ctrl+Alt+F9 tuşlarına basın.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 gerekli (Program Files).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 / 2.6.1 gerekli (Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Oyunun birkaç kopyası çalışıyor. Fazlalarını kapatıp yeniden deneyin.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Kare beklerken zaman aşımı oldu.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">Yakalama sırasında bilgisayar uyku moduna geçti, bu yüzden yakalama atıldı. Yeniden kaydedin.</sys:String>
@@ -1692,6 +1692,16 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Önerildiği gibi: {0} / {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">Oyundan alınan CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">{0} uygulamasını arka plana al</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">Takılma yok: {0} ms üzerinde kare yok.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">{0} takılma: {2} kare içinde {1} ms üzerindekiler.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">Zamanlama izlemesi olay kaybetti, bu nedenle bu takılmalar ilişkilendirilmiyor.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">Takılmalar ilişkilendirilmedi: zamanlama izlemesi çalışmadı.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{2} takılmadan {1} tanesi, oyun işlemciyi beklerken {0} uygulamasının işlemciyi kullanmasıyla çakışıyor (toplam {3} ms; normal karelerin %{4} kadarında da var).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{2} takılmadan {1} tanesi, oyunun işlemcisindeki {0} kesmeleriyle çakışıyor (toplam {3} ms; normal karelerin %{4} kadarında da var).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">{0} takılma: oyunun işlemcisi elindeydi. Neden bulunamadı.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">{0} takılma: bekleyen oyunun kendisiydi (GPU, disk veya kilit). Neden bulunamadı.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">Aynı anda olması nedeni kanıtlamaz. Tek bir şeyi değiştirin, yeniden kaydedin ve karşılaştırın.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">Takılmalar</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0}, Game Boost arka plan uygulamalarına eklendi</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0}, Game Boost arka plan uygulamalarına eklendi. Game Boost kapalı: ayarlardan açın.</sys:String>
     <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Anti-stutter planı oluştur (önerilen)</sys:String>

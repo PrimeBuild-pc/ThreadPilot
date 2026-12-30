@@ -901,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">Вибрати гру…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Почати відрізок</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">Кадри виявлено. Почніть, коли будете готові, або натисніть Ctrl+Alt+F9 у грі.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Потрібен Intel PresentMon 2.6.0 (у Program Files).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Потрібен Intel PresentMon 2.6.0 / 2.6.1 (у Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Запущено кілька копій гри. Закрийте зайві та спробуйте ще раз.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Час очікування кадрів минув.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">Під час захоплення комп’ютер перейшов у сплячий режим, тому запис відкинуто. Запишіть його ще раз.</sys:String>
@@ -1692,6 +1692,16 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Як рекомендовано: {0} з {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU, відібраний у гри</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Перевести {0} у фон</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">Ривків немає: жоден кадр не перевищив {0} мс.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">Ривків: {0} (кадри довші за {1} мс, усього кадрів {2}).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">Трасування планувальника втратило події, тому ці ривки не зіставляються.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">Ривки не зіставлено: трасування планувальника не працювало.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} з {2} ривків збігаються з тим, що {0} займав процесор, поки гра на нього чекала (усього {3} мс; також у {4}% звичайних кадрів).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} з {2} ривків збігаються з перериваннями {0} на процесорі гри (усього {3} мс; також у {4}% звичайних кадрів).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">Ривки, коли процесор був у гри: {0}. Причину не знайдено.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">Ривки, коли сама гра чогось чекала (GPU, диск або блокування): {0}. Причину не знайдено.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">Збіг у часі не доводить причину. Змініть щось одне, запишіть знову та порівняйте.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">Ривки</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} додано до фонових програм Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} додано до фонових програм Game Boost. Game Boost вимкнено: увімкніть його в налаштуваннях.</sys:String>
     <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Створити схему Anti-stutter (рекомендовано)</sys:String>

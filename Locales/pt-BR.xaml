@@ -901,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">Escolher jogo…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">Iniciar segmento</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">Quadros detectados. Comece quando estiver pronto ou pressione Ctrl+Alt+F9 no jogo.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">É necessário o Intel PresentMon 2.6.0 (Arquivos de Programas).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">É necessário o Intel PresentMon 2.6.0 / 2.6.1 (Arquivos de Programas).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">Várias cópias do jogo estão em execução. Feche as extras e tente de novo.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">Tempo esgotado aguardando quadros.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">O PC entrou em suspensão durante a captura, por isso ela foi descartada. Grave novamente.</sys:String>
@@ -1692,6 +1692,16 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Como sugerido: {0} de {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU tirada do jogo</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Mover {0} para segundo plano</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">Sem engasgos: nenhum quadro acima de {0} ms.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">{0} engasgos: quadros acima de {1} ms, de um total de {2}.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">O rastreamento do agendador perdeu eventos, por isso esses engasgos não são atribuídos.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">Os engasgos não foram atribuídos: o rastreamento do agendador não foi executado.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} de {2} engasgos coincidem com {0} usando a CPU enquanto o jogo esperava por ela ({3} ms no total; também em {4}% dos quadros normais).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} de {2} engasgos coincidem com interrupções de {0} na CPU do jogo ({3} ms no total; também em {4}% dos quadros normais).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">{0} engasgos: o jogo tinha a sua CPU. Causa não encontrada.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">{0} engasgos: o próprio jogo estava esperando (GPU, disco ou um bloqueio). Causa não encontrada.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">Coincidir não prova a causa. Mude uma coisa, capture novamente e compare.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">Engasgos</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} foi adicionado aos apps em segundo plano do Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} foi adicionado aos apps em segundo plano do Game Boost. O Game Boost está desligado: ative-o em Ajustes.</sys:String>
     <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Criar plano Anti-stutter (recomendado)</sys:String>

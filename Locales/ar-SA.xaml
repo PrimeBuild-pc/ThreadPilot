@@ -901,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">اختيار اللعبة…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">بدء المقطع</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">رُصدت الإطارات. ابدأ عندما تكون جاهزًا، أو اضغط Ctrl+Alt+F9 داخل اللعبة.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">يلزم Intel PresentMon 2.6.0 (في Program Files).</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">يلزم Intel PresentMon 2.6.0 / 2.6.1 (في Program Files).</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">تعمل عدة نسخ من اللعبة. أغلق الزائدة وحاول مجددًا.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">انتهت مهلة انتظار الإطارات.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">دخل الكمبيوتر في وضع السكون أثناء الالتقاط، لذلك تم تجاهله. سجّله مرة أخرى.</sys:String>
@@ -1692,6 +1692,16 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">مطابقة للمقترح: {0} من {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">المعالج المأخوذ من اللعبة</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">نقل {0} إلى الخلفية</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">لا يوجد تقطّع: لا يوجد إطار يتجاوز {0} مللي ثانية.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">حالات التقطّع: {0} (إطارات تتجاوز {1} مللي ثانية، من أصل {2}).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">فقد تتبّع الجدولة بعض الأحداث، لذلك لم تُنسب حالات التقطّع هذه.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">لم تُنسب حالات التقطّع: لم يعمل تتبّع الجدولة.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">{1} من أصل {2} من حالات التقطّع تتزامن مع استخدام {0} للمعالج بينما كانت اللعبة تنتظره ({3} مللي ثانية إجمالًا؛ ويحدث ذلك أيضًا في {4}% من الإطارات العادية).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">{1} من أصل {2} من حالات التقطّع تتزامن مع مقاطعات من {0} على معالج اللعبة ({3} مللي ثانية إجمالًا؛ ويحدث ذلك أيضًا في {4}% من الإطارات العادية).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">حالات تقطّع كان المعالج فيها متاحًا للعبة: {0}. لم يُعثر على السبب.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">حالات تقطّع كانت اللعبة نفسها تنتظر فيها (معالج الرسوميات أو القرص أو قفل): {0}. لم يُعثر على السبب.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">التزامن لا يثبت السبب. غيّر شيئًا واحدًا ثم أعد الالتقاط وقارن.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">التقطّع</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">تمت إضافة {0} إلى تطبيقات الخلفية في Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">تمت إضافة {0} إلى تطبيقات الخلفية في Game Boost. ‏Game Boost متوقف: شغّله من الإعدادات.</sys:String>
     <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">إنشاء خطة Anti-stutter (موصى بها)</sys:String>

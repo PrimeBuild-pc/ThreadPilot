@@ -901,7 +901,7 @@
     <sys:String x:Key="CaptureComparison_Arm">게임 선택…</sys:String>
     <sys:String x:Key="CaptureComparison_StartSegment">구간 시작</sys:String>
     <sys:String x:Key="CaptureComparison_Hotkey">프레임이 감지되었습니다. 준비되면 시작하거나 게임에서 Ctrl+Alt+F9를 누르세요.</sys:String>
-    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0(Program Files)이 필요합니다.</sys:String>
+    <sys:String x:Key="CaptureComparison_RecorderMissing">Intel PresentMon 2.6.0 / 2.6.1(Program Files)이 필요합니다.</sys:String>
     <sys:String x:Key="CaptureComparison_MultipleInstances">게임 인스턴스가 여러 개 실행 중입니다. 나머지를 닫고 다시 시도하세요.</sys:String>
     <sys:String x:Key="CaptureComparison_Timeout">프레임 대기 시간이 초과되었습니다.</sys:String>
     <sys:String x:Key="CaptureComparison_Suspended">캡처 중에 PC가 절전 모드로 전환되어 캡처를 폐기했습니다. 다시 기록하세요.</sys:String>
@@ -1692,6 +1692,16 @@
     <sys:String x:Key="SystemTweaksView_SummaryFormat">권장 상태와 일치: {0}/{1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">게임에서 빼앗긴 CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">{0}을(를) 백그라운드로 이동</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterNone">끊김 없음: {0}ms를 넘는 프레임이 없습니다.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCount">끊김 {0}건: 전체 {2}개 프레임 중 {1}ms 초과.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterLost">스케줄링 추적에서 이벤트가 누락되어 이 끊김은 원인을 지정하지 않습니다.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterUnavailable">끊김의 원인을 지정하지 못했습니다: 스케줄링 추적이 실행되지 않았습니다.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterProcess">끊김 {2}건 중 {1}건이 게임이 CPU를 기다리는 동안 {0}이(가) CPU를 사용한 것과 겹칩니다(총 {3}ms, 정상 프레임의 {4}%에서도 발생).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterDriver">끊김 {2}건 중 {1}건이 게임 CPU에서 발생한 {0}의 인터럽트와 겹칩니다(총 {3}ms, 정상 프레임의 {4}%에서도 발생).</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterRunning">끊김 {0}건: 게임이 CPU를 사용하고 있었습니다. 원인을 찾지 못했습니다.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterWaiting">끊김 {0}건: 게임 자체가 대기 중이었습니다(GPU, 디스크 또는 잠금). 원인을 찾지 못했습니다.</sys:String>
+    <sys:String x:Key="CaptureComparison_StutterCaveat">동시에 발생했다고 원인이 증명되지는 않습니다. 한 가지만 바꾸고 다시 캡처해 비교하세요.</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextStutter">끊김</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0}을(를) Game Boost 백그라운드 앱에 추가했습니다</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0}을(를) Game Boost 백그라운드 앱에 추가했습니다. Game Boost가 꺼져 있습니다. 조정 화면에서 켜세요.</sys:String>
     <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Anti-stutter 전원 계획 만들기(권장)</sys:String>
