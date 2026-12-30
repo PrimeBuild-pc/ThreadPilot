@@ -881,6 +881,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Diagnostica gioco</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Confronta due catture</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">Scatti ancora quando compaiono nuovi effetti? Può essere la compilazione degli shader:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Salva il rapporto modificato…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Registra o carica due run della stessa scena, poi confronta i tempi dei frame.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">Carica CSV…</sys:String>

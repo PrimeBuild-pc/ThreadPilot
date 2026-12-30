@@ -881,6 +881,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Spieleinstellungen prüfen</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Zwei Aufzeichnungen vergleichen</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">Ruckelt es noch, wenn neue Effekte erscheinen? Die Shader-Kompilierung kann die Ursache sein:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Bearbeiteten Bericht speichern…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Zwei Läufe derselben Szene aufnehmen oder laden, dann Frametimes vergleichen.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">CSV laden…</sys:String>

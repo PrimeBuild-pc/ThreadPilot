@@ -4,6 +4,9 @@ All notable changes to this project are documented in this file.
 
 ## v1.12.0 - One rule for all games, contention ranking and 20 languages
 
+- The sidebar now lists Tweaks and Interrupts after Rules, with Diagnostics and Activity last.
+- Diagnostics no longer shows a half-filled page on the first visit: only the loading indicator is visible until everything is ready.
+- Diagnostics links to [SCSKiller](https://github.com/BlueHeisenberg/SCSKiller), a separate app for shader compilation stutter.
 - The CPU core and thread summary under the sidebar is no longer missing when ThreadPilot started in the tray.
 - A Windows colour or theme change (including turning High Contrast on and off) no longer replaces the light or dark theme chosen in Settings.
 - A saved CPU affinity is checked once more after a process starts (90 seconds by default) and restored if the process changed it, as some games do while loading. On by default, also for existing rules; each rule can turn it off or change the delay (#257).

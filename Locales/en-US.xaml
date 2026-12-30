@@ -881,6 +881,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Inspect game settings</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Compare two captures</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">Still stuttering when new effects appear? Shader compilation can be the cause:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Save edited report…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Record or load two runs of the same scene, then compare frame times.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">Load CSV…</sys:String>

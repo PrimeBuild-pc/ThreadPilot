@@ -19,6 +19,7 @@ namespace ThreadPilot.Core.Tests
             ["MasksViewModel.CreateMaskCommand"] = "mask create",
             ["MasksViewModel.DeleteMaskCommand"] = "mask delete",
             ["MasksViewModel.DuplicateMaskCommand"] = "mask duplicate",
+            ["PerformanceViewModel.OpenScsKillerCommand"] = "excluded: opens a web page",
             ["PerformanceViewModel.ClearHistoricalDataCommand"] = "perf clear-history",
             ["PerformanceViewModel.CreateRuleFromSelectedProcessCommand"] = "rule add --from-pid",
             ["PerformanceViewModel.HidePopupCommand"] = "excluded: GUI popup",

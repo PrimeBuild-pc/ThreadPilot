@@ -871,6 +871,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Перевірка налаштувань гри</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Порівняти два записи</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">Досі є ривки, коли з’являються нові ефекти? Причиною може бути компіляція шейдерів:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Зберегти відредагований звіт…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Запишіть або завантажте два прогони тієї самої сцени, потім порівняйте час кадру.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">Завантажити CSV…</sys:String>

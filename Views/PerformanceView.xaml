@@ -57,8 +57,9 @@
                             </Setter>
                             <Setter Property="IsEnabled" Value="False" />
                         </DataTrigger>
+                        <!-- Hidden on the first load: the page appears once, already filled. -->
                         <DataTrigger Binding="{Binding IsLoading}" Value="True">
-                            <Setter Property="IsEnabled" Value="False" />
+                            <Setter Property="Visibility" Value="Hidden" />
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
@@ -88,6 +89,10 @@
                             </StackPanel>
                             <TextBlock Text="{DynamicResource PerformanceView_DiagnosticsDesc1}" Style="{StaticResource LabelTextStyle}" Margin="0,4,0,0"/>
                             <Button HorizontalAlignment="Left" Margin="0,4" Padding="8,3" Content="{DynamicResource GameDiagnostics_Compare}" Click="CompareCaptures"/>
+                            <TextBlock Style="{StaticResource LabelTextStyle}" Margin="0,4,0,0" TextWrapping="Wrap">
+                                <Run Text="{DynamicResource PerformanceView_ShaderStutterHint}"/>
+                                <Hyperlink Command="{Binding OpenScsKillerCommand}" Foreground="{DynamicResource AccentBrush}">SCSKiller</Hyperlink>
+                            </TextBlock>
                         </StackPanel>
 
                         <WrapPanel Grid.Row="1" HorizontalAlignment="Right" ItemHeight="32" Margin="0,8,0,0">

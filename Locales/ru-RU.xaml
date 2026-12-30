@@ -881,6 +881,7 @@
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Проверить настройки игры</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Сравнить две записи</sys:String>
+    <sys:String x:Key="PerformanceView_ShaderStutterHint">Всё ещё есть рывки при появлении новых эффектов? Причиной может быть компиляция шейдеров:</sys:String>
     <sys:String x:Key="GameDiagnostics_Export">Сохранить изменённый отчёт…</sys:String>
     <sys:String x:Key="CaptureComparison_Intro">Запишите или загрузите два прогона одной сцены и сравните время кадров.</sys:String>
     <sys:String x:Key="CaptureComparison_LoadA">Загрузить CSV…</sys:String>
