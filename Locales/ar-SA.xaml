@@ -1714,12 +1714,27 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">التقطّع</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">تمت إضافة {0} إلى تطبيقات الخلفية في Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">تمت إضافة {0} إلى تطبيقات الخلفية في Game Boost. ‏Game Boost متوقف: شغّله من الإعدادات.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">إنشاء خطة Anti-stutter (موصى بها)</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">نسخة من الخطة النشطة مع معالج عند 100% وإيقاف ركن الأنوية. لا يتم تفعيلها: اربطها بلعبة.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">إنشاء خطة Anti-stutter</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">نسخة من الخطة النشطة بمعالج عند 100% مع إيقاف core parking وتوفير طاقة الخطة. لا يتم تفعيلها: اربطها بلعبة.</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">إنشاء خطة بدون C-States</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">المعالج دائمًا عند 100% (C-States متوقفة): حرارة واستهلاك أعلى.</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">تُبقي المعالج عند 100% مع إيقاف ركن الأنوية.&#10;&#10;هذه ليست زيادة عامة في معدل الإطارات: اربطها بلعبة واحدة وقارن. قد ينخفض متوسط الإطارات قليلًا؛ قيّمها وفق 1% low وزمن الإطار.</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">مثل Anti-stutter، كما تُبقي كل الأنوية مستيقظة (C-States متوقفة).&#10;&#10;تكون الحرارة واستهلاك الطاقة أثناء الخمول أعلى، وبعض المعالجات تصل إلى تعزيز أقل. تجنبها على حاسوب محمول يعمل بالبطارية. اختبرها لكل لعبة؛ الخيار الموصى به هو Anti-stutter.</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">حول خطة Anti-stutter</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">ما تفعله: تنشئ نسخة من خطة الطاقة النشطة تُبقي المعالج عند 100% مع إيقاف core parking وتطلب منه تفضيل الأداء. وتوقف أيضاً توفير الطاقة في تلك الخطة: USB وPCI Express والأقراص وبطاقة اللاسلكي والشاشة والسكون والإسبات.&#10;&#10;الزر المنفصل «إيقاف توفير طاقة الأجهزة» يمنع Windows من إيقاف أجهزة USB والشبكة وغيرها. يسري طوال الوقت، لا أثناء اللعب فقط، حتى تستعيده.&#10;&#10;ما لا ينبغي توقعه: لن يرتفع متوسط FPS وقد ينخفض قليلاً. توقع حرارة واستهلاكاً أعلى وعمر بطارية أقصر.&#10;&#10;تحل مشكلة محددة في حالات محددة، مثل التقطيع في خريطة الردهة المزدحمة في Fiesta Online. جرّبها عندما تترك خطة Windows العادية تقطيعاً ظاهراً أو زمن إطارات غير منتظم، ثم قارن بها وبدونها.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerOff" xml:space="preserve">إيقاف توفير طاقة الأجهزة</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">يمنع Windows من إيقاف أجهزة USB والشبكة وغيرها لتوفير الطاقة. يسري طوال الوقت حتى الاستعادة.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">استعادة توفير طاقة الأجهزة</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">يعيد تشغيل توفير الطاقة فقط للأجهزة التي غيّرها ThreadPilot.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">تُبقي المعالج عند 100% مع إيقاف core parking، وتوقف توفير الطاقة في هذه الخطة (USB وPCI Express والأقراص واللاسلكي والشاشة والسكون).&#10;&#10;هذه ليست زيادة عامة في FPS: اربطها بلعبة واحدة وقارن. قد يكون متوسط FPS أقل قليلاً؛ احكم عليها بقيمة 1% low وزمن الإطار. توقع حرارة واستهلاكاً أعلى.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">مثل Anti-stutter، كما تُبقي كل الأنوية مستيقظة (C-States متوقفة).&#10;&#10;تكون الحرارة واستهلاك الطاقة أثناء الخمول أعلى، وبعض المعالجات تصل إلى تعزيز أقل. تجنبها على حاسوب محمول يعمل بالبطارية. اختبرها لكل لعبة.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">يُسمح حالياً لـ Windows بإيقاف أجهزة لتوفير الطاقة، وعددها {0} (USB والشبكة وغيرها).&#10;&#10;هل تريد منع ذلك؟ ليس جزءاً من خطة طاقة: يسري طوال الوقت، حتى دون ألعاب، إلى أن تستعيده من هنا.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerNone" xml:space="preserve">لا يوجد جهاز يسمح لـ Windows بإيقافه: لا شيء لتغييره.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerOffDone" xml:space="preserve">أُوقف توفير الطاقة في أجهزة عددها {0}.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerNothingToRestore" xml:space="preserve">لم يوقف ThreadPilot توفير الطاقة لأي جهاز: لا شيء لاستعادته.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerRestored" xml:space="preserve">استُعيد توفير الطاقة في أجهزة عددها {0}.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerRefused" xml:space="preserve">أجهزة رفضت التغيير: {0}.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerMissing" xml:space="preserve">أجهزة غير متصلة: {0}. استعد مجدداً عند اتصالها.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerFailed" xml:space="preserve">تعذّر تغيير توفير طاقة الأجهزة</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_SettingsSkipped" xml:space="preserve">إعدادات غير موجودة في هذا الحاسوب وتم تخطيها: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">في Ryzen 5000 تكون إصلاحات BIOS أهم من الخطة: حدّث AGESA واضبط XMP/EXPO مع FCLK 1:1 و Power Supply Idle Control = Typical Current Idle.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">على AMD الطريقة الأنظف هي خيار BIOS ‏Global C-State Control = Disabled: برنامج تشغيل الخمول من AMD يتعامل مع هذا الإعداد بشكل مختلف.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">جزء من التحسن في اختبارنا على Intel جاء من إعدادات ThrottleStop التي لا يغيّرها ThreadPilot.</sys:String>

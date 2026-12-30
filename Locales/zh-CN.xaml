@@ -1714,12 +1714,27 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">卡顿</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">已将 {0} 添加到 Game Boost 的后台应用</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">已将 {0} 添加到 Game Boost 的后台应用。Game Boost 已关闭：请在调整页面中开启。</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">创建防卡顿计划（推荐）</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">活动计划的副本：处理器 100%，关闭核心停放。不会激活，请绑定到某个游戏。</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">创建防卡顿计划</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">复制当前计划：处理器 100%、关闭核心停放、关闭计划内的节能。不会自动启用：请绑定到某个游戏。</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">创建关闭 C-States 的计划</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU 始终 100%（关闭 C-States）：温度和功耗更高。</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">让处理器保持 100% 并关闭核心停放。&#10;&#10;这不是通用的帧率提升：请只绑定到一个游戏并对比。平均帧率可能略低，请以 1% low 和帧时间判断。</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">与防卡顿计划相同，并让所有核心保持唤醒（关闭 C-States）。&#10;&#10;待机温度和功耗更高，部分 CPU 的加速频率会降低。笔记本使用电池时请勿使用。请逐个游戏测试；推荐使用防卡顿计划。</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">关于防卡顿计划</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">作用：复制当前电源计划，让处理器保持 100%、关闭核心停放，并要求优先性能。同时关闭该计划的节能：USB、PCI Express、磁盘、无线网卡、屏幕、睡眠和休眠。&#10;&#10;单独的“关闭设备节能”按钮会阻止 Windows 关闭 USB、网络等设备。它一直生效，而不只是游戏运行时，直到你恢复为止。&#10;&#10;不要期待：平均 FPS 不会提高，还可能略低。发热和耗电增加，电池续航缩短。&#10;&#10;它解决特定情况下的特定问题，例如 Fiesta Online 拥挤大厅地图上的卡顿。当普通 Windows 计划仍有明显卡顿或帧时间不稳时再试，并对比开启前后。</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerOff" xml:space="preserve">关闭设备节能</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">阻止 Windows 为节能而关闭 USB、网络等设备。一直生效，直到恢复。</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">恢复设备节能</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">仅为 ThreadPilot 改过的设备重新开启节能。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">让处理器保持 100% 并关闭核心停放，同时关闭此计划的节能（USB、PCI Express、磁盘、无线、屏幕、睡眠）。&#10;&#10;这并不是通用的 FPS 提升：请绑定到一个游戏进行对比。平均 FPS 可能略低；请以 1% low 和帧时间判断。发热和耗电会增加。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">与防卡顿计划相同，并让所有核心保持唤醒（关闭 C-States）。&#10;&#10;待机温度和功耗更高，部分 CPU 的加速频率会降低。笔记本使用电池时请勿使用。请逐个游戏测试。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">目前 Windows 可以为节能而关闭 {0} 个设备（USB、网络等）。&#10;&#10;要禁止吗？这不属于电源计划：即使没有游戏运行也一直生效，直到你在此处恢复。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerNone" xml:space="preserve">没有允许 Windows 关闭的设备：无需更改。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerOffDone" xml:space="preserve">已关闭 {0} 个设备的节能。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerNothingToRestore" xml:space="preserve">ThreadPilot 没有关闭过任何设备的节能：无需恢复。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerRestored" xml:space="preserve">已恢复 {0} 个设备的节能。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerRefused" xml:space="preserve">{0} 个设备拒绝了更改。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerMissing" xml:space="preserve">{0} 个设备未连接：连接后请再次恢复。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerFailed" xml:space="preserve">更改设备节能失败</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_SettingsSkipped" xml:space="preserve">本机没有、已跳过的设置数：{0}。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">在 Ryzen 5000 上，BIOS 修复比电源计划更重要：更新 AGESA，将 XMP/EXPO 设为 FCLK 1:1，并设置 Power Supply Idle Control = Typical Current Idle。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">在 AMD 上，更干净的做法是在 BIOS 中设置 Global C-State Control = Disabled：AMD 空闲驱动对此设置的处理方式不同。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">我们在 Intel 测试中的部分改善来自 ThrottleStop 设置，ThreadPilot 不会更改这些设置。</sys:String>

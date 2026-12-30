@@ -157,6 +157,7 @@ internal static class WindowsTweakHistory
             WriteSysMainAsync(entry.Original).GetAwaiter().GetResult();
             return true;
         });
+        RestoreSection(DevicePowerSavingService.HistorySection, (_, id) => DevicePowerSavingService.RestoreDevice(id));
         RestoreSection("ImportedPlans", (history, id) =>
         {
             if (!Guid.TryParseExact(id, "D", out var scheme))

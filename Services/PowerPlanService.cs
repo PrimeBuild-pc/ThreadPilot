@@ -311,6 +311,7 @@ namespace ThreadPilot.Services
             var exists = false;
             var created = false;
             var success = false;
+            var skipped = 0;
 
             try
             {
@@ -329,12 +330,12 @@ namespace ThreadPilot.Services
                     await this.RunRequiredPowerCfgAsync("/changename", guid, name).ConfigureAwait(false);
                 }
 
-                var subgroup = AntiStutterPreset.ProcessorSubgroup.ToString("D");
-                foreach (var (setting, value) in AntiStutterPreset.Values(topology, this.CpuBrand(), cStatesOff))
+                foreach (var value in AntiStutterPreset.Values(topology, this.CpuBrand(), cStatesOff))
                 {
-                    var text = value.ToString(System.Globalization.CultureInfo.InvariantCulture);
-                    await this.RunRequiredPowerCfgAsync("/setacvalueindex", guid, subgroup, setting.ToString("D"), text).ConfigureAwait(false);
-                    await this.RunRequiredPowerCfgAsync("/setdcvalueindex", guid, subgroup, setting.ToString("D"), text).ConfigureAwait(false);
+                    if (!await this.TryWritePlanValueAsync(guid, value).ConfigureAwait(false))
+                    {
+                        skipped++;
+                    }
                 }
 
                 await this.TrackCreatedPlanAsync(guid, this.processRunner).ConfigureAwait(false);
@@ -360,7 +361,33 @@ namespace ThreadPilot.Services
                 }
             }
 
-            return new AntiStutterPlanResult(success, exists, guid, name);
+            return new AntiStutterPlanResult(success, exists, guid, name, skipped);
+        }
+
+        /// <summary>False when this PC does not have the setting and the plan can do without it; throws when Windows rejects it.</summary>
+        private async Task<bool> TryWritePlanValueAsync(string plan, PlanValue value)
+        {
+            var subgroup = value.Subgroup.ToString("D");
+            var setting = value.Setting.ToString("D");
+            var text = value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            try
+            {
+                await this.RunRequiredPowerCfgAsync("/setacvalueindex", plan, subgroup, setting, text).ConfigureAwait(false);
+                await this.RunRequiredPowerCfgAsync("/setdcvalueindex", plan, subgroup, setting, text).ConfigureAwait(false);
+                return true;
+            }
+            catch (InvalidOperationException) when (!AntiStutterPreset.IsRequired(value.Setting))
+            {
+                // Asked only after a failure: an absent setting fails the query too, a rejected value does not.
+                var query = await this.RunPowerCfgAsync("/qh", plan, subgroup, setting).ConfigureAwait(false);
+                if (query.ExitCode == 0)
+                {
+                    throw;
+                }
+
+                this.logger.LogInformation("Power setting {Setting} is not on this PC: skipped", setting);
+                return false;
+            }
         }
 
         private async Task RunRequiredPowerCfgAsync(params string[] arguments)

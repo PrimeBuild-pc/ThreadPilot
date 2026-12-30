@@ -6,12 +6,16 @@ All notable changes to this project are documented in this file.
 
 - A power plan bound to a program is applied again when something else changed the plan in the meantime.
 - Anti-stutter plans now also hold the P-cores of Intel CPUs with two core types at 100 %: create the plan again to update it (#217).
+- Anti-stutter plans are now complete: they also turn off the plan's power saving (USB, PCI Express, disks, wireless, screen, sleep and hibernate), set the energy performance preference to performance and the cooling policy to active on every CPU. Settings a PC does not have are skipped. Create the plan again to update it ([details](anti-stutter.md)).
+- Power plans page: **Turn off device power saving** stops Windows from switching off USB, network and other devices, and **Restore device power saving** puts back exactly what was changed. It is separate from the plans and applies until restored.
+- Power plans page: an info button explains what the Anti-stutter plan does, what not to expect and when to try it.
+- Power plans page: the result of an action, such as why nothing changed, is now shown under the title.
 - A guided capture now looks at every stutter (a frame at least twice the typical one and 4 ms slower) and says what it coincides with: a process that had the CPU while the game waited for it, or a driver interrupt on the game's CPU. When neither did, it says whether the game was running or waiting and that the cause was not found. Coinciding is not proof of cause.
 - Guided capture also accepts PresentMon 2.6.1, the version winget installs.
 - Two optional global shortcuts apply the CPU mask chosen in Settings to the game or app in front, and clear it, without leaving it (Ctrl+Shift+F9 and F10, off by default). A sound and a Windows notification confirm the result; protected processes are left alone.
 - Tweaks: **Accessibility shortcut popups** turns off the Sticky, Toggle and Filter keys shortcuts, so their popups do not interrupt a game. Features you use are not changed, and turning the switch back on restores the previous values.
 - Removed four shortcut actions that did nothing and could not be chosen in Settings.
-- Power plans page: **Anti-stutter** plan (recommended) and a **C-States off** variant, made from a copy of the active plan, not activated, to bind to one game. Average FPS can be slightly lower; C-States off also raises idle temperature and power. Also `tp powerplan anti-stutter` (#217, [details](anti-stutter.md)).
+- Power plans page: **Anti-stutter** plan and a **C-States off** variant, made from a copy of the active plan, not activated, to bind to one game. Average FPS can be slightly lower; C-States off also raises idle temperature and power. Also `tp powerplan anti-stutter` (#217, [details](anti-stutter.md)).
 - The sidebar now lists Tweaks and Interrupts after Rules, with Diagnostics and Activity last.
 - Diagnostics no longer shows a half-filled page on the first visit: only the loading indicator is visible until everything is ready.
 - Diagnostics links to [SCSKiller](https://github.com/BlueHeisenberg/SCSKiller), a separate app for shader compilation stutter.

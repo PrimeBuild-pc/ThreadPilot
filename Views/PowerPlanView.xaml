@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:ThreadPilot.Views"
              xmlns:helpers="clr-namespace:ThreadPilot.Helpers"
+             xmlns:converters="clr-namespace:ThreadPilot.Converters"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              mc:Ignorable="d" 
              d:DesignHeight="650" d:DesignWidth="1200">
@@ -23,6 +24,8 @@
             <StackPanel>
                 <TextBlock Text="{DynamicResource PowerPlanView_Title}" Style="{StaticResource PageTitleTextStyle}" Margin="0,0,0,4"/>
                 <TextBlock Text="{Binding PageSummary}" Style="{StaticResource PageSubtitleTextStyle}"/>
+                <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,6,0,0" TextWrapping="Wrap"
+                           Visibility="{Binding StatusMessage, Converter={x:Static converters:StringToVisibilityConverter.Instance}}"/>
             </StackPanel>
             <Button Grid.Column="1"
                     Command="{Binding OpenMorePlansCommand}"
@@ -58,6 +61,7 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <TextBlock Grid.Row="0"
                                    Text="{DynamicResource PowerPlanView_SelectActiveTip}"
@@ -85,8 +89,34 @@
                             <Button Command="{Binding CreateCStatesOffPlanCommand}"
                                     Content="{DynamicResource PowerPlanView_CreateCStatesOff}"
                                     Padding="10,5"
-                                    Margin="0,8,0,0"
+                                    Margin="0,8,8,0"
                                     ToolTip="{DynamicResource PowerPlanView_CreateCStatesOffTooltip}"/>
+                            <Button Command="{Binding ShowAntiStutterInfoCommand}"
+                                    Padding="6,4"
+                                    Margin="0,8,0,0"
+                                    ToolTipService.ShowsToolTipOnKeyboardFocus="True"
+                                    ToolTipService.ShowDuration="120000"
+                                    AutomationProperties.Name="{DynamicResource PowerPlanView_AntiStutterInfoName}"
+                                    AutomationProperties.HelpText="{DynamicResource PowerPlanView_AntiStutterInfo}">
+                                <ui:SymbolIcon Symbol="Info24"/>
+                                <Button.ToolTip>
+                                    <ToolTip MaxWidth="460">
+                                        <TextBlock Text="{DynamicResource PowerPlanView_AntiStutterInfo}" TextWrapping="Wrap"/>
+                                    </ToolTip>
+                                </Button.ToolTip>
+                            </Button>
+                        </WrapPanel>
+                        <WrapPanel Grid.Row="3">
+                            <Button Command="{Binding TurnOffDevicePowerSavingCommand}"
+                                    Content="{DynamicResource PowerPlanView_DevicePowerOff}"
+                                    Padding="10,5"
+                                    Margin="0,8,8,0"
+                                    ToolTip="{DynamicResource PowerPlanView_DevicePowerOffTooltip}"/>
+                            <Button Command="{Binding RestoreDevicePowerSavingCommand}"
+                                    Content="{DynamicResource PowerPlanView_DevicePowerRestore}"
+                                    Padding="10,5"
+                                    Margin="0,8,0,0"
+                                    ToolTip="{DynamicResource PowerPlanView_DevicePowerRestoreTooltip}"/>
                         </WrapPanel>
                     </Grid>
 

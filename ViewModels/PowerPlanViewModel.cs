@@ -21,6 +21,7 @@ namespace ThreadPilot.ViewModels
         internal const string MorePlansUrl = "https://discord.gg/EmPfb57Kfr";
         private readonly IPowerPlanService powerPlanService;
         private readonly ICpuTopologyProvider? cpuTopologyProvider;
+        private readonly IDevicePowerSavingService? devicePowerSaving;
         private System.Timers.Timer? refreshTimer;
         private bool isAutoRefreshPaused = true;
         private int isRefreshInProgress;
@@ -52,11 +53,13 @@ namespace ThreadPilot.ViewModels
             IEnhancedLoggingService? enhancedLoggingService = null,
             IActivityAuditService? activityAuditService = null,
             ILocalizationService? localizationService = null,
-            ICpuTopologyProvider? cpuTopologyProvider = null)
+            ICpuTopologyProvider? cpuTopologyProvider = null,
+            IDevicePowerSavingService? devicePowerSaving = null)
             : base(logger, enhancedLoggingService, activityAuditService)
         {
             this.powerPlanService = powerPlanService;
             this.cpuTopologyProvider = cpuTopologyProvider;
+            this.devicePowerSaving = devicePowerSaving;
             if (localizationService != null)
             {
                 localizationService.LanguageChanged += (_, _) => this.OnPropertyChanged(nameof(this.PageSummary));
@@ -162,6 +165,88 @@ namespace ThreadPilot.ViewModels
         /// <summary>Gets the processor name that selects the vendor warnings; tests replace it.</summary>
         internal Func<string> CpuBrand { get; init; } = AntiStutterPreset.ReadCpuBrand;
 
+        /// <summary>Gets the dialog that shows the info text; tests replace it.</summary>
+        internal Action<string, string> ShowInfo { get; init; } = (message, title) =>
+            AppMessageBox.Show(message, title, System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
+
+        [RelayCommand]
+        private void ShowAntiStutterInfo() => this.ShowInfo(
+            UiText.Text("PowerPlanView_AntiStutterInfo", "What the Anti-stutter plan does."),
+            AntiStutterPreset.PlanName);
+
+        [RelayCommand]
+        private async Task TurnOffDevicePowerSaving()
+        {
+            if (this.devicePowerSaving == null)
+            {
+                return;
+            }
+
+            try
+            {
+                var state = await this.devicePowerSaving.GetStateAsync();
+                if (state.Allowed == 0)
+                {
+                    this.SetStatus(UiText.Text("Msg_PowerPlan_DevicePowerNone", "No device allows Windows to turn it off: nothing to change."), false);
+                    return;
+                }
+
+                var question = UiText.Text("Msg_PowerPlan_DevicePowerConfirm", "Turn off power saving on {0} devices? It applies all the time until you restore it.", state.Allowed);
+                if (!this.Confirm(question, UiText.Text("PowerPlanView_DevicePowerOff", "Turn off device power saving")))
+                {
+                    return;
+                }
+
+                var result = await this.devicePowerSaving.DisableAsync();
+                this.ReportDevicePower(UiText.Text("Msg_PowerPlan_DevicePowerOffDone", "Power saving turned off on {0} devices.", result.Changed), result);
+            }
+            catch (Exception ex)
+            {
+                await this.SetOperationFailedAsync(UiText.Text("Msg_PowerPlan_DevicePowerFailed", "Failed to change device power saving") + ": " + ex.Message, "DevicePowerSavingFailed");
+            }
+        }
+
+        [RelayCommand]
+        private async Task RestoreDevicePowerSaving()
+        {
+            if (this.devicePowerSaving == null)
+            {
+                return;
+            }
+
+            try
+            {
+                var state = await this.devicePowerSaving.GetStateAsync();
+                if (state.Restorable == 0)
+                {
+                    this.SetStatus(UiText.Text("Msg_PowerPlan_DevicePowerNothingToRestore", "ThreadPilot has not turned off power saving on any device: nothing to restore."), false);
+                    return;
+                }
+
+                var result = await this.devicePowerSaving.RestoreAsync();
+                this.ReportDevicePower(UiText.Text("Msg_PowerPlan_DevicePowerRestored", "Power saving restored on {0} devices.", result.Changed), result);
+            }
+            catch (Exception ex)
+            {
+                await this.SetOperationFailedAsync(UiText.Text("Msg_PowerPlan_DevicePowerFailed", "Failed to change device power saving") + ": " + ex.Message, "DevicePowerSavingFailed");
+            }
+        }
+
+        private void ReportDevicePower(string status, DevicePowerResult result)
+        {
+            if (result.Failed > 0)
+            {
+                status += " " + UiText.Text("Msg_PowerPlan_DevicePowerRefused", "{0} devices refused the change.", result.Failed);
+            }
+
+            if (result.Missing > 0)
+            {
+                status += " " + UiText.Text("Msg_PowerPlan_DevicePowerMissing", "{0} devices are not connected: restore again when they are.", result.Missing);
+            }
+
+            this.SetStatus(status, false);
+        }
+
         [RelayCommand]
         private Task CreateAntiStutterPlan() => this.CreatePresetPlanAsync(cStatesOff: false);
 
@@ -193,11 +278,15 @@ namespace ThreadPilot.ViewModels
                 }
 
                 await this.RefreshPowerPlansCoreAsync(reportStatus: false);
-                this.SetStatus(
-                    result.AlreadyExisted
-                        ? UiText.Text("Msg_PowerPlan_PlanUpdated", "{0} already existed: its settings were written again. Bind it to a game in Rules.", name)
-                        : UiText.Text("Msg_PowerPlan_PlanCreated", "{0} created, not activated. Bind it to a game in Rules.", name),
-                    false);
+                var status = result.AlreadyExisted
+                    ? UiText.Text("Msg_PowerPlan_PlanUpdated", "{0} already existed: its settings were written again. Bind it to a game in Rules.", name)
+                    : UiText.Text("Msg_PowerPlan_PlanCreated", "{0} created, not activated. Bind it to a game in Rules.", name);
+                if (result.SkippedSettings > 0)
+                {
+                    status += " " + UiText.Text("Msg_PowerPlan_SettingsSkipped", "{0} settings this PC does not have were skipped.", result.SkippedSettings);
+                }
+
+                this.SetStatus(status, false);
             }
             catch (Exception ex)
             {

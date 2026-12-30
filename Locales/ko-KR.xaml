@@ -1714,12 +1714,27 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">끊김</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0}을(를) Game Boost 백그라운드 앱에 추가했습니다</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0}을(를) Game Boost 백그라운드 앱에 추가했습니다. Game Boost가 꺼져 있습니다. 조정 화면에서 켜세요.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Anti-stutter 전원 계획 만들기(권장)</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">현재 계획의 복사본으로, 프로세서 100% 및 코어 파킹 끔. 활성화하지 않습니다. 게임에 연결하세요.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Anti-stutter 전원 계획 만들기</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">현재 계획을 복사해 프로세서 100%, 코어 파킹 끔, 계획의 절전 기능 끔으로 만듭니다. 활성화하지 않습니다. 게임에 연결하세요.</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">C-States 끔 계획 만들기</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU 항상 100%(C-States 끔): 발열과 전력 소모가 늘어납니다.</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">프로세서를 100%로 유지하고 코어 파킹을 끕니다.&#10;&#10;전반적인 FPS 향상은 아닙니다. 게임 하나에 연결해 비교하세요. 평균 FPS는 약간 낮아질 수 있으니 1% low와 프레임 타임으로 판단하세요.</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Anti-stutter와 같으며 모든 코어를 계속 깨워 둡니다(C-States 끔).&#10;&#10;유휴 온도와 전력 소모가 높아지고 일부 CPU는 부스트가 낮아집니다. 배터리로 쓰는 노트북에서는 피하세요. 게임별로 시험하세요. 권장 구성은 Anti-stutter입니다.</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">Anti-stutter 계획 정보</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">하는 일: 현재 전원 계획의 복사본을 만들어 코어 파킹을 끄고 프로세서를 100%로 유지하며 성능 우선을 요청합니다. 해당 계획의 절전 기능(USB, PCI Express, 디스크, 무선 어댑터, 화면, 절전 모드, 최대 절전 모드)도 끕니다.&#10;&#10;별도의 “장치 절전 끄기” 버튼은 Windows가 USB, 네트워크 등의 장치를 끄지 못하게 합니다. 게임 중뿐 아니라 복원할 때까지 항상 적용됩니다.&#10;&#10;기대하지 말 것: 평균 FPS는 높아지지 않으며 약간 낮아질 수 있습니다. 발열과 전력 소모가 늘고 배터리 사용 시간이 줄어듭니다.&#10;&#10;특정 상황의 특정 문제를 해결합니다. 예를 들면 Fiesta Online의 붐비는 로비 맵에서 생기는 끊김입니다. 일반 Windows 계획에서 눈에 띄는 끊김이나 불규칙한 프레임 타임이 남을 때 시험하고, 적용 전후를 비교하세요.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerOff" xml:space="preserve">장치 절전 끄기</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Windows가 절전을 위해 USB, 네트워크 등의 장치를 끄지 못하게 합니다. 복원할 때까지 항상 적용됩니다.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">장치 절전 복원</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">ThreadPilot이 변경한 장치에만 절전 기능을 다시 켭니다.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">코어 파킹을 끄고 프로세서를 100%로 유지하며, 이 계획의 절전 기능(USB, PCI Express, 디스크, 무선, 화면, 절전 모드)을 끕니다.&#10;&#10;일반적인 FPS 향상 기능이 아닙니다. 게임 하나에 연결해 비교하세요. 평균 FPS는 약간 낮아질 수 있으니 1% low와 프레임 타임으로 판단하세요. 발열과 전력 소모가 늘어납니다.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Anti-stutter와 같으며 모든 코어를 계속 깨워 둡니다(C-States 끔).&#10;&#10;유휴 온도와 전력 소모가 높아지고 일부 CPU는 부스트가 낮아집니다. 배터리로 쓰는 노트북에서는 피하세요. 게임별로 시험하세요.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">현재 Windows는 절전을 위해 장치 {0}개(USB, 네트워크 등)를 끌 수 있습니다.&#10;&#10;이 기능을 끌까요? 전원 계획의 일부가 아니므로 게임을 하지 않을 때도 여기에서 복원할 때까지 항상 적용됩니다.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerNone" xml:space="preserve">Windows가 끌 수 있는 장치가 없습니다. 변경할 것이 없습니다.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerOffDone" xml:space="preserve">장치 {0}개의 절전을 껐습니다.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerNothingToRestore" xml:space="preserve">ThreadPilot이 절전을 끈 장치가 없습니다. 복원할 것이 없습니다.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerRestored" xml:space="preserve">장치 {0}개의 절전을 복원했습니다.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerRefused" xml:space="preserve">장치 {0}개가 변경을 거부했습니다.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerMissing" xml:space="preserve">장치 {0}개가 연결되어 있지 않습니다. 연결한 뒤 다시 복원하세요.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerFailed" xml:space="preserve">장치 절전을 변경하지 못했습니다</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_SettingsSkipped" xml:space="preserve">이 PC에 없어 건너뛴 설정: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">Ryzen 5000에서는 계획보다 BIOS 조치가 더 중요합니다. AGESA를 업데이트하고 FCLK 1:1의 XMP/EXPO와 Power Supply Idle Control = Typical Current Idle을 설정하세요.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">AMD에서는 BIOS의 Global C-State Control = Disabled가 더 깔끔한 방법입니다. AMD 유휴 드라이버는 이 설정을 다르게 처리합니다.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Intel 테스트에서 개선의 일부는 ThrottleStop 설정 덕분이었으며, ThreadPilot은 이를 변경하지 않습니다.</sys:String>

@@ -23,7 +23,7 @@ namespace ThreadPilot.Core.Tests
         [Theory]
         [InlineData(false, 0u)]
         [InlineData(true, 1u)]
-        public void Values_OnAmd_AddCoolingAndBoostAndOnlyIdleDisableDiffers(bool cStatesOff, uint idleDisable)
+        public void Values_OnAmd_AddBoostAndOnlyIdleDisableDiffers(bool cStatesOff, uint idleDisable)
         {
             var values = AntiStutterPreset.Values(Amd, AmdBrand, cStatesOff).ToDictionary(v => v.Setting, v => v.Value);
 
@@ -43,7 +43,7 @@ namespace ThreadPilot.Core.Tests
             var settings = AntiStutterPreset.Values(Hybrid, IntelBrand, cStatesOff: false).Select(v => v.Setting).ToList();
 
             Assert.Contains(AntiStutterPreset.MinCoresClass1, settings);
-            Assert.DoesNotContain(AntiStutterPreset.CoolingPolicy, settings);
+            Assert.Contains(AntiStutterPreset.EnergyPerformanceClass1, settings);
             Assert.DoesNotContain(AntiStutterPreset.BoostMode, settings);
         }
 
@@ -54,9 +54,50 @@ namespace ThreadPilot.Core.Tests
         [InlineData("bc5038f7-23e0-4960-96da-33abaf5935ed")] // PROCTHROTTLEMAX1
         public void Values_OnHybridIntel_AlsoHoldThePerformanceCoresAtFullState(string setting)
         {
-            Assert.Contains((new Guid(setting), 100u), AntiStutterPreset.Values(Hybrid, IntelBrand, cStatesOff: false));
+            Assert.Contains(AntiStutterPreset.Values(Hybrid, IntelBrand, cStatesOff: false), v => v.Setting == new Guid(setting) && v.Value == 100u);
             Assert.DoesNotContain(new Guid(setting), AntiStutterPreset.Values(Amd, AmdBrand, cStatesOff: false).Select(v => v.Setting));
             Assert.DoesNotContain(new Guid(setting), AntiStutterPreset.Values(Amd, IntelBrand, cStatesOff: false).Select(v => v.Setting)); // one core type
+        }
+
+        [Theory]
+        [InlineData("48e6b7a6-50f5-4782-a5d4-53bb8f07e226")] // USB selective suspend
+        [InlineData("d4e98f31-5ffe-4ce1-be31-1b38b384c009")] // USB 3 link power management
+        [InlineData("ee12f906-d277-404b-b6da-e5fa1a576df5")] // PCI Express link state power management
+        [InlineData("12bbebe6-58d6-4636-95bb-3217ef867c1a")] // wireless adapter power saving
+        [InlineData("6738e2c4-e8a5-4a42-b16a-e040e769756e")] // turn off hard disk
+        [InlineData("29f6c1db-86da-48c5-9fdb-f2b67b1f44da")] // sleep after
+        [InlineData("9d7815a6-7ee4-497e-8888-515a05f02364")] // hibernate after
+        public void Values_InBothVariants_TurnOffThePlanPowerSaving(string setting)
+        {
+            foreach (var cStatesOff in new[] { false, true })
+            {
+                Assert.Contains(AntiStutterPreset.Values(Hybrid, IntelBrand, cStatesOff), v => v.Setting == new Guid(setting) && v.Value == 0u);
+            }
+        }
+
+        [Fact]
+        public async Task Create_WhenThePcDoesNotHaveASetting_SkipsItAndKeepsThePlan()
+        {
+            var runner = new FakePowerCfg { MissingSetting = "48e6b7a6-50f5-4782-a5d4-53bb8f07e226" };
+
+            var result = await Service(runner, []).CreateAntiStutterPlanAsync(false, Amd);
+
+            Assert.True(result.Success);
+            Assert.Equal(1, result.SkippedSettings);
+            Assert.DoesNotContain(runner.Commands, c => c.StartsWith("/delete", StringComparison.Ordinal));
+        }
+
+        [Theory]
+        [InlineData("48e6b7a6-50f5-4782-a5d4-53bb8f07e226", false)] // present on this PC but refuses the value
+        [InlineData("893dee8e-2bef-41e0-89c6-b55d0929964c", true)] // minimum processor state is required, even when missing
+        public async Task Create_WhenAPresentOrRequiredSettingFails_DeletesTheNewCopy(string setting, bool missing)
+        {
+            var runner = missing ? new FakePowerCfg { MissingSetting = setting } : new FakePowerCfg { RejectedSetting = setting };
+
+            var result = await Service(runner, []).CreateAntiStutterPlanAsync(false, Amd);
+
+            Assert.False(result.Success);
+            Assert.Contains($"/delete {AntiStutterPreset.GuidFor(false)}", runner.Commands);
         }
 
         [Theory]
@@ -73,9 +114,9 @@ namespace ThreadPilot.Core.Tests
             Assert.True(result.Success);
             Assert.False(result.AlreadyExisted);
             Assert.Contains($"/duplicatescheme {ActivePlan} {guid}", runner.Commands);
-            foreach (var (setting, value) in AntiStutterPreset.Values(Amd, AmdBrand, cStatesOff))
+            foreach (var (subgroup, setting, value) in AntiStutterPreset.Values(Amd, AmdBrand, cStatesOff))
             {
-                var tail = $"{guid} {AntiStutterPreset.ProcessorSubgroup} {setting} {value}";
+                var tail = $"{guid} {subgroup} {setting} {value}";
                 Assert.Contains($"/setacvalueindex {tail}", runner.Commands);
                 Assert.Contains($"/setdcvalueindex {tail}", runner.Commands);
             }
@@ -155,6 +196,12 @@ namespace ThreadPilot.Core.Tests
 
             public string? FailingVerb { get; init; }
 
+            /// <summary>Gets a setting this PC does not have: writing and querying it both fail.</summary>
+            public string? MissingSetting { get; init; }
+
+            /// <summary>Gets a setting that exists but refuses the value.</summary>
+            public string? RejectedSetting { get; init; }
+
             public Task<ProcessRunResult> RunAsync(string fileName, IReadOnlyList<string> arguments, TimeSpan timeout)
             {
                 this.Commands.Add(string.Join(' ', arguments));
@@ -168,7 +215,10 @@ namespace ThreadPilot.Core.Tests
                     }
                 }
 
-                return Task.FromResult(new ProcessRunResult(arguments[0] == this.FailingVerb ? 1 : 0, output, string.Empty));
+                var fails = arguments[0] == this.FailingVerb
+                    || (this.MissingSetting != null && arguments.Contains(this.MissingSetting))
+                    || (this.RejectedSetting != null && arguments[0].EndsWith("valueindex", StringComparison.Ordinal) && arguments.Contains(this.RejectedSetting));
+                return Task.FromResult(new ProcessRunResult(fails ? 1 : 0, output, string.Empty));
             }
         }
     }

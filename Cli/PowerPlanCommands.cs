@@ -44,10 +44,10 @@ namespace ThreadPilot.Cli
 
         private static Command AntiStutter()
         {
-            var cStatesOff = new Option<bool>("--cstates-off") { Description = "Create the C-States off variant: hotter, more power, can lower boost; avoid on laptops on battery. Not the recommended one." };
+            var cStatesOff = new Option<bool>("--cstates-off") { Description = "Create the C-States off variant: hotter, more power, can lower boost; avoid on laptops on battery." };
             var command = new Command(
                 "anti-stutter",
-                "Create a power plan from a copy of the active one that keeps the processor at 100% with core parking off. Not activated: bind it to one game and compare, average FPS can be slightly lower.")
+                "Create a power plan from a copy of the active one with the processor at 100%, core parking off and the plan's power saving off (USB, PCIe, disk, Wi-Fi, sleep). Not activated: bind it to one game and compare, average FPS can be slightly lower.")
             { cStatesOff, CliOutput.DryRunOption };
             command.SetAction((parsed, ct) => CliOutput.RunWriteAsync(parsed, "powerplan.antistutter", ct, ("cstatesOff", parsed.GetValue(cStatesOff))));
             return command;
