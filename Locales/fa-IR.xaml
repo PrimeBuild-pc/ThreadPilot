@@ -1694,4 +1694,18 @@
     <sys:String x:Key="CaptureComparison_AddToBackground">انتقال {0} به پس‌زمینه</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} به برنامه‌های پس‌زمینهٔ Game Boost اضافه شد</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} به برنامه‌های پس‌زمینهٔ Game Boost اضافه شد. Game Boost خاموش است: آن را از تنظیمات روشن کنید.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">ساخت طرح Anti-stutter (پیشنهادی)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">رونوشت طرح فعال با پردازنده ۱۰۰٪ و پارک هسته خاموش. فعال نمی‌شود: آن را به یک بازی وصل کنید.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">ساخت طرح بدون C-States</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">پردازنده همیشه ۱۰۰٪ (C-States خاموش): دما و مصرف بالاتر.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">پردازنده را روی ۱۰۰٪ نگه می‌دارد و پارک هسته را خاموش می‌کند.&#10;&#10;این افزایش کلی FPS نیست: آن را فقط به یک بازی وصل و مقایسه کنید. میانگین FPS ممکن است کمی کمتر شود؛ با 1% low و زمان فریم بسنجید.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">مانند Anti-stutter است و همه هسته‌ها را هم بیدار نگه می‌دارد (C-States خاموش).&#10;&#10;دما و مصرف در حالت بیکار بالاتر است و برخی پردازنده‌ها بوست کمتری دارند. روی لپ‌تاپ با باتری استفاده نکنید. برای هر بازی آزمایش کنید؛ گزینه پیشنهادی Anti-stutter است.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">در Ryzen 5000 اصلاحات BIOS مهم‌تر از طرح است: AGESA را به‌روز کنید، XMP/EXPO را با FCLK 1:1 و Power Supply Idle Control = Typical Current Idle تنظیم کنید.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">در AMD راه تمیزتر گزینه BIOS یعنی Global C-State Control = Disabled است: درایور بیکاری AMD با این تنظیم متفاوت رفتار می‌کند.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">بخشی از بهبود در آزمایش Intel ما از تنظیمات ThrottleStop بود که ThreadPilot آن‌ها را تغییر نمی‌دهد.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">طرح ساخته شود؟ طرح فعال تغییر نمی‌کند.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">در حال ساخت طرح توان {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} ساخته شد و فعال نشده است. آن را در صفحه قوانین به یک بازی وصل کنید.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} از قبل وجود داشت: تنظیماتش دوباره نوشته شد. آن را در صفحه قوانین به یک بازی وصل کنید.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">ساخت طرح توان {0} ناموفق بود</sys:String>
 </ResourceDictionary>

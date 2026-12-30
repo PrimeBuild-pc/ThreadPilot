@@ -1694,4 +1694,18 @@
     <sys:String x:Key="CaptureComparison_AddToBackground">Pindahkan {0} ke latar belakang</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} ditambahkan ke aplikasi latar belakang Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} ditambahkan ke aplikasi latar belakang Game Boost. Game Boost mati: aktifkan di pengaturan.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Buat rencana Anti-stutter (disarankan)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Salinan rencana aktif dengan prosesor 100% dan core parking mati. Tidak diaktifkan: kaitkan ke satu game.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Buat rencana tanpa C-States</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU selalu 100% (C-States mati): lebih panas dan boros daya.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Menjaga prosesor di 100% dengan core parking dimatikan.&#10;&#10;Ini bukan penambah FPS secara umum: kaitkan ke satu game lalu bandingkan. FPS rata-rata bisa sedikit lebih rendah; nilai dari 1% low dan frame time.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Sama seperti Anti-stutter, dan juga menjaga semua core tetap terjaga (C-States mati).&#10;&#10;Suhu dan konsumsi daya saat diam lebih tinggi, dan sebagian CPU mencapai boost lebih rendah. Hindari pada laptop dengan baterai. Uji per game; varian yang disarankan adalah Anti-stutter.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">Pada Ryzen 5000, perbaikan BIOS lebih penting daripada rencana: perbarui AGESA, atur XMP/EXPO dengan FCLK 1:1 dan Power Supply Idle Control = Typical Current Idle.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">Pada AMD, cara yang lebih bersih adalah opsi BIOS Global C-State Control = Disabled: driver idle AMD menangani pengaturan ini secara berbeda.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Sebagian peningkatan pada pengujian Intel kami berasal dari pengaturan ThrottleStop, yang tidak diubah oleh ThreadPilot.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">Buat rencana? Rencana aktif tidak diubah.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">Membuat rencana daya {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} dibuat, tidak diaktifkan. Kaitkan ke game di halaman Aturan.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} sudah ada: pengaturannya ditulis ulang. Kaitkan ke game di halaman Aturan.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Gagal membuat rencana daya {0}</sys:String>
 </ResourceDictionary>

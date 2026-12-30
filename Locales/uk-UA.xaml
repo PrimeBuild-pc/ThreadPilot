@@ -1694,4 +1694,18 @@
     <sys:String x:Key="CaptureComparison_AddToBackground">Перевести {0} у фон</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} додано до фонових програм Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} додано до фонових програм Game Boost. Game Boost вимкнено: увімкніть його в налаштуваннях.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Створити схему Anti-stutter (рекомендовано)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Копія активної схеми: процесор на 100 %, паркування ядер вимкнено. Не вмикається: прив'яжіть до гри.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Створити схему без C-States</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">ЦП завжди на 100 % (C-States вимкнено): більше гріється та споживає.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Тримає процесор на 100 % і вимикає паркування ядер.&#10;&#10;Це не загальне підвищення FPS: прив'яжіть схему до однієї гри та порівняйте. Середній FPS може бути трохи нижчим; оцінюйте за 1% low і часом кадру.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Те саме, що Anti-stutter, і ще не дає ядрам засинати (C-States вимкнено).&#10;&#10;Температура та споживання в простої вищі, а деякі процесори мають нижчий буст. Не використовуйте на ноутбуці від батареї. Перевіряйте в кожній грі; рекомендований варіант — Anti-stutter.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">На Ryzen 5000 виправлення в BIOS важливіші за схему: оновіть AGESA, налаштуйте XMP/EXPO з FCLK 1:1 і Power Supply Idle Control = Typical Current Idle.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">На AMD чистіше вимкнути Global C-State Control у BIOS (Disabled): драйвер простою AMD обробляє це налаштування інакше.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Частину покращення в нашому тесті на Intel дали налаштування ThrottleStop, які ThreadPilot не змінює.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">Створити схему? Активна схема не зміниться.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">Створення схеми живлення {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">Схему {0} створено, але не ввімкнено. Прив'яжіть її до гри на сторінці «Правила».</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">Схема {0} вже існувала: налаштування записано знову. Прив'яжіть її до гри на сторінці «Правила».</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Не вдалося створити схему живлення {0}</sys:String>
 </ResourceDictionary>

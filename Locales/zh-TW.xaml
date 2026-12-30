@@ -1694,4 +1694,18 @@
     <sys:String x:Key="CaptureComparison_AddToBackground">將 {0} 移到背景</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">已將 {0} 加入 Game Boost 的背景應用程式</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">已將 {0} 加入 Game Boost 的背景應用程式。Game Boost 已關閉：請在調整頁面中開啟。</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">建立防卡頓計劃（建議）</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">使用中計劃的複本：處理器 100%，關閉核心停駐。不會啟用，請綁定到某個遊戲。</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">建立關閉 C-States 的計劃</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU 一律 100%（關閉 C-States）：溫度與耗電更高。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">讓處理器維持 100% 並關閉核心停駐。&#10;&#10;這不是通用的幀率提升：請只綁定到一個遊戲並比較。平均幀率可能略低，請以 1% low 與幀時間判斷。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">與防卡頓計劃相同，並讓所有核心保持喚醒（關閉 C-States）。&#10;&#10;閒置溫度與耗電更高，部分 CPU 的加速時脈會降低。筆電使用電池時請避免。請逐一測試遊戲；建議使用防卡頓計劃。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">在 Ryzen 5000 上，BIOS 修正比電源計劃更重要：更新 AGESA，將 XMP/EXPO 設為 FCLK 1:1，並設定 Power Supply Idle Control = Typical Current Idle。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">在 AMD 上，較乾淨的做法是在 BIOS 設定 Global C-State Control = Disabled：AMD 閒置驅動程式對此設定的處理方式不同。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">我們在 Intel 測試中的部分改善來自 ThrottleStop 設定，ThreadPilot 不會變更這些設定。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">要建立此計劃嗎？使用中的計劃不會變更。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">正在建立電源計劃 {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">已建立 {0}，未啟用。請在「規則」頁面將其綁定到遊戲。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} 已存在：已重新寫入其設定。請在「規則」頁面將其綁定到遊戲。</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">無法建立電源計劃 {0}</sys:String>
 </ResourceDictionary>

@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## v1.12.0 - One rule for all games, contention ranking and 20 languages
 
+- Power plans page: **Anti-stutter** plan (recommended) and a **C-States off** variant, made from a copy of the active plan, not activated, to bind to one game. Average FPS can be slightly lower; C-States off also raises idle temperature and power. Also `tp powerplan anti-stutter` (#217, [details](anti-stutter.md)).
 - The sidebar now lists Tweaks and Interrupts after Rules, with Diagnostics and Activity last.
 - Diagnostics no longer shows a half-filled page on the first visit: only the loading indicator is visible until everything is ready.
 - Diagnostics links to [SCSKiller](https://github.com/BlueHeisenberg/SCSKiller), a separate app for shader compilation stutter.

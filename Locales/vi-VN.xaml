@@ -1694,4 +1694,18 @@
     <sys:String x:Key="CaptureComparison_AddToBackground">Chuyển {0} xuống nền</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">Đã thêm {0} vào ứng dụng nền của Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">Đã thêm {0} vào ứng dụng nền của Game Boost. Game Boost đang tắt: hãy bật trong phần tinh chỉnh.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Tạo gói Anti-stutter (khuyên dùng)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Bản sao của gói đang dùng với bộ xử lý ở 100% và tắt core parking. Không kích hoạt: hãy gán cho một trò chơi.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Tạo gói tắt C-States</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU luôn ở 100% (tắt C-States): nóng hơn và tốn điện hơn.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Giữ bộ xử lý ở 100% và tắt core parking.&#10;&#10;Đây không phải cách tăng FPS nói chung: hãy gán cho một trò chơi rồi so sánh. FPS trung bình có thể thấp hơn một chút; hãy đánh giá theo 1% low và thời gian khung hình.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Giống Anti-stutter, đồng thời giữ mọi nhân luôn thức (tắt C-States).&#10;&#10;Nhiệt độ và điện năng khi nghỉ cao hơn, một số CPU đạt xung boost thấp hơn. Tránh dùng trên máy tính xách tay đang chạy pin. Hãy thử theo từng trò chơi; biến thể được khuyên dùng là Anti-stutter.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">Với Ryzen 5000, các bản sửa trong BIOS quan trọng hơn gói nguồn: cập nhật AGESA, đặt XMP/EXPO với FCLK 1:1 và Power Supply Idle Control = Typical Current Idle.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">Trên AMD, tùy chọn BIOS Global C-State Control = Disabled là cách gọn hơn: trình điều khiển nhàn rỗi của AMD xử lý thiết lập này theo cách khác.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Một phần cải thiện trong thử nghiệm Intel của chúng tôi đến từ thiết lập ThrottleStop, mà ThreadPilot không thay đổi.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">Tạo gói này? Gói đang dùng không bị thay đổi.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">Đang tạo gói nguồn {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">Đã tạo {0}, chưa kích hoạt. Hãy gán cho trò chơi ở trang Quy tắc.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} đã tồn tại: thiết lập đã được ghi lại. Hãy gán cho trò chơi ở trang Quy tắc.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Không thể tạo gói nguồn {0}</sys:String>
 </ResourceDictionary>

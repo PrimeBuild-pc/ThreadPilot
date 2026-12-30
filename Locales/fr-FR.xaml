@@ -1694,4 +1694,18 @@
     <sys:String x:Key="CaptureComparison_AddToBackground">Mettre {0} en arrière-plan</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} a été ajouté aux applications en arrière-plan de Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} a été ajouté aux applications en arrière-plan de Game Boost. Game Boost est désactivé : activez-le dans les réglages.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Créer le mode Anti-saccades (recommandé)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Copie du mode actif avec le processeur à 100 % et sans core parking. Non activé : associez-le à un jeu.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Créer le mode sans C-States</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU toujours à 100 % (C-States désactivés) : plus chaud et plus gourmand.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Maintient le processeur à 100 % avec le core parking désactivé.&#10;&#10;Ce n'est pas un gain général de FPS : associez-le à un seul jeu et comparez. Les FPS moyens peuvent être un peu plus bas ; jugez sur les 1 % low et le temps d'image.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Comme Anti-saccades, et garde en plus tous les cœurs éveillés (C-States désactivés).&#10;&#10;La température et la consommation au repos sont plus élevées, et certains CPU montent moins haut en boost. À éviter sur un portable sur batterie. Testez jeu par jeu ; la variante recommandée est Anti-saccades.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">Sur Ryzen 5000, les correctifs du BIOS comptent plus que le mode : mettez AGESA à jour, réglez XMP/EXPO avec FCLK 1:1 et Power Supply Idle Control = Typical Current Idle.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">Sur AMD, l'option BIOS Global C-State Control = Disabled est plus propre : le pilote d'inactivité AMD traite ce réglage différemment.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Une partie du gain lors de notre test Intel venait de réglages ThrottleStop, que ThreadPilot ne modifie pas.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">Créer le mode ? Le mode actif n'est pas changé.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">Création du mode de gestion de l'alimentation {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} créé, non activé. Associez-le à un jeu sur la page Règles.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} existait déjà : ses réglages ont été réécrits. Associez-le à un jeu sur la page Règles.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Impossible de créer le mode {0}</sys:String>
 </ResourceDictionary>

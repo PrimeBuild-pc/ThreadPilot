@@ -7,6 +7,7 @@ Thank you to **kajusnau** for the clear reports and ideas behind much of this re
 - **No UAC prompt** when you open the installed app with Start with Windows on.
 - **Who made the game wait**: guided captures rank the processes that took the CPU from the game.
 - **Network and disk rates** in the process list.
+- **Anti-stutter power plan** to bind to one game: processor at 100% with core parking off. It can cost a little average FPS.
 - **Game Boost steps back** when you leave the game window.
 - One rule for all games, suggested tweaks and 20 languages.
 

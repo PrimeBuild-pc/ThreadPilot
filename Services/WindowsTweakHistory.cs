@@ -86,6 +86,14 @@ internal static class WindowsTweakHistory
         }
     }
 
+    /// <summary>Records a plan ThreadPilot created itself, so uninstall removes it like an imported one.</summary>
+    internal static async Task TrackPlanAsync(string id, IProcessRunner runner)
+    {
+        var fingerprint = await FingerprintAsync(id, runner).ConfigureAwait(false);
+        using var history = Open("ImportedPlans");
+        Store(history, id, new ImportedPlan(fingerprint));
+    }
+
     internal static async Task SetSysMainAsync(bool enabled)
     {
         var current = ReadSysMain();

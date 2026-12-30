@@ -1694,4 +1694,18 @@
     <sys:String x:Key="CaptureComparison_AddToBackground">{0} háttérbe helyezése</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">A(z) {0} bekerült a Game Boost háttéralkalmazásai közé</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">A(z) {0} bekerült a Game Boost háttéralkalmazásai közé. A Game Boost ki van kapcsolva: kapcsold be a beállításokban.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Anti-stutter séma létrehozása (ajánlott)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Az aktív séma másolata 100%-os processzorral, magparkolás nélkül. Nem aktiválódik: rendeld egy játékhoz.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">C-States nélküli séma létrehozása</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU mindig 100%-on (C-States kikapcsolva): melegebb és többet fogyaszt.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">A processzort 100%-on tartja, kikapcsolt magparkolással.&#10;&#10;Ez nem általános FPS-növelés: rendeld egyetlen játékhoz, és hasonlítsd össze. Az átlagos FPS kissé alacsonyabb lehet; az 1% low és a képkockaidő alapján ítéld meg.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Mint az Anti-stutter, de minden magot ébren is tart (C-States kikapcsolva).&#10;&#10;A nyugalmi hőmérséklet és fogyasztás magasabb, egyes CPU-k pedig alacsonyabb boostot érnek el. Akkumulátorról üzemelő laptopon kerüld. Játékonként teszteld; az ajánlott változat az Anti-stutter.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">Ryzen 5000 esetén a BIOS-javítások fontosabbak a sémánál: frissítsd az AGESA-t, állítsd be az XMP/EXPO-t 1:1 FCLK-kal és a Power Supply Idle Control = Typical Current Idle értéket.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">AMD-n a tisztább megoldás a BIOS Global C-State Control = Disabled beállítása: az AMD tétlenségi illesztője másképp kezeli ezt a beállítást.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Az Intel-tesztünk javulásának egy része ThrottleStop-beállításokból származott, amelyeket a ThreadPilot nem módosít.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">Létrehozod a sémát? Az aktív séma nem változik.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">{0} energiaséma létrehozása...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} létrehozva, nincs aktiválva. Rendeld játékhoz a Szabályok oldalon.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} már létezett: a beállításai újra ki lettek írva. Rendeld játékhoz a Szabályok oldalon.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Nem sikerült létrehozni a(z) {0} energiasémát</sys:String>
 </ResourceDictionary>

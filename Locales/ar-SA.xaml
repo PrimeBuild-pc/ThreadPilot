@@ -1694,4 +1694,18 @@
     <sys:String x:Key="CaptureComparison_AddToBackground">نقل {0} إلى الخلفية</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">تمت إضافة {0} إلى تطبيقات الخلفية في Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">تمت إضافة {0} إلى تطبيقات الخلفية في Game Boost. ‏Game Boost متوقف: شغّله من الإعدادات.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">إنشاء خطة Anti-stutter (موصى بها)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">نسخة من الخطة النشطة مع معالج عند 100% وإيقاف ركن الأنوية. لا يتم تفعيلها: اربطها بلعبة.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">إنشاء خطة بدون C-States</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">المعالج دائمًا عند 100% (C-States متوقفة): حرارة واستهلاك أعلى.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">تُبقي المعالج عند 100% مع إيقاف ركن الأنوية.&#10;&#10;هذه ليست زيادة عامة في معدل الإطارات: اربطها بلعبة واحدة وقارن. قد ينخفض متوسط الإطارات قليلًا؛ قيّمها وفق 1% low وزمن الإطار.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">مثل Anti-stutter، كما تُبقي كل الأنوية مستيقظة (C-States متوقفة).&#10;&#10;تكون الحرارة واستهلاك الطاقة أثناء الخمول أعلى، وبعض المعالجات تصل إلى تعزيز أقل. تجنبها على حاسوب محمول يعمل بالبطارية. اختبرها لكل لعبة؛ الخيار الموصى به هو Anti-stutter.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">في Ryzen 5000 تكون إصلاحات BIOS أهم من الخطة: حدّث AGESA واضبط XMP/EXPO مع FCLK 1:1 و Power Supply Idle Control = Typical Current Idle.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">على AMD الطريقة الأنظف هي خيار BIOS ‏Global C-State Control = Disabled: برنامج تشغيل الخمول من AMD يتعامل مع هذا الإعداد بشكل مختلف.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">جزء من التحسن في اختبارنا على Intel جاء من إعدادات ThrottleStop التي لا يغيّرها ThreadPilot.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">هل تريد إنشاء الخطة؟ لن تتغير الخطة النشطة.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">جارٍ إنشاء خطة الطاقة {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">تم إنشاء {0} دون تفعيلها. اربطها بلعبة من صفحة القواعد.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} موجودة بالفعل: تمت كتابة إعداداتها مجددًا. اربطها بلعبة من صفحة القواعد.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">تعذر إنشاء خطة الطاقة {0}</sys:String>
 </ResourceDictionary>

@@ -1694,4 +1694,18 @@
     <sys:String x:Key="CaptureComparison_AddToBackground">{0} uygulamasını arka plana al</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0}, Game Boost arka plan uygulamalarına eklendi</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0}, Game Boost arka plan uygulamalarına eklendi. Game Boost kapalı: ayarlardan açın.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Anti-stutter planı oluştur (önerilen)</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">İşlemcisi %100 ve çekirdek park etme kapalı etkin plan kopyası. Etkinleştirilmez: bir oyuna bağlayın.</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">C-States kapalı plan oluştur</sys:String>
+    <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU sürekli %100 (C-States kapalı): daha sıcak çalışır ve daha çok güç harcar.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">İşlemciyi %100'de tutar ve çekirdek park etmeyi kapatır.&#10;&#10;Bu genel bir FPS artışı değildir: tek bir oyuna bağlayıp karşılaştırın. Ortalama FPS biraz düşebilir; %1 low ve kare süresine göre değerlendirin.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Anti-stutter ile aynıdır, ayrıca tüm çekirdekleri uyanık tutar (C-States kapalı).&#10;&#10;Boştaki sıcaklık ve güç tüketimi artar, bazı işlemciler daha düşük boost yapar. Pille çalışan dizüstünde kullanmayın. Her oyunda ayrı deneyin; önerilen seçenek Anti-stutter'dır.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">Ryzen 5000'de BIOS düzeltmeleri plandan daha önemlidir: AGESA'yı güncelleyin, FCLK 1:1 ile XMP/EXPO ve Power Supply Idle Control = Typical Current Idle ayarlayın.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AmdCStatesNote" xml:space="preserve">AMD'de daha temiz yol BIOS'ta Global C-State Control = Disabled seçeneğidir: AMD boşta sürücüsü bu ayarı farklı işler.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_IntelNote" xml:space="preserve">Intel testimizdeki iyileşmenin bir kısmı ThreadPilot'un değiştirmediği ThrottleStop ayarlarından geldi.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanQuestion" xml:space="preserve">Plan oluşturulsun mu? Etkin plan değiştirilmez.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatingPlan" xml:space="preserve">{0} güç planı oluşturuluyor...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} oluşturuldu, etkinleştirilmedi. Kurallar sayfasında bir oyuna bağlayın.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} zaten vardı: ayarları yeniden yazıldı. Kurallar sayfasında bir oyuna bağlayın.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">{0} güç planı oluşturulamadı</sys:String>
 </ResourceDictionary>
