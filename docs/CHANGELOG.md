@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file.
 
-## Unreleased
+## v1.12.0 - One rule for all games, contention ranking and 20 languages
 
 - The CPU core and thread summary under the sidebar is no longer missing when ThreadPilot started in the tray.
 - A Windows colour or theme change (including turning High Contrast on and off) no longer replaces the light or dark theme chosen in Settings.
@@ -33,6 +33,17 @@ All notable changes to this project are documented in this file.
 - Started straight to the tray (start with Windows), ThreadPilot now releases its memory and enters low-impact mode, as it already did when the window was hidden later.
 - CPU usage, total and per core, is now read from processor cycle counters: short bursts that the previous Windows counter missed or doubled are measured correctly.
 - Game Boost releases the background apps when you stay in another window for 10 seconds, and moves them again when you return to the game. On by default; turn it off in Tweaks.
+- Process list: new optional Network (download and upload) and Disk (current rate with a short history) columns, measured only while the list is on screen.
+- The app icon stays sharp on the desktop and in the tray.
+- Processes page: app icons, full-width list, groups with one Apply, a rule flow, tray apps in "Active apps only", sorting and layout fixes. CPU Masks: correct counts and physical core labels.
+- One saved rule for every recognized game, and a Status column with the last result of each saved rule.
+- Tweaks show whether each one matches the suggested state, with Apply suggested and Undo apply.
+- Guided captures save their context (settings and hardware) and can be compared A/B.
+- The sidebar shows the CPU, and pages show live summaries; page headers are shorter.
+- Diagnostics no longer freezes on first open and shows local times; accent buttons are readable.
+- Processes and Rules work with the keyboard and a screen reader.
+- Fixes to uninstall, power plan import, tool timeouts and the Interrupts page (disable, rollback and MSI type handling).
+- Installer and portable executable are unsigned. [Full release notes](releases/v1.12.0.md).
 
 ## v1.11.0 - Interrupts and latency page
 
