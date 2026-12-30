@@ -168,6 +168,116 @@ namespace ThreadPilot.Services
             return status.IsAvailable && status.IsEnabled == enabled;
         }
 
+        // Sticky, Toggle and Filter keys: get/set action, structure size in bytes, registry key.
+        private static readonly (uint Get, uint Set, int Size, string Path)[] AccessibilityFeatures =
+        [
+            (0x003A, 0x003B, 8, @"Control Panel\Accessibility\StickyKeys"),
+            (0x0034, 0x0035, 8, @"Control Panel\Accessibility\ToggleKeys"),
+            (0x0032, 0x0033, 24, @"Control Panel\Accessibility\Keyboard Response"),
+        ];
+
+        // In every one of the three structures: the feature is on, its hotkey works, the hotkey asks first.
+        private const int AccessibilityFeatureOn = 0x1;
+        private const int AccessibilityHotkeyActive = 0x4;
+        private const int AccessibilityHotkeyFlags = AccessibilityHotkeyActive | 0x8;
+
+        public Task<TweakStatus> GetAccessibilityShortcutsStatusAsync()
+        {
+            var enabled = false;
+            foreach (var feature in AccessibilityFeatures)
+            {
+                if (!TryReadAccessibility(feature, out var values))
+                {
+                    return Task.FromResult(new TweakStatus
+                    {
+                        IsAvailable = false,
+                        ErrorMessage = new Win32Exception(Marshal.GetLastWin32Error()).Message,
+                    });
+                }
+
+                enabled |= (values[1] & (AccessibilityFeatureOn | AccessibilityHotkeyActive)) == AccessibilityHotkeyActive;
+            }
+
+            return Task.FromResult(new TweakStatus { IsEnabled = enabled, IsAvailable = true });
+        }
+
+        public async Task<bool> SetAccessibilityShortcutsAsync(bool enabled)
+        {
+            try
+            {
+                // Read the recorded originals before writing anything: a write changes what counts as tracked.
+                var originals = AccessibilityFeatures
+                    .Select(feature => int.TryParse(
+                        RegistryTweakHistory.GetTrackedOriginal(Registry.CurrentUser, feature.Path, "Flags")?.Text,
+                        NumberStyles.Integer,
+                        CultureInfo.InvariantCulture,
+                        out var flags) ? flags : (int?)null)
+                    .ToArray();
+
+                // Recorded values that already blocked every popup give nothing to go back to.
+                var recordedAllowedPopups = originals.Any(original => (original & AccessibilityHotkeyActive) == AccessibilityHotkeyActive);
+
+                for (var index = 0; index < AccessibilityFeatures.Length; index++)
+                {
+                    var feature = AccessibilityFeatures[index];
+                    if (!TryReadAccessibility(feature, out var values))
+                    {
+                        return false;
+                    }
+
+                    var flags = GetAccessibilityFlags(enabled, values[1], originals[index], recordedAllowedPopups);
+                    if (flags == values[1])
+                    {
+                        continue;
+                    }
+
+                    values[1] = flags;
+                    RegistryTweakHistory.Write(Registry.CurrentUser, feature.Path, "Flags", flags.ToString(CultureInfo.InvariantCulture), RegistryValueKind.String);
+                    if (!NativeMethods.SystemParametersInfo(feature.Set, (uint)feature.Size, values, NativeMethods.SpifSendChange))
+                    {
+                        this.logger.LogWarning("Windows did not apply {Key} immediately: {Error}", feature.Path, new Win32Exception(Marshal.GetLastWin32Error()).Message);
+                        return false;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogWarning(ex, "Could not change the accessibility shortcuts.");
+                return false;
+            }
+
+            var status = await this.GetAccessibilityShortcutsStatusAsync();
+            this.RaiseStatusChanged(nameof(SystemTweak.AccessibilityShortcuts), status);
+            return status.IsAvailable && status.IsEnabled == enabled;
+        }
+
+        /// <summary>
+        /// The flags to set for one feature. Blocking clears the hotkey bits; allowing puts back the recorded ones,
+        /// or Windows' defaults when nothing recorded ever allowed a popup. A feature that is on is never changed.
+        /// </summary>
+        internal static int GetAccessibilityFlags(bool enabled, int current, int? original, bool recordedAllowedPopups)
+        {
+            if ((current & AccessibilityFeatureOn) != 0)
+            {
+                return current;
+            }
+
+            if (!enabled)
+            {
+                return current & ~AccessibilityHotkeyFlags;
+            }
+
+            var restored = recordedAllowedPopups ? original ?? current : AccessibilityHotkeyFlags;
+            return (current & ~AccessibilityHotkeyFlags) | (restored & AccessibilityHotkeyFlags);
+        }
+
+        private static bool TryReadAccessibility((uint Get, uint Set, int Size, string Path) feature, out int[] values)
+        {
+            values = new int[feature.Size / sizeof(int)];
+            values[0] = feature.Size;
+            return NativeMethods.SystemParametersInfo(feature.Get, (uint)feature.Size, values, 0);
+        }
+
         internal static int[] GetPointerPrecisionValues(bool enabled, IReadOnlyList<int> current)
         {
             if (current.Count < 3)

@@ -54,6 +54,12 @@ namespace ThreadPilot.Services
 
         Task<bool> SetPointerPrecisionAsync(bool enabled);
 
+        /// <summary>Whether pressing Shift five times and the like can still open an accessibility popup.</summary>
+        Task<TweakStatus> GetAccessibilityShortcutsStatusAsync();
+
+        /// <summary>Allows or blocks the Sticky, Toggle and Filter keys shortcuts; a feature in use is left alone.</summary>
+        Task<bool> SetAccessibilityShortcutsAsync(bool enabled);
+
         Task<TweakStatus> GetEthernetPowerSavingStatusAsync();
 
         Task<bool> SetEthernetPowerSavingAsync(bool enabled);
@@ -128,6 +134,7 @@ namespace ThreadPilot.Services
         HighSchedulingCategory,
         MenuShowDelay,
         BackgroundRecording,
+        AccessibilityShortcuts,
     }
 }
 

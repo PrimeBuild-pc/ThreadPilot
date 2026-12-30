@@ -6,13 +6,16 @@ All notable changes to this project are documented in this file.
 
 - A guided capture now looks at every stutter (a frame at least twice the typical one and 4 ms slower) and says what it coincides with: a process that had the CPU while the game waited for it, or a driver interrupt on the game's CPU. When neither did, it says whether the game was running or waiting and that the cause was not found. Coinciding is not proof of cause.
 - Guided capture also accepts PresentMon 2.6.1, the version winget installs.
-
-## v1.12.0 - One rule for all games, contention ranking and 20 languages
-
+- Two optional global shortcuts apply the CPU mask chosen in Settings to the game or app in front, and clear it, without leaving it (Ctrl+Shift+F9 and F10, off by default). A sound and a Windows notification confirm the result; protected processes are left alone.
+- Tweaks: **Accessibility shortcut popups** turns off the Sticky, Toggle and Filter keys shortcuts, so their popups do not interrupt a game. Features you use are not changed, and turning the switch back on restores the previous values.
+- Removed four shortcut actions that did nothing and could not be chosen in Settings.
 - Power plans page: **Anti-stutter** plan (recommended) and a **C-States off** variant, made from a copy of the active plan, not activated, to bind to one game. Average FPS can be slightly lower; C-States off also raises idle temperature and power. Also `tp powerplan anti-stutter` (#217, [details](anti-stutter.md)).
 - The sidebar now lists Tweaks and Interrupts after Rules, with Diagnostics and Activity last.
 - Diagnostics no longer shows a half-filled page on the first visit: only the loading indicator is visible until everything is ready.
 - Diagnostics links to [SCSKiller](https://github.com/BlueHeisenberg/SCSKiller), a separate app for shader compilation stutter.
+
+## v1.12.0 - One rule for all games, contention ranking and 20 languages
+
 - The CPU core and thread summary under the sidebar is no longer missing when ThreadPilot started in the tray.
 - A Windows colour or theme change (including turning High Contrast on and off) no longer replaces the light or dark theme chosen in Settings.
 - A saved CPU affinity is checked once more after a process starts (90 seconds by default) and restored if the process changed it, as some games do while loading. On by default, also for existing rules; each rule can turn it off or change the delay (#257).

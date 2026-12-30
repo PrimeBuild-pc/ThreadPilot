@@ -111,7 +111,8 @@ namespace ThreadPilot.ViewModels
             IActivityAuditService? activityAuditService = null,
             ICpuTopologyProvider? cpuTopologyProvider = null,
             ConfigurationBackupService? backupService = null,
-            IKeyboardShortcutService? keyboardShortcutService = null)
+            IKeyboardShortcutService? keyboardShortcutService = null,
+            ICoreMaskService? coreMaskService = null)
             : base(logger, enhancedLoggingService, activityAuditService)
         {
             this.settingsService = settingsService ?? throw new ArgumentNullException(nameof(settingsService));
@@ -128,6 +129,11 @@ namespace ThreadPilot.ViewModels
             this.cpuTopologyProvider = cpuTopologyProvider;
             this.backupService = backupService;
             this.keyboardShortcutService = keyboardShortcutService;
+            if (coreMaskService != null)
+            {
+                this.ShortcutMasks = coreMaskService.AvailableMasks;
+                TaskSafety.FireAndForget(coreMaskService.InitializeAsync(), ex => logger.LogWarning(ex, "Could not load CPU masks for the shortcut"));
+            }
 
             this.ApplicationVersion = this.versionProvider.DisplayVersion;
 

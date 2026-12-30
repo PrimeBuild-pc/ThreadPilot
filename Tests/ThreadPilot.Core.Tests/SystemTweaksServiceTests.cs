@@ -42,6 +42,19 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal("Medium", value);
         }
 
+        [Theory]
+        [InlineData(false, 510, null, false, 498)] // block: clears hotkey and confirm, keeps the rest
+        [InlineData(false, 511, null, false, 511)] // feature in use: never changed
+        [InlineData(true, 498, 510, true, 510)] // allow again: the recorded bits come back
+        [InlineData(true, 498, 502, true, 502)]
+        [InlineData(true, 498, null, false, 510)] // nothing recorded: Windows' default
+        [InlineData(true, 498, 498, false, 510)] // popups were already blocked before ThreadPilot: default too
+        [InlineData(true, 498, null, true, 498)] // another feature was blocked, this one was already off
+        public void GetAccessibilityFlags_TouchesOnlyTheShortcutBits(bool enabled, int current, int? original, bool recordedAllowedPopups, int expected)
+        {
+            Assert.Equal(expected, SystemTweaksService.GetAccessibilityFlags(enabled, current, original, recordedAllowedPopups));
+        }
+
         [Fact]
         public void GetPointerPrecisionValues_WhenDisabled_ClearsAccelerationAndThresholds()
         {

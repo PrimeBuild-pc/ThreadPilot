@@ -126,6 +126,15 @@ tp process show game
 tp process undo game
 ```
 
+## Without leaving the game: shortcuts
+
+In **Settings**, under the keyboard shortcuts, pick the **CPU mask for the shortcut** and turn on the two shortcuts, then save:
+
+- **Apply CPU mask to the foreground game** (Ctrl+Shift+F9): applies that mask to the window in front, with the default assignment type from Settings.
+- **Clear CPU mask from the foreground game** (Ctrl+Shift+F10): puts back what the process had before the shortcut. If ThreadPilot does not remember it, for example after a restart, it releases the process to every CPU.
+
+You hear a sound and get a Windows notification (silent while Game Boost is active). Protected processes are refused, and a game whose anti-cheat blocks the change reports the failure and stays as it was.
+
 ## Keep it with a rule
 
 `process set` changes only the running process. A rule applies the same choice every time the program starts:

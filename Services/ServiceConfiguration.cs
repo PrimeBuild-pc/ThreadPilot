@@ -76,6 +76,7 @@ namespace ThreadPilot.Services
             services.AddSingleton<IProcessIoSampler, ProcessIoSampler>();
             services.AddSingleton<IAffinityApplyService, AffinityApplyService>();
             services.AddSingleton<IProcessAffinityApplyCoordinator, ProcessAffinityApplyCoordinator>();
+            services.AddSingleton<IForegroundMaskShortcutService, ForegroundMaskShortcutService>();
             services.AddSingleton<IProcessMemoryPriorityNativeApi>(ProcessMemoryPriorityNativeApi.Instance);
             services.AddSingleton<IProcessMemoryPriorityService, ProcessMemoryPriorityService>();
             services.AddSingleton<ProcessPowerRequestService>();
