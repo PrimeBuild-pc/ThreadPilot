@@ -2,6 +2,7 @@ namespace ThreadPilot.ViewModels
 {
     using System.Windows.Input;
     using CommunityToolkit.Mvvm.ComponentModel;
+    using ThreadPilot.Models;
     using ThreadPilot.Services;
 
     public partial class SettingsViewModel
@@ -11,6 +12,9 @@ namespace ThreadPilot.ViewModels
 
         [ObservableProperty]
         private IReadOnlyList<ShortcutSettingsRow> shortcutRows = [];
+
+        /// <summary>The masks the foreground-game shortcut can apply.</summary>
+        public IEnumerable<CoreMask>? ShortcutMasks { get; }
 
         private void RefreshShortcutRows()
         {
