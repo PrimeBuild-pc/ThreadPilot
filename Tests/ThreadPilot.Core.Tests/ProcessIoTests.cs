@@ -52,8 +52,8 @@ namespace ThreadPilot.Core.Tests
         public void Apply_RestartsAStoppedTrace_ButNotAgainRightAway()
         {
             var traces = new List<FakeTrace>();
-            var appLog = new Mock<IEnhancedLoggingService>();
-            using var sampler = new ProcessIoSampler(NullLogger<ProcessIoSampler>.Instance, appLog.Object)
+            var logger = new Mock<ILogger<ProcessIoSampler>>();
+            using var sampler = new ProcessIoSampler(logger.Object)
             {
                 StartTrace = () =>
                 {
@@ -69,7 +69,7 @@ namespace ThreadPilot.Core.Tests
             sampler.Apply([]);
             Assert.Equal(2, traces.Count);
             Assert.True(traces[0].Disposed);
-            appLog.Verify(log => log.LogSystemEventAsync("NetworkTrace", It.IsAny<string>(), LogLevel.Warning), Times.Once);
+            Assert.Single(logger.Invocations, call => call.Method.Name == nameof(ILogger.Log) && call.Arguments[0] is LogLevel.Warning);
 
             traces[1].IsRunning = false;
             sampler.Apply([]);

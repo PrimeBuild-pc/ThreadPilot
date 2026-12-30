@@ -187,7 +187,7 @@ internal static partial class UninstallCleanup
                 Attempt("Windows recovery for other accounts", residuals, () =>
                 {
                     using var history = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\ThreadPilot");
-                    foreach (var section in new[] { "TweakHistory", "PowerSettings", "ServiceSettings", "ImportedPlans" })
+                    foreach (var section in new[] { "TweakHistory", "PowerSettings", "ServiceSettings", "ImportedPlans", "DevicePower" })
                     {
                         using var entries = history?.OpenSubKey(section);
                         if (entries?.GetSubKeyNames().Any(sid => sid != RegistryTweakHistory.CurrentUserSid) == true)
