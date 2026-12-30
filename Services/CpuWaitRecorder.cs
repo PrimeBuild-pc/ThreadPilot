@@ -141,8 +141,9 @@ internal sealed class CpuWaitAccumulator
     // A game thread that could run, while this process had the CPU it then got.
     internal List<(long Start, long End, int Thread, int Process)> Delays { get; } = new();
 
-    // A game thread on a CPU.
-    internal List<(long Start, long End, int Thread)> Runs { get; } = new();
+    // Ticks each game thread had a CPU, per millisecond from the first switch. The runs themselves are not
+    // kept: a busy game switches millions of times in a capture.
+    private readonly Dictionary<int, List<int>> ran = new();
 
     // A driver's ISR or DPC on a CPU a game thread was holding: the thread is stopped without a context switch.
     internal List<(long Start, long End, int Thread, ulong Routine)> Interrupts { get; } = new();
@@ -182,7 +183,7 @@ internal sealed class CpuWaitAccumulator
             var old = this.threads.GetValueOrDefault(oldThread);
             cpu.Slices[cpu.Next] = (old, cpu.Since, time);
             cpu.Next = (cpu.Next + 1) % History;
-            if (old == this.gamePid) this.Add(this.Runs, (cpu.Since, time, oldThread));
+            if (old == this.gamePid) this.AddRun(oldThread, cpu.Since, time);
         }
 
         cpu.Since = time;
@@ -216,6 +217,40 @@ internal sealed class CpuWaitAccumulator
         if (end > start && this.cpus.TryGetValue(processor, out var cpu) && this.threads.GetValueOrDefault(cpu.Thread) == this.gamePid)
         {
             this.Add(this.Interrupts, (start, end, cpu.Thread, routine));
+        }
+    }
+
+    internal IEnumerable<(int Thread, long Ticks)> RunTotals() => this.ran.Select(t => (t.Key, t.Value.Sum(ticks => (long)ticks)));
+
+    // How long the thread ran between the two times, to the precision of a millisecond at each end.
+    internal long Ran(int thread, long start, long end)
+    {
+        if (!this.ran.TryGetValue(thread, out var buckets)) return 0;
+        var size = this.BucketTicks;
+        start = Math.Max(0, start - this.FirstSwitch);
+        end -= this.FirstSwitch;
+        double sum = 0;
+        for (var i = start / size; i < buckets.Count && i * size < end; i++)
+        {
+            var overlap = Math.Min(end, (i + 1) * size) - Math.Max(start, i * size);
+            sum += buckets[(int)i] * (overlap / (double)size);
+        }
+
+        return (long)sum;
+    }
+
+    private long BucketTicks => Math.Max(1, (long)this.ticksPerMillisecond);
+
+    private void AddRun(int thread, long start, long end)
+    {
+        if (!this.ran.TryGetValue(thread, out var buckets)) this.ran[thread] = buckets = new();
+        var size = this.BucketTicks;
+        start = Math.Max(0, start - this.FirstSwitch);
+        end -= this.FirstSwitch;
+        for (var i = start / size; i * size < end; i++)
+        {
+            while (buckets.Count <= i) buckets.Add(0);
+            buckets[(int)i] += (int)(Math.Min(end, (i + 1) * size) - Math.Max(start, i * size));
         }
     }
 
