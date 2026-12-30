@@ -367,11 +367,6 @@ jobs:
             "$($hash.Hash)  $($_.Name)" | Out-File -FilePath $hashFile -Append -Encoding utf8
           }
 
-          # Fixed-name copy for the README download button. The name must not start with "ThreadPilot",
-          # or the in-app updater would see two installers and refuse the release.
-          $installer = $releaseFiles | Where-Object Name -like "*_Setup.exe"
-          "$((Get-FileHash $installer.FullName -Algorithm SHA256).Hash)  Install-ThreadPilot.exe" | Out-File -FilePath $hashFile -Append -Encoding utf8
-
       - name: Generate winget manifests
         if: steps.version.outputs.prerelease != 'true'
         shell: pwsh
@@ -559,11 +554,10 @@ jobs:
           mkdir -p public-release-assets
 
           cp "release-assets/installer/ThreadPilot_${tag}_Setup.exe" "public-release-assets/ThreadPilot_${tag}_Setup.exe"
-          cp "release-assets/installer/ThreadPilot_${tag}_Setup.exe" "public-release-assets/Install-ThreadPilot.exe"
           cp "release-assets/packages/ThreadPilot_${tag}_Portable.zip" "public-release-assets/ThreadPilot_${tag}_Portable.zip"
           cp "release-assets/SHA256SUMS.txt" "public-release-assets/SHA256SUMS.txt"
 
-          expected_count=4
+          expected_count=3
           actual_count="$(find public-release-assets -maxdepth 1 -type f | wc -l | tr -d ' ')"
           if [ "$actual_count" != "$expected_count" ]; then
             echo "Expected $expected_count public release asset files, found $actual_count."
@@ -632,7 +626,6 @@ jobs:
             public-release-assets/ThreadPilot_${{ needs.build.outputs.tag }}_Setup.exe
             public-release-assets/ThreadPilot_${{ needs.build.outputs.tag }}_Portable.zip
             public-release-assets/SHA256SUMS.txt
-            public-release-assets/Install-ThreadPilot.exe
           prerelease: ${{ needs.build.outputs.prerelease == 'true' }}
           make_latest: ${{ needs.build.outputs.prerelease == 'true' && 'false' || 'true' }}
           generate_release_notes: true
@@ -650,7 +643,7 @@ jobs:
         run: |
           set -euo pipefail
           release="$(gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID")"
-          jq -e --arg tag "$TAG" --argjson prerelease "$PRERELEASE"             '.draft and .tag_name == $tag and .prerelease == $prerelease and (.assets|length == 4)' <<< "$release" >/dev/null
+          jq -e --arg tag "$TAG" --argjson prerelease "$PRERELEASE"             '.draft and .tag_name == $tag and .prerelease == $prerelease and (.assets|length == 3)' <<< "$release" >/dev/null
           for path in public-release-assets/*; do
             file="${path##*/}"
             digest="sha256:$(sha256sum "$path" | cut -d' ' -f1)"
