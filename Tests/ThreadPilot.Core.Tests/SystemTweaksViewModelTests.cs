@@ -31,6 +31,7 @@ namespace ThreadPilot.Core.Tests
             harness.Tweaks.Setup(service => service.GetMemoryIntegrityStatusAsync()).ReturnsAsync(status);
             harness.Tweaks.Setup(service => service.GetUsbSelectiveSuspendStatusAsync()).ReturnsAsync(status);
             harness.Tweaks.Setup(service => service.GetPointerPrecisionStatusAsync()).ReturnsAsync(status);
+            harness.Tweaks.Setup(service => service.GetAccessibilityShortcutsStatusAsync()).ReturnsAsync(status);
             harness.Tweaks.Setup(service => service.GetEthernetPowerSavingStatusAsync()).ReturnsAsync(status);
             harness.Tweaks.Setup(service => service.GetInterruptModerationStatusAsync()).ReturnsAsync(status);
             harness.Tweaks.Setup(service => service.GetGpuMsiModeStatusAsync()).ReturnsAsync(status);
@@ -56,6 +57,7 @@ namespace ThreadPilot.Core.Tests
             harness.Tweaks.Verify(service => service.GetMemoryIntegrityStatusAsync(), Times.Once);
             harness.Tweaks.Verify(service => service.GetUsbSelectiveSuspendStatusAsync(), Times.Once);
             harness.Tweaks.Verify(service => service.GetPointerPrecisionStatusAsync(), Times.Once);
+            harness.Tweaks.Verify(service => service.GetAccessibilityShortcutsStatusAsync(), Times.Once);
             harness.Tweaks.Verify(service => service.GetEthernetPowerSavingStatusAsync(), Times.Once);
             harness.Tweaks.Verify(service => service.GetInterruptModerationStatusAsync(), Times.Once);
             harness.Tweaks.Verify(service => service.GetGpuMsiModeStatusAsync(), Times.Once);
@@ -104,6 +106,7 @@ namespace ThreadPilot.Core.Tests
         [InlineData(SystemTweak.CStates, "C-States")]
         [InlineData(SystemTweak.UsbSelectiveSuspend, "USB Selective Suspend")]
         [InlineData(SystemTweak.PointerPrecision, "Enhance pointer precision")]
+        [InlineData(SystemTweak.AccessibilityShortcuts, "Accessibility shortcut popups")]
         [InlineData(SystemTweak.EthernetPowerSaving, "Disable Ethernet power saving")]
         [InlineData(SystemTweak.InterruptModeration, "Disable interrupt moderation")]
         [InlineData(SystemTweak.GpuMsiMode, "GPU MSI Mode")]
@@ -180,6 +183,7 @@ namespace ThreadPilot.Core.Tests
                 {
                     [SystemTweak.GameMode] = true,
                     [SystemTweak.PointerPrecision] = false,
+                    [SystemTweak.AccessibilityShortcuts] = false,
                     [SystemTweak.Prefetch] = true,
                     [SystemTweak.WindowedOptimizations] = true,
                 },
@@ -377,6 +381,10 @@ namespace ThreadPilot.Core.Tests
                         this.Tweaks.Setup(service => service.SetUsbSelectiveSuspendAsync(true)).ReturnsAsync(setResult);
                         this.Tweaks.Setup(service => service.GetUsbSelectiveSuspendStatusAsync()).ReturnsAsync(CreateEnabledStatus());
                         break;
+                    case SystemTweak.AccessibilityShortcuts:
+                        this.Tweaks.Setup(service => service.SetAccessibilityShortcutsAsync(true)).ReturnsAsync(setResult);
+                        this.Tweaks.Setup(service => service.GetAccessibilityShortcutsStatusAsync()).ReturnsAsync(CreateEnabledStatus());
+                        break;
                     case SystemTweak.PointerPrecision:
                         this.Tweaks.Setup(service => service.SetPointerPrecisionAsync(true)).ReturnsAsync(setResult);
                         this.Tweaks.Setup(service => service.GetPointerPrecisionStatusAsync()).ReturnsAsync(CreateEnabledStatus());
@@ -442,6 +450,9 @@ namespace ThreadPilot.Core.Tests
                         break;
                     case SystemTweak.UsbSelectiveSuspend:
                         this.Tweaks.Verify(service => service.SetUsbSelectiveSuspendAsync(true), Times.Once);
+                        break;
+                    case SystemTweak.AccessibilityShortcuts:
+                        this.Tweaks.Verify(service => service.SetAccessibilityShortcutsAsync(true), Times.Once);
                         break;
                     case SystemTweak.PointerPrecision:
                         this.Tweaks.Verify(service => service.SetPointerPrecisionAsync(true), Times.Once);

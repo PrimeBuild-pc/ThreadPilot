@@ -17,7 +17,7 @@ namespace ThreadPilot.Core.Tests
             await service.LoadShortcutsFromSettingsAsync();
 
             var attempted = logger.Messages.Count(message => message.Contains("Skipped registering shortcut", StringComparison.Ordinal));
-            Assert.Equal(service.GetDefaultShortcuts().Count, attempted);
+            Assert.Equal(service.GetDefaultShortcuts().Values.Count(shortcut => shortcut.IsEnabled), attempted);
         }
 
         [Fact]
@@ -47,7 +47,7 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
-        public void GetDefaultShortcuts_AreAllEnabledAndGlobal()
+        public void GetDefaultShortcuts_AreGlobalAndOnlyTheGameMaskOnesAreOptIn()
         {
             var logger = new RecordingLogger<KeyboardShortcutService>();
             using var service = CreateService(logger, new ApplicationSettingsModel());
@@ -57,7 +57,9 @@ namespace ThreadPilot.Core.Tests
             Assert.NotEmpty(defaults);
             Assert.All(defaults.Values, shortcut =>
             {
-                Assert.True(shortcut.IsEnabled);
+                Assert.Equal(
+                    shortcut.ActionName is not (ShortcutActions.ApplyGameMask or ShortcutActions.ClearGameMask),
+                    shortcut.IsEnabled);
                 Assert.True(shortcut.IsGlobal);
                 Assert.False(string.IsNullOrWhiteSpace(shortcut.ActionName));
             });

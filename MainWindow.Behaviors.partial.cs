@@ -1230,6 +1230,24 @@ namespace ThreadPilot
                     }
                     break;
 
+                case ShortcutActions.ApplyGameMask:
+                case ShortcutActions.ClearGameMask:
+                    var gameMask = this.serviceProvider.GetRequiredService<IForegroundMaskShortcutService>();
+                    var outcome = actionName == ShortcutActions.ApplyGameMask
+                        ? await gameMask.ApplyAsync()
+                        : await gameMask.ClearAsync();
+
+                    // Heard even when a fullscreen game hides the toast.
+                    (outcome.Success ? System.Media.SystemSounds.Asterisk : System.Media.SystemSounds.Hand).Play();
+                    await this.notificationService.ShowNotificationAsync(new Models.NotificationModel(
+                        this.Localize("Msg_MaskShortcut_Title", "CPU mask"),
+                        outcome.Message,
+                        outcome.Success ? Models.NotificationType.Success : Models.NotificationType.Warning)
+                    {
+                        IsSystemEvent = true,
+                    });
+                    break;
+
                 case ShortcutActions.ToggleMonitoring:
                     await this.OnMonitoringToggleRequestedAsync(new MonitoringToggleEventArgs(!this.settingsService.Settings.EnableAutomationMonitoring));
                     break;

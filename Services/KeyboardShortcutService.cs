@@ -320,6 +320,24 @@ namespace ThreadPilot.Services
         {
             return new Dictionary<string, KeyboardShortcut>
             {
+                [ShortcutActions.ApplyGameMask] = new KeyboardShortcut
+                {
+                    ActionName = ShortcutActions.ApplyGameMask,
+                    Key = Key.F9,
+                    Modifiers = ModifierKeys.Control | ModifierKeys.Shift,
+                    Description = UiText.Text("Msg_KeyboardShortcut_ApplyGameMask", "Apply CPU mask to the foreground game"),
+                    IsEnabled = false,
+                    IsGlobal = true,
+                },
+                [ShortcutActions.ClearGameMask] = new KeyboardShortcut
+                {
+                    ActionName = ShortcutActions.ClearGameMask,
+                    Key = Key.F10,
+                    Modifiers = ModifierKeys.Control | ModifierKeys.Shift,
+                    Description = UiText.Text("Msg_KeyboardShortcut_ClearGameMask", "Clear CPU mask from the foreground game"),
+                    IsEnabled = false,
+                    IsGlobal = true,
+                },
                 [ShortcutActions.ShowMainWindow] = new KeyboardShortcut
                 {
                     ActionName = ShortcutActions.ShowMainWindow,
@@ -439,13 +457,11 @@ namespace ThreadPilot.Services
         {
             return actionName switch
             {
-                ShortcutActions.QuickApply => UiText.Text("Msg_KeyboardShortcut_QuickApplyCurrentSettings", "Quick apply current settings"),
                 ShortcutActions.ToggleMonitoring => UiText.Text("Msg_KeyboardShortcut_ToggleProcessMonitoring", "Toggle process monitoring"),
                 ShortcutActions.ShowMainWindow => UiText.Text("Msg_KeyboardShortcut_ShowHideMainWindow", "Show/Hide main window"),
-                ShortcutActions.HideToTray => UiText.Text("Msg_KeyboardShortcut_HideToSystemTray", "Hide to system tray"),
-                ShortcutActions.PowerPlanBalanced => UiText.Text("Msg_KeyboardShortcut_SwitchToBalancedPowerPlan", "Switch to Balanced power plan"),
                 ShortcutActions.PowerPlanHighPerformance => UiText.Text("Msg_KeyboardShortcut_SwitchToHighPerformancePower", "Switch to High Performance power plan"),
-                ShortcutActions.PowerPlanPowerSaver => UiText.Text("Msg_KeyboardShortcut_SwitchToPowerSaverPower", "Switch to Power Saver power plan"),
+                ShortcutActions.ApplyGameMask => UiText.Text("Msg_KeyboardShortcut_ApplyGameMask", "Apply CPU mask to the foreground game"),
+                ShortcutActions.ClearGameMask => UiText.Text("Msg_KeyboardShortcut_ClearGameMask", "Clear CPU mask from the foreground game"),
                 ShortcutActions.OpenSettings => "Open Settings tab",
                 ShortcutActions.OpenTrayMenu => UiText.Text("Msg_KeyboardShortcut_OpenTrayMenu", "Open tray menu"),
                 ShortcutActions.OpenTweaks => "Open System Tweaks tab",
