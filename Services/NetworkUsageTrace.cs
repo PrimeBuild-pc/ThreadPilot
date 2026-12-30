@@ -4,11 +4,20 @@ namespace ThreadPilot.Services
     using System.ComponentModel;
     using System.Runtime.InteropServices;
 
+    internal interface INetworkUsageTrace : IDisposable
+    {
+        /// <summary>Gets a value indicating whether events still arrive; false once the session was stopped from outside.</summary>
+        bool IsRunning { get; }
+
+        /// <summary>Returns the bytes of each process since the previous call, and starts counting again.</summary>
+        Dictionary<int, (long Received, long Sent)> Take();
+    }
+
     /// <summary>
     /// Counts the bytes each process sends and receives, from the events of the Windows kernel network provider.
     /// The trace session exists only between construction and <see cref="Dispose"/>. It needs administrator rights.
     /// </summary>
-    internal sealed unsafe class NetworkUsageTrace : IDisposable
+    internal sealed unsafe class NetworkUsageTrace : INetworkUsageTrace
     {
         private const string SessionName = "ThreadPilot-Network";
         private const int PropertiesSize = 120;
@@ -81,8 +90,10 @@ namespace ThreadPilot.Services
         [UnmanagedFunctionPointer(CallingConvention.Winapi)]
         private delegate void EventRecordCallback(byte* record);
 
-        /// <summary>Returns the bytes of each process since the previous call, and starts counting again.</summary>
-        internal Dictionary<int, (long Received, long Sent)> Take()
+        // The consumer thread returns from ProcessTrace only when the session or the consumer is closed.
+        public bool IsRunning => this.thread.IsAlive;
+
+        public Dictionary<int, (long Received, long Sent)> Take()
         {
             lock (this.sync)
             {

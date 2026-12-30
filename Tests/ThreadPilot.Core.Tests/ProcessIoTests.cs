@@ -5,7 +5,9 @@ namespace ThreadPilot.Core.Tests
     using System.Net;
     using System.Net.Sockets;
     using System.Security.Principal;
+    using Microsoft.Extensions.Logging;
     using Microsoft.Extensions.Logging.Abstractions;
+    using Moq;
     using ThreadPilot.Converters;
     using ThreadPilot.Models;
     using ThreadPilot.Services;
@@ -44,6 +46,54 @@ namespace ThreadPilot.Core.Tests
 
             data[8] = 127;
             Assert.False(NetworkUsageTrace.TryRead(10, data, out _, out _, out _));
+        }
+
+        [Fact]
+        public void Apply_RestartsAStoppedTrace_ButNotAgainRightAway()
+        {
+            var traces = new List<FakeTrace>();
+            var appLog = new Mock<IEnhancedLoggingService>();
+            using var sampler = new ProcessIoSampler(NullLogger<ProcessIoSampler>.Instance, appLog.Object)
+            {
+                StartTrace = () =>
+                {
+                    traces.Add(new FakeTrace());
+                    return traces[^1];
+                },
+            };
+            sampler.SetActive(network: true, disk: false);
+            sampler.Apply([]);
+            Assert.Single(traces);
+
+            traces[0].IsRunning = false;
+            sampler.Apply([]);
+            Assert.Equal(2, traces.Count);
+            Assert.True(traces[0].Disposed);
+            appLog.Verify(log => log.LogSystemEventAsync("NetworkTrace", It.IsAny<string>(), LogLevel.Warning), Times.Once);
+
+            traces[1].IsRunning = false;
+            sampler.Apply([]);
+            Assert.Equal(2, traces.Count);
+        }
+
+        [Fact]
+        public void Apply_WhenTheRestartFails_DoesNotRetry()
+        {
+            var trace = new FakeTrace();
+            var starts = 0;
+            using var sampler = new ProcessIoSampler(NullLogger<ProcessIoSampler>.Instance)
+            {
+                StartTrace = () => ++starts == 1 ? trace : throw new InvalidOperationException("no session"),
+            };
+            sampler.SetActive(network: true, disk: false);
+            trace.IsRunning = false;
+
+            sampler.Apply([]);
+            sampler.Apply([]);
+            sampler.SetActive(network: true, disk: false);
+
+            Assert.Equal(2, starts);
+            Assert.True(trace.Disposed);
         }
 
         // The two below read the real kernel sources, which answer only to an administrator.
@@ -111,6 +161,17 @@ namespace ThreadPilot.Core.Tests
             }
 
             Assert.True(sent >= 1000, $"counted {sent} bytes");
+        }
+
+        private sealed class FakeTrace : INetworkUsageTrace
+        {
+            public bool IsRunning { get; set; } = true;
+
+            public bool Disposed { get; private set; }
+
+            public Dictionary<int, (long Received, long Sent)> Take() => new();
+
+            public void Dispose() => this.Disposed = true;
         }
 
         private static bool IsAdministrator() =>

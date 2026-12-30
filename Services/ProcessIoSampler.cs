@@ -19,7 +19,7 @@ namespace ThreadPilot.Services
     /// Per-process disk and network rates. Disk bytes come from one kernel snapshot per refresh (unlike
     /// GetProcessIoCounters, they leave out network and device I/O); network bytes from <see cref="NetworkUsageTrace"/>.
     /// </summary>
-    public sealed class ProcessIoSampler(ILogger<ProcessIoSampler> logger) : IProcessIoSampler
+    public sealed class ProcessIoSampler(ILogger<ProcessIoSampler> logger, IEnhancedLoggingService? appLog = null) : IProcessIoSampler
     {
         internal const int HistoryLength = 12;
 
@@ -28,14 +28,21 @@ namespace ThreadPilot.Services
 
         private static readonly TimeSpan MinimumInterval = TimeSpan.FromSeconds(1);
 
+        // Something that keeps stopping the session must not make every refresh start a new one.
+        private static readonly TimeSpan RestartInterval = TimeSpan.FromMinutes(1);
+
         private readonly object sync = new();
         private Dictionary<int, (long Created, long Read, long Written)> disk = new();
         private Dictionary<int, ProcessIo> rates = new();
-        private NetworkUsageTrace? network;
+        private INetworkUsageTrace? network;
+        private long lastRestart;
         private bool measureDisk;
         private bool networkFailed;
         private long lastSample;
         private byte[] buffer = new byte[1024 * 1024];
+
+        /// <summary>Gets the starter of the network trace; tests replace it.</summary>
+        internal Func<INetworkUsageTrace> StartTrace { get; init; } = () => new NetworkUsageTrace();
 
         public void SetActive(bool network, bool disk)
         {
@@ -43,16 +50,10 @@ namespace ThreadPilot.Services
             {
                 if (network && this.network == null && !this.networkFailed)
                 {
-                    try
+                    this.StartNetwork();
+                    if (this.network != null)
                     {
-                        this.network = new NetworkUsageTrace();
                         this.lastSample = 0;
-                    }
-                    catch (Exception ex)
-                    {
-                        // Not retried: without rights or a free trace session it would fail on every refresh.
-                        this.networkFailed = true;
-                        logger.LogWarning(ex, "Network usage per process is not available");
                     }
                 }
                 else if (!network && this.network != null)
@@ -82,6 +83,7 @@ namespace ThreadPilot.Services
 
             lock (this.sync)
             {
+                this.RestartStoppedTrace();
                 if (this.network == null && !this.measureDisk)
                 {
                     return;
@@ -143,6 +145,48 @@ namespace ThreadPilot.Services
                 }
 
                 offset += next;
+            }
+        }
+
+        private void StartNetwork()
+        {
+            try
+            {
+                this.network = this.StartTrace();
+            }
+            catch (Exception ex)
+            {
+                // Not retried: without rights or a free trace session it would fail on every refresh.
+                this.networkFailed = true;
+                this.Warn($"Network usage per process is not available: {ex.Message}", ex);
+            }
+        }
+
+        // Another tool can stop the session (logman stop); nothing would arrive from it again.
+        private void RestartStoppedTrace()
+        {
+            if (this.network is not { IsRunning: false }
+                || (this.lastRestart != 0 && Stopwatch.GetElapsedTime(this.lastRestart) < RestartInterval))
+            {
+                return;
+            }
+
+            this.Warn("The network trace session was stopped outside ThreadPilot; starting it again");
+            this.network.Dispose();
+            this.network = null;
+            this.lastRestart = Stopwatch.GetTimestamp();
+            this.StartNetwork();
+        }
+
+        // ILogger has no provider in the app: only the second call reaches ThreadPilot.log.
+        private void Warn(string message, Exception? exception = null)
+        {
+            logger.LogWarning(exception, "{Message}", message);
+            if (appLog != null)
+            {
+                TaskSafety.FireAndForget(
+                    appLog.LogSystemEventAsync("NetworkTrace", message, LogLevel.Warning),
+                    ex => logger.LogDebug(ex, "Could not write the network trace warning"));
             }
         }
 
