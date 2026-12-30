@@ -18,7 +18,7 @@ Both write these processor settings, for mains and battery, on the new plan only
 | Core parking minimum / maximum cores | 100 % / 100 % | 100 % / 100 % |
 | Processor idle disable | 0 (idle allowed) | 1 (idle disabled) |
 | AMD only: cooling policy, boost mode | Active, Aggressive | Active, Aggressive |
-| Hybrid Intel only: parking minimum of the second core class | 100 % | 100 % |
+| Hybrid Intel only: minimum / maximum state and parking minimum of efficiency class 1 (the P-cores on CPUs with two core types) | 100 % | 100 % |
 
 In the same test, **C-States off** idled at 60–66 °C and 33–38 W and lost maximum FPS; **Anti-stutter** idled at
 52–60 °C and about 24 W with no stutter. With C-States off some processors keep their single-core boost and others lower
@@ -41,6 +41,9 @@ tp powerplan anti-stutter --cstates-off
   Balanced. The preset does not change the power mode, which applies to every plan (see the
   [Core Ultra 7 258V validation](validation/core-ultra-7-258v.md)).
 - Modern Standby laptops may redirect or ignore power plan changes.
+- On some laptops another component rewrites the active plan within seconds (core parking back to 25 or 50%), so the
+  preset does not keep cores unparked at idle or under light load (see the
+  [1.12 measurements](validation/core-ultra-7-258v-1.12.md)).
 - Some tuning tools narrow the range Windows accepts for a setting (for example a maximum of 0% for *Minimum processor
   state*). Windows then rejects the value: ThreadPilot deletes the unfinished copy, creates nothing, and writes the
   rejected `powercfg` command to its log.

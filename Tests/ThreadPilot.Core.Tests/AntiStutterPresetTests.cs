@@ -47,6 +47,18 @@ namespace ThreadPilot.Core.Tests
             Assert.DoesNotContain(AntiStutterPreset.BoostMode, settings);
         }
 
+        // Measured on one Core Ultra 7 258V (two classes) under a light load: P-core clock 66-71 % of nominal with the preset and
+        // 91-94 % with the class 1 minimum at 100 too on battery; 67-76 % and 94-102 % on mains.
+        [Theory]
+        [InlineData("893dee8e-2bef-41e0-89c6-b55d0929964d")] // PROCTHROTTLEMIN1
+        [InlineData("bc5038f7-23e0-4960-96da-33abaf5935ed")] // PROCTHROTTLEMAX1
+        public void Values_OnHybridIntel_AlsoHoldThePerformanceCoresAtFullState(string setting)
+        {
+            Assert.Contains((new Guid(setting), 100u), AntiStutterPreset.Values(Hybrid, IntelBrand, cStatesOff: false));
+            Assert.DoesNotContain(new Guid(setting), AntiStutterPreset.Values(Amd, AmdBrand, cStatesOff: false).Select(v => v.Setting));
+            Assert.DoesNotContain(new Guid(setting), AntiStutterPreset.Values(Amd, IntelBrand, cStatesOff: false).Select(v => v.Setting)); // one core type
+        }
+
         [Theory]
         [InlineData(false)]
         [InlineData(true)]

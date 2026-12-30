@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- A power plan bound to a program is applied again when something else changed the plan in the meantime.
+- Anti-stutter plans now also hold the P-cores of Intel CPUs with two core types at 100 %: create the plan again to update it (#217).
 - A guided capture now looks at every stutter (a frame at least twice the typical one and 4 ms slower) and says what it coincides with: a process that had the CPU while the game waited for it, or a driver interrupt on the game's CPU. When neither did, it says whether the game was running or waiting and that the cause was not found. Coinciding is not proof of cause.
 - Guided capture also accepts PresentMon 2.6.1, the version winget installs.
 - Two optional global shortcuts apply the CPU mask chosen in Settings to the game or app in front, and clear it, without leaving it (Ctrl+Shift+F9 and F10, off by default). A sound and a Windows notification confirm the result; protected processes are left alone.

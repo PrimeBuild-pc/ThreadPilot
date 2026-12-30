@@ -15,7 +15,9 @@ namespace ThreadPilot.Services
         public static readonly Guid ProcessorSubgroup = new("54533251-82be-4824-96c1-47b60b740d00");
         public static readonly Guid IdleDisable = new("5d76a2ca-e8c0-402f-a133-2158492d58ad");
         public static readonly Guid MinProcessorState = new("893dee8e-2bef-41e0-89c6-b55d0929964c");
+        public static readonly Guid MinProcessorStateClass1 = new("893dee8e-2bef-41e0-89c6-b55d0929964d");
         public static readonly Guid MaxProcessorState = new("bc5038f7-23e0-4960-96da-33abaf5935ec");
+        public static readonly Guid MaxProcessorStateClass1 = new("bc5038f7-23e0-4960-96da-33abaf5935ed");
         public static readonly Guid MinCores = new("0cc5b647-c1df-4637-891a-dec35c318583");
         public static readonly Guid MinCoresClass1 = new("0cc5b647-c1df-4637-891a-dec35c318584");
         public static readonly Guid MaxCores = new("ea062031-0e34-4ff1-9b6d-eb1059334028");
@@ -62,13 +64,17 @@ namespace ThreadPilot.Services
                 values.Add((BoostMode, 2)); // Aggressive
             }
 
-            // Hybrid Intel has a second parking minimum for the P-cores class (see docs/validation, #197).
+            // Efficiency class 1, the P-cores on CPUs with two core types, has its own processor state and parking minimum:
+            // without the class 1 state only the E-cores are held at 100% (#197, #217). Not covered: CPUs with three classes,
+            // where the P-cores are class 2.
             var efficiencyClasses = topology.LogicalProcessors
                 .Select(processor => topology.TryGetEfficiencyClass(processor, out var value) ? value : (byte)0)
                 .Distinct()
                 .Count();
             if (IsIntel(cpuBrand) && efficiencyClasses > 1)
             {
+                values.Add((MinProcessorStateClass1, 100));
+                values.Add((MaxProcessorStateClass1, 100));
                 values.Add((MinCoresClass1, 100));
             }
 

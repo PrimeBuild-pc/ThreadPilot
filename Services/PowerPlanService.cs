@@ -22,12 +22,10 @@ namespace ThreadPilot.Services
 
         private static string PowerPlansPath => powerPlansPath.Value;
 
-        private readonly object lockObject = new();
         private readonly ILogger<PowerPlanService> logger;
         private readonly IEnhancedLoggingService enhancedLogger;
         private readonly IProcessRunner processRunner;
         private readonly Func<string> powerPlansPathProvider;
-        private string? lastActivePowerPlanGuid;
 
         public event EventHandler<PowerPlanChangedEventArgs>? PowerPlanChanged;
 
@@ -198,11 +196,6 @@ namespace ThreadPilot.Services
 
                 if (success)
                 {
-                    lock (this.lockObject)
-                    {
-                        this.lastActivePowerPlanGuid = powerPlanGuid;
-                    }
-
                     var newPowerPlan = targetPowerPlan == null
                         ? null
                         : new PowerPlanModel { Guid = targetPowerPlan.Guid, Name = targetPowerPlan.Name, IsActive = true };
@@ -527,22 +520,9 @@ namespace ThreadPilot.Services
             {
                 var currentGuid = await this.GetActivePowerPlanGuidAsync().ConfigureAwait(false);
 
-                // Check if the target power plan is already active
-                if (string.Equals(currentGuid, targetPowerPlanGuid, StringComparison.OrdinalIgnoreCase))
-                {
-                    return false; // No change needed
-                }
-
-                // Check if we recently set this power plan (to prevent rapid switching)
-                lock (this.lockObject)
-                {
-                    if (string.Equals(this.lastActivePowerPlanGuid, targetPowerPlanGuid, StringComparison.OrdinalIgnoreCase))
-                    {
-                        return false; // We recently set this plan
-                    }
-                }
-
-                return true; // Change is needed
+                // Only the plan active now counts: one set earlier may have been replaced outside ThreadPilot.
+                // Automatic switches are also limited by PowerPlanTransitionGate (same plan, 2 seconds).
+                return !string.Equals(currentGuid, targetPowerPlanGuid, StringComparison.OrdinalIgnoreCase);
             }
             catch (Exception ex)
             {

@@ -152,6 +152,34 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task SetActivePowerPlanByGuidAsync_SwitchesAgain_WhenSomethingElseChangedThePlanSince()
+        {
+            const string normal = "381b4222-f694-41f0-9685-ff5bb260df2e";
+            const string bound = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee";
+            var active = normal;
+            var runner = new RecordingProcessRunner
+            {
+                ResultFactory = invocation =>
+                {
+                    if (invocation.Arguments[0] == "/setactive")
+                    {
+                        active = invocation.Arguments[1];
+                    }
+
+                    return new ProcessRunResult(0, $"Power Scheme GUID: {active}  (Plan) *", string.Empty);
+                },
+            };
+            var service = CreateService(runner);
+
+            Assert.True(await service.SetActivePowerPlanByGuidAsync(bound, preventDuplicateChanges: true));
+            active = normal; // Windows Settings, the user or a vendor tool switches back
+            Assert.True(await service.SetActivePowerPlanByGuidAsync(bound, preventDuplicateChanges: true));
+
+            Assert.Equal(bound, active);
+            Assert.Equal(2, runner.Invocations.Count(invocation => invocation.Arguments[0] == "/setactive"));
+        }
+
+        [Fact]
         public async Task DeletePowerPlanAsync_InvokesPowerCfgDelete_WhenPlanIsNotActive()
         {
             const string activeGuid = "381b4222-f694-41f0-9685-ff5bb260df2e";
