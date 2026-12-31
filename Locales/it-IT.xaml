@@ -558,7 +558,7 @@
     <sys:String x:Key="SettingsWindow_Cancel">Annulla</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Title">Disabilitare il monitoraggio dell'automazione?</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Message">Il monitoraggio dell'automazione rimarrà disabilitato anche dopo il riavvio.</sys:String>
-    <sys:String x:Key="MonitoringDisableDialog_Impact">L'automazione di piano energetico, maschera CPU, priorità e regole salvate non verrà eseguita finché non la riabiliti.</sys:String>
+    <sys:String x:Key="MonitoringDisableDialog_Impact">L'automazione di piano di alimentazione, maschera CPU, priorità e regole salvate non verrà eseguita finché non la riabiliti.</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Cancel">Annulla</sys:String>
     <sys:String x:Key="Dialog_OK">OK</sys:String>
     <sys:String x:Key="Dialog_Cancel">Annulla</sys:String>
@@ -729,8 +729,8 @@
 
     <!-- Notifications -->
     <sys:String x:Key="Notification_PowerPlanChangedTitle">Piano di alimentazione modificato</sys:String>
-    <sys:String x:Key="Notification_PowerPlanChangedFormat">Il piano di risparmio energia è stato modificato da '{0}' a '{1}'</sys:String>
-    <sys:String x:Key="Notification_PowerPlanChangedProcessFormat">Il piano di risparmio energia è stato modificato in '{0}' per il processo '{1}'</sys:String>
+    <sys:String x:Key="Notification_PowerPlanChangedFormat">Il piano di alimentazione è stato modificato da '{0}' a '{1}'</sys:String>
+    <sys:String x:Key="Notification_PowerPlanChangedProcessFormat">Il piano di alimentazione è stato modificato in '{0}' per il processo '{1}'</sys:String>
     <sys:String x:Key="Notification_ProcessMonitoringEnabled">Monitoraggio del processo abilitato</sys:String>
     <sys:String x:Key="Notification_ProcessMonitoringDisabled">Monitoraggio del processo disabilitato</sys:String>
     <sys:String x:Key="Notification_CpuAffinityAppliedTitle">CPU Affinità applicata</sys:String>
@@ -755,15 +755,15 @@
     <sys:String x:Key="Notification_PriorityAdjustedTitle">Priorità modificata</sys:String>
     <sys:String x:Key="Notification_PriorityErrorTitle">Errore di priorità</sys:String>
     <sys:String x:Key="Notification_KeyboardShortcutTitle">Scorciatoia da tastiera</sys:String>
-    <sys:String x:Key="Notification_HighPerformanceShortcut">Piano energetico Prestazioni elevate attivato.</sys:String>
+    <sys:String x:Key="Notification_HighPerformanceShortcut">Piano di alimentazione Prestazioni elevate attivato.</sys:String>
     <sys:String x:Key="Notification_HighPerformanceMissing">Il piano Prestazioni elevate non è disponibile su questo PC.</sys:String>
-    <sys:String x:Key="Notification_HighPerformanceShortcutTitle">Piano energetico</sys:String>
+    <sys:String x:Key="Notification_HighPerformanceShortcutTitle">Piano di alimentazione</sys:String>
     <sys:String x:Key="Notification_ThreadPilotStartedTitle">ThreadPilot Avviato</sys:String>
     <sys:String x:Key="Notification_ThreadPilotStartedMessage">Il monitoraggio del processo e la gestione del piano di alimentazione sono ora attivi</sys:String>
     <sys:String x:Key="Notification_StartupErrorTitle">Errore di avvio</sys:String>
     <sys:String x:Key="Notification_ProcessMonitoringStartFailed">Impossibile avviare il gestore del monitoraggio del processo</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringErrorTitle">Errore di monitoraggio dell'automazione</sys:String>
-    <sys:String x:Key="Notification_AutomationMonitoringEnabledMessage">L'automazione delle regole dei processi e la gestione del piano energetico sono state abilitate.</sys:String>
+    <sys:String x:Key="Notification_AutomationMonitoringEnabledMessage">L'automazione delle regole dei processi e la gestione del piano di alimentazione sono state abilitate.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringDisabledMessage">Il monitoraggio dell'automazione è disabilitato finché non lo riabiliti. Le regole automatiche dei processi non verranno eseguite.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringToggleFailed">Impossibile modificare il monitoraggio dell'automazione.</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusStarting">Avvio del monitoraggio dell'automazione...</sys:String>
@@ -898,7 +898,7 @@
     <sys:String x:Key="CaptureComparison_Activity">Attività recente di ThreadPilot</sys:String>
     <sys:String x:Key="CaptureComparison_Conditions">Consigli per i test</sys:String>
     <sys:String x:Key="CaptureComparison_CpuHeading">Assegnazione CPU e priorità</sys:String>
-    <sys:String x:Key="CaptureComparison_CpuText">Confronta la pianificazione libera con i P-core o il gruppo L3 selezionato. Prova a parte lo spostamento dei processi in background. Su X3D dual-CCD controlla il driver optimizer e il parking con Bilanciato in Piani energetici. In Processi prova Alta solo per questo gioco o Inferiore al normale per un processo concorrente. Controlla audio e streaming in ogni prova.</sys:String>
+    <sys:String x:Key="CaptureComparison_CpuText">Confronta la pianificazione libera con i P-core o il gruppo L3 selezionato. Prova a parte lo spostamento dei processi in background. Su X3D dual-CCD controlla il driver optimizer e il parking con Bilanciato in Piani di alimentazione. In Processi prova Alta solo per questo gioco o Inferiore al normale per un processo concorrente. Controlla audio e streaming in ogni prova.</sys:String>
     <sys:String x:Key="CaptureComparison_DisplayHeading">Schermo e latenza</sys:String>
     <sys:String x:Key="CaptureComparison_DisplayText">Per i giochi DX10/11 in finestra controlla le impostazioni grafiche di Windows, Auto HDR e la sostituzione per app. Se i frame si fermano a un limite, annota il limitatore (compresi RTSS o FlatLine), il limite nel gioco e Pannello di controllo NVIDIA → Gestisci impostazioni 3D → Frequenza fotogrammi max. Annota separatamente le sostituzioni globali e per programma di V-Sync, Modalità bassa latenza e Risparmio energia. Controlla Reflex nel gioco.</sys:String>
     <sys:String x:Key="CaptureComparison_UnrealHeading">Test Unreal e specifici del gioco</sys:String>
@@ -929,7 +929,7 @@
     <sys:String x:Key="CaptureComparison_ContextCpuSets">CPU Sets</sys:String>
     <sys:String x:Key="CaptureComparison_ContextRules">Regole salvate</sys:String>
     <sys:String x:Key="CaptureComparison_ContextGameBoost">Game Boost</sys:String>
-    <sys:String x:Key="CaptureComparison_ContextPowerPlan">Piano energetico</sys:String>
+    <sys:String x:Key="CaptureComparison_ContextPowerPlan">Piano di alimentazione</sys:String>
     <sys:String x:Key="CaptureComparison_ContextChanges">Cambiamenti durante la misura</sys:String>
     <sys:String x:Key="CaptureComparison_ContextAppVersion">Versione di ThreadPilot</sys:String>
     <sys:String x:Key="CaptureComparison_ContextUnavailable">Non disponibile</sys:String>
@@ -1192,7 +1192,7 @@
     <sys:String x:Key="Msg_Performance_FailedToClearHistoricalData">Impossibile cancellare i dati storici</sys:String>
     <sys:String x:Key="Msg_Performance_FailedToLoadHistoricalData">Impossibile caricare i dati storici</sys:String>
     <sys:String x:Key="Msg_Performance_SelectedHotspotProcessIsNo">Il processo selezionato non è più in esecuzione</sys:String>
-    <sys:String x:Key="Msg_Performance_CouldNotResolveActiveGlobal">Impossibile determinare la combinazione di risparmio energia globale attiva</sys:String>
+    <sys:String x:Key="Msg_Performance_CouldNotResolveActiveGlobal">Impossibile determinare il piano di alimentazione globale attivo</sys:String>
     <sys:String x:Key="Msg_Performance_ARuleAlreadyExistsAnd">Esiste già una regola e non è stato possibile crearla</sys:String>
     <sys:String x:Key="Msg_Performance_RuleCreatedForAndReady">Regola creata per {0} e pronta per l'automazione.</sys:String>
     <sys:String x:Key="Msg_Performance_FailedToUpdateExistingRule">Impossibile aggiornare la regola esistente dal pannello</sys:String>
@@ -1352,7 +1352,7 @@
     <sys:String x:Key="Msg_Settings_UpdateInstallFailed">Installazione dell'aggiornamento non riuscita</sys:String>
     <sys:String x:Key="Msg_Settings_UnableToDownloadOrStart">Impossibile scaricare o avviare il programma di aggiornamento</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_UnknownTweakType">Tipo di ottimizzazione sconosciuto</sys:String>
-    <sys:String x:Key="Msg_Elevation_ThreadpilotRequiresAdministratorPrivilegesTo">ThreadPilot richiede privilegi di amministratore per gestire affinità dei processi e combinazioni di risparmio energia.</sys:String>
+    <sys:String x:Key="Msg_Elevation_ThreadpilotRequiresAdministratorPrivilegesTo">ThreadPilot richiede privilegi di amministratore per gestire affinità dei processi e piani di alimentazione.</sys:String>
     <sys:String x:Key="Msg_Elevation_WouldYouLikeToRestart">Riavviare l'applicazione con privilegi di amministratore?</sys:String>
     <sys:String x:Key="Msg_Elevation_AdministratorPrivilegesRequired">Privilegi di amministratore richiesti</sys:String>
     <sys:String x:Key="Msg_Elevation_FailedToRestartWithAdministrator">Impossibile riavviare con privilegi di amministratore. Esegui ThreadPilot manualmente come amministratore.</sys:String>
@@ -1400,9 +1400,9 @@
     <sys:String x:Key="Msg_App_InterfaceError">Errore dell'interfaccia</sys:String>
     <sys:String x:Key="Msg_MainWindow_ThreadpilotFailedToInitializeProperly" xml:space="preserve">Inizializzazione di ThreadPilot non riuscita:&#10;&#10;{0}&#10;&#10;Registro di debug: {1}&#10;&#10;Riprovare l'inizializzazione o chiudere l'applicazione?</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializationError">Errore di inizializzazione</sys:String>
-    <sys:String x:Key="Msg_MainWindow_PowerPlanChangedTo">Combinazione di risparmio energia cambiata in {0}</sys:String>
-    <sys:String x:Key="Msg_MainWindow_FailedToChangePowerPlan">Impossibile passare alla combinazione {0}</sys:String>
-    <sys:String x:Key="Msg_MainWindow_ErrorChangingPowerPlan">Errore nel cambio di combinazione: {0}</sys:String>
+    <sys:String x:Key="Msg_MainWindow_PowerPlanChangedTo">Piano di alimentazione cambiato in {0}</sys:String>
+    <sys:String x:Key="Msg_MainWindow_FailedToChangePowerPlan">Impossibile passare al piano {0}</sys:String>
+    <sys:String x:Key="Msg_MainWindow_ErrorChangingPowerPlan">Errore nel cambio di piano di alimentazione: {0}</sys:String>
     <sys:String x:Key="Msg_MainWindow_ProfileAppliedTo">Profilo '{0}' applicato a {1}</sys:String>
     <sys:String x:Key="Msg_MainWindow_FailedToApplyProfile">Impossibile applicare il profilo '{0}'</sys:String>
     <sys:String x:Key="Msg_MainWindow_NoProcessSelectedForProfile">Nessun processo selezionato per applicare il profilo</sys:String>

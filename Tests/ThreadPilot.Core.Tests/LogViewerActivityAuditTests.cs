@@ -63,6 +63,36 @@ namespace ThreadPilot.Core.Tests
             Assert.Single(await audit.GetEntriesAsync());
         }
 
+        [Theory]
+        [InlineData(1, 1)] // still on the day the app started: it moves on with the calendar
+        [InlineData(3, 0)] // an earlier day the user picked: it stays
+        public async Task EndDate_FollowsTheCalendarUnlessTheUserPickedAnotherDay(int toDateDaysAgo, int visibleEntries)
+        {
+            var audit = new ActivityAuditService(NullLogger<ActivityAuditService>.Instance);
+            await audit.LogInfoAsync("Process", "Entry of today");
+            var viewModel = CreateViewModel(audit);
+            viewModel.ToDate = DateTime.Today.AddDays(-toDateDaysAgo);
+            typeof(LogViewerViewModel).GetField("today", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!
+                .SetValue(viewModel, DateTime.Today.AddDays(-1));
+
+            await viewModel.SetActiveAsync(true);
+
+            Assert.Equal(visibleEntries, viewModel.LogEntries.Count);
+        }
+
+        [Fact]
+        public async Task ActivityEntryAdded_OutsideTheChosenDates_IsNotShown()
+        {
+            var audit = new ActivityAuditService(NullLogger<ActivityAuditService>.Instance);
+            var viewModel = CreateViewModel(audit);
+            await viewModel.SetActiveAsync(true);
+            viewModel.ToDate = DateTime.Today.AddDays(-1);
+
+            await audit.LogInfoAsync("Process", "Entry of today");
+
+            Assert.Empty(viewModel.LogEntries);
+        }
+
         [Fact]
         public async Task ChangingADate_FiltersAtOnceLikeTheOtherFilters()
         {

@@ -443,7 +443,7 @@ namespace ThreadPilot.ViewModels
             }
             catch (Exception ex)
             {
-                await this.SetOperationFailedAsync(UiText.Text("Msg_Process_ErrorSettingPowerPlan", "Error setting power plan: {0}", ex.Message), "PowerPlanApplyFailed");
+                await this.SetOperationFailedAsync(UiText.Text("Msg_MainWindow_ErrorChangingPowerPlan", "Error changing power plan: {0}", ex.Message), "PowerPlanApplyFailed");
             }
         }
 

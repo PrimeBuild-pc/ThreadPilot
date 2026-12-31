@@ -43,6 +43,8 @@ namespace ThreadPilot.ViewModels
         [ObservableProperty]
         private DateTime toDate = DateTime.Today;
 
+        private DateTime today = DateTime.Today;
+
         [ObservableProperty]
         private bool isLoading;
 
@@ -165,6 +167,7 @@ namespace ThreadPilot.ViewModels
 
         private async Task RefreshLogsAsync()
         {
+            this.FollowToday();
             try
             {
                 this.IsLoading = true;
@@ -225,6 +228,7 @@ namespace ThreadPilot.ViewModels
 
         private async Task ExportLogsAsync()
         {
+            this.FollowToday();
             try
             {
                 this.IsLoading = true;
@@ -374,7 +378,7 @@ namespace ThreadPilot.ViewModels
 
         private void OnActivityEntryAdded(object? sender, ActivityAuditEntry entry)
         {
-            if (!this.isActive || !this.ShouldDisplay(entry))
+            if (!this.isActive || this.ToDate.Date < this.today || entry.Timestamp < this.FromDate || !this.ShouldDisplay(entry))
             {
                 return;
             }
@@ -398,6 +402,7 @@ namespace ThreadPilot.ViewModels
             var searchMatch = string.IsNullOrEmpty(this.SearchText) ||
                 entry.Message.Contains(this.SearchText, StringComparison.OrdinalIgnoreCase) ||
                 entry.Category.Contains(this.SearchText, StringComparison.OrdinalIgnoreCase) ||
+                Views.ActivityTexts.Of(entry.Category).Contains(this.SearchText, StringComparison.OrdinalIgnoreCase) ||
                 (entry.Details?.Contains(this.SearchText, StringComparison.OrdinalIgnoreCase) ?? false);
 
             return categoryMatch && levelMatch && searchMatch;
@@ -413,6 +418,22 @@ namespace ThreadPilot.ViewModels
                 Message = entry.Message,
                 Details = entry.Details,
             };
+
+        // The app stays open for days: an end date left on "today" moves on with the calendar.
+        private void FollowToday()
+        {
+            if (DateTime.Today == this.today)
+            {
+                return;
+            }
+
+            var follows = this.ToDate.Date == this.today;
+            this.today = DateTime.Today;
+            if (follows)
+            {
+                this.ToDate = this.today;
+            }
+        }
 
         // The date picked as the end of the range is a day, and that day belongs to the range.
         private DateTime EndOfRange => this.ToDate.Date.AddDays(1).AddTicks(-1);
