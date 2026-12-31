@@ -55,7 +55,8 @@ namespace ThreadPilot.Core.Tests
             var button = new Wpf.Ui.Controls.Button { Appearance = ControlAppearance.Primary, Content = "Apply" };
             var disabled = new Wpf.Ui.Controls.Button { Appearance = ControlAppearance.Primary, Content = "Apply", IsEnabled = false };
             var plain = new Wpf.Ui.Controls.Button { Content = "Cancel" };
-            var panel = new StackPanel { Children = { button, disabled, plain } };
+            var plainDisabled = new Wpf.Ui.Controls.Button { Content = "Delete", IsEnabled = false };
+            var panel = new StackPanel { Children = { button, disabled, plain, plainDisabled } };
             var window = new Window
             {
                 Content = panel,
@@ -80,6 +81,7 @@ namespace ThreadPilot.Core.Tests
                 // WCAG exempts disabled controls; the label only has to follow the disabled colour.
                 Assert.NotEqual(app.FindResource("TextPrimaryBrush").ToString(), FindText(disabled).Foreground.ToString());
                 Assert.Equal(app.FindResource("TextPrimaryBrush").ToString(), FindText(plain).Foreground.ToString());
+                Assert.Equal(app.FindResource("TextDisabledBrush").ToString(), FindText(plainDisabled).Foreground.ToString());
 
                 // Text placed directly on the accent fill follows the colour wpfui picks for it.
                 Assert.Equal(

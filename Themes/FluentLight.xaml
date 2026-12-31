@@ -207,6 +207,9 @@
         <Setter Property="FontFamily" Value="{DynamicResource AppFontFamily}"/>
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
         <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}"/>
+            </Trigger>
             <!-- Text on an accent button follows the button's foreground, not the page text colour. -->
             <DataTrigger Binding="{Binding Appearance, RelativeSource={RelativeSource AncestorType={x:Type ui:Button}}, FallbackValue={x:Null}}" Value="Primary">
                 <Setter Property="Foreground" Value="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType=ContentPresenter}}"/>
