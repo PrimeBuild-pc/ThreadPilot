@@ -164,6 +164,7 @@ namespace ThreadPilot.Core.Tests
             var result = await Service(runner, tracked).CreateAntiStutterPlanAsync(false, Amd);
 
             Assert.False(result.Success);
+            Assert.Contains("/setdcvalueindex", result.Error, StringComparison.Ordinal); // shown to the user
             Assert.Contains($"/delete {AntiStutterPreset.GuidFor(false)}", runner.Commands);
             Assert.Empty(tracked);
         }

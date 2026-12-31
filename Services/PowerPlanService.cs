@@ -324,6 +324,7 @@ namespace ThreadPilot.Services
             var created = false;
             var success = false;
             var skipped = 0;
+            string? error = null;
 
             try
             {
@@ -374,6 +375,7 @@ namespace ThreadPilot.Services
             }
             catch (Exception ex)
             {
+                error = ex.Message;
                 this.logger.LogError(ex, "Failed to create the power plan '{PowerPlan}'", name);
                 await this.enhancedLogger.LogErrorAsync(ex, "PowerPlanService.CreateAntiStutterPlanAsync",
                     new Dictionary<string, object> { ["PowerPlanGuid"] = guid }).ConfigureAwait(false);
@@ -387,7 +389,7 @@ namespace ThreadPilot.Services
                 }
             }
 
-            return new AntiStutterPlanResult(success, exists, guid, name, skipped);
+            return new AntiStutterPlanResult(success, exists, guid, name, skipped, error);
         }
 
         /// <summary>False when this PC does not have the setting and the plan can do without it; throws when Windows rejects it.</summary>

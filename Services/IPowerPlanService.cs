@@ -40,7 +40,7 @@ namespace ThreadPilot.Services
         Task<AntiStutterPlanResult> CreateAntiStutterPlanAsync(bool cStatesOff, CpuTopologySnapshot topology);
     }
 
-    public sealed record AntiStutterPlanResult(bool Success, bool AlreadyExisted, string Guid, string Name, int SkippedSettings = 0);
+    public sealed record AntiStutterPlanResult(bool Success, bool AlreadyExisted, string Guid, string Name, int SkippedSettings = 0, string? Error = null);
 
     public class PowerPlanChangedEventArgs : EventArgs
     {

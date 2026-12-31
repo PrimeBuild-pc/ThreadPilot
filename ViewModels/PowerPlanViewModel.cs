@@ -273,7 +273,7 @@ namespace ThreadPilot.ViewModels
                 var result = await this.powerPlanService.CreateAntiStutterPlanAsync(cStatesOff, topology);
                 if (!result.Success)
                 {
-                    await this.SetOperationFailedAsync(UiText.Text("Msg_PowerPlan_CreatePlanFailed", "Failed to create power plan {0}", name), "PowerPlanCreateFailed");
+                    await this.SetOperationFailedAsync(UiText.Text("Msg_PowerPlan_CreatePlanFailed", "Failed to create power plan {0}", name) + (result.Error == null ? string.Empty : ": " + result.Error), "PowerPlanCreateFailed");
                     return;
                 }
 
