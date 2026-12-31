@@ -1777,4 +1777,12 @@
     <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} erstellt, nicht aktiviert. Auf der Seite „Regeln“ einem Spiel zuordnen.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} war bereits vorhanden: Die Einstellungen wurden neu geschrieben. Auf der Seite „Regeln“ einem Spiel zuordnen.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Energiesparplan {0} konnte nicht erstellt werden</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerMode">Energiemodus</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerModeHelp">Gilt für die aktuelle Stromquelle (Netz oder Akku). Dieser PC nutzt Modern Standby, dort zählt der Modus mehr als der Energiesparplan.</sys:String>
+    <sys:String x:Key="PowerMode_Efficiency">Beste Energieeffizienz</sys:String>
+    <sys:String x:Key="PowerMode_Balanced">Ausbalanciert</sys:String>
+    <sys:String x:Key="PowerMode_Performance">Beste Leistung</sys:String>
+    <sys:String x:Key="PowerMode_Unchanged">Nicht ändern</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Energiemodus: {0}</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows hat den Energiemodus nicht geändert.</sys:String>
 </ResourceDictionary>

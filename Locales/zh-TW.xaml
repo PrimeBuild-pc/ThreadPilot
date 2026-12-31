@@ -1777,4 +1777,12 @@
     <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">已建立 {0}，未啟用。請在「規則」頁面將其綁定到遊戲。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} 已存在：已重新寫入其設定。請在「規則」頁面將其綁定到遊戲。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">無法建立電源計劃 {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerMode">電源模式</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerModeHelp">套用於目前使用的電源（插電或電池）。此電腦使用新式待命，模式比電源計畫更重要。</sys:String>
+    <sys:String x:Key="PowerMode_Efficiency">最佳電源效率</sys:String>
+    <sys:String x:Key="PowerMode_Balanced">平衡</sys:String>
+    <sys:String x:Key="PowerMode_Performance">最佳效能</sys:String>
+    <sys:String x:Key="PowerMode_Unchanged">保持不變</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeSet">電源模式：{0}</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows 未變更電源模式。</sys:String>
 </ResourceDictionary>

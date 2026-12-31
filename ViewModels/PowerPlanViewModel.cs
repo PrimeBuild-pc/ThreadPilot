@@ -25,6 +25,16 @@ namespace ThreadPilot.ViewModels
         private System.Timers.Timer? refreshTimer;
         private bool isAutoRefreshPaused = true;
         private int isRefreshInProgress;
+        private readonly IPowerModeService? powerModes;
+        private bool isReadingPowerMode;
+
+        [ObservableProperty]
+        private List<PowerModeOption> powerModeOptions = new();
+
+        [ObservableProperty]
+        private PowerModeOption? selectedPowerMode;
+
+        public bool IsPowerModeSupported => this.powerModes?.IsSupported == true;
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(PageSummary))]
@@ -54,15 +64,22 @@ namespace ThreadPilot.ViewModels
             IActivityAuditService? activityAuditService = null,
             ILocalizationService? localizationService = null,
             ICpuTopologyProvider? cpuTopologyProvider = null,
-            IDevicePowerSavingService? devicePowerSaving = null)
+            IDevicePowerSavingService? devicePowerSaving = null,
+            IPowerModeService? powerModes = null)
             : base(logger, enhancedLoggingService, activityAuditService)
         {
+            this.powerModes = powerModes;
             this.powerPlanService = powerPlanService;
             this.cpuTopologyProvider = cpuTopologyProvider;
             this.devicePowerSaving = devicePowerSaving;
             if (localizationService != null)
             {
-                localizationService.LanguageChanged += (_, _) => this.OnPropertyChanged(nameof(this.PageSummary));
+                localizationService.LanguageChanged += (_, _) =>
+                {
+                    this.OnPropertyChanged(nameof(this.PageSummary));
+                    this.PowerModeOptions = new();
+                    this.ReadPowerMode();
+                };
             }
 
             this.SetupRefreshTimer();
@@ -152,6 +169,48 @@ namespace ThreadPilot.ViewModels
                     System.Diagnostics.Debug.WriteLine(UiText.Text("Msg_PowerPlan_PowerPlanImmediateRefreshError", "Power plan immediate refresh error: {0}", ex.Message));
                 }
             });
+        }
+
+        /// <summary>Shows the power mode of the power source in use; Windows Settings and rules change it too.</summary>
+        internal void ReadPowerMode()
+        {
+            if (!this.IsPowerModeSupported)
+            {
+                return;
+            }
+
+            this.isReadingPowerMode = true;
+            try
+            {
+                if (this.PowerModeOptions.Count == 0)
+                {
+                    this.PowerModeOptions = PowerModeService.Options();
+                }
+
+                var current = this.powerModes!.GetCurrent().ToString("D");
+                this.SelectedPowerMode = this.PowerModeOptions.Find(option => option.Guid == current);
+            }
+            finally
+            {
+                this.isReadingPowerMode = false;
+            }
+        }
+
+        partial void OnSelectedPowerModeChanged(PowerModeOption? value)
+        {
+            if (this.isReadingPowerMode || value?.Guid == null || this.powerModes == null)
+            {
+                return;
+            }
+
+            if (this.powerModes.Select(Guid.Parse(value.Guid)))
+            {
+                this.SetStatus(UiText.Text("Msg_PowerPlan_PowerModeSet", "Power mode: {0}", value.Name), false);
+                return;
+            }
+
+            this.SetStatus(UiText.Text("Msg_PowerPlan_PowerModeFailed", "Windows did not change the power mode."), false);
+            this.ReadPowerMode();
         }
 
         [RelayCommand]
@@ -501,6 +560,7 @@ namespace ThreadPilot.ViewModels
             this.PowerPlans = new ObservableCollection<PowerPlanModel>(currentPlans);
             this.CustomPowerPlans = new ObservableCollection<PowerPlanModel>(customPlans);
             this.ActivePowerPlan = this.PowerPlans.FirstOrDefault(plan => plan.IsActive);
+            this.ReadPowerMode();
 
             if (this.SelectedPowerPlan != null)
             {

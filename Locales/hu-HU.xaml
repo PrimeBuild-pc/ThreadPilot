@@ -1777,4 +1777,12 @@
     <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} létrehozva, nincs aktiválva. Rendeld játékhoz a Szabályok oldalon.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} már létezett: a beállításai újra ki lettek írva. Rendeld játékhoz a Szabályok oldalon.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Nem sikerült létrehozni a(z) {0} energiasémát</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerMode">Energiagazdálkodási mód</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerModeHelp">A használt áramforrásra (hálózat vagy akkumulátor) vonatkozik. Ez a gép Modern Standbyt használ, ahol a mód többet számít, mint a séma.</sys:String>
+    <sys:String x:Key="PowerMode_Efficiency">Legjobb energiahatékonyság</sys:String>
+    <sys:String x:Key="PowerMode_Balanced">Kiegyensúlyozott</sys:String>
+    <sys:String x:Key="PowerMode_Performance">Legjobb teljesítmény</sys:String>
+    <sys:String x:Key="PowerMode_Unchanged">Maradjon így</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Energiagazdálkodási mód: {0}</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">A Windows nem módosította az energiagazdálkodási módot.</sys:String>
 </ResourceDictionary>

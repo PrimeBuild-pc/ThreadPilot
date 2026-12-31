@@ -1777,4 +1777,12 @@
     <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} נוצרה ולא הופעלה. שייכו אותה למשחק בדף הכללים.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} כבר הייתה קיימת: ההגדרות נכתבו מחדש. שייכו אותה למשחק בדף הכללים.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">יצירת תוכנית החשמל {0} נכשלה</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerMode">מצב צריכת חשמל</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerModeHelp">חל על מקור החשמל שבשימוש (חשמל או סוללה). המחשב משתמש ב-Modern Standby, שבו המצב חשוב יותר מתוכנית צריכת החשמל.</sys:String>
+    <sys:String x:Key="PowerMode_Efficiency">יעילות צריכת החשמל הטובה ביותר</sys:String>
+    <sys:String x:Key="PowerMode_Balanced">מאוזן</sys:String>
+    <sys:String x:Key="PowerMode_Performance">הביצועים הטובים ביותר</sys:String>
+    <sys:String x:Key="PowerMode_Unchanged">ללא שינוי</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeSet">מצב צריכת חשמל: {0}</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows לא שינתה את מצב צריכת החשמל.</sys:String>
 </ResourceDictionary>

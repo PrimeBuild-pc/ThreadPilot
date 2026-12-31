@@ -49,7 +49,15 @@ namespace ThreadPilot.Services
             this.enhancedLogger = enhancedLogger ?? throw new ArgumentNullException(nameof(enhancedLogger));
             this.processRunner = processRunner ?? throw new ArgumentNullException(nameof(processRunner));
             this.powerPlansPathProvider = powerPlansPathProvider ?? (() => PowerPlansPath);
+
+            // Only a real powercfg call can be checked against the real Windows state.
+            this.ReadActivePlan = processRunner is SystemProcessRunner
+                ? () => WindowsPowerSettings.Instance.TryGetActivePlan(out var plan, out _) ? plan : null
+                : () => null;
         }
+
+        /// <summary>Gets the plan Windows reports as active, or null when it cannot be told; tests replace it.</summary>
+        internal Func<Guid?> ReadActivePlan { get; init; }
 
         private static string GetPowerPlansPath()
         {
@@ -206,6 +214,18 @@ namespace ThreadPilot.Services
 
                 var result = await this.RunPowerCfgAsync("/setactive", powerPlanGuid).ConfigureAwait(false);
                 var success = result.ExitCode == 0;
+
+                // powercfg can succeed while Windows keeps another plan: read back what is really active.
+                if (success && this.ReadActivePlan() is { } active && active != Guid.Parse(powerPlanGuid))
+                {
+                    var kept = plans.FirstOrDefault(plan => Guid.TryParse(plan.Guid, out var guid) && guid == active)?.Name ?? active.ToString("D");
+                    this.logger.LogWarning("Windows kept the power plan '{ActivePlan}' instead of '{PowerPlanGuid}'", kept, powerPlanGuid);
+                    await this.enhancedLogger.LogSystemEventAsync(
+                        LogEventTypes.PowerPlan.ChangeFailed,
+                        $"Windows kept the power plan '{kept}' instead of '{targetPowerPlan?.Name ?? powerPlanGuid}'",
+                        Microsoft.Extensions.Logging.LogLevel.Warning).ConfigureAwait(false);
+                    return false;
+                }
 
                 if (success)
                 {

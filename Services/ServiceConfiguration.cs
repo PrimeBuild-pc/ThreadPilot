@@ -100,6 +100,7 @@ namespace ThreadPilot.Services
             services.AddSingleton<IVirtualizedProcessService, VirtualizedProcessService>();
             services.AddSingleton<IPowerPlanService, PowerPlanService>();
             services.AddSingleton<IDevicePowerSavingService, DevicePowerSavingService>();
+            services.AddSingleton<IPowerModeService, PowerModeService>();
             services.AddSingleton<PowerPlanTransitionGate>();
             services.AddSingleton<ICpuTopologyService, CpuTopologyService>();
             services.AddSingleton<ICpuTopologyProvider, WindowsCpuTopologyProvider>();

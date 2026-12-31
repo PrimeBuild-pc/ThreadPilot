@@ -1777,4 +1777,12 @@
     <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} dibuat, tidak diaktifkan. Kaitkan ke game di halaman Aturan.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} sudah ada: pengaturannya ditulis ulang. Kaitkan ke game di halaman Aturan.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Gagal membuat rencana daya {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerMode">Mode daya</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerModeHelp">Berlaku untuk sumber daya yang sedang dipakai (listrik atau baterai). PC ini memakai Modern Standby, sehingga mode lebih berpengaruh daripada rencana daya.</sys:String>
+    <sys:String x:Key="PowerMode_Efficiency">Efisiensi daya terbaik</sys:String>
+    <sys:String x:Key="PowerMode_Balanced">Seimbang</sys:String>
+    <sys:String x:Key="PowerMode_Performance">Performa terbaik</sys:String>
+    <sys:String x:Key="PowerMode_Unchanged">Biarkan apa adanya</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Mode daya: {0}</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows tidak mengubah mode daya.</sys:String>
 </ResourceDictionary>

@@ -27,6 +27,10 @@ namespace ThreadPilot.Models
         [ObservableProperty]
         private string powerPlanName = string.Empty;
 
+        /// <summary>The Windows power mode of the rule (Modern Standby PCs); null leaves the mode as it is.</summary>
+        [ObservableProperty]
+        private string? powerModeGuid = null;
+
         [ObservableProperty]
         private string? coreMaskId = null;
 
@@ -139,6 +143,7 @@ namespace ThreadPilot.Models
                 ExecutablePath = this.ExecutablePath,
                 PowerPlanGuid = this.PowerPlanGuid,
                 PowerPlanName = this.PowerPlanName,
+                PowerModeGuid = this.PowerModeGuid,
                 CoreMaskId = this.CoreMaskId,
                 CoreMaskName = this.CoreMaskName,
                 ProcessPriority = this.ProcessPriority,

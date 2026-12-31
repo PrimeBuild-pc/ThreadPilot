@@ -1777,4 +1777,12 @@
     <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} ساخته شد و فعال نشده است. آن را در صفحه قوانین به یک بازی وصل کنید.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} از قبل وجود داشت: تنظیماتش دوباره نوشته شد. آن را در صفحه قوانین به یک بازی وصل کنید.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">ساخت طرح توان {0} ناموفق بود</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerMode">حالت توان</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerModeHelp">برای منبع برق در حال استفاده (برق شهر یا باتری) اعمال می‌شود. این رایانه از Modern Standby استفاده می‌کند و حالت توان از طرح توان مهم‌تر است.</sys:String>
+    <sys:String x:Key="PowerMode_Efficiency">بهترین بازدهی توان</sys:String>
+    <sys:String x:Key="PowerMode_Balanced">متعادل</sys:String>
+    <sys:String x:Key="PowerMode_Performance">بهترین کارایی</sys:String>
+    <sys:String x:Key="PowerMode_Unchanged">بدون تغییر</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeSet">حالت توان: {0}</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows حالت توان را تغییر نداد.</sys:String>
 </ResourceDictionary>

@@ -1777,4 +1777,12 @@
     <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} oluşturuldu, etkinleştirilmedi. Kurallar sayfasında bir oyuna bağlayın.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} zaten vardı: ayarları yeniden yazıldı. Kurallar sayfasında bir oyuna bağlayın.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">{0} güç planı oluşturulamadı</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerMode">Güç modu</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerModeHelp">Kullanılan güç kaynağı (priz veya pil) için geçerlidir. Bu bilgisayar Modern Standby kullanıyor; burada mod, plandan daha önemlidir.</sys:String>
+    <sys:String x:Key="PowerMode_Efficiency">En iyi güç verimliliği</sys:String>
+    <sys:String x:Key="PowerMode_Balanced">Dengeli</sys:String>
+    <sys:String x:Key="PowerMode_Performance">En iyi performans</sys:String>
+    <sys:String x:Key="PowerMode_Unchanged">Olduğu gibi bırak</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Güç modu: {0}</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows güç modunu değiştirmedi.</sys:String>
 </ResourceDictionary>
