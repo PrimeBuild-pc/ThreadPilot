@@ -1127,6 +1127,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">Thiết bị này ngừng phát âm thanh.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">Trình điều khiển dùng chung của Windows cho nhiều thiết bị (USB và khác)</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">Nếu một thiết bị ngừng hoạt động, dùng Khôi phục trên trang Ngắt, kể cả trong Safe Mode.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">Đo các nhân</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">Dừng đo</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">Nhân</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">Trình điều khiển không thể di chuyển (µs/s, lượt 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">Độ trễ đánh thức (µs, lượt 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">Trình điều khiển không thể gắn với một thiết bị sẽ không được tính.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">Đang đo các nhân, khoảng 25 giây. Hãy để PC ở trạng thái rỗi để có kết quả đáng tin cậy.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">Thứ tự đã đo: hai lượt khớp nhau. Những khác biệt quá nhỏ để là thật sẽ bị bỏ qua, nên thiết bị đã ở trên một nhân tốt tương đương sẽ giữ nguyên.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">Thứ tự được ước tính từ cấu trúc CPU: hai lượt cho kết quả khác nhau. Hãy đóng các chương trình khác rồi đo lại.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">Thứ tự được ước tính từ cấu trúc CPU, không phải đo.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">Không thể đo các nhân: {0}. Thứ tự được ước tính từ cấu trúc CPU.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">Không thể mở liên kết.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">Thao tác thất bại: {0}</sys:String>
@@ -1526,6 +1537,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">Đang có một phiên theo dõi trình điều khiển</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">Không đọc được danh sách trình điều khiển nhân (cần quyền quản trị viên)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">Phiên theo dõi không nhận được sự kiện ngắt hay DPC nào</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows đã làm mất một phần dữ liệu theo dõi nên các con số sẽ sai. Hãy thử lại khi mở ít chương trình hơn</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows không cho phép ThreadPilot chạy trên mọi nhân</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">Bắt đầu theo dõi nhân cần quyền quản trị viên</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows từ chối phiên theo dõi: đang có quá nhiều phiên theo dõi nhân</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows từ chối phiên theo dõi nhân (lỗi {0})</sys:String>

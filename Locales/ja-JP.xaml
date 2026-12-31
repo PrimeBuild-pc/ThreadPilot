@@ -1127,6 +1127,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">このデバイスの音が止まります。</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">複数のデバイス (USB など) が共有する Windows ドライバー</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">デバイスが動作しなくなった場合は、割り込みページの「元に戻す」を使ってください (セーフ モードでも可能)。</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">コアを測定</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">測定を中止</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">コア</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">移動できないドライバー (µs/s、1 回目 / 2 回目)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">復帰の遅れ (µs、1 回目 / 2 回目)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">デバイスに結び付けられないドライバーは含まれません。</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">コアを測定しています (約 25 秒)。信頼できる結果を得るため、PC を操作しないでください。</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">測定した順序です。2 回の結果は一致しています。実際の差とは言えない小さな差は無視するため、同じくらい良いコアにあるデバイスはそのままです。</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">CPU の構成から推定した順序です。2 回の測定で結果が異なりました。ほかのプログラムを閉じて、もう一度測定してください。</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">CPU の構成から推定した順序です。測定はしていません。</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">コアを測定できませんでした: {0}。順序は CPU の構成から推定しています。</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">リンクを開けません。</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">操作に失敗しました: {0}</sys:String>
@@ -1526,6 +1537,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">ドライバーのトレースは既に実行中です</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">カーネル ドライバーの一覧を読み取れません（管理者権限が必要です）</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">トレースは割り込みイベントも DPC イベントも受信しませんでした</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows がトレースの一部を失ったため、数値が正しくありません。開いているプログラムを減らして、もう一度お試しください</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows が一部のコアでの ThreadPilot の実行を許可しませんでした</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">カーネル トレースの開始には管理者権限が必要です</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows がトレースを拒否しました: 実行中のカーネル トレース セッションが多すぎます</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows がカーネル トレースを拒否しました（エラー {0}）</sys:String>

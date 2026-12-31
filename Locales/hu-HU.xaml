@@ -1127,6 +1127,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">Az eszközön leáll a hang.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">Több eszköz (USB és mások) által használt, közös Windows-illesztőprogram</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">Ha egy eszköz leáll, használja a Visszaállítás gombot a Megszakítások oldalon, csökkentett módban is.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">Magok mérése</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">Mérés leállítása</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">Mag</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">Nem áthelyezhető illesztőprogramok (µs/s, 1. / 2. kör)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">Ébredési késés (µs, 1. / 2. kör)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">Az eszközhöz nem köthető illesztőprogramok nem számítanak bele.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">A magok mérése folyamatban, körülbelül 25 másodperc. A megbízható eredményhez hagyja tétlenül a számítógépet.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">Mért sorrend: a két kör egyezik. A valódinak túl kicsi különbségek nem számítanak, ezért a már ugyanolyan jó magon lévő eszközök ott maradnak.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">A sorrend a processzor felépítéséből becsült: a két kör eltérő eredményt adott. Zárja be a többi programot, és mérjen újra.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">A sorrend a processzor felépítéséből becsült, nem mért.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">A magokat nem sikerült megmérni: {0}. A sorrend a processzor felépítéséből becsült.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">A hivatkozás nem nyitható meg.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">A művelet sikertelen: {0}</sys:String>
@@ -1526,6 +1537,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">Már fut egy illesztőprogram-nyomkövetés</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">Nem olvasható a kernel-illesztőprogramok listája (rendszergazdai jogok szükségesek)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">A nyomkövetés nem kapott megszakítási vagy DPC-eseményt</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">A Windows eldobta a nyomkövetés egy részét, ezért a számai hibásak lennének. Próbálja újra kevesebb megnyitott programmal</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">A Windows nem engedte, hogy a ThreadPilot minden magon fusson</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">A kernel-nyomkövetés indításához rendszergazdai jogok szükségesek</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">A Windows elutasította a nyomkövetést: túl sok kernel-nyomkövetési munkamenet fut</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">A Windows elutasította a kernel-nyomkövetést ({0} hiba)</sys:String>

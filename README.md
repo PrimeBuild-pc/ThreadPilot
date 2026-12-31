@@ -264,7 +264,7 @@ flowchart LR
 
 Contributions are welcome: read [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) first. For bugs or requests, open an issue with steps and your Windows version. Contact: [primebuild.official@gmail.com](mailto:primebuild.official@gmail.com) · [primebuild.website](https://primebuild.website).
 
-Licensed under the **GNU Affero General Public License v3.0** ([`LICENSE`](LICENSE)).
+Licensed under the **GNU Affero General Public License v3.0** ([`LICENSE`](LICENSE)). Code adapted from other projects is listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ## 💬 Support the Project
 

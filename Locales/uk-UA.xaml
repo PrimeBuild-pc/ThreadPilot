@@ -1127,6 +1127,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">Звук на цьому пристрої припиниться.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">спільний драйвер Windows, який використовують кілька пристроїв (USB та інші)</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">Якщо пристрій перестане працювати, скористайтеся «Відновити» на сторінці «Переривання», навіть у безпечному режимі.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">Виміряти ядра</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">Зупинити вимірювання</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">Ядро</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">Драйвери, які не можна перенести (µs/s, прохід 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">Затримка пробудження (µs, прохід 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">Драйвери, які не можна пов'язати з пристроєм, не враховуються.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">Триває вимірювання ядер, близько 25 секунд. Щоб результат був надійним, не користуйтеся комп'ютером.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">Порядок виміряно: обидва проходи збігаються. Надто малі відмінності не враховуються, тому пристрої, які вже перебувають на так само доброму ядрі, залишаються на ньому.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">Порядок оцінено за будовою процесора: два проходи дали різні результати. Закрийте інші програми й виміряйте знову.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">Порядок оцінено за будовою процесора, а не виміряно.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">Не вдалося виміряти ядра: {0}. Порядок оцінено за будовою процесора.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">Не вдалося відкрити посилання.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">Операцію не виконано: {0}</sys:String>
@@ -1526,6 +1537,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">Трасування драйверів уже триває</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">Не вдається прочитати список драйверів ядра (потрібні права адміністратора)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">Трасування не отримало жодної події переривання чи DPC</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows втратила частину трасування, тому її цифри були б хибними. Спробуйте ще раз, закривши частину програм</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows не дозволила ThreadPilot працювати на кожному ядрі</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">Для запуску трасування ядра потрібні права адміністратора</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows відхилила трасування: запущено забагато сеансів трасування ядра</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows відхилила трасування ядра (помилка {0})</sys:String>

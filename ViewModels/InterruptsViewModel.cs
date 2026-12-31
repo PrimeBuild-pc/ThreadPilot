@@ -61,6 +61,7 @@ namespace ThreadPilot.ViewModels
         private readonly ICpuTopologyProvider topologyProvider;
         private readonly ILocalizationService localizationService;
         private readonly IGameSessionService? gameSessionService;
+        private readonly ICoreLatencyMeter? coreLatencyMeter;
 
         private CpuTopologySnapshot? topology;
         private ulong gameMask;
@@ -70,6 +71,8 @@ namespace ThreadPilot.ViewModels
         private IReadOnlyList<InterruptDevice> devices = [];
         private IReadOnlyList<NetworkRssInfo> adapters = [];
         private IReadOnlyList<InterruptLayoutRow>? layoutPlan;
+        private IReadOnlyDictionary<string, string>? layoutUsbAudio;
+        private CoreMeasurement? coreMeasurement;
         private readonly HashSet<string> writtenSinceOpen = new(StringComparer.OrdinalIgnoreCase);
         private readonly HashSet<string> restartedSinceOpen = new(StringComparer.OrdinalIgnoreCase);
         private bool? restartPendingAtOpen;
@@ -140,6 +143,9 @@ namespace ThreadPilot.ViewModels
         [ObservableProperty]
         private bool hasLayoutPreview;
 
+        [ObservableProperty]
+        private string layoutBasisText = string.Empty;
+
         public InterruptsViewModel(
             IInterruptDiagnosticsService diagnostics,
             IInterruptTweakService tweaks,
@@ -150,7 +156,8 @@ namespace ThreadPilot.ViewModels
             ILogger<InterruptsViewModel> logger,
             IEnhancedLoggingService? enhancedLoggingService = null,
             IActivityAuditService? activityAuditService = null,
-            IGameSessionService? gameSessionService = null)
+            IGameSessionService? gameSessionService = null,
+            ICoreLatencyMeter? coreLatencyMeter = null)
             : base(logger, enhancedLoggingService, activityAuditService)
         {
             this.diagnostics = diagnostics;
@@ -160,6 +167,12 @@ namespace ThreadPilot.ViewModels
             this.topologyProvider = topologyProvider;
             this.localizationService = localizationService;
             this.gameSessionService = gameSessionService;
+            this.coreLatencyMeter = coreLatencyMeter;
+            this.ShowLayoutDialog = _ =>
+            {
+                var dialog = new Views.InterruptLayoutDialog(this) { Owner = Application.Current?.MainWindow };
+                return dialog.ShowDialog() == true ? dialog.RestartDevices : null;
+            };
             this.localizationService.LanguageChanged += this.OnLanguageChanged;
             this.BuildSortOptions();
         }
@@ -172,6 +185,9 @@ namespace ThreadPilot.ViewModels
 
         public ObservableCollection<InterruptLayoutPreviewRow> LayoutRows { get; } = new();
 
+        /// <summary>Gets the measured numbers of the cores the suggested layout can use; empty until they are measured.</summary>
+        public ObservableCollection<CoreMeasurementRow> CoreRows { get; } = new();
+
         public ObservableCollection<NetworkRssRow> RssRows { get; } = new();
 
         public ObservableCollection<SortOption> SortOptions { get; } = new();
@@ -182,11 +198,7 @@ namespace ThreadPilot.ViewModels
             ThreadPilot.Helpers.AppMessageBox.Show(message, title, MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes;
 
         /// <summary>Gets or sets the layout preview dialog; null means cancelled, otherwise whether to restart the devices now.</summary>
-        internal Func<IReadOnlyList<InterruptLayoutPreviewRow>, bool?> ShowLayoutDialog { get; set; } = rows =>
-        {
-            var dialog = new Views.InterruptLayoutDialog(rows) { Owner = Application.Current?.MainWindow };
-            return dialog.ShowDialog() == true ? dialog.RestartDevices : null;
-        };
+        internal Func<IReadOnlyList<InterruptLayoutPreviewRow>, bool?> ShowLayoutDialog { get; set; }
 
         internal string BaselinePath { get; set; } = Path.Combine(StoragePaths.AppDataRoot, "interrupt_baseline.json");
 
@@ -316,7 +328,8 @@ namespace ThreadPilot.ViewModels
 
             try
             {
-                this.SetLayoutPlan(InterruptPolicy.PlanLayout(this.topology, this.devices, this.gameMask, await this.ReadUsbAudioAsync()));
+                this.layoutUsbAudio = await this.ReadUsbAudioAsync();
+                this.PlanLayout();
             }
             catch (Exception ex)
             {
@@ -336,6 +349,37 @@ namespace ThreadPilot.ViewModels
             }
 
             this.SetLayoutPlan(null);
+        }
+
+        /// <summary>Measures the cores and orders the open suggestion by the result. Writes nothing; Cancel stops it.</summary>
+        [RelayCommand(IncludeCancelCommand = true)]
+        public async Task MeasureCoresAsync(CancellationToken cancellationToken)
+        {
+            if (this.topology == null || this.coreLatencyMeter == null)
+            {
+                return;
+            }
+
+            try
+            {
+                this.LayoutBasisText = this.Localize("Interrupts_CoresMeasuring", "Measuring the cores, about 25 seconds. Leave the PC idle for a reliable result.");
+                this.coreMeasurement = await this.coreLatencyMeter.MeasureAsync(this.topology, this.gameMask, cancellationToken);
+            }
+            catch (OperationCanceledException)
+            {
+                // The previous numbers, if any, still hold.
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogWarning(ex, "Core measurement failed");
+                this.coreMeasurement = new CoreMeasurement([], ex.Message);
+            }
+
+            // The dialog can be closed while the measurement stops: then there is no plan to update.
+            if (this.layoutPlan != null)
+            {
+                this.PlanLayout();
+            }
         }
 
         /// <summary>Writes the rows of the current plan that change; asks again only before replacing another tool's value.</summary>
@@ -567,6 +611,37 @@ namespace ThreadPilot.ViewModels
                 this.Logger.LogWarning(ex, "Driver trace failed");
                 return new DriverTraceResult(MeasureDuration, [], ex.Message);
             }
+        }
+
+        private void PlanLayout() => this.SetLayoutPlan(
+            InterruptPolicy.PlanLayout(this.topology!, this.devices, this.gameMask, this.layoutUsbAudio, this.coreMeasurement));
+
+        private void BuildCoreRows()
+        {
+            this.CoreRows.Clear();
+            var rounds = this.coreMeasurement?.Rounds ?? [];
+            string Values(Func<CoreRound, IReadOnlyDictionary<int, double>> read, int cpu) =>
+                string.Join(" / ", rounds.Select(round => read(round).TryGetValue(cpu, out var value) ? value.ToString("N0", CultureInfo.CurrentCulture) : "–"));
+            if (rounds.Count > 0)
+            {
+                foreach (var cpu in rounds[0].WakeMicroseconds.Keys.Order())
+                {
+                    this.CoreRows.Add(new CoreMeasurementRow(
+                        "CPU " + cpu.ToString(CultureInfo.InvariantCulture),
+                        Values(round => round.FixedMicrosecondsPerSecond, cpu),
+                        Values(round => round.WakeMicroseconds, cpu)));
+                }
+            }
+
+            var basis = this.topology == null ? InterruptLayoutBasis.Estimated : InterruptPolicy.BasisOf(this.topology, this.gameMask, this.coreMeasurement);
+            this.LayoutBasisText = this.coreMeasurement?.Error is { Length: > 0 } error
+                ? this.Localize("Interrupts_BasisFailedFormat", "The cores could not be measured: {0}. The order is estimated from the CPU layout.", error)
+                : basis switch
+                {
+                    InterruptLayoutBasis.Measured => this.Localize("Interrupts_BasisMeasured", "Order measured: both rounds agree. Differences too small to be real are ignored, so devices already on an equally good core stay there."),
+                    InterruptLayoutBasis.Unstable => this.Localize("Interrupts_BasisUnstable", "Order estimated from the CPU layout: the two rounds gave different results. Close other programs and measure again."),
+                    _ => this.Localize("Interrupts_BasisEstimated", "Order estimated from the CPU layout, not measured."),
+                };
         }
 
         private async Task<ulong> ReadGameMaskAsync()
@@ -916,7 +991,7 @@ namespace ThreadPilot.ViewModels
 
                 foreach (var adapter in this.adapters)
                 {
-                    this.RssRows.Add(this.CreateRssRow(adapter, InterruptPolicy.SuggestRssBase(this.topology, adapter, this.gameMask), managed.Contains(adapter.InstanceId), reset.ContainsKey(adapter.InstanceId)));
+                    this.RssRows.Add(this.CreateRssRow(adapter, InterruptPolicy.SuggestRssBase(this.topology, adapter, this.gameMask, this.devices), managed.Contains(adapter.InstanceId), reset.ContainsKey(adapter.InstanceId)));
                 }
             }
 
@@ -1012,6 +1087,7 @@ namespace ThreadPilot.ViewModels
             }
 
             this.HasLayoutPreview = this.LayoutRows.Count > 0;
+            this.BuildCoreRows();
         }
 
         private async Task<bool> ApplyChangesAsync(IReadOnlyList<InterruptChange> changes, string action)
@@ -1362,6 +1438,9 @@ namespace ThreadPilot.ViewModels
     }
 
     public sealed record InterruptLayoutPreviewRow(string DeviceName, string FromText, string CpuText, string StatusText, bool WillChange);
+
+    /// <summary>Measured numbers of one core, one value per round.</summary>
+    public sealed record CoreMeasurementRow(string CpuText, string FixedText, string WakeText);
 
     public partial class InterruptDeviceRow : ObservableObject
     {
