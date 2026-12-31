@@ -23,6 +23,13 @@ What to do:
 - It asks every time, at once: check that **Run this program as an administrator** is off in Properties > Compatibility of `ThreadPilot.exe` and its shortcut.
 - Before going back to version 1.11.0 or earlier, turn Start with Windows off: older versions cannot use the current tasks.
 
+## PowerToys FancyZones Does Not Appear When Dragging ThreadPilot
+FancyZones shows no zones for the ThreadPilot window while PowerToys runs without administrator rights. ThreadPilot runs as administrator, and Windows does not let a normal program move an administrator's window. The same happens with any elevated window, such as Task Manager.
+
+What to do:
+- In PowerToys Settings > General, select **Restart as administrator**, or turn on **Always run as administrator** to keep it that way. Then drag ThreadPilot again.
+- This runs every PowerToys utility with administrator rights: decide whether you accept that. [Microsoft's page on PowerToys and administrator mode](https://learn.microsoft.com/windows/powertoys/administrator) explains the trade-off.
+
 ## WMI Errors or Delayed Process Detection
 If WMI is unavailable or slow, process event monitoring can degrade.
 
