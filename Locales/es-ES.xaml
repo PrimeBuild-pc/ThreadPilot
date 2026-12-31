@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">Actividad</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">Lo que ThreadPilot ha cambiado y lo que ha fallado.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">Buscar:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">Categoría:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">Nivel:</sys:String>
-    <sys:String x:Key="LogViewerView_From">De:</sys:String>
-    <sys:String x:Key="LogViewerView_To">Para:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">Buscar</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">Nivel</sys:String>
+    <sys:String x:Key="LogViewerView_From">Desde</sys:String>
+    <sys:String x:Key="LogViewerView_To">Hasta</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">Actualizar</sys:String>
-    <sys:String x:Key="LogViewerView_ClearDisplay">Borrar pantalla</sys:String>
+    <sys:String x:Key="LogViewerView_ClearDisplay">Vaciar lista</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">Exportar actividad</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Limpiar archivos de diagnóstico</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Eliminar archivos de diagnóstico antiguos</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">Abrir carpeta de diagnóstico</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">Archivos de diagnóstico</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">Buscar entradas del registro</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">Filtrar por categoría</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">Filtrar por nivel del registro</sys:String>
@@ -69,12 +69,17 @@
     <sys:String x:Key="LogViewerView_DetailsAutomationName">Detalles de la entrada seleccionada</sys:String>
 
     <!-- LogViewerView Grid Headers -->
-    <sys:String x:Key="LogViewerView_HeaderTime">tiempo</sys:String>
+    <sys:String x:Key="LogViewerView_HeaderTime">Fecha y hora</sys:String>
     <sys:String x:Key="LogViewerView_HeaderStatus">Estado</sys:String>
     <sys:String x:Key="LogViewerView_HeaderCategory">Categoría</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">Mensaje</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">Detalles</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">identificación</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">Información</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">Correcto</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">Advertencia</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">Crítico</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">Rendimiento</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">Seguridad</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">Copiar entrada</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">Actualizar</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">No hay entradas de registro para mostrar</sys:String>
@@ -82,17 +87,12 @@
 
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">Detalles de la actividad</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">Marca de tiempo:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">Estado:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">Mensaje:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">Detalles:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">ID de correlación:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">No se seleccionó ninguna entrada de registro</sys:String>
     <sys:String x:Key="LogViewerView_Files">Archivos:</sys:String>
     <sys:String x:Key="LogViewerView_Size">Tamaño:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">Diagnóstico de depuración</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">Tamaño máximo (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">Retención (Días):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">Tamaño máximo (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">Retención (Días)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">Guardar configuración</sys:String>
 
     <!-- MasksView -->

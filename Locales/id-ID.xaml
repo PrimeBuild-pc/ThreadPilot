@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">Aktivitas</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">Apa yang diubah ThreadPilot, dan apa yang gagal.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">Cari:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">Kategori:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">Tingkat:</sys:String>
-    <sys:String x:Key="LogViewerView_From">Dari:</sys:String>
-    <sys:String x:Key="LogViewerView_To">Sampai:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">Cari</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">Tingkat</sys:String>
+    <sys:String x:Key="LogViewerView_From">Dari</sys:String>
+    <sys:String x:Key="LogViewerView_To">Sampai</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">Segarkan</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">Bersihkan Tampilan</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">Ekspor Aktivitas</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Bersihkan File Diagnostik</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Hapus file diagnostik lama</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">Buka Folder Diagnostik</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">File diagnostik</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">Cari entri log</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">Filter menurut kategori</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">Filter menurut tingkat log</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">Kategori</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">Pesan</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">Detail</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">Info</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">Berhasil</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">Peringatan</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">Kritis</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">Performa</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">Keamanan</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">Salin Entri</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">Segarkan</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">Tidak ada entri log untuk ditampilkan</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">Detail Aktivitas</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">Stempel waktu:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">Status:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">Pesan:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">Detail:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">ID korelasi:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">Tidak ada entri log yang dipilih</sys:String>
     <sys:String x:Key="LogViewerView_Files">File:</sys:String>
     <sys:String x:Key="LogViewerView_Size">Ukuran:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">Diagnostik Debug</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">Ukuran Maks (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">Retensi (hari):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">Ukuran Maks (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">Retensi (hari)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">Simpan Pengaturan</sys:String>
     
     <!-- MasksView -->

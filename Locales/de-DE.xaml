@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">Aktivität</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">Was ThreadPilot geändert hat und was fehlgeschlagen ist.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">Suche:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">Kategorie:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">Ebene:</sys:String>
-    <sys:String x:Key="LogViewerView_From">Von:</sys:String>
-    <sys:String x:Key="LogViewerView_To">An:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">Suche</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">Stufe</sys:String>
+    <sys:String x:Key="LogViewerView_From">Von</sys:String>
+    <sys:String x:Key="LogViewerView_To">Bis</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">Aktualisieren</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">Anzeige leeren</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">Aktivität exportieren</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Diagnosedateien bereinigen</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Alte Diagnosedateien löschen</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">Öffnen Sie den Diagnoseordner</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">Diagnosedateien</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">Protokolleinträge durchsuchen</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">Nach Kategorie filtern</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">Nach Protokollebene filtern</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">Kategorie</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">Nachricht</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">Details</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">Info</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">Erfolgreich</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">Warnung</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">Kritisch</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">Leistung</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">Sicherheit</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">Eintrag kopieren</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">Aktualisieren</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">Keine Protokolleinträge zum Anzeigen vorhanden</sys:String>
@@ -82,17 +87,12 @@
 
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">Aktivitätsdetails</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">Zeitstempel:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">Status:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">Nachricht:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">Einzelheiten:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">Korrelations-ID:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">Kein Protokolleintrag ausgewählt</sys:String>
     <sys:String x:Key="LogViewerView_Files">Dateien:</sys:String>
     <sys:String x:Key="LogViewerView_Size">Größe:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">Debug-Diagnose</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">Maximale Größe (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">Aufbewahrung (Tage):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">Maximale Größe (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">Aufbewahrung (Tage)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">Einstellungen speichern</sys:String>
 
     <!-- MasksView -->

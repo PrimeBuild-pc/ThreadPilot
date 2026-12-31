@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">アクティビティ</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">ThreadPilot が変更した内容と、失敗した内容です。</sys:String>
-    <sys:String x:Key="LogViewerView_Search">検索:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">カテゴリ:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">レベル:</sys:String>
-    <sys:String x:Key="LogViewerView_From">開始:</sys:String>
-    <sys:String x:Key="LogViewerView_To">終了:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">検索</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">レベル</sys:String>
+    <sys:String x:Key="LogViewerView_From">開始</sys:String>
+    <sys:String x:Key="LogViewerView_To">終了</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">更新</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">表示を消去</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">アクティビティをエクスポート</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">診断ファイルを消去</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">古い診断ファイルを削除</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">診断フォルダーを開く</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">診断ファイル</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">ログ項目を検索</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">カテゴリで絞り込む</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">ログ レベルで絞り込む</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">カテゴリ</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">メッセージ</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">詳細</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">情報</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">成功</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">警告</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">重大</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">パフォーマンス</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">安全性</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">項目をコピー</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">更新</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">表示するログ項目はありません</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">アクティビティの詳細</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">タイムスタンプ:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">状態:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">メッセージ:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">詳細:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">相関 ID:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">ログ項目が選択されていません</sys:String>
     <sys:String x:Key="LogViewerView_Files">ファイル:</sys:String>
     <sys:String x:Key="LogViewerView_Size">サイズ:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">デバッグ診断</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">最大サイズ (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">保持日数:</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">最大サイズ (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">保持日数</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">設定を保存</sys:String>
     
     <!-- MasksView -->

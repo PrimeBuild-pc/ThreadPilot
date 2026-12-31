@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">Activity</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">What ThreadPilot changed, and what failed.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">Search:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">Category:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">Level:</sys:String>
-    <sys:String x:Key="LogViewerView_From">From:</sys:String>
-    <sys:String x:Key="LogViewerView_To">To:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">Search</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">Level</sys:String>
+    <sys:String x:Key="LogViewerView_From">From</sys:String>
+    <sys:String x:Key="LogViewerView_To">To</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">Refresh</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">Clear Display</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">Export Activity</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Cleanup Diagnostic Files</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Delete Old Diagnostic Files</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">Open Diagnostic Folder</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">Diagnostic files</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">Search log entries</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">Filter by category</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">Filter by log level</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">Category</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">Message</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">Details</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">Info</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">Success</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">Warning</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">Critical</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">Performance</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">Safety</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">Copy Entry</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">Refresh</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">No log entries to display</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">Activity Details</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">Timestamp:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">Status:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">Message:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">Details:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">Correlation ID:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">No log entry selected</sys:String>
     <sys:String x:Key="LogViewerView_Files">Files:</sys:String>
     <sys:String x:Key="LogViewerView_Size">Size:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">Debug Diagnostics</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">Max Size (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">Retention (Days):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">Max Size (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">Retention (Days)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">Save Settings</sys:String>
     
     <!-- MasksView -->

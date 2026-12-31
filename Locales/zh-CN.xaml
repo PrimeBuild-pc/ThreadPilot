@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">活动</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">ThreadPilot 所做的更改及失败记录。</sys:String>
-    <sys:String x:Key="LogViewerView_Search">搜索:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">类别:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">级别:</sys:String>
-    <sys:String x:Key="LogViewerView_From">从:</sys:String>
-    <sys:String x:Key="LogViewerView_To">至:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">搜索</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">级别</sys:String>
+    <sys:String x:Key="LogViewerView_From">从</sys:String>
+    <sys:String x:Key="LogViewerView_To">至</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">刷新</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">清除显示</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">导出活动</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">清理诊断文件</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">删除旧的诊断文件</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">打开诊断文件夹</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">诊断文件</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">搜索日志条目</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">按类别筛选</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">按日志级别筛选</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">类别</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">消息</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">详情</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">信息</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">成功</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">警告</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">严重</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">性能</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">安全</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">复制条目</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">刷新</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">没有要显示的日志条目</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">活动详情</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">时间戳:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">状态:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">消息:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">详情:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">相关性 ID:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">未选择日志条目</sys:String>
     <sys:String x:Key="LogViewerView_Files">文件:</sys:String>
     <sys:String x:Key="LogViewerView_Size">大小:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">调试诊断</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">最大大小 (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">保留天数 (天):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">最大大小 (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">保留天数 (天)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">保存设置</sys:String>
     
     <!-- MasksView -->

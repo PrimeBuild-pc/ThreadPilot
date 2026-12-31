@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">Etkinlik</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">ThreadPilot'un neyi değiştirdiği ve neyin başarısız olduğu.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">Ara:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">Kategori:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">Düzey:</sys:String>
-    <sys:String x:Key="LogViewerView_From">Başlangıç:</sys:String>
-    <sys:String x:Key="LogViewerView_To">Bitiş:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">Ara</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">Düzey</sys:String>
+    <sys:String x:Key="LogViewerView_From">Başlangıç</sys:String>
+    <sys:String x:Key="LogViewerView_To">Bitiş</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">Yenile</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">Görünümü temizle</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">Etkinliği dışa aktar</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Tanılama dosyalarını temizle</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Eski tanılama dosyalarını sil</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">Tanılama klasörünü aç</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">Tanılama dosyaları</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">Günlük kayıtlarında ara</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">Kategoriye göre filtrele</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">Günlük düzeyine göre filtrele</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">Kategori</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">İleti</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">Ayrıntılar</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">Bilgi</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">Başarılı</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">Uyarı</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">Kritik</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">Performans</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">Güvenlik</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">Kaydı kopyala</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">Yenile</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">Görüntülenecek günlük kaydı yok</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">Etkinlik ayrıntıları</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">Zaman damgası:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">Durum:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">İleti:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">Ayrıntılar:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">İlişkilendirme kimliği:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">Günlük kaydı seçilmedi</sys:String>
     <sys:String x:Key="LogViewerView_Files">Dosyalar:</sys:String>
     <sys:String x:Key="LogViewerView_Size">Boyut:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">Hata ayıklama tanılaması</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">En büyük boyut (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">Saklama (gün):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">En büyük boyut (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">Saklama (gün)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">Ayarları kaydet</sys:String>
     
     <!-- MasksView -->

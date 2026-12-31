@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">Активность</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">Что изменил ThreadPilot и что не удалось.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">Поиск:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">Категория:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">Уровень:</sys:String>
-    <sys:String x:Key="LogViewerView_From">От:</sys:String>
-    <sys:String x:Key="LogViewerView_To">Кому:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">Поиск</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">Уровень</sys:String>
+    <sys:String x:Key="LogViewerView_From">С</sys:String>
+    <sys:String x:Key="LogViewerView_To">По</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">Обновить</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">Очистить список</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">Экспортировать журнал</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Очистка диагностических файлов</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Удалить старые файлы диагностики</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">Открыть папку диагностики</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">Файлы диагностики</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">Поиск записей журнала</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">Фильтр по категории</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">Фильтр по уровню журнала</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">Категория</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">Сообщение</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">Подробности</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">идентификатор</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">Сведения</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">Успешно</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">Предупреждение</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">Критический</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">Производительность</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">Безопасность</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">Копировать запись</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">Обновить</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">Нет записей журнала для отображения</sys:String>
@@ -82,17 +87,12 @@
 
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">Детали деятельности</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">Временная метка:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">Статус:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">Сообщение:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">Подробности:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">Идентификатор корреляции:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">Запись журнала не выбрана</sys:String>
     <sys:String x:Key="LogViewerView_Files">Файлы:</sys:String>
     <sys:String x:Key="LogViewerView_Size">Размер:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">Отладочная диагностика</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">Максимальный размер (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">Срок хранения (дней):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">Максимальный размер (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">Срок хранения (дней)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">Сохранить настройки</sys:String>
 
     <!-- MasksView -->

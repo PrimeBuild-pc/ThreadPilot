@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">פעילות</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">מה ThreadPilot שינה, ומה נכשל.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">חיפוש:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">קטגוריה:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">רמה:</sys:String>
-    <sys:String x:Key="LogViewerView_From">מתאריך:</sys:String>
-    <sys:String x:Key="LogViewerView_To">עד:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">חיפוש</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">רמה</sys:String>
+    <sys:String x:Key="LogViewerView_From">מתאריך</sys:String>
+    <sys:String x:Key="LogViewerView_To">עד</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">רענן</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">נקה תצוגה</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">ייצא פעילות</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">נקה קובצי אבחון</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">מחק קובצי אבחון ישנים</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">פתח תיקיית אבחון</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">קובצי אבחון</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">חיפוש ברשומות היומן</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">סינון לפי קטגוריה</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">סינון לפי רמת יומן</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">קטגוריה</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">הודעה</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">פרטים</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">מידע</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">הצלחה</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">אזהרה</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">קריטי</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">ביצועים</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">בטיחות</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">העתק רשומה</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">רענן</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">אין רשומות יומן להצגה</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">פרטי פעילות</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">חותמת זמן:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">מצב:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">הודעה:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">פרטים:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">מזהה מתאם:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">לא נבחרה רשומת יומן</sys:String>
     <sys:String x:Key="LogViewerView_Files">קבצים:</sys:String>
     <sys:String x:Key="LogViewerView_Size">גודל:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">אבחון באגים</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">גודל מרבי (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">שמירה (ימים):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">גודל מרבי (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">שמירה (ימים)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">שמור הגדרות</sys:String>
     
     <!-- MasksView -->

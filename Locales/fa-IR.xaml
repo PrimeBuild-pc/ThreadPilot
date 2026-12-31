@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">فعالیت</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">ThreadPilot چه چیزی را تغییر داد و چه چیزی ناموفق بود.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">جستجو:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">دسته:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">سطح:</sys:String>
-    <sys:String x:Key="LogViewerView_From">از:</sys:String>
-    <sys:String x:Key="LogViewerView_To">تا:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">جستجو</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">سطح</sys:String>
+    <sys:String x:Key="LogViewerView_From">از</sys:String>
+    <sys:String x:Key="LogViewerView_To">تا</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">تازه‌سازی</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">پاک کردن نما</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">برون‌بری فعالیت</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">پاک‌سازی فایل‌های عیب‌یابی</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">حذف فایل‌های عیب‌یابی قدیمی</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">باز کردن پوشه عیب‌یابی</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">فایل‌های عیب‌یابی</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">جستجو در رخدادهای گزارش</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">پالایش بر اساس دسته</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">پالایش بر اساس سطح گزارش</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">دسته</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">پیام</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">جزئیات</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">اطلاعات</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">موفق</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">هشدار</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">بحرانی</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">کارایی</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">ایمنی</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">رونوشت رخداد</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">تازه‌سازی</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">رخدادی برای نمایش وجود ندارد</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">جزئیات فعالیت</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">مهر زمان:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">وضعیت:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">پیام:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">جزئیات:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">شناسه همبستگی:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">هیچ رخدادی انتخاب نشده است</sys:String>
     <sys:String x:Key="LogViewerView_Files">فایل‌ها:</sys:String>
     <sys:String x:Key="LogViewerView_Size">اندازه:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">عیب‌یابی اشکال‌زدایی</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">حداکثر اندازه (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">نگهداری (روز):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">حداکثر اندازه (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">نگهداری (روز)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">ذخیره تنظیمات</sys:String>
     
     <!-- MasksView -->

@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">Aktywność</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">Co ThreadPilot zmienił i co się nie powiodło.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">Szukaj:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">Kategoria:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">Poziom:</sys:String>
-    <sys:String x:Key="LogViewerView_From">Od:</sys:String>
-    <sys:String x:Key="LogViewerView_To">Do:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">Szukaj</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">Poziom</sys:String>
+    <sys:String x:Key="LogViewerView_From">Od</sys:String>
+    <sys:String x:Key="LogViewerView_To">Do</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">Odśwież</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">Wyczyść widok</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">Eksportuj aktywność</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Usuń pliki diagnostyczne</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Usuń stare pliki diagnostyczne</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">Otwórz folder diagnostyczny</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">Pliki diagnostyczne</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">Przeszukaj wpisy dziennika</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">Filtruj według kategorii</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">Filtruj według poziomu dziennika</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">Kategoria</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">Komunikat</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">Szczegóły</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">Informacja</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">Powodzenie</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">Ostrzeżenie</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">Krytyczny</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">Wydajność</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">Bezpieczeństwo</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">Kopiuj wpis</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">Odśwież</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">Brak wpisów dziennika do wyświetlenia</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">Szczegóły aktywności</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">Znacznik czasu:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">Stan:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">Komunikat:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">Szczegóły:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">Identyfikator korelacji:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">Nie wybrano wpisu dziennika</sys:String>
     <sys:String x:Key="LogViewerView_Files">Pliki:</sys:String>
     <sys:String x:Key="LogViewerView_Size">Rozmiar:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">Diagnostyka debugowania</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">Maks. rozmiar (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">Przechowywanie (dni):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">Maks. rozmiar (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">Przechowywanie (dni)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">Zapisz ustawienia</sys:String>
     
     <!-- MasksView -->

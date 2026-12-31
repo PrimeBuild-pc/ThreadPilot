@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">활동</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">ThreadPilot이 변경한 항목과 실패한 항목입니다.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">검색:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">범주:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">수준:</sys:String>
-    <sys:String x:Key="LogViewerView_From">시작:</sys:String>
-    <sys:String x:Key="LogViewerView_To">종료:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">검색</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">수준</sys:String>
+    <sys:String x:Key="LogViewerView_From">시작</sys:String>
+    <sys:String x:Key="LogViewerView_To">종료</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">새로 고침</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">화면 지우기</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">활동 내보내기</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">진단 파일 지우기</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">오래된 진단 파일 삭제</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">진단 폴더 열기</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">진단 파일</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">로그 항목 검색</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">범주별 필터</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">로그 수준별 필터</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">범주</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">메시지</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">세부 정보</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">정보</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">성공</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">경고</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">위험</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">성능</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">안전</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">항목 복사</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">새로 고침</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">표시할 로그 항목이 없습니다</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">활동 세부 정보</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">타임스탬프:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">상태:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">메시지:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">세부 정보:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">상관 관계 ID:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">선택한 로그 항목 없음</sys:String>
     <sys:String x:Key="LogViewerView_Files">파일:</sys:String>
     <sys:String x:Key="LogViewerView_Size">크기:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">디버그 진단</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">최대 크기(MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">보존 기간(일):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">최대 크기(MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">보존 기간(일)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">설정 저장</sys:String>
     
     <!-- MasksView -->

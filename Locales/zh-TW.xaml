@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">活動</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">ThreadPilot 做了哪些變更，以及哪些失敗了。</sys:String>
-    <sys:String x:Key="LogViewerView_Search">搜尋：</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">類別：</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">層級：</sys:String>
-    <sys:String x:Key="LogViewerView_From">從：</sys:String>
-    <sys:String x:Key="LogViewerView_To">到：</sys:String>
+    <sys:String x:Key="LogViewerView_Search">搜尋</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">層級</sys:String>
+    <sys:String x:Key="LogViewerView_From">從</sys:String>
+    <sys:String x:Key="LogViewerView_To">到</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">重新整理</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">清除顯示</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">匯出活動</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">清除診斷檔案</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">刪除舊的診斷檔案</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">開啟診斷資料夾</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">診斷檔案</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">搜尋記錄項目</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">依類別篩選</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">依記錄層級篩選</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">類別</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">訊息</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">詳細資料</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">資訊</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">成功</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">警告</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">嚴重</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">效能</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">安全</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">複製項目</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">重新整理</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">沒有可顯示的記錄項目</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">活動詳細資料</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">時間戳記：</sys:String>
-    <sys:String x:Key="LogViewerView_Status">狀態：</sys:String>
-    <sys:String x:Key="LogViewerView_Message">訊息：</sys:String>
-    <sys:String x:Key="LogViewerView_Details">詳細資料：</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">關聯 ID：</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">未選取記錄項目</sys:String>
     <sys:String x:Key="LogViewerView_Files">檔案：</sys:String>
     <sys:String x:Key="LogViewerView_Size">大小：</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">偵錯診斷</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">大小上限 (MB)：</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">保留天數：</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">大小上限 (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">保留天數</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">儲存設定</sys:String>
     
     <!-- MasksView -->

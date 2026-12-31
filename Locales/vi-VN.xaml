@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">Hoạt động</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">Những gì ThreadPilot đã thay đổi và những gì thất bại.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">Tìm kiếm:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">Danh mục:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">Mức:</sys:String>
-    <sys:String x:Key="LogViewerView_From">Từ:</sys:String>
-    <sys:String x:Key="LogViewerView_To">Đến:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">Tìm kiếm</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">Mức</sys:String>
+    <sys:String x:Key="LogViewerView_From">Từ</sys:String>
+    <sys:String x:Key="LogViewerView_To">Đến</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">Làm mới</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">Xóa hiển thị</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">Xuất hoạt động</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Dọn tệp chẩn đoán</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Xóa tệp chẩn đoán cũ</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">Mở thư mục chẩn đoán</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">Tệp chẩn đoán</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">Tìm trong nhật ký</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">Lọc theo danh mục</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">Lọc theo mức nhật ký</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">Danh mục</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">Thông báo</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">Chi tiết</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">Thông tin</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">Thành công</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">Cảnh báo</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">Nghiêm trọng</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">Hiệu năng</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">An toàn</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">Sao chép mục</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">Làm mới</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">Không có mục nhật ký để hiển thị</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">Chi tiết hoạt động</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">Dấu thời gian:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">Trạng thái:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">Thông báo:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">Chi tiết:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">ID tương quan:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">Chưa chọn mục nhật ký</sys:String>
     <sys:String x:Key="LogViewerView_Files">Tệp:</sys:String>
     <sys:String x:Key="LogViewerView_Size">Kích thước:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">Chẩn đoán gỡ lỗi</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">Kích thước tối đa (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">Thời gian lưu (ngày):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">Kích thước tối đa (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">Thời gian lưu (ngày)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">Lưu cài đặt</sys:String>
     
     <!-- MasksView -->

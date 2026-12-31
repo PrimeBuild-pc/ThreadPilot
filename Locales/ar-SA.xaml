@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">النشاط</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">ما الذي غيّره ThreadPilot، وما الذي فشل.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">بحث:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">الفئة:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">المستوى:</sys:String>
-    <sys:String x:Key="LogViewerView_From">من:</sys:String>
-    <sys:String x:Key="LogViewerView_To">إلى:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">بحث</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">المستوى</sys:String>
+    <sys:String x:Key="LogViewerView_From">من</sys:String>
+    <sys:String x:Key="LogViewerView_To">إلى</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">تحديث</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">مسح العرض</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">تصدير النشاط</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">تنظيف ملفات التشخيص</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">حذف ملفات التشخيص القديمة</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">فتح مجلد التشخيص</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">ملفات التشخيص</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">البحث في إدخالات السجل</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">التصفية حسب الفئة</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">التصفية حسب مستوى السجل</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">الفئة</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">الرسالة</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">التفاصيل</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">معلومات</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">نجاح</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">تحذير</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">حرج</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">الأداء</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">الأمان</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">نسخ الإدخال</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">تحديث</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">لا توجد إدخالات سجل لعرضها</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">تفاصيل النشاط</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">الطابع الزمني:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">الحالة:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">الرسالة:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">التفاصيل:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">معرّف الارتباط:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">لم يُحدد أي إدخال سجل</sys:String>
     <sys:String x:Key="LogViewerView_Files">الملفات:</sys:String>
     <sys:String x:Key="LogViewerView_Size">الحجم:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">تشخيص التصحيح</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">الحجم الأقصى (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">مدة الاحتفاظ (بالأيام):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">الحجم الأقصى (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">مدة الاحتفاظ (بالأيام)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">حفظ الإعدادات</sys:String>
     
     <!-- MasksView -->
