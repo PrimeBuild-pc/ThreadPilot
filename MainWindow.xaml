@@ -346,6 +346,7 @@
         <Grid x:Name="PopupOverlay"
               Panel.ZIndex="950">
             <Grid x:Name="PerformanceIntroOverlay"
+                  KeyboardNavigation.TabNavigation="Cycle"
                   Visibility="Collapsed"
                   AutomationProperties.Name="{DynamicResource MainWindow_PerformanceIntroductionOverlay}">
                 <Border x:Name="PerformanceIntroCard"
@@ -408,6 +409,7 @@
             </Grid>
 
             <Grid x:Name="StartupMinimizedSuggestionOverlay"
+                  KeyboardNavigation.TabNavigation="Cycle"
                   Visibility="Collapsed"
                   Panel.ZIndex="955"
                   Background="{DynamicResource OverlayBrush}"
@@ -466,6 +468,7 @@
             </Grid>
 
             <Grid x:Name="AutostartOffNoticeOverlay"
+                  KeyboardNavigation.TabNavigation="Cycle"
                   Visibility="Collapsed"
                   Panel.ZIndex="957"
                   Background="{DynamicResource OverlayBrush}"
@@ -513,6 +516,7 @@
             </Grid>
 
             <Grid x:Name="CpuAssignmentModeChangedOverlay"
+                  KeyboardNavigation.TabNavigation="Cycle"
                   Visibility="Collapsed"
                   Panel.ZIndex="956"
                   Background="{DynamicResource OverlayBrush}"
@@ -572,6 +576,7 @@
             </Grid>
 
             <Grid x:Name="UnsavedSettingsOverlay"
+                  KeyboardNavigation.TabNavigation="Cycle"
                   Visibility="Collapsed"
                   Panel.ZIndex="960"
                   Background="{DynamicResource OverlayBrush}"

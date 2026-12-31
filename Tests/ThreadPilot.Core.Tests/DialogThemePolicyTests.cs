@@ -58,6 +58,19 @@ namespace ThreadPilot.Core.Tests
                 File.ReadAllText(GetRepositoryFilePath("MainWindow.Behaviors.partial.cs")));
         }
 
+        [Theory]
+        [InlineData("PerformanceIntroOverlay")]
+        [InlineData("StartupMinimizedSuggestionOverlay")]
+        [InlineData("AutostartOffNoticeOverlay")]
+        [InlineData("CpuAssignmentModeChangedOverlay")]
+        [InlineData("UnsavedSettingsOverlay")]
+        public void BlockingOverlay_KeepsKeyboardFocusInside(string overlayName)
+        {
+            var overlay = FindNamedElement(XDocument.Load(GetRepositoryFilePath("MainWindow.xaml")), overlayName);
+
+            Assert.Equal("Cycle", (string?)overlay.Attribute("KeyboardNavigation.TabNavigation"));
+        }
+
         private static void AssertNeutralButtons(XElement container)
         {
             var buttonBackgrounds = container
