@@ -106,7 +106,7 @@
     <sys:String x:Key="MasksView_Info">Informazioni sulla maschera</sys:String>
     <sys:String x:Key="MasksView_Name">Nome</sys:String>
     <sys:String x:Key="MasksView_Description">Descrizione</sys:String>
-    <sys:String x:Key="MasksView_Enabled">Abilitato</sys:String>
+    <sys:String x:Key="MasksView_Enabled">Abilitata</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">Maschera predefinita</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">È già selezionata quando a ThreadPilot serve una maschera di riserva o quando crei una regola per un processo. Non applica da sola l'affinità CPU.</sys:String>
     <sys:String x:Key="MasksView_DisableTip">Disabilita per nascondere temporaneamente questa maschera</sys:String>
