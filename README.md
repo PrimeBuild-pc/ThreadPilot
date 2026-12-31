@@ -246,6 +246,34 @@ flowchart LR
     Mem --> Win
 ```
 
+### Lifecycle of a managed process
+
+While automation monitoring runs, each process instance goes through these states. A restart is a new instance and starts again from the top.
+
+```mermaid
+stateDiagram-v2
+    state "Not managed" as Unmanaged
+    state "Still running, no longer watched" as Unwatched
+    state "Plan of the next associated process" as NextPlan
+    state "Default plan, if one is set" as DefaultPlan
+
+    [*] --> Detected : process start or rescan
+    Detected --> Unmanaged : nothing matches
+    Detected --> Applied : rule or power plan association matches
+    Unmanaged --> Applied : later rescan or Apply now matches
+    Applied --> Applied : rescan, resume or Apply now
+    Applied --> Exited : process exits
+    Applied --> Unwatched : monitoring stops
+    Exited --> NextPlan : had an association, others still running
+    Exited --> DefaultPlan : had an association, none left
+    Exited --> [*] : rules only, no plan change
+```
+
+- "Applied" means ThreadPilot tried: Windows or the game can refuse a setting.
+- CPU set, priorities and efficiency mode end with the process, so there is nothing to restore. A sleep block set by a rule is released on exit, and the power mode follows the power plan association.
+- Editing a saved rule does not by itself reapply it to a running process (all-games rules are the exception). The next rescan or **Apply now** picks up the new version.
+- Stopping monitoring restores priorities raised by CPU load rules and returns to the default plan. Other settings stay on running processes. On app exit, tracked CPU masks and priorities are reset only if clearing masks on close is enabled.
+
 ## 🧭 Documentation
 
 [Changelog](docs/CHANGELOG.md) · [Command line](docs/cli.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY.md) · [Contributing](docs/CONTRIBUTING.md) · [Code of conduct](docs/CODE_OF_CONDUCT.md) · [All docs](docs/README.md)
