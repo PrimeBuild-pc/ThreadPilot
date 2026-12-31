@@ -12,6 +12,13 @@ namespace ThreadPilot.Services
 
         event EventHandler<MonitoringStatusEventArgs>? MonitoringStatusChanged;
 
+        /// <summary>Raised by the watchdog every few seconds while monitoring, so periodic work needs no timer of its own.</summary>
+        event EventHandler? SamplingTick
+        {
+            add { }
+            remove { }
+        }
+
         bool IsMonitoring { get; }
 
         bool IsWmiAvailable { get; }

@@ -112,7 +112,8 @@ namespace ThreadPilot.Services
                 }
 
                 // An all-games rule that is fully overridden (or still empty) is not a broken rule.
-                if ((preserveAffinity || preservePriority || rule.AppliesToAllGames) && !HasActions(remaining))
+                // A CPU load rule's priority belongs to CpuLoadRuleService, so it may have nothing to apply here.
+                if ((preserveAffinity || preservePriority || rule.AppliesToAllGames || rule.CpuLoad != null) && !HasActions(remaining))
                 {
                     continue;
                 }
@@ -123,7 +124,7 @@ namespace ThreadPilot.Services
             return results;
         }
 
-        private static bool HasActions(PersistentProcessRule rule) =>
+        internal static bool HasActions(PersistentProcessRule rule) =>
             rule.ApplyAffinityOnStart || rule.ApplyPriorityOnStart || rule.ApplyMemoryPriorityOnStart
             || rule.ApplyIoPriorityOnStart || rule.ApplyEfficiencyModeOnStart || rule.PreventSystemSleepWhileRunning;
 

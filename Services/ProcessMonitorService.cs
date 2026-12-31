@@ -53,6 +53,8 @@ namespace ThreadPilot.Services
 
         public event EventHandler<MonitoringStatusEventArgs>? MonitoringStatusChanged;
 
+        public event EventHandler? SamplingTick;
+
         private bool IsDisposed => Interlocked.CompareExchange(ref this.disposedFlag, 0, 0) == 1;
 
         public bool IsMonitoring => this.isMonitoring;
@@ -139,7 +141,7 @@ namespace ThreadPilot.Services
                 await this.InitializeProcessListAsync().ConfigureAwait(false);
                 this.wakeEvents.Wake += this.OnWake;
                 this.wakeEvents.Start();
-                this.watchdogTimer = new System.Threading.Timer(_ => this.QueueHealthCheck(), null, 10000, 10000);
+                this.watchdogTimer = new System.Threading.Timer(_ => this.OnWatchdogTick(), null, 10000, 10000);
                 this.OnMonitoringStatusChanged();
             }
             catch
@@ -622,6 +624,12 @@ namespace ThreadPilot.Services
 
             Interlocked.Exchange(ref this.recoveryRequested, 1);
             this.OnMonitoringStatusChanged("Resume/session unlock: monitoring recovery requested");
+            this.QueueHealthCheck();
+        }
+
+        private void OnWatchdogTick()
+        {
+            this.SamplingTick?.Invoke(this, EventArgs.Empty);
             this.QueueHealthCheck();
         }
 

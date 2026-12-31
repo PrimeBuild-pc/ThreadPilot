@@ -864,6 +864,13 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">אפשר ל-Windows להחיל את העדיפות כש-ThreadPilot סגור</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">חל על כל תוכנית בעלת שם קובץ זה, מכל תיקייה. רק עדיפות מעבד ועדיפות קלט/פלט עד רגילה; כל השאר עדיין דורש את ThreadPilot. אנטי-וירוס או תוכנת מניעת רמאות עשויים להגיב להגדרה זו של Windows.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">העדיפות נקבעת גם על ידי Windows</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">החל את עדיפות המעבד רק בעומס מתמשך</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">העדיפות משתנה כשהתוכנית משתמשת לפחות בחלק הזה מכלל המעבדים במשך הזמן שנקבע, וחוזרת כשהעומס נשאר מתחתיו אותו פרק זמן. שאר ההגדרות חלות בהפעלה. הבדיקה מתבצעת כל 10 שניות כל עוד ThreadPilot פועל.</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">עומס מעבד (% מכלל המעבדים)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">למשך (שניות)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">תצוגה מקדימה בלבד: לרשום מתי הכלל היה פועל, בלי לשנות דבר</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoad">מעבד {0} בעומס מעל {1}% למשך {2} שנ'</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (תצוגה מקדימה)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">כלום</sys:String>
     <sys:String x:Key="Rules_Unnamed">(ללא שם)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">קיצורי דרך גלובליים</sys:String>
@@ -1618,6 +1625,9 @@
     <sys:String x:Key="Msg_WindowsPriority_RuleManaged">כלל שמור קובע את העדיפות של Windows עבור {0}: יש לשנות אותה בכלל.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows כבר אינו מחיל עדיפות על {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">Windows מחיל כעת את העדיפות השמורה על כל תוכנית בשם {0}, גם כש-ThreadPilot סגור.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Range">יש להזין עומס מעבד בין 1 ל-100% וזמן בין {0} ל-{1} שניות.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Scope">תנאי עומס מעבד מחייב כלל לתוכנית אחת, ללא אפשרות העדיפות של Windows.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Priority">תנאי עומס מעבד מחייב עדיפות מעבד להחלה.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">הכלל השמור עבור {0} נמחק.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">הכלל עבור {0} נשמר.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">נדרשות הרשאות מנהל מערכת.</sys:String>

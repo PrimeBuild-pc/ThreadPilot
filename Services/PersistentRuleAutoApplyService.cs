@@ -317,7 +317,8 @@ namespace ThreadPilot.Services
             foreach (var process in processes.Where(IsProcessEligible).GroupBy(p => p.ProcessId).Select(g => g.First()))
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                var matching = rules.Where(rule => IsPotentialNameMatch(rule, process.Name) && this.matcher.IsMatch(rule, process)).ToList();
+                var matching = rules.Where(rule => IsPotentialNameMatch(rule, process.Name) && this.matcher.IsMatch(rule, process)
+                    && (rule.CpuLoad == null || PersistentRulesEngine.HasActions(rule))).ToList();
                 if (matching.Count == 0)
                 {
                     continue;

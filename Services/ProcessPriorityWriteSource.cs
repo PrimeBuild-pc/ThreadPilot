@@ -10,5 +10,6 @@ namespace ThreadPilot.Services
         ManualUiAction,
         CleanupOrRestore,
         GameBoost,
+        CpuLoadRule,
     }
 }

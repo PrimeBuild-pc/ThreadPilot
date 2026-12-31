@@ -864,6 +864,13 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">وقتی ThreadPilot بسته است، اولویت را Windows اعمال کند</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">برای هر برنامه‌ای با این نام فایل، از هر پوشه‌ای، اعمال می‌شود. فقط اولویت CPU و اولویت ورودی/خروجی تا «عادی»؛ بقیه تنظیمات همچنان به ThreadPilot نیاز دارند. ممکن است آنتی‌ویروس یا ضدتقلب به این تنظیم Windows واکنش نشان دهد.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">اولویت توسط Windows هم تنظیم می‌شود</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">اعمال اولویت پردازنده فقط هنگام بار مداوم</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">وقتی این برنامه در مدت تعیین‌شده دست‌کم این سهم از همه پردازنده‌ها را مصرف کند اولویت تغییر می‌کند، و وقتی بار به همان مدت پایین‌تر بماند به حالت قبل برمی‌گردد. تنظیمات دیگر هنگام شروع اعمال می‌شوند. تا زمانی که ThreadPilot اجراست هر ۱۰ ثانیه بررسی می‌شود.</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">بار پردازنده (٪ از همه پردازنده‌ها)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">به مدت (ثانیه)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">فقط پیش‌نمایش: زمان اقدام ثبت شود و چیزی تغییر نکند</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoad">پردازنده {0} هنگام بار بالای {1}% به مدت {2} ثانیه</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (پیش‌نمایش)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">هیچ‌کدام</sys:String>
     <sys:String x:Key="Rules_Unnamed">(بی‌نام)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">میان‌برهای سراسری</sys:String>
@@ -1618,6 +1625,9 @@
     <sys:String x:Key="Msg_WindowsPriority_RuleManaged">یک قانون ذخیره‌شده اولویت Windows را برای {0} تعیین می‌کند: آن را در قانون تغییر دهید.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows دیگر اولویتی به {0} اعمال نمی‌کند.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">اکنون Windows اولویت ذخیره‌شده را به هر برنامه‌ای با نام {0} اعمال می‌کند، حتی وقتی ThreadPilot بسته است.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Range">بار پردازنده را از ۱ تا ۱۰۰٪ و زمان را از {0} تا {1} ثانیه وارد کنید.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Scope">شرط بار پردازنده به قانونی برای یک برنامه و بدون گزینه اولویت Windows نیاز دارد.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Priority">شرط بار پردازنده به یک اولویت پردازنده برای اعمال نیاز دارد.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">قانون ذخیره‌شده برای {0} حذف شد.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">قانون برای {0} ذخیره شد.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">دسترسی مدیر لازم است.</sys:String>

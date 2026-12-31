@@ -520,6 +520,11 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "rule.add", """{"target":"tool","priority":"realtime"}""")).Error!.Code);
             Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "rule.add", """{"target":"tool","priority":"high","name":"game RULE"}""")).Error!.Code);
 
+            await OkAsync(fx.Dispatcher, "rule.add", """{"target":"tool","priority":"high","cpuAbove":50}""");
+            fx.Creation.Verify(c => c.SaveRuleAsync(It.IsAny<ProcessModel>(), It.Is<ProcessRuleCreationPayload>(p => p.CpuLoad != null && p.CpuLoad.AbovePercent == 50 && p.CpuLoad.Seconds == 60 && p.CpuLoad.PreviewOnly), null, It.IsAny<CancellationToken>()), Times.Once);
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "rule.add", """{"target":"tool","priority":"high","cpuSeconds":30}""")).Error!.Code);
+            Assert.Equal(CliErrorCodes.InvalidArguments, (await DispatchAsync(fx.Dispatcher, "rule.add", """{"allGames":true,"priority":"high","cpuAbove":50}""")).Error!.Code);
+
             Func<PersistentProcessRule, PersistentProcessRule>? everyGame = null;
             fx.Creation.Setup(c => c.EditRuleAsync(It.IsAny<string>(), It.IsAny<Func<PersistentProcessRule, PersistentProcessRule>>(), null, It.IsAny<CancellationToken>()))
                 .Callback((string _, Func<PersistentProcessRule, PersistentProcessRule> f, IReadOnlyList<bool>? _, CancellationToken _) => everyGame = f)

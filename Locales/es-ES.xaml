@@ -868,6 +868,13 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">Dejar que Windows aplique la prioridad cuando ThreadPilot está cerrado</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Se aplica a todos los programas con este nombre de archivo, desde cualquier carpeta. Solo prioridad de CPU y de E/S hasta Normal; todo lo demás sigue necesitando ThreadPilot. El antivirus o el antitrampas pueden reaccionar a este ajuste de Windows.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">prioridad fijada también por Windows</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">Aplicar la prioridad de CPU solo con carga sostenida</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">La prioridad cambia cuando el programa usa al menos esta parte de todos los procesadores durante el tiempo indicado, y vuelve a la anterior cuando la carga se mantiene por debajo el mismo tiempo. Los demás ajustes se aplican al iniciar. Se comprueba cada 10 segundos mientras ThreadPilot está en ejecución.</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">Carga de CPU (% de todos los procesadores)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">Sostenida durante (segundos)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">Solo vista previa: registrar cuándo actuaría, sin cambiar nada</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoad">CPU {0} con carga superior al {1}% durante {2} s</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (vista previa)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">nada</sys:String>
     <sys:String x:Key="Rules_Unnamed">(sin nombre)</sys:String>
     <sys:String x:Key="Rules_AllGames">Todos los juegos</sys:String>
@@ -1628,6 +1635,9 @@
     <sys:String x:Key="Msg_WindowsPriority_RuleManaged">Una regla guardada define la prioridad de Windows para {0}: cámbiela en la regla.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows ya no aplica ninguna prioridad a {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">Windows aplica ahora la prioridad guardada a todos los programas llamados {0}, incluso con ThreadPilot cerrado.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Range">Introduce una carga de CPU del 1 al 100% y un tiempo de {0} a {1} segundos.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Scope">Una condición de carga de CPU necesita una regla para un solo programa, sin la opción de prioridad de Windows.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Priority">Una condición de carga de CPU necesita una prioridad de CPU que aplicar.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">Regla guardada eliminada para {0}.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">Regla guardada para {0}.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">Se requieren privilegios de administrador.</sys:String>

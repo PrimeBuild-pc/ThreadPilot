@@ -1430,7 +1430,7 @@ namespace ThreadPilot.Services
             {
                 GameBoostSetting.CpuSets => rule.CpuSelection != null || rule.LegacyAffinityMask.HasValue,
                 GameBoostSetting.EfficiencyMode => rule.EfficiencyMode.HasValue,
-                _ => rule.Priority.HasValue,
+                _ => rule.Priority.HasValue && rule.CpuLoad?.PreviewOnly != true,
             });
 
         private bool IsSameProcessAlive(int processId, long startTicks) =>

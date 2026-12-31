@@ -864,6 +864,13 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">دع Windows يطبق الأولوية عندما يكون ThreadPilot مغلقًا</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">ينطبق على كل برنامج بهذا الاسم، من أي مجلد. أولوية المعالج وأولوية الإدخال/الإخراج حتى «عادية» فقط؛ كل ما عدا ذلك يحتاج إلى ThreadPilot. قد تتفاعل برامج مكافحة الفيروسات أو الغش مع إعداد Windows هذا.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">يضبط Windows الأولوية أيضًا</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">تطبيق أولوية المعالج فقط عند استمرار الحمل</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">تتغير الأولوية عندما يستخدم هذا البرنامج هذه النسبة على الأقل من جميع المعالجات طوال المدة المحددة، وتعود عندما يبقى الحمل أدنى منها للمدة نفسها. تُطبّق الإعدادات الأخرى عند البدء. يتم الفحص كل 10 ثوانٍ أثناء تشغيل ThreadPilot.</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">حمل المعالج (٪ من جميع المعالجات)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">لمدة (ثوانٍ)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">معاينة فقط: تسجيل وقت التنفيذ المتوقع دون تغيير أي شيء</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoad">المعالج {0} عند حمل أعلى من {1}% لمدة {2} ث</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (معاينة)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">لا شيء</sys:String>
     <sys:String x:Key="Rules_Unnamed">(بلا اسم)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">الاختصارات العامة</sys:String>
@@ -1618,6 +1625,9 @@
     <sys:String x:Key="Msg_WindowsPriority_RuleManaged">تحدد قاعدة محفوظة أولوية Windows لـ {0}: غيّرها في القاعدة.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">لم يعد Windows يطبق أولوية على {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">يطبق Windows الآن الأولوية المحفوظة على كل برنامج باسم {0}، حتى عندما يكون ThreadPilot مغلقًا.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Range">أدخل حمل معالج من 1 إلى 100% ومدة من {0} إلى {1} ثانية.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Scope">يتطلب شرط حمل المعالج قاعدة لبرنامج واحد دون خيار أولوية Windows.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Priority">يتطلب شرط حمل المعالج أولوية معالج لتطبيقها.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">تم حذف القاعدة المحفوظة لـ {0}.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">تم حفظ القاعدة لـ {0}.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">يلزم امتلاك صلاحيات المسؤول.</sys:String>

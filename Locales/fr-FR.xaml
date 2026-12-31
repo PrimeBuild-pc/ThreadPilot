@@ -868,6 +868,13 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">Laisser Windows appliquer la priorité quand ThreadPilot est fermé</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">S'applique à tout programme portant ce nom de fichier, quel que soit le dossier. Uniquement la priorité CPU et la priorité d'E/S jusqu'à Normale ; le reste nécessite toujours ThreadPilot. Un antivirus ou un anti-triche peut réagir à ce réglage de Windows.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">priorité aussi définie par Windows</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">Appliquer la priorité CPU uniquement sous charge prolongée</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">La priorité change lorsque ce programme utilise au moins cette part de tous les processeurs pendant la durée définie, et revient lorsque la charge reste en dessous aussi longtemps. Les autres réglages s'appliquent au démarrage. Vérification toutes les 10 secondes tant que ThreadPilot fonctionne.</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">Charge CPU (% de tous les processeurs)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">Pendant (secondes)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">Aperçu seulement : consigner quand elle agirait, sans rien changer</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoad">CPU {0} au-delà de {1} % de charge pendant {2} s</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (aperçu)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">rien</sys:String>
     <sys:String x:Key="Rules_Unnamed">(sans nom)</sys:String>
     <sys:String x:Key="Rules_AllGames">Tous les jeux</sys:String>
@@ -1628,6 +1635,9 @@
     <sys:String x:Key="Msg_WindowsPriority_RuleManaged">Une règle enregistrée définit la priorité Windows de {0} : modifiez-la dans la règle.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows n'applique plus de priorité à {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">Windows applique désormais la priorité enregistrée à tout programme nommé {0}, même quand ThreadPilot est fermé.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Range">Saisissez une charge CPU de 1 à 100 % et une durée de {0} à {1} secondes.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Scope">Une condition de charge CPU nécessite une règle pour un seul programme, sans l'option de priorité Windows.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Priority">Une condition de charge CPU nécessite une priorité CPU à appliquer.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">Règle enregistrée supprimée pour {0}.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">Règle enregistrée pour {0}.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">Des privilèges d'administrateur sont requis.</sys:String>

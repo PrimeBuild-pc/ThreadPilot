@@ -864,6 +864,13 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">Để Windows áp dụng mức ưu tiên khi ThreadPilot đã đóng</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Áp dụng cho mọi chương trình có tên tệp này, ở bất kỳ thư mục nào. Chỉ ưu tiên CPU và ưu tiên I/O tối đa mức Bình thường; những thiết lập khác vẫn cần ThreadPilot. Phần mềm diệt virus hoặc chống gian lận có thể phản ứng với thiết lập này của Windows.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">mức ưu tiên cũng do Windows đặt</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">Chỉ áp dụng mức ưu tiên CPU khi tải cao kéo dài</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">Mức ưu tiên thay đổi khi chương trình này dùng ít nhất tỷ lệ này của toàn bộ bộ xử lý trong thời gian đã đặt, và trở lại khi tải ở dưới mức đó trong cùng khoảng thời gian. Các thiết lập khác áp dụng khi khởi động. Kiểm tra mỗi 10 giây khi ThreadPilot đang chạy.</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">Tải CPU (% toàn bộ bộ xử lý)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">Kéo dài trong (giây)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">Chỉ xem trước: ghi lại khi nào sẽ tác động, không thay đổi gì</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoad">CPU {0} khi tải trên {1}% trong {2} giây</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (xem trước)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">không có gì</sys:String>
     <sys:String x:Key="Rules_Unnamed">(không tên)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Phím tắt toàn cục</sys:String>
@@ -1618,6 +1625,9 @@
     <sys:String x:Key="Msg_WindowsPriority_RuleManaged">Một quy tắc đã lưu đang đặt mức ưu tiên Windows cho {0}: hãy thay đổi trong quy tắc.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows không còn áp dụng mức ưu tiên cho {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">Giờ đây Windows áp dụng mức ưu tiên đã lưu cho mọi chương trình tên {0}, kể cả khi ThreadPilot đã đóng.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Range">Nhập tải CPU từ 1 đến 100% và thời gian từ {0} đến {1} giây.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Scope">Điều kiện tải CPU cần quy tắc cho một chương trình, không dùng tùy chọn ưu tiên của Windows.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Priority">Điều kiện tải CPU cần một mức ưu tiên CPU để áp dụng.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">Đã xóa quy tắc đã lưu cho {0}.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">Đã lưu quy tắc cho {0}.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">Cần quyền quản trị viên.</sys:String>

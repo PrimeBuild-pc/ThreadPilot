@@ -864,6 +864,13 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">Дозволити Windows застосовувати пріоритет, коли ThreadPilot закрито</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Діє на всі програми з цією назвою файлу з будь-якої папки. Лише пріоритет ЦП і пріоритет введення-виведення не вище звичайного; для решти все ще потрібен ThreadPilot. Антивірус або античит може відреагувати на цей параметр Windows.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">пріоритет задає також Windows</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">Застосовувати пріоритет ЦП лише за тривалого навантаження</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">Пріоритет змінюється, коли програма протягом заданого часу використовує щонайменше цю частку всіх процесорів, і повертається, коли навантаження стільки ж часу лишається нижчим. Інші параметри застосовуються під час запуску. Перевірка кожні 10 секунд, доки працює ThreadPilot.</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">Навантаження ЦП (% усіх процесорів)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">Тривалість (секунди)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">Лише перегляд: записувати, коли спрацювало б, нічого не змінюючи</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoad">ЦП {0} за навантаження понад {1}% протягом {2} с</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (перегляд)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">Немає</sys:String>
     <sys:String x:Key="Rules_Unnamed">(без назви)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Глобальні комбінації клавіш</sys:String>
@@ -1618,6 +1625,9 @@
     <sys:String x:Key="Msg_WindowsPriority_RuleManaged">Пріоритет Windows для {0} задає збережене правило: змініть його в правилі.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows більше не застосовує пріоритет до {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">Тепер Windows застосовує збережений пріоритет до всіх програм з назвою {0}, навіть коли ThreadPilot закрито.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Range">Введіть навантаження ЦП від 1 до 100% і час від {0} до {1} секунд.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Scope">Для умови навантаження ЦП потрібне правило для однієї програми без параметра пріоритету Windows.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Priority">Для умови навантаження ЦП потрібен пріоритет ЦП для застосування.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">Збережене правило для {0} видалено.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">Правило для {0} збережено.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">Потрібні права адміністратора.</sys:String>

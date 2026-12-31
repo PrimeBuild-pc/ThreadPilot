@@ -864,6 +864,13 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">ThreadPilot kapalıyken önceliği Windows uygulasın</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Hangi klasörde olursa olsun bu dosya adına sahip her programa uygulanır. Yalnızca CPU önceliği ve Normal'e kadar G/Ç önceliği; diğer her şey için ThreadPilot gerekir. Antivirüs veya hile koruma yazılımı bu Windows ayarına tepki verebilir.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">öncelik Windows tarafından da ayarlanıyor</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">CPU önceliğini yalnızca sürekli yük altında uygula</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">Bu program belirlenen süre boyunca tüm işlemcilerin en az bu payını kullandığında öncelik değişir ve yük aynı süre boyunca altında kaldığında eski haline döner. Diğer ayarlar başlangıçta uygulanır. ThreadPilot çalışırken 10 saniyede bir denetlenir.</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">CPU yükü (tüm işlemcilerin %'si)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">Süre boyunca (saniye)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">Yalnızca önizleme: ne zaman işlem yapacağını kaydet, hiçbir şeyi değiştirme</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoad">{2} sn boyunca %{1} üzeri yükte CPU {0}</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (önizleme)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">hiçbiri</sys:String>
     <sys:String x:Key="Rules_Unnamed">(adsız)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Genel kısayollar</sys:String>
@@ -1618,6 +1625,9 @@
     <sys:String x:Key="Msg_WindowsPriority_RuleManaged">{0} için Windows önceliğini kayıtlı bir kural belirliyor: kuraldan değiştirin.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows artık {0} için öncelik uygulamıyor.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">Windows artık kayıtlı önceliği, ThreadPilot kapalı olsa bile {0} adlı her programa uyguluyor.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Range">%1 ile %100 arasında bir CPU yükü ve {0} ile {1} saniye arasında bir süre girin.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Scope">CPU yükü koşulu, Windows öncelik seçeneği olmadan tek bir programa ait bir kural gerektirir.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Priority">CPU yükü koşulu, uygulanacak bir CPU önceliği gerektirir.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">{0} için kayıtlı kural silindi.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">{0} için kural kaydedildi.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">Yönetici ayrıcalıkları gerekir.</sys:String>
