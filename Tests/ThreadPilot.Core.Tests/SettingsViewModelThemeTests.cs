@@ -2,6 +2,7 @@ namespace ThreadPilot.Core.Tests
 {
     using System.Collections.ObjectModel;
     using System.Windows.Input;
+    using System.Xml.Linq;
     using CommunityToolkit.Mvvm.Input;
     using Microsoft.Extensions.Logging.Abstractions;
     using Moq;
@@ -508,6 +509,22 @@ namespace ThreadPilot.Core.Tests
             Assert.Contains("OpenDiscordCommand", serialized, StringComparison.Ordinal);
             Assert.Contains("ReportIssueCommand", serialized, StringComparison.Ordinal);
             Assert.Contains("SettingsView_ReportIssue", serialized, StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public void SettingsView_HasOnePrimaryActionAndNamesItsControls()
+        {
+            var view = XDocument.Load(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Views", "SettingsView.xaml"));
+
+            Assert.Equal(
+                "{Binding SaveSettingsCommand}",
+                Assert.Single(view.Descendants(), element => (string?)element.Attribute("Appearance") == "Primary").Attribute("Command")?.Value);
+            var controls = view.Descendants().Where(element => element.Name.LocalName is "ToggleSwitch" or "ToggleButton" or "Slider" or "ComboBox").ToArray();
+            Assert.NotEmpty(controls);
+            Assert.All(controls, control => Assert.True(
+                control.Attribute("AutomationProperties.Name") != null ||
+                control.Elements().Any(child => child.Name.LocalName == "AutomationProperties.Name"),
+                $"No accessible name: {control}"));
         }
 
         private static KeyboardShortcut Shortcut(string action, Key key) =>

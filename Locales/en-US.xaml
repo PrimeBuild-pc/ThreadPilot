@@ -416,25 +416,26 @@
     <sys:String x:Key="ProcessView_RefreshInfo">Refresh Process Info</sys:String>
 
     <!-- SettingsView -->
-    <sys:String x:Key="SettingsView_Title">Application Settings</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">Notifications, tray, startup and language.</sys:String>
+    <sys:String x:Key="SettingsView_Title">Settings</sys:String>
+    <sys:String x:Key="SettingsView_Subtitle">Changes take effect after you save. Language and theme are previewed right away.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">Notifications</sys:String>
     <sys:String x:Key="SettingsView_EnableNotifications">Enable notifications</sys:String>
-    <sys:String x:Key="SettingsView_NotificationLevel">Notification Level</sys:String>
+    <sys:String x:Key="SettingsView_NotificationLevel">Notification level</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelAll">All</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelWarningsErrors">Warnings/Errors only</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelSilent">Silent</sys:String>
     <sys:String x:Key="SettingsView_QuietDuringGameBoost">During Game Boost, send notifications silently to the Notification Center</sys:String>
     <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Open Windows notification settings</sys:String>
+    <sys:String x:Key="SettingsView_WindowsNotificationsHint">Sound, duration and priority are set in Windows.</sys:String>
     <sys:String x:Key="SettingsView_EnableToast">Windows notifications for automatic events</sys:String>
-    <sys:String x:Key="SettingsView_NotificationTypes">Notification Types</sys:String>
+    <sys:String x:Key="SettingsView_NotificationTypes">Notification types</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">Power plan changes</sys:String>
     <sys:String x:Key="SettingsView_NotifyProcess">Process monitoring events</sys:String>
     <sys:String x:Key="SettingsView_NotifyError">Error notifications</sys:String>
     <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost notifications</sys:String>
-    <sys:String x:Key="SettingsView_TestNotification">Test Notification</sys:String>
+    <sys:String x:Key="SettingsView_TestNotification">Test notification</sys:String>
     
-    <sys:String x:Key="SettingsView_SystemTray">System Tray</sys:String>
+    <sys:String x:Key="SettingsView_SystemTray">System tray</sys:String>
     <sys:String x:Key="SettingsView_ShowTrayIcon">Show tray icon</sys:String>
     <sys:String x:Key="SettingsView_MinimizeToTray">Minimize to tray</sys:String>
     <sys:String x:Key="SettingsView_CloseToTray">Close to tray (instead of exit)</sys:String>
@@ -442,7 +443,7 @@
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Reset process changes on exit</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Restores CPU assignments and priorities changed by ThreadPilot when the app exits.</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">Basic Preferences</sys:String>
+    <sys:String x:Key="SettingsView_BasicPreferences">General</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">Start with Windows</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">Automatically start ThreadPilot when Windows starts</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">Low impact mode in background</sys:String>
@@ -475,7 +476,7 @@
     <sys:String x:Key="SettingsView_LanguageDescription">Applies a global display language across the entire application interface.</sys:String>
     
     <sys:String x:Key="SettingsView_RulesAutomation">Rules &amp; automation</sys:String>
-    <sys:String x:Key="SettingsView_RuleAutoApply">Saved rule auto-apply</sys:String>
+    <sys:String x:Key="SettingsView_TabRules">Rules and CPU</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">Apply saved rules when matching processes start</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">Applies enabled saved rules while ThreadPilot is running. This does not install a Windows Service and does not use registry/IFEO persistence.</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControl">Command line control (tp)</sys:String>
@@ -484,12 +485,12 @@
     <sys:String x:Key="SettingsView_WmiDescription">Use Windows Management Instrumentation for process start/stop events</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">Enable fallback polling</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Use polling as backup when WMI process events fail</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">Polling interval (ms):</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">Fallback polling (ms):</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">Process list refresh interval</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">Fallback polling interval</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">Advanced</sys:String>
     <sys:String x:Key="SettingsView_NotificationHistory">Enable notification history</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">Max history items:</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">Max history items</sys:String>
     <sys:String x:Key="SettingsView_DebugLogging">Enable debug logging</sys:String>
     <sys:String x:Key="SettingsView_PerformanceCounters">Enable performance counters</sys:String>
     
@@ -500,7 +501,7 @@
     <sys:String x:Key="SettingsView_ReportIssue">Report an issue</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">Clean up before uninstalling</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">Remove external data and restore Windows before removing the Store package.</sys:String>
-    <sys:String x:Key="SettingsView_About">Updates and about</sys:String>
+    <sys:String x:Key="SettingsView_About">About</sys:String>
     <sys:String x:Key="SettingsView_Copyright">Copyright © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">License: AGPLv3</sys:String>
     <sys:String x:Key="SettingsView_CheckUpdates">Check for updates</sys:String>
@@ -509,12 +510,14 @@
     <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Include prerelease updates</sys:String>
     <sys:String x:Key="SettingsView_LatestVersion">Latest version:</sys:String>
     <sys:String x:Key="SettingsView_LastUpdateCheck">Last checked:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">Checks on demand using the official GitHub Releases.</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">Uses the official GitHub releases.</sys:String>
     
-    <sys:String x:Key="SettingsView_ResetDefaults">Reset to Defaults</sys:String>
-    <sys:String x:Key="SettingsView_ExportConfig">Export Configuration</sys:String>
-    <sys:String x:Key="SettingsView_ImportConfig">Import Configuration</sys:String>
-    <sys:String x:Key="SettingsView_SaveSettings">Save Settings</sys:String>
+    <sys:String x:Key="SettingsView_ResetDefaults">Reset to defaults</sys:String>
+    <sys:String x:Key="SettingsView_ResetDescription">Returns every setting to its original value, including language, shortcuts and Game Boost lists. Rules and masks are kept. Final only after you save.</sys:String>
+    <sys:String x:Key="SettingsView_ExportConfig">Export configuration</sys:String>
+    <sys:String x:Key="SettingsView_ImportConfig">Import configuration</sys:String>
+    <sys:String x:Key="SettingsView_BackupDescription">Save settings and rules to a file, or load them from one.</sys:String>
+    <sys:String x:Key="SettingsView_SaveSettings">Save settings</sys:String>
     <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">Theme changed to {0}.</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangeFailedFormat">Failed to change theme to {0}.</sys:String>
@@ -539,9 +542,7 @@
     <sys:String x:Key="Settings_StatusTestSent">Test notification sent</sys:String>
     <sys:String x:Key="Settings_StatusErrorTestFormat">Error sending test notification: {0}</sys:String>
     <sys:String x:Key="Settings_StatusLoading">Loading settings...</sys:String>
-    <sys:String x:Key="Settings_StatusLoaded">Settings loaded</sys:String>
     <sys:String x:Key="Settings_StatusErrorLoadingFormat">Error loading settings: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusSynchronized">Settings synchronized</sys:String>
     <sys:String x:Key="Settings_StatusCheckingUpdates">Checking for updates...</sys:String>
     <sys:String x:Key="Settings_StatusLatestUnknown">Unable to determine the latest version.</sys:String>
     <sys:String x:Key="Settings_StatusNewVersionFormat">New version available: {0}</sys:String>
@@ -556,8 +557,6 @@
     <sys:String x:Key="Settings_StatusDownloadingUpdate">Downloading and verifying update...</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallerStarted">Update installer started.</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallFailedFormat">Update install failed: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusModified">Settings have been modified</sys:String>
-    <sys:String x:Key="Settings_StatusMatchSaved">Settings match the saved configuration</sys:String>
     <sys:String x:Key="Settings_LanguageSimplifiedChinese">Simplified Chinese</sys:String>
     <sys:String x:Key="Settings_LanguageEnglish">English</sys:String>
     <sys:String x:Key="Settings_LanguageItalian">Italian</sys:String>
@@ -883,7 +882,8 @@
     <sys:String x:Key="Rules_StatusFailedFormat">Failed: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">access denied</sys:String>
     <sys:String x:Key="Rules_StatusProtected">blocked by process protection</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">Global shortcuts</sys:String>
+    <sys:String x:Key="SettingsView_Shortcuts">Shortcuts</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutsDescription">They work in any program. Select a combination to change it.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Show or hide ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Turn automation monitoring on or off</sys:String>
     <sys:String x:Key="SettingsView_ShortcutPerformance">Switch to High Performance power plan</sys:String>
@@ -892,7 +892,7 @@
     <sys:String x:Key="SettingsView_ShortcutApplyGameMask">Apply CPU mask to the foreground game</sys:String>
     <sys:String x:Key="SettingsView_ShortcutClearGameMask">Clear CPU mask from the foreground game</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCpuMask">CPU mask for the shortcut</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Used by the shortcut that applies a mask to the game in front, without leaving it.</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Used by the “Apply CPU mask to the foreground game” shortcut. With no mask chosen, that shortcut applies nothing.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutKey">Shortcut key</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">Can't use {0}. Choose a key with a modifier and a combination that's available.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>

@@ -413,7 +413,7 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">Cài đặt ứng dụng</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">Thông báo, khay hệ thống, khởi động và ngôn ngữ.</sys:String>
+    <sys:String x:Key="SettingsView_Subtitle">Thay đổi có hiệu lực sau khi lưu. Ngôn ngữ và giao diện được xem trước ngay.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">Thông báo</sys:String>
     <sys:String x:Key="SettingsView_EnableNotifications">Bật thông báo</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevel">Mức thông báo</sys:String>
@@ -422,6 +422,7 @@
     <sys:String x:Key="SettingsView_NotificationLevelSilent">Im lặng</sys:String>
     <sys:String x:Key="SettingsView_QuietDuringGameBoost">Trong Game Boost, gửi thông báo im lặng vào Trung tâm thông báo</sys:String>
     <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Mở cài đặt thông báo của Windows</sys:String>
+    <sys:String x:Key="SettingsView_WindowsNotificationsHint">Âm thanh, thời lượng và mức ưu tiên được đặt trong Windows.</sys:String>
     <sys:String x:Key="SettingsView_EnableToast">Thông báo Windows cho sự kiện tự động</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">Loại thông báo</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">Thay đổi gói nguồn</sys:String>
@@ -438,7 +439,7 @@
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Hoàn nguyên thay đổi tiến trình khi thoát</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Khôi phục gán CPU và độ ưu tiên mà ThreadPilot đã đổi khi ứng dụng thoát.</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">Tùy chọn cơ bản</sys:String>
+    <sys:String x:Key="SettingsView_BasicPreferences">Chung</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">Khởi động cùng Windows</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">Tự khởi động ThreadPilot khi Windows khởi động</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">Chế độ ít tác động khi chạy nền</sys:String>
@@ -471,7 +472,7 @@
     <sys:String x:Key="SettingsView_LanguageDescription">Áp dụng ngôn ngữ hiển thị cho toàn bộ giao diện ứng dụng.</sys:String>
     
     <sys:String x:Key="SettingsView_RulesAutomation">Quy tắc &amp; tự động hóa</sys:String>
-    <sys:String x:Key="SettingsView_RuleAutoApply">Tự áp dụng quy tắc đã lưu</sys:String>
+    <sys:String x:Key="SettingsView_TabRules">Quy tắc và CPU</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">Áp dụng quy tắc đã lưu khi tiến trình khớp khởi động</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">Áp dụng các quy tắc đã lưu và bật trong khi ThreadPilot đang chạy. Tùy chọn này không cài Windows Service và không dùng cơ chế lưu qua registry/IFEO.</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControl">Điều khiển bằng dòng lệnh (tp)</sys:String>
@@ -480,12 +481,12 @@
     <sys:String x:Key="SettingsView_WmiDescription">Dùng Windows Management Instrumentation cho sự kiện khởi động/dừng tiến trình</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">Bật thăm dò dự phòng</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Dùng thăm dò định kỳ làm dự phòng khi sự kiện tiến trình WMI lỗi</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">Chu kỳ thăm dò (ms):</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">Thăm dò dự phòng (ms):</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">Chu kỳ làm mới danh sách tiến trình</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">Chu kỳ thăm dò dự phòng</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">Nâng cao</sys:String>
     <sys:String x:Key="SettingsView_NotificationHistory">Bật lịch sử thông báo</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">Số mục lịch sử tối đa:</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">Số mục lịch sử tối đa</sys:String>
     <sys:String x:Key="SettingsView_DebugLogging">Bật ghi nhật ký gỡ lỗi</sys:String>
     <sys:String x:Key="SettingsView_PerformanceCounters">Bật bộ đếm hiệu năng</sys:String>
     
@@ -496,7 +497,7 @@
     <sys:String x:Key="SettingsView_ReportIssue">Báo vấn đề</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">Dọn dẹp trước khi gỡ cài đặt</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">Xóa dữ liệu bên ngoài và khôi phục Windows trước khi gỡ gói từ Store.</sys:String>
-    <sys:String x:Key="SettingsView_About">Cập nhật và giới thiệu</sys:String>
+    <sys:String x:Key="SettingsView_About">Giới thiệu</sys:String>
     <sys:String x:Key="SettingsView_Copyright">Bản quyền © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">License: AGPLv3</sys:String>
     <sys:String x:Key="SettingsView_CheckUpdates">Kiểm tra cập nhật</sys:String>
@@ -505,11 +506,13 @@
     <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Bao gồm bản phát hành thử</sys:String>
     <sys:String x:Key="SettingsView_LatestVersion">Phiên bản mới nhất:</sys:String>
     <sys:String x:Key="SettingsView_LastUpdateCheck">Lần kiểm tra cuối:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">Kiểm tra theo yêu cầu qua GitHub Releases chính thức.</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">Dùng các bản phát hành chính thức trên GitHub.</sys:String>
     
     <sys:String x:Key="SettingsView_ResetDefaults">Đặt lại mặc định</sys:String>
+    <sys:String x:Key="SettingsView_ResetDescription">Đưa mọi cài đặt về giá trị ban đầu, gồm cả ngôn ngữ, phím tắt và danh sách Game Boost. Quy tắc và mặt nạ được giữ lại. Chỉ hoàn tất sau khi bạn lưu.</sys:String>
     <sys:String x:Key="SettingsView_ExportConfig">Xuất cấu hình</sys:String>
     <sys:String x:Key="SettingsView_ImportConfig">Nhập cấu hình</sys:String>
+    <sys:String x:Key="SettingsView_BackupDescription">Lưu cài đặt và quy tắc vào tệp, hoặc tải chúng từ tệp.</sys:String>
     <sys:String x:Key="SettingsView_SaveSettings">Lưu cài đặt</sys:String>
     <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">Đã đổi giao diện sang {0}.</sys:String>
@@ -535,9 +538,7 @@
     <sys:String x:Key="Settings_StatusTestSent">Đã gửi thông báo thử</sys:String>
     <sys:String x:Key="Settings_StatusErrorTestFormat">Lỗi khi gửi thông báo thử: {0}</sys:String>
     <sys:String x:Key="Settings_StatusLoading">Đang tải cài đặt...</sys:String>
-    <sys:String x:Key="Settings_StatusLoaded">Đã tải cài đặt</sys:String>
     <sys:String x:Key="Settings_StatusErrorLoadingFormat">Lỗi khi tải cài đặt: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusSynchronized">Đã đồng bộ cài đặt</sys:String>
     <sys:String x:Key="Settings_StatusCheckingUpdates">Đang kiểm tra cập nhật...</sys:String>
     <sys:String x:Key="Settings_StatusLatestUnknown">Không xác định được phiên bản mới nhất.</sys:String>
     <sys:String x:Key="Settings_StatusNewVersionFormat">Có phiên bản mới: {0}</sys:String>
@@ -552,8 +553,6 @@
     <sys:String x:Key="Settings_StatusDownloadingUpdate">Đang tải và xác minh bản cập nhật...</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallerStarted">Đã khởi chạy trình cài đặt bản cập nhật.</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallFailedFormat">Cài bản cập nhật thất bại: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusModified">Cài đặt đã thay đổi</sys:String>
-    <sys:String x:Key="Settings_StatusMatchSaved">Cài đặt khớp với cấu hình đã lưu</sys:String>
     <sys:String x:Key="Settings_LanguageSimplifiedChinese">Tiếng Trung giản thể</sys:String>
     <sys:String x:Key="Settings_LanguageEnglish">Tiếng Anh</sys:String>
     <sys:String x:Key="Settings_LanguageItalian">Tiếng Ý</sys:String>
@@ -873,7 +872,8 @@
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (xem trước)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">không có gì</sys:String>
     <sys:String x:Key="Rules_Unnamed">(không tên)</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">Phím tắt toàn cục</sys:String>
+    <sys:String x:Key="SettingsView_Shortcuts">Phím tắt</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutsDescription">Hoạt động trong mọi chương trình. Chọn một tổ hợp phím để đổi.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Hiện hoặc ẩn ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Bật hoặc tắt giám sát tự động</sys:String>
     <sys:String x:Key="SettingsView_ShortcutPerformance">Chuyển sang gói nguồn Hiệu năng cao</sys:String>
@@ -882,7 +882,7 @@
     <sys:String x:Key="SettingsView_ShortcutApplyGameMask">Áp dụng mặt nạ CPU cho trò chơi đang ở trước</sys:String>
     <sys:String x:Key="SettingsView_ShortcutClearGameMask">Gỡ mặt nạ CPU khỏi trò chơi đang ở trước</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCpuMask">Mặt nạ CPU cho phím tắt</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Dùng cho phím tắt áp dụng mặt nạ vào trò chơi đang ở trước mà không cần thoát ra.</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Dùng cho phím tắt “Áp dụng mặt nạ CPU cho trò chơi đang ở trước”. Nếu chưa chọn mặt nạ, phím tắt đó không áp dụng gì.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutKey">Phím tắt</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">Không dùng được {0}. Hãy chọn một phím kèm phím bổ trợ và tổ hợp còn trống.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>

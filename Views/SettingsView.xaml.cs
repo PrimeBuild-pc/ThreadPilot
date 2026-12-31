@@ -36,12 +36,7 @@ namespace ThreadPilot.Views
 
         internal void ShowUpdates()
         {
-            this.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded,
-                new Action(() =>
-                {
-                    var position = this.UpdatesHeading.TranslatePoint(new System.Windows.Point(0, 0), this.SettingsScroll);
-                    this.SettingsScroll.ScrollToVerticalOffset(this.SettingsScroll.VerticalOffset + position.Y);
-                }));
+            this.SettingsTabs.SelectedItem = this.AboutTab;
         }
 
         private void SettingsView_Loaded(object sender, RoutedEventArgs e)

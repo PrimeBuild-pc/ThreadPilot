@@ -417,7 +417,7 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">Anwendungseinstellungen</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">Benachrichtigungen, Infobereich, Autostart und Sprache.</sys:String>
+    <sys:String x:Key="SettingsView_Subtitle">Änderungen wirken erst nach dem Speichern. Sprache und Thema erscheinen sofort als Vorschau.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">Benachrichtigungen</sys:String>
     <sys:String x:Key="SettingsView_EnableNotifications">Benachrichtigungen aktivieren</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevel">Benachrichtigungsebene</sys:String>
@@ -426,6 +426,7 @@
     <sys:String x:Key="SettingsView_NotificationLevelSilent">Stumm</sys:String>
     <sys:String x:Key="SettingsView_QuietDuringGameBoost">Während Game Boost Benachrichtigungen lautlos an das Benachrichtigungscenter senden</sys:String>
     <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Windows-Benachrichtigungseinstellungen öffnen</sys:String>
+    <sys:String x:Key="SettingsView_WindowsNotificationsHint">Ton, Dauer und Priorität werden in Windows eingestellt.</sys:String>
     <sys:String x:Key="SettingsView_EnableToast">Windows-Benachrichtigungen für automatische Ereignisse</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">Benachrichtigungstypen</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">Änderungen des Energieplans</sys:String>
@@ -437,12 +438,12 @@
     <sys:String x:Key="SettingsView_SystemTray">Systemablage</sys:String>
     <sys:String x:Key="SettingsView_ShowTrayIcon">Taskleistensymbol anzeigen</sys:String>
     <sys:String x:Key="SettingsView_MinimizeToTray">Auf das Fach minimieren</sys:String>
-    <sys:String x:Key="SettingsView_CloseToTray">In der Nähe des Fachs (anstelle des Ausgangs)</sys:String>
+    <sys:String x:Key="SettingsView_CloseToTray">In den Infobereich schließen statt beenden</sys:String>
     <sys:String x:Key="SettingsView_StartMinimized">Beim Windows-Start minimiert im Infobereich starten</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Prozessänderungen beim Beenden zurücksetzen</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Stellt von ThreadPilot geänderte CPU-Zuweisungen und Prioritäten beim Beenden der App wieder her.</sys:String>
 
-    <sys:String x:Key="SettingsView_BasicPreferences">Grundeinstellungen</sys:String>
+    <sys:String x:Key="SettingsView_BasicPreferences">Allgemein</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">Mit Windows starten</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">ThreadPilot automatisch starten, wenn Windows startet</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">Low-Impact-Modus im Hintergrund</sys:String>
@@ -475,7 +476,7 @@
     <sys:String x:Key="SettingsView_LanguageDescription">Wendet eine globale Anzeigesprache auf die gesamte Anwendungsoberfläche an.</sys:String>
 
     <sys:String x:Key="SettingsView_RulesAutomation">Regeln und Automatisierung</sys:String>
-    <sys:String x:Key="SettingsView_RuleAutoApply">Gespeicherte Regel automatisch anwenden</sys:String>
+    <sys:String x:Key="SettingsView_TabRules">Regeln und CPU</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">Wenden Sie gespeicherte Regeln an, wenn Matching-Prozesse beginnen</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">Wendet aktivierte gespeicherte Regeln an, während ThreadPilot ausgeführt wird. Dadurch wird kein Windows-Dienst installiert und es wird keine Registrierungs-/IFEO-Persistenz verwendet.</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControl">Steuerung über die Befehlszeile (tp)</sys:String>
@@ -484,12 +485,12 @@
     <sys:String x:Key="SettingsView_WmiDescription">Verwenden Sie Windows Management Instrumentation für Prozessstart-/-stoppereignisse</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">Aktivieren Sie die Fallback-Abfrage</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Verwenden Sie die Abfrage als Backup, wenn WMI-Prozessereignisse fehlschlagen</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">Abfrageintervall (ms):</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">Fallback-Abfrage (ms):</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">Aktualisierungsintervall der Prozessliste</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">Intervall der Fallback-Abfrage</sys:String>
 
-    <sys:String x:Key="SettingsView_Advanced">Fortgeschritten</sys:String>
+    <sys:String x:Key="SettingsView_Advanced">Erweitert</sys:String>
     <sys:String x:Key="SettingsView_NotificationHistory">Benachrichtigungsverlauf aktivieren</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">Max. Verlaufselemente:</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">Max. Verlaufselemente</sys:String>
     <sys:String x:Key="SettingsView_DebugLogging">Aktivieren Sie die Debug-Protokollierung</sys:String>
     <sys:String x:Key="SettingsView_PerformanceCounters">Leistungsindikatoren aktivieren</sys:String>
 
@@ -500,7 +501,7 @@
     <sys:String x:Key="SettingsView_ReportIssue">Problem melden</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">Vor der Deinstallation bereinigen</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">Externe Daten entfernen und Windows wiederherstellen, bevor das Store-Paket entfernt wird.</sys:String>
-    <sys:String x:Key="SettingsView_About">Updates und Über ThreadPilot</sys:String>
+    <sys:String x:Key="SettingsView_About">Info</sys:String>
     <sys:String x:Key="SettingsView_Copyright">Copyright © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">Lizenz: AGPLv3</sys:String>
     <sys:String x:Key="SettingsView_CheckUpdates">Suchen Sie nach Updates</sys:String>
@@ -509,11 +510,13 @@
     <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Fügen Sie Vorabversionsaktualisierungen hinzu</sys:String>
     <sys:String x:Key="SettingsView_LatestVersion">Neueste Version:</sys:String>
     <sys:String x:Key="SettingsView_LastUpdateCheck">Zuletzt überprüft:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">Prüft bei Bedarf mithilfe der offiziellen GitHub-Releases.</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">Verwendet die offiziellen GitHub-Releases.</sys:String>
 
     <sys:String x:Key="SettingsView_ResetDefaults">Auf Standardeinstellungen zurücksetzen</sys:String>
+    <sys:String x:Key="SettingsView_ResetDescription">Setzt alle Einstellungen auf die ursprünglichen Werte zurück, auch Sprache, Tastenkürzel und Game Boost-Listen. Regeln und Masken bleiben erhalten. Endgültig erst nach dem Speichern.</sys:String>
     <sys:String x:Key="SettingsView_ExportConfig">Konfiguration exportieren</sys:String>
     <sys:String x:Key="SettingsView_ImportConfig">Konfiguration importieren</sys:String>
+    <sys:String x:Key="SettingsView_BackupDescription">Einstellungen und Regeln in einer Datei speichern oder aus einer Datei laden.</sys:String>
     <sys:String x:Key="SettingsView_SaveSettings">Einstellungen speichern</sys:String>
     <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">Das Thema wurde in {0} geändert.</sys:String>
@@ -539,9 +542,7 @@
     <sys:String x:Key="Settings_StatusTestSent">Testbenachrichtigung gesendet</sys:String>
     <sys:String x:Key="Settings_StatusErrorTestFormat">Fehler beim Senden der Testbenachrichtigung: {0}</sys:String>
     <sys:String x:Key="Settings_StatusLoading">Einstellungen werden geladen...</sys:String>
-    <sys:String x:Key="Settings_StatusLoaded">Einstellungen geladen</sys:String>
     <sys:String x:Key="Settings_StatusErrorLoadingFormat">Fehler beim Laden der Einstellungen: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusSynchronized">Einstellungen synchronisiert</sys:String>
     <sys:String x:Key="Settings_StatusCheckingUpdates">Suche nach Updates...</sys:String>
     <sys:String x:Key="Settings_StatusLatestUnknown">Die neueste Version kann nicht ermittelt werden.</sys:String>
     <sys:String x:Key="Settings_StatusNewVersionFormat">Neue Version verfügbar: {0}</sys:String>
@@ -556,8 +557,6 @@
     <sys:String x:Key="Settings_StatusDownloadingUpdate">Update wird heruntergeladen und überprüft...</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallerStarted">Update-Installer gestartet.</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallFailedFormat">Update-Installation fehlgeschlagen: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusModified">Die Einstellungen wurden geändert</sys:String>
-    <sys:String x:Key="Settings_StatusMatchSaved">Die Einstellungen stimmen mit der gespeicherten Konfiguration überein</sys:String>
     <sys:String x:Key="Settings_LanguageSimplifiedChinese">Vereinfachtes Chinesisch</sys:String>
     <sys:String x:Key="Settings_LanguageEnglish">Englisch</sys:String>
     <sys:String x:Key="Settings_LanguageItalian">Italienisch</sys:String>
@@ -883,7 +882,8 @@
     <sys:String x:Key="Rules_StatusFailedFormat">Fehlgeschlagen: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">Zugriff verweigert</sys:String>
     <sys:String x:Key="Rules_StatusProtected">durch Prozessschutz blockiert</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">Globale Tastenkürzel</sys:String>
+    <sys:String x:Key="SettingsView_Shortcuts">Tastenkürzel</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutsDescription">Sie funktionieren in jedem Programm. Wählen Sie eine Kombination aus, um sie zu ändern.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">ThreadPilot ein- oder ausblenden</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Automatische Überwachung ein- oder ausschalten</sys:String>
     <sys:String x:Key="SettingsView_ShortcutPerformance">Zum Energiesparplan Höchstleistung wechseln</sys:String>
@@ -892,7 +892,7 @@
     <sys:String x:Key="SettingsView_ShortcutApplyGameMask">CPU-Maske auf das Spiel im Vordergrund anwenden</sys:String>
     <sys:String x:Key="SettingsView_ShortcutClearGameMask">CPU-Maske vom Spiel im Vordergrund entfernen</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCpuMask">CPU-Maske für das Tastenkürzel</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Wird vom Tastenkürzel verwendet, das eine Maske auf das Spiel im Vordergrund anwendet, ohne es zu verlassen.</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Wird vom Tastenkürzel „CPU-Maske auf das Spiel im Vordergrund anwenden“ verwendet. Ohne ausgewählte Maske bewirkt es nichts.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutKey">Taste für das Kürzel</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">{0} ist nicht verfügbar. Wählen Sie eine Taste mit Modifikator und eine verfügbare Kombination.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Strg</sys:String>

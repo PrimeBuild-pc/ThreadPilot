@@ -413,7 +413,7 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">تنظیمات برنامه</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">اعلان‌ها، ناحیه اعلان، اجرا هنگام شروع و زبان.</sys:String>
+    <sys:String x:Key="SettingsView_Subtitle">تغییرات پس از ذخیره اعمال می‌شوند. پیش‌نمایش زبان و پوسته بلافاصله دیده می‌شود.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">اعلان‌ها</sys:String>
     <sys:String x:Key="SettingsView_EnableNotifications">فعال کردن اعلان‌ها</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevel">سطح اعلان</sys:String>
@@ -422,6 +422,7 @@
     <sys:String x:Key="SettingsView_NotificationLevelSilent">بی‌صدا</sys:String>
     <sys:String x:Key="SettingsView_QuietDuringGameBoost">هنگام Game Boost اعلان‌ها بی‌صدا به مرکز اعلان فرستاده شوند</sys:String>
     <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">باز کردن تنظیمات اعلان ویندوز</sys:String>
+    <sys:String x:Key="SettingsView_WindowsNotificationsHint">صدا، مدت و اولویت در ویندوز تنظیم می‌شوند.</sys:String>
     <sys:String x:Key="SettingsView_EnableToast">اعلان‌های ویندوز برای رویدادهای خودکار</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">انواع اعلان</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">تغییر طرح توان</sys:String>
@@ -438,7 +439,7 @@
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">برگرداندن تغییرات پردازش‌ها هنگام خروج</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">تخصیص پردازنده و اولویت‌هایی را که ThreadPilot تغییر داده هنگام بستن برنامه بازمی‌گرداند.</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">ترجیحات اصلی</sys:String>
+    <sys:String x:Key="SettingsView_BasicPreferences">عمومی</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">اجرا همراه ویندوز</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">اجرای خودکار ThreadPilot هنگام شروع ویندوز</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">حالت کم‌اثر پس‌زمینه</sys:String>
@@ -471,7 +472,7 @@
     <sys:String x:Key="SettingsView_LanguageDescription">زبان نمایش سراسری را بر کل رابط برنامه اعمال می‌کند.</sys:String>
     
     <sys:String x:Key="SettingsView_RulesAutomation">قوانین و خودکارسازی</sys:String>
-    <sys:String x:Key="SettingsView_RuleAutoApply">اعمال خودکار قوانین ذخیره‌شده</sys:String>
+    <sys:String x:Key="SettingsView_TabRules">قوانین و CPU</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">اعمال قوانین ذخیره‌شده هنگام شروع پردازش‌های منطبق</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">تا وقتی ThreadPilot اجراست قوانین ذخیره‌شده فعال را اعمال می‌کند. سرویس ویندوز نصب نمی‌کند و از ماندگاری رجیستری یا IFEO استفاده نمی‌کند.</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControl">کنترل از خط فرمان (tp)</sys:String>
@@ -480,12 +481,12 @@
     <sys:String x:Key="SettingsView_WmiDescription">استفاده از Windows Management Instrumentation برای رویدادهای شروع/توقف پردازش</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">فعال کردن نظرسنجی جایگزین</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">استفاده از نظرسنجی به عنوان جایگزین وقتی رویدادهای WMI ناموفق باشند</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">فاصله نظرسنجی (میلی‌ثانیه):</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">نظرسنجی جایگزین (میلی‌ثانیه):</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">فاصله تازه‌سازی فهرست پردازش‌ها</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">فاصله نظرسنجی جایگزین</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">پیشرفته</sys:String>
     <sys:String x:Key="SettingsView_NotificationHistory">فعال کردن تاریخچه اعلان</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">حداکثر موارد تاریخچه:</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">حداکثر موارد تاریخچه</sys:String>
     <sys:String x:Key="SettingsView_DebugLogging">فعال کردن ثبت اشکال‌زدایی</sys:String>
     <sys:String x:Key="SettingsView_PerformanceCounters">فعال کردن شمارنده‌های عملکرد</sys:String>
     
@@ -496,7 +497,7 @@
     <sys:String x:Key="SettingsView_ReportIssue">گزارش مشکل</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">پاک‌سازی پیش از حذف نصب</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">پیش از حذف بسته فروشگاه، داده‌های بیرونی را حذف و ویندوز را بازیابی کنید.</sys:String>
-    <sys:String x:Key="SettingsView_About">به‌روزرسانی‌ها و درباره</sys:String>
+    <sys:String x:Key="SettingsView_About">درباره</sys:String>
     <sys:String x:Key="SettingsView_Copyright">Copyright © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">مجوز: AGPLv3</sys:String>
     <sys:String x:Key="SettingsView_CheckUpdates">بررسی به‌روزرسانی</sys:String>
@@ -505,11 +506,13 @@
     <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">شامل نسخه‌های آزمایشی</sys:String>
     <sys:String x:Key="SettingsView_LatestVersion">آخرین نسخه:</sys:String>
     <sys:String x:Key="SettingsView_LastUpdateCheck">آخرین بررسی:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">در صورت درخواست، با GitHub Releases رسمی بررسی می‌کند.</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">از نسخه‌های رسمی در GitHub استفاده می‌کند.</sys:String>
     
     <sys:String x:Key="SettingsView_ResetDefaults">بازنشانی به پیش‌فرض</sys:String>
+    <sys:String x:Key="SettingsView_ResetDescription">همه تنظیمات، از جمله زبان، میان‌برها و فهرست‌های Game Boost، را به مقادیر اولیه برمی‌گرداند. قوانین و ماسک‌ها باقی می‌مانند. فقط پس از ذخیره نهایی می‌شود.</sys:String>
     <sys:String x:Key="SettingsView_ExportConfig">برون‌بری پیکربندی</sys:String>
     <sys:String x:Key="SettingsView_ImportConfig">درون‌برد پیکربندی</sys:String>
+    <sys:String x:Key="SettingsView_BackupDescription">تنظیمات و قوانین را در یک فایل ذخیره کنید یا از فایل بارگذاری کنید.</sys:String>
     <sys:String x:Key="SettingsView_SaveSettings">ذخیره تنظیمات</sys:String>
     <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">پوسته به {0} تغییر کرد.</sys:String>
@@ -535,9 +538,7 @@
     <sys:String x:Key="Settings_StatusTestSent">اعلان آزمایشی فرستاده شد</sys:String>
     <sys:String x:Key="Settings_StatusErrorTestFormat">خطا در ارسال اعلان آزمایشی: {0}</sys:String>
     <sys:String x:Key="Settings_StatusLoading">در حال بارگذاری تنظیمات...</sys:String>
-    <sys:String x:Key="Settings_StatusLoaded">تنظیمات بارگذاری شد</sys:String>
     <sys:String x:Key="Settings_StatusErrorLoadingFormat">خطا در بارگذاری تنظیمات: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusSynchronized">تنظیمات همگام شد</sys:String>
     <sys:String x:Key="Settings_StatusCheckingUpdates">در حال بررسی به‌روزرسانی...</sys:String>
     <sys:String x:Key="Settings_StatusLatestUnknown">تعیین آخرین نسخه ممکن نشد.</sys:String>
     <sys:String x:Key="Settings_StatusNewVersionFormat">نسخه جدید موجود است: {0}</sys:String>
@@ -552,8 +553,6 @@
     <sys:String x:Key="Settings_StatusDownloadingUpdate">در حال دریافت و راستی‌آزمایی به‌روزرسانی...</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallerStarted">نصب‌کننده به‌روزرسانی اجرا شد.</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallFailedFormat">نصب به‌روزرسانی ناموفق بود: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusModified">تنظیمات تغییر کرده است</sys:String>
-    <sys:String x:Key="Settings_StatusMatchSaved">تنظیمات با پیکربندی ذخیره‌شده یکسان است</sys:String>
     <sys:String x:Key="Settings_LanguageSimplifiedChinese">چینی ساده‌شده</sys:String>
     <sys:String x:Key="Settings_LanguageEnglish">انگلیسی</sys:String>
     <sys:String x:Key="Settings_LanguageItalian">ایتالیایی</sys:String>
@@ -873,7 +872,8 @@
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (پیش‌نمایش)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">هیچ‌کدام</sys:String>
     <sys:String x:Key="Rules_Unnamed">(بی‌نام)</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">میان‌برهای سراسری</sys:String>
+    <sys:String x:Key="SettingsView_Shortcuts">میان‌برها</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutsDescription">در هر برنامه‌ای کار می‌کنند. برای تغییر، یک ترکیب کلید را انتخاب کنید.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">نمایش یا پنهان کردن ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">روشن یا خاموش کردن پایش خودکارسازی</sys:String>
     <sys:String x:Key="SettingsView_ShortcutPerformance">تغییر به طرح توان کارایی بالا</sys:String>
@@ -882,7 +882,7 @@
     <sys:String x:Key="SettingsView_ShortcutApplyGameMask">اعمال ماسک CPU روی بازی پیش‌زمینه</sys:String>
     <sys:String x:Key="SettingsView_ShortcutClearGameMask">حذف ماسک CPU از بازی پیش‌زمینه</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCpuMask">ماسک CPU برای میانبر</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">میانبری که بدون خروج از بازی، ماسک را روی بازی پیش‌زمینه اعمال می‌کند از آن استفاده می‌کند.</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">میان‌بر «اعمال ماسک CPU روی بازی پیش‌زمینه» از آن استفاده می‌کند. اگر ماسکی انتخاب نشود، این میان‌بر چیزی اعمال نمی‌کند.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutKey">کلید میان‌بر</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">نمی‌توان از {0} استفاده کرد. کلیدی همراه با کلید تغییردهنده و ترکیبی آزاد انتخاب کنید.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>

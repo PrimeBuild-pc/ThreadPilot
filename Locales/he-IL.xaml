@@ -413,7 +413,7 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">הגדרות היישום</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">התראות, מגש מערכת, הפעלה ושפה.</sys:String>
+    <sys:String x:Key="SettingsView_Subtitle">השינויים נכנסים לתוקף אחרי השמירה. השפה וערכת הנושא מוצגות מיד בתצוגה מקדימה.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">התראות</sys:String>
     <sys:String x:Key="SettingsView_EnableNotifications">הפעל התראות</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevel">רמת התראות</sys:String>
@@ -422,6 +422,7 @@
     <sys:String x:Key="SettingsView_NotificationLevelSilent">שקט</sys:String>
     <sys:String x:Key="SettingsView_QuietDuringGameBoost">בזמן Game Boost, שלח התראות בשקט למרכז ההתראות</sys:String>
     <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">פתח את הגדרות ההתראות של Windows</sys:String>
+    <sys:String x:Key="SettingsView_WindowsNotificationsHint">הצליל, המשך והעדיפות נקבעים ב-Windows.</sys:String>
     <sys:String x:Key="SettingsView_EnableToast">התראות Windows לאירועים אוטומטיים</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">סוגי התראות</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">שינויי תוכנית חשמל</sys:String>
@@ -438,7 +439,7 @@
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">אפס שינויי תהליכים ביציאה</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">משחזר ביציאה מהיישום את הקצאות המעבד והעדיפויות ש-ThreadPilot שינה.</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">העדפות בסיסיות</sys:String>
+    <sys:String x:Key="SettingsView_BasicPreferences">כללי</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">הפעל עם Windows</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">הפעלה אוטומטית של ThreadPilot כש-Windows עולה</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">מצב השפעה נמוכה ברקע</sys:String>
@@ -471,7 +472,7 @@
     <sys:String x:Key="SettingsView_LanguageDescription">החלת שפת תצוגה על כל ממשק היישום.</sys:String>
     
     <sys:String x:Key="SettingsView_RulesAutomation">כללים ואוטומציה</sys:String>
-    <sys:String x:Key="SettingsView_RuleAutoApply">החלה אוטומטית של כללים שמורים</sys:String>
+    <sys:String x:Key="SettingsView_TabRules">כללים ומעבד</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">החל כללים שמורים כשתהליכים מתאימים מתחילים</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">מחיל כללים שמורים ומופעלים כל עוד ThreadPilot פועל. אינו מתקין Windows Service ואינו משתמש בהתמדה דרך הרישום/IFEO.</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControl">שליטה משורת הפקודה (tp)</sys:String>
@@ -480,12 +481,12 @@
     <sys:String x:Key="SettingsView_WmiDescription">שימוש ב-Windows Management Instrumentation לאירועי הפעלה ועצירה של תהליכים</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">הפעל תשאול גיבוי</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">שימוש בתשאול מחזורי כגיבוי כשאירועי WMI נכשלים</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">מרווח תשאול (ms):</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">תשאול גיבוי (ms):</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">מרווח רענון של רשימת התהליכים</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">מרווח תשאול הגיבוי</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">מתקדם</sys:String>
     <sys:String x:Key="SettingsView_NotificationHistory">הפעל היסטוריית התראות</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">מספר פריטים מרבי:</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">מספר פריטים מרבי בהיסטוריה</sys:String>
     <sys:String x:Key="SettingsView_DebugLogging">הפעל רישום ניפוי באגים</sys:String>
     <sys:String x:Key="SettingsView_PerformanceCounters">הפעל מוני ביצועים</sys:String>
     
@@ -496,7 +497,7 @@
     <sys:String x:Key="SettingsView_ReportIssue">דווח על בעיה</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">ניקוי לפני הסרה</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">הסרת נתונים חיצוניים ושחזור Windows לפני הסרת חבילת Store.</sys:String>
-    <sys:String x:Key="SettingsView_About">עדכונים ואודות</sys:String>
+    <sys:String x:Key="SettingsView_About">אודות</sys:String>
     <sys:String x:Key="SettingsView_Copyright">כל הזכויות שמורות © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">License: AGPLv3</sys:String>
     <sys:String x:Key="SettingsView_CheckUpdates">בדוק עדכונים</sys:String>
@@ -505,11 +506,13 @@
     <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">כלול גרסאות מוקדמות</sys:String>
     <sys:String x:Key="SettingsView_LatestVersion">הגרסה האחרונה:</sys:String>
     <sys:String x:Key="SettingsView_LastUpdateCheck">נבדק לאחרונה:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">בדיקה לפי דרישה דרך GitHub Releases הרשמי.</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">שימוש בגרסאות הרשמיות ב-GitHub.</sys:String>
     
     <sys:String x:Key="SettingsView_ResetDefaults">אפס לברירות מחדל</sys:String>
+    <sys:String x:Key="SettingsView_ResetDescription">מחזיר את כל ההגדרות לערכים המקוריים, כולל שפה, קיצורי מקשים ורשימות Game Boost. הכללים והמסכות נשמרים. סופי רק אחרי השמירה.</sys:String>
     <sys:String x:Key="SettingsView_ExportConfig">ייצא תצורה</sys:String>
     <sys:String x:Key="SettingsView_ImportConfig">ייבא תצורה</sys:String>
+    <sys:String x:Key="SettingsView_BackupDescription">שמור הגדרות וכללים בקובץ, או טען אותם מקובץ.</sys:String>
     <sys:String x:Key="SettingsView_SaveSettings">שמור הגדרות</sys:String>
     <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">ערכת הנושא שונתה ל{0}.</sys:String>
@@ -535,9 +538,7 @@
     <sys:String x:Key="Settings_StatusTestSent">התראת בדיקה נשלחה</sys:String>
     <sys:String x:Key="Settings_StatusErrorTestFormat">שגיאה בשליחת התראת בדיקה: {0}</sys:String>
     <sys:String x:Key="Settings_StatusLoading">טוען הגדרות...</sys:String>
-    <sys:String x:Key="Settings_StatusLoaded">ההגדרות נטענו</sys:String>
     <sys:String x:Key="Settings_StatusErrorLoadingFormat">שגיאה בטעינת ההגדרות: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusSynchronized">ההגדרות סונכרנו</sys:String>
     <sys:String x:Key="Settings_StatusCheckingUpdates">בודק עדכונים...</sys:String>
     <sys:String x:Key="Settings_StatusLatestUnknown">לא ניתן לקבוע את הגרסה האחרונה.</sys:String>
     <sys:String x:Key="Settings_StatusNewVersionFormat">גרסה חדשה זמינה: {0}</sys:String>
@@ -552,8 +553,6 @@
     <sys:String x:Key="Settings_StatusDownloadingUpdate">מוריד ומאמת את העדכון...</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallerStarted">מתקין העדכון הופעל.</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallFailedFormat">התקנת העדכון נכשלה: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusModified">ההגדרות שונו</sys:String>
-    <sys:String x:Key="Settings_StatusMatchSaved">ההגדרות תואמות את התצורה השמורה</sys:String>
     <sys:String x:Key="Settings_LanguageSimplifiedChinese">סינית פשוטה</sys:String>
     <sys:String x:Key="Settings_LanguageEnglish">אנגלית</sys:String>
     <sys:String x:Key="Settings_LanguageItalian">איטלקית</sys:String>
@@ -873,7 +872,8 @@
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (תצוגה מקדימה)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">כלום</sys:String>
     <sys:String x:Key="Rules_Unnamed">(ללא שם)</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">קיצורי דרך גלובליים</sys:String>
+    <sys:String x:Key="SettingsView_Shortcuts">קיצורי מקשים</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutsDescription">פועלים בכל תוכנה. בחר צירוף מקשים כדי לשנות אותו.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">הצג או הסתר את ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">הפעל או כבה את ניטור האוטומציה</sys:String>
     <sys:String x:Key="SettingsView_ShortcutPerformance">עבור לתוכנית „ביצועים גבוהים”</sys:String>
@@ -881,8 +881,8 @@
     <sys:String x:Key="SettingsView_ShortcutTweaks">פתח את התאמות המערכת</sys:String>
     <sys:String x:Key="SettingsView_ShortcutApplyGameMask">החל מסכת מעבד על המשחק שבחזית</sys:String>
     <sys:String x:Key="SettingsView_ShortcutClearGameMask">נקה את מסכת המעבד מהמשחק שבחזית</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMask">מסכת מעבד לקיצור הדרך</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">משמשת את קיצור הדרך שמחיל מסכה על המשחק שבחזית בלי לצאת ממנו.</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMask">מסכת מעבד לקיצור המקשים</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">משמשת את קיצור המקשים "החל מסכת מעבד על המשחק שבחזית". אם לא נבחרה מסכה, קיצור זה לא מחיל דבר.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutKey">מקש קיצור</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">לא ניתן להשתמש ב-{0}. בחר מקש עם מקש צירוף ושילוב פנוי.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>

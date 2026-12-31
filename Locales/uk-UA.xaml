@@ -413,7 +413,7 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">Налаштування програми</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">Сповіщення, область сповіщень, запуск і мова.</sys:String>
+    <sys:String x:Key="SettingsView_Subtitle">Зміни набувають чинності після збереження. Мову й тему одразу видно в попередньому перегляді.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">Сповіщення</sys:String>
     <sys:String x:Key="SettingsView_EnableNotifications">Увімкнути сповіщення</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevel">Рівень сповіщень</sys:String>
@@ -422,6 +422,7 @@
     <sys:String x:Key="SettingsView_NotificationLevelSilent">Без сповіщень</sys:String>
     <sys:String x:Key="SettingsView_QuietDuringGameBoost">Під час Game Boost надсилати сповіщення тихо до центру сповіщень</sys:String>
     <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Відкрити налаштування сповіщень Windows</sys:String>
+    <sys:String x:Key="SettingsView_WindowsNotificationsHint">Звук, тривалість і пріоритет налаштовуються у Windows.</sys:String>
     <sys:String x:Key="SettingsView_EnableToast">Сповіщення Windows про автоматичні події</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">Типи сповіщень</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">Зміни схеми живлення</sys:String>
@@ -438,7 +439,7 @@
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Повертати зміни процесів під час виходу</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Під час закриття програми відновлює призначення CPU та пріоритети, змінені ThreadPilot.</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">Основні параметри</sys:String>
+    <sys:String x:Key="SettingsView_BasicPreferences">Загальні</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">Запуск разом із Windows</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">Автоматично запускати ThreadPilot під час запуску Windows</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">Фоновий режим із малим впливом</sys:String>
@@ -471,7 +472,7 @@
     <sys:String x:Key="SettingsView_LanguageDescription">Застосовує мову інтерфейсу до всієї програми.</sys:String>
     
     <sys:String x:Key="SettingsView_RulesAutomation">Правила й автоматизація</sys:String>
-    <sys:String x:Key="SettingsView_RuleAutoApply">Автоматично застосовувати збережені правила</sys:String>
+    <sys:String x:Key="SettingsView_TabRules">Правила й CPU</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">Застосовувати збережені правила під час запуску відповідних процесів</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">Застосовує ввімкнені збережені правила, поки працює ThreadPilot. Не встановлює службу Windows і не використовує закріплення через реєстр чи IFEO.</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControl">Керування з командного рядка (tp)</sys:String>
@@ -480,12 +481,12 @@
     <sys:String x:Key="SettingsView_WmiDescription">Використовувати Windows Management Instrumentation для подій запуску й завершення процесів</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">Увімкнути резервне опитування</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Використовувати опитування, якщо події процесів WMI не працюють</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">Інтервал опитування (мс):</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">Резервне опитування (мс):</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">Інтервал оновлення списку процесів</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">Інтервал резервного опитування</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">Додатково</sys:String>
     <sys:String x:Key="SettingsView_NotificationHistory">Увімкнути історію сповіщень</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">Макс. записів історії:</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">Макс. записів історії</sys:String>
     <sys:String x:Key="SettingsView_DebugLogging">Увімкнути налагоджувальний журнал</sys:String>
     <sys:String x:Key="SettingsView_PerformanceCounters">Увімкнути лічильники продуктивності</sys:String>
     
@@ -496,7 +497,7 @@
     <sys:String x:Key="SettingsView_ReportIssue">Повідомити про проблему</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">Очищення перед видаленням</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">Видаліть зовнішні дані та відновіть Windows перед видаленням пакета з Магазину.</sys:String>
-    <sys:String x:Key="SettingsView_About">Оновлення та відомості</sys:String>
+    <sys:String x:Key="SettingsView_About">Про програму</sys:String>
     <sys:String x:Key="SettingsView_Copyright">Copyright © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">Ліцензія: AGPLv3</sys:String>
     <sys:String x:Key="SettingsView_CheckUpdates">Перевірити оновлення</sys:String>
@@ -505,11 +506,13 @@
     <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Включати попередні версії</sys:String>
     <sys:String x:Key="SettingsView_LatestVersion">Остання версія:</sys:String>
     <sys:String x:Key="SettingsView_LastUpdateCheck">Остання перевірка:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">Перевіряє на вимогу через офіційні GitHub Releases.</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">Використовує офіційні випуски на GitHub.</sys:String>
     
     <sys:String x:Key="SettingsView_ResetDefaults">Скинути до типових</sys:String>
+    <sys:String x:Key="SettingsView_ResetDescription">Повертає всім налаштуванням початкові значення, зокрема мові, комбінаціям клавіш і спискам Game Boost. Правила й маски зберігаються. Стає остаточним лише після збереження.</sys:String>
     <sys:String x:Key="SettingsView_ExportConfig">Експортувати конфігурацію</sys:String>
     <sys:String x:Key="SettingsView_ImportConfig">Імпортувати конфігурацію</sys:String>
+    <sys:String x:Key="SettingsView_BackupDescription">Збережіть налаштування та правила у файл або завантажте їх із файлу.</sys:String>
     <sys:String x:Key="SettingsView_SaveSettings">Зберегти налаштування</sys:String>
     <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">Тему змінено на {0}.</sys:String>
@@ -535,9 +538,7 @@
     <sys:String x:Key="Settings_StatusTestSent">Тестове сповіщення надіслано</sys:String>
     <sys:String x:Key="Settings_StatusErrorTestFormat">Помилка надсилання тестового сповіщення: {0}</sys:String>
     <sys:String x:Key="Settings_StatusLoading">Завантаження налаштувань...</sys:String>
-    <sys:String x:Key="Settings_StatusLoaded">Налаштування завантажено</sys:String>
     <sys:String x:Key="Settings_StatusErrorLoadingFormat">Помилка завантаження налаштувань: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusSynchronized">Налаштування синхронізовано</sys:String>
     <sys:String x:Key="Settings_StatusCheckingUpdates">Перевірка оновлень...</sys:String>
     <sys:String x:Key="Settings_StatusLatestUnknown">Не вдалося визначити останню версію.</sys:String>
     <sys:String x:Key="Settings_StatusNewVersionFormat">Доступна нова версія: {0}</sys:String>
@@ -552,8 +553,6 @@
     <sys:String x:Key="Settings_StatusDownloadingUpdate">Завантаження та перевірка оновлення...</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallerStarted">Інсталятор оновлення запущено.</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallFailedFormat">Не вдалося встановити оновлення: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusModified">Налаштування змінено</sys:String>
-    <sys:String x:Key="Settings_StatusMatchSaved">Налаштування збігаються зі збереженою конфігурацією</sys:String>
     <sys:String x:Key="Settings_LanguageSimplifiedChinese">Спрощена китайська</sys:String>
     <sys:String x:Key="Settings_LanguageEnglish">Англійська</sys:String>
     <sys:String x:Key="Settings_LanguageItalian">Італійська</sys:String>
@@ -873,7 +872,8 @@
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (перегляд)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">Немає</sys:String>
     <sys:String x:Key="Rules_Unnamed">(без назви)</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">Глобальні комбінації клавіш</sys:String>
+    <sys:String x:Key="SettingsView_Shortcuts">Комбінації клавіш</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutsDescription">Працюють у будь-якій програмі. Виберіть комбінацію, щоб змінити її.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Показати або сховати ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Увімкнути або вимкнути моніторинг автоматизації</sys:String>
     <sys:String x:Key="SettingsView_ShortcutPerformance">Перемкнути на схему «Висока продуктивність»</sys:String>
@@ -881,8 +881,8 @@
     <sys:String x:Key="SettingsView_ShortcutTweaks">Відкрити системні твіки</sys:String>
     <sys:String x:Key="SettingsView_ShortcutApplyGameMask">Застосувати маску ЦП до активної гри</sys:String>
     <sys:String x:Key="SettingsView_ShortcutClearGameMask">Зняти маску ЦП з активної гри</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMask">Маска ЦП для сполучення клавіш</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Використовується сполученням клавіш, яке застосовує маску до активної гри, не виходячи з неї.</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMask">Маска ЦП для комбінації клавіш</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Використовується комбінацією клавіш «Застосувати маску ЦП до активної гри». Якщо маску не вибрано, вона нічого не застосовує.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutKey">Клавіша</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">Не можна використати {0}. Виберіть клавішу з модифікатором і вільну комбінацію.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>
