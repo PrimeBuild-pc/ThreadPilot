@@ -15,7 +15,7 @@ namespace ThreadPilot.Services
             try
             {
                 using (file) await content.CopyToAsync(file);
-                File.Move(staging, path, overwrite: true);
+                await RetryAsync(() => File.Move(staging, path, overwrite: true));
             }
             finally { File.Delete(staging); }
         }
@@ -47,18 +47,29 @@ namespace ThreadPilot.Services
                     temp.Flush(true); // reach disk before Replace so a power loss cannot leave an empty file
                 }
 
-                if (File.Exists(filePath))
+                // Looked up again on every attempt: a failed Replace can leave the target moved aside.
+                await RetryAsync(() =>
                 {
-                    File.Replace(tempFilePath, filePath, backupFilePath, ignoreMetadataErrors: true);
-
-                    if (File.Exists(backupFilePath))
+                    if (File.Exists(filePath))
                     {
-                        File.Delete(backupFilePath);
+                        File.Replace(tempFilePath, filePath, backupFilePath, ignoreMetadataErrors: true);
                     }
-                }
-                else
+                    else
+                    {
+                        File.Move(tempFilePath, filePath);
+                    }
+                });
+
+                if (File.Exists(backupFilePath))
                 {
-                    File.Move(tempFilePath, filePath);
+                    try
+                    {
+                        await DeleteAsync(backupFilePath);
+                    }
+                    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                    {
+                        // The new content is already in place; the next Replace overwrites this backup.
+                    }
                 }
             }
             finally
@@ -66,6 +77,26 @@ namespace ThreadPilot.Services
                 if (File.Exists(tempFilePath))
                 {
                     File.Delete(tempFilePath);
+                }
+            }
+        }
+
+        internal static Task DeleteAsync(string path) => RetryAsync(() => File.Delete(path));
+
+        // Antivirus and indexers open a file just written and deny deletion for a moment,
+        // which fails Replace, Move and Delete. Waits about 0.6 s in total, then gives up.
+        private static async Task RetryAsync(Action operation)
+        {
+            for (var delay = 10; ; delay *= 2)
+            {
+                try
+                {
+                    operation();
+                    return;
+                }
+                catch (Exception ex) when (delay <= 320 && ex is IOException or UnauthorizedAccessException)
+                {
+                    await Task.Delay(delay).ConfigureAwait(false);
                 }
             }
         }

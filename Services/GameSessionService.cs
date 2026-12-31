@@ -1580,7 +1580,7 @@ namespace ThreadPilot.Services
             {
                 if (this.journal.Count == 0)
                 {
-                    File.Delete(this.journalPath);
+                    await AtomicFileWriter.DeleteAsync(this.journalPath).ConfigureAwait(false);
                     return true;
                 }
 
