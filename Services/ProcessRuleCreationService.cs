@@ -304,14 +304,14 @@ namespace ThreadPilot.Services
                         UpdatedAt = DateTime.UtcNow,
                     };
 
-                    if (updated.ApplyPriorityViaWindows && WindowsPriorityRulePolicy.Refusal(updated, rules) is { } refusal)
-                    {
-                        return ProcessRuleCreationResult.Failed("WindowsPriorityRefused", refusal);
-                    }
-
                     if (CpuLoadRulePolicy.Refusal(updated) is { } loadRefusal)
                     {
                         return ProcessRuleCreationResult.Failed("CpuLoadConditionRefused", loadRefusal);
+                    }
+
+                    if (updated.ApplyPriorityViaWindows && WindowsPriorityRulePolicy.Refusal(updated, rules) is { } refusal)
+                    {
+                        return ProcessRuleCreationResult.Failed("WindowsPriorityRefused", refusal);
                     }
 
                     if (coreSelection != null)
