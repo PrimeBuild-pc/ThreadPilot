@@ -163,6 +163,7 @@ namespace ThreadPilot.ViewModels
                 item.PowerSources = status.PowerSources;
                 item.IsEnabled = status.IsEnabled;
                 item.IsAvailable = status.IsAvailable;
+                item.IsUnsupported = status.IsUnsupported;
                 item.ErrorMessage = status.ErrorMessage;
                 item.StatusText = status.StatusText switch
                 {
@@ -179,6 +180,7 @@ namespace ThreadPilot.ViewModels
             {
                 this.Logger.LogError(ex, "Error updating status for tweak {TweakName}", item.Name);
                 item.IsAvailable = false;
+                item.IsUnsupported = false;
 
                 // The exception text belongs in the log, not on the card: "Requested registry access
                 // is not allowed." is a framework string that tells the user nothing they can act on.
@@ -391,6 +393,7 @@ namespace ThreadPilot.ViewModels
                     item.PowerSources = e.Status.PowerSources;
                     item.IsEnabled = e.Status.IsEnabled;
                     item.IsAvailable = e.Status.IsAvailable;
+                    item.IsUnsupported = e.Status.IsUnsupported;
                     item.ErrorMessage = e.Status.ErrorMessage;
                     item.StatusText = e.Status.StatusText ?? this.GetStatusText(e.Status);
                 }
@@ -440,6 +443,10 @@ namespace ThreadPilot.ViewModels
 
         [ObservableProperty]
         private string? errorMessage;
+
+        /// <summary>See <see cref="TweakStatus.IsUnsupported"/>: the page does not show it as an error.</summary>
+        [ObservableProperty]
+        private bool isUnsupported;
 
         [ObservableProperty]
         private string statusText = string.Empty;

@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">פעילות</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">מה ThreadPilot שינה, ומה נכשל.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">חיפוש:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">קטגוריה:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">רמה:</sys:String>
-    <sys:String x:Key="LogViewerView_From">מתאריך:</sys:String>
-    <sys:String x:Key="LogViewerView_To">עד:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">חיפוש</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">רמה</sys:String>
+    <sys:String x:Key="LogViewerView_From">מתאריך</sys:String>
+    <sys:String x:Key="LogViewerView_To">עד</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">רענן</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">נקה תצוגה</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">ייצא פעילות</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">נקה קובצי אבחון</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">מחק קובצי אבחון ישנים</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">פתח תיקיית אבחון</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">קובצי אבחון</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">חיפוש ברשומות היומן</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">סינון לפי קטגוריה</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">סינון לפי רמת יומן</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">קטגוריה</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">הודעה</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">פרטים</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">מידע</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">הצלחה</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">אזהרה</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">קריטי</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">ביצועים</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">בטיחות</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">העתק רשומה</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">רענן</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">אין רשומות יומן להצגה</sys:String>
@@ -82,28 +87,23 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">פרטי פעילות</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">חותמת זמן:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">מצב:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">הודעה:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">פרטים:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">מזהה מתאם:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">לא נבחרה רשומת יומן</sys:String>
     <sys:String x:Key="LogViewerView_Files">קבצים:</sys:String>
     <sys:String x:Key="LogViewerView_Size">גודל:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">אבחון באגים</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">גודל מרבי (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">שמירה (ימים):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">גודל מרבי (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">שמירה (ימים)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">שמור הגדרות</sys:String>
     
     <!-- MasksView -->
     <sys:String x:Key="MasksView_Title">מסכות מעבד</sys:String>
     <sys:String x:Key="MasksView_Subtitle">בחירות ליבות לשימוש חוזר בתהליכים ובכללים.</sys:String>
-    <sys:String x:Key="MasksView_New">חדש</sys:String>
+    <sys:String x:Key="MasksView_New">חדשה</sys:String>
     <sys:String x:Key="MasksView_Delete">מחק</sys:String>
     <sys:String x:Key="MasksView_Duplicate">שכפל מסכה</sys:String>
     <sys:String x:Key="MasksView_Info">פרטי מסכה</sys:String>
-    <sys:String x:Key="MasksView_Name">שם:</sys:String>
-    <sys:String x:Key="MasksView_Description">תיאור:</sys:String>
+    <sys:String x:Key="MasksView_Name">שם</sys:String>
+    <sys:String x:Key="MasksView_Description">תיאור</sys:String>
     <sys:String x:Key="MasksView_Enabled">מופעל</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">ברירת מחדל</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">נבחרת מראש כש-ThreadPilot זקוק למסכת גיבוי או בעת יצירת כללים לתהליך. היא אינה מחילה זיקת מעבד אוטומטית.</sys:String>
@@ -594,7 +594,6 @@
     <sys:String x:Key="SystemTweaksView_RefreshAll">רענן הכול</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">רענון מצב כל ההתאמות</sys:String>
     <sys:String x:Key="SystemTweaksView_TweakTooltip">הפעלה או כיבוי של התאמת Windows זו</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">מצב</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">מניעת חניית ליבות</sys:String>
@@ -606,7 +605,7 @@
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Desc">תכונת Prefetch של Windows לטעינה מהירה יותר של יישומים</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">ויסות צריכת חשמל</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">ויסות צריכת החשמל של Windows לחיסכון באנרגיה</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">מכבה את ויסות צריכת החשמל של Windows לביצועים יציבים</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">קטגוריית תזמון גבוהה</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">עדיפות תזמון גבוהה ליישומי משחקים</sys:String>
     <sys:String x:Key="SystemTweak_MenuShowDelay_Name">השהיית הצגת תפריטים</sys:String>
@@ -1667,6 +1666,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">ליבות פיזיות ({0}) - {1} ליבות</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">ניקוי ThreadPilot לפני הסרת ההתקנה</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">בחירת מסכה כאן רק עורכת את ההגדרה הקבועה מראש. זיקת המעבד לא משתנה עד שתחיל אותה על תהליך או תשמור אותה בכלל תהליך.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">מסכות לבדיקה</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">בשימוש</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">מדדים חיים:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">עדכון מדדים אחרון:</sys:String>

@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">Aktywność</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">Co ThreadPilot zmienił i co się nie powiodło.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">Szukaj:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">Kategoria:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">Poziom:</sys:String>
-    <sys:String x:Key="LogViewerView_From">Od:</sys:String>
-    <sys:String x:Key="LogViewerView_To">Do:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">Szukaj</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">Poziom</sys:String>
+    <sys:String x:Key="LogViewerView_From">Od</sys:String>
+    <sys:String x:Key="LogViewerView_To">Do</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">Odśwież</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">Wyczyść widok</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">Eksportuj aktywność</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Usuń pliki diagnostyczne</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Usuń stare pliki diagnostyczne</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">Otwórz folder diagnostyczny</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">Pliki diagnostyczne</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">Przeszukaj wpisy dziennika</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">Filtruj według kategorii</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">Filtruj według poziomu dziennika</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">Kategoria</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">Komunikat</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">Szczegóły</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">Informacja</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">Powodzenie</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">Ostrzeżenie</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">Krytyczny</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">Wydajność</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">Bezpieczeństwo</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">Kopiuj wpis</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">Odśwież</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">Brak wpisów dziennika do wyświetlenia</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">Szczegóły aktywności</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">Znacznik czasu:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">Stan:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">Komunikat:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">Szczegóły:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">Identyfikator korelacji:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">Nie wybrano wpisu dziennika</sys:String>
     <sys:String x:Key="LogViewerView_Files">Pliki:</sys:String>
     <sys:String x:Key="LogViewerView_Size">Rozmiar:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">Diagnostyka debugowania</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">Maks. rozmiar (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">Przechowywanie (dni):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">Maks. rozmiar (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">Przechowywanie (dni)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">Zapisz ustawienia</sys:String>
     
     <!-- MasksView -->
@@ -102,8 +102,8 @@
     <sys:String x:Key="MasksView_Delete">Usuń</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Duplikuj maskę</sys:String>
     <sys:String x:Key="MasksView_Info">Informacje o masce</sys:String>
-    <sys:String x:Key="MasksView_Name">Nazwa:</sys:String>
-    <sys:String x:Key="MasksView_Description">Opis:</sys:String>
+    <sys:String x:Key="MasksView_Name">Nazwa</sys:String>
+    <sys:String x:Key="MasksView_Description">Opis</sys:String>
     <sys:String x:Key="MasksView_Enabled">Włączona</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">Ustawienie domyślne</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">Wybierana wstępnie, gdy ThreadPilot potrzebuje maski zapasowej lub przy tworzeniu reguł dla procesów. Nie stosuje automatycznie koligacji CPU.</sys:String>
@@ -594,7 +594,6 @@
     <sys:String x:Key="SystemTweaksView_RefreshAll">Odśwież wszystko</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">Odśwież stan wszystkich poprawek</sys:String>
     <sys:String x:Key="SystemTweaksView_TweakTooltip">Przełącz tę poprawkę Windows</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">Stan</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">Zapobiegaj parkowaniu rdzeni</sys:String>
@@ -606,7 +605,7 @@
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Desc">Funkcja Windows Prefetch przyspieszająca ładowanie aplikacji</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">Ograniczanie zasilania (Power Throttling)</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Windows Power Throttling dla oszczędzania energii</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Wyłącza Windows Power Throttling, aby utrzymać stałą wydajność</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">Kategoria planowania „High”</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">Wysoki priorytet planowania dla gier</sys:String>
     <sys:String x:Key="SystemTweak_MenuShowDelay_Name">Opóźnienie wyświetlania menu</sys:String>
@@ -1667,6 +1666,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Rdzenie fizyczne ({0}) - rdzenie: {1}</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Wyczyść ThreadPilot przed odinstalowaniem</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Wybranie maski w tym miejscu edytuje tylko ustawienie wstępne. Koligacja procesora nie zmieni się, dopóki nie zastosujesz maski do procesu lub nie zapiszesz jej w regule procesu.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">Maski do sprawdzenia</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">w użyciu</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Metryki na żywo:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Ostatnia aktualizacja metryk:</sys:String>

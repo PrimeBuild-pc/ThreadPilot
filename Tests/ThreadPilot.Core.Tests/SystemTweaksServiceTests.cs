@@ -97,8 +97,13 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
-        public void DescribeHags_IsUnavailableWithoutASupportingAdapter() =>
-            Assert.False(SystemTweaksService.DescribeHags(2, running: null).IsAvailable);
+        public void DescribeHags_IsUnavailableWithoutASupportingAdapter()
+        {
+            var status = SystemTweaksService.DescribeHags(2, running: null);
+
+            Assert.False(status.IsAvailable);
+            Assert.True(status.IsUnsupported);
+        }
 
         [Theory]
         [InlineData("SwapEffectUpgradeEnable=0;VRROptimizeEnable=0;AutoHDREnable=0;", true, "SwapEffectUpgradeEnable=1;VRROptimizeEnable=0;AutoHDREnable=0;")]

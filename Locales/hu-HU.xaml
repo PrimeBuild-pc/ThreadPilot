@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">Tevékenység</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">Mit módosított a ThreadPilot, és mi nem sikerült.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">Keresés:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">Kategória:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">Szint:</sys:String>
-    <sys:String x:Key="LogViewerView_From">Ettől:</sys:String>
-    <sys:String x:Key="LogViewerView_To">Eddig:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">Keresés</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">Szint</sys:String>
+    <sys:String x:Key="LogViewerView_From">Ettől</sys:String>
+    <sys:String x:Key="LogViewerView_To">Eddig</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">Frissítés</sys:String>
-    <sys:String x:Key="LogViewerView_ClearDisplay">Kijelző törlése</sys:String>
+    <sys:String x:Key="LogViewerView_ClearDisplay">Lista ürítése</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">Tevékenység exportálása</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Diagnosztikai fájlok törlése</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Régi diagnosztikai fájlok törlése</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">Diagnosztikai mappa megnyitása</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">Diagnosztikai fájlok</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">Naplóbejegyzések keresése</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">Szűrés kategória szerint</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">Szűrés naplószint szerint</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">Kategória</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">Üzenet</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">Részletek</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">Információ</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">Sikeres</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">Figyelmeztetés</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">Kritikus</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">Teljesítmény</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">Biztonság</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">Bejegyzés másolása</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">Frissítés</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">Nincs megjeleníthető naplóbejegyzés</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">Tevékenység részletei</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">Időbélyeg:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">Állapot:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">Üzenet:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">Részletek:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">Korrelációs azonosító:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">Nincs kijelölt naplóbejegyzés</sys:String>
     <sys:String x:Key="LogViewerView_Files">Fájlok:</sys:String>
     <sys:String x:Key="LogViewerView_Size">Méret:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">Hibakeresési diagnosztika</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">Legnagyobb méret (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">Megőrzés (nap):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">Legnagyobb méret (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">Megőrzés (nap)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">Beállítások mentése</sys:String>
     
     <!-- MasksView -->
@@ -102,8 +102,8 @@
     <sys:String x:Key="MasksView_Delete">Törlés</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Maszk megkettőzése</sys:String>
     <sys:String x:Key="MasksView_Info">Maszk adatai</sys:String>
-    <sys:String x:Key="MasksView_Name">Név:</sys:String>
-    <sys:String x:Key="MasksView_Description">Leírás:</sys:String>
+    <sys:String x:Key="MasksView_Name">Név</sys:String>
+    <sys:String x:Key="MasksView_Description">Leírás</sys:String>
     <sys:String x:Key="MasksView_Enabled">Engedélyezve</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">Alapértelmezett előbeállítás</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">Előre kiválasztva, ha a ThreadPilotnak tartalékmaszkra van szüksége, vagy folyamatonkénti szabályok létrehozásakor. Nem alkalmaz automatikusan CPU-affinitást.</sys:String>
@@ -594,7 +594,6 @@
     <sys:String x:Key="SystemTweaksView_RefreshAll">Összes frissítése</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">Az összes finomhangolás állapotának frissítése</sys:String>
     <sys:String x:Key="SystemTweaksView_TweakTooltip">A Windows-finomhangolás be- vagy kikapcsolása</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">Állapot</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">Magparkolás megakadályozása</sys:String>
@@ -606,7 +605,7 @@
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Desc">A Windows Prefetch funkciója az alkalmazások gyorsabb betöltéséhez</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">Power Throttling</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">A Windows energiahatékonysági teljesítménykorlátozása (Power Throttling)</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Kikapcsolja a Windows teljesítménykorlátozását (Power Throttling) az egyenletes teljesítményért</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">Magas ütemezési kategória</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">Magas ütemezési prioritás játékalkalmazásoknak</sys:String>
     <sys:String x:Key="SystemTweak_MenuShowDelay_Name">Menümegjelenítési késleltetés</sys:String>
@@ -1667,6 +1666,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Fizikai magok ({0}) - {1} mag</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">ThreadPilot megtisztítása eltávolítás előtt</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Ha itt kiválaszt egy maszkot, azzal csak a sablont szerkeszti. A CPU-affinitás addig nem változik, amíg nem alkalmazza egy folyamatra, vagy nem menti egy folyamatszabályba.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">Ellenőrizendő maszkok</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">kihasználva</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Élő mérőszámok:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Mérőszámok utolsó frissítése:</sys:String>

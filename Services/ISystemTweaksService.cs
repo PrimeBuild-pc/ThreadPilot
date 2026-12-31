@@ -96,6 +96,9 @@ namespace ThreadPilot.Services
 
         public string? ErrorMessage { get; set; }
 
+        /// <summary>This PC does not have the setting: ErrorMessage says why, but nothing failed.</summary>
+        public bool IsUnsupported { get; set; }
+
         public string? StatusText { get; set; }
 
         /// <summary>The state per power source, set only when plugged in and on battery differ.</summary>

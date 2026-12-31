@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">Atividade</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">O que o ThreadPilot alterou e o que falhou.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">Pesquisar:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">Categoria:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">Nível:</sys:String>
-    <sys:String x:Key="LogViewerView_From">De:</sys:String>
-    <sys:String x:Key="LogViewerView_To">Até:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">Pesquisar</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">Nível</sys:String>
+    <sys:String x:Key="LogViewerView_From">De</sys:String>
+    <sys:String x:Key="LogViewerView_To">Até</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">Atualizar</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">Limpar exibição</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">Exportar atividade</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Limpar arquivos de diagnóstico</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Excluir arquivos de diagnóstico antigos</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">Abrir pasta de diagnóstico</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">Arquivos de diagnóstico</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">Pesquisar entradas do log</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">Filtrar por categoria</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">Filtrar por nível de log</sys:String>
@@ -69,12 +69,17 @@
     <sys:String x:Key="LogViewerView_DetailsAutomationName">Detalhes da entrada de log selecionada</sys:String>
     
     <!-- LogViewerView Grid Headers -->
-    <sys:String x:Key="LogViewerView_HeaderTime">Hora</sys:String>
+    <sys:String x:Key="LogViewerView_HeaderTime">Data e hora</sys:String>
     <sys:String x:Key="LogViewerView_HeaderStatus">Status</sys:String>
     <sys:String x:Key="LogViewerView_HeaderCategory">Categoria</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">Mensagem</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">Detalhes</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">Informação</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">Êxito</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">Aviso</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">Crítico</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">Desempenho</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">Segurança</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">Copiar entrada</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">Atualizar</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">Nenhuma entrada de log para exibir</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">Detalhes da atividade</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">Data e hora:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">Status:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">Mensagem:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">Detalhes:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">ID de correlação:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">Nenhuma entrada de log selecionada</sys:String>
     <sys:String x:Key="LogViewerView_Files">Arquivos:</sys:String>
     <sys:String x:Key="LogViewerView_Size">Tamanho:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">Diagnóstico de depuração</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">Tamanho máx. (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">Retenção (dias):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">Tamanho máx. (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">Retenção (dias)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">Salvar configurações</sys:String>
     
     <!-- MasksView -->
@@ -102,8 +102,8 @@
     <sys:String x:Key="MasksView_Delete">Excluir</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Duplicar máscara</sys:String>
     <sys:String x:Key="MasksView_Info">Informações da máscara</sys:String>
-    <sys:String x:Key="MasksView_Name">Nome:</sys:String>
-    <sys:String x:Key="MasksView_Description">Descrição:</sys:String>
+    <sys:String x:Key="MasksView_Name">Nome</sys:String>
+    <sys:String x:Key="MasksView_Description">Descrição</sys:String>
     <sys:String x:Key="MasksView_Enabled">Ativada</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">Predefinição padrão</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">Pré-selecionada quando o ThreadPilot precisa de uma máscara alternativa ou ao criar regras por processo. Não aplica afinidade de CPU automaticamente.</sys:String>
@@ -594,7 +594,6 @@
     <sys:String x:Key="SystemTweaksView_RefreshAll">Atualizar tudo</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">Atualizar o estado de todos os ajustes</sys:String>
     <sys:String x:Key="SystemTweaksView_TweakTooltip">Alternar este ajuste do Windows</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">Status</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">Impedir core parking</sys:String>
@@ -606,7 +605,7 @@
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Desc">Recurso Prefetch do Windows para carregar aplicativos mais rápido</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">Power Throttling</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Windows Power Throttling para eficiência energética</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Desativa o Power Throttling do Windows para um desempenho constante</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">Categoria de agendamento High</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">Prioridade alta de agendamento para jogos</sys:String>
     <sys:String x:Key="SystemTweak_MenuShowDelay_Name">Atraso de exibição de menus</sys:String>
@@ -1667,6 +1666,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Núcleos físicos ({0}) - {1} núcleos</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Limpar o ThreadPilot antes de desinstalar</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Selecionar uma máscara aqui apenas edita a predefinição. A afinidade de CPU não muda até que você a aplique a um processo ou a salve em uma regra de processo.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">Máscaras para conferir</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">em uso</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Métricas em tempo real:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Última atualização das métricas:</sys:String>

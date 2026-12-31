@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">Attività</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">Cosa ha cambiato ThreadPilot e cosa non è riuscito.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">Cerca:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">Categoria:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">Livello:</sys:String>
-    <sys:String x:Key="LogViewerView_From">Da:</sys:String>
-    <sys:String x:Key="LogViewerView_To">A:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">Cerca</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">Livello</sys:String>
+    <sys:String x:Key="LogViewerView_From">Dal</sys:String>
+    <sys:String x:Key="LogViewerView_To">Al</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">Aggiorna</sys:String>
-    <sys:String x:Key="LogViewerView_ClearDisplay">Cancella visualizzazione</sys:String>
+    <sys:String x:Key="LogViewerView_ClearDisplay">Svuota elenco</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">Esporta attività</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Elimina file diagnostici</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Elimina file diagnostici vecchi</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">Apri la cartella diagnostica</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">File diagnostici</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">Cerca voci del registro</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">Filtra per categoria</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">Filtra per livello del registro</sys:String>
@@ -69,12 +69,17 @@
     <sys:String x:Key="LogViewerView_DetailsAutomationName">Dettagli della voce selezionata</sys:String>
 
     <!-- LogViewerView Grid Headers -->
-    <sys:String x:Key="LogViewerView_HeaderTime">Tempo</sys:String>
+    <sys:String x:Key="LogViewerView_HeaderTime">Data e ora</sys:String>
     <sys:String x:Key="LogViewerView_HeaderStatus">Stato</sys:String>
     <sys:String x:Key="LogViewerView_HeaderCategory">Categoria</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">Messaggio</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">Dettagli</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">Info</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">Riuscito</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">Avviso</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">Critico</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">Prestazioni</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">Sicurezza</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">Copia voce</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">Aggiorna</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">Nessuna voce di registro da visualizzare</sys:String>
@@ -82,39 +87,35 @@
 
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">Dettagli attività</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">Timestamp:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">Stato:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">Messaggio:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">Dettagli:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">ID di correlazione:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">Nessuna voce di registro selezionata</sys:String>
     <sys:String x:Key="LogViewerView_Files">File:</sys:String>
     <sys:String x:Key="LogViewerView_Size">Dimensioni:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">Diagnostica di debug</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">Dimensione massima (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">Conservazione (giorni):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">Dimensione massima (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">Conservazione (giorni)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">Salva impostazioni</sys:String>
 
     <!-- MasksView -->
     <sys:String x:Key="MasksView_Title">Maschere CPU</sys:String>
     <sys:String x:Key="MasksView_Subtitle">Selezioni di core riutilizzabili per processi e regole.</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Selezionare una maschera qui modifica solo il preset. L’affinità CPU non cambia finché non la applichi a un processo o la salvi in una regola di processo.</sys:String>
-    <sys:String x:Key="MasksView_New">Nuovo</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">Maschere da controllare</sys:String>
+    <sys:String x:Key="MasksView_New">Nuova</sys:String>
     <sys:String x:Key="MasksView_Delete">Elimina</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Duplica maschera</sys:String>
     <sys:String x:Key="MasksView_Info">Informazioni sulla maschera</sys:String>
-    <sys:String x:Key="MasksView_Name">Nome:</sys:String>
-    <sys:String x:Key="MasksView_Description">Descrizione:</sys:String>
-    <sys:String x:Key="MasksView_Enabled">Abilitato</sys:String>
-    <sys:String x:Key="MasksView_DefaultPreset">Preimpostazione predefinita</sys:String>
-    <sys:String x:Key="MasksView_DefaultPresetTip">Preselezionato quando ThreadPilot necessita di una maschera di fallback o quando si creano regole per processo. Non applica automaticamente l'affinità CPU.</sys:String>
+    <sys:String x:Key="MasksView_Name">Nome</sys:String>
+    <sys:String x:Key="MasksView_Description">Descrizione</sys:String>
+    <sys:String x:Key="MasksView_Enabled">Abilitata</sys:String>
+    <sys:String x:Key="MasksView_DefaultPreset">Maschera predefinita</sys:String>
+    <sys:String x:Key="MasksView_DefaultPresetTip">È già selezionata quando a ThreadPilot serve una maschera di riserva o quando crei una regola per un processo. Non applica da sola l'affinità CPU.</sys:String>
     <sys:String x:Key="MasksView_DisableTip">Disabilita per nascondere temporaneamente questa maschera</sys:String>
     <sys:String x:Key="MasksView_SelectCpus">Seleziona CPU</sys:String>
-    <sys:String x:Key="MasksView_SelectCpusTip">Attiva/disattiva CPUs per modificare questa maschera preimpostata. Le modifiche vengono salvate automaticamente e non influiscono sui processi in esecuzione. Tutti i core è l'impostazione predefinita protetta.</sys:String>
+    <sys:String x:Key="MasksView_SelectCpusTip">Attiva o disattiva le CPU per modificare questa maschera. Le modifiche vengono salvate automaticamente e non influiscono sui processi in esecuzione. "All Cores" è la maschera predefinita protetta.</sys:String>
     <sys:String x:Key="MasksView_SavedAutomatically">I nomi delle maschere, le descrizioni, le selezioni CPU e le opzioni vengono salvate automaticamente.</sys:String>
     <sys:String x:Key="MasksView_CreateNewTooltip">Crea una nuova maschera CPU</sys:String>
     <sys:String x:Key="MasksView_DeleteTooltip">Elimina la maschera selezionata</sys:String>
-    <sys:String x:Key="MasksView_CpusHeader">CPUs</sys:String>
+    <sys:String x:Key="MasksView_CpusHeader">CPU</sys:String>
     <sys:String x:Key="MasksView_Cpu">CPU</sys:String>
     <sys:String x:Key="MasksView_Options">Opzioni maschera</sys:String>
     <sys:String x:Key="MasksView_CreateMaskAutomationName">Crea una nuova maschera CPU</sys:String>
@@ -596,25 +597,24 @@
     <sys:String x:Key="SystemTweaksView_Title">Ottimizzazioni</sys:String>
     <sys:String x:Key="SystemTweaksView_Subtitle">Impostazioni di Windows che influiscono sulle prestazioni.</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAll">Aggiorna tutto</sys:String>
-    <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">Aggiorna tutti gli stati delle modifiche</sys:String>
-    <sys:String x:Key="SystemTweaksView_TweakTooltip">Attiva/disattiva questo tweak Windows</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">Stato</sys:String>
+    <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">Rilegge lo stato di tutte le impostazioni</sys:String>
+    <sys:String x:Key="SystemTweaksView_TweakTooltip">Attiva o disattiva questa impostazione di Windows</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">Impedisci il parcheggio dei core</sys:String>
     <sys:String x:Key="SystemTweak_CoreParking_Desc">Mantiene attivi tutti i processori logici nel piano di alimentazione corrente, con il PC collegato alla rete e a batteria.</sys:String>
     <sys:String x:Key="SystemTweak_CStates_Name">C-States</sys:String>
     <sys:String x:Key="SystemTweak_CStates_Desc">Lascia dormire i core inattivi (C-States), con il PC collegato alla rete e a batteria. Disattivarlo aumenta temperatura e consumo e scarica prima la batteria.</sys:String>
-    <sys:String x:Key="SystemTweak_SysMain_Name">SysMain Servizio</sys:String>
-    <sys:String x:Key="SystemTweak_SysMain_Desc">Windows Superfetch/SysMain servizio per la gestione della memoria</sys:String>
+    <sys:String x:Key="SystemTweak_SysMain_Name">Servizio SysMain</sys:String>
+    <sys:String x:Key="SystemTweak_SysMain_Desc">Servizio di Windows (ex Superfetch) che tiene in memoria i programmi usati più spesso</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
-    <sys:String x:Key="SystemTweak_Prefetch_Desc">Funzionalità Windows Prefetch per un caricamento più rapido dell'applicazione</sys:String>
+    <sys:String x:Key="SystemTweak_Prefetch_Desc">Prefetch di Windows, per avviare più in fretta le applicazioni</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">Power Throttling</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Windows Power Throttling per l'efficienza energetica</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Disattiva Power Throttling di Windows per prestazioni costanti</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">Categoria di pianificazione elevata</sys:String>
-    <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">Alta priorità di pianificazione per le applicazioni di gioco</sys:String>
-    <sys:String x:Key="SystemTweak_MenuShowDelay_Name">Menu Mostra ritardo</sys:String>
-    <sys:String x:Key="SystemTweak_MenuShowDelay_Desc">Ritardo prima di mostrare i menu contestuali</sys:String>
+    <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">Priorità di pianificazione alta per i giochi</sys:String>
+    <sys:String x:Key="SystemTweak_MenuShowDelay_Name">Ritardo dei menu</sys:String>
+    <sys:String x:Key="SystemTweak_MenuShowDelay_Desc">Attesa prima dell'apertura dei menu</sys:String>
     <sys:String x:Key="SystemTweak_GameMode_Name">Modalità gioco</sys:String>
     <sys:String x:Key="SystemTweak_GameMode_Desc">Ottimizzazioni di pianificazione della Modalità gioco di Windows</sys:String>
     <sys:String x:Key="SystemTweak_MemoryIntegrity_Name">Integrità della memoria (HVCI)</sys:String>
@@ -643,7 +643,7 @@
     <sys:String x:Key="SystemTweaks_ToggleOn">Attivato</sys:String>
     <sys:String x:Key="SystemTweaks_ToggleOff">Disattivato</sys:String>
     <sys:String x:Key="SystemTweaksView_ApplySuggested">Applica consigliate</sys:String>
-    <sys:String x:Key="SystemTweaksView_UndoSuggested">Annulla applicazione</sys:String>
+    <sys:String x:Key="SystemTweaksView_UndoSuggested">Annulla modifiche</sys:String>
     <sys:String x:Key="SystemTweaks_SuggestionMatchesFormat">Corrisponde allo stato consigliato ({0})</sys:String>
     <sys:String x:Key="SystemTweaks_SuggestionDiffersFormat">Diverso dallo stato consigliato ({0})</sys:String>
     <sys:String x:Key="SystemTweaks_SuggestionNone">Nessuno stato consigliato</sys:String>
@@ -1400,7 +1400,7 @@
     <sys:String x:Key="Msg_SystemTweaks_PrefetchRegistryValueIsMissing">Il valore di registro di Prefetch manca o non è valido</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_MmcssGamesRegistryKeyNot">Chiave di registro MMCSS Games non trovata</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_MmcssGamesSchedulingCategoryIs">Manca la categoria di pianificazione MMCSS Games</sys:String>
-    <sys:String x:Key="Msg_SystemTweaks_NoSupportedDriverPropertyWas">Nessuna proprietà del driver supportata trovata.</sys:String>
+    <sys:String x:Key="Msg_SystemTweaks_NoSupportedDriverPropertyWas">Il driver non offre questa impostazione.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_DesktopRegistryKeyNotFound">Chiave di registro del desktop non trovata</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_MenushowdelayRegistryValueIsInvalid">Il valore di registro MenuShowDelay non è valido</sys:String>
     <sys:String x:Key="Msg_UninstallCleanup_RemoveThreadpilotSettingsProfilesRules">Rimuovi impostazioni, profili, regole, registri e file temporanei di ThreadPilot</sys:String>
@@ -1733,7 +1733,7 @@
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Core: {0} · Thread: {1} · SMT disattivato</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Regole: {0} · Applicate: {1} · Non riuscite: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">Attivo: {0} · Piani: {1}</sys:String>
-    <sys:String x:Key="SystemTweaksView_SummaryFormat">Come suggerito: {0} su {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">Come consigliato: {0} su {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU tolta al gioco</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Sposta {0} in background</sys:String>
     <sys:String x:Key="CaptureComparison_StutterNone">Nessuno scatto: nessun frame sopra {0} ms.</sys:String>

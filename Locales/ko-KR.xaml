@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">활동</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">ThreadPilot이 변경한 항목과 실패한 항목입니다.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">검색:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">범주:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">수준:</sys:String>
-    <sys:String x:Key="LogViewerView_From">시작:</sys:String>
-    <sys:String x:Key="LogViewerView_To">종료:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">검색</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">수준</sys:String>
+    <sys:String x:Key="LogViewerView_From">시작</sys:String>
+    <sys:String x:Key="LogViewerView_To">종료</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">새로 고침</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">화면 지우기</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">활동 내보내기</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">진단 파일 지우기</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">오래된 진단 파일 삭제</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">진단 폴더 열기</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">진단 파일</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">로그 항목 검색</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">범주별 필터</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">로그 수준별 필터</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">범주</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">메시지</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">세부 정보</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">정보</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">성공</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">경고</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">위험</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">성능</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">안전</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">항목 복사</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">새로 고침</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">표시할 로그 항목이 없습니다</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">활동 세부 정보</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">타임스탬프:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">상태:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">메시지:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">세부 정보:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">상관 관계 ID:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">선택한 로그 항목 없음</sys:String>
     <sys:String x:Key="LogViewerView_Files">파일:</sys:String>
     <sys:String x:Key="LogViewerView_Size">크기:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">디버그 진단</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">최대 크기(MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">보존 기간(일):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">최대 크기(MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">보존 기간(일)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">설정 저장</sys:String>
     
     <!-- MasksView -->
@@ -102,8 +102,8 @@
     <sys:String x:Key="MasksView_Delete">삭제</sys:String>
     <sys:String x:Key="MasksView_Duplicate">마스크 복제</sys:String>
     <sys:String x:Key="MasksView_Info">마스크 정보</sys:String>
-    <sys:String x:Key="MasksView_Name">이름:</sys:String>
-    <sys:String x:Key="MasksView_Description">설명:</sys:String>
+    <sys:String x:Key="MasksView_Name">이름</sys:String>
+    <sys:String x:Key="MasksView_Description">설명</sys:String>
     <sys:String x:Key="MasksView_Enabled">사용</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">기본 프리셋</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">ThreadPilot에 대체 마스크가 필요하거나 프로세스별 규칙을 만들 때 미리 선택됩니다. CPU 선호도를 자동으로 적용하지는 않습니다.</sys:String>
@@ -594,7 +594,6 @@
     <sys:String x:Key="SystemTweaksView_RefreshAll">모두 새로 고침</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">모든 조정 항목의 상태 새로 고침</sys:String>
     <sys:String x:Key="SystemTweaksView_TweakTooltip">이 Windows 조정 항목 전환</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">상태</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">코어 파킹</sys:String>
@@ -606,7 +605,7 @@
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Desc">애플리케이션을 더 빨리 불러오는 Windows Prefetch 기능</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">전원 제한</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">에너지 절약을 위한 Windows 전원 제한</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Windows 전원 제한을 꺼서 성능을 일정하게 유지합니다</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">높은 예약 범주</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">게임 애플리케이션의 높은 예약 우선 순위</sys:String>
     <sys:String x:Key="SystemTweak_MenuShowDelay_Name">메뉴 표시 지연</sys:String>
@@ -1667,6 +1666,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">물리 코어({0}) - 코어 {1}개</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">제거하기 전에 ThreadPilot 정리</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">여기에서 마스크를 선택하면 프리셋만 편집됩니다. 프로세스에 적용하거나 프로세스 규칙에 저장하기 전까지는 CPU 선호도가 바뀌지 않습니다.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">확인할 마스크</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">사용 중</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">실시간 메트릭:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">마지막 메트릭 업데이트:</sys:String>

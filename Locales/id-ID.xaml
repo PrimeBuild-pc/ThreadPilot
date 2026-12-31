@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">Aktivitas</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">Apa yang diubah ThreadPilot, dan apa yang gagal.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">Cari:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">Kategori:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">Tingkat:</sys:String>
-    <sys:String x:Key="LogViewerView_From">Dari:</sys:String>
-    <sys:String x:Key="LogViewerView_To">Sampai:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">Cari</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">Tingkat</sys:String>
+    <sys:String x:Key="LogViewerView_From">Dari</sys:String>
+    <sys:String x:Key="LogViewerView_To">Sampai</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">Segarkan</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">Bersihkan Tampilan</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">Ekspor Aktivitas</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Bersihkan File Diagnostik</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Hapus file diagnostik lama</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">Buka Folder Diagnostik</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">File diagnostik</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">Cari entri log</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">Filter menurut kategori</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">Filter menurut tingkat log</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">Kategori</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">Pesan</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">Detail</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">Info</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">Berhasil</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">Peringatan</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">Kritis</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">Performa</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">Keamanan</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">Salin Entri</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">Segarkan</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">Tidak ada entri log untuk ditampilkan</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">Detail Aktivitas</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">Stempel waktu:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">Status:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">Pesan:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">Detail:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">ID korelasi:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">Tidak ada entri log yang dipilih</sys:String>
     <sys:String x:Key="LogViewerView_Files">File:</sys:String>
     <sys:String x:Key="LogViewerView_Size">Ukuran:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">Diagnostik Debug</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">Ukuran Maks (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">Retensi (hari):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">Ukuran Maks (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">Retensi (hari)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">Simpan Pengaturan</sys:String>
     
     <!-- MasksView -->
@@ -102,8 +102,8 @@
     <sys:String x:Key="MasksView_Delete">Hapus</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Duplikat mask</sys:String>
     <sys:String x:Key="MasksView_Info">Informasi Mask</sys:String>
-    <sys:String x:Key="MasksView_Name">Nama:</sys:String>
-    <sys:String x:Key="MasksView_Description">Deskripsi:</sys:String>
+    <sys:String x:Key="MasksView_Name">Nama</sys:String>
+    <sys:String x:Key="MasksView_Description">Deskripsi</sys:String>
     <sys:String x:Key="MasksView_Enabled">Aktif</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">Preset bawaan</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">Dipilih lebih dulu saat ThreadPilot memerlukan mask cadangan atau saat membuat aturan per proses. Tidak menerapkan afinitas CPU secara otomatis.</sys:String>
@@ -594,7 +594,6 @@
     <sys:String x:Key="SystemTweaksView_RefreshAll">Segarkan semua</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">Segarkan semua status penyesuaian</sys:String>
     <sys:String x:Key="SystemTweaksView_TweakTooltip">Alihkan penyesuaian Windows ini</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">Status</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">Cegah core parking</sys:String>
@@ -606,7 +605,7 @@
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Desc">Fitur Windows Prefetch untuk mempercepat pemuatan aplikasi</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">Power Throttling</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Windows Power Throttling untuk efisiensi energi</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Menonaktifkan Windows Power Throttling untuk performa yang stabil</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">Kategori penjadwalan High</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">Prioritas penjadwalan tinggi untuk aplikasi game</sys:String>
     <sys:String x:Key="SystemTweak_MenuShowDelay_Name">Penundaan tampil menu</sys:String>
@@ -1667,6 +1666,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Core Fisik ({0}) - {1} core</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Bersihkan ThreadPilot sebelum dicopot</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Memilih mask di sini hanya mengedit preset. Afinitas CPU tidak berubah sampai Anda menerapkannya ke proses atau menyimpannya dalam aturan proses.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">Mask yang perlu diperiksa</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">terpakai</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Metrik langsung:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Pembaruan metrik terakhir:</sys:String>
