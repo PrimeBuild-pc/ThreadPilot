@@ -343,6 +343,7 @@
                         <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" Text="{DynamicResource ProcessView_SortBy}"/>
                         <ComboBox Margin="6,0,0,0" MinWidth="140"
                                   SelectedValue="{Binding SortMode}"
+                                  SelectionChanged="SortByBox_SelectionChanged"
                                   SelectedValuePath="Tag"
                                   ToolTip="{DynamicResource ProcessView_SortByTooltip}"
                                   AutomationProperties.Name="{DynamicResource ProcessView_SortBy}">

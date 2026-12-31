@@ -57,6 +57,26 @@ namespace ThreadPilot.Views
         // The list is updated in place, so without live sorting a column sort kept the order it had when clicked.
         internal static void KeepHeaderSortLive(DataGrid grid) => grid.Items.IsLiveSorting = true;
 
+        // A header sort lives in the view and wins over the order the list is filled in, so it has to go
+        // for a "Sort by" choice to show.
+        internal static void ClearHeaderSort(DataGrid grid)
+        {
+            grid.Items.SortDescriptions.Clear();
+            foreach (var column in grid.Columns)
+            {
+                column.SortDirection = null;
+            }
+        }
+
+        private void SortByBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            // Not while the view is loading: that selection is the saved one, not a choice.
+            if (((System.Windows.FrameworkElement)sender).IsKeyboardFocusWithin)
+            {
+                ClearHeaderSort(this.ProcessList);
+            }
+        }
+
         // CustomSort fixes the group order whatever column the rows are sorted by. Not GroupNames: those keep
         // empty groups alive, and an empty group in a virtualized grid crashes or loops its layout.
         internal static void GroupProcesses(DataGrid grid)
