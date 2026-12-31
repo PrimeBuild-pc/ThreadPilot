@@ -1127,6 +1127,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">Dźwięk na tym urządzeniu przestanie działać.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">Wspólny sterownik Windows używany przez kilka urządzeń (USB i inne)</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">Jeśli urządzenie przestanie działać, użyj Przywróć na stronie Przerwania, także w trybie awaryjnym.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">Zmierz rdzenie</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">Zatrzymaj pomiar</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">Rdzeń</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">Sterowniki, których nie można przenieść (µs/s, runda 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">Opóźnienie wybudzenia (µs, runda 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">Sterowniki, których nie można powiązać z urządzeniem, nie są liczone.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">Trwa pomiar rdzeni, około 25 sekund. Aby wynik był wiarygodny, nie używaj komputera.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">Kolejność zmierzona: obie rundy są zgodne. Różnice zbyt małe, by były rzeczywiste, są pomijane, więc urządzenia będące już na równie dobrym rdzeniu zostają na miejscu.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">Kolejność oszacowana na podstawie budowy procesora: dwie rundy dały różne wyniki. Zamknij inne programy i zmierz ponownie.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">Kolejność oszacowana na podstawie budowy procesora, nie zmierzona.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">Nie udało się zmierzyć rdzeni: {0}. Kolejność oszacowano na podstawie budowy procesora.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">Nie można otworzyć łącza.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">Operacja nie powiodła się: {0}</sys:String>
@@ -1526,6 +1537,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">Śledzenie sterowników już trwa</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">Nie można odczytać listy sterowników jądra (wymagane uprawnienia administratora)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">Śledzenie nie otrzymało żadnych zdarzeń przerwań ani DPC</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">System Windows utracił część śladu, więc liczby byłyby błędne. Spróbuj ponownie przy mniejszej liczbie otwartych programów</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">System Windows nie pozwolił programowi ThreadPilot działać na każdym rdzeniu</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">Uruchomienie śledzenia jądra wymaga uprawnień administratora</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">System Windows odrzucił śledzenie: działa zbyt wiele sesji śledzenia jądra</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">System Windows odrzucił śledzenie jądra (błąd {0})</sys:String>

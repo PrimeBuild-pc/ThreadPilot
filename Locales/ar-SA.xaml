@@ -1127,6 +1127,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">يتوقف الصوت على هذا الجهاز.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">تعريف Windows مشترك تستخدمه عدة أجهزة (USB وغيرها)</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">إذا توقف جهاز عن العمل، استخدم «استعادة» في صفحة المقاطعات، حتى في الوضع الآمن.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">قياس الأنوية</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">إيقاف القياس</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">النواة</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">برامج تشغيل لا يمكن نقلها (µs/s، الجولة 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">تأخر الاستيقاظ (µs، الجولة 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">لا تُحتسب برامج التشغيل التي لا يمكن ربطها بجهاز.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">جارٍ قياس الأنوية، نحو 25 ثانية. اترك الكمبيوتر دون استخدام للحصول على نتيجة موثوقة.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">الترتيب مقاس: الجولتان متفقتان. تُتجاهل الفروق الأصغر من أن تكون حقيقية، لذا تبقى الأجهزة الموجودة على نواة جيدة بالقدر نفسه في مكانها.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">الترتيب مقدّر من بنية المعالج: أعطت الجولتان نتيجتين مختلفتين. أغلق البرامج الأخرى وأعد القياس.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">الترتيب مقدّر من بنية المعالج وليس مقاسًا.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">تعذر قياس الأنوية: {0}. الترتيب مقدّر من بنية المعالج.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">تعذّر فتح الرابط.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">فشلت العملية: {0}</sys:String>
@@ -1526,6 +1537,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">يوجد تتبع لبرامج التشغيل قيد التنفيذ بالفعل</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">تتعذر قراءة قائمة برامج تشغيل النواة (يلزم امتلاك صلاحيات المسؤول)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">لم يتلق التتبع أي أحداث مقاطعة أو DPC</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">أسقط Windows جزءًا من التتبع، لذا ستكون أرقامه خاطئة. حاول مجددًا مع عدد أقل من البرامج المفتوحة</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">لم يسمح Windows لـ ThreadPilot بالعمل على كل نواة</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">يتطلب بدء تتبع النواة صلاحيات المسؤول</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">رفض Windows التتبع: هناك عدد كبير جداً من جلسات تتبع النواة قيد التشغيل</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">رفض Windows تتبع النواة (الخطأ {0})</sys:String>

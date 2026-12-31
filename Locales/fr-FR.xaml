@@ -1137,6 +1137,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">Le son de ce périphérique s'arrête.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">Pilote Windows partagé par plusieurs périphériques (USB et autres)</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">Si un périphérique ne fonctionne plus, utilisez Restaurer sur la page Interruptions, y compris en mode sans échec.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">Mesurer les cœurs</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">Arrêter la mesure</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">Cœur</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">Pilotes impossibles à déplacer (µs/s, série 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">Retard au réveil (µs, série 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">Les pilotes qui ne peuvent pas être associés à un périphérique ne sont pas comptés.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">Mesure des cœurs en cours, environ 25 secondes. Laissez le PC au repos pour un résultat fiable.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">Ordre mesuré : les deux séries concordent. Les écarts trop faibles pour être réels sont ignorés, les périphériques déjà sur un cœur équivalent y restent donc.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">Ordre estimé d'après la structure du processeur : les deux séries ont donné des résultats différents. Fermez les autres programmes et mesurez à nouveau.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">Ordre estimé d'après la structure du processeur, non mesuré.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">Impossible de mesurer les cœurs : {0}. L'ordre est estimé d'après la structure du processeur.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;périphérique&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">Impossible d'ouvrir le lien.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">Échec de l'opération : {0}</sys:String>
@@ -1536,6 +1547,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">Une trace des pilotes est déjà en cours</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">Liste des pilotes du noyau illisible (droits d'administrateur requis)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">La trace n'a reçu aucun événement d'interruption ni de DPC</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows a perdu une partie de la trace, ses chiffres seraient donc faux. Réessayez avec moins de programmes ouverts</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows n'a pas laissé ThreadPilot s'exécuter sur tous les cœurs</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">Le démarrage d'une trace du noyau nécessite des droits d'administrateur</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows a refusé la trace : trop de sessions de trace du noyau sont en cours</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows a refusé la trace du noyau (erreur {0})</sys:String>

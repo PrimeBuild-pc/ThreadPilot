@@ -1137,6 +1137,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">Sound on this device stops.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">Shared Windows driver used by several devices (USB and others)</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">If a device stops working, use Restore on the Interrupts page, also in Safe Mode.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">Measure cores</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">Stop measuring</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">Core</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">Drivers that cannot be moved (µs/s, round 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">Wake-up delay (µs, round 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">Drivers that cannot be tied to a device are not counted.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">Measuring the cores, about 25 seconds. Leave the PC idle for a reliable result.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">Order measured: both rounds agree. Differences too small to be real are ignored, so devices already on an equally good core stay there.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">Order estimated from the CPU layout: the two rounds gave different results. Close other programs and measure again.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">Order estimated from the CPU layout, not measured.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">The cores could not be measured: {0}. The order is estimated from the CPU layout.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">Unable to open the link.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">Operation failed: {0}</sys:String>
@@ -1536,6 +1547,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">A driver trace is already running</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">Kernel driver list not readable (administrator rights required)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">The trace received no interrupt or DPC events</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows dropped part of the trace, so its numbers would be wrong. Try again with fewer programs open</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows did not let ThreadPilot run on every core</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">Starting a kernel trace requires administrator rights</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows refused the trace: too many kernel trace sessions are running</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows refused the kernel trace (error {0})</sys:String>

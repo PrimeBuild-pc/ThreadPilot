@@ -1137,6 +1137,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">Звук на этом устройстве пропадёт.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">Общий драйвер Windows для нескольких устройств (USB и другие)</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">Если устройство перестанет работать, нажмите «Восстановить» на странице прерываний, в том числе в безопасном режиме.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">Измерить ядра</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">Остановить измерение</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">Ядро</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">Драйверы, которые нельзя перенести (µs/s, проход 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">Задержка пробуждения (µs, проход 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">Драйверы, которые нельзя связать с устройством, не учитываются.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">Идёт измерение ядер, около 25 секунд. Чтобы результат был надёжным, не используйте компьютер.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">Порядок измерен: оба прохода совпадают. Слишком малые различия не учитываются, поэтому устройства, которые уже находятся на столь же хорошем ядре, остаются на нём.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">Порядок оценён по строению процессора: два прохода дали разные результаты. Закройте другие программы и измерьте снова.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">Порядок оценён по строению процессора, а не измерен.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">Не удалось измерить ядра: {0}. Порядок оценён по строению процессора.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;устройство&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">Не удалось открыть ссылку.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">Операция не выполнена: {0}</sys:String>
@@ -1536,6 +1547,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">Трассировка драйверов уже выполняется</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">Список драйверов ядра не читается (нужны права администратора)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">Трассировка не получила событий прерываний и DPC</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows потеряла часть трассировки, поэтому её цифры были бы неверными. Повторите попытку, закрыв часть программ</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows не позволила ThreadPilot работать на каждом ядре</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">Для запуска трассировки ядра нужны права администратора</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows отклонила трассировку: запущено слишком много сеансов трассировки ядра</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows отклонила трассировку ядра (ошибка {0})</sys:String>

@@ -1127,6 +1127,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">이 장치의 소리가 멈춥니다.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">여러 장치(USB 등)가 함께 사용하는 Windows 드라이버</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">장치가 작동하지 않으면 인터럽트 페이지의 '복원'을 사용하세요. 안전 모드에서도 가능합니다.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">코어 측정</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">측정 중지</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">코어</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">옮길 수 없는 드라이버(µs/s, 1회 / 2회)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">깨어나기 지연(µs, 1회 / 2회)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">장치와 연결할 수 없는 드라이버는 계산에 포함되지 않습니다.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">코어를 측정하는 중입니다(약 25초). 믿을 수 있는 결과를 위해 PC를 사용하지 마세요.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">측정된 순서입니다. 두 번의 결과가 일치합니다. 실제 차이로 보기에 너무 작은 차이는 무시하므로 이미 똑같이 좋은 코어에 있는 장치는 그대로 둡니다.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">CPU 구성으로 추정한 순서입니다. 두 번의 결과가 서로 달랐습니다. 다른 프로그램을 닫고 다시 측정하세요.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">CPU 구성으로 추정한 순서이며 측정하지 않았습니다.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">코어를 측정할 수 없습니다: {0}. 순서는 CPU 구성으로 추정했습니다.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">링크를 열 수 없습니다.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">작업 실패: {0}</sys:String>
@@ -1526,6 +1537,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">드라이버 추적이 이미 실행 중입니다</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">커널 드라이버 목록을 읽을 수 없습니다(관리자 권한 필요)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">추적에서 인터럽트 또는 DPC 이벤트를 받지 못했습니다</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows가 추적의 일부를 잃어 수치가 틀리게 됩니다. 열린 프로그램을 줄이고 다시 시도하세요</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows가 모든 코어에서 ThreadPilot을 실행하도록 허용하지 않았습니다</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">커널 추적을 시작하려면 관리자 권한이 필요합니다</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows가 추적을 거부했습니다. 실행 중인 커널 추적 세션이 너무 많습니다</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows가 커널 추적을 거부했습니다(오류 {0})</sys:String>

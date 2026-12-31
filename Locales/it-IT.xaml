@@ -1137,6 +1137,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">L'audio su questo dispositivo si ferma.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">Driver condiviso di Windows usato da più dispositivi (USB e altri)</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">Se un dispositivo smette di funzionare, usa Ripristina nella pagina Interrupt, anche in Modalità provvisoria.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">Misura i core</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">Interrompi la misura</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">Core</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">Driver che non si possono spostare (µs/s, giro 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">Ritardo al risveglio (µs, giro 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">I driver che non si possono collegare a un dispositivo non sono contati.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">Misura dei core in corso, circa 25 secondi. Lascia il PC a riposo per un risultato affidabile.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">Ordine misurato: i due giri concordano. Le differenze troppo piccole per essere reali vengono ignorate, quindi i dispositivi già su un core altrettanto buono restano lì.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">Ordine stimato dalla struttura della CPU: i due giri hanno dato risultati diversi. Chiudi gli altri programmi e misura di nuovo.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">Ordine stimato dalla struttura della CPU, non misurato.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">Non è stato possibile misurare i core: {0}. L'ordine è stimato dalla struttura della CPU.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;dispositivo&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">Impossibile aprire il collegamento.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">Operazione non riuscita: {0}</sys:String>
@@ -1536,6 +1547,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">È già in corso una traccia dei driver</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">Elenco dei driver del kernel non leggibile (servono i diritti di amministratore)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">La traccia non ha ricevuto eventi di interrupt o DPC</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows ha perso una parte della traccia, quindi i suoi numeri sarebbero sbagliati. Riprova con meno programmi aperti</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows non ha permesso a ThreadPilot di girare su tutti i core</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">L'avvio di una traccia del kernel richiede i diritti di amministratore</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows ha rifiutato la traccia: ci sono troppe sessioni di traccia del kernel in esecuzione</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows ha rifiutato la traccia del kernel (errore {0})</sys:String>

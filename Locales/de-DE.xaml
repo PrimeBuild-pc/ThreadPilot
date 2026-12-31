@@ -1137,6 +1137,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">Der Ton auf diesem Gerät verstummt.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">Gemeinsamer Windows-Treiber mehrerer Geräte (USB und andere)</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">Wenn ein Gerät nicht mehr funktioniert, nutze Wiederherstellen auf der Seite Interrupts, auch im abgesicherten Modus.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">Kerne messen</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">Messung abbrechen</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">Kern</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">Nicht verschiebbare Treiber (µs/s, Runde 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">Aufwachverzögerung (µs, Runde 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">Treiber, die sich keinem Gerät zuordnen lassen, werden nicht mitgezählt.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">Die Kerne werden gemessen, etwa 25 Sekunden. Lassen Sie den PC für ein verlässliches Ergebnis im Leerlauf.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">Reihenfolge gemessen: Beide Runden stimmen überein. Unterschiede, die zu klein sind, um echt zu sein, werden ignoriert. Geräte auf einem gleich guten Kern bleiben daher dort.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">Reihenfolge aus dem CPU-Aufbau geschätzt: Die beiden Runden ergaben unterschiedliche Ergebnisse. Schließen Sie andere Programme und messen Sie erneut.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">Reihenfolge aus dem CPU-Aufbau geschätzt, nicht gemessen.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">Die Kerne konnten nicht gemessen werden: {0}. Die Reihenfolge ist aus dem CPU-Aufbau geschätzt.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;Gerät&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">Der Link kann nicht geöffnet werden.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">Vorgang fehlgeschlagen: {0}</sys:String>
@@ -1536,6 +1547,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">Eine Treiberablaufverfolgung läuft bereits</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">Liste der Kerneltreiber nicht lesbar (Administratorrechte erforderlich)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">Die Ablaufverfolgung hat keine Interrupt- oder DPC-Ereignisse empfangen</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows hat einen Teil der Aufzeichnung verworfen, die Zahlen wären daher falsch. Versuchen Sie es mit weniger geöffneten Programmen erneut</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows hat ThreadPilot nicht auf jedem Kern ausführen lassen</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">Zum Starten einer Kernelablaufverfolgung sind Administratorrechte erforderlich</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows hat die Ablaufverfolgung abgelehnt: Es laufen zu viele Kernelablaufverfolgungssitzungen</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows hat die Kernelablaufverfolgung abgelehnt (Fehler {0})</sys:String>

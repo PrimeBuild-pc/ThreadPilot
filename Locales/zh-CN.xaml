@@ -1137,6 +1137,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">此设备上的声音将停止。</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">多个设备共用的 Windows 驱动（USB 等）</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">如果设备停止工作，请在中断页面使用“还原”，在安全模式下也可以。</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">测量核心</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">停止测量</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">核心</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">无法移动的驱动程序（µs/s，第 1 / 2 轮）</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">唤醒延迟（µs，第 1 / 2 轮）</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">无法对应到设备的驱动程序不计入。</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">正在测量核心，约 25 秒。请让电脑保持空闲以获得可靠结果。</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">顺序来自测量：两轮结果一致。过小而不可信的差异会被忽略，因此已经在同样好的核心上的设备保持不变。</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">顺序根据 CPU 结构估算：两轮结果不同。请关闭其他程序后重新测量。</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">顺序根据 CPU 结构估算，未经测量。</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">无法测量核心：{0}。顺序根据 CPU 结构估算。</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;设备&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">无法打开链接。</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">操作失败：{0}</sys:String>
@@ -1536,6 +1547,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">驱动程序跟踪已在运行</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">无法读取内核驱动程序列表（需要管理员权限）</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">跟踪未收到任何中断或 DPC 事件</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows 丢失了部分跟踪数据，因此其数值会有误。请减少打开的程序后重试</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows 未允许 ThreadPilot 在每个核心上运行</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">启动内核跟踪需要管理员权限</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows 拒绝了跟踪：正在运行的内核跟踪会话过多</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows 拒绝了内核跟踪（错误 {0}）</sys:String>

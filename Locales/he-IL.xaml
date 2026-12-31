@@ -1127,6 +1127,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">הצליל בהתקן זה נפסק.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">מנהל התקן משותף של Windows המשמש כמה התקנים (USB ואחרים)</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">אם התקן מפסיק לפעול, השתמש ב„שחזר” בדף הפסיקות, גם במצב בטוח.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">מדידת ליבות</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">עצירת המדידה</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">ליבה</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">מנהלי התקנים שאי אפשר להעביר (µs/s, סבב 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">עיכוב בהתעוררות (µs, סבב 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">מנהלי התקנים שאי אפשר לשייך להתקן אינם נספרים.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">מודד את הליבות, כ-25 שניות. לתוצאה אמינה אין להשתמש במחשב בינתיים.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">הסדר נמדד: שני הסבבים תואמים. הבדלים קטנים מכדי להיות אמיתיים אינם נחשבים, ולכן התקנים שכבר נמצאים על ליבה טובה באותה מידה נשארים בה.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">הסדר מוערך לפי מבנה המעבד: שני הסבבים נתנו תוצאות שונות. יש לסגור תוכנות אחרות ולמדוד שוב.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">הסדר מוערך לפי מבנה המעבד ולא נמדד.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">לא ניתן היה למדוד את הליבות: {0}. הסדר מוערך לפי מבנה המעבד.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">לא ניתן לפתוח את הקישור.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">הפעולה נכשלה: {0}</sys:String>
@@ -1526,6 +1537,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">מעקב אחר מנהלי התקנים כבר פועל</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">לא ניתן לקרוא את רשימת מנהלי ההתקנים של הליבה (נדרשות הרשאות מנהל מערכת)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">המעקב לא קיבל אירועי פסיקה או DPC</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows השמיט חלק מהמעקב, ולכן המספרים שלו יהיו שגויים. יש לנסות שוב עם פחות תוכנות פתוחות</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows לא אפשר ל-ThreadPilot לרוץ על כל הליבות</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">הפעלת מעקב ליבה דורשת הרשאות מנהל מערכת</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows סירב למעקב: פועלות יותר מדי הפעלות של מעקב ליבה</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows סירב למעקב הליבה (שגיאה {0})</sys:String>

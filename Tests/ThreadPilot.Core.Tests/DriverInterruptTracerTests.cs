@@ -43,6 +43,8 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(0.05, gpu.DpcMilliseconds, 6);
             Assert.Equal(30, gpu.HighestExecutionMicroseconds, 6);
             Assert.Equal(4, gpu.BusiestCpu);
+            Assert.Equal(0.01, gpu.CpuMilliseconds![2], 6);
+            Assert.Equal(0.05, gpu.CpuMilliseconds[4], 6);
             Assert.Equal(1, drivers[2].IsrCount);
             Assert.Equal(0, drivers[2].IsrMilliseconds);
             Assert.Equal(1, drivers[2].BusiestCpu);

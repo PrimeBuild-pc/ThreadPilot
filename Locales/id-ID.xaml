@@ -1127,6 +1127,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">Suara dari perangkat ini berhenti.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">Driver Windows bersama yang dipakai beberapa perangkat (USB dan lainnya)</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">Jika perangkat berhenti berfungsi, gunakan Pulihkan di halaman Interupsi, juga dari Safe Mode.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">Ukur core</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">Hentikan pengukuran</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">Core</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">Driver yang tidak dapat dipindahkan (µs/s, putaran 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">Keterlambatan bangun (µs, putaran 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">Driver yang tidak dapat dikaitkan dengan perangkat tidak dihitung.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">Mengukur core, sekitar 25 detik. Biarkan PC menganggur agar hasilnya andal.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">Urutan diukur: kedua putaran sesuai. Perbedaan yang terlalu kecil untuk dianggap nyata diabaikan, jadi perangkat yang sudah berada di core yang sama baiknya tetap di sana.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">Urutan diperkirakan dari susunan CPU: kedua putaran memberikan hasil berbeda. Tutup program lain lalu ukur lagi.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">Urutan diperkirakan dari susunan CPU, tidak diukur.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">Core tidak dapat diukur: {0}. Urutan diperkirakan dari susunan CPU.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">Tautan tidak dapat dibuka.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">Operasi gagal: {0}</sys:String>
@@ -1526,6 +1537,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">Pelacakan driver sudah berjalan</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">Tidak dapat membaca daftar driver kernel (diperlukan hak administrator)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">Pelacakan tidak menerima peristiwa interupsi atau DPC</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows kehilangan sebagian pelacakan, jadi angkanya akan salah. Coba lagi dengan lebih sedikit program terbuka</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows tidak mengizinkan ThreadPilot berjalan di setiap core</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">Memulai pelacakan kernel memerlukan hak administrator</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows menolak pelacakan: terlalu banyak sesi pelacakan kernel yang berjalan</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows menolak pelacakan kernel (kesalahan {0})</sys:String>

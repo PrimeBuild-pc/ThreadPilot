@@ -1127,6 +1127,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">صدا روی این دستگاه قطع می‌شود.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">یک درایور مشترک ویندوز که چند دستگاه (USB و دیگران) از آن استفاده می‌کنند</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">اگر دستگاهی از کار افتاد، از «بازیابی» در صفحه وقفه‌ها استفاده کنید، حتی در Safe Mode.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">اندازه‌گیری هسته‌ها</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">توقف اندازه‌گیری</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">هسته</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">درایورهایی که جابه‌جا نمی‌شوند (µs/s، دور 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">تأخیر بیدار شدن (µs، دور 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">درایورهایی که نمی‌توان آن‌ها را به دستگاهی نسبت داد شمرده نمی‌شوند.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">در حال اندازه‌گیری هسته‌ها، حدود 25 ثانیه. برای نتیجه قابل اعتماد با رایانه کار نکنید.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">ترتیب اندازه‌گیری شده است: هر دو دور هم‌خوان‌اند. تفاوت‌هایی که برای واقعی بودن بیش از حد کوچک‌اند نادیده گرفته می‌شوند، بنابراین دستگاه‌هایی که روی هسته‌ای به همان خوبی هستند همان‌جا می‌مانند.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">ترتیب از ساختار پردازنده برآورد شده است: دو دور نتایج متفاوتی دادند. برنامه‌های دیگر را ببندید و دوباره اندازه بگیرید.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">ترتیب از ساختار پردازنده برآورد شده و اندازه‌گیری نشده است.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">هسته‌ها اندازه‌گیری نشدند: {0}. ترتیب از ساختار پردازنده برآورد شده است.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">باز کردن پیوند ممکن نیست.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">عملیات ناموفق بود: {0}</sys:String>
@@ -1526,6 +1537,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">یک ردیابی درایور از قبل در حال اجراست</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">فهرست درایورهای هسته خوانده نمی‌شود (دسترسی مدیر لازم است)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">ردیابی هیچ رویداد وقفه یا DPC دریافت نکرد</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows بخشی از ردیابی را از دست داد، بنابراین اعداد آن نادرست خواهند بود. با برنامه‌های باز کمتر دوباره امتحان کنید</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows اجازه نداد ThreadPilot روی همه هسته‌ها اجرا شود</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">شروع ردیابی هسته به دسترسی مدیر نیاز دارد</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows ردیابی را نپذیرفت: نشست‌های ردیابی هسته بیش از حد زیادی در حال اجراست</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows ردیابی هسته را نپذیرفت (خطای {0})</sys:String>

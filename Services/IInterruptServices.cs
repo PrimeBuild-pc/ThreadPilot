@@ -73,4 +73,10 @@ namespace ThreadPilot.Services
         /// <summary>Enables again every device ThreadPilot disabled.</summary>
         Task<DeviceControlResult> EnableAllDisabledByThreadPilotAsync();
     }
+
+    public interface ICoreLatencyMeter
+    {
+        /// <summary>Two rounds over the cores the suggested layout can use, about 25 seconds on 8 cores. Changes no PC setting.</summary>
+        Task<CoreMeasurement> MeasureAsync(CpuTopologySnapshot topology, ulong gameMask, CancellationToken cancellationToken = default);
+    }
 }

@@ -1127,6 +1127,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">Bu aygıttaki ses durur.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">Birkaç aygıtın (USB ve diğerleri) kullandığı paylaşılan Windows sürücüsü</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">Bir aygıt çalışmayı durdurursa Kesmeler sayfasındaki Geri yükle'yi kullanın (Güvenli Mod'da da).</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">Çekirdekleri ölç</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">Ölçümü durdur</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">Çekirdek</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">Taşınamayan sürücüler (µs/s, tur 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">Uyanma gecikmesi (µs, tur 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">Bir aygıtla ilişkilendirilemeyen sürücüler sayılmaz.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">Çekirdekler ölçülüyor, yaklaşık 25 saniye. Güvenilir bir sonuç için bilgisayarı boşta bırakın.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">Sıra ölçüldü: iki tur birbiriyle uyuşuyor. Gerçek olamayacak kadar küçük farklar yok sayılır, bu yüzden zaten aynı derecede iyi bir çekirdekte olan aygıtlar orada kalır.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">Sıra işlemci yapısından tahmin edildi: iki tur farklı sonuç verdi. Diğer programları kapatıp yeniden ölçün.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">Sıra işlemci yapısından tahmin edildi, ölçülmedi.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">Çekirdekler ölçülemedi: {0}. Sıra işlemci yapısından tahmin edildi.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">Bağlantı açılamıyor.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">İşlem başarısız: {0}</sys:String>
@@ -1526,6 +1537,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">Bir sürücü izlemesi zaten çalışıyor</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">Çekirdek sürücü listesi okunamıyor (yönetici hakları gerekir)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">İzleme hiçbir kesme veya DPC olayı almadı</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows izlemenin bir bölümünü kaybetti, bu yüzden sayıları yanlış olur. Daha az program açıkken yeniden deneyin</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows, ThreadPilot'un her çekirdekte çalışmasına izin vermedi</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">Çekirdek izlemesi başlatmak yönetici hakları gerektirir</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows izlemeyi reddetti: çok fazla çekirdek izleme oturumu çalışıyor</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows çekirdek izlemesini reddetti (hata {0})</sys:String>

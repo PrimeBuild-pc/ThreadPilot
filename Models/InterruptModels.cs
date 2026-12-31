@@ -139,6 +139,7 @@ namespace ThreadPilot.Models
     /// <summary>
     /// Interrupt and DPC work of one kernel driver over a trace. Driver is the module base name (e.g. "amdkmdag.sys");
     /// InstanceIds are the present PCI devices whose service is that driver (empty for non-PCI drivers such as ndis.sys).
+    /// CpuMilliseconds is the ISR + DPC time on each logical CPU where the driver ran.
     /// </summary>
     public sealed record DriverInterruptLoad(
         string Driver,
@@ -148,10 +149,34 @@ namespace ThreadPilot.Models
         double IsrMilliseconds,
         double DpcMilliseconds,
         double HighestExecutionMicroseconds,
-        int BusiestCpu);
+        int BusiestCpu,
+        IReadOnlyDictionary<int, double>? CpuMilliseconds = null);
 
     /// <summary>Result of a driver trace: per-driver totals, or why the trace could not run (Drivers is then empty).</summary>
     public sealed record DriverTraceResult(TimeSpan Duration, IReadOnlyList<DriverInterruptLoad> Drivers, string? Error);
+
+    /// <summary>
+    /// One round of the core measurement, keyed by the first logical CPU of each physical core: interrupt and DPC time of
+    /// drivers the layout cannot move, and how late a 1 ms timer wakes a thread there (median).
+    /// </summary>
+    public sealed record CoreRound(
+        IReadOnlyDictionary<int, double> FixedMicrosecondsPerSecond,
+        IReadOnlyDictionary<int, double> WakeMicroseconds);
+
+    /// <summary>The rounds of a core measurement, or why it could not run (Rounds is then empty).</summary>
+    public sealed record CoreMeasurement(IReadOnlyList<CoreRound> Rounds, string? Error);
+
+    /// <summary>What the order of the cores in the suggested layout is based on.</summary>
+    public enum InterruptLayoutBasis
+    {
+        /// <summary>No measurement: topology only.</summary>
+        Estimated,
+
+        /// <summary>The rounds contradict each other, so the measurement is not used.</summary>
+        Unstable,
+
+        Measured,
+    }
 
     public enum DeviceControlAction
     {

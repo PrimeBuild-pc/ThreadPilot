@@ -1127,6 +1127,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">此裝置的聲音會停止。</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">多個裝置（USB 等）共用的 Windows 驅動程式</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">若裝置停止運作，請使用「中斷」頁面的「還原」，在安全模式中亦可。</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">測量核心</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">停止測量</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">核心</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">無法移動的驅動程式（µs/s，第 1 / 2 輪）</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">喚醒延遲（µs，第 1 / 2 輪）</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">無法對應到裝置的驅動程式不計入。</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">正在測量核心，約 25 秒。請讓電腦保持閒置以取得可靠結果。</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">順序來自測量：兩輪結果一致。過小而不可信的差異會被忽略，因此已經在同樣好的核心上的裝置保持不變。</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">順序根據 CPU 結構估算：兩輪結果不同。請關閉其他程式後重新測量。</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">順序根據 CPU 結構估算，未經測量。</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">無法測量核心：{0}。順序根據 CPU 結構估算。</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">無法開啟連結。</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">作業失敗：{0}</sys:String>
@@ -1526,6 +1537,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">驅動程式追蹤已在執行</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">無法讀取核心驅動程式清單（需要系統管理員權限）</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">追蹤未收到任何中斷或 DPC 事件</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows 遺失了部分追蹤資料，因此其數值會有誤。請減少開啟的程式後再試一次</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows 未允許 ThreadPilot 在每個核心上執行</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">啟動核心追蹤需要系統管理員權限</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows 拒絕了追蹤：執行中的核心追蹤工作階段過多</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows 拒絕了核心追蹤（錯誤 {0}）</sys:String>

@@ -172,6 +172,69 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task MeasureCores_ReordersTheOpenSuggestionAndShowsBothRounds()
+        {
+            var harness = new Harness();
+            harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>())).ReturnsAsync([Device("GPU")]);
+            var meter = new Mock<ICoreLatencyMeter>();
+            meter.Setup(service => service.MeasureAsync(It.IsAny<CpuTopologySnapshot>(), It.IsAny<ulong>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync((CpuTopologySnapshot topology, ulong gameMask, CancellationToken _) =>
+                {
+                    var cpus = InterruptPolicy.LayoutCandidates(topology, gameMask);
+                    CoreRound Round(double first, double wake) => new(
+                        cpus.ToDictionary(cpu => cpu, cpu => cpu == cpus[0] ? first : 100),
+                        cpus.ToDictionary(cpu => cpu, _ => wake));
+                    return new CoreMeasurement([Round(5000, 15), Round(6000, 16)], null);
+                });
+            var viewModel = harness.CreateViewModel(meter.Object);
+            await viewModel.LoadAsync();
+            string? before = null;
+            string? after = null;
+            viewModel.ShowLayoutDialog = rows =>
+            {
+                before = rows.Single().CpuText;
+                Assert.Empty(viewModel.CoreRows);
+                Assert.Contains("not measured", viewModel.LayoutBasisText);
+                viewModel.MeasureCoresCommand.ExecuteAsync(null).GetAwaiter().GetResult();
+                after = viewModel.LayoutRows.Single().CpuText;
+                return null;
+            };
+
+            await viewModel.ShowLayoutAsync();
+
+            Assert.NotEqual(before, after);
+            var row = Assert.Single(viewModel.CoreRows, row => row.WakeText == "15 / 16" && row.FixedText != "100 / 100");
+            Assert.Equal(before, row.CpuText);
+            Assert.StartsWith("Order measured", viewModel.LayoutBasisText);
+            harness.Tweaks.Verify(service => service.ApplyAsync(It.IsAny<IReadOnlyList<InterruptChange>>()), Times.Never);
+        }
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task MeasureCores_FailedOrStoppedKeepsTheEstimatedOrder(bool stopped)
+        {
+            var harness = new Harness();
+            harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>())).ReturnsAsync([Device("GPU")]);
+            var meter = new Mock<ICoreLatencyMeter>();
+            meter.Setup(service => service.MeasureAsync(It.IsAny<CpuTopologySnapshot>(), It.IsAny<ulong>(), It.IsAny<CancellationToken>()))
+                .ThrowsAsync(stopped ? new OperationCanceledException() : new InvalidOperationException("no trace"));
+            var viewModel = harness.CreateViewModel(meter.Object);
+            await viewModel.LoadAsync();
+            viewModel.ShowLayoutDialog = rows =>
+            {
+                viewModel.MeasureCoresCommand.ExecuteAsync(null).GetAwaiter().GetResult();
+                Assert.Equal(rows.Single().CpuText, viewModel.LayoutRows.Single().CpuText);
+                return null;
+            };
+
+            await viewModel.ShowLayoutAsync();
+
+            Assert.Empty(viewModel.CoreRows);
+            Assert.StartsWith(stopped ? "Order estimated" : "The cores could not be measured: no trace", viewModel.LayoutBasisText);
+        }
+
+        [Fact]
         public async Task ShowLayout_StillOpensWhenUsbAudioCannotBeRead()
         {
             var harness = new Harness();
@@ -830,7 +893,7 @@ namespace ThreadPilot.Core.Tests
                     .ReturnsAsync(CpuTopologySnapshot.Create(Enumerable.Range(0, 8).Select(index => new ProcessorRef(0, (byte)index, index))));
             }
 
-            public InterruptsViewModel CreateViewModel()
+            public InterruptsViewModel CreateViewModel(ICoreLatencyMeter? coreLatencyMeter = null)
             {
                 return new InterruptsViewModel(
                     this.Diagnostics.Object,
@@ -839,7 +902,8 @@ namespace ThreadPilot.Core.Tests
                     this.DeviceControl.Object,
                     this.Topology.Object,
                     this.Localization.Object,
-                    NullLogger<InterruptsViewModel>.Instance)
+                    NullLogger<InterruptsViewModel>.Instance,
+                    coreLatencyMeter: coreLatencyMeter)
                 {
                     BaselinePath = this.BaselinePath,
                 };
