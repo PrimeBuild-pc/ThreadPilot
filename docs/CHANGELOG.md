@@ -5,6 +5,14 @@ All notable changes to this project are documented in this file.
 ## Unreleased
 
 - Settings is split into six tabs, with one compact row for each shortcut (select the combination to change it) and refresh intervals in seconds. A reminder next to **Save settings** shows when there are changes to save, and a failed save stays on screen until the next change. **Command line control**, export, import and reset are now under **Advanced**; no setting was removed or changed.
+- Rules: one table and one editor on each tab. An open rule stays open, with its unsaved changes, when it is saved, turned on or off, or when the list reloads, and the reason a change was refused stays on screen until it no longer applies.
+- Power Plans opens with the plan in use, its power mode and what sets it. The CPU Masks, Tweaks and Activity pages follow the same look, Activity also shows its categories and states in your language, and text on switched-off controls is now visibly dimmed.
+- When a rule ends and no default plan is set, the plan it replaced comes back. Moving between charger and battery applies the power mode of the running rule to the new source and never touches a plan you chose (#198).
+- **Reset settings** goes back to the settings of a new installation: it no longer switches the app to English, turns off starting with Windows on an installed copy, or changes how saved rules assign CPUs. `tp settings reset` leaves the rules alone too.
+- Shortcuts imported from a file work at once instead of after a restart.
+- Changing the language with a saved rule open no longer empties its priorities.
+- Activity: an app left open overnight shows the entries of the new day.
+- CPU masks saved by ThreadPilot are no longer marked as made for another CPU on the PC that made them.
 - Modern Standby PCs: the Power Plans page now offers the Windows **power mode** (best power efficiency, balanced, best performance), and a rule can set one for its program. The mode is put back when no rule asks for it any more. Windows keeps one mode for AC and one for battery: only the one in use is changed (#198).
 - If Windows keeps another plan after a switch, ThreadPilot now reports the switch as failed instead of as done (#198).
 - Processes: choosing an order in **Sort by** now works after a column header was clicked. The header sort stayed in place and the choice did nothing (#244).
