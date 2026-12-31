@@ -594,7 +594,6 @@
     <sys:String x:Key="SystemTweaksView_RefreshAll">Segarkan semua</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">Segarkan semua status penyesuaian</sys:String>
     <sys:String x:Key="SystemTweaksView_TweakTooltip">Alihkan penyesuaian Windows ini</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">Status</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">Cegah core parking</sys:String>
@@ -606,7 +605,7 @@
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Desc">Fitur Windows Prefetch untuk mempercepat pemuatan aplikasi</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">Power Throttling</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Windows Power Throttling untuk efisiensi energi</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Menonaktifkan Windows Power Throttling untuk performa yang stabil</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">Kategori penjadwalan High</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">Prioritas penjadwalan tinggi untuk aplikasi game</sys:String>
     <sys:String x:Key="SystemTweak_MenuShowDelay_Name">Penundaan tampil menu</sys:String>

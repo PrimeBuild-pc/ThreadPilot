@@ -594,7 +594,6 @@
     <sys:String x:Key="SystemTweaksView_RefreshAll">تازه‌سازی همه</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">تازه‌سازی وضعیت همه ترفندها</sys:String>
     <sys:String x:Key="SystemTweaksView_TweakTooltip">روشن یا خاموش کردن این ترفند ویندوز</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">وضعیت</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">توقف پارک هسته</sys:String>
@@ -606,7 +605,7 @@
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Desc">قابلیت Prefetch ویندوز برای بارگذاری سریع‌تر برنامه‌ها</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">Power Throttling</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">محدودسازی توان ویندوز (Power Throttling) برای بهره‌وری انرژی</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">محدودسازی توان ویندوز (Power Throttling) را برای کارایی پایدار خاموش می‌کند</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">دسته زمان‌بندی بالا</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">اولویت زمان‌بندی بالا برای برنامه‌های بازی</sys:String>
     <sys:String x:Key="SystemTweak_MenuShowDelay_Name">تأخیر نمایش منو</sys:String>

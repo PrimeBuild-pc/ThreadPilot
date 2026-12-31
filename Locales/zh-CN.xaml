@@ -598,7 +598,6 @@
     <sys:String x:Key="SystemTweaksView_RefreshAll">刷新状态</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">刷新所有微调选项的状态</sys:String>
     <sys:String x:Key="SystemTweaksView_TweakTooltip">切换此 Windows 系统微调项</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">当前状态</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">禁止核心停驻</sys:String>
@@ -610,7 +609,7 @@
     <sys:String x:Key="SystemTweak_Prefetch_Name">预取 (Prefetch)</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Desc">Windows Prefetch 功能，用于加速应用程序加载</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">电源限流 (Power Throttling)</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Windows 电源限流功能，用于能效优化</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">关闭 Windows 电源限流功能，以保持稳定性能</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">高调度优先级类别</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">为游戏应用程序提供高调度优先级</sys:String>
     <sys:String x:Key="SystemTweak_MenuShowDelay_Name">菜单显示延迟</sys:String>

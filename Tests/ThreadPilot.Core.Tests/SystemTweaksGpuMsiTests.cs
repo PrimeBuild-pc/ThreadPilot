@@ -100,6 +100,25 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal("discrete", Assert.Single(SystemTweaksService.SelectGpuMsiTargets(gpus, enable: false)).Path);
         }
 
+        [Fact]
+        public void Status_HardwareLimitsAreNotFaults()
+        {
+            Assert.True(SystemTweaksService.GetGpuMsiStatus([]).IsUnsupported);
+            Assert.True(SystemTweaksService.GetGpuMsiStatus([Gpu("a", 0, InterruptSupport.LineBased)]).IsUnsupported);
+            Assert.True(SystemTweaksService.GetGpuMsiStatus([Gpu("a", 1, InterruptSupport.Msi)]).IsUnsupported);
+            Assert.False(SystemTweaksService.GetGpuMsiStatus([Gpu("a", 0, LineAndMsi)]).IsUnsupported);
+        }
+
+        [Fact]
+        public void Status_AGpuThatIsNotWorkingStaysAFault()
+        {
+            var status = SystemTweaksService.GetGpuMsiStatus([Gpu("a", 0, LineAndMsi, working: false)]);
+
+            Assert.False(status.IsAvailable);
+            Assert.False(status.IsUnsupported);
+            Assert.False(string.IsNullOrEmpty(status.ErrorMessage));
+        }
+
         [Theory]
         [InlineData(true, true, true, true)]
         [InlineData(true, false, true, true)] // turned back on and now locked on: a success, not a rollback

@@ -594,7 +594,6 @@
     <sys:String x:Key="SystemTweaksView_RefreshAll">全部重新整理</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">重新整理所有調整項目的狀態</sys:String>
     <sys:String x:Key="SystemTweaksView_TweakTooltip">切換此 Windows 調整</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">狀態</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">防止核心暫停 (Core Parking)</sys:String>
@@ -606,7 +605,7 @@
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Desc">加快應用程式載入的 Windows Prefetch 功能</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">電源節流</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">用於節能的 Windows 電源節流</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">關閉 Windows 電源節流，以維持穩定效能</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">高排程類別</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">遊戲應用程式的高排程優先順序</sys:String>
     <sys:String x:Key="SystemTweak_MenuShowDelay_Name">功能表顯示延遲</sys:String>

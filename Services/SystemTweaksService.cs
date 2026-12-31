@@ -349,6 +349,7 @@ namespace ThreadPilot.Services
             {
                 IsEnabled = value == 1,
                 IsAvailable = value.HasValue,
+                IsUnsupported = !value.HasValue,
                 ErrorMessage = value.HasValue ? null : UiText.Text("Msg_SystemTweaks_MemoryIntegrityStateIsNot", "Memory Integrity state is not exposed by Windows."),
             });
         }
@@ -388,7 +389,7 @@ namespace ThreadPilot.Services
         {
             if (running == null)
             {
-                return new TweakStatus { IsAvailable = false, ErrorMessage = UiText.Text("Msg_SystemTweaks_NoDisplayAdapterReportsHags", "No display adapter reports HAGS support.") };
+                return new TweakStatus { IsAvailable = false, IsUnsupported = true, ErrorMessage = UiText.Text("Msg_SystemTweaks_NoDisplayAdapterReportsHags", "No display adapter reports HAGS support.") };
             }
 
             bool? preferred = preference switch { 2 => true, 1 => false, _ => null };
@@ -1062,6 +1063,7 @@ namespace ThreadPilot.Services
 
             status.IsAvailable = false;
             var reason = status.IsEnabled ? InterruptGuardResult.MsiOnlyHardware : InterruptPolicy.CheckMsi(gpus.First().Device, enable: true);
+            status.IsUnsupported = reason != InterruptGuardResult.DeviceNotWorking;
             status.ErrorMessage = reason switch
             {
                 InterruptGuardResult.MsiOnlyHardware => UiText.Text("Interrupts_GuardMsiOnly", "The hardware supports only MSI, without line-based interrupts, so MSI cannot be turned off."),
@@ -1098,6 +1100,7 @@ namespace ThreadPilot.Services
         private static TweakStatus GetRegistryTargetsStatus(IReadOnlyCollection<RegistryTarget> targets, int enabledValue) => new()
         {
             IsAvailable = targets.Count > 0,
+            IsUnsupported = targets.Count == 0,
             IsEnabled = targets.Count > 0 && targets.All(target => target.Value == enabledValue),
             ErrorMessage = targets.Count == 0 ? UiText.Text("Msg_SystemTweaks_NoSupportedDriverPropertyWas", "No supported driver property was found.") : null,
         };

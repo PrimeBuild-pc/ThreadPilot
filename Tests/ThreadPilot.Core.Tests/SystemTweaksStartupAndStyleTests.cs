@@ -75,6 +75,21 @@ namespace ThreadPilot.Core.Tests
             Assert.Contains("internal Task ShutdownForUpdateAsync() => this.PerformGracefulShutdownAsync(validateUnsavedChanges: false);", window, StringComparison.Ordinal);
         }
 
+        // Red means something broke; a setting this PC does not have is only information.
+        [Fact]
+        public void TweaksView_KeepsTheErrorColourForFaults()
+        {
+            XNamespace presentation = "http://schemas.microsoft.com/winfx/2006/xaml/presentation";
+            var triggers = XDocument.Load(GetRepositoryFilePath("Views", "SystemTweaksView.xaml"))
+                .Descendants(presentation + "DataTrigger")
+                .Where(element => (string?)element.Attribute("Binding") == "{Binding IsUnsupported}")
+                .Select(element => element.ToString())
+                .ToList();
+
+            Assert.NotEmpty(triggers);
+            Assert.All(triggers, trigger => Assert.Contains("TextSecondaryBrush", trigger, StringComparison.Ordinal));
+        }
+
         [Fact]
         public void TweaksView_UsesWindows11ToggleWithStateLabel()
         {

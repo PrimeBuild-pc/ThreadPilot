@@ -596,25 +596,24 @@
     <sys:String x:Key="SystemTweaksView_Title">Ottimizzazioni</sys:String>
     <sys:String x:Key="SystemTweaksView_Subtitle">Impostazioni di Windows che influiscono sulle prestazioni.</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAll">Aggiorna tutto</sys:String>
-    <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">Aggiorna tutti gli stati delle modifiche</sys:String>
-    <sys:String x:Key="SystemTweaksView_TweakTooltip">Attiva/disattiva questo tweak Windows</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">Stato</sys:String>
+    <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">Rilegge lo stato di tutte le impostazioni</sys:String>
+    <sys:String x:Key="SystemTweaksView_TweakTooltip">Attiva o disattiva questa impostazione di Windows</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">Impedisci il parcheggio dei core</sys:String>
     <sys:String x:Key="SystemTweak_CoreParking_Desc">Mantiene attivi tutti i processori logici nel piano di alimentazione corrente, con il PC collegato alla rete e a batteria.</sys:String>
     <sys:String x:Key="SystemTweak_CStates_Name">C-States</sys:String>
     <sys:String x:Key="SystemTweak_CStates_Desc">Lascia dormire i core inattivi (C-States), con il PC collegato alla rete e a batteria. Disattivarlo aumenta temperatura e consumo e scarica prima la batteria.</sys:String>
-    <sys:String x:Key="SystemTweak_SysMain_Name">SysMain Servizio</sys:String>
-    <sys:String x:Key="SystemTweak_SysMain_Desc">Windows Superfetch/SysMain servizio per la gestione della memoria</sys:String>
+    <sys:String x:Key="SystemTweak_SysMain_Name">Servizio SysMain</sys:String>
+    <sys:String x:Key="SystemTweak_SysMain_Desc">Servizio di Windows (ex Superfetch) che tiene in memoria i programmi usati più spesso</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
-    <sys:String x:Key="SystemTweak_Prefetch_Desc">Funzionalità Windows Prefetch per un caricamento più rapido dell'applicazione</sys:String>
+    <sys:String x:Key="SystemTweak_Prefetch_Desc">Prefetch di Windows, per avviare più in fretta le applicazioni</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">Power Throttling</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Windows Power Throttling per l'efficienza energetica</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Disattiva Power Throttling di Windows per prestazioni costanti</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">Categoria di pianificazione elevata</sys:String>
-    <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">Alta priorità di pianificazione per le applicazioni di gioco</sys:String>
-    <sys:String x:Key="SystemTweak_MenuShowDelay_Name">Menu Mostra ritardo</sys:String>
-    <sys:String x:Key="SystemTweak_MenuShowDelay_Desc">Ritardo prima di mostrare i menu contestuali</sys:String>
+    <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">Priorità di pianificazione alta per i giochi</sys:String>
+    <sys:String x:Key="SystemTweak_MenuShowDelay_Name">Ritardo dei menu</sys:String>
+    <sys:String x:Key="SystemTweak_MenuShowDelay_Desc">Attesa prima dell'apertura dei menu</sys:String>
     <sys:String x:Key="SystemTweak_GameMode_Name">Modalità gioco</sys:String>
     <sys:String x:Key="SystemTweak_GameMode_Desc">Ottimizzazioni di pianificazione della Modalità gioco di Windows</sys:String>
     <sys:String x:Key="SystemTweak_MemoryIntegrity_Name">Integrità della memoria (HVCI)</sys:String>
@@ -643,7 +642,7 @@
     <sys:String x:Key="SystemTweaks_ToggleOn">Attivato</sys:String>
     <sys:String x:Key="SystemTweaks_ToggleOff">Disattivato</sys:String>
     <sys:String x:Key="SystemTweaksView_ApplySuggested">Applica consigliate</sys:String>
-    <sys:String x:Key="SystemTweaksView_UndoSuggested">Annulla applicazione</sys:String>
+    <sys:String x:Key="SystemTweaksView_UndoSuggested">Annulla modifiche</sys:String>
     <sys:String x:Key="SystemTweaks_SuggestionMatchesFormat">Corrisponde allo stato consigliato ({0})</sys:String>
     <sys:String x:Key="SystemTweaks_SuggestionDiffersFormat">Diverso dallo stato consigliato ({0})</sys:String>
     <sys:String x:Key="SystemTweaks_SuggestionNone">Nessuno stato consigliato</sys:String>
@@ -1400,7 +1399,7 @@
     <sys:String x:Key="Msg_SystemTweaks_PrefetchRegistryValueIsMissing">Il valore di registro di Prefetch manca o non è valido</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_MmcssGamesRegistryKeyNot">Chiave di registro MMCSS Games non trovata</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_MmcssGamesSchedulingCategoryIs">Manca la categoria di pianificazione MMCSS Games</sys:String>
-    <sys:String x:Key="Msg_SystemTweaks_NoSupportedDriverPropertyWas">Nessuna proprietà del driver supportata trovata.</sys:String>
+    <sys:String x:Key="Msg_SystemTweaks_NoSupportedDriverPropertyWas">Il driver non offre questa impostazione.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_DesktopRegistryKeyNotFound">Chiave di registro del desktop non trovata</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_MenushowdelayRegistryValueIsInvalid">Il valore di registro MenuShowDelay non è valido</sys:String>
     <sys:String x:Key="Msg_UninstallCleanup_RemoveThreadpilotSettingsProfilesRules">Rimuovi impostazioni, profili, regole, registri e file temporanei di ThreadPilot</sys:String>
@@ -1733,7 +1732,7 @@
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Core: {0} · Thread: {1} · SMT disattivato</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Regole: {0} · Applicate: {1} · Non riuscite: {2}</sys:String>
     <sys:String x:Key="PowerPlanView_SummaryFormat">Attivo: {0} · Piani: {1}</sys:String>
-    <sys:String x:Key="SystemTweaksView_SummaryFormat">Come suggerito: {0} su {1}</sys:String>
+    <sys:String x:Key="SystemTweaksView_SummaryFormat">Come consigliato: {0} su {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU tolta al gioco</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Sposta {0} in background</sys:String>
     <sys:String x:Key="CaptureComparison_StutterNone">Nessuno scatto: nessun frame sopra {0} ms.</sys:String>

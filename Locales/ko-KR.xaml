@@ -594,7 +594,6 @@
     <sys:String x:Key="SystemTweaksView_RefreshAll">모두 새로 고침</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">모든 조정 항목의 상태 새로 고침</sys:String>
     <sys:String x:Key="SystemTweaksView_TweakTooltip">이 Windows 조정 항목 전환</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">상태</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">코어 파킹</sys:String>
@@ -606,7 +605,7 @@
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Desc">애플리케이션을 더 빨리 불러오는 Windows Prefetch 기능</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">전원 제한</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">에너지 절약을 위한 Windows 전원 제한</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Windows 전원 제한을 꺼서 성능을 일정하게 유지합니다</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">높은 예약 범주</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">게임 애플리케이션의 높은 예약 우선 순위</sys:String>
     <sys:String x:Key="SystemTweak_MenuShowDelay_Name">메뉴 표시 지연</sys:String>
