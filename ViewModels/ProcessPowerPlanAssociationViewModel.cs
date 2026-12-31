@@ -7,6 +7,7 @@ namespace ThreadPilot.ViewModels
     using System.Globalization;
     using System.IO;
     using System.Linq;
+    using System.Text.Json;
     using System.Threading.Tasks;
     using System.Windows.Input;
     using CommunityToolkit.Mvvm.ComponentModel;
@@ -140,14 +141,16 @@ namespace ThreadPilot.ViewModels
                     this.LoadDefaultPlanOptions(this.DefaultPowerPlan?.Guid);
                     this.OnPropertyChanged(nameof(this.ServiceStatus));
 
-                    // The drop-down drops its choice when its entries change.
+                    // The drop-downs drop their choice when their entries change.
                     var priority = this.SelectedProcessPriority;
+                    var rule = (this.SavedRulePriority, this.SavedRuleMemoryPriority, this.SavedRuleIoPriority, this.SavedRuleEfficiencyMode, this.SavedRuleCpuAssignmentMode);
                     this.OnPropertyChanged(nameof(this.SavedRulePriorityOptions));
                     this.SelectedProcessPriority = priority;
                     this.OnPropertyChanged(nameof(this.SavedRuleMemoryPriorityOptions));
                     this.OnPropertyChanged(nameof(this.SavedRuleIoPriorityOptions));
                     this.OnPropertyChanged(nameof(this.SavedRuleEfficiencyModeOptions));
                     this.OnPropertyChanged(nameof(this.SavedRuleCpuAssignmentModeOptions));
+                    (this.SavedRulePriority, this.SavedRuleMemoryPriority, this.SavedRuleIoPriority, this.SavedRuleEfficiencyMode, this.SavedRuleCpuAssignmentMode) = rule;
                     TaskSafety.FireAndForget(this.RefreshSavedProcessRulesAsync(), _ => { });
                 };
             }
@@ -505,6 +508,7 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
+            this.ForgetErrorOfAnotherRule(ref this.openSavedRuleId, value.Id);
             this.SavedRuleCoreMask = null;
             var rule = value.Source;
             this.SavedRuleIsEnabled = rule.IsEnabled;
@@ -597,6 +601,7 @@ namespace ThreadPilot.ViewModels
                     : selected.Source.CpuAssignmentMode,
             };
 
+            var applyNow = false;
             this.ownRuleWrites++;
             try
             {
@@ -606,12 +611,7 @@ namespace ThreadPilot.ViewModels
                 if (result.Success)
                 {
                     this.SetStatus(result.UserMessage, false);
-
-                    // Games already running get the rule now, not at their next start.
-                    if (updated is { AppliesToAllGames: true, IsEnabled: true })
-                    {
-                        await this.monitorManagerService.EvaluateCurrentProcessesAsync().ConfigureAwait(true);
-                    }
+                    applyNow = updated is { AppliesToAllGames: true, IsEnabled: true };
                 }
                 else
                 {
@@ -624,6 +624,12 @@ namespace ThreadPilot.ViewModels
             finally
             {
                 this.ownRuleWrites--;
+            }
+
+            // Games already running get the rule now, not at their next start. It takes a while: what is edited meanwhile stays.
+            if (applyNow)
+            {
+                await this.monitorManagerService.EvaluateCurrentProcessesAsync().ConfigureAwait(true);
             }
         }
 
@@ -879,6 +885,8 @@ namespace ThreadPilot.ViewModels
         {
             if (!this.isReplacingAssociations)
             {
+                this.ForgetErrorOfAnotherRule(ref this.openAssociationId, value?.Id);
+
                 // No rule open: the editor is empty, ready for a new one.
                 this.PopulateEditorFromAssociation(value ?? new ProcessPowerPlanAssociation());
             }
@@ -963,6 +971,8 @@ namespace ThreadPilot.ViewModels
         {
             this.SelectedAssociation = null;
             this.PopulateEditorFromAssociation(new ProcessPowerPlanAssociation());
+            this.openAssociationId = null;
+            this.ForgetError();
         }
 
         [RelayCommand]
@@ -1068,9 +1078,13 @@ namespace ThreadPilot.ViewModels
 
         private async Task RefreshAssociationsAsync()
         {
-            // Deleting a CPU mask moves its rules to another one without a new date, so the mask counts too.
-            static (string Id, DateTime UpdatedAt, string? CoreMaskId) Version(ProcessPowerPlanAssociation rule) =>
-                (rule.Id, rule.UpdatedAt, rule.CoreMaskId);
+            // The whole rule and not just its date: a deleted CPU mask or an imported file changes a rule without a new one.
+            static string Version(ProcessPowerPlanAssociation rule)
+            {
+                var copy = rule.CreateSnapshot();
+                copy.IsEnabled = true;
+                return JsonSerializer.Serialize(copy);
+            }
 
             var savedAssociations = (await this.associationService.GetAssociationsAsync()).ToList();
             if (savedAssociations.Select(rule => (Version(rule), rule.IsEnabled))
@@ -1095,6 +1109,26 @@ namespace ThreadPilot.ViewModels
         }
 
         private bool isReplacingAssociations;
+        private string? openSavedRuleId;
+        private string? openAssociationId;
+
+        // An error stays until it is replaced, but not once another rule is open. Reloading the rows selects the same one again.
+        private void ForgetErrorOfAnotherRule(ref string? openId, string? id)
+        {
+            if (id != null && id != openId)
+            {
+                openId = id;
+                this.ForgetError();
+            }
+        }
+
+        private void ForgetError()
+        {
+            if (this.HasError)
+            {
+                this.SetStatus(string.Empty, false);
+            }
+        }
 
         private void ShowConfigurationError(string message)
         {
@@ -1296,6 +1330,11 @@ namespace ThreadPilot.ViewModels
             {
                 // The other texts are diagnostics in English, already kept in the Activity page.
                 this.serviceError = e.Error == null ? null : e.Status;
+                if (e.IsRunning && !this.IsServiceRunning)
+                {
+                    this.ForgetError(); // a failed start, solved since
+                }
+
                 this.IsServiceRunning = e.IsRunning;
                 this.OnPropertyChanged(nameof(this.ServiceStatus));
             });

@@ -1450,6 +1450,33 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(efficiency, modes[PowerSource.OnBattery]);
         }
 
+        [Fact]
+        public async Task PowerSourceChange_KeepsAPlanChosenByHand()
+        {
+            var plans = new PowerPlanState();
+            using var manager = CreatePowerPlanManager(new FakeProcessMonitorService(), plans, CreateProcessService());
+            await manager.StartAsync();
+            plans.SetActive("chosen-by-hand");
+
+            await manager.OnPowerSourceChangedAsync();
+
+            Assert.Equal("chosen-by-hand", plans.Active);
+        }
+
+        // Windows sends the same event each time the battery charge changes.
+        [Fact]
+        public void PowerStatusEvents_CountOnlyWhenTheSourceChanges()
+        {
+            using var manager = CreatePowerPlanManager(new FakeProcessMonitorService(), new PowerPlanState(), CreateProcessService());
+            var now = System.Windows.Forms.SystemInformation.PowerStatus.PowerLineStatus;
+            var other = now == System.Windows.Forms.PowerLineStatus.Online ? System.Windows.Forms.PowerLineStatus.Offline : System.Windows.Forms.PowerLineStatus.Online;
+
+            Assert.False(manager.PowerLineChanged(now));
+            Assert.True(manager.PowerLineChanged(other));
+            Assert.False(manager.PowerLineChanged(other));
+            Assert.True(manager.PowerLineChanged(now));
+        }
+
         private static ProcessMonitorManagerService CreatePowerPlanManager(
             FakeProcessMonitorService processMonitor,
             PowerPlanState powerPlans,

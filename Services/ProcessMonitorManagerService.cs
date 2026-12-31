@@ -55,6 +55,8 @@ namespace ThreadPilot.Services
 
         public IEnumerable<ProcessModel> RunningAssociatedProcesses => this.runningAssociatedProcesses.Values.Select(tracked => tracked.Process);
 
+        private System.Windows.Forms.PowerLineStatus lastPowerLine = System.Windows.Forms.SystemInformation.PowerStatus.PowerLineStatus;
+
         public ProcessMonitorManagerService(
             IProcessMonitorService processMonitorService,
             IProcessPowerPlanAssociationService associationService,
@@ -628,19 +630,28 @@ namespace ThreadPilot.Services
         }
 
         // Windows keeps a power mode for AC and one for battery: the rule in charge has to be applied to the new one too.
+        // The plan is the same for both, so one chosen by hand stays.
         internal Task OnPowerSourceChangedAsync() =>
-            this.isRunning ? this.ReevaluatePowerPlanAsync(this.automationLifetime.Token) : Task.CompletedTask;
+            this.isRunning ? this.ReevaluatePowerPlanAsync(this.automationLifetime.Token, modeOnly: true) : Task.CompletedTask;
+
+        // Windows sends the same event when the battery charge changes, which must not undo a mode chosen by hand.
+        internal bool PowerLineChanged(System.Windows.Forms.PowerLineStatus now)
+        {
+            var changed = this.lastPowerLine != now;
+            this.lastPowerLine = now;
+            return changed;
+        }
 
         private void OnSystemPowerModeChanged(object sender, PowerModeChangedEventArgs e)
         {
-            if (e.Mode == PowerModes.StatusChange)
+            if (e.Mode == PowerModes.StatusChange && this.PowerLineChanged(System.Windows.Forms.SystemInformation.PowerStatus.PowerLineStatus))
             {
                 TaskSafety.FireAndForget(this.OnPowerSourceChangedAsync(), ex =>
                     this.logger.LogWarning(ex, "Rules not re-evaluated after a power source change"));
             }
         }
 
-        private async Task ReevaluatePowerPlanAsync(CancellationToken lifetime, bool forceDefault = false)
+        private async Task ReevaluatePowerPlanAsync(CancellationToken lifetime, bool forceDefault = false, bool modeOnly = false)
         {
             await this.powerPlanChangeSemaphore.WaitAsync();
             try
@@ -676,6 +687,10 @@ namespace ThreadPilot.Services
 
                 // Before the plan checks: a rule can change the mode while its plan is already the active one.
                 this.powerModeService?.ApplyRule(Guid.TryParse(association?.PowerModeGuid, out var mode) ? mode : null);
+                if (modeOnly)
+                {
+                    return;
+                }
 
                 var currentGuid = currentPowerPlan?.Guid;
                 if (this.replacedPlan is { } replaced && !string.IsNullOrEmpty(currentGuid)

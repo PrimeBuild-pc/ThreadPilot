@@ -391,6 +391,72 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task Reset_GoesBackToTheSettingsOfANewProfile_WithoutRepeatingMigrationsOrNotices()
+        {
+            var harness = new Harness();
+            harness.PersistedSettings.HasMigratedPersistentRuleCpuAssignmentModes = true;
+            harness.PersistedSettings.HasMigratedCpuAssignmentModeDefault = true;
+            harness.PersistedSettings.HasSeenCpuAssignmentModeChangeNotice = true;
+            harness.PersistedSettings.HasSeenAutostartOffNotice = true;
+            harness.SettingsService.Setup(service => service.GetDefaultSettings())
+                .Returns(() => new ApplicationSettingsModel { Language = "it-IT", AutostartWithWindows = true, HasSeenAutostartOffNotice = false });
+            var viewModel = harness.CreateViewModel();
+
+            await ((IAsyncRelayCommand)viewModel.ResetToDefaultsCommand).ExecuteAsync(null);
+
+            Assert.Equal("it-IT", viewModel.Settings.Language);
+            Assert.True(viewModel.Settings.AutostartWithWindows);
+            Assert.True(viewModel.Settings.HasMigratedPersistentRuleCpuAssignmentModes);
+            Assert.True(viewModel.Settings.HasMigratedCpuAssignmentModeDefault);
+            Assert.True(viewModel.Settings.HasSeenCpuAssignmentModeChangeNotice);
+            Assert.True(viewModel.Settings.HasSeenAutostartOffNotice);
+        }
+
+        [Fact]
+        public async Task Import_RegistersTheImportedShortcuts()
+        {
+            var harness = new Harness();
+            var shortcuts = new Mock<IKeyboardShortcutService>();
+            shortcuts.Setup(service => service.GetDefaultShortcuts()).Returns([]);
+            var calls = new List<string>();
+            shortcuts.Setup(service => service.ClearAllShortcutsAsync()).Callback(() => calls.Add("clear")).Returns(Task.CompletedTask);
+            shortcuts.Setup(service => service.LoadShortcutsFromSettingsAsync()).Callback(() => calls.Add("load")).Returns(Task.CompletedTask);
+            var viewModel = harness.CreateViewModel(shortcuts.Object);
+
+            await viewModel.ImportAsync("{}");
+
+            Assert.Equal(["clear", "load"], calls);
+        }
+
+        [Fact]
+        public async Task OpeningThePageAgain_KeepsUnsavedChanges()
+        {
+            var harness = new Harness();
+            var viewModel = harness.CreateViewModel();
+            viewModel.Settings.Language = "it-IT";
+
+            await viewModel.InitializeAsync();
+
+            Assert.Equal("it-IT", viewModel.Settings.Language);
+            Assert.True(viewModel.HasUnsavedChanges);
+        }
+
+        [Fact]
+        public async Task RefusedShortcut_IsNamedAsItsRowShowsIt()
+        {
+            var harness = new Harness();
+            var shortcuts = Mock.Get(DefaultShortcuts());
+            shortcuts.Setup(service => service.ApplyAndSaveAsync(It.IsAny<IReadOnlyList<KeyboardShortcut>>(), It.IsAny<Func<Task>>()))
+                .ReturnsAsync(Shortcut(ShortcutActions.ShowMainWindow, Key.D5));
+            var viewModel = harness.CreateViewModel(shortcuts.Object);
+            viewModel.ShortcutRows[0].Key = Key.D5;
+
+            await ((IAsyncRelayCommand)viewModel.SaveSettingsCommand).ExecuteAsync(null);
+
+            Assert.Contains("Ctrl + Shift + 5", viewModel.StatusMessage, StringComparison.Ordinal);
+        }
+
+        [Fact]
         public async Task NavigationPrompt_SavePersistsPendingSettingsBeforeNavigating()
         {
             var harness = new Harness();
@@ -621,7 +687,8 @@ namespace ThreadPilot.Core.Tests
                     this.Localization.Object,
                     this.Logging.Object,
                     this.Audit,
-                    keyboardShortcutService: shortcuts);
+                    keyboardShortcutService: shortcuts,
+                    backupService: new ConfigurationBackupService(this.SettingsService.Object, this.Associations.Object, new Mock<IPersistentProcessRuleStore>().Object));
         }
     }
 }

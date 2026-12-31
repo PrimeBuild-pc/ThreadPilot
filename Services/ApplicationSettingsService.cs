@@ -220,8 +220,16 @@ namespace ThreadPilot.Services
             });
         }
 
+        public ApplicationSettingsModel GetDefaultSettings() => this.CreateDefaultSettings();
+
         public Task ResetToDefaultsAsync() =>
-            this.CommitAsync(_ => this.CreateDefaultSettings());
+            this.CommitAsync(current =>
+            {
+                // The saved rules stay, so a migration they already went through is not repeated.
+                var defaults = this.CreateDefaultSettings();
+                defaults.HasMigratedPersistentRuleCpuAssignmentModes = current.HasMigratedPersistentRuleCpuAssignmentModes;
+                return defaults;
+            });
 
         private async Task CommitAsync(
             Func<ApplicationSettingsModel, ApplicationSettingsModel> createDraft,

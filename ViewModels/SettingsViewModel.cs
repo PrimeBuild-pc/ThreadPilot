@@ -176,7 +176,12 @@ namespace ThreadPilot.ViewModels
 
         public override async Task InitializeAsync()
         {
-            await this.RefreshSettingsAsync();
+            // Opened from the tray, the page can already hold edits when the menu loads it for the first time.
+            if (!this.HasUnsavedChanges)
+            {
+                await this.RefreshSettingsAsync();
+            }
+
             await this.RefreshPowerPlansAsync();
             await this.RefreshReservedCpuSetsStatusAsync();
         }
@@ -382,7 +387,7 @@ namespace ThreadPilot.ViewModels
             {
                 throw new InvalidOperationException(this.GetLocalizedString(
                     "Settings_ShortcutUnavailable", "Can't use {0}. Choose a key with a modifier and a combination that's available.",
-                    unavailable));
+                    new ShortcutSettingsRow(unavailable, () => { }).GestureText));
             }
         }
 
@@ -515,7 +520,12 @@ namespace ThreadPilot.ViewModels
                 this.IsLoading = true;
                 this.SetStatus(this.GetLocalizedString("Settings_StatusResetting", "Resetting to defaults..."));
 
-                var defaultSettings = new ApplicationSettingsModel();
+                // The saved rules stay and the notices were already read: neither the migrations nor the notices start over.
+                var defaultSettings = this.settingsService.GetDefaultSettings();
+                defaultSettings.HasMigratedPersistentRuleCpuAssignmentModes = this.Settings.HasMigratedPersistentRuleCpuAssignmentModes;
+                defaultSettings.HasMigratedCpuAssignmentModeDefault = this.Settings.HasMigratedCpuAssignmentModeDefault;
+                defaultSettings.HasSeenCpuAssignmentModeChangeNotice = this.Settings.HasSeenCpuAssignmentModeChangeNotice;
+                defaultSettings.HasSeenAutostartOffNotice = this.Settings.HasSeenAutostartOffNotice;
                 this.Settings.CopyFrom(defaultSettings);
 
                 this.UpdatePendingChangesState();
@@ -590,6 +600,18 @@ namespace ThreadPilot.ViewModels
             }
         }
 
+        internal async Task ImportAsync(string json)
+        {
+            await (this.backupService ?? throw new InvalidOperationException("Backup service unavailable.")).ImportJsonAsync(json);
+            await this.RefreshSettingsAsync();
+            this.HasUnsavedChanges = false;
+            if (this.keyboardShortcutService != null)
+            {
+                await this.keyboardShortcutService.ClearAllShortcutsAsync();
+                await this.keyboardShortcutService.LoadShortcutsFromSettingsAsync();
+            }
+        }
+
         private async Task ImportSettingsAsync()
         {
             try
@@ -629,9 +651,7 @@ namespace ThreadPilot.ViewModels
                         return;
                     }
 
-                    await (this.backupService ?? throw new InvalidOperationException("Backup service unavailable.")).ImportJsonAsync(json);
-                    await this.RefreshSettingsAsync();
-                    this.HasUnsavedChanges = false;
+                    await this.ImportAsync(json);
 
                     this.SetStatus(this.GetLocalizedString("Settings_StatusImportedApplied", "Configuration bundle imported and applied"), false);
                     await this.notificationService.ShowSuccessNotificationAsync(
@@ -643,9 +663,7 @@ namespace ThreadPilot.ViewModels
                     return;
                 }
 
-                await (this.backupService ?? throw new InvalidOperationException("Backup service unavailable.")).ImportJsonAsync(json);
-                await this.RefreshSettingsAsync();
-                this.HasUnsavedChanges = false;
+                await this.ImportAsync(json);
 
                 this.SetStatus(this.GetLocalizedString("Settings_StatusLegacyImported", "Legacy settings imported (rules unchanged)"), false);
                 await this.notificationService.ShowNotificationAsync(

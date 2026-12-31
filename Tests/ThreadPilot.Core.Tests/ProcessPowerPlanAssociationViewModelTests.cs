@@ -663,6 +663,144 @@ namespace ThreadPilot.Core.Tests
             Assert.False(viewModel.HasPendingRuleChanges);
         }
 
+        [Fact]
+        public async Task EditsMadeWhileASavedRuleIsApplied_Stay()
+        {
+            var store = new FakeRuleStore([new PersistentProcessRule { Id = "rule-1", AppliesToAllGames = true, IsEnabled = true }]);
+            var ruleService = new Mock<IProcessRuleCreationService>();
+            ruleService.Setup(service => service.UpdateRuleAsync(It.IsAny<PersistentProcessRule>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync((PersistentProcessRule rule, CancellationToken _) =>
+                {
+                    store.Rules = [rule];
+                    return new ProcessRuleCreationResult { Success = true, UserMessage = "Saved." };
+                });
+            var monitor = new Mock<IProcessMonitorManagerService>(MockBehavior.Loose);
+            var viewModel = CreateViewModel(store, ruleService.Object, monitor: monitor);
+            monitor.Setup(service => service.EvaluateCurrentProcessesAsync())
+                .Callback(() => viewModel.SavedRuleMemoryPriority = "Low")
+                .Returns(Task.CompletedTask);
+            await viewModel.RefreshSavedProcessRulesAsync();
+            viewModel.SelectedSavedProcessRule = viewModel.SavedProcessRules[0];
+            viewModel.SavedRulePriority = "High";
+
+            await viewModel.SaveSavedProcessRuleCommand.ExecuteAsync(null);
+
+            Assert.Equal("Low", viewModel.SavedRuleMemoryPriority);
+            Assert.True(viewModel.HasPendingRuleChanges);
+        }
+
+        [Fact]
+        public async Task LanguageChange_KeepsTheChoicesOfTheOpenRule()
+        {
+            var store = new FakeRuleStore(
+            [
+                new PersistentProcessRule
+                {
+                    Id = "rule-1", ProcessName = "game.exe", IsEnabled = true,
+                    Priority = System.Diagnostics.ProcessPriorityClass.High, MemoryPriority = ProcessMemoryPriority.Low,
+                },
+            ]);
+            var localization = new Mock<ILocalizationService>(MockBehavior.Loose);
+            var viewModel = CreateViewModel(store, localizationService: localization.Object);
+            await viewModel.RefreshSavedProcessRulesAsync();
+            viewModel.SelectedSavedProcessRule = viewModel.SavedProcessRules[0];
+
+            // What a WPF drop-down does when its entries change.
+            viewModel.PropertyChanged += (_, e) =>
+            {
+                _ = e.PropertyName switch
+                {
+                    nameof(viewModel.SavedRulePriorityOptions) => viewModel.SavedRulePriority = null!,
+                    nameof(viewModel.SavedRuleMemoryPriorityOptions) => viewModel.SavedRuleMemoryPriority = null!,
+                    nameof(viewModel.SavedRuleIoPriorityOptions) => viewModel.SavedRuleIoPriority = null!,
+                    nameof(viewModel.SavedRuleEfficiencyModeOptions) => viewModel.SavedRuleEfficiencyMode = null!,
+                    nameof(viewModel.SavedRuleCpuAssignmentModeOptions) => viewModel.SavedRuleCpuAssignmentMode = null!,
+                    _ => null,
+                };
+            };
+
+            localization.Raise(service => service.LanguageChanged += null, localization.Object, "it-IT");
+
+            Assert.Equal("High", viewModel.SavedRulePriority);
+            Assert.Equal("Low", viewModel.SavedRuleMemoryPriority);
+            Assert.Equal(ProcessPowerPlanAssociationViewModel.NoneOption, viewModel.SavedRuleIoPriority);
+            Assert.False(viewModel.HasPendingRuleChanges);
+        }
+
+        [Fact]
+        public async Task AnError_LeavesWithTheRuleItIsAbout()
+        {
+            var store = new FakeRuleStore(
+            [
+                new PersistentProcessRule { Id = "a", ProcessName = "a.exe", IsEnabled = true, ApplyAffinityOnStart = true, LegacyAffinityMask = 3, CpuAssignmentMode = CpuAssignmentMode.AffinityMask },
+                new PersistentProcessRule { Id = "b", ProcessName = "b.exe", IsEnabled = true },
+            ]);
+            var viewModel = CreateViewModel(store, new Mock<IProcessRuleCreationService>().Object);
+            await viewModel.RefreshSavedProcessRulesAsync();
+            viewModel.SelectedSavedProcessRule = viewModel.SavedProcessRules.First(rule => rule.Id == "a");
+            viewModel.SavedRuleAffinityDelayText = "abc";
+            await viewModel.SaveSavedProcessRuleCommand.ExecuteAsync(null);
+            await viewModel.RefreshSavedProcessRulesAsync();
+            Assert.True(viewModel.HasError);
+
+            viewModel.SelectedSavedProcessRule = viewModel.SavedProcessRules.First(rule => rule.Id == "b");
+
+            Assert.False(viewModel.HasError);
+            Assert.Empty(viewModel.StatusMessage);
+        }
+
+        [Fact]
+        public async Task AnError_LeavesWhenANewPlanRuleIsStartedOrAnotherOneIsOpened()
+        {
+            var associations = new FakeAssociations(Rule("a1", "game.exe"), Rule("a2", "render.exe"));
+            var viewModel = CreateViewModel(associations: associations.Mock);
+            await viewModel.LoadDataAsync();
+            await viewModel.AddAssociationAsync();
+            Assert.True(viewModel.HasError);
+            viewModel.NewAssociationCommand.Execute(null);
+            Assert.False(viewModel.HasError);
+
+            viewModel.SelectedAssociation = viewModel.Associations[0];
+            viewModel.SelectedPowerPlan = null;
+            await viewModel.AddAssociationAsync();
+            Assert.True(viewModel.HasError);
+            viewModel.SelectedAssociation = viewModel.Associations[1];
+            Assert.False(viewModel.HasError);
+        }
+
+        [Fact]
+        public async Task AFailedStart_IsForgottenWhenTheServiceStarts_ButOtherErrorsStayWhileItRuns()
+        {
+            var monitor = new Mock<IProcessMonitorManagerService>(MockBehavior.Loose);
+            var viewModel = CreateViewModel(monitor: monitor);
+            void Running() => monitor.Raise(service => service.ServiceStatusChanged += null, new ServiceStatusEventArgs(true, "Running", null, null));
+            await viewModel.AddAssociationAsync();
+            Assert.True(viewModel.HasError);
+            Running();
+            Assert.False(viewModel.HasError);
+
+            await viewModel.AddAssociationAsync();
+            Running();
+            Assert.True(viewModel.HasError);
+        }
+
+        // An imported file can hold the same rules, with the same dates, edited by hand.
+        [Fact]
+        public async Task ReloadingTheData_ShowsARuleChangedWithoutANewDate()
+        {
+            var associations = new FakeAssociations(Rule("a1", "game.exe"));
+            var viewModel = CreateViewModel(associations: associations.Mock);
+            ClearSelectionWhenTheRowsChange(viewModel);
+            await viewModel.LoadDataAsync();
+            viewModel.SelectedAssociation = viewModel.Associations[0];
+
+            associations.Rules[0].PowerPlanGuid = "plan-2";
+            await viewModel.LoadDataAsync();
+
+            Assert.Equal("plan-2", viewModel.Associations[0].PowerPlanGuid);
+            Assert.Equal("plan-2", viewModel.SelectedPowerPlan?.Guid);
+        }
+
         private static ProcessPowerPlanAssociation Rule(string id, string executable) =>
             new(executable, "plan-1", "Plan 1") { Id = id };
 
