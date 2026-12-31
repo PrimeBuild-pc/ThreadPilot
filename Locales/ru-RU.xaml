@@ -182,7 +182,7 @@
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">Планы электропитания</sys:String>
     <sys:String x:Key="PowerPlanView_Subtitle">Смена активной схемы Windows или импорт файлов .pow.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows Планы электропитания</sys:String>
+    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Планы электропитания Windows</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">Выберите план Windows, чтобы активировать его.</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">Установить как активный план Windows</sys:String>
     <sys:String x:Key="PowerPlanView_SetActiveTooltip">Измените активный план электропитания Windows на выбранный план.</sys:String>

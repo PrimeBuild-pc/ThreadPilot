@@ -17,7 +17,7 @@
     <!-- MainWindow Navigation -->
     <sys:String x:Key="MainWindow_NavProcess">Processi</sys:String>
     <sys:String x:Key="MainWindow_NavMasks">Maschere CPU</sys:String>
-    <sys:String x:Key="MainWindow_NavPower">Piani energetici</sys:String>
+    <sys:String x:Key="MainWindow_NavPower">Piani di alimentazione</sys:String>
     <sys:String x:Key="MainWindow_NavRules">Regole</sys:String>
     <sys:String x:Key="MainWindow_NavDiagnostics">Diagnostica</sys:String>
     <sys:String x:Key="MainWindow_NavActivity">Attività</sys:String>
@@ -182,20 +182,20 @@
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">Piani di alimentazione</sys:String>
     <sys:String x:Key="PowerPlanView_Subtitle">Cambia il piano Windows attivo o importa file .pow.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows Piani di alimentazione</sys:String>
-    <sys:String x:Key="PowerPlanView_SelectActiveTip">Seleziona il piano Windows da rendere attivo.</sys:String>
+    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Piani di alimentazione di Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_SelectActiveTip">Scegli il piano da attivare.</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">Imposta come piano Windows attivo</sys:String>
     <sys:String x:Key="PowerPlanView_SetActiveTooltip">Modificare il piano di alimentazione attivo Windows con il piano selezionato</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Aggiorna i piani</sys:String>
-    <sys:String x:Key="PowerPlanView_RefreshTooltip">Aggiorna l'elenco delle combinazioni di risparmio energia disponibili</sys:String>
+    <sys:String x:Key="PowerPlanView_RefreshTooltip">Aggiorna l'elenco dei piani</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">Piani di alimentazione personalizzati</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">File .pow locali pronti per essere importati in Windows.</sys:String>
     <sys:String x:Key="PowerPlanView_ImportSelected">Importa file .pow selezionati</sys:String>
     <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">Importa il file .pow personalizzato selezionato in Windows</sys:String>
-    <sys:String x:Key="PowerPlanView_AddFile">Aggiungi il file .pow</sys:String>
-    <sys:String x:Key="PowerPlanView_AddFileTooltip">Aggiungi un nuovo file di combinazione di risparmio energia personalizzato alla libreria personalizzata</sys:String>
+    <sys:String x:Key="PowerPlanView_AddFile">Aggiungi file .pow</sys:String>
+    <sys:String x:Key="PowerPlanView_AddFileTooltip">Copia un file .pow nella raccolta di ThreadPilot</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Altri piani?</sys:String>
-    <sys:String x:Key="PowerPlanView_MorePlansTooltip">Scopri altri piani energetici della community su Discord.</sys:String>
+    <sys:String x:Key="PowerPlanView_MorePlansTooltip">Scopri altri piani di alimentazione della community su Discord.</sys:String>
     <sys:String x:Key="PowerPlanView_Delete">Elimina</sys:String>
     <sys:String x:Key="PowerPlanView_Active">Attivo</sys:String>
 
@@ -1222,18 +1222,18 @@
     <sys:String x:Key="Msg_Performance_RuleUpdatedForFromHotspot">Regola di {0} aggiornata dal pannello dei processi più pesanti.</sys:String>
     <sys:String x:Key="Msg_Performance_FailedToCreateRuleFrom">Impossibile creare una regola dal processo selezionato</sys:String>
     <sys:String x:Key="Msg_Performance_NoAutomationRuleMatchesThis">Nessuna regola di automazione corrisponde ancora a questo eseguibile.</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_LoadingPowerPlans">Caricamento delle combinazioni di risparmio energia...</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_PowerPlansLoaded">Combinazioni di risparmio energia caricate.</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_SettingActivePowerPlanTo">Attivazione della combinazione {0}...</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_PowerPlanApplied">Combinazione di risparmio energia applicata: {0}.</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_ImportingCustomPowerPlan">Importazione della combinazione personalizzata {0}...</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_PowerPlanImported">Combinazione di risparmio energia importata: {0}.</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_SelectCustomPowerPlan">Seleziona una combinazione personalizzata</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">Aggiunta del file della combinazione personalizzata...</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">Combinazione personalizzata aggiunta alla raccolta.</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">Eliminazione della combinazione {0}...</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">Combinazione di risparmio energia eliminata: {0}.</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">Combinazioni di risparmio energia aggiornate.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_LoadingPowerPlans">Caricamento dei piani di alimentazione...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerPlansLoaded">Piani di alimentazione caricati.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_SettingActivePowerPlanTo">Attivazione del piano {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerPlanApplied">Piano attivato: {0}.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_ImportingCustomPowerPlan">Importazione del piano {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerPlanImported">Piano importato: {0}.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_SelectCustomPowerPlan">Seleziona un file .pow</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">Aggiunta del file .pow...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">File .pow aggiunto alla raccolta.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">Eliminazione del piano {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">Piano eliminato: {0}.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">Piani di alimentazione aggiornati.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Caricamento dati...</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorLoadingData">Errore durante il caricamento dei dati: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectAnExecutableAnd">Seleziona un eseguibile e una combinazione di risparmio energia</sys:String>
@@ -1474,7 +1474,7 @@
     <sys:String x:Key="Msg_PowerPlan_PowerPlanImmediateRefreshError">Errore di aggiornamento immediato del piano di alimentazione: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_ErrorLoadingPowerPlans">Errore nel caricamento dei piani di alimentazione: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_ErrorRefreshingPowerPlans">Errore nell'aggiornamento dei piani di alimentazione: {0}</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_FailedToSetPowerPlan">Impossibile impostare il piano di alimentazione {0}</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_FailedToSetPowerPlan">Impossibile attivare il piano di alimentazione {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_FailedToImportPowerPlan">Impossibile importare il piano di alimentazione {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_ErrorImportingPowerPlan">Errore nell'importazione del piano di alimentazione: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_FailedToAddCustomPower">Impossibile aggiungere il file del piano di alimentazione personalizzato.</sys:String>
@@ -1753,20 +1753,20 @@
     <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Crea piano senza C-States</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU sempre al 100% (C-States disattivati): più calore e più consumo.</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">Informazioni sul piano Anti-stutter</sys:String>
-    <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">Cosa fa: crea una copia del piano energetico attivo che tiene il processore al 100% con il core parking disattivato e gli chiede di privilegiare le prestazioni. Disattiva anche il risparmio energetico di quel piano: USB, PCI Express, dischi, scheda wireless, schermo, sospensione e ibernazione.&#10;&#10;Il pulsante separato “Disattiva risparmio energetico dei dispositivi” impedisce a Windows di spegnere USB, rete e altri dispositivi. Vale sempre, non solo durante il gioco, finché non lo ripristini.&#10;&#10;Cosa non aspettarsi: gli FPS medi non aumentano e possono essere leggermente più bassi. Aspettati più calore, più consumo e meno autonomia a batteria.&#10;&#10;Risolve un problema specifico in casi specifici, come lo stutter nella mappa lobby affollata di Fiesta Online. Provalo quando il normale piano di Windows lascia stutter visibile o frame time irregolari, poi confronta con e senza.</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">Cosa fa: crea una copia del piano di alimentazione attivo che tiene il processore al 100% con il core parking disattivato e gli chiede di privilegiare le prestazioni. Disattiva anche il risparmio energetico di quel piano: USB, PCI Express, dischi, scheda wireless, schermo, sospensione e ibernazione.&#10;&#10;Il pulsante separato “Disattiva risparmio energetico dei dispositivi” impedisce a Windows di spegnere USB, rete e altri dispositivi. Vale sempre, non solo durante il gioco, finché non lo ripristini.&#10;&#10;Cosa non aspettarsi: gli FPS medi non aumentano e possono essere leggermente più bassi. Aspettati più calore, più consumo e meno autonomia a batteria.&#10;&#10;Risolve un problema specifico in casi specifici, come lo stutter nella mappa lobby affollata di Fiesta Online. Provalo quando il normale piano di Windows lascia stutter visibile o frame time irregolari, poi confronta con e senza.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerOff" xml:space="preserve">Disattiva risparmio energetico dei dispositivi</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Impedisce a Windows di spegnere USB, rete e altri dispositivi per risparmiare energia. Vale sempre, finché non lo ripristini.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Ripristina risparmio energetico dei dispositivi</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">Riattiva il risparmio energetico solo sui dispositivi modificati da ThreadPilot.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Tiene il processore al 100% con il core parking disattivato e disattiva il risparmio energetico di questo piano (USB, PCI Express, dischi, wireless, schermo, sospensione).&#10;&#10;Non è un aumento generale degli FPS: associalo a un gioco e confronta. Gli FPS medi possono essere leggermente più bassi; valutalo con 1% low e frame time. Aspettati più calore e consumo.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Come Anti-stutter, e in più tiene svegli tutti i core (C-States disattivati).&#10;&#10;Temperatura e consumo a riposo sono più alti e alcune CPU raggiungono un boost più basso. Evitalo su un portatile a batteria. Provalo gioco per gioco.</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">Windows oggi può spegnere {0} dispositivo/i per risparmiare energia (USB, rete e altri).&#10;&#10;Disattivarlo? Non fa parte di un piano energetico: vale sempre, anche senza giochi aperti, finché non lo ripristini da qui.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">Dispositivi che Windows può spegnere per risparmiare energia: {0} (USB, rete e altri).&#10;&#10;Disattivare il loro risparmio energetico? Non fa parte di un piano di alimentazione: vale sempre, anche senza giochi aperti, finché non lo ripristini da qui.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerNone" xml:space="preserve">Nessun dispositivo permette a Windows di spegnerlo: niente da cambiare.</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_DevicePowerOffDone" xml:space="preserve">Risparmio energetico disattivato su {0} dispositivo/i.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerOffDone" xml:space="preserve">Risparmio energetico disattivato. Dispositivi: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerNothingToRestore" xml:space="preserve">ThreadPilot non ha disattivato il risparmio energetico di nessun dispositivo: niente da ripristinare.</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_DevicePowerRestored" xml:space="preserve">Risparmio energetico ripristinato su {0} dispositivo/i.</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_DevicePowerRefused" xml:space="preserve">{0} dispositivo/i hanno rifiutato la modifica.</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_DevicePowerMissing" xml:space="preserve">{0} dispositivo/i non collegati: ripristina di nuovo quando lo saranno.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerRestored" xml:space="preserve">Risparmio energetico ripristinato. Dispositivi: {0}.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerRefused" xml:space="preserve">Dispositivi che hanno rifiutato la modifica: {0}.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DevicePowerMissing" xml:space="preserve">Dispositivi non collegati: {0}. Ripristina di nuovo quando lo saranno.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerFailed" xml:space="preserve">Impossibile modificare il risparmio energetico dei dispositivi</sys:String>
     <sys:String x:Key="Msg_PowerPlan_SettingsSkipped" xml:space="preserve">Impostazioni assenti su questo PC, saltate: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AmdNote" xml:space="preserve">Sui Ryzen 5000 le correzioni nel BIOS contano più del piano: aggiorna l'AGESA, imposta XMP/EXPO con FCLK 1:1 e Power Supply Idle Control = Typical Current Idle.</sys:String>
@@ -1777,12 +1777,12 @@
     <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} creato, non attivato. Associalo a un gioco nella pagina Regole.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} esisteva già: le impostazioni sono state riscritte. Associalo a un gioco nella pagina Regole.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Impossibile creare il piano {0}</sys:String>
-    <sys:String x:Key="PowerPlanView_PowerMode">Modalità di alimentazione</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerMode">Modalità risparmio energia</sys:String>
     <sys:String x:Key="PowerPlanView_PowerModeHelp">Vale per l’alimentazione in uso (rete o batteria). Questo PC usa Modern Standby, dove la modalità conta più del piano.</sys:String>
-    <sys:String x:Key="PowerMode_Efficiency">Massima efficienza energetica</sys:String>
-    <sys:String x:Key="PowerMode_Balanced">Bilanciata</sys:String>
+    <sys:String x:Key="PowerMode_Efficiency">Miglior efficienza energetica</sys:String>
+    <sys:String x:Key="PowerMode_Balanced">Bilanciato</sys:String>
     <sys:String x:Key="PowerMode_Performance">Prestazioni ottimali</sys:String>
     <sys:String x:Key="PowerMode_Unchanged">Lascia com’è</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Modalità di alimentazione: {0}</sys:String>
-    <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows non ha cambiato la modalità di alimentazione.</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Modalità risparmio energia: {0}</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows non ha cambiato la modalità risparmio energia.</sys:String>
 </ResourceDictionary>

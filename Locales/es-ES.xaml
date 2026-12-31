@@ -182,7 +182,7 @@
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">Planes de energía</sys:String>
     <sys:String x:Key="PowerPlanView_Subtitle">Cambia el plan activo de Windows o importa archivos .pow.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows Planes de energía</sys:String>
+    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Planes de energía de Windows</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">Seleccione el plan Windows para activarlo.</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">Establecer como plan activo Windows</sys:String>
     <sys:String x:Key="PowerPlanView_SetActiveTooltip">Cambie el plan de energía activo Windows al plan seleccionado</sys:String>
