@@ -95,7 +95,7 @@ namespace ThreadPilot.Services
         // The topology provider does not fill in the brand ("Unknown"), so a brand only counts when both sides
         // have one; otherwise any rule written with a brand (a hand-edited file, an import) was flagged on the
         // very CPU it was made for. Core counts and the processor list still catch a real CPU change.
-        private static bool IsDifferentKnownBrand(string? saved, string? current) =>
+        internal static bool IsDifferentKnownBrand(string? saved, string? current) =>
             IsKnownBrand(saved) && IsKnownBrand(current) && !string.Equals(saved, current, StringComparison.OrdinalIgnoreCase);
 
         private static bool IsKnownBrand(string? brand) =>
