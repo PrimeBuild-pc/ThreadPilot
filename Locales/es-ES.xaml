@@ -1032,8 +1032,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. Sin ThreadPilot: en el Editor del Registro abre la clave del dispositivo indicada abajo, elimina Affinity Policy y devuelve MSISupported en MessageSignaledInterruptProperties a su valor anterior.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">Todos los dispositivos</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} envía sus interrupciones a {1}, núcleos que usa el juego en ejecución.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">Una actualización de controladores eliminó la configuración de interrupciones de ThreadPilot para: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">La configuración de interrupciones elegida en ThreadPilot ya no está en vigor para: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot establecerá el núcleo de interrupciones de {0} dispositivos. Windows debe reiniciarse para que el cambio surta efecto. Si un dispositivo deja de funcionar, usa Restaurar en esta página, también en modo seguro. ¿Continuar?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot volverá a escribir la configuración de interrupciones que habías elegido para: {0}. Los valores que otro programa haya establecido mientras tanto se reemplazan. Windows debe reiniciarse para que el cambio surta efecto. Si un dispositivo deja de funcionar, usa Restaurar en esta página, también en modo seguro. ¿Continuar?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} ya tiene una afinidad de interrupciones establecida por otra herramienta. ¿Reemplazarla? Windows debe reiniciarse para que el cambio surta efecto.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: ¿{1}? Windows debe reiniciarse para que el cambio surta efecto. Si el dispositivo deja de funcionar, usa Restaurar en esta página, también en modo seguro.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">¿Restablecer los valores originales de interrupciones y RSS de todos los dispositivos que cambió ThreadPilot? Windows debe reiniciarse para que el cambio surta efecto.</sys:String>
@@ -1450,7 +1451,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">Desactivando la prioridad forzada mediante el Registro para {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">No se pudo activar la prioridad forzada mediante el Registro para {0}</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">No se pudo desactivar la prioridad forzada mediante el Registro para {0}</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">Volver a aplicar tras el restablecimiento del controlador</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">Preparando la secuencia de inicio.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">Inicializando la ventana principal...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">Deteniendo la supervisión de la automatización...</sys:String>
@@ -1561,6 +1561,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: la CPU {1} está fuera del intervalo que acepta el controlador.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: se necesita al menos un procesador RSS.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: el controlador no expone {1}.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: no está presente, su configuración se dejó como está.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot debe ejecutarse como administrador para cambiar los ajustes de interrupciones.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">No se admiten PC con más de 64 procesadores lógicos.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows rechazó el cambio ({0}). Los valores escritos en este paso se han restituido.</sys:String>

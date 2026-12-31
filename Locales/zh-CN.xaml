@@ -1032,8 +1032,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. 不使用 ThreadPilot：在注册表编辑器中打开下方的设备项，删除 Affinity Policy，并将 MessageSignaledInterruptProperties 下的 MSISupported 恢复为之前的值。</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">所有设备</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} 将中断发送到 {1}，这些是正在运行的游戏使用的核心。</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">驱动程序更新移除了 ThreadPilot 为以下设备设置的中断：{0}。</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">在 ThreadPilot 中选择的中断设置对以下设备已不再生效：{0}。</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot 将设置 {0} 个设备的中断核心。Windows 必须重启才能使更改生效。如果某个设备停止工作，请在此页面使用“还原”，安全模式下同样可用。是否继续？</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot 将重新写入您为以下设备选择的中断设置：{0}。其间由其他程序设置的值会被替换。Windows 必须重启才能使更改生效。如果某个设备停止工作，请在此页面使用“还原”，安全模式下同样可用。是否继续？</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} 已有其他工具设置的中断亲和性。要替换吗？Windows 必须重启才能使更改生效。</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}：{1}？Windows 必须重启才能使更改生效。如果设备停止工作，请在此页面使用“还原”，在安全模式下也可以。</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">要恢复 ThreadPilot 更改过的所有设备的原始中断和 RSS 值吗？Windows 必须重启才能使更改生效。</sys:String>
@@ -1450,7 +1451,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">正在为 {0} 停用注册表强制优先级...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">无法为 {0} 启用注册表强制优先级</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">无法为 {0} 停用注册表强制优先级</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">驱动程序重置后重新应用</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">正在准备启动序列。</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">正在初始化主窗口...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">正在停止自动化监控...</sys:String>
@@ -1561,6 +1561,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}：CPU {1} 超出驱动程序接受的范围。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}：至少需要一个 RSS 处理器。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}：驱动程序未提供 {1}。</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}：设备不存在，其设置保持不变。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot 必须以管理员身份运行才能更改中断设置。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">不支持超过 64 个逻辑处理器的电脑。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows 拒绝了更改（{0}）。本步骤写入的值已恢复。</sys:String>

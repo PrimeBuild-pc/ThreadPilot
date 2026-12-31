@@ -1032,8 +1032,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. Senza ThreadPilot: nell'Editor del Registro apri la chiave del dispositivo qui sotto, elimina Affinity Policy e rimetti MSISupported sotto MessageSignaledInterruptProperties al valore precedente.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">Tutti i dispositivi</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} invia i suoi interrupt a {1}, core usati dal gioco in esecuzione.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">Un aggiornamento dei driver ha rimosso le impostazioni degli interrupt di ThreadPilot per: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">Le impostazioni degli interrupt scelte in ThreadPilot non sono più in vigore per: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot imposterà il core degli interrupt di {0} dispositivi. Windows deve riavviarsi perché la modifica abbia effetto. Se un dispositivo smette di funzionare, usa Ripristina in questa pagina, anche in Modalità provvisoria. Continuare?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot riscriverà le impostazioni degli interrupt che avevi scelto per: {0}. I valori impostati nel frattempo da un altro programma vengono sostituiti. Windows deve riavviarsi perché la modifica abbia effetto. Se un dispositivo smette di funzionare, usa Ripristina in questa pagina, anche in Modalità provvisoria. Continuare?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} ha già un'affinità degli interrupt impostata da un altro strumento. Sostituirla? Windows deve riavviarsi perché la modifica abbia effetto.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? Windows deve riavviarsi perché la modifica abbia effetto. Se il dispositivo smette di funzionare, usa Ripristina in questa pagina, anche in Modalità provvisoria.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">Rimettere i valori originali di interrupt e RSS di tutti i dispositivi modificati da ThreadPilot? Windows deve riavviarsi perché la modifica abbia effetto.</sys:String>
@@ -1450,7 +1451,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">Disattivazione dell'imposizione della priorità tramite registro per {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">Impossibile attivare l'imposizione della priorità tramite registro per {0}</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">Impossibile disattivare l'imposizione della priorità tramite registro per {0}</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">Riapplica dopo il ripristino del driver</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">Preparazione della sequenza di avvio.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">Inizializzazione della finestra principale...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">Arresto del monitoraggio dell'automazione...</sys:String>
@@ -1561,6 +1561,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: la CPU {1} è fuori dall'intervallo accettato dal driver.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: serve almeno un processore RSS.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: il driver non espone {1}.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: non presente, le sue impostazioni sono state lasciate come sono.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot deve essere eseguito come amministratore per modificare le impostazioni degli interrupt.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">I PC con più di 64 processori logici non sono supportati.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows ha rifiutato la modifica ({0}). I valori scritti in questo passaggio sono stati ripristinati.</sys:String>

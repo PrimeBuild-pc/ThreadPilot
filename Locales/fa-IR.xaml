@@ -1022,8 +1022,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">۳. بدون ThreadPilot: در Registry Editor کلید دستگاه زیر را باز کنید، Affinity Policy را حذف کنید و MSISupported را زیر MessageSignaledInterruptProperties به مقدار قبلی برگردانید.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">همه دستگاه‌ها</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} وقفه‌هایش را به {1} می‌فرستد؛ هسته‌هایی که بازی در حال اجرا استفاده می‌کند.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">یک به‌روزرسانی درایور تنظیمات وقفه ThreadPilot را حذف کرده است برای: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">تنظیمات وقفه‌ای که در ThreadPilot انتخاب شده بود دیگر برای این موارد برقرار نیست: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot هسته وقفه {0} دستگاه را تعیین می‌کند. برای اعمال باید ویندوز راه‌اندازی مجدد شود. اگر دستگاهی از کار افتاد، از «بازیابی» در این صفحه استفاده کنید، حتی در Safe Mode. ادامه می‌دهید؟</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot تنظیمات وقفه‌ای را که انتخاب کرده بودید دوباره برای این موارد می‌نویسد: {0}. مقادیری که در این میان برنامه دیگری تعیین کرده جایگزین می‌شوند. برای اعمال باید ویندوز راه‌اندازی مجدد شود. اگر دستگاهی از کار افتاد، از «بازیابی» در این صفحه استفاده کنید، حتی در Safe Mode. ادامه می‌دهید؟</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} وابستگی وقفه‌ای دارد که ابزار دیگری تنظیم کرده است. بازنویسی شود؟ برای اعمال باید ویندوز راه‌اندازی مجدد شود.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}؟ برای اعمال باید ویندوز راه‌اندازی مجدد شود. اگر دستگاه از کار افتاد، از «بازیابی» در این صفحه استفاده کنید، حتی در Safe Mode.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">مقادیر اصلی وقفه و RSS همه دستگاه‌هایی که ThreadPilot تغییر داده بازگردانده شوند؟ برای اعمال باید ویندوز راه‌اندازی مجدد شود.</sys:String>
@@ -1440,7 +1441,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">در حال غیرفعال کردن اجبار اولویت رجیستری برای {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">فعال کردن اجبار اولویت رجیستری برای {0} ممکن نشد</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">غیرفعال کردن اجبار اولویت رجیستری برای {0} ممکن نشد</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">اعمال دوباره پس از بازنشانی درایور</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">در حال آماده‌سازی توالی راه‌اندازی.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">در حال مقداردهی اولیه پنجره اصلی...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">در حال توقف پایش خودکارسازی...</sys:String>
@@ -1551,6 +1551,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: CPU {1} خارج از بازه پذیرفته‌شده درایور است.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: دست‌کم یک پردازنده RSS لازم است.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: درایور {1} را ارائه نمی‌کند.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: موجود نیست، تنظیماتش دست‌نخورده ماند.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">برای تغییر تنظیمات وقفه باید ThreadPilot را با دسترسی مدیر اجرا کنید.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">رایانه‌های دارای بیش از 64 پردازنده منطقی پشتیبانی نمی‌شوند.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows تغییر را نپذیرفت ({0}). مقدارهای نوشته‌شده در این مرحله بازگردانده شدند.</sys:String>

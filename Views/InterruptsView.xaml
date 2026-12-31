@@ -129,10 +129,10 @@
                     <TextBlock Text="{DynamicResource InterruptsView_RestartPending}" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}"/>
                 </Border>
                 <Border Style="{StaticResource InterruptBannerStyle}"
-                        Visibility="{Binding ResetByDriverText, Converter={StaticResource StringToVisibilityConverter}}">
+                        Visibility="{Binding ResetText, Converter={StaticResource StringToVisibilityConverter}}">
                     <DockPanel>
                         <Button DockPanel.Dock="Right" Content="{DynamicResource InterruptsView_ApplyAgain}" Command="{Binding ApplyAgainCommand}" Margin="12,0,0,0" VerticalAlignment="Center"/>
-                        <TextBlock Text="{Binding ResetByDriverText}" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{Binding ResetText}" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}"/>
                     </DockPanel>
                 </Border>
                 <Border Style="{StaticResource InterruptBannerStyle}"
@@ -408,7 +408,7 @@
                                             <TextBlock Text="{Binding BlockedReason}" Style="{StaticResource ReasonTextStyle}"/>
                                             <WrapPanel Margin="0,6,0,0">
                                                 <Button Content="{DynamicResource InterruptsView_ApplySuggested}" Command="{Binding ApplyCommand}" IsEnabled="{Binding CanApply}" Margin="0,0,8,0"/>
-                                                <Button Content="{DynamicResource InterruptsView_Restore}" Command="{Binding RestoreCommand}" IsEnabled="{Binding IsManaged}"/>
+                                                <Button Content="{DynamicResource InterruptsView_Restore}" Command="{Binding RestoreCommand}" IsEnabled="{Binding CanRestore}"/>
                                             </WrapPanel>
                                         </StackPanel>
                                     </Border>
@@ -507,7 +507,7 @@
                                                 <Button Content="{DynamicResource InterruptsView_Apply}" Command="{Binding ApplyCommand}" IsEnabled="{Binding CanSetAffinity}" Margin="0,0,6,4"/>
                                                 <Button Content="{Binding MsiToggleText}" Command="{Binding ToggleMsiCommand}" IsEnabled="{Binding CanToggleMsi}" Margin="0,0,6,4"/>
                                                 <Button Content="{Binding EnableToggleText}" Command="{Binding ToggleEnabledCommand}" IsEnabled="{Binding CanToggleEnabled}" Margin="0,0,6,4"/>
-                                                <Button Content="{DynamicResource InterruptsView_Restore}" Command="{Binding RestoreCommand}" IsEnabled="{Binding IsManaged}" Margin="0,0,6,4"/>
+                                                <Button Content="{DynamicResource InterruptsView_Restore}" Command="{Binding RestoreCommand}" IsEnabled="{Binding CanRestore}" Margin="0,0,6,4"/>
                                             </WrapPanel>
                                         </StackPanel>
                                     </Border>

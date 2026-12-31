@@ -1032,8 +1032,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. Ohne ThreadPilot: Öffnen Sie im Registrierungs-Editor den Geräteschlüssel unten, löschen Sie Affinity Policy und setzen Sie MSISupported unter MessageSignaledInterruptProperties auf den vorherigen Wert zurück.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">Alle Geräte</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} sendet seine Interrupts an {1}, Kerne, die das laufende Spiel nutzt.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">Ein Treiberupdate hat die Interrupt-Einstellungen von ThreadPilot entfernt für: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">Die in ThreadPilot gewählten Interrupt-Einstellungen sind nicht mehr wirksam für: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot legt den Interrupt-Kern von {0} Geräten fest. Windows muss neu starten, damit die Änderung wirksam wird. Funktioniert ein Gerät nicht mehr, nutzen Sie Wiederherstellen auf dieser Seite, auch im abgesicherten Modus. Fortfahren?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot schreibt die von Ihnen gewählten Interrupt-Einstellungen erneut für: {0}. Werte, die ein anderes Programm inzwischen gesetzt hat, werden ersetzt. Windows muss neu starten, damit die Änderung wirksam wird. Funktioniert ein Gerät nicht mehr, nutzen Sie Wiederherstellen auf dieser Seite, auch im abgesicherten Modus. Fortfahren?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} hat bereits eine Interrupt-Affinität, die ein anderes Tool gesetzt hat. Ersetzen? Windows muss neu starten, damit die Änderung wirksam wird.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? Windows muss neu starten, damit die Änderung wirksam wird. Wenn das Gerät nicht mehr funktioniert, nutze Wiederherstellen auf dieser Seite, auch im abgesicherten Modus.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">Die ursprünglichen Interrupt- und RSS-Werte aller von ThreadPilot geänderten Geräte wiederherstellen? Windows muss neu starten, damit die Änderung wirksam wird.</sys:String>
@@ -1450,7 +1451,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">Erzwingen der Priorität über die Registrierung für {0} wird deaktiviert...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">Erzwingen der Priorität über die Registrierung für {0} konnte nicht aktiviert werden</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">Erzwingen der Priorität über die Registrierung für {0} konnte nicht deaktiviert werden</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">Nach Zurücksetzen des Treibers erneut anwenden</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">Startsequenz wird vorbereitet.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">Hauptfenster wird initialisiert...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">Automatisierungsüberwachung wird beendet...</sys:String>
@@ -1561,6 +1561,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: CPU {1} liegt außerhalb des vom Treiber akzeptierten Bereichs.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: Mindestens ein RSS-Prozessor ist erforderlich.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: Der Treiber stellt {1} nicht bereit.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: nicht vorhanden, die Einstellungen blieben unverändert.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot muss als Administrator ausgeführt werden, um Interrupteinstellungen zu ändern.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">PCs mit mehr als 64 logischen Prozessoren werden nicht unterstützt.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows hat die Änderung abgelehnt ({0}). Die in diesem Schritt geschriebenen Werte wurden zurückgesetzt.</sys:String>

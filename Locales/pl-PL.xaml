@@ -1022,8 +1022,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. Bez ThreadPilot: w Edytorze rejestru otwórz poniższy klucz urządzenia, usuń Affinity Policy i przywróć poprzednią wartość MSISupported w MessageSignaledInterruptProperties.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">Wszystkie urządzenia</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} wysyła przerwania do {1}, czyli rdzeni używanych przez działającą grę.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">Aktualizacja sterownika usunęła ustawienia przerwań ThreadPilot dla: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">Ustawienia przerwań wybrane w ThreadPilot nie obowiązują już dla: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot ustawi rdzeń przerwań dla urządzeń ({0}). Aby zmiana zaczęła obowiązywać, Windows musi zostać uruchomiony ponownie. Jeśli urządzenie przestanie działać, użyj Przywróć na tej stronie, także w trybie awaryjnym. Kontynuować?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot zapisze ponownie wybrane przez Ciebie ustawienia przerwań dla: {0}. Wartości ustawione w międzyczasie przez inny program zostaną zastąpione. Aby zmiana zaczęła obowiązywać, Windows musi zostać uruchomiony ponownie. Jeśli urządzenie przestanie działać, użyj Przywróć na tej stronie, także w trybie awaryjnym. Kontynuować?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} ma już koligację przerwań ustawioną przez inne narzędzie. Zastąpić ją? Aby zmiana zaczęła obowiązywać, Windows musi zostać uruchomiony ponownie.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? Aby zmiana zaczęła obowiązywać, Windows musi zostać uruchomiony ponownie. Jeśli urządzenie przestanie działać, użyj Przywróć na tej stronie, także w trybie awaryjnym.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">Przywrócić pierwotne wartości przerwań i RSS wszystkich urządzeń zmienionych przez ThreadPilot? Aby zmiana zaczęła obowiązywać, Windows musi zostać uruchomiony ponownie.</sys:String>
@@ -1440,7 +1441,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">Wyłączanie wymuszania priorytetu przez Rejestr dla {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">Nie udało się włączyć wymuszania priorytetu przez Rejestr dla {0}</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">Nie udało się wyłączyć wymuszania priorytetu przez Rejestr dla {0}</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">Zastosuj ponownie po zresetowaniu sterownika</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">Przygotowywanie sekwencji uruchamiania.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">Inicjowanie okna głównego...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">Zatrzymywanie monitorowania automatyzacji...</sys:String>
@@ -1551,6 +1551,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: procesor {1} jest poza zakresem akceptowanym przez sterownik.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: wymagany jest co najmniej jeden procesor RSS.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: sterownik nie udostępnia {1}.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: brak urządzenia, jego ustawienia pozostawiono bez zmian.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">Aby zmieniać ustawienia przerwań, ThreadPilot musi działać jako administrator.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">Komputery z więcej niż 64 procesorami logicznymi nie są obsługiwane.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">System Windows odrzucił zmianę ({0}). Wartości zapisane w tym kroku zostały przywrócone.</sys:String>

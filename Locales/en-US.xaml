@@ -1032,8 +1032,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. Without ThreadPilot: in Registry Editor open the device's key below, delete Affinity Policy, and set MSISupported under MessageSignaledInterruptProperties back to its previous value.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">All devices</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} sends its interrupts to {1}, cores the running game uses.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">A driver update removed ThreadPilot's interrupt settings for: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">The interrupt settings chosen in ThreadPilot are no longer in effect for: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot will set the interrupt core of {0} devices. Windows must restart for the change to take effect. If a device stops working, use Restore on this page, also in Safe Mode. Continue?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot will write again the interrupt settings you had chosen for: {0}. Values set by another program in the meantime are replaced. Windows must restart for the change to take effect. If a device stops working, use Restore on this page, also in Safe Mode. Continue?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} already has an interrupt affinity set by another tool. Replace it? Windows must restart for the change to take effect.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? Windows must restart for the change to take effect. If the device stops working, use Restore on this page, also in Safe Mode.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">Put back the original interrupt and RSS values of every device ThreadPilot changed? Windows must restart for the change to take effect.</sys:String>
@@ -1450,7 +1451,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">Disabling registry priority enforcement for {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">Failed to enable registry priority enforcement for {0}</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">Failed to disable registry priority enforcement for {0}</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">Apply again after driver reset</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">Preparing startup sequence.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">Initializing main window...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">Stopping automation monitoring...</sys:String>
@@ -1561,6 +1561,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: CPU {1} is outside the range the driver accepts.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: at least one RSS processor is needed.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: the driver does not expose {1}.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: not present, its settings were left as they are.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot must run as administrator to change interrupt settings.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">PCs with more than 64 logical processors are not supported.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows refused the change ({0}). Values written in this step were put back.</sys:String>

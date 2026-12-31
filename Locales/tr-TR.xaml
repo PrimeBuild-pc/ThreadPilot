@@ -1022,8 +1022,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. ThreadPilot olmadan: Kayıt Defteri Düzenleyicisi'nde aşağıdaki aygıt anahtarını açın, Affinity Policy'yi silin ve MessageSignaledInterruptProperties altındaki MSISupported değerini önceki değerine geri getirin.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">Tüm aygıtlar</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} kesmelerini, çalışan oyunun kullandığı çekirdeklere gönderiyor: {1}.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">Bir sürücü güncellemesi şunun için ThreadPilot'un kesme ayarlarını kaldırdı: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">ThreadPilot'ta seçilen kesme ayarları şunun için artık geçerli değil: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot {0} aygıtın kesme çekirdeğini ayarlayacak. Değişikliğin etkili olması için Windows yeniden başlatılmalıdır. Bir aygıt çalışmayı durdurursa bu sayfadaki Geri yükle'yi kullanın (Güvenli Mod'da da). Devam edilsin mi?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot, seçtiğiniz kesme ayarlarını şunun için yeniden yazacak: {0}. Bu arada başka bir programın ayarladığı değerler değiştirilir. Değişikliğin etkili olması için Windows yeniden başlatılmalıdır. Bir aygıt çalışmayı durdurursa bu sayfadaki Geri yükle'yi kullanın (Güvenli Mod'da da). Devam edilsin mi?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} için başka bir araç zaten bir kesme benzeşimi ayarlamış. Değiştirilsin mi? Değişikliğin etkili olması için Windows yeniden başlatılmalıdır.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? Değişikliğin etkili olması için Windows yeniden başlatılmalıdır. Aygıt çalışmayı durdurursa bu sayfadaki Geri yükle'yi kullanın (Güvenli Mod'da da).</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">ThreadPilot'un değiştirdiği her aygıtın özgün kesme ve RSS değerleri geri getirilsin mi? Değişikliğin etkili olması için Windows yeniden başlatılmalıdır.</sys:String>
@@ -1440,7 +1441,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">{0} için Kayıt Defteri ile öncelik zorlama kapatılıyor...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">{0} için Kayıt Defteri ile öncelik zorlama açılamadı</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">{0} için Kayıt Defteri ile öncelik zorlama kapatılamadı</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">Sürücü sıfırlandıktan sonra yeniden uygula</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">Başlatma sırası hazırlanıyor.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">Ana pencere başlatılıyor...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">Otomasyon izlemesi durduruluyor...</sys:String>
@@ -1551,6 +1551,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: CPU {1}, sürücünün kabul ettiği aralığın dışında.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: en az bir RSS işlemcisi gerekir.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: sürücü {1} değerini sunmuyor.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: mevcut değil, ayarları olduğu gibi bırakıldı.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">Kesme ayarlarını değiştirmek için ThreadPilot yönetici olarak çalıştırılmalıdır.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">64'ten fazla mantıksal işlemcisi olan bilgisayarlar desteklenmiyor.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows değişikliği reddetti ({0}). Bu adımda yazılan değerler geri yüklendi.</sys:String>

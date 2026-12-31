@@ -1022,8 +1022,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. ללא ThreadPilot: בעורך הרישום פתח את מפתח ההתקן שלמטה, מחק את Affinity Policy, והחזר את MSISupported תחת MessageSignaledInterruptProperties לערכו הקודם.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">כל ההתקנים</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} שולח את הפסיקות שלו אל {1}, ליבות שהמשחק הפועל משתמש בהן.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">עדכון מנהל התקן הסיר את הגדרות הפסיקות של ThreadPilot עבור: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">הגדרות הפסיקות שנבחרו ב-ThreadPilot אינן בתוקף עוד עבור: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot יגדיר את ליבת הפסיקות של {0} התקנים. יש להפעיל מחדש את Windows כדי שהשינוי ייכנס לתוקף. אם התקן מפסיק לפעול, השתמש ב„שחזר” בדף זה, גם במצב בטוח. להמשיך?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot יכתוב שוב את הגדרות הפסיקות שבחרת עבור: {0}. ערכים שתוכנה אחרת קבעה בינתיים יוחלפו. יש להפעיל מחדש את Windows כדי שהשינוי ייכנס לתוקף. אם התקן מפסיק לפעול, השתמש ב„שחזר” בדף זה, גם במצב בטוח. להמשיך?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">ל-{0} כבר הוגדרה זיקת פסיקות על ידי כלי אחר. להחליף אותה? יש להפעיל מחדש את Windows כדי שהשינוי ייכנס לתוקף.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? יש להפעיל מחדש את Windows כדי שהשינוי ייכנס לתוקף. אם ההתקן מפסיק לפעול, השתמש ב„שחזר” בדף זה, גם במצב בטוח.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">להחזיר את ערכי הפסיקות וה-RSS המקוריים של כל התקן ש-ThreadPilot שינה? יש להפעיל מחדש את Windows כדי שהשינוי ייכנס לתוקף.</sys:String>
@@ -1440,7 +1441,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">משבית אכיפת עדיפות דרך הרישום עבור {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">לא ניתן היה להפעיל אכיפת עדיפות דרך הרישום עבור {0}</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">לא ניתן היה להשבית אכיפת עדיפות דרך הרישום עבור {0}</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">החלה מחדש לאחר איפוס מנהל ההתקן</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">מכין את רצף ההפעלה.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">מאתחל את החלון הראשי...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">עוצר את ניטור האוטומציה...</sys:String>
@@ -1551,6 +1551,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: מעבד {1} מחוץ לטווח שמנהל ההתקן מקבל.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: נדרש לפחות מעבד RSS אחד.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: מנהל ההתקן אינו חושף את {1}.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: לא קיים, ההגדרות שלו נשארו כפי שהן.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">יש להפעיל את ThreadPilot כמנהל מערכת כדי לשנות הגדרות פסיקה.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">מחשבים עם יותר מ-64 מעבדים לוגיים אינם נתמכים.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows סירב לשינוי ({0}). הערכים שנכתבו בשלב זה שוחזרו.</sys:String>

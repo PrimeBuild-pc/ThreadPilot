@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- Interrupts: **Apply again** now writes back the exact values you had chosen: interrupt core, MSI and RSS. Before, it applied the suggested layout to the interrupt cores only, so MSI and RSS stayed reset and a core picked by hand could change. It also notices values replaced by another program, says which settings no longer fit this PC, and keeps the first original values for Restore.
 - Modern Standby PCs: the Power Plans page now offers the Windows **power mode** (best power efficiency, balanced, best performance), and a rule can set one for its program. The mode is put back when no rule asks for it any more. Windows keeps one mode for AC and one for battery: only the one in use is changed (#198).
 - If Windows keeps another plan after a switch, ThreadPilot now reports the switch as failed instead of as done (#198).
 - Processes: choosing an order in **Sort by** now works after a column header was clicked. The header sort stayed in place and the choice did nothing (#244).
