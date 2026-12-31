@@ -202,54 +202,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">规则</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">自动化监控监视进程的启动/停止事件，并应用配置的电源计划、CPU 掩码和优先级规则。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">规则编辑器</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">从可执行文件或运行中的进程创建规则，以实现电源计划、CPU 掩码和优先级行为的自动化。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">可执行文件匹配:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">按路径匹配</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">按完整路径而不是仅按可执行文件名称匹配进程</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">浏览可执行文件</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">点击以从您的计算机选择可执行文件 (.exe)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">选择可执行文件。按路径匹配更精确；按名称匹配适用于任何具有该可执行文件名称的进程。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">使用运行中的进程:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">选择当前运行的进程以使用其可执行文件</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">使用运行中的进程</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">使用所选进程</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">使用所选运行中进程的可执行文件</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">规则电源计划 (全局切换):</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">当此规则匹配时，Windows 将切换全局活动电源计划。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">规则 CPU 掩码:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">可选: 选择在该进程启动时要应用的 CPU 掩码</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">规则优先级</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">更新</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">可选: 选择在该进程启动时要应用的进程优先级</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">关联优先级:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">当有多个匹配时，优先级较高的关联优先使用</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">添加规则</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">更新选定规则</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">更新所选的关联</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">清除选择</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">新建规则</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">添加为新规则</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">清除选定的可执行文件</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">当前规则</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">进程启动时 ThreadPilot 自动应用的设置。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">删除</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">删除所选关联</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">默认电源计划 (当无规则匹配时的后备方案)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">当没有关联的进程在运行时要使用的电源计划:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">设置默认电源计划</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">当没有关联的进程在运行时要使用的电源计划</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">规则生效前的计划</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">自动化监控设置</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">电源计划切换延迟 (毫秒):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">保存配置</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">电源计划切换延迟 (毫秒)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">尚无自动化规则</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">状态:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">监控</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">启动自动化监控</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">停止自动化监控</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">在运行自动化规则时应用于每个匹配的进程。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">仅应用于匹配的进程；它不会更改全局 Windows 电源计划。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">选定的可执行文件:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">描述:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">自动化服务</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">电源计划切换</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">进程规则</sys:String>
@@ -281,9 +261,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">可执行文件</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">电源计划</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">CPU 掩码</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">优先级</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">描述</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">进程优先级:</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">进程</sys:String>
@@ -880,6 +858,7 @@
     <sys:String x:Key="Rules_AllGames">所有游戏</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">尚未应用</sys:String>
     <sys:String x:Key="Rules_StatusApplied">已应用</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">已禁用</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">失败：{0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">访问被拒绝</sys:String>
     <sys:String x:Key="Rules_StatusProtected">被进程保护阻止</sys:String>

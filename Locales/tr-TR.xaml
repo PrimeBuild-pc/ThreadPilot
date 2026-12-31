@@ -200,54 +200,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Kurallar</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">Otomasyon izleme, işlem başlama/bitme olaylarını izler ve yapılandırılan güç planı, CPU maskesi ve öncelik kurallarını uygular.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">Kural düzenleyici</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">Güç planı, CPU maskesi ve öncelik davranışını otomatikleştirmek için bir yürütülebilir dosyadan veya çalışan bir işlemden kural oluşturun.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">Yürütülebilir dosya eşleşmesi:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">Yola göre eşleştir</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">İşlemleri yalnızca dosya adıyla değil tam yolla eşleştir</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">Yürütülebilir dosyaya göz at</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">Bilgisayarınızdan bir yürütülebilir dosya (.exe) seçmek için tıklayın</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">Bir yürütülebilir dosya seçin. Yola göre eşleştirme daha kesindir; ada göre eşleştirme o dosya adına sahip tüm işlemlere uygulanır.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Çalışan işlemi kullan:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">Yürütülebilir dosyasını kullanmak için çalışan bir işlem seçin</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Çalışan işlemi kullan</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">Seçili işlemi kullan</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">Seçili çalışan işlemin yürütülebilir dosyasını kullan</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">Kural güç planı (genel geçiş):</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">Bu kural eşleştiğinde Windows genel etkin güç planını değiştirir.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">Kural CPU maskesi:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">İsteğe bağlı: bu işlem başladığında uygulanacak bir CPU maskesi seçin</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">Kural önceliği</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">Güncelle</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">İsteğe bağlı: bu işlem başladığında uygulanacak işlem önceliğini seçin</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">İlişkilendirme önceliği:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">Birden fazlası eşleştiğinde yüksek öncelikli ilişkilendirmeler önceliklidir</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">Kural ekle</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">Seçili kuralı güncelle</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">Seçili ilişkilendirmeyi güncelle</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">Seçimi temizle</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">Yeni kural</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">Yeni kural olarak ekle</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">Seçili yürütülebilir dosyayı temizle</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">Geçerli kurallar</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">Bir işlem başladığında ThreadPilot'un otomatik olarak uyguladıkları.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">Kaldır</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">Seçili ilişkilendirmeyi kaldır</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">Varsayılan güç planı (hiçbir kural eşleşmediğinde)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">İlişkili hiçbir işlem çalışmadığında kullanılacak güç planı:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">Varsayılan güç planını ayarla</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">İlişkili hiçbir işlem çalışmadığında kullanılacak güç planı</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">Kuraldan önce etkin olan plan</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">Otomasyon izleme ayarları</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Güç planı değiştirme gecikmesi (ms):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">Yapılandırmayı kaydet</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Güç planı değiştirme gecikmesi (ms)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Henüz otomasyon kuralı yok</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">Durum:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">İzleniyor</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">İzleme</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">Otomasyon izlemeyi başlat</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">Otomasyon izlemeyi durdur</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">Otomasyon kuralı çalıştığında eşleşen her işleme uygulanır.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">Yalnızca eşleşen işlemlere uygulanır; genel Windows güç planını değiştirmez.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">Seçili yürütülebilir dosya:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">Açıklama:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">Otomasyon hizmeti</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Güç planı değiştirme</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">İşlem kuralları</sys:String>
@@ -277,9 +257,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">Yürütülebilir dosya</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">Güç planı</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">CPU maskesi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">Öncelik</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">Açıklama</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">İşlem önceliği:</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">İşlemler</sys:String>
@@ -1679,6 +1657,7 @@
     <sys:String x:Key="Rules_AllGames">Tüm oyunlar</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">Henüz uygulanmadı</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Uygulandı</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">Devre dışı</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">Başarısız: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">erişim engellendi</sys:String>
     <sys:String x:Key="Rules_StatusProtected">işlem koruması engelledi</sys:String>

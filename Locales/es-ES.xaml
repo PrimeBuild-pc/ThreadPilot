@@ -202,54 +202,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Reglas</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">El monitoreo de automatización observa los eventos de inicio/detención del proceso y aplica el plan de energía configurado, la máscara CPU y las reglas de prioridad.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">Editor de reglas</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">Cree una regla a partir de un proceso ejecutable o en ejecución para automatizar el plan de energía, la máscara CPU y el comportamiento prioritario.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">Coincidencia ejecutable:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">Emparejar por ruta</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">Haga coincidir los procesos por ruta completa en lugar de solo por el nombre del ejecutable</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">Buscar ejecutable</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">Haga clic para seleccionar un archivo ejecutable (.exe) desde su computadora</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">Elija un ejecutable. La coincidencia por ruta es más precisa; la coincidencia por nombre se aplica a cualquier proceso con ese nombre ejecutable.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Utilice el proceso en ejecución:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">Seleccione un proceso actualmente en ejecución para usar su ejecutable</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Utilice el proceso en ejecución</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">Usar el proceso seleccionado</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">Utilice el ejecutable del proceso en ejecución seleccionado</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">Plan de energía de reglas (cambio global):</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">Cuando esta regla coincide, Windows cambia el plan de energía activo global.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">Regla CPU Máscara:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">Opcional: seleccione una máscara CPU para aplicar cuando comience este proceso</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">Prioridad de regla</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">Actualizar</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">Opcional: seleccione la prioridad del proceso que se aplicará cuando comience este proceso.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">Prioridad de la asociación:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">Las asociaciones de mayor prioridad tienen prioridad cuando hay coincidencias múltiples</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">Agregar regla</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">Actualizar regla seleccionada</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">Actualizar la asociación seleccionada</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">Borrar selección</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">Nueva regla</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">Agregar como nueva</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">Borrar el ejecutable seleccionado</sys:String>
 
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">Reglas actuales</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">Lo que ThreadPilot aplica automáticamente cuando se inicia un proceso.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">Quitar</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">Eliminar la asociación seleccionada</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">Plan de energía predeterminado (alternativo cuando ninguna regla coincide)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">Plan de energía a utilizar cuando no se estén ejecutando procesos asociados:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">Establecer plan de energía predeterminado</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">Plan de energía a utilizar cuando no se estén ejecutando procesos asociados</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">Plan activo antes de la regla</sys:String>
 
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">Configuración de monitoreo de automatización</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Retraso en el cambio del plan de energía (ms):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">Guardar configuración</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Retraso en el cambio del plan de energía (ms)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Aún no hay reglas de automatización</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">Estado:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">Supervisión</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">Iniciar monitoreo de automatización</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">Detener el monitoreo de automatización</sys:String>
 
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">Se aplica a cada proceso coincidente cuando se ejecuta la regla de automatización.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">Aplicado únicamente a procesos de casación; no cambia el plan de energía global Windows.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">Ejecutable seleccionado:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">Descripción:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">Servicio de automatización</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Cambio de plan de energía</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Reglas de procesos</sys:String>
@@ -278,12 +258,10 @@
     <sys:String x:Key="Rules_TopologyReviewWarning">Estas reglas fijan núcleos de una CPU distinta de la actual, así que su selección puede no significar lo mismo que cuando se guardaron: {0}. Vuelve a fijar sus núcleos con una máscara guardada abajo.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleSave">Guardar cambios</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoSavedRules">Aún no hay reglas de proceso guardadas. Haz clic derecho en un proceso en la pestaña Procesos y elige Reglas para guardar una.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">ejecutable</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">Ejecutable</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">Plan de energía</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">Máscara de CPU</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">Prioridad</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">Descripción</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">Prioridad del proceso:</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">Procesos</sys:String>
@@ -880,6 +858,7 @@
     <sys:String x:Key="Rules_AllGames">Todos los juegos</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">Aún no aplicada</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Aplicada</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">Deshabilitada</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">Error: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">acceso denegado</sys:String>
     <sys:String x:Key="Rules_StatusProtected">bloqueada por la protección del proceso</sys:String>

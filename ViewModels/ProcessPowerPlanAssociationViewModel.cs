@@ -41,17 +41,6 @@ namespace ThreadPilot.ViewModels
         private ObservableCollection<CoreMask> availableCoreMasks = new();
 
         [ObservableProperty]
-        private ObservableCollection<string> availablePriorities = new()
-        {
-            "Idle",
-            "BelowNormal",
-            "Normal",
-            "AboveNormal",
-            "High",
-            "RealTime",
-        };
-
-        [ObservableProperty]
         private ObservableCollection<ProcessModel> runningProcesses = new();
 
         [ObservableProperty]
@@ -72,7 +61,7 @@ namespace ThreadPilot.ViewModels
         public bool IsPowerModeSupported { get; }
 
         [ObservableProperty]
-        private string? selectedProcessPriority;
+        private string? selectedProcessPriority = NoneOption;
 
         [ObservableProperty]
         private ProcessModel? selectedProcess;
@@ -83,16 +72,6 @@ namespace ThreadPilot.ViewModels
         [ObservableProperty]
         private string newExecutablePath = string.Empty;
 
-        // Properties for the selected executable (read-only display)
-        [ObservableProperty]
-        private string selectedExecutableDisplayName = UiText.Text("Msg_ProcessPowerPlanAssociation_NoExecutableSelected", "No executable selected");
-
-        [ObservableProperty]
-        private string selectedExecutableFullPath = string.Empty;
-
-        [ObservableProperty]
-        private bool hasSelectedExecutable = false;
-
         [ObservableProperty]
         private bool matchByPath = false;
 
@@ -102,6 +81,10 @@ namespace ThreadPilot.ViewModels
         [ObservableProperty]
         private string description = string.Empty;
 
+        // The first entry has no GUID, which the configuration reads as "put back the plan the rule replaced".
+        [ObservableProperty]
+        private List<PowerPlanModel> defaultPlanOptions = new();
+
         [ObservableProperty]
         private PowerPlanModel? defaultPowerPlan;
 
@@ -109,10 +92,14 @@ namespace ThreadPilot.ViewModels
         private int powerPlanChangeDelayMs = 250;
 
         [ObservableProperty]
-        private string serviceStatus = "Stopped";
-
-        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(ServiceStatus))]
         private bool isServiceRunning = false;
+
+        private string? serviceError;
+
+        public string ServiceStatus => this.serviceError ?? (this.IsServiceRunning
+            ? UiText.Text("Msg_ProcessMonitorManager_Running", "Running")
+            : UiText.Text("Msg_ProcessMonitorManager_Stopped", "Stopped"));
 
         public ProcessPowerPlanAssociationViewModel(
             ILogger<ProcessPowerPlanAssociationViewModel> logger,
@@ -150,7 +137,13 @@ namespace ThreadPilot.ViewModels
                 localizationService.LanguageChanged += (_, _) =>
                 {
                     this.LoadPowerModeOptions();
+                    this.LoadDefaultPlanOptions(this.DefaultPowerPlan?.Guid);
+                    this.OnPropertyChanged(nameof(this.ServiceStatus));
+
+                    // The drop-down drops its choice when its entries change.
+                    var priority = this.SelectedProcessPriority;
                     this.OnPropertyChanged(nameof(this.SavedRulePriorityOptions));
+                    this.SelectedProcessPriority = priority;
                     this.OnPropertyChanged(nameof(this.SavedRuleMemoryPriorityOptions));
                     this.OnPropertyChanged(nameof(this.SavedRuleIoPriorityOptions));
                     this.OnPropertyChanged(nameof(this.SavedRuleEfficiencyModeOptions));
@@ -194,7 +187,7 @@ namespace ThreadPilot.ViewModels
         [ObservableProperty]
         private string savedRulesReviewMessage = string.Empty;
 
-        public async Task RefreshSavedProcessRulesAsync()
+        public async Task RefreshSavedProcessRulesAsync(bool keepEdits = true)
         {
             if (this.persistentRuleStore == null)
             {
@@ -207,7 +200,7 @@ namespace ThreadPilot.ViewModels
 
                 // The rows are rebuilt, so the open rule and what the user changed in it are put back afterwards.
                 var selectedId = this.SelectedSavedProcessRule?.Id;
-                var pending = this.HasPendingRuleChanges;
+                var pending = keepEdits && this.HasPendingRuleChanges;
                 var edit = (this.SavedRuleIsEnabled, this.SavedRulePreventSleep, this.SavedRulePriority, this.SavedRuleMemoryPriority, this.SavedRuleIoPriority, this.SavedRuleEfficiencyMode, this.SavedRuleCpuAssignmentMode, this.SavedRuleCoreMask);
                 var color = this.SavedRuleColor;
                 var windowsPriority = this.SavedRuleWindowsPriority;
@@ -253,16 +246,18 @@ namespace ThreadPilot.ViewModels
         }
 
         // Results arrive on background threads; only the status cells change, so selection and edits stay as they are.
-        private void OnRuleResultChanged(object? sender, EventArgs e)
-        {
-            var dispatcher = System.Windows.Application.Current?.Dispatcher;
-            if (dispatcher == null)
-            {
-                this.ShowRuleStatuses();
-                return;
-            }
+        private void OnRuleResultChanged(object? sender, EventArgs e) => RunOnUiThread(this.ShowRuleStatuses);
 
-            _ = dispatcher.InvokeAsync(this.ShowRuleStatuses);
+        private static void RunOnUiThread(Action action)
+        {
+            if (System.Windows.Application.Current?.Dispatcher is { } dispatcher)
+            {
+                _ = dispatcher.InvokeAsync(action);
+            }
+            else
+            {
+                action();
+            }
         }
 
         private void ShowRuleStatuses()
@@ -277,7 +272,7 @@ namespace ThreadPilot.ViewModels
             foreach (var row in this.SavedProcessRules)
             {
                 var last = this.ruleAutoApplyService?.GetLastResult(row.Source);
-                row.Status.Show(last, this.Localize, culture);
+                row.Status.Show(last, row.IsEnabled, this.Localize, culture);
                 if (last != null)
                 {
                     this.appliedRules += last.Result.Success ? 1 : 0;
@@ -323,7 +318,7 @@ namespace ThreadPilot.ViewModels
             catch (Exception ex)
             {
                 this.Logger.LogWarning(ex, "Could not add the all-games rule");
-                this.SetStatus(ex.Message, false);
+                this.ShowConfigurationError(ex.Message);
             }
             finally
             {
@@ -343,7 +338,15 @@ namespace ThreadPilot.ViewModels
             try
             {
                 var result = await this.ruleCreationService.DeleteRuleByIdAsync(rule.Id).ConfigureAwait(true);
-                this.SetStatus(result.UserMessage, false);
+                if (result.Success)
+                {
+                    this.SetStatus(result.UserMessage, false);
+                }
+                else
+                {
+                    this.ShowConfigurationError(result.UserMessage);
+                }
+
                 await this.RefreshSavedProcessRulesAsync().ConfigureAwait(true);
             }
             finally
@@ -363,14 +366,7 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
-            var dispatcher = System.Windows.Application.Current?.Dispatcher;
-            if (dispatcher == null)
-            {
-                TaskSafety.FireAndForget(this.ReloadSavedRulesAfterExternalChangeAsync(), _ => { });
-                return;
-            }
-
-            _ = dispatcher.InvokeAsync(() => TaskSafety.FireAndForget(this.ReloadSavedRulesAfterExternalChangeAsync(), _ => { }));
+            RunOnUiThread(() => TaskSafety.FireAndForget(this.ReloadSavedRulesAfterExternalChangeAsync(), _ => { }));
         }
 
         internal async Task ReloadSavedRulesAfterExternalChangeAsync()
@@ -611,9 +607,6 @@ namespace ThreadPilot.ViewModels
                 {
                     this.SetStatus(result.UserMessage, false);
 
-                    // Deselected so the reload shows what was stored instead of keeping the edits; a failed save keeps them.
-                    this.SelectedSavedProcessRule = null;
-
                     // Games already running get the rule now, not at their next start.
                     if (updated is { AppliesToAllGames: true, IsEnabled: true })
                     {
@@ -625,9 +618,8 @@ namespace ThreadPilot.ViewModels
                     this.ShowConfigurationError(result.UserMessage);
                 }
 
-                await this.RefreshSavedProcessRulesAsync().ConfigureAwait(true);
-                this.SelectedSavedProcessRule = this.SavedProcessRules
-                    .FirstOrDefault(row => string.Equals(row.Id, selected.Id, StringComparison.Ordinal));
+                // After a save the editor shows what was stored; a failed one keeps the edits.
+                await this.RefreshSavedProcessRulesAsync(keepEdits: !result.Success).ConfigureAwait(true);
             }
             finally
             {
@@ -780,7 +772,7 @@ namespace ThreadPilot.ViewModels
             // What a screen reader says: each thing once.
             public string FullText { get; private set; } = string.Empty;
 
-            internal void Show(PersistentRuleLastResult? last, Func<string, string, string> text, System.Globalization.CultureInfo culture)
+            internal void Show(PersistentRuleLastResult? last, bool isEnabled, Func<string, string, string> text, System.Globalization.CultureInfo culture)
             {
                 this.Details = null;
                 string[] spoken = [];
@@ -807,6 +799,17 @@ namespace ThreadPilot.ViewModels
                         this.Details = result.UserMessage + Environment.NewLine + when;
                         spoken = reason == result.UserMessage ? [when] : [result.UserMessage, when];
                     }
+                }
+
+                if (!isEnabled)
+                {
+                    if (last != null)
+                    {
+                        this.Details = this.Text + Environment.NewLine + this.Details;
+                        spoken = [this.Text, .. spoken];
+                    }
+
+                    this.Text = text("Rules_StatusDisabled", "Disabled");
                 }
 
                 this.FullText = spoken.Aggregate(this.Text, (all, next) => $"{Sentence(all)} {next}");
@@ -848,9 +851,10 @@ namespace ThreadPilot.ViewModels
             }
 
             this.isInitialized = true;
+            this.IsServiceRunning = this.monitorManagerService.IsRunning;
             await this.LoadDataAsync();
             await this.RefreshSavedProcessRulesAsync();
-            this.UpdateServiceStatus();
+            await this.RefreshRunningProcessesAsync();
         }
 
         partial void OnAssociationsChanged(
@@ -873,12 +877,11 @@ namespace ThreadPilot.ViewModels
 
         partial void OnSelectedAssociationChanged(ProcessPowerPlanAssociation? value)
         {
-            if (value == null)
+            if (!this.isReplacingAssociations)
             {
-                return;
+                // No rule open: the editor is empty, ready for a new one.
+                this.PopulateEditorFromAssociation(value ?? new ProcessPowerPlanAssociation());
             }
-
-            PopulateEditorFromAssociation(value);
         }
 
         [RelayCommand]
@@ -886,36 +889,80 @@ namespace ThreadPilot.ViewModels
         {
             try
             {
-                this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_LoadingData", "Loading data..."));
+                // Every saved change reloads the data: only the first load says so, the others would hide the outcome of the change.
+                var firstLoad = this.AvailablePowerPlans.Count == 0;
+                if (firstLoad)
+                {
+                    this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_LoadingData", "Loading data..."));
+                }
 
-                await this.RefreshAssociationsAsync();
-
-                // Load power plans
+                // Load power plans; the one chosen in the editor is found again in the new list
                 var powerPlans = await this.powerPlanService.GetPowerPlansAsync();
+                var planInEditor = this.SelectedPowerPlan?.Guid ?? this.SelectedAssociation?.PowerPlanGuid;
                 this.AvailablePowerPlans = powerPlans;
+                this.SelectPowerPlan(planInEditor);
 
                 // Load core masks
                 await this.coreMaskService.InitializeAsync();
                 this.AvailableCoreMasks = this.coreMaskService.AvailableMasks;
 
-                // Load running processes
-                var processes = await this.processService.GetProcessesAsync();
-                this.RunningProcesses = processes;
+                await this.RefreshAssociationsAsync();
 
                 // Load configuration settings
                 var config = this.associationService.Configuration;
                 this.PowerPlanChangeDelayMs = config.PowerPlanChangeDelayMs;
 
                 // Load default power plan
-                var (defaultGuid, defaultName) = await this.associationService.GetDefaultPowerPlanAsync();
-                this.DefaultPowerPlan = this.AvailablePowerPlans.FirstOrDefault(p => p.Guid == defaultGuid);
+                var (defaultGuid, _) = await this.associationService.GetDefaultPowerPlanAsync();
+                this.LoadDefaultPlanOptions(defaultGuid ?? string.Empty);
 
-                this.ClearStatus();
+                if (firstLoad)
+                {
+                    this.ClearStatus();
+                }
             }
             catch (Exception ex)
             {
-                this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_ErrorLoadingData", "Error loading data: {0}", ex.Message), false);
+                this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_ErrorLoadingData", "Error loading data: {0}", ex.Message));
             }
+        }
+
+        // Read every time the list opens: a program started after the page was loaded has to be there.
+        public async Task RefreshRunningProcessesAsync()
+        {
+            static string Program(ProcessModel process) =>
+                string.IsNullOrEmpty(process.ExecutablePath) ? process.Name : process.ExecutablePath;
+
+            try
+            {
+                var processes = await this.processService.GetProcessesAsync().ConfigureAwait(true);
+                var programs = processes
+                    .DistinctBy(Program, StringComparer.OrdinalIgnoreCase)
+                    .OrderBy(process => process.Name, StringComparer.OrdinalIgnoreCase)
+                    .ToList();
+                if (programs.Select(Program).SequenceEqual(this.RunningProcesses.Select(Program), StringComparer.OrdinalIgnoreCase))
+                {
+                    // New rows would move the open list under the pointer.
+                    return;
+                }
+
+                var selected = this.SelectedProcess;
+                this.RunningProcesses = new ObservableCollection<ProcessModel>(programs);
+                this.SelectedProcess = selected == null
+                    ? null
+                    : programs.Find(process => string.Equals(Program(process), Program(selected), StringComparison.OrdinalIgnoreCase));
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogWarning(ex, "Could not list the running programs for the Rules tab");
+            }
+        }
+
+        [RelayCommand]
+        private void NewAssociation()
+        {
+            this.SelectedAssociation = null;
+            this.PopulateEditorFromAssociation(new ProcessPowerPlanAssociation());
         }
 
         [RelayCommand]
@@ -925,43 +972,20 @@ namespace ThreadPilot.ViewModels
             {
                 if (string.IsNullOrWhiteSpace(this.NewExecutableName) || this.SelectedPowerPlan == null)
                 {
-                    this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_PleaseSelectAnExecutableAnd", "Please select an executable and a power plan"), false);
+                    this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_PleaseSelectAnExecutableAnd", "Choose a program and a power plan."));
                     return;
                 }
 
-                this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_AddingAssociation", "Adding association..."));
+                this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_AddingAssociation", "Adding rule..."));
 
-                var association = new ProcessPowerPlanAssociation
-                {
-                    ExecutableName = this.NewExecutableName.Trim(),
-                    ExecutablePath = this.NewExecutablePath.Trim(),
-                    PowerPlanGuid = this.SelectedPowerPlan.Guid,
-                    PowerPlanName = this.SelectedPowerPlan.Name,
-                    CoreMaskId = this.SelectedCoreMask?.Id,
-                    CoreMaskName = this.SelectedCoreMask?.Name,
-                    PowerModeGuid = this.SelectedPowerMode?.Guid,
-                    ProcessPriority = this.SelectedProcessPriority,
-                    MatchByPath = this.MatchByPath,
-                    Priority = this.Priority,
-                    Description = this.Description.Trim(),
-                    IsEnabled = true,
-                };
+                // From an open rule this makes a copy, with the priority the editor cannot show.
+                var association = new ProcessPowerPlanAssociation { ProcessPriority = this.SelectedAssociation?.ProcessPriority };
+                this.ApplyEditorToAssociation(association);
 
                 var success = await this.associationService.AddAssociationAsync(association);
                 if (success)
                 {
-                    // Clear form
-                    this.NewExecutableName = string.Empty;
-                    this.NewExecutablePath = string.Empty;
-                    this.SelectedPowerPlan = null;
-                    this.SelectPowerMode(null);
-                    this.SelectedCoreMask = null;
-                    this.SelectedProcessPriority = null;
-                    this.MatchByPath = false;
-                    this.Priority = 0;
-                    this.Description = string.Empty;
-                    this.SelectedAssociation = null;
-
+                    this.NewAssociation();
                     await this.LoadDataAsync();
                     this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_RuleCreatedAndAppliedSuccessfully", "Rule created and applied successfully."), false);
                 }
@@ -972,7 +996,7 @@ namespace ThreadPilot.ViewModels
             }
             catch (Exception ex)
             {
-                this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_ErrorAddingRule", "Error adding rule: {0}", ex.Message), false);
+                this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_ErrorAddingRule", "Error adding rule: {0}", ex.Message));
             }
         }
 
@@ -983,13 +1007,13 @@ namespace ThreadPilot.ViewModels
             {
                 if (this.SelectedAssociation == null)
                 {
-                    this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo", "Please select a rule to update"), false);
+                    this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo", "Select a rule to edit."));
                     return;
                 }
 
                 if (string.IsNullOrWhiteSpace(this.NewExecutableName) || this.SelectedPowerPlan == null)
                 {
-                    this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_ExecutableAndPowerPlanAre", "Executable and power plan are required"), false);
+                    this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_ExecutableAndPowerPlanAre", "Choose a program and a power plan."));
                     return;
                 }
 
@@ -1011,7 +1035,7 @@ namespace ThreadPilot.ViewModels
             }
             catch (Exception ex)
             {
-                this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_ErrorUpdatingRule", "Error updating rule: {0}", ex.Message), false);
+                this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_ErrorUpdatingRule", "Error updating rule: {0}", ex.Message));
             }
         }
 
@@ -1027,10 +1051,13 @@ namespace ThreadPilot.ViewModels
         private async Task SaveAssociationEnabledAsync(ProcessPowerPlanAssociation association)
         {
             this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_UpdatingRule", "Updating rule..."));
-            var updated = association.CreateSnapshot();
-            updated.UpdatedAt = DateTime.UtcNow;
-            if (!await this.associationService.UpdateAssociationAsync(updated))
+
+            // The row gets the new date too, so the reload does not take this for a change to load over what is being edited.
+            var savedAt = association.UpdatedAt;
+            association.UpdatedAt = DateTime.UtcNow;
+            if (!await this.associationService.UpdateAssociationAsync(association.CreateSnapshot()))
             {
+                association.UpdatedAt = savedAt;
                 await this.RefreshAssociationsAsync();
                 this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_FailedToUpdateRule", "Failed to update rule"));
                 return;
@@ -1041,9 +1068,33 @@ namespace ThreadPilot.ViewModels
 
         private async Task RefreshAssociationsAsync()
         {
-            var savedAssociations = await this.associationService.GetAssociationsAsync();
+            // Deleting a CPU mask moves its rules to another one without a new date, so the mask counts too.
+            static (string Id, DateTime UpdatedAt, string? CoreMaskId) Version(ProcessPowerPlanAssociation rule) =>
+                (rule.Id, rule.UpdatedAt, rule.CoreMaskId);
+
+            var savedAssociations = (await this.associationService.GetAssociationsAsync()).ToList();
+            if (savedAssociations.Select(rule => (Version(rule), rule.IsEnabled))
+                .SequenceEqual(this.Associations.Select(rule => (Version(rule), rule.IsEnabled))))
+            {
+                // New rows would take the selection and the keyboard focus out of the table for nothing.
+                return;
+            }
+
+            // The table drops its selection with the old rows: the open rule is found again among the new ones.
+            var open = this.SelectedAssociation;
+            this.isReplacingAssociations = true;
             this.Associations = new ObservableCollection<ProcessPowerPlanAssociation>(savedAssociations);
+            this.SelectedAssociation = this.Associations.FirstOrDefault(rule => string.Equals(rule.Id, open?.Id, StringComparison.Ordinal));
+            this.isReplacingAssociations = false;
+
+            // What is being edited stays, unless that rule was saved since. If it is gone, it can be added as a new one.
+            if (open != null && this.SelectedAssociation is { } current && Version(current) != Version(open))
+            {
+                this.OnSelectedAssociationChanged(current);
+            }
         }
+
+        private bool isReplacingAssociations;
 
         private void ShowConfigurationError(string message)
         {
@@ -1058,7 +1109,7 @@ namespace ThreadPilot.ViewModels
             {
                 if (this.SelectedAssociation == null)
                 {
-                    this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo2", "Please select a rule to remove"), false);
+                    this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo2", "Please select a rule to remove"));
                     return;
                 }
 
@@ -1067,9 +1118,9 @@ namespace ThreadPilot.ViewModels
                 var success = await this.associationService.RemoveAssociationAsync(this.SelectedAssociation.Id);
                 if (success)
                 {
-                    this.SelectedAssociation = null;
+                    this.NewAssociation();
                     await this.LoadDataAsync();
-                    this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_RuleRemovedSuccessfully", "Rule removed successfully"));
+                    this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_RuleRemovedSuccessfully", "Rule removed successfully"), false);
                 }
                 else
                 {
@@ -1078,7 +1129,7 @@ namespace ThreadPilot.ViewModels
             }
             catch (Exception ex)
             {
-                this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_ErrorRemovingRule", "Error removing rule: {0}", ex.Message), false);
+                this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_ErrorRemovingRule", "Error removing rule: {0}", ex.Message));
             }
         }
 
@@ -1089,16 +1140,18 @@ namespace ThreadPilot.ViewModels
             {
                 if (this.DefaultPowerPlan == null)
                 {
-                    this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_PleaseSelectADefaultPower", "Please select a default power plan"), false);
+                    this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_PleaseSelectADefaultPower", "Please select a default power plan"));
                     return;
                 }
 
                 this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_SettingDefaultPowerPlan", "Setting default power plan..."));
 
-                var success = await this.associationService.SetDefaultPowerPlanAsync(this.DefaultPowerPlan.Guid, this.DefaultPowerPlan.Name);
+                var success = await this.associationService.SetDefaultPowerPlanAsync(
+                    this.DefaultPowerPlan.Guid,
+                    this.DefaultPowerPlan.Guid.Length == 0 ? string.Empty : this.DefaultPowerPlan.Name);
                 if (success)
                 {
-                    this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_DefaultPowerPlanSetSuccessfully", "Default power plan set successfully"));
+                    this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_DefaultPowerPlanSetSuccessfully", "Default power plan set successfully"), false);
                 }
                 else
                 {
@@ -1107,7 +1160,7 @@ namespace ThreadPilot.ViewModels
             }
             catch (Exception ex)
             {
-                this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_ErrorSettingDefaultPowerPlan", "Error setting default power plan: {0}", ex.Message), false);
+                this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_ErrorSettingDefaultPowerPlan", "Error setting default power plan: {0}", ex.Message));
             }
         }
 
@@ -1122,7 +1175,7 @@ namespace ThreadPilot.ViewModels
             }
             catch (Exception ex)
             {
-                this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_ErrorStartingAutomationMonitoring", "Error starting automation monitoring: {0}", ex.Message), false);
+                this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_ErrorStartingAutomationMonitoring", "Error starting automation monitoring: {0}", ex.Message));
             }
         }
 
@@ -1142,7 +1195,7 @@ namespace ThreadPilot.ViewModels
             }
             catch (Exception ex)
             {
-                this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_ErrorStoppingAutomationMonitoring", "Error stopping automation monitoring: {0}", ex.Message), false);
+                this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_ErrorStoppingAutomationMonitoring", "Error stopping automation monitoring: {0}", ex.Message));
             }
         }
 
@@ -1165,7 +1218,7 @@ namespace ThreadPilot.ViewModels
             }
             catch (Exception ex)
             {
-                this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_ErrorSavingConfiguration", "Error saving configuration: {0}", ex.Message), false);
+                this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_ErrorSavingConfiguration", "Error saving configuration: {0}", ex.Message));
             }
         }
 
@@ -1176,9 +1229,6 @@ namespace ThreadPilot.ViewModels
             {
                 this.NewExecutableName = this.SelectedProcess.Name;
                 this.NewExecutablePath = this.SelectedProcess.ExecutablePath;
-
-                // Update the selected executable display
-                this.UpdateSelectedExecutableDisplay(this.SelectedProcess.ExecutablePath, this.SelectedProcess.Name);
             }
         }
 
@@ -1204,7 +1254,7 @@ namespace ThreadPilot.ViewModels
                     // Validate that it's an executable file
                     if (!this.IsValidExecutable(selectedFilePath))
                     {
-                        this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_SelectedFileIsNotA", "Selected file is not a valid executable"), false);
+                        this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_SelectedFileIsNotA", "Selected file is not a valid executable"));
                         return;
                     }
 
@@ -1215,15 +1265,12 @@ namespace ThreadPilot.ViewModels
                     this.NewExecutableName = executableName;
                     this.NewExecutablePath = selectedFilePath;
 
-                    // Update the display
-                    this.UpdateSelectedExecutableDisplay(selectedFilePath, executableName);
-
-                    this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_SelectedExecutable", "Selected executable: {0}", executableName));
+                    this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_SelectedExecutable", "Program chosen: {0}", executableName), false);
                 }
             }
             catch (Exception ex)
             {
-                this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_ErrorSelectingExecutable", "Error selecting executable: {0}", ex.Message), false);
+                this.ShowConfigurationError(UiText.Text("Msg_ProcessPowerPlanAssociation_ErrorSelectingExecutable", "Error selecting executable: {0}", ex.Message));
             }
         }
 
@@ -1232,10 +1279,7 @@ namespace ThreadPilot.ViewModels
         {
             this.NewExecutableName = string.Empty;
             this.NewExecutablePath = string.Empty;
-            this.SelectedExecutableDisplayName = UiText.Text("Msg_ProcessPowerPlanAssociation_NoExecutableSelected", "No executable selected");
-            this.SelectedExecutableFullPath = string.Empty;
-            this.HasSelectedExecutable = false;
-            this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_ExecutableSelectionCleared", "Executable selection cleared"));
+            this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_ExecutableSelectionCleared", "Program choice cleared"), false);
         }
 
         private void OnConfigurationChanged(object? sender, ConfigurationChangedEventArgs e)
@@ -1248,11 +1292,12 @@ namespace ThreadPilot.ViewModels
 
         private void OnServiceStatusChanged(object? sender, ServiceStatusEventArgs e)
         {
-            // Marshal UI updates to the UI thread to prevent cross-thread access exceptions
-            System.Windows.Application.Current.Dispatcher.InvokeAsync(() =>
+            RunOnUiThread(() =>
             {
-                this.ServiceStatus = e.Status;
+                // The other texts are diagnostics in English, already kept in the Activity page.
+                this.serviceError = e.Error == null ? null : e.Status;
                 this.IsServiceRunning = e.IsRunning;
+                this.OnPropertyChanged(nameof(this.ServiceStatus));
             });
         }
 
@@ -1274,22 +1319,6 @@ namespace ThreadPilot.ViewModels
             }
         }
 
-        private void UpdateSelectedExecutableDisplay(string fullPath, string executableName)
-        {
-            if (string.IsNullOrWhiteSpace(fullPath))
-            {
-                this.SelectedExecutableDisplayName = UiText.Text("Msg_ProcessPowerPlanAssociation_NoExecutableSelected", "No executable selected");
-                this.SelectedExecutableFullPath = string.Empty;
-                this.HasSelectedExecutable = false;
-            }
-            else
-            {
-                this.SelectedExecutableDisplayName = executableName;
-                this.SelectedExecutableFullPath = fullPath;
-                this.HasSelectedExecutable = true;
-            }
-        }
-
         private void LoadPowerModeOptions()
         {
             if (!this.IsPowerModeSupported)
@@ -1307,6 +1336,19 @@ namespace ThreadPilot.ViewModels
         private void SelectPowerMode(string? mode) =>
             this.SelectedPowerMode = this.PowerModeOptions.Find(option => string.Equals(option.Guid, mode, StringComparison.OrdinalIgnoreCase));
 
+        private void LoadDefaultPlanOptions(string? selected)
+        {
+            this.DefaultPlanOptions =
+            [
+                new PowerPlanModel { Name = UiText.Text("ProcessPowerPlanAssociationView_DefaultPreviousPlan", "Plan active before the rule") },
+                .. this.AvailablePowerPlans,
+            ];
+            this.DefaultPowerPlan = this.DefaultPlanOptions.Find(plan => string.Equals(plan.Guid, selected, StringComparison.OrdinalIgnoreCase));
+        }
+
+        private void SelectPowerPlan(string? guid) =>
+            this.SelectedPowerPlan = this.AvailablePowerPlans.FirstOrDefault(plan => string.Equals(plan.Guid, guid, StringComparison.OrdinalIgnoreCase));
+
         private void PopulateEditorFromAssociation(ProcessPowerPlanAssociation association)
         {
             this.NewExecutableName = association.ExecutableName ?? string.Empty;
@@ -1314,21 +1356,14 @@ namespace ThreadPilot.ViewModels
             this.MatchByPath = association.MatchByPath;
             this.Priority = association.Priority;
             this.Description = association.Description ?? string.Empty;
-            this.SelectedProcessPriority = association.ProcessPriority;
-
-            this.SelectedPowerPlan = this.AvailablePowerPlans.FirstOrDefault(p =>
-                string.Equals(p.Guid, association.PowerPlanGuid, StringComparison.OrdinalIgnoreCase));
+            this.SelectedProcess = null;
+            this.SelectedProcessPriority = association.ProcessPriority ?? NoneOption;
+            this.SelectPowerPlan(association.PowerPlanGuid);
 
             this.SelectedCoreMask = this.AvailableCoreMasks.FirstOrDefault(m =>
                 string.Equals(m.Id, association.CoreMaskId, StringComparison.Ordinal));
 
             this.SelectPowerMode(association.PowerModeGuid);
-
-            this.UpdateSelectedExecutableDisplay(
-                this.NewExecutablePath,
-                string.IsNullOrWhiteSpace(this.NewExecutableName)
-                    ? Path.GetFileName(this.NewExecutablePath)
-                    : this.NewExecutableName);
         }
 
         private void ApplyEditorToAssociation(ProcessPowerPlanAssociation association)
@@ -1338,7 +1373,13 @@ namespace ThreadPilot.ViewModels
             association.MatchByPath = this.MatchByPath;
             association.Priority = this.Priority;
             association.Description = this.Description.Trim();
-            association.ProcessPriority = this.SelectedProcessPriority;
+
+            // Null: the editor does not offer the priority the rule has (RealTime), and no other was chosen.
+            if (this.SelectedProcessPriority != null)
+            {
+                association.ProcessPriority = this.SelectedProcessPriority == NoneOption ? null : this.SelectedProcessPriority;
+            }
+
             association.PowerPlanGuid = this.SelectedPowerPlan?.Guid ?? string.Empty;
             association.PowerPlanName = this.SelectedPowerPlan?.Name ?? string.Empty;
             association.CoreMaskId = this.SelectedCoreMask?.Id;
@@ -1365,12 +1406,6 @@ namespace ThreadPilot.ViewModels
         // GetString echoes the key when it is missing, so treat that as "no translation".
         private string Localize(string key, string fallback) =>
             this.localizationService?.GetString(key) is { Length: > 0 } text && text != key ? text : fallback;
-
-        private void UpdateServiceStatus()
-        {
-            this.ServiceStatus = this.monitorManagerService.Status;
-            this.IsServiceRunning = this.monitorManagerService.IsRunning;
-        }
     }
 }
 

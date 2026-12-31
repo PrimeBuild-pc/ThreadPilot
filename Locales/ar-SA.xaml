@@ -200,54 +200,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">القواعد</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">تراقب مراقبة الأتمتة بدء العمليات وإيقافها وتطبق قواعد خطة الطاقة وقناع المعالج والأولوية المكوَّنة.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">محرر القواعد</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">أنشئ قاعدة من ملف تنفيذي أو عملية جارية لأتمتة خطة الطاقة وقناع المعالج والأولوية.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">مطابقة الملف التنفيذي:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">المطابقة حسب المسار</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">مطابقة العمليات بالمسار الكامل وليس باسم الملف التنفيذي فقط</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">استعراض ملف تنفيذي</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">انقر لتحديد ملف تنفيذي (‎.exe) من جهازك</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">اختر ملفًا تنفيذيًا. المطابقة حسب المسار أدق؛ أما المطابقة بالاسم فتنطبق على أي عملية تحمل اسم الملف نفسه.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">استخدام عملية جارية:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">حدد عملية تعمل حاليًا لاستخدام ملفها التنفيذي</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">استخدام عملية جارية</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">استخدام العملية المحددة</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">استخدام الملف التنفيذي للعملية الجارية المحددة</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">خطة طاقة القاعدة (تبديل عام):</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">عند تطابق هذه القاعدة، يبدّل Windows خطة الطاقة النشطة العامة.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">قناع المعالج للقاعدة:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">اختياري: حدد قناع معالج يُطبق عند بدء هذه العملية</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">أولوية القاعدة</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">تحديث</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">اختياري: حدد أولوية العملية التي تُطبق عند بدئها</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">أولوية الارتباط:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">تتقدم الارتباطات ذات الأولوية الأعلى عند تطابق عدة ارتباطات</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">إضافة قاعدة</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">تحديث القاعدة المحددة</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">تحديث الارتباط المحدد</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">مسح التحديد</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">قاعدة جديدة</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">إضافة كقاعدة جديدة</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">مسح الملف التنفيذي المحدد</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">القواعد الحالية</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">ما يطبقه ThreadPilot تلقائيًا عند بدء عملية.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">إزالة</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">إزالة الارتباط المحدد</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">خطة الطاقة الافتراضية (احتياطية عند عدم تطابق أي قاعدة)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">خطة الطاقة المستخدمة عند عدم تشغيل أي عملية مرتبطة:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">تعيين خطة الطاقة الافتراضية</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">خطة الطاقة المستخدمة عند عدم تشغيل أي عملية مرتبطة</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">الخطة النشطة قبل القاعدة</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">إعدادات مراقبة الأتمتة</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">تأخير تغيير خطة الطاقة (مللي ثانية):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">حفظ التكوين</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">تأخير تغيير خطة الطاقة (مللي ثانية)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">لا توجد قواعد أتمتة بعد</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">الحالة:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">المراقبة</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">بدء مراقبة الأتمتة</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">إيقاف مراقبة الأتمتة</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">تُطبق على كل عملية مطابقة عند تشغيل قاعدة الأتمتة.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">تُطبق على العمليات المطابقة فقط؛ ولا تغير خطة طاقة Windows العامة.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">الملف التنفيذي المحدد:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">الوصف:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">خدمة الأتمتة</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">تبديل خطط الطاقة</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">قواعد العمليات</sys:String>
@@ -277,9 +257,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">الملف التنفيذي</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">خطة الطاقة</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">قناع المعالج</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">الأولوية</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">الوصف</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">أولوية العملية:</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">العمليات</sys:String>
@@ -1679,6 +1657,7 @@
     <sys:String x:Key="Rules_AllGames">جميع الألعاب</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">لم تُطبَّق بعد</sys:String>
     <sys:String x:Key="Rules_StatusApplied">مُطبَّقة</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">معطّلة</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">فشل: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">تم رفض الوصول</sys:String>
     <sys:String x:Key="Rules_StatusProtected">حظرتها حماية العملية</sys:String>
