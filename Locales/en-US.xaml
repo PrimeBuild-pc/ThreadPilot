@@ -184,14 +184,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">Switch the active Windows plan or import .pow files.</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows Power Plans</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">Select the Windows plan to make active.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">Set as Active Windows Plan</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">Change the active Windows power plan to the selected plan</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">Activate</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Refresh Plans</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Refresh the list of available power plans</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">Custom Power Plans</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">Local .pow files ready to import into Windows.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">Import Selected .pow</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">Import the selected custom .pow file into Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">Import</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">Add .pow File</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Add a new custom power plan file to the custom library</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">More plans?</sys:String>
@@ -1232,6 +1230,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">Adding custom power plan file...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">Custom power plan added to library.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">Deleting power plan {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">Delete the plan “{0}” from Windows? This can't be undone.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">Power plan deleted: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">Power plans refreshed.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Loading data...</sys:String>
@@ -1758,6 +1757,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Stops Windows from turning off USB, network and other devices to save power. Applies all the time until restored.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Restore device power saving</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">Turns device power saving back on for the devices ThreadPilot changed, and only those.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">Device power saving</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Keeps the processor at 100% with core parking off, and turns off this plan's power saving (USB, PCI Express, disks, wireless, screen, sleep).&#10;&#10;This is not a general FPS boost: bind it to one game and compare. Average FPS can be slightly lower; judge it by 1% lows and frame time. Expect more heat and power use.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Same as Anti-stutter, and also keeps every core awake (C-States off).&#10;&#10;Idle temperature and power draw are higher, and some CPUs boost lower. Avoid it on a laptop on battery. Test it per game.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">Windows is currently allowed to turn off {0} device(s) to save power (USB, network and others).&#10;&#10;Turn that off? This is not part of a power plan: it applies all the time, also when no game runs, until you restore it here.</sys:String>

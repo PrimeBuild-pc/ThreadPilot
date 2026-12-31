@@ -182,14 +182,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">활성 Windows 전원 관리 옵션을 전환하거나 .pow 파일을 가져옵니다.</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows 전원 관리 옵션</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">활성화할 Windows 전원 관리 옵션을 선택하세요.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">활성 Windows 옵션으로 설정</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">활성 Windows 전원 관리 옵션을 선택한 옵션으로 변경합니다</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">활성화</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">옵션 새로 고침</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">사용 가능한 전원 관리 옵션 목록을 새로 고칩니다</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">사용자 지정 전원 관리 옵션</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">Windows로 가져올 수 있는 로컬 .pow 파일입니다.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">선택한 .pow 가져오기</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">선택한 사용자 지정 .pow 파일을 Windows로 가져옵니다</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">가져오기</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">.pow 파일 추가</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">새 사용자 지정 전원 관리 옵션 파일을 라이브러리에 추가합니다</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">더 많은 옵션이 필요하신가요?</sys:String>
@@ -1222,6 +1220,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">사용자 지정 전원 관리 옵션 파일을 추가하는 중...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">사용자 지정 전원 관리 옵션을 라이브러리에 추가했습니다.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">전원 관리 옵션 {0}을(를) 삭제하는 중...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">Windows에서 전원 관리 옵션 '{0}'을(를) 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">삭제한 전원 관리 옵션: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">전원 관리 옵션을 새로 고쳤습니다.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">데이터를 불러오는 중...</sys:String>
@@ -1758,6 +1757,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Windows가 절전을 위해 USB, 네트워크 등의 장치를 끄지 못하게 합니다. 복원할 때까지 항상 적용됩니다.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">장치 절전 복원</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">ThreadPilot이 변경한 장치에만 절전 기능을 다시 켭니다.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">장치 절전</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">코어 파킹을 끄고 프로세서를 100%로 유지하며, 이 계획의 절전 기능(USB, PCI Express, 디스크, 무선, 화면, 절전 모드)을 끕니다.&#10;&#10;일반적인 FPS 향상 기능이 아닙니다. 게임 하나에 연결해 비교하세요. 평균 FPS는 약간 낮아질 수 있으니 1% low와 프레임 타임으로 판단하세요. 발열과 전력 소모가 늘어납니다.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Anti-stutter와 같으며 모든 코어를 계속 깨워 둡니다(C-States 끔).&#10;&#10;유휴 온도와 전력 소모가 높아지고 일부 CPU는 부스트가 낮아집니다. 배터리로 쓰는 노트북에서는 피하세요. 게임별로 시험하세요.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">현재 Windows는 절전을 위해 장치 {0}개(USB, 네트워크 등)를 끌 수 있습니다.&#10;&#10;이 기능을 끌까요? 전원 계획의 일부가 아니므로 게임을 하지 않을 때도 여기에서 복원할 때까지 항상 적용됩니다.</sys:String>

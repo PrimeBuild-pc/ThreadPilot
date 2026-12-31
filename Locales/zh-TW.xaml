@@ -182,14 +182,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">切換使用中的 Windows 計畫，或匯入 .pow 檔案。</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows 電源計畫</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">選取要啟用的 Windows 計畫。</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">設為使用中的 Windows 計畫</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">將使用中的 Windows 電源計畫變更為所選計畫</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">啟用</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">重新整理計畫</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">重新整理可用的電源計畫清單</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">自訂電源計畫</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">可匯入 Windows 的本機 .pow 檔案。</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">匯入所選 .pow</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">將所選的自訂 .pow 檔案匯入 Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">匯入</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">新增 .pow 檔案</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">將新的自訂電源計畫檔案加入自訂庫</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">想要更多計畫？</sys:String>
@@ -1222,6 +1220,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">正在新增自訂電源計劃檔案...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">自訂電源計劃已新增至媒體庫。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">正在刪除電源計劃 {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">要從 Windows 刪除電源計畫「{0}」嗎？此動作無法復原。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">已刪除電源計劃：{0}。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">電源計劃已重新整理。</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">正在載入資料...</sys:String>
@@ -1758,6 +1757,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">阻止 Windows 為省電而關閉 USB、網路等裝置。隨時有效，直到還原。</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">還原裝置省電</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">僅為 ThreadPilot 變更過的裝置重新開啟省電。</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">裝置省電</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">讓處理器維持 100% 並關閉核心暫停，同時關閉此計劃的省電（USB、PCI Express、磁碟、無線、螢幕、睡眠）。&#10;&#10;這並非通用的 FPS 提升：請綁定到一個遊戲比較。平均 FPS 可能略低；請以 1% low 和畫格時間判斷。發熱與耗電會增加。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">與防卡頓計劃相同，並讓所有核心保持喚醒（關閉 C-States）。&#10;&#10;閒置溫度與耗電更高，部分 CPU 的加速時脈會降低。筆電使用電池時請避免。請逐一測試遊戲。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">目前 Windows 可以為省電而關閉 {0} 個裝置（USB、網路等）。&#10;&#10;要停用嗎？這不屬於電源計劃：即使沒有遊戲執行也隨時有效，直到你在此處還原。</sys:String>

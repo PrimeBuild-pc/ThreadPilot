@@ -182,14 +182,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">Etkin Windows planını değiştirin veya .pow dosyaları içe aktarın.</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows güç planları</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">Etkinleştirilecek Windows planını seçin.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">Etkin Windows planı olarak ayarla</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">Etkin Windows güç planını seçili plana değiştir</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">Etkinleştir</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Planları yenile</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Kullanılabilir güç planları listesini yenile</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">Özel güç planları</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">Windows'a içe aktarılmaya hazır yerel .pow dosyaları.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">Seçili .pow dosyasını içe aktar</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">Seçili özel .pow dosyasını Windows'a aktar</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">İçe aktar</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">.pow dosyası ekle</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Özel kitaplığa yeni bir güç planı dosyası ekle</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Daha fazla plan?</sys:String>
@@ -1222,6 +1220,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">Özel güç planı dosyası ekleniyor...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">Özel güç planı kitaplığa eklendi.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">{0} güç planı siliniyor...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">“{0}” planı Windows'tan silinsin mi? Bu işlem geri alınamaz.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">Güç planı silindi: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">Güç planları yenilendi.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Veriler yükleniyor...</sys:String>
@@ -1758,6 +1757,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Windows'un güç tasarrufu için USB, ağ ve diğer aygıtları kapatmasını engeller. Geri yükleyene kadar her zaman geçerlidir.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Aygıt güç tasarrufunu geri yükle</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">Güç tasarrufunu yalnızca ThreadPilot'un değiştirdiği aygıtlarda yeniden açar.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">Aygıt güç tasarrufu</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">İşlemciyi core parking kapalıyken %100'de tutar ve bu planın güç tasarrufunu kapatır (USB, PCI Express, diskler, Wi-Fi, ekran, uyku).&#10;&#10;Bu genel bir FPS artışı değildir: tek bir oyuna bağlayıp karşılaştırın. Ortalama FPS biraz düşük olabilir; %1 low ve kare süresine göre değerlendirin. Daha fazla ısı ve güç tüketimi bekleyin.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Anti-stutter ile aynıdır, ayrıca tüm çekirdekleri uyanık tutar (C-States kapalı).&#10;&#10;Boştaki sıcaklık ve güç tüketimi artar, bazı işlemciler daha düşük boost yapar. Pille çalışan dizüstünde kullanmayın. Her oyunda ayrı deneyin.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">Windows şu anda güç tasarrufu için {0} aygıtı kapatabiliyor (USB, ağ ve diğerleri).&#10;&#10;Bu kapatılsın mı? Güç planının parçası değildir: oyun yokken de, buradan geri yükleyene kadar her zaman geçerlidir.</sys:String>

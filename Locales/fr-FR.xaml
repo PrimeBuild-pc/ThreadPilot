@@ -184,14 +184,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">Changez le plan Windows actif ou importez des fichiers .pow.</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Plans d'alimentation de Windows</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">Sélectionnez le plan Windows à rendre actif.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">Définir comme plan Windows actif</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">Remplacez le plan d'alimentation Windows actif par le plan sélectionné</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">Activer</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Actualiser les plans</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Actualiser la liste des plans d'alimentation disponibles</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">Plans d'alimentation personnalisés</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">Fichiers .pow locaux prêts à être importés dans Windows.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">Importer le fichier .pow sélectionné</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">Importez le fichier .pow personnalisé sélectionné dans Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">Importer</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">Ajouter un fichier .pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Ajouter un nouveau fichier de plan d'alimentation personnalisé à la bibliothèque personnalisée</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">D'autres plans ?</sys:String>
@@ -1232,6 +1230,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">Ajout du fichier du plan d'alimentation personnalisé...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">Plan d'alimentation personnalisé ajouté à la bibliothèque.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">Suppression du plan d'alimentation {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">Supprimer le plan « {0} » de Windows ? Cette action est irréversible.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">Plan d'alimentation supprimé : {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">Plans d'alimentation actualisés.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Chargement des données...</sys:String>
@@ -1758,6 +1757,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Empêche Windows d'éteindre des périphériques USB, réseau et autres pour économiser l'énergie. S'applique tout le temps jusqu'à la restauration.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Restaurer l'économie d'énergie des périphériques</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">Réactive l'économie d'énergie uniquement sur les périphériques modifiés par ThreadPilot.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">Économie d'énergie des périphériques</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Maintient le processeur à 100 % sans parcage des cœurs et désactive les économies d'énergie de ce plan (USB, PCI Express, disques, Wi-Fi, écran, veille).&#10;&#10;Ce n'est pas un gain général de FPS : associez-le à un jeu et comparez. Les FPS moyens peuvent être un peu plus bas ; jugez sur les 1% low et le temps d'image. Attendez-vous à plus de chaleur et de consommation.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Comme Anti-saccades, et garde en plus tous les cœurs éveillés (C-States désactivés).&#10;&#10;La température et la consommation au repos sont plus élevées, et certains CPU montent moins haut en boost. À éviter sur un portable sur batterie. Testez jeu par jeu.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">Windows peut actuellement éteindre {0} périphérique(s) pour économiser l'énergie (USB, réseau et autres).&#10;&#10;Désactiver cela ? Cela ne fait pas partie d'un plan d'alimentation : cela s'applique tout le temps, même sans jeu, jusqu'à la restauration ici.</sys:String>

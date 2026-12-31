@@ -184,14 +184,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">Cambia il piano Windows attivo o importa file .pow.</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Piani di alimentazione di Windows</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">Scegli il piano da attivare.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">Imposta come piano Windows attivo</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">Modificare il piano di alimentazione attivo Windows con il piano selezionato</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">Attiva</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Aggiorna i piani</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Aggiorna l'elenco dei piani</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">Piani di alimentazione personalizzati</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">File .pow locali pronti per essere importati in Windows.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">Importa file .pow selezionati</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">Importa il file .pow personalizzato selezionato in Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">Importa</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">Aggiungi file .pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Copia un file .pow nella raccolta di ThreadPilot</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Altri piani?</sys:String>
@@ -1232,6 +1230,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">Aggiunta del file .pow...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">File .pow aggiunto alla raccolta.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">Eliminazione del piano {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">Eliminare il piano “{0}” da Windows? L'operazione non può essere annullata.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">Piano eliminato: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">Piani di alimentazione aggiornati.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Caricamento dati...</sys:String>
@@ -1758,6 +1757,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Impedisce a Windows di spegnere USB, rete e altri dispositivi per risparmiare energia. Vale sempre, finché non lo ripristini.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Ripristina risparmio energetico dei dispositivi</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">Riattiva il risparmio energetico solo sui dispositivi modificati da ThreadPilot.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">Risparmio energetico dei dispositivi</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Tiene il processore al 100% con il core parking disattivato e disattiva il risparmio energetico di questo piano (USB, PCI Express, dischi, wireless, schermo, sospensione).&#10;&#10;Non è un aumento generale degli FPS: associalo a un gioco e confronta. Gli FPS medi possono essere leggermente più bassi; valutalo con 1% low e frame time. Aspettati più calore e consumo.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Come Anti-stutter, e in più tiene svegli tutti i core (C-States disattivati).&#10;&#10;Temperatura e consumo a riposo sono più alti e alcune CPU raggiungono un boost più basso. Evitalo su un portatile a batteria. Provalo gioco per gioco.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">Dispositivi che Windows può spegnere per risparmiare energia: {0} (USB, rete e altri).&#10;&#10;Disattivare il loro risparmio energetico? Non fa parte di un piano di alimentazione: vale sempre, anche senza giochi aperti, finché non lo ripristini da qui.</sys:String>

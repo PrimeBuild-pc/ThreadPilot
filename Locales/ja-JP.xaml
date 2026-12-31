@@ -182,14 +182,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">使用中の Windows 電源プランを切り替えるか、.pow ファイルをインポートします。</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows の電源プラン</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">有効にする Windows のプランを選択します。</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">Windows の使用中プランに設定</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">Windows の使用中の電源プランを選択したプランに変更します</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">有効にする</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">プランを更新</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">利用可能な電源プランの一覧を更新します</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">カスタム電源プラン</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">Windows にインポートできるローカルの .pow ファイルです。</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">選択した .pow をインポート</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">選択したカスタム .pow ファイルを Windows にインポートします</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">インポート</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">.pow ファイルを追加</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">新しいカスタム電源プラン ファイルをライブラリに追加します</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">ほかのプランも必要ですか?</sys:String>
@@ -1222,6 +1220,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">カスタム電源プランのファイルを追加しています...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">カスタム電源プランをライブラリに追加しました。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">電源プラン {0} を削除しています...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">プラン「{0}」を Windows から削除しますか? この操作は元に戻せません。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">電源プランを削除しました: {0}。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">電源プランを更新しました。</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">データを読み込んでいます...</sys:String>
@@ -1758,6 +1757,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">省電力のために Windows が USB やネットワークなどのデバイスの電源を切るのを止めます。元に戻すまで常に有効です。</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">デバイスの省電力を元に戻す</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">ThreadPilot が変更したデバイスだけ、省電力を再び有効にします。</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">デバイスの省電力</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">コアパーキングをオフにしてプロセッサを 100% に保ち、このプランの省電力（USB、PCI Express、ディスク、無線、画面、スリープ）をオフにします。&#10;&#10;全般的な FPS 向上策ではありません。1 つのゲームに割り当てて比較してください。平均 FPS はわずかに下がることがあります。1% low とフレームタイムで判断してください。発熱と消費電力は増えます。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Anti-stutter と同じ設定に加え、すべてのコアを起こしたままにします（C-States オフ）。&#10;&#10;アイドル時の温度と消費電力が上がり、ブーストが下がる CPU もあります。バッテリー駆動のノート PC では避けてください。ゲームごとに確認してください。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">現在、Windows は省電力のために {0} 台のデバイス（USB、ネットワークなど）の電源を切ることができます。&#10;&#10;これを無効にしますか？電源プランの一部ではなく、ゲームをしていないときも、ここで元に戻すまで常に有効です。</sys:String>

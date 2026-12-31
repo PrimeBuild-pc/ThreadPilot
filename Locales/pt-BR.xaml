@@ -182,14 +182,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">Alterne o plano ativo do Windows ou importe arquivos .pow.</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Planos de energia do Windows</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">Selecione o plano do Windows que deve ficar ativo.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">Definir como plano ativo do Windows</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">Mudar o plano de energia ativo do Windows para o selecionado</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">Ativar</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Atualizar planos</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Atualizar a lista de planos de energia disponíveis</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">Planos de energia personalizados</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">Arquivos .pow locais prontos para importar no Windows.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">Importar .pow selecionado</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">Importar o arquivo .pow personalizado selecionado no Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">Importar</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">Adicionar arquivo .pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Adicionar um novo arquivo de plano de energia à biblioteca personalizada</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Mais planos?</sys:String>
@@ -1222,6 +1220,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">Adicionando o arquivo do plano de energia personalizado...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">Plano de energia personalizado adicionado à biblioteca.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">Excluindo o plano de energia {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">Excluir o plano “{0}” do Windows? Não é possível desfazer esta ação.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">Plano de energia excluído: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">Planos de energia atualizados.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Carregando dados...</sys:String>
@@ -1758,6 +1757,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Impede que o Windows desligue dispositivos USB, de rede e outros para economizar energia. Vale o tempo todo até restaurar.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Restaurar economia de energia dos dispositivos</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">Reativa a economia de energia somente nos dispositivos que o ThreadPilot alterou.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">Economia de energia dos dispositivos</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Mantém o processador a 100% sem core parking e desativa a economia de energia deste plano (USB, PCI Express, discos, Wi-Fi, tela, suspensão).&#10;&#10;Não é um ganho geral de FPS: vincule a um jogo e compare. O FPS médio pode ser um pouco menor; avalie pelo 1% low e pelo tempo de quadro. Espere mais calor e consumo.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Igual ao Anti-stutter, e também mantém todos os núcleos acordados (C-States desativados).&#10;&#10;A temperatura e o consumo em repouso são maiores, e algumas CPUs atingem um boost menor. Evite em um notebook na bateria. Teste jogo a jogo.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">Hoje o Windows pode desligar {0} dispositivo(s) para economizar energia (USB, rede e outros).&#10;&#10;Desativar isso? Não faz parte de um plano de energia: vale o tempo todo, mesmo sem jogos, até você restaurar aqui.</sys:String>

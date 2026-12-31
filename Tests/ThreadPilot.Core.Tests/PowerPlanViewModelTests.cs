@@ -69,6 +69,74 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task DeletePowerPlanCommand_DoesNothingWhenDeclined()
+        {
+            var harness = new Harness();
+            var questions = new List<string>();
+            var viewModel = harness.CreateViewModel(question =>
+            {
+                questions.Add(question);
+                return false;
+            });
+
+            await viewModel.DeletePowerPlanCommand.ExecuteAsync(new PowerPlanModel { Guid = Harness.DeleteGuid, Name = "Gaming" });
+
+            Assert.Contains("Gaming", Assert.Single(questions), StringComparison.Ordinal);
+            harness.PowerPlan.Verify(service => service.DeletePowerPlanAsync(It.IsAny<string>()), Times.Never);
+            Assert.Empty(viewModel.StatusMessage);
+        }
+
+        [Fact]
+        public async Task ImportCustomPlanCommand_ImportsTheGivenFile()
+        {
+            var harness = new Harness();
+            harness.PowerPlan.Setup(service => service.ImportCustomPowerPlan(@"C:\Plans\Quiet.pow")).ReturnsAsync(true);
+            var viewModel = harness.CreateViewModel();
+
+            await viewModel.ImportCustomPlanCommand.ExecuteAsync(new PowerPlanModel { Name = "Quiet", FilePath = @"C:\Plans\Quiet.pow" });
+
+            harness.PowerPlan.Verify(service => service.ImportCustomPowerPlan(@"C:\Plans\Quiet.pow"), Times.Once);
+            Assert.Equal("Power plan imported: Quiet.", viewModel.StatusMessage);
+        }
+
+        [Fact]
+        public async Task Refresh_KeepsTheRowsOnScreen_WhenOnlyTheActivePlanChanged()
+        {
+            var harness = new Harness();
+            var viewModel = harness.CreateViewModel();
+            harness.ReturnPlans(active: "a", "a", "b");
+            harness.ReturnFiles(@"C:\Plans\Quiet.pow");
+            await viewModel.RefreshPowerPlansCommand.ExecuteAsync(null);
+            var plans = viewModel.PowerPlans;
+            var files = viewModel.CustomPowerPlans;
+
+            harness.ReturnPlans(active: "b", "a", "b");
+            harness.ReturnFiles(@"C:\Plans\Quiet.pow");
+            await viewModel.RefreshPowerPlansCommand.ExecuteAsync(null);
+
+            Assert.Same(plans, viewModel.PowerPlans);
+            Assert.Same(files, viewModel.CustomPowerPlans);
+            Assert.Equal([false, true], viewModel.PowerPlans.Select(plan => plan.IsActive));
+            Assert.Same(plans[1], viewModel.ActivePowerPlan);
+        }
+
+        [Fact]
+        public async Task Refresh_ShowsAddedPlansAndFiles()
+        {
+            var harness = new Harness();
+            var viewModel = harness.CreateViewModel();
+            harness.ReturnPlans(active: "a", "a");
+            await viewModel.RefreshPowerPlansCommand.ExecuteAsync(null);
+
+            harness.ReturnPlans(active: "a", "a", "b");
+            harness.ReturnFiles(@"C:\Plans\Quiet.pow");
+            await viewModel.RefreshPowerPlansCommand.ExecuteAsync(null);
+
+            Assert.Equal(["a", "b"], viewModel.PowerPlans.Select(plan => plan.Guid));
+            Assert.Equal("Quiet", Assert.Single(viewModel.CustomPowerPlans).Name);
+        }
+
+        [Fact]
         public void PowerModeSelector_NeverShowsAModeWindowsDoesNotHave()
         {
             var current = PowerModeService.Balanced;
@@ -102,14 +170,50 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task TurnOffDevicePowerSaving_ShowsProgressAndReportsRefusingDevicesAsAnError()
+        {
+            var writing = new TaskCompletionSource<DevicePowerResult>();
+            var devices = new Mock<IDevicePowerSavingService>();
+            devices.Setup(service => service.GetStateAsync()).ReturnsAsync(new DevicePowerState(3, 0));
+            devices.Setup(service => service.DisableAsync()).Returns(writing.Task);
+            var viewModel = new Harness().CreateViewModel(devices: devices.Object);
+
+            var command = viewModel.TurnOffDevicePowerSavingCommand.ExecuteAsync(null);
+            Assert.True(viewModel.IsBusy);
+            Assert.Equal("Applying...", viewModel.StatusMessage);
+
+            writing.SetResult(new DevicePowerResult(Changed: 2, Failed: 1));
+            await command;
+
+            Assert.False(viewModel.IsBusy);
+            Assert.True(viewModel.HasError);
+            Assert.Contains("1 devices refused", viewModel.StatusMessage, StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public async Task RestoreDevicePowerSaving_KeepsTheMissingDevicesOnScreen()
+        {
+            var devices = new Mock<IDevicePowerSavingService>();
+            devices.Setup(service => service.GetStateAsync()).ReturnsAsync(new DevicePowerState(0, 3));
+            devices.Setup(service => service.RestoreAsync()).ReturnsAsync(new DevicePowerResult(Changed: 2, Failed: 0, Missing: 1));
+            var viewModel = new Harness().CreateViewModel(devices: devices.Object);
+
+            await viewModel.RestoreDevicePowerSavingCommand.ExecuteAsync(null);
+
+            Assert.True(viewModel.HasError);
+            Assert.Contains("1 devices are not connected", viewModel.ErrorMessage, StringComparison.Ordinal);
+        }
+
+        [Fact]
         public async Task SetActivePlanCommand_ShowsSuccessStatusAndLogs()
         {
             var harness = new Harness();
             var viewModel = harness.CreateViewModel();
-            viewModel.SelectedPowerPlan = new PowerPlanModel { Guid = Harness.DeleteGuid, Name = "Gaming" };
+            var plan = new PowerPlanModel { Guid = Harness.DeleteGuid, Name = "Gaming" };
 
-            await viewModel.SetActivePlanCommand.ExecuteAsync(null);
+            await viewModel.SetActivePlanCommand.ExecuteAsync(plan);
 
+            harness.PowerPlan.Verify(service => service.SetActivePowerPlan(plan), Times.Once);
             Assert.Equal("Power plan applied: Gaming.", viewModel.StatusMessage);
             harness.Logging.Verify(
                 logger => logger.LogUserActionAsync(
@@ -197,13 +301,33 @@ namespace ThreadPilot.Core.Tests
                     .ReturnsAsync(deleteSucceeds);
             }
 
-            public PowerPlanViewModel CreateViewModel(IPowerModeService? powerModes = null) =>
+            /// <summary>New instances at every call, as the service does.</summary>
+            public void ReturnPlans(string active, params string[] guids) =>
+                this.PowerPlan
+                    .Setup(service => service.GetPowerPlansAsync())
+                    .ReturnsAsync(new ObservableCollection<PowerPlanModel>(
+                        guids.Select(guid => new PowerPlanModel { Guid = guid, Name = "Plan " + guid, IsActive = guid == active })));
+
+            public void ReturnFiles(params string[] paths) =>
+                this.PowerPlan
+                    .Setup(service => service.GetCustomPowerPlansAsync())
+                    .ReturnsAsync(new ObservableCollection<PowerPlanModel>(
+                        paths.Select(path => new PowerPlanModel { Name = Path.GetFileNameWithoutExtension(path), FilePath = path })));
+
+            public PowerPlanViewModel CreateViewModel(
+                Func<string, bool>? confirm = null,
+                IPowerModeService? powerModes = null,
+                IDevicePowerSavingService? devices = null) =>
                 new(
                     NullLogger<PowerPlanViewModel>.Instance,
                     this.PowerPlan.Object,
                     this.Logging.Object,
                     this.Audit,
-                    powerModes: powerModes);
+                    devicePowerSaving: devices,
+                    powerModes: powerModes)
+                {
+                    Confirm = (message, _) => confirm?.Invoke(message) ?? true,
+                };
         }
     }
 }

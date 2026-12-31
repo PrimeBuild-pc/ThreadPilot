@@ -182,14 +182,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">Đổi gói Windows đang hoạt động hoặc nhập tệp .pow.</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Gói nguồn của Windows</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">Chọn gói Windows để kích hoạt.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">Đặt làm gói Windows đang hoạt động</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">Đổi gói nguồn Windows đang hoạt động sang gói đã chọn</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">Kích hoạt</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Làm mới gói</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Làm mới danh sách gói nguồn khả dụng</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">Gói nguồn tùy chỉnh</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">Tệp .pow trên máy, sẵn sàng nhập vào Windows.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">Nhập .pow đã chọn</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">Nhập tệp .pow tùy chỉnh đã chọn vào Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">Nhập</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">Thêm tệp .pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Thêm tệp gói nguồn tùy chỉnh mới vào thư viện</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Muốn thêm gói?</sys:String>
@@ -1222,6 +1220,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">Đang thêm tệp sơ đồ nguồn tùy chỉnh...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">Đã thêm sơ đồ nguồn tùy chỉnh vào thư viện.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">Đang xóa sơ đồ nguồn {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">Xóa gói “{0}” khỏi Windows? Không thể hoàn tác thao tác này.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">Đã xóa sơ đồ nguồn: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">Đã làm mới các sơ đồ nguồn.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Đang tải dữ liệu...</sys:String>
@@ -1758,6 +1757,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Ngăn Windows tắt thiết bị USB, mạng và thiết bị khác để tiết kiệm điện. Áp dụng mọi lúc cho đến khi khôi phục.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Khôi phục tiết kiệm điện thiết bị</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">Chỉ bật lại tiết kiệm điện cho các thiết bị ThreadPilot đã thay đổi.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">Tiết kiệm điện thiết bị</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Giữ bộ xử lý ở 100% với core parking tắt, và tắt tiết kiệm điện của gói này (USB, PCI Express, ổ đĩa, Wi-Fi, màn hình, ngủ).&#10;&#10;Đây không phải cách tăng FPS nói chung: hãy gắn vào một trò chơi rồi so sánh. FPS trung bình có thể thấp hơn một chút; đánh giá theo 1% low và thời gian khung hình. Máy sẽ nóng hơn và tốn điện hơn.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Giống Anti-stutter, đồng thời giữ mọi nhân luôn thức (tắt C-States).&#10;&#10;Nhiệt độ và điện năng khi nghỉ cao hơn, một số CPU đạt xung boost thấp hơn. Tránh dùng trên máy tính xách tay đang chạy pin. Hãy thử theo từng trò chơi.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">Hiện Windows được phép tắt {0} thiết bị để tiết kiệm điện (USB, mạng và khác).&#10;&#10;Tắt quyền đó? Việc này không thuộc gói nguồn: nó áp dụng mọi lúc, cả khi không chơi, cho đến khi bạn khôi phục tại đây.</sys:String>

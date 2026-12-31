@@ -182,14 +182,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">Змініть активну схему Windows або імпортуйте файли .pow.</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Схеми живлення Windows</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">Виберіть схему Windows, щоб зробити її активною.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">Зробити активною схемою Windows</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">Змінити активну схему живлення Windows на вибрану</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">Активувати</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Оновити схеми</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Оновити список доступних схем живлення</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">Власні схеми живлення</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">Локальні файли .pow, готові до імпорту у Windows.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">Імпортувати вибраний .pow</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">Імпортувати вибраний власний файл .pow у Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">Імпортувати</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">Додати файл .pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Додати новий файл схеми живлення до власної бібліотеки</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Потрібно більше схем?</sys:String>
@@ -1222,6 +1220,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">Додавання файлу власної схеми живлення...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">Власну схему живлення додано до бібліотеки.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">Видалення схеми живлення {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">Видалити схему «{0}» з Windows? Цю дію не можна скасувати.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">Видалено схему живлення: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">Схеми живлення оновлено.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Завантаження даних...</sys:String>
@@ -1758,6 +1757,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Забороняє Windows вимикати USB, мережеві та інші пристрої для економії енергії. Діє завжди, доки не відновите.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Відновити енергозбереження пристроїв</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">Знову вмикає енергозбереження лише на пристроях, які змінив ThreadPilot.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">Енергозбереження пристроїв</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Тримає процесор на 100 % без паркування ядер і вимикає енергозбереження цієї схеми (USB, PCI Express, диски, Wi-Fi, екран, сон).&#10;&#10;Це не загальний приріст FPS: прив'яжіть до однієї гри й порівняйте. Середній FPS може бути трохи нижчим; оцінюйте за 1% low і часом кадру. Очікуйте більше тепла та споживання.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Те саме, що Anti-stutter, і ще не дає ядрам засинати (C-States вимкнено).&#10;&#10;Температура та споживання в простої вищі, а деякі процесори мають нижчий буст. Не використовуйте на ноутбуці від батареї. Перевіряйте в кожній грі.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">Зараз Windows може вимикати пристрої для економії енергії: {0} (USB, мережа та інші).&#10;&#10;Заборонити це? Це не частина схеми живлення: діє завжди, навіть без ігор, доки ви не відновите налаштування тут.</sys:String>
