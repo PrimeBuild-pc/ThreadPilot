@@ -1032,8 +1032,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. Без ThreadPilot: в редакторе реестра откройте ключ устройства ниже, удалите Affinity Policy и верните MSISupported в MessageSignaledInterruptProperties к прежнему значению.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">Все устройства</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} направляет свои прерывания на {1} — ядра, которые использует запущенная игра.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">Обновление драйвера удалило настройки прерываний ThreadPilot для: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">Настройки прерываний, выбранные в ThreadPilot, больше не действуют для: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot задаст ядро прерываний для устройств: {0}. Чтобы изменение вступило в силу, нужна перезагрузка Windows. Если устройство перестанет работать, нажмите «Восстановить» на этой странице, в том числе в безопасном режиме. Продолжить?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot снова запишет выбранные вами настройки прерываний для: {0}. Значения, заданные за это время другой программой, будут заменены. Чтобы изменение вступило в силу, нужна перезагрузка Windows. Если устройство перестанет работать, нажмите «Восстановить» на этой странице, в том числе в безопасном режиме. Продолжить?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">У {0} уже есть привязка прерываний, заданная другой программой. Заменить её? Чтобы изменение вступило в силу, нужна перезагрузка Windows.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? Чтобы изменение вступило в силу, нужна перезагрузка Windows. Если устройство перестанет работать, нажмите «Восстановить» на этой странице, в том числе в безопасном режиме.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">Вернуть исходные значения прерываний и RSS всех устройств, изменённых ThreadPilot? Чтобы изменение вступило в силу, нужна перезагрузка Windows.</sys:String>
@@ -1450,7 +1451,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">Отключение принудительного приоритета через реестр для {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">Не удалось включить принудительный приоритет через реестр для {0}</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">Не удалось отключить принудительный приоритет через реестр для {0}</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">Применить снова после сброса драйвера</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">Подготовка к запуску.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">Инициализация главного окна...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">Остановка наблюдения автоматизации...</sys:String>
@@ -1561,6 +1561,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: процессор {1} вне диапазона, допустимого для драйвера.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: нужен хотя бы один процессор RSS.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: драйвер не предоставляет {1}.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: отсутствует, его настройки оставлены как есть.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">Чтобы менять настройки прерываний, ThreadPilot нужно запустить от имени администратора.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">Компьютеры с более чем 64 логическими процессорами не поддерживаются.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows отклонила изменение ({0}). Значения, записанные на этом шаге, возвращены.</sys:String>

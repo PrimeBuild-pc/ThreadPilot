@@ -132,7 +132,7 @@ namespace ThreadPilot.ViewModels
         private bool restartPending;
 
         [ObservableProperty]
-        private string resetByDriverText = string.Empty;
+        private string resetText = string.Empty;
 
         [ObservableProperty]
         private string gameConflictText = string.Empty;
@@ -351,35 +351,38 @@ namespace ThreadPilot.ViewModels
             }
         }
 
-        /// <summary>Applies the suggested layout again to the devices whose values a driver update removed.</summary>
+        /// <summary>Writes again the values ThreadPilot had set and that are no longer in place: core, MSI and RSS, as they were chosen.</summary>
         [RelayCommand]
         public async Task ApplyAgainAsync()
         {
-            if (this.topology == null)
-            {
-                return;
-            }
-
-            var reset = this.tweaks.GetResetByDriverInstanceIds().ToHashSet(StringComparer.OrdinalIgnoreCase);
-            var changes = InterruptPolicy.PlanLayout(this.topology, this.devices, this.gameMask, await this.ReadUsbAudioAsync())
-                .Where(row => row.Skip == null && !row.AlreadySet && reset.Contains(row.Device.InstanceId))
-                .Select(row => new InterruptChange(row.Device, row.Mask, null))
-                .ToList();
-            if (changes.Count == 0)
+            var reset = this.PresentResetDevices();
+            if (reset.Count == 0)
             {
                 this.SetStatus(this.Localize("Interrupts_StatusNothingToChange", "Nothing to change: every device is already set."), false);
                 return;
             }
 
+            var names = string.Join(", ", reset.Values);
             if (this.ConfirmPrompt(
                 this.Localize(
-                    "Interrupts_ConfirmLayoutFormat",
-                    "ThreadPilot will set the interrupt core of {0} devices. Windows must restart for the change to take effect. If a device stops working, use Restore on this page, also in Safe Mode. Continue?",
-                    changes.Count),
-                this.Localize("InterruptsView_LayoutTitle", "Suggested layout")))
+                    "Interrupts_ConfirmApplyAgainFormat",
+                    "ThreadPilot will write again the interrupt settings you had chosen for: {0}. Values set by another program in the meantime are replaced. Windows must restart for the change to take effect. If a device stops working, use Restore on this page, also in Safe Mode. Continue?",
+                    names),
+                this.Localize("InterruptsView_ApplyAgain", "Apply again")))
             {
-                await this.ApplyChangesAsync(changes, UiText.Text("Msg_Interrupts_ApplyAgainAfterDriverReset", "Apply again after driver reset"));
+                await this.WriteAsync("Apply again", names, () => this.tweaks.ReapplyAsync(this.devices, this.adapters), reset.Keys);
             }
+        }
+
+        /// <summary>Names by instance ID. Only present devices: the settings of a removed card are not in effect either, but nothing can be done about it.</summary>
+        private Dictionary<string, string> PresentResetDevices()
+        {
+            var reset = this.tweaks.GetResetInstanceIds().ToHashSet(StringComparer.OrdinalIgnoreCase);
+            return this.devices.Select(device => (device.InstanceId, device.Name))
+                .Concat(this.adapters.Select(adapter => (adapter.InstanceId, Name: adapter.AdapterName)))
+                .Where(item => reset.Contains(item.InstanceId))
+                .GroupBy(item => item.InstanceId, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(group => group.Key, group => group.First().Name, StringComparer.OrdinalIgnoreCase);
         }
 
         [RelayCommand]
@@ -442,7 +445,8 @@ namespace ThreadPilot.ViewModels
             InterruptGuardResult affinityGuard,
             InterruptGuardResult msiGuard,
             bool managed,
-            int logicalProcessorCount)
+            int logicalProcessorCount,
+            bool reset = false)
         {
             var driverDefault = this.Localize("Interrupts_DriverDefault", "Driver default");
             var choices = new List<CpuChoice> { new(-1, driverDefault) };
@@ -476,6 +480,7 @@ namespace ThreadPilot.ViewModels
                     : this.Localize("Interrupts_StatusWorking", "Working"),
                 DriverLoadText = this.DescribeDeviceDriverLoad(device),
                 IsManaged = managed,
+                CanRestore = managed || reset,
                 IsReadOnly = affinityGuard is InterruptGuardResult.StorageController or InterruptGuardResult.SpreadPolicyFromDriver,
                 CanSetAffinity = affinityGuard == InterruptGuardResult.Allowed,
                 AffinityBlockedReason = this.DescribeGuard(affinityGuard),
@@ -888,6 +893,7 @@ namespace ThreadPilot.ViewModels
         private void BuildDeviceRows()
         {
             var managed = this.tweaks.GetManagedInstanceIds().ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var reset = this.PresentResetDevices();
             var count = this.topology?.LogicalProcessors.Count ?? 0;
             this.DeviceRows.Clear();
             this.RssRows.Clear();
@@ -904,12 +910,13 @@ namespace ThreadPilot.ViewModels
                         InterruptPolicy.CheckAffinity(device, probe, this.topology),
                         InterruptPolicy.CheckMsi(device, enable: !device.MsiEnabled),
                         managed.Contains(device.InstanceId),
-                        count));
+                        count,
+                        reset.ContainsKey(device.InstanceId)));
                 }
 
                 foreach (var adapter in this.adapters)
                 {
-                    this.RssRows.Add(this.CreateRssRow(adapter, InterruptPolicy.SuggestRssBase(this.topology, adapter, this.gameMask), managed.Contains(adapter.InstanceId)));
+                    this.RssRows.Add(this.CreateRssRow(adapter, InterruptPolicy.SuggestRssBase(this.topology, adapter, this.gameMask), managed.Contains(adapter.InstanceId), reset.ContainsKey(adapter.InstanceId)));
                 }
             }
 
@@ -918,18 +925,12 @@ namespace ThreadPilot.ViewModels
             this.restartPendingAtOpen ??= pending;
             this.RestartPending = pending && (this.restartPendingAtOpen == true || !this.restartedSinceOpen.IsSupersetOf(this.writtenSinceOpen));
 
-            // Only present devices: a removed card also reads as "back to the original", but no driver reset it.
-            var present = this.devices.Select(device => (device.InstanceId, device.Name))
-                .Concat(this.adapters.Select(adapter => (adapter.InstanceId, Name: adapter.AdapterName)))
-                .GroupBy(item => item.InstanceId, StringComparer.OrdinalIgnoreCase)
-                .ToDictionary(group => group.Key, group => group.First().Name, StringComparer.OrdinalIgnoreCase);
-            var reset = this.tweaks.GetResetByDriverInstanceIds().Where(present.ContainsKey).ToList();
-            this.ResetByDriverText = reset.Count == 0
+            this.ResetText = reset.Count == 0
                 ? string.Empty
                 : this.Localize(
                     "Interrupts_BannerResetFormat",
-                    "A driver update removed ThreadPilot's interrupt settings for: {0}.",
-                    string.Join(", ", reset.Select(id => present[id])));
+                    "The interrupt settings chosen in ThreadPilot are no longer in effect for: {0}.",
+                    string.Join(", ", reset.Values));
             this.GameConflictText = this.gameMask == 0
                 ? string.Empty
                 : string.Join(
@@ -947,7 +948,7 @@ namespace ThreadPilot.ViewModels
         /// <summary>Bridges and root ports have no driver-level interrupt settings worth showing.</summary>
         private static bool IsListed(InterruptDevice device) => device.MsiCapable || device.DeviceClass != "System";
 
-        private NetworkRssRow CreateRssRow(NetworkRssInfo adapter, int? suggested, bool managed)
+        private NetworkRssRow CreateRssRow(NetworkRssInfo adapter, int? suggested, bool managed, bool reset)
         {
             var blocked = !adapter.Connected ? this.DescribeGuard(InterruptGuardResult.NetworkWithoutLink)
                 : adapter.Enabled == null || adapter.BaseProcessor == null ? this.Localize("Interrupts_RssNotExposed", "The driver does not expose RSS settings.")
@@ -968,6 +969,7 @@ namespace ThreadPilot.ViewModels
                 CanApply = blocked.Length == 0,
                 BlockedReason = blocked,
                 IsManaged = managed,
+                CanRestore = managed || reset,
             };
             row.ApplyCommand = new AsyncRelayCommand(() => this.WriteAsync(
                 "RSS base",
@@ -1387,6 +1389,9 @@ namespace ThreadPilot.ViewModels
 
         public bool IsManaged { get; init; }
 
+        /// <summary>Gets a value indicating whether ThreadPilot recorded an original value, also when its own is no longer in place.</summary>
+        public bool CanRestore { get; init; }
+
         /// <summary>Gets a value indicating whether the row is shown only (storage, spread policy from the driver).</summary>
         public bool IsReadOnly { get; init; }
 
@@ -1432,6 +1437,9 @@ namespace ThreadPilot.ViewModels
         public string BlockedReason { get; init; } = string.Empty;
 
         public bool IsManaged { get; init; }
+
+        /// <summary>Gets a value indicating whether ThreadPilot recorded an original value, also when its own is no longer in place.</summary>
+        public bool CanRestore { get; init; }
 
         public IAsyncRelayCommand? ApplyCommand { get; set; }
 

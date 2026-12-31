@@ -1022,8 +1022,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. 不使用 ThreadPilot：在登錄編輯程式中開啟下方的裝置機碼，刪除 Affinity Policy，並將 MessageSignaledInterruptProperties 下的 MSISupported 改回先前的值。</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">所有裝置</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} 將中斷送往 {1}，也就是執行中遊戲使用的核心。</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">驅動程式更新移除了 ThreadPilot 對下列裝置的中斷設定：{0}。</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">在 ThreadPilot 中選擇的中斷設定對下列裝置已不再生效：{0}。</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot 將為 {0} 個裝置設定中斷核心。必須重新啟動 Windows 變更才會生效。若裝置停止運作，請使用此頁面的「還原」，在安全模式中亦可。要繼續嗎？</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot 將重新寫入您為下列裝置選擇的中斷設定：{0}。其間由其他程式設定的值會被取代。必須重新啟動 Windows 變更才會生效。若裝置停止運作，請使用此頁面的「還原」，在安全模式中亦可。要繼續嗎？</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} 已由其他工具設定中斷親和性。要取代嗎？必須重新啟動 Windows 變更才會生效。</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}：{1}？必須重新啟動 Windows 變更才會生效。若裝置停止運作，請使用此頁面的「還原」，在安全模式中亦可。</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">要將 ThreadPilot 變更過的每個裝置的中斷與 RSS 值恢復原狀嗎？必須重新啟動 Windows 變更才會生效。</sys:String>
@@ -1440,7 +1441,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">正在為 {0} 停用登錄強制優先順序...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">無法為 {0} 啟用登錄強制優先順序</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">無法為 {0} 停用登錄強制優先順序</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">驅動程式重設後重新套用</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">正在準備啟動程序。</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">正在初始化主視窗...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">正在停止自動化監控...</sys:String>
@@ -1551,6 +1551,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}：CPU {1} 超出驅動程式接受的範圍。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}：至少需要一個 RSS 處理器。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}：驅動程式未提供 {1}。</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}：裝置不存在，其設定保持不變。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot 必須以系統管理員身分執行，才能變更中斷設定。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">不支援超過 64 個邏輯處理器的電腦。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows 拒絕了變更（{0}）。此步驟寫入的值已復原。</sys:String>

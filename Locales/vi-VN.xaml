@@ -1022,8 +1022,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. Không có ThreadPilot: trong Registry Editor mở khóa của thiết bị bên dưới, xóa Affinity Policy và đặt MSISupported trong MessageSignaledInterruptProperties về giá trị trước đó.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">Mọi thiết bị</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} gửi ngắt đến {1}, là lõi mà game đang chạy sử dụng.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">Một bản cập nhật trình điều khiển đã xóa cài đặt ngắt của ThreadPilot cho: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">Cài đặt ngắt đã chọn trong ThreadPilot không còn hiệu lực cho: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot sẽ đặt lõi ngắt cho {0} thiết bị. Windows phải khởi động lại để thay đổi có hiệu lực. Nếu một thiết bị ngừng hoạt động, dùng Khôi phục trên trang này, kể cả trong Safe Mode. Tiếp tục?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot sẽ ghi lại cài đặt ngắt bạn đã chọn cho: {0}. Các giá trị do chương trình khác đặt trong thời gian đó sẽ bị thay thế. Windows phải khởi động lại để thay đổi có hiệu lực. Nếu một thiết bị ngừng hoạt động, dùng Khôi phục trên trang này, kể cả trong Safe Mode. Tiếp tục?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} đã được công cụ khác đặt affinity ngắt. Thay thế? Windows phải khởi động lại để thay đổi có hiệu lực.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? Windows phải khởi động lại để thay đổi có hiệu lực. Nếu thiết bị ngừng hoạt động, dùng Khôi phục trên trang này, kể cả trong Safe Mode.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">Trả lại giá trị ngắt và RSS gốc cho mọi thiết bị ThreadPilot đã đổi? Windows phải khởi động lại để thay đổi có hiệu lực.</sys:String>
@@ -1440,7 +1441,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">Đang tắt ép độ ưu tiên qua Registry cho {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">Không thể bật ép độ ưu tiên qua Registry cho {0}</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">Không thể tắt ép độ ưu tiên qua Registry cho {0}</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">Áp dụng lại sau khi trình điều khiển được đặt lại</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">Đang chuẩn bị trình tự khởi động.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">Đang khởi tạo cửa sổ chính...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">Đang dừng giám sát tự động hóa...</sys:String>
@@ -1551,6 +1551,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: CPU {1} nằm ngoài phạm vi trình điều khiển chấp nhận.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: cần ít nhất một bộ xử lý RSS.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: trình điều khiển không cung cấp {1}.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: không có mặt, cài đặt được giữ nguyên.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot phải chạy với quyền quản trị viên để thay đổi thiết lập ngắt.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">Không hỗ trợ máy tính có hơn 64 bộ xử lý logic.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows từ chối thay đổi ({0}). Các giá trị đã ghi ở bước này đã được trả lại.</sys:String>

@@ -193,26 +193,49 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
-        public async Task ApplyAgain_KeepsTheUsbAudioControllerOnTheAudioCore()
+        public async Task ApplyAgain_WritesTheChosenValuesAgainInsteadOfTheSuggestedLayout()
         {
             var harness = new Harness();
             var usb = Device("XHCI", deviceClass: "USB");
-            var audio = new Dictionary<string, string> { [usb.InstanceId] = "Headphones (DAC)" };
             harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>())).ReturnsAsync([usb]);
-            harness.Diagnostics.Setup(service => service.GetUsbAudioControllersAsync(It.IsAny<CancellationToken>())).ReturnsAsync(audio);
-            harness.Tweaks.Setup(service => service.GetResetByDriverInstanceIds()).Returns([usb.InstanceId]);
-            IReadOnlyList<InterruptChange>? written = null;
-            harness.Tweaks.Setup(service => service.ApplyAsync(It.IsAny<IReadOnlyList<InterruptChange>>()))
-                .Callback<IReadOnlyList<InterruptChange>>(changes => written = changes)
-                .ReturnsAsync(InterruptWriteResult.Ok);
+            harness.Tweaks.Setup(service => service.GetResetInstanceIds()).Returns([usb.InstanceId]);
+            harness.Tweaks.Setup(service => service.ReapplyAsync(It.IsAny<IReadOnlyList<InterruptDevice>>(), It.IsAny<IReadOnlyList<NetworkRssInfo>>()))
+                .ReturnsAsync(new InterruptWriteResult(true, ["NIC: no link"]));
             var viewModel = harness.CreateViewModel();
-            viewModel.ConfirmPrompt = (_, _) => true;
+            string? question = null;
+            viewModel.ConfirmPrompt = (message, _) =>
+            {
+                question = message;
+                return true;
+            };
             await viewModel.LoadAsync();
 
             await viewModel.ApplyAgainAsync();
 
-            // Eight cores without SMT, equal classes: graphics 7, USB 6, network 5, audio 4.
-            Assert.Equal(1UL << 4, Assert.Single(written!).AffinityMask);
+            Assert.Contains(usb.Name, question);
+            harness.Tweaks.Verify(service => service.ReapplyAsync(It.Is<IReadOnlyList<InterruptDevice>>(devices => devices.Single() == usb), It.IsAny<IReadOnlyList<NetworkRssInfo>>()), Times.Once);
+            harness.Tweaks.Verify(service => service.ApplyAsync(It.IsAny<IReadOnlyList<InterruptChange>>()), Times.Never);
+            Assert.False(viewModel.HasError);
+            Assert.Contains("NIC: no link", viewModel.StatusMessage);
+        }
+
+        [Fact]
+        public async Task ApplyAgain_WritesNothingWithoutAnAnswerAndTheRowCanStillBeRestored()
+        {
+            var harness = new Harness();
+            var usb = Device("XHCI", deviceClass: "USB");
+            harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>())).ReturnsAsync([usb]);
+            harness.Tweaks.Setup(service => service.GetResetInstanceIds()).Returns([usb.InstanceId]);
+            var viewModel = harness.CreateViewModel();
+            viewModel.ConfirmPrompt = (_, _) => false;
+            await viewModel.LoadAsync();
+
+            await viewModel.ApplyAgainAsync();
+
+            harness.Tweaks.Verify(service => service.ReapplyAsync(It.IsAny<IReadOnlyList<InterruptDevice>>(), It.IsAny<IReadOnlyList<NetworkRssInfo>>()), Times.Never);
+            var row = Assert.Single(viewModel.DeviceRows);
+            Assert.False(row.IsManaged);
+            Assert.True(row.CanRestore);
         }
 
         [Fact]
@@ -334,19 +357,19 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
-        public async Task Load_ShowsRestartAndDriverResetBanners_AndNoGameConflictWithoutAGame()
+        public async Task Load_ShowsRestartAndResetBanners_AndNoGameConflictWithoutAGame()
         {
             var harness = new Harness();
             harness.Tweaks.SetupGet(service => service.RestartPending).Returns(true);
-            harness.Tweaks.Setup(service => service.GetResetByDriverInstanceIds()).Returns(["PCI\\VEN_10DE", "PCI\\REMOVED"]);
+            harness.Tweaks.Setup(service => service.GetResetInstanceIds()).Returns(["PCI\\VEN_10DE", "PCI\\REMOVED"]);
             harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>())).ReturnsAsync([Device("VEN_10DE")]);
             var viewModel = harness.CreateViewModel();
 
             await viewModel.LoadAsync();
 
             Assert.True(viewModel.RestartPending);
-            Assert.Contains("VEN_10DE", viewModel.ResetByDriverText);
-            Assert.DoesNotContain("REMOVED", viewModel.ResetByDriverText);
+            Assert.Contains("VEN_10DE", viewModel.ResetText);
+            Assert.DoesNotContain("REMOVED", viewModel.ResetText);
             Assert.Equal(string.Empty, viewModel.GameConflictText);
             // Opening the page never measures: that waits for the user.
             harness.Diagnostics.Verify(service => service.SampleLoadAsync(It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>()), Times.Never);
@@ -364,7 +387,7 @@ namespace ThreadPilot.Core.Tests
             await viewModel.LoadAsync();
 
             Assert.False(viewModel.RestartPending);
-            Assert.Equal(string.Empty, viewModel.ResetByDriverText);
+            Assert.Equal(string.Empty, viewModel.ResetText);
         }
 
         [Fact]
@@ -796,7 +819,7 @@ namespace ThreadPilot.Core.Tests
                 this.Diagnostics.Setup(service => service.GetNetworkRssAsync(It.IsAny<CancellationToken>())).ReturnsAsync([]);
                 this.Diagnostics.Setup(service => service.SampleLoadAsync(It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>())).ReturnsAsync([]);
                 this.Tweaks.Setup(service => service.GetManagedInstanceIds()).Returns([]);
-                this.Tweaks.Setup(service => service.GetResetByDriverInstanceIds()).Returns([]);
+                this.Tweaks.Setup(service => service.GetResetInstanceIds()).Returns([]);
                 this.Tracer.Setup(service => service.TraceAsync(It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>()))
                     .ReturnsAsync(new DriverTraceResult(TimeSpan.FromSeconds(5), [], null));
                 this.DeviceControl.Setup(service => service.Check(It.IsAny<InterruptDevice>(), It.IsAny<DeviceControlAction>())).Returns(DeviceControlGuard.Allowed);

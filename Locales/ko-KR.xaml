@@ -1022,8 +1022,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. ThreadPilot 없이: 레지스트리 편집기에서 아래 장치 키를 열고 Affinity Policy를 삭제한 다음, MessageSignaledInterruptProperties 아래의 MSISupported를 이전 값으로 되돌립니다.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">모든 장치</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0}이(가) 실행 중인 게임이 사용하는 코어인 {1}(으)로 인터럽트를 보냅니다.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">드라이버 업데이트로 다음 장치의 ThreadPilot 인터럽트 설정이 제거되었습니다: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">ThreadPilot에서 선택한 인터럽트 설정이 다음 장치에서 더 이상 적용되어 있지 않습니다: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot이 장치 {0}개의 인터럽트 코어를 설정합니다. 적용하려면 Windows를 다시 시작해야 합니다. 장치가 작동하지 않으면 이 페이지의 '복원'을 사용하세요. 안전 모드에서도 가능합니다. 계속할까요?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot이 선택했던 인터럽트 설정을 다음 장치에 다시 씁니다: {0}. 그동안 다른 프로그램이 설정한 값은 대체됩니다. 적용하려면 Windows를 다시 시작해야 합니다. 장치가 작동하지 않으면 이 페이지의 '복원'을 사용하세요. 안전 모드에서도 가능합니다. 계속할까요?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0}에는 이미 다른 도구가 설정한 인터럽트 선호도가 있습니다. 교체할까요? 적용하려면 Windows를 다시 시작해야 합니다.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? 적용하려면 Windows를 다시 시작해야 합니다. 장치가 작동하지 않으면 이 페이지의 '복원'을 사용하세요. 안전 모드에서도 가능합니다.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">ThreadPilot이 변경한 모든 장치의 인터럽트 및 RSS 값을 원래대로 되돌릴까요? 적용하려면 Windows를 다시 시작해야 합니다.</sys:String>
@@ -1440,7 +1441,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">{0}의 레지스트리 우선 순위 강제를 해제하는 중...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">{0}의 레지스트리 우선 순위 강제를 설정하지 못했습니다</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">{0}의 레지스트리 우선 순위 강제를 해제하지 못했습니다</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">드라이버 재설정 후 다시 적용</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">시작 절차를 준비하는 중입니다.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">주 창을 초기화하는 중...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">자동화 모니터링을 중지하는 중...</sys:String>
@@ -1551,6 +1551,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: CPU {1}은(는) 드라이버가 허용하는 범위를 벗어났습니다.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: RSS 프로세서가 하나 이상 필요합니다.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: 드라이버가 {1}을(를) 제공하지 않습니다.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: 장치가 없어 설정을 그대로 두었습니다.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">인터럽트 설정을 변경하려면 ThreadPilot을 관리자 권한으로 실행해야 합니다.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">논리 프로세서가 64개를 넘는 PC는 지원하지 않습니다.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows가 변경을 거부했습니다({0}). 이 단계에서 쓴 값은 되돌렸습니다.</sys:String>

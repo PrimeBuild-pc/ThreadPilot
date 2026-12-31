@@ -42,6 +42,22 @@ internal static class RegistryTweakHistory
         }
     }
 
+    /// <summary>
+    /// Writes a value and leaves the history as it is: puts a tracked value back after something else replaced it,
+    /// without taking that replacement as the new original.
+    /// </summary>
+    internal static void WriteUntracked(RegistryKey root, string path, string name, RegistryValue value)
+    {
+        lock (Gate)
+        {
+            Apply(root, path, name, value);
+            if (Read(root, path, name) != value)
+            {
+                throw new InvalidOperationException($"Could not verify {path}\\{name}.");
+            }
+        }
+    }
+
     internal static RegistryValue? GetTrackedOriginal(RegistryKey root, string path, string name)
     {
         lock (Gate)

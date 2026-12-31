@@ -1022,8 +1022,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. ThreadPilot nélkül: a Beállításszerkesztőben nyissa meg az eszköz alábbi kulcsát, törölje az Affinity Policy kulcsot, és állítsa vissza a MessageSignaledInterruptProperties alatti MSISupported értéket a korábbira.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">Minden eszköz</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">A(z) {0} a megszakításait ide küldi: {1}; ezeket a magokat a futó játék használja.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">Egy illesztőprogram-frissítés eltávolította a ThreadPilot megszakításbeállításait ennél: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">A ThreadPilotban választott megszakításbeállítások már nem érvényesek ennél: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">A ThreadPilot {0} eszköz megszakításmagját állítja be. A módosítás érvénybe lépéséhez a Windowst újra kell indítani. Ha egy eszköz leáll, használja a Visszaállítás gombot ezen az oldalon, csökkentett módban is. Folytatja?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">A ThreadPilot újra beírja az Ön által választott megszakításbeállításokat ennél: {0}. A közben más program által beállított értékek lecserélődnek. A módosítás érvénybe lépéséhez a Windowst újra kell indítani. Ha egy eszköz leáll, használja a Visszaállítás gombot ezen az oldalon, csökkentett módban is. Folytatja?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">A(z) {0} eszköznek már van egy másik eszközzel beállított megszakításaffinitása. Lecseréli? A módosítás érvénybe lépéséhez a Windowst újra kell indítani.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? A módosítás érvénybe lépéséhez a Windowst újra kell indítani. Ha az eszköz leáll, használja a Visszaállítás gombot ezen az oldalon, csökkentett módban is.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">Visszaállítja a ThreadPilot által módosított összes eszköz eredeti megszakítás- és RSS-értékeit? A módosítás érvénybe lépéséhez a Windowst újra kell indítani.</sys:String>
@@ -1440,7 +1441,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">Beállításjegyzékkel kikényszerített prioritás kikapcsolása ehhez: {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">A kikényszerített prioritást nem sikerült bekapcsolni ehhez: {0}</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">A kikényszerített prioritást nem sikerült kikapcsolni ehhez: {0}</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">Alkalmazás újra az illesztőprogram alaphelyzetbe állítása után</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">Indítási sorozat előkészítése.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">Főablak inicializálása...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">Automatizálás figyelésének leállítása...</sys:String>
@@ -1551,6 +1551,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: a(z) {1} CPU kívül esik az illesztőprogram által elfogadott tartományon.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: legalább egy RSS-processzor szükséges.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: az illesztőprogram nem teszi elérhetővé ezt: {1}.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: nincs jelen, a beállításai változatlanok maradtak.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">A megszakítási beállítások módosításához a ThreadPilotot rendszergazdaként kell futtatni.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">A 64-nél több logikai processzorral rendelkező számítógépek nem támogatottak.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">A Windows elutasította a módosítást ({0}). Az ebben a lépésben írt értékek visszaálltak.</sys:String>

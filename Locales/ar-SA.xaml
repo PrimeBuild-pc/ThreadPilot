@@ -1022,8 +1022,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. دون ThreadPilot: في «محرر السجل» افتح مفتاح الجهاز أدناه، واحذف Affinity Policy، وأعد القيمة MSISupported ضمن MessageSignaledInterruptProperties إلى قيمتها السابقة.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">كل الأجهزة</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">يرسل {0} مقاطعاته إلى {1}، وهي أنوية تستخدمها اللعبة الجارية.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">أزال تحديث للتعريف إعدادات مقاطعات ThreadPilot لـ: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">لم تعد إعدادات المقاطعات المختارة في ThreadPilot سارية على: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">سيعين ThreadPilot نواة المقاطعة لـ {0} من الأجهزة. يجب إعادة تشغيل Windows ليسري التغيير. إذا توقف جهاز عن العمل، استخدم «استعادة» في هذه الصفحة، حتى في الوضع الآمن. هل تريد المتابعة؟</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">سيكتب ThreadPilot مجددًا إعدادات المقاطعات التي اخترتها لـ: {0}. تُستبدل القيم التي عيّنها برنامج آخر في هذه الأثناء. يجب إعادة تشغيل Windows ليسري التغيير. إذا توقف جهاز عن العمل، استخدم «استعادة» في هذه الصفحة، حتى في الوضع الآمن. هل تريد المتابعة؟</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">لدى {0} تقارب مقاطعات ضبطته أداة أخرى. هل تريد استبداله؟ يجب إعادة تشغيل Windows ليسري التغيير.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}؟ يجب إعادة تشغيل Windows ليسري التغيير. إذا توقف الجهاز عن العمل، استخدم «استعادة» في هذه الصفحة، حتى في الوضع الآمن.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">هل تريد إعادة قيم المقاطعات وRSS الأصلية لكل جهاز غيره ThreadPilot؟ يجب إعادة تشغيل Windows ليسري التغيير.</sys:String>
@@ -1440,7 +1441,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">جارٍ تعطيل فرض الأولوية عبر السجل لـ {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">تعذّر تمكين فرض الأولوية عبر السجل لـ {0}</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">تعذّر تعطيل فرض الأولوية عبر السجل لـ {0}</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">إعادة التطبيق بعد إعادة تعيين برنامج التشغيل</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">جارٍ تحضير تسلسل بدء التشغيل.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">جارٍ تهيئة النافذة الرئيسية...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">جارٍ إيقاف مراقبة الأتمتة...</sys:String>
@@ -1551,6 +1551,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: المعالج {1} خارج النطاق الذي يقبله برنامج التشغيل.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: يلزم معالج RSS واحد على الأقل.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: لا يوفر برنامج التشغيل {1}.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: غير موجود، تُركت إعداداته كما هي.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">يجب تشغيل ThreadPilot كمسؤول لتغيير إعدادات المقاطعة.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">أجهزة الكمبيوتر التي تحتوي على أكثر من 64 معالجاً منطقياً غير مدعومة.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">رفض Windows التغيير ({0}). تمت استعادة القيم المكتوبة في هذه الخطوة.</sys:String>

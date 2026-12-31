@@ -1022,8 +1022,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. ThreadPilot を使わない場合: レジストリ エディターで下のデバイス キーを開き、Affinity Policy を削除して、MessageSignaledInterruptProperties の下の MSISupported を元の値に戻します。</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">すべてのデバイス</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} は、実行中のゲームが使用しているコアである {1} に割り込みを送っています。</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">ドライバーの更新により、次のデバイスの ThreadPilot の割り込み設定が削除されました: {0}。</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">ThreadPilot で選んだ割り込み設定は、次のデバイスで有効ではなくなっています: {0}。</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot は {0} 台のデバイスの割り込みコアを設定します。反映には Windows の再起動が必要です。デバイスが動作しなくなった場合は、このページの「元に戻す」を使ってください (セーフ モードでも可能)。続行しますか?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot は、選択済みの割り込み設定を次のデバイスにもう一度書き込みます: {0}。その間に別のプログラムが設定した値は置き換えられます。反映には Windows の再起動が必要です。デバイスが動作しなくなった場合は、このページの「元に戻す」を使ってください (セーフ モードでも可能)。続行しますか?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} には別のツールが設定した割り込みアフィニティがすでにあります。置き換えますか? 反映には Windows の再起動が必要です。</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? 反映には Windows の再起動が必要です。デバイスが動作しなくなった場合は、このページの「元に戻す」を使ってください (セーフ モードでも可能)。</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">ThreadPilot が変更したすべてのデバイスの割り込みと RSS の値を元に戻しますか? 反映には Windows の再起動が必要です。</sys:String>
@@ -1440,7 +1441,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">{0} のレジストリによる優先度の強制を無効にしています...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">{0} のレジストリによる優先度の強制を有効にできませんでした</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">{0} のレジストリによる優先度の強制を無効にできませんでした</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">ドライバーのリセット後に再適用</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">起動シーケンスを準備しています。</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">メイン ウィンドウを初期化しています...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">自動化の監視を停止しています...</sys:String>
@@ -1551,6 +1551,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: CPU {1} はドライバーが受け付ける範囲外です。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: RSS プロセッサが少なくとも 1 つ必要です。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: ドライバーは {1} を公開していません。</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: 接続されていないため、設定はそのままにしました。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">割り込み設定を変更するには、ThreadPilot を管理者として実行する必要があります。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">論理プロセッサが 64 個を超える PC には対応していません。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows が変更を拒否しました（{0}）。この手順で書き込んだ値は元に戻しました。</sys:String>

@@ -1022,8 +1022,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. Sem o ThreadPilot: no Editor do Registro, abra a chave do dispositivo abaixo, exclua Affinity Policy e volte MSISupported em MessageSignaledInterruptProperties ao valor anterior.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">Todos os dispositivos</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} envia suas interrupções para {1}, núcleos que o jogo em execução usa.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">Uma atualização de driver removeu as configurações de interrupção do ThreadPilot para: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">As configurações de interrupção escolhidas no ThreadPilot não estão mais em vigor para: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">O ThreadPilot vai definir o núcleo de interrupção de {0} dispositivos. O Windows precisa reiniciar para a alteração valer. Se um dispositivo parar de funcionar, use Restaurar nesta página, inclusive no Modo de Segurança. Continuar?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">O ThreadPilot vai gravar de novo as configurações de interrupção que você escolheu para: {0}. Valores definidos por outro programa nesse meio-tempo são substituídos. O Windows precisa reiniciar para a alteração valer. Se um dispositivo parar de funcionar, use Restaurar nesta página, inclusive no Modo de Segurança. Continuar?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} já tem uma afinidade de interrupção definida por outra ferramenta. Substituir? O Windows precisa reiniciar para a alteração valer.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? O Windows precisa reiniciar para a alteração valer. Se o dispositivo parar de funcionar, use Restaurar nesta página, inclusive no Modo de Segurança.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">Restaurar os valores originais de interrupção e RSS de todos os dispositivos que o ThreadPilot alterou? O Windows precisa reiniciar para a alteração valer.</sys:String>
@@ -1440,7 +1441,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">Desativando a imposição de prioridade pelo Registro para {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">Não foi possível ativar a imposição de prioridade pelo Registro para {0}</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">Não foi possível desativar a imposição de prioridade pelo Registro para {0}</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">Aplicar novamente após a redefinição do driver</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">Preparando a sequência de inicialização.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">Inicializando a janela principal...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">Parando o monitoramento da automação...</sys:String>
@@ -1551,6 +1551,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: a CPU {1} está fora do intervalo aceito pelo driver.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: é necessário pelo menos um processador RSS.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: o driver não expõe {1}.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: não está presente, suas configurações foram mantidas como estão.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">O ThreadPilot precisa ser executado como administrador para alterar as configurações de interrupção.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">PCs com mais de 64 processadores lógicos não são compatíveis.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">O Windows recusou a alteração ({0}). Os valores gravados nesta etapa foram restaurados.</sys:String>

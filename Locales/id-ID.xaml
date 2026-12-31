@@ -1022,8 +1022,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. Tanpa ThreadPilot: di Registry Editor buka kunci perangkat di bawah, hapus Affinity Policy, dan kembalikan MSISupported di bawah MessageSignaledInterruptProperties ke nilai sebelumnya.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">Semua perangkat</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} mengirim interupsinya ke {1}, inti yang dipakai game yang berjalan.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">Pembaruan driver menghapus pengaturan interupsi ThreadPilot untuk: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">Pengaturan interupsi yang dipilih di ThreadPilot tidak lagi berlaku untuk: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot akan menetapkan inti interupsi untuk {0} perangkat. Windows harus dimulai ulang agar perubahan berlaku. Jika ada perangkat yang berhenti berfungsi, gunakan Pulihkan di halaman ini, juga dari Safe Mode. Lanjutkan?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot akan menulis ulang pengaturan interupsi yang telah Anda pilih untuk: {0}. Nilai yang ditetapkan program lain sementara itu akan diganti. Windows harus dimulai ulang agar perubahan berlaku. Jika ada perangkat yang berhenti berfungsi, gunakan Pulihkan di halaman ini, juga dari Safe Mode. Lanjutkan?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} sudah punya afinitas interupsi yang ditetapkan alat lain. Ganti? Windows harus dimulai ulang agar perubahan berlaku.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? Windows harus dimulai ulang agar perubahan berlaku. Jika perangkat berhenti berfungsi, gunakan Pulihkan di halaman ini, juga dari Safe Mode.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">Pulihkan nilai interupsi dan RSS asli setiap perangkat yang diubah ThreadPilot? Windows harus dimulai ulang agar perubahan berlaku.</sys:String>
@@ -1440,7 +1441,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">Menonaktifkan pemaksaan prioritas lewat Registry untuk {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">Gagal mengaktifkan pemaksaan prioritas lewat Registry untuk {0}</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">Gagal menonaktifkan pemaksaan prioritas lewat Registry untuk {0}</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">Terapkan lagi setelah driver direset</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">Menyiapkan urutan pengaktifan.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">Menginisialisasi jendela utama...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">Menghentikan pemantauan otomatisasi...</sys:String>
@@ -1551,6 +1551,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: CPU {1} berada di luar rentang yang diterima driver.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: diperlukan minimal satu prosesor RSS.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: driver tidak menyediakan {1}.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: tidak ada, pengaturannya dibiarkan apa adanya.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot harus dijalankan sebagai administrator untuk mengubah pengaturan interupsi.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">PC dengan lebih dari 64 prosesor logis tidak didukung.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows menolak perubahan ({0}). Nilai yang ditulis pada langkah ini telah dikembalikan.</sys:String>
