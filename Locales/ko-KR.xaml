@@ -1677,6 +1677,13 @@
     <sys:String x:Key="ProcessView_GroupWindows">Windows 프로세스</sys:String>
     <sys:String x:Key="ProcessView_Summary">실행 중: {0} · 규칙 있음: {1} · {2}</sys:String>
     <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost 켜짐</sys:String>
+    <sys:String x:Key="ColorTag_Label">프로세스 목록의 색</sys:String>
+    <sys:String x:Key="ColorTag_Hint">자체 색이 없는 규칙은 같은 CPU를 사용하는 마스크의 색을 사용합니다.</sys:String>
+    <sys:String x:Key="ColorTag_None">색 없음</sys:String>
+    <sys:String x:Key="ColorTag_HexName">HEX 색상(예: #30A46C)</sys:String>
+    <sys:String x:Key="ColorTag_Invalid">#30A46C 같은 HEX 색상을 입력하세요.</sys:String>
+    <sys:String x:Key="ProcessView_ColorTagActive">색 태그: 활성 규칙</sys:String>
+    <sys:String x:Key="ProcessView_ColorTagInactive">색 태그: 비활성 규칙</sys:String>
     <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost 꺼짐</sys:String>
     <sys:String x:Key="ProcessView_ApplyCount">적용 ({0})</sys:String>
     <sys:String x:Key="ProcessView_ApplyDone">적용됨: {0}</sys:String>

@@ -284,6 +284,7 @@ namespace ThreadPilot.Services
                     var updated = existing with
                     {
                         IsEnabled = rule.IsEnabled,
+                        Color = rule.Color,
                         Priority = rule.Priority,
                         MemoryPriority = rule.MemoryPriority,
                         IoPriority = rule.IoPriority,

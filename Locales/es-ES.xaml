@@ -1677,6 +1677,13 @@
     <sys:String x:Key="ProcessView_GroupWindows">Procesos de Windows</sys:String>
     <sys:String x:Key="ProcessView_Summary">En ejecución: {0} · Con reglas: {1} · {2}</sys:String>
     <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost activado</sys:String>
+    <sys:String x:Key="ColorTag_Label">Color en la lista de procesos</sys:String>
+    <sys:String x:Key="ColorTag_Hint">Una regla sin color propio usa el color de una máscara con las mismas CPU.</sys:String>
+    <sys:String x:Key="ColorTag_None">Sin color</sys:String>
+    <sys:String x:Key="ColorTag_HexName">Color HEX, por ejemplo #30A46C</sys:String>
+    <sys:String x:Key="ColorTag_Invalid">Introduce un color HEX como #30A46C.</sys:String>
+    <sys:String x:Key="ProcessView_ColorTagActive">Etiqueta de color: regla activa</sys:String>
+    <sys:String x:Key="ProcessView_ColorTagInactive">Etiqueta de color: regla desactivada</sys:String>
     <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost desactivado</sys:String>
     <sys:String x:Key="ProcessView_ApplyCount">Aplicar ({0})</sys:String>
     <sys:String x:Key="ProcessView_ApplyDone">Aplicado: {0}</sys:String>

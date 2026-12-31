@@ -58,6 +58,20 @@ namespace ThreadPilot.Services.Cli
                     : throw new ArgumentException($"'{name}' must be one of: {string.Join(", ", System.Enum.GetNames<T>())}.");
         }
 
+        /// <summary>Gets --color: null when not given, empty for "none", else "#RRGGBB".</summary>
+        public static string? Color(JsonElement args, string name)
+        {
+            var text = String(args, name);
+            if (text is null)
+            {
+                return null;
+            }
+
+            return string.Equals(text, "none", System.StringComparison.OrdinalIgnoreCase)
+                ? string.Empty
+                : ThreadPilot.Helpers.ColorTag.Normalize(text) ?? throw new ArgumentException($"'{name}' must be a HEX color such as #30A46C, or 'none'.");
+        }
+
         /// <summary>Gets a required string; empty counts as missing.</summary>
         public static string Required(JsonElement args, string name)
         {

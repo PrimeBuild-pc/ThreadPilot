@@ -633,9 +633,67 @@
                                                     SortMemberPath="Name" ClipboardContentBinding="{Binding Name}">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <DockPanel>
+                                        <DockPanel TextElement.Foreground="{DynamicResource TextPrimaryBrush}">
+                                            <!-- Color tag: a filled dot and bold name while active, a ring while inactive. -->
+                                            <Ellipse Width="8" Height="8" Margin="0,0,5,0" StrokeThickness="1.5" VerticalAlignment="Center">
+                                                <Ellipse.Style>
+                                                    <Style TargetType="Ellipse">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                        <Setter Property="Fill" Value="Transparent"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding HasColorTag}" Value="True">
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                                <Setter Property="ToolTip" Value="{DynamicResource ProcessView_ColorTagInactive}"/>
+                                                                <Setter Property="Stroke">
+                                                                    <Setter.Value>
+                                                                        <MultiBinding Converter="{x:Static converters:ColorTagBrushConverter.Instance}">
+                                                                            <Binding Path="TagColor"/>
+                                                                            <Binding Path="(TextElement.Foreground)" RelativeSource="{RelativeSource AncestorType=DockPanel}"/>
+                                                                        </MultiBinding>
+                                                                    </Setter.Value>
+                                                                </Setter>
+                                                            </DataTrigger>
+                                                            <MultiDataTrigger>
+                                                                <MultiDataTrigger.Conditions>
+                                                                    <Condition Binding="{Binding HasColorTag}" Value="True"/>
+                                                                    <Condition Binding="{Binding TagActive}" Value="True"/>
+                                                                </MultiDataTrigger.Conditions>
+                                                                <Setter Property="ToolTip" Value="{DynamicResource ProcessView_ColorTagActive}"/>
+                                                                <Setter Property="Fill" Value="{Binding Stroke, RelativeSource={RelativeSource Self}}"/>
+                                                            </MultiDataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Ellipse.Style>
+                                            </Ellipse>
                                             <Image helpers:ProcessIcon.Path="{Binding ExecutablePath}" Width="16" Height="16" Margin="0,0,6,0"/>
-                                            <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding HasColorTag}" Value="True">
+                                                                <Setter Property="FontWeight" Value="Normal"/>
+                                                                <Setter Property="AutomationProperties.HelpText" Value="{DynamicResource ProcessView_ColorTagInactive}"/>
+                                                                <Setter Property="Foreground">
+                                                                    <Setter.Value>
+                                                                        <MultiBinding Converter="{x:Static converters:ColorTagBrushConverter.Instance}">
+                                                                            <Binding Path="TagColor"/>
+                                                                            <Binding Path="(TextElement.Foreground)" RelativeSource="{RelativeSource AncestorType=DockPanel}"/>
+                                                                        </MultiBinding>
+                                                                    </Setter.Value>
+                                                                </Setter>
+                                                            </DataTrigger>
+                                                            <MultiDataTrigger>
+                                                                <MultiDataTrigger.Conditions>
+                                                                    <Condition Binding="{Binding HasColorTag}" Value="True"/>
+                                                                    <Condition Binding="{Binding TagActive}" Value="True"/>
+                                                                </MultiDataTrigger.Conditions>
+                                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                                <Setter Property="AutomationProperties.HelpText" Value="{DynamicResource ProcessView_ColorTagActive}"/>
+                                                            </MultiDataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
                                         </DockPanel>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>

@@ -10,6 +10,7 @@ namespace ThreadPilot.ViewModels
     using CommunityToolkit.Mvvm.ComponentModel;
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
+    using ThreadPilot.Services;
 
     public partial class ProcessViewModel
     {
@@ -40,8 +41,37 @@ namespace ThreadPilot.ViewModels
             }
         }
 
+        private bool hasColorTags;
+
+        private void UpdateColorTags()
+        {
+            if (this.persistentRuleMatcher == null)
+            {
+                return;
+            }
+
+            var resolver = new ColorTagResolver(
+                this.persistentRuleMatcher,
+                this.summaryRules,
+                this.associationService.Configuration?.Associations ?? [],
+                this.coreMaskService.AvailableMasks ?? []);
+            if (resolver.IsEmpty && !this.hasColorTags)
+            {
+                return;
+            }
+
+            this.hasColorTags = !resolver.IsEmpty;
+            foreach (var process in this.Processes)
+            {
+                var tag = resolver.Resolve(process);
+                process.TagActive = tag.Active;
+                process.TagColor = tag.Color;
+            }
+        }
+
         private void UpdateListSummary()
         {
+            this.UpdateColorTags();
             var matcher = this.persistentRuleMatcher;
             var rules = this.summaryRules;
             // While only the first batches are loaded, a count would look like the total but not be it.

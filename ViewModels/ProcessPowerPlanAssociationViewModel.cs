@@ -197,6 +197,7 @@ namespace ThreadPilot.ViewModels
                 var selectedId = this.SelectedSavedProcessRule?.Id;
                 var pending = this.HasPendingRuleChanges;
                 var edit = (this.SavedRuleIsEnabled, this.SavedRulePreventSleep, this.SavedRulePriority, this.SavedRuleMemoryPriority, this.SavedRuleIoPriority, this.SavedRuleEfficiencyMode, this.SavedRuleCpuAssignmentMode, this.SavedRuleCoreMask);
+                var color = this.SavedRuleColor;
                 var verification = (this.SavedRuleVerifyAffinityAfterStart, this.SavedRuleAffinityDelayText);
 
                 this.SavedProcessRules.Clear();
@@ -211,6 +212,7 @@ namespace ThreadPilot.ViewModels
                 if (pending && this.SelectedSavedProcessRule != null)
                 {
                     (this.SavedRuleIsEnabled, this.SavedRulePreventSleep, this.SavedRulePriority, this.SavedRuleMemoryPriority, this.SavedRuleIoPriority, this.SavedRuleEfficiencyMode, this.SavedRuleCpuAssignmentMode, this.SavedRuleCoreMask) = edit;
+                    this.SavedRuleColor = color;
                     (this.SavedRuleVerifyAffinityAfterStart, this.SavedRuleAffinityDelayText) = verification;
                 }
 
@@ -382,6 +384,10 @@ namespace ThreadPilot.ViewModels
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(HasPendingRuleChanges))]
+        private string? savedRuleColor;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasPendingRuleChanges))]
         private bool savedRuleWindowsPriority;
 
         [ObservableProperty]
@@ -475,6 +481,7 @@ namespace ThreadPilot.ViewModels
             var rule = value.Source;
             this.SavedRuleIsEnabled = rule.IsEnabled;
             this.SavedRulePreventSleep = rule.PreventSystemSleepWhileRunning;
+            this.SavedRuleColor = rule.Color;
             this.SavedRuleWindowsPriority = rule.ApplyPriorityViaWindows;
             this.SavedRulePriority = rule.Priority?.ToString() ?? NoneOption;
             this.SavedRuleMemoryPriority = rule.MemoryPriority?.ToString() ?? NoneOption;
@@ -497,6 +504,7 @@ namespace ThreadPilot.ViewModels
         public bool HasPendingRuleChanges => this.SelectedSavedProcessRule is { } selected &&
             (this.SavedRuleCoreMask != null || this.SavedRuleIsEnabled != selected.Source.IsEnabled ||
              this.SavedRulePreventSleep != selected.Source.PreventSystemSleepWhileRunning ||
+             this.SavedRuleColor != selected.Source.Color ||
              this.SavedRuleWindowsPriority != selected.Source.ApplyPriorityViaWindows ||
              this.SavedRulePriority != (selected.Source.Priority?.ToString() ?? NoneOption) ||
              this.SavedRuleMemoryPriority != (selected.Source.MemoryPriority?.ToString() ?? NoneOption) ||
@@ -533,6 +541,7 @@ namespace ThreadPilot.ViewModels
                 VerifyAffinityAfterStart = this.SavedRuleVerifyAffinityAfterStart,
                 AffinityVerificationDelaySeconds = delay,
                 PreventSystemSleepWhileRunning = this.SavedRulePreventSleep,
+                Color = this.SavedRuleColor,
                 ApplyPriorityViaWindows = this.SavedRuleWindowsPriority,
                 Priority = ParseOption<System.Diagnostics.ProcessPriorityClass>(this.SavedRulePriority),
                 MemoryPriority = ParseOption<ProcessMemoryPriority>(this.SavedRuleMemoryPriority),

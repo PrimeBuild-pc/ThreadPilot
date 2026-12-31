@@ -1677,6 +1677,13 @@
     <sys:String x:Key="ProcessView_GroupWindows">Tiến trình Windows</sys:String>
     <sys:String x:Key="ProcessView_Summary">Đang chạy: {0} · Có quy tắc: {1} · {2}</sys:String>
     <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost đang bật</sys:String>
+    <sys:String x:Key="ColorTag_Label">Màu trong danh sách tiến trình</sys:String>
+    <sys:String x:Key="ColorTag_Hint">Quy tắc không có màu riêng sẽ dùng màu của mặt nạ có cùng CPU.</sys:String>
+    <sys:String x:Key="ColorTag_None">Không màu</sys:String>
+    <sys:String x:Key="ColorTag_HexName">Màu HEX, ví dụ #30A46C</sys:String>
+    <sys:String x:Key="ColorTag_Invalid">Nhập màu HEX như #30A46C.</sys:String>
+    <sys:String x:Key="ProcessView_ColorTagActive">Nhãn màu: quy tắc đang bật</sys:String>
+    <sys:String x:Key="ProcessView_ColorTagInactive">Nhãn màu: quy tắc đã tắt</sys:String>
     <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost đang tắt</sys:String>
     <sys:String x:Key="ProcessView_ApplyCount">Áp dụng ({0})</sys:String>
     <sys:String x:Key="ProcessView_ApplyDone">Đã áp dụng: {0}</sys:String>

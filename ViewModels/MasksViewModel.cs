@@ -393,7 +393,8 @@ namespace ThreadPilot.ViewModels
             if (e.PropertyName == nameof(CoreMask.Name) ||
                 e.PropertyName == nameof(CoreMask.Description) ||
                 e.PropertyName == nameof(CoreMask.IsDefault) ||
-                e.PropertyName == nameof(CoreMask.IsEnabled))
+                e.PropertyName == nameof(CoreMask.IsEnabled) ||
+                e.PropertyName == nameof(CoreMask.Color))
             {
                 await this.SaveCurrentMaskAsync();
             }

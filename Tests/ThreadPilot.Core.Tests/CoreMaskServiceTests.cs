@@ -306,6 +306,23 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal([false, true, true, true, false, false, false, false], Assert.Single(service.AvailableMasks, mask => mask.Name == "P-Cores").BoolMask);
         }
 
+        [Fact]
+        public async Task UpdateMaskAsync_PersistsTheColorTag()
+        {
+            var masksFilePath = CreateTempMasksPath();
+            var topology = CreateTopology(logicalCoreCount: 4);
+            var service = CreateService(topology, masksFilePath);
+            await service.InitializeAsync();
+            var mask = service.AvailableMasks.Single(m => m.Name == "No Core 0");
+            mask.Color = "#30A46C";
+            await service.UpdateMaskAsync(mask);
+
+            var reloaded = CreateService(topology, masksFilePath);
+            await reloaded.InitializeAsync();
+
+            Assert.Equal("#30A46C", reloaded.AvailableMasks.Single(m => m.Name == "No Core 0").Color);
+        }
+
         private static CoreMaskService CreateService(CpuTopologyModel topology, string masksFilePath)
         {
             var topologyService = new Mock<ICpuTopologyService>(MockBehavior.Strict);

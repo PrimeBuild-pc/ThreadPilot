@@ -1677,6 +1677,13 @@
     <sys:String x:Key="ProcessView_GroupWindows">Windows プロセス</sys:String>
     <sys:String x:Key="ProcessView_Summary">実行中: {0} · ルールあり: {1} · {2}</sys:String>
     <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost オン</sys:String>
+    <sys:String x:Key="ColorTag_Label">プロセス一覧の色</sys:String>
+    <sys:String x:Key="ColorTag_Hint">独自の色がないルールには、同じ CPU を持つマスクの色が使われます。</sys:String>
+    <sys:String x:Key="ColorTag_None">色なし</sys:String>
+    <sys:String x:Key="ColorTag_HexName">HEX カラー（例: #30A46C）</sys:String>
+    <sys:String x:Key="ColorTag_Invalid">#30A46C のような HEX カラーを入力してください。</sys:String>
+    <sys:String x:Key="ProcessView_ColorTagActive">色タグ: 有効なルール</sys:String>
+    <sys:String x:Key="ProcessView_ColorTagInactive">色タグ: 無効なルール</sys:String>
     <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost オフ</sys:String>
     <sys:String x:Key="ProcessView_ApplyCount">適用 ({0})</sys:String>
     <sys:String x:Key="ProcessView_ApplyDone">適用しました: {0}</sys:String>

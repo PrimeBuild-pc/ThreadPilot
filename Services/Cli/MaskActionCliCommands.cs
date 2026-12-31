@@ -26,12 +26,19 @@ namespace ThreadPilot.Services.Cli
                 var cores = RequireCores(args, masks, topology)!;
                 var description = CliArgs.String(args, "description") ?? $"Created with tp at {DateTime.Now:HH:mm:ss}";
                 var after = Describe(cores);
+                var color = CliArgs.Color(args, "color");
                 if (dryRun)
                 {
                     return new[] { CliChange.Planned(name, "mask", null, after) };
                 }
 
                 var created = await masks.CreateMaskAsync(name, description, cores);
+                if (!string.IsNullOrEmpty(color))
+                {
+                    created.Color = color;
+                    await masks.UpdateMaskAsync(created);
+                }
+
                 return new[] { new CliChange(created.Name, "mask", null, after, CliChange.Applied) };
             }));
 
@@ -42,9 +49,10 @@ namespace ThreadPilot.Services.Cli
                 var description = CliArgs.String(args, "description");
                 var enabled = CliArgs.OptionalBool(args, "enabled");
                 var cores = RequireCores(args, masks, topology, optional: true);
-                if (name is null && description is null && enabled is null && cores is null)
+                var color = CliArgs.Color(args, "color");
+                if (name is null && description is null && enabled is null && cores is null && color is null)
                 {
-                    throw new ArgumentException("Nothing to change: give --name, --description, --cores, --affinity or --enabled.");
+                    throw new ArgumentException("Nothing to change: give --name, --description, --cores, --affinity, --enabled or --color.");
                 }
 
                 if (name is not null)
@@ -71,6 +79,7 @@ namespace ThreadPilot.Services.Cli
                 Plan("description", mask.Description, description);
                 Plan("enabled", mask.IsEnabled ? "yes" : "no", enabled is null ? null : enabled.Value ? "yes" : "no");
                 Plan("cores", Describe(mask.BoolMask), cores is null ? null : Describe(cores));
+                Plan("color", mask.Color ?? "none", color is null ? null : color.Length == 0 ? "none" : color);
                 changes = changes.Select(c => c with { Target = label }).ToList();
                 if (dryRun || changes.All(c => c.Status == CliChange.Unchanged))
                 {
@@ -90,6 +99,11 @@ namespace ThreadPilot.Services.Cli
                 if (enabled is { } e)
                 {
                     mask.IsEnabled = e;
+                }
+
+                if (color is not null)
+                {
+                    mask.Color = color.Length == 0 ? null : color;
                 }
 
                 if (cores is not null)

@@ -1677,6 +1677,13 @@
     <sys:String x:Key="ProcessView_GroupWindows">Windows 进程</sys:String>
     <sys:String x:Key="ProcessView_Summary">运行中：{0} · 有规则：{1} · {2}</sys:String>
     <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost 已开启</sys:String>
+    <sys:String x:Key="ColorTag_Label">进程列表中的颜色</sys:String>
+    <sys:String x:Key="ColorTag_Hint">没有自定义颜色的规则会使用 CPU 相同的掩码的颜色。</sys:String>
+    <sys:String x:Key="ColorTag_None">无颜色</sys:String>
+    <sys:String x:Key="ColorTag_HexName">HEX 颜色，例如 #30A46C</sys:String>
+    <sys:String x:Key="ColorTag_Invalid">请输入 HEX 颜色，例如 #30A46C。</sys:String>
+    <sys:String x:Key="ProcessView_ColorTagActive">颜色标记：已启用的规则</sys:String>
+    <sys:String x:Key="ProcessView_ColorTagInactive">颜色标记：已停用的规则</sys:String>
     <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost 已关闭</sys:String>
     <sys:String x:Key="ProcessView_ApplyCount">应用 ({0})</sys:String>
     <sys:String x:Key="ProcessView_ApplyDone">已应用：{0}</sys:String>

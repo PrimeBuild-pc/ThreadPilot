@@ -109,6 +109,7 @@ namespace ThreadPilot.Core.Tests
                 "<DataGrid xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' " +
                 "xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' " +
                 "xmlns:helpers='clr-namespace:ThreadPilot.Helpers;assembly=ThreadPilot' " +
+                "xmlns:converters='clr-namespace:ThreadPilot.Converters;assembly=ThreadPilot' " +
                 "xmlns:c='clr-namespace:ThreadPilot.Converters;assembly=ThreadPilot' AutoGenerateColumns='False' CanUserSortColumns='True'>" +
                 "<DataGrid.Resources><c:BytesToMbConverter x:Key='BytesToMbConverter'/><c:CpuUsageDisplayConverter x:Key='CpuUsageDisplayConverter'/></DataGrid.Resources>" +
                 columns.ToString()

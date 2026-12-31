@@ -25,6 +25,10 @@ namespace ThreadPilot.Models
 
         public string? ExecutablePath { get; init; }
 
+        /// <summary>Optional "#RRGGBB" tag for the processes this rule matches.</summary>
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+        public string? Color { get; init; }
+
         public CpuSelection? CpuSelection { get; init; }
 
         public long? LegacyAffinityMask { get; init; }

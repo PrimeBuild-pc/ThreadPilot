@@ -1677,6 +1677,13 @@
     <sys:String x:Key="ProcessView_GroupWindows">Windows 處理程序</sys:String>
     <sys:String x:Key="ProcessView_Summary">執行中：{0} · 有規則：{1} · {2}</sys:String>
     <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost 已開啟</sys:String>
+    <sys:String x:Key="ColorTag_Label">處理程序清單中的色彩</sys:String>
+    <sys:String x:Key="ColorTag_Hint">沒有自訂色彩的規則會使用 CPU 相同的遮罩色彩。</sys:String>
+    <sys:String x:Key="ColorTag_None">無色彩</sys:String>
+    <sys:String x:Key="ColorTag_HexName">HEX 色彩，例如 #30A46C</sys:String>
+    <sys:String x:Key="ColorTag_Invalid">請輸入 HEX 色彩，例如 #30A46C。</sys:String>
+    <sys:String x:Key="ProcessView_ColorTagActive">色彩標籤：已啟用的規則</sys:String>
+    <sys:String x:Key="ProcessView_ColorTagInactive">色彩標籤：已停用的規則</sys:String>
     <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost 已關閉</sys:String>
     <sys:String x:Key="ProcessView_ApplyCount">套用 ({0})</sys:String>
     <sys:String x:Key="ProcessView_ApplyDone">已套用：{0}</sys:String>
