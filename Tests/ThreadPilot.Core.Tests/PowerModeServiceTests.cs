@@ -1,0 +1,86 @@
+/*
+ * ThreadPilot - power mode service unit tests.
+ */
+namespace ThreadPilot.Core.Tests
+{
+    using Microsoft.Extensions.Logging.Abstractions;
+    using ThreadPilot.Services;
+
+    public sealed class PowerModeServiceTests
+    {
+        private static readonly Guid Balanced = PowerModeService.Balanced;
+        private static readonly Guid Performance = PowerModeService.BestPerformance;
+        private static readonly Guid Efficiency = PowerModeService.BestEfficiency;
+
+        private readonly Dictionary<PowerSource, Guid> modes = new()
+        {
+            [PowerSource.PluggedIn] = Balanced,
+            [PowerSource.OnBattery] = Efficiency,
+        };
+
+        private PowerSource source = PowerSource.PluggedIn;
+
+        [Fact]
+        public void ApplyRule_PutsBackTheModeItReplaced()
+        {
+            var service = this.Create();
+
+            service.ApplyRule(Performance);
+            Assert.Equal(Performance, this.modes[PowerSource.PluggedIn]);
+
+            service.ApplyRule(null);
+            Assert.Equal(Balanced, this.modes[PowerSource.PluggedIn]);
+        }
+
+        [Fact]
+        public void ApplyRule_KeepsAModeChosenByTheUserMeanwhile()
+        {
+            var service = this.Create();
+            service.ApplyRule(Performance);
+            this.modes[PowerSource.PluggedIn] = Efficiency;
+
+            service.ApplyRule(null);
+
+            Assert.Equal(Efficiency, this.modes[PowerSource.PluggedIn]);
+        }
+
+        [Fact]
+        public void ApplyRule_RestoresEachPowerSourceWhileThePcRunsOnIt()
+        {
+            var service = this.Create();
+            service.ApplyRule(Performance);
+            this.source = PowerSource.OnBattery;
+
+            service.ApplyRule(null);
+            Assert.Equal(Performance, this.modes[PowerSource.PluggedIn]);
+            Assert.Equal(Efficiency, this.modes[PowerSource.OnBattery]);
+
+            this.source = PowerSource.PluggedIn;
+            service.ApplyRule(null);
+            Assert.Equal(Balanced, this.modes[PowerSource.PluggedIn]);
+        }
+
+        [Fact]
+        public void ApplyRule_DoesNothingWithoutModernStandby()
+        {
+            var service = this.Create(supported: false);
+
+            service.ApplyRule(Performance);
+
+            Assert.Equal(Balanced, this.modes[PowerSource.PluggedIn]);
+        }
+
+        private PowerModeService Create(bool supported = true) => new(NullLogger<PowerModeService>.Instance)
+        {
+            ReadIsSupported = () => supported,
+            ReadSource = () => this.source,
+            ReadMode = power => this.modes[power],
+            WriteMode = mode =>
+            {
+                this.modes[this.source] = mode;
+                return 0;
+            },
+            Record = (_, _, _) => { },
+        };
+    }
+}

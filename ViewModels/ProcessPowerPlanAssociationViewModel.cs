@@ -64,6 +64,14 @@ namespace ThreadPilot.ViewModels
         private CoreMask? selectedCoreMask;
 
         [ObservableProperty]
+        private List<PowerModeOption> powerModeOptions = new();
+
+        [ObservableProperty]
+        private PowerModeOption? selectedPowerMode;
+
+        public bool IsPowerModeSupported { get; }
+
+        [ObservableProperty]
         private string? selectedProcessPriority;
 
         [ObservableProperty]
@@ -117,7 +125,8 @@ namespace ThreadPilot.ViewModels
             ILocalizationService? localizationService = null,
             IPersistentProcessRuleStore? persistentRuleStore = null,
             IProcessRuleCreationService? ruleCreationService = null,
-            IPersistentRuleAutoApplyService? ruleAutoApplyService = null)
+            IPersistentRuleAutoApplyService? ruleAutoApplyService = null,
+            IPowerModeService? powerModes = null)
             : base(logger, enhancedLoggingService)
         {
             this.associationService = associationService ?? throw new ArgumentNullException(nameof(associationService));
@@ -129,6 +138,8 @@ namespace ThreadPilot.ViewModels
             this.persistentRuleStore = persistentRuleStore;
             this.ruleCreationService = ruleCreationService;
             this.ruleAutoApplyService = ruleAutoApplyService;
+            this.IsPowerModeSupported = powerModes?.IsSupported == true;
+            this.LoadPowerModeOptions();
             if (ruleAutoApplyService != null)
             {
                 ruleAutoApplyService.LastResultChanged += this.OnRuleResultChanged;
@@ -138,6 +149,7 @@ namespace ThreadPilot.ViewModels
             {
                 localizationService.LanguageChanged += (_, _) =>
                 {
+                    this.LoadPowerModeOptions();
                     this.OnPropertyChanged(nameof(this.SavedRulePriorityOptions));
                     this.OnPropertyChanged(nameof(this.SavedRuleMemoryPriorityOptions));
                     this.OnPropertyChanged(nameof(this.SavedRuleIoPriorityOptions));
@@ -927,6 +939,7 @@ namespace ThreadPilot.ViewModels
                     PowerPlanName = this.SelectedPowerPlan.Name,
                     CoreMaskId = this.SelectedCoreMask?.Id,
                     CoreMaskName = this.SelectedCoreMask?.Name,
+                    PowerModeGuid = this.SelectedPowerMode?.Guid,
                     ProcessPriority = this.SelectedProcessPriority,
                     MatchByPath = this.MatchByPath,
                     Priority = this.Priority,
@@ -941,6 +954,7 @@ namespace ThreadPilot.ViewModels
                     this.NewExecutableName = string.Empty;
                     this.NewExecutablePath = string.Empty;
                     this.SelectedPowerPlan = null;
+                    this.SelectPowerMode(null);
                     this.SelectedCoreMask = null;
                     this.SelectedProcessPriority = null;
                     this.MatchByPath = false;
@@ -1276,6 +1290,23 @@ namespace ThreadPilot.ViewModels
             }
         }
 
+        private void LoadPowerModeOptions()
+        {
+            if (!this.IsPowerModeSupported)
+            {
+                return;
+            }
+
+            var selected = this.SelectedPowerMode?.Guid;
+            var options = PowerModeService.Options();
+            options.Insert(0, new PowerModeOption(null, UiText.Text("PowerMode_Unchanged", "Leave as it is")));
+            this.PowerModeOptions = options;
+            this.SelectPowerMode(selected);
+        }
+
+        private void SelectPowerMode(string? mode) =>
+            this.SelectedPowerMode = this.PowerModeOptions.Find(option => string.Equals(option.Guid, mode, StringComparison.OrdinalIgnoreCase));
+
         private void PopulateEditorFromAssociation(ProcessPowerPlanAssociation association)
         {
             this.NewExecutableName = association.ExecutableName ?? string.Empty;
@@ -1290,6 +1321,8 @@ namespace ThreadPilot.ViewModels
 
             this.SelectedCoreMask = this.AvailableCoreMasks.FirstOrDefault(m =>
                 string.Equals(m.Id, association.CoreMaskId, StringComparison.Ordinal));
+
+            this.SelectPowerMode(association.PowerModeGuid);
 
             this.UpdateSelectedExecutableDisplay(
                 this.NewExecutablePath,
@@ -1310,6 +1343,12 @@ namespace ThreadPilot.ViewModels
             association.PowerPlanName = this.SelectedPowerPlan?.Name ?? string.Empty;
             association.CoreMaskId = this.SelectedCoreMask?.Id;
             association.CoreMaskName = this.SelectedCoreMask?.Name;
+            if (this.IsPowerModeSupported)
+            {
+                // A rule file brought to a PC without power modes keeps the mode it had.
+                association.PowerModeGuid = this.SelectedPowerMode?.Guid;
+            }
+
             association.UpdatedAt = DateTime.UtcNow;
         }
 

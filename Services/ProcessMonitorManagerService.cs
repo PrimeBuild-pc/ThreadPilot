@@ -39,6 +39,7 @@ namespace ThreadPilot.Services
         private bool disposed;
         private ProcessMonitorConfiguration? configuration;
         private int pendingPowerPlanReevaluation;
+        private readonly IPowerModeService? powerModeService;
 
         public event EventHandler<ProcessPowerPlanChangeEventArgs>? ProcessPowerPlanChanged;
 
@@ -63,8 +64,10 @@ namespace ThreadPilot.Services
             PowerPlanTransitionGate powerPlanTransitionGate,
             ILogger<ProcessMonitorManagerService> logger,
             IEnhancedLoggingService enhancedLogger,
-            ICpuLoadRuleService? cpuLoadRuleService = null)
+            ICpuLoadRuleService? cpuLoadRuleService = null,
+            IPowerModeService? powerModeService = null)
         {
+            this.powerModeService = powerModeService;
             this.cpuLoadRuleService = cpuLoadRuleService;
             this.processMonitorService = processMonitorService ?? throw new ArgumentNullException(nameof(processMonitorService));
             this.associationService = associationService ?? throw new ArgumentNullException(nameof(associationService));
@@ -652,6 +655,10 @@ namespace ThreadPilot.Services
 
                 var process = selected.Process;
                 var association = selected.Association;
+
+                // Before the plan checks: a rule can change the mode while its plan is already the active one.
+                this.powerModeService?.ApplyRule(Guid.TryParse(association?.PowerModeGuid, out var mode) ? mode : null);
+
                 var planGuid = association?.PowerPlanGuid ?? configuration.DefaultPowerPlanGuid;
                 if (string.IsNullOrEmpty(planGuid))
                 {

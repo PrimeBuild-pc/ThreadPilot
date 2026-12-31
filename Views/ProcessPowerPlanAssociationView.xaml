@@ -589,6 +589,15 @@
                                      DisplayMemberPath="Name"
                                      Padding="5" Margin="0,0,0,10"/>
 
+                            <StackPanel Visibility="{Binding IsPowerModeSupported, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <TextBlock Text="{DynamicResource PowerPlanView_PowerMode}" Margin="0,0,0,5"/>
+                                <ComboBox ItemsSource="{Binding PowerModeOptions}"
+                                          SelectedItem="{Binding SelectedPowerMode}"
+                                          DisplayMemberPath="Name"
+                                          Padding="5" Margin="0,0,0,10"
+                                          AutomationProperties.Name="{DynamicResource PowerPlanView_PowerMode}"/>
+                            </StackPanel>
+
                             <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_RuleCpuMask}" Margin="0,0,0,5"/>
                             <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_AppliedOnlyToMatching}"
                                        Foreground="{DynamicResource TextSecondaryBrush}"

@@ -354,6 +354,21 @@ namespace ThreadPilot.Core.Tests
             Assert.True(await service.DeletePowerPlanAsync("aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"));
         }
 
+        [Fact]
+        public async Task SetActivePowerPlanByGuidAsync_FailsWhenWindowsKeepsAnotherPlan()
+        {
+            var service = new PowerPlanService(
+                NullLogger<PowerPlanService>.Instance,
+                new Mock<IEnhancedLoggingService>(MockBehavior.Loose).Object,
+                new RecordingProcessRunner())
+            {
+                ReadActivePlan = () => Guid.Parse("381b4222-f694-41f0-9685-ff5bb260df2e"),
+            };
+
+            Assert.False(await service.SetActivePowerPlanByGuidAsync("8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c", preventDuplicateChanges: false));
+            Assert.True(await service.SetActivePowerPlanByGuidAsync("381b4222-f694-41f0-9685-ff5bb260df2e", preventDuplicateChanges: false));
+        }
+
         private static PowerPlanService CreateService(
             IProcessRunner runner,
             Func<string>? powerPlansPathProvider = null,

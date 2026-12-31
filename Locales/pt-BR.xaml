@@ -1777,4 +1777,12 @@
     <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} criado, não ativado. Associe-o a um jogo na página Regras.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} já existia: as configurações foram gravadas novamente. Associe-o a um jogo na página Regras.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Falha ao criar o plano de energia {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerMode">Modo de energia</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerModeHelp">Vale para a fonte de energia em uso (tomada ou bateria). Este PC usa o Modern Standby, onde o modo pesa mais que o plano.</sys:String>
+    <sys:String x:Key="PowerMode_Efficiency">Melhor eficiência energética</sys:String>
+    <sys:String x:Key="PowerMode_Balanced">Equilibrado</sys:String>
+    <sys:String x:Key="PowerMode_Performance">Melhor desempenho</sys:String>
+    <sys:String x:Key="PowerMode_Unchanged">Deixar como está</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Modo de energia: {0}</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">O Windows não mudou o modo de energia.</sys:String>
 </ResourceDictionary>

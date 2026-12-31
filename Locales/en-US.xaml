@@ -1777,4 +1777,12 @@
     <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} created, not activated. Bind it to a game on the Rules page.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} already existed: its settings were written again. Bind it to a game on the Rules page.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Failed to create power plan {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerMode">Power mode</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerModeHelp">For the power source in use (plugged in or battery). This PC uses Modern Standby, where the mode counts more than the plan.</sys:String>
+    <sys:String x:Key="PowerMode_Efficiency">Best power efficiency</sys:String>
+    <sys:String x:Key="PowerMode_Balanced">Balanced</sys:String>
+    <sys:String x:Key="PowerMode_Performance">Best performance</sys:String>
+    <sys:String x:Key="PowerMode_Unchanged">Leave as it is</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Power mode: {0}</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows did not change the power mode.</sys:String>
 </ResourceDictionary>

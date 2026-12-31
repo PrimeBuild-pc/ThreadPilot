@@ -19,6 +19,22 @@ internal static class WindowsTweakHistory
     internal static RegistryKey Open(string section) =>
         Registry.LocalMachine.CreateSubKey($@"SOFTWARE\ThreadPilot\{section}\{RegistryTweakHistory.CurrentUserSid}");
 
+    /// <summary>Records the Windows power mode replaced on a power source; going back to it forgets the record.</summary>
+    internal static void RecordPowerMode(PowerSource source, Guid current, Guid desired)
+    {
+        using var history = Open("PowerMode");
+        var id = source.ToString();
+        var previous = Read<PowerModeChange>(history, id);
+        var original = previous?.Written == current ? previous.Original : current;
+        if (original == desired)
+        {
+            history.DeleteValue(id, throwOnMissingValue: false);
+            return;
+        }
+
+        Store(history, id, new PowerModeChange(original, desired));
+    }
+
     internal static void RecordPowerSetting(PowerSettingId setting, uint current, uint desired)
     {
         if (current == desired)
@@ -271,6 +287,29 @@ internal static class WindowsTweakHistory
             var entry = Read<PowerSettingChange>(history, id) ?? throw new InvalidDataException(id);
             return SystemTweaksService.RestorePowerSetting(WindowsPowerSettings.Instance, setting, entry.Original, entry.Written, entry.PreviousWritten);
         });
+        RestoreSection("PowerMode", (history, id) =>
+        {
+            var entry = Read<PowerModeChange>(history, id) ?? throw new InvalidDataException(id);
+            var modes = new PowerModeService(Microsoft.Extensions.Logging.Abstractions.NullLogger<PowerModeService>.Instance);
+            if (modes.ReadSource().ToString() != id)
+            {
+                throw new InvalidOperationException("The power mode of the other power source can be restored only while the PC runs on it");
+            }
+
+            var current = modes.ReadMode(modes.ReadSource());
+            if (current == entry.Original)
+            {
+                return true;
+            }
+
+            if (current != entry.Written)
+            {
+                return false;
+            }
+
+            var result = modes.WriteMode(entry.Original);
+            return result == 0 ? true : throw new InvalidOperationException($"Windows refused the power mode (error {result})");
+        });
         RestoreSection("ServiceSettings", (history, id) =>
         {
             if (id != "SysMain")
@@ -511,6 +550,8 @@ internal static class WindowsTweakHistory
     }
 
     private sealed record PowerSettingChange(uint Original, uint Written, uint? PreviousWritten);
+
+    private sealed record PowerModeChange(Guid Original, Guid Written);
 
     private sealed record ImportedPlan(string? Fingerprint, string? OwnFingerprint = null, IReadOnlyList<Guid>? Written = null);
 

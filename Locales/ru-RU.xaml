@@ -1777,4 +1777,12 @@
     <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">Схема {0} создана, но не включена. Привяжите её к игре на странице «Правила».</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">Схема {0} уже существовала: настройки записаны заново. Привяжите её к игре на странице «Правила».</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Не удалось создать схему питания {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerMode">Режим питания</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerModeHelp">Действует для текущего источника питания (сеть или батарея). Этот ПК использует Modern Standby, где режим важнее схемы.</sys:String>
+    <sys:String x:Key="PowerMode_Efficiency">Максимальная эффективность</sys:String>
+    <sys:String x:Key="PowerMode_Balanced">Сбалансированный</sys:String>
+    <sys:String x:Key="PowerMode_Performance">Максимальная производительность</sys:String>
+    <sys:String x:Key="PowerMode_Unchanged">Не менять</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Режим питания: {0}</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows не изменила режим питания.</sys:String>
 </ResourceDictionary>

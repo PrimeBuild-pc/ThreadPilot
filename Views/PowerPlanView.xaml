@@ -63,12 +63,27 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <TextBlock Grid.Row="0"
-                                   Text="{DynamicResource PowerPlanView_SelectActiveTip}"
-                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                   TextWrapping="Wrap"
-                                   TextTrimming="CharacterEllipsis"
-                                   ToolTip="{DynamicResource PowerPlanView_SelectActiveTip}"/>
+                        <StackPanel Grid.Row="0">
+                            <!-- Modern Standby PCs: the power mode is what Windows lets you choose there. -->
+                            <StackPanel Margin="0,0,0,12"
+                                        Visibility="{Binding IsPowerModeSupported, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <TextBlock Text="{DynamicResource PowerPlanView_PowerMode}" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                <ComboBox ItemsSource="{Binding PowerModeOptions}"
+                                          SelectedItem="{Binding SelectedPowerMode}"
+                                          DisplayMemberPath="Name"
+                                          Padding="5"
+                                          AutomationProperties.Name="{DynamicResource PowerPlanView_PowerMode}"/>
+                                <TextBlock Text="{DynamicResource PowerPlanView_PowerModeHelp}"
+                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                           TextWrapping="Wrap"
+                                           Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <TextBlock Text="{DynamicResource PowerPlanView_SelectActiveTip}"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                       TextWrapping="Wrap"
+                                       TextTrimming="CharacterEllipsis"
+                                       ToolTip="{DynamicResource PowerPlanView_SelectActiveTip}"/>
+                        </StackPanel>
                         <WrapPanel Grid.Row="1" Margin="0,8,0,0">
                             <Button Command="{Binding SetActivePlanCommand}"
                                     Content="{DynamicResource PowerPlanView_SetActive}"

@@ -1777,4 +1777,12 @@
     <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} を作成しました（未有効化）。「ルール」ページでゲームに割り当ててください。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} は既に存在するため、設定を書き直しました。「ルール」ページでゲームに割り当ててください。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">電源プラン {0} を作成できませんでした</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerMode">電源モード</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerModeHelp">使用中の電源（AC またはバッテリー）に適用されます。この PC はモダン スタンバイを使用しているため、電源プランよりモードが重要です。</sys:String>
+    <sys:String x:Key="PowerMode_Efficiency">トップクラスの電力効率</sys:String>
+    <sys:String x:Key="PowerMode_Balanced">バランス</sys:String>
+    <sys:String x:Key="PowerMode_Performance">最適なパフォーマンス</sys:String>
+    <sys:String x:Key="PowerMode_Unchanged">変更しない</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeSet">電源モード: {0}</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows は電源モードを変更しませんでした。</sys:String>
 </ResourceDictionary>

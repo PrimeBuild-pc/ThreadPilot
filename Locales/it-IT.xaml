@@ -1777,4 +1777,12 @@
     <sys:String x:Key="Msg_PowerPlan_PlanCreated" xml:space="preserve">{0} creato, non attivato. Associalo a un gioco nella pagina Regole.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} esisteva già: le impostazioni sono state riscritte. Associalo a un gioco nella pagina Regole.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Impossibile creare il piano {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerMode">Modalità di alimentazione</sys:String>
+    <sys:String x:Key="PowerPlanView_PowerModeHelp">Vale per l’alimentazione in uso (rete o batteria). Questo PC usa Modern Standby, dove la modalità conta più del piano.</sys:String>
+    <sys:String x:Key="PowerMode_Efficiency">Massima efficienza energetica</sys:String>
+    <sys:String x:Key="PowerMode_Balanced">Bilanciata</sys:String>
+    <sys:String x:Key="PowerMode_Performance">Prestazioni ottimali</sys:String>
+    <sys:String x:Key="PowerMode_Unchanged">Lascia com’è</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Modalità di alimentazione: {0}</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows non ha cambiato la modalità di alimentazione.</sys:String>
 </ResourceDictionary>
