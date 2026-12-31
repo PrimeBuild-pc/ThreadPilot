@@ -894,10 +894,13 @@ namespace ThreadPilot
 
                         try
                         {
-                            if (await this.processPowerPlanAssociationService.LoadConfigurationAsync())
+                            var loaded = await this.processPowerPlanAssociationService.LoadConfigurationAsync();
+                            var (associationDefaultPowerPlanGuid, _) = await this.processPowerPlanAssociationService.GetDefaultPowerPlanAsync();
+
+                            // Read as empty, it is a choice: "plan active before the rule". The copy in the settings may still name an older plan.
+                            if (loaded || !string.IsNullOrWhiteSpace(associationDefaultPowerPlanGuid))
                             {
-                                // Empty is a choice too ("plan active before the rule"): the copy in the settings may still name an older one.
-                                (targetDefaultPowerPlanGuid, _) = await this.processPowerPlanAssociationService.GetDefaultPowerPlanAsync();
+                                targetDefaultPowerPlanGuid = associationDefaultPowerPlanGuid;
                             }
                         }
                         catch (Exception associationEx)
