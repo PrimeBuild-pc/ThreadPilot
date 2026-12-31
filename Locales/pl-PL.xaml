@@ -182,14 +182,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">Przełącz aktywny plan Windows lub zaimportuj pliki .pow.</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Plany zasilania Windows</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">Wybierz plan Windows, który ma być aktywny.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">Ustaw jako aktywny plan Windows</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">Zmień aktywny plan zasilania Windows na wybrany</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">Aktywuj</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Odśwież plany</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Odśwież listę dostępnych planów zasilania</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">Własne plany zasilania</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">Lokalne pliki .pow gotowe do zaimportowania do systemu Windows.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">Importuj wybrany plik .pow</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">Zaimportuj wybrany własny plik .pow do systemu Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">Importuj</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">Dodaj plik .pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Dodaj nowy plik własnego planu zasilania do biblioteki</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Więcej planów?</sys:String>
@@ -1221,6 +1219,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">Dodawanie pliku niestandardowego planu zasilania...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">Dodano niestandardowy plan zasilania do biblioteki.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">Usuwanie planu zasilania {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">Usunąć plan „{0}” z systemu Windows? Tej operacji nie można cofnąć.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">Usunięto plan zasilania: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">Odświeżono plany zasilania.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Ładowanie danych...</sys:String>
@@ -1758,6 +1757,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Nie pozwala Windows wyłączać urządzeń USB, sieciowych i innych w celu oszczędzania energii. Działa cały czas do przywrócenia.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Przywróć oszczędzanie energii urządzeń</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">Włącza ponownie oszczędzanie energii tylko na urządzeniach zmienionych przez ThreadPilot.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">Oszczędzanie energii urządzeń</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Utrzymuje procesor na 100% bez parkowania rdzeni i wyłącza oszczędzanie energii w tym planie (USB, PCI Express, dyski, Wi-Fi, ekran, uśpienie).&#10;&#10;To nie jest ogólny wzrost FPS: przypisz go do jednej gry i porównaj. Średni FPS może być nieco niższy; oceniaj po 1% low i czasie klatki. Spodziewaj się więcej ciepła i poboru mocy.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Jak Anti-stutter, a dodatkowo nie usypia żadnego rdzenia (C-States wyłączone).&#10;&#10;Temperatura i pobór mocy w spoczynku są wyższe, a niektóre procesory osiągają niższy boost. Unikaj na laptopie zasilanym z baterii. Testuj osobno w każdej grze.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">Windows może teraz wyłączać urządzenia w celu oszczędzania energii: {0} (USB, sieć i inne).&#10;&#10;Wyłączyć to? To nie jest część planu zasilania: działa cały czas, także bez gry, dopóki nie przywrócisz tego tutaj.</sys:String>

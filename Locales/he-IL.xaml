@@ -182,14 +182,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">החלפת תוכנית Windows הפעילה או ייבוא קובצי ‎.pow.</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">תוכניות צריכת החשמל של Windows</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">בחר את תוכנית Windows להפעלה.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">הגדר כתוכנית Windows פעילה</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">החלפת תוכנית החשמל הפעילה של Windows לתוכנית שנבחרה</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">הפעל</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">רענן תוכניות</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">רענון רשימת תוכניות החשמל הזמינות</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">תוכניות חשמל מותאמות אישית</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">קובצי ‎.pow מקומיים מוכנים לייבוא ל-Windows.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">ייבא ‎.pow שנבחר</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">ייבוא קובץ ‎.pow המותאם שנבחר ל-Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">ייבא</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">הוסף קובץ ‎.pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">הוספת קובץ תוכנית חשמל חדש לספרייה המותאמת</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">רוצה עוד תוכניות?</sys:String>
@@ -1221,6 +1219,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">מוסיף קובץ של תוכנית צריכת חשמל מותאמת אישית...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">תוכנית צריכת החשמל המותאמת אישית נוספה לספרייה.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">מוחק את תוכנית צריכת החשמל {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">למחוק את התוכנית “{0}” מ-Windows? לא ניתן לבטל פעולה זו.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">תוכנית צריכת החשמל שנמחקה: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">תוכניות צריכת החשמל רועננו.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">טוען נתונים...</sys:String>
@@ -1758,6 +1757,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">מונע מ-Windows לכבות התקני USB, רשת ואחרים כדי לחסוך בחשמל. פועל כל הזמן עד לשחזור.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">שחזור חיסכון בחשמל בהתקנים</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">מפעיל מחדש את החיסכון בחשמל רק בהתקנים ש-ThreadPilot שינה.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">חיסכון בחשמל בהתקנים</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">מחזיקה את המעבד ב-100% עם core parking כבוי, ומכבה את החיסכון בחשמל של התוכנית (USB, PCI Express, דיסקים, אלחוט, מסך, שינה).&#10;&#10;זו אינה האצת FPS כללית: קשרו אותה למשחק אחד והשוו. ה-FPS הממוצע עשוי להיות מעט נמוך יותר; שפטו לפי 1% low וזמן פריים. צפו ליותר חום וצריכת חשמל.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">כמו Anti-stutter, וגם משאירה את כל הליבות ערות (C-States כבוי).&#10;&#10;הטמפרטורה וצריכת החשמל במנוחה גבוהות יותר, ויש מעבדים שמגיעים ל-boost נמוך יותר. הימנעו ממנה במחשב נייד על סוללה. בדקו לכל משחק בנפרד.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">כרגע Windows רשאי לכבות {0} התקנים כדי לחסוך בחשמל (USB, רשת ואחרים).&#10;&#10;לבטל זאת? זה לא חלק מתוכנית חשמל: זה פועל כל הזמן, גם בלי משחק, עד שתשחזרו כאן.</sys:String>

@@ -182,14 +182,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">بدّل خطة Windows النشطة أو استورد ملفات ‎.pow.</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">خطط طاقة Windows</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">حدد خطة Windows لجعلها نشطة.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">تعيين كخطة Windows النشطة</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">تغيير خطة طاقة Windows النشطة إلى الخطة المحددة</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">تنشيط</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">تحديث الخطط</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">تحديث قائمة خطط الطاقة المتاحة</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">خطط طاقة مخصصة</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">ملفات ‎.pow محلية جاهزة للاستيراد إلى Windows.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">استيراد ‎.pow المحدد</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">استيراد ملف ‎.pow المخصص المحدد إلى Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">استيراد</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">إضافة ملف ‎.pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">إضافة ملف خطة طاقة مخصصة جديد إلى المكتبة المخصصة</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">تريد خططًا أكثر؟</sys:String>
@@ -1221,6 +1219,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">جارٍ إضافة ملف خطة الطاقة المخصصة...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">تمت إضافة خطة الطاقة المخصصة إلى المكتبة.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">جارٍ حذف خطة الطاقة {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">هل تريد حذف الخطة «{0}» من Windows؟ لا يمكن التراجع عن ذلك.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">تم حذف خطة الطاقة: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">تم تحديث خطط الطاقة.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">جارٍ تحميل البيانات...</sys:String>
@@ -1758,6 +1757,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">يمنع Windows من إيقاف أجهزة USB والشبكة وغيرها لتوفير الطاقة. يسري طوال الوقت حتى الاستعادة.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">استعادة توفير طاقة الأجهزة</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">يعيد تشغيل توفير الطاقة فقط للأجهزة التي غيّرها ThreadPilot.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">توفير طاقة الأجهزة</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">تُبقي المعالج عند 100% مع إيقاف core parking، وتوقف توفير الطاقة في هذه الخطة (USB وPCI Express والأقراص واللاسلكي والشاشة والسكون).&#10;&#10;هذه ليست زيادة عامة في FPS: اربطها بلعبة واحدة وقارن. قد يكون متوسط FPS أقل قليلاً؛ احكم عليها بقيمة 1% low وزمن الإطار. توقع حرارة واستهلاكاً أعلى.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">مثل Anti-stutter، كما تُبقي كل الأنوية مستيقظة (C-States متوقفة).&#10;&#10;تكون الحرارة واستهلاك الطاقة أثناء الخمول أعلى، وبعض المعالجات تصل إلى تعزيز أقل. تجنبها على حاسوب محمول يعمل بالبطارية. اختبرها لكل لعبة.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">يُسمح حالياً لـ Windows بإيقاف أجهزة لتوفير الطاقة، وعددها {0} (USB والشبكة وغيرها).&#10;&#10;هل تريد منع ذلك؟ ليس جزءاً من خطة طاقة: يسري طوال الوقت، حتى دون ألعاب، إلى أن تستعيده من هنا.</sys:String>

@@ -182,14 +182,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">Ganti paket Windows yang aktif atau impor file .pow.</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Paket daya Windows</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">Pilih paket Windows yang akan diaktifkan.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">Jadikan paket Windows aktif</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">Ubah paket daya Windows aktif ke paket yang dipilih</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">Aktifkan</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Segarkan paket</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Segarkan daftar paket daya yang tersedia</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">Paket daya kustom</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">File .pow lokal yang siap diimpor ke Windows.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">Impor .pow terpilih</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">Impor file .pow kustom yang dipilih ke Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">Impor</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">Tambah file .pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Tambahkan file paket daya baru ke pustaka kustom</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Paket lainnya?</sys:String>
@@ -1221,6 +1219,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">Menambahkan file rencana daya kustom...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">Rencana daya kustom ditambahkan ke pustaka.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">Menghapus rencana daya {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">Hapus paket “{0}” dari Windows? Tindakan ini tidak dapat dibatalkan.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">Rencana daya dihapus: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">Rencana daya disegarkan.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Memuat data...</sys:String>
@@ -1758,6 +1757,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Mencegah Windows mematikan perangkat USB, jaringan, dan lainnya untuk menghemat daya. Berlaku terus sampai dipulihkan.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Pulihkan penghematan daya perangkat</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">Menyalakan kembali penghematan daya hanya pada perangkat yang diubah ThreadPilot.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">Penghematan daya perangkat</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Menahan prosesor di 100% dengan core parking mati, dan mematikan penghematan daya rencana ini (USB, PCI Express, disk, Wi-Fi, layar, tidur).&#10;&#10;Ini bukan penambah FPS umum: kaitkan ke satu game lalu bandingkan. FPS rata-rata bisa sedikit lebih rendah; nilai dari 1% low dan frame time. Harapkan panas dan konsumsi daya lebih tinggi.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Sama seperti Anti-stutter, dan juga menjaga semua core tetap terjaga (C-States mati).&#10;&#10;Suhu dan konsumsi daya saat diam lebih tinggi, dan sebagian CPU mencapai boost lebih rendah. Hindari pada laptop dengan baterai. Uji per game.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">Saat ini Windows boleh mematikan {0} perangkat untuk menghemat daya (USB, jaringan, dan lainnya).&#10;&#10;Matikan itu? Ini bukan bagian dari rencana daya: berlaku sepanjang waktu, juga tanpa game, sampai Anda memulihkannya di sini.</sys:String>

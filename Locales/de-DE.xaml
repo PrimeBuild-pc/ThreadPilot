@@ -183,16 +183,14 @@
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">Energiepläne</sys:String>
     <sys:String x:Key="PowerPlanView_Subtitle">Aktiven Windows-Plan wechseln oder .pow-Dateien importieren.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows Energiepläne</sys:String>
+    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows-Energiepläne</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">Wählen Sie den Windows-Plan aus, den Sie aktivieren möchten.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">Als aktiven Windows-Plan festlegen</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">Ändern Sie den aktiven Energieplan Windows in den ausgewählten Plan</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">Aktivieren</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Pläne aktualisieren</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Aktualisieren Sie die Liste der verfügbaren Energiesparpläne</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">Benutzerdefinierte Energiepläne</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">Lokale .pow-Dateien können in Windows importiert werden.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">Ausgewählte .pow importieren</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">Importieren Sie die ausgewählte benutzerdefinierte .pow-Datei in Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">Importieren</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">.pow-Datei hinzufügen</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Fügen Sie der benutzerdefinierten Bibliothek eine neue benutzerdefinierte Energieplandatei hinzu</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Mehr Energiesparpläne?</sys:String>
@@ -1232,6 +1230,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">Datei des benutzerdefinierten Energiesparplans wird hinzugefügt...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">Benutzerdefinierter Energiesparplan zur Bibliothek hinzugefügt.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">Energiesparplan {0} wird gelöscht...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">Energieplan „{0}“ aus Windows löschen? Das lässt sich nicht rückgängig machen.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">Energiesparplan gelöscht: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">Energiesparpläne aktualisiert.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Daten werden geladen...</sys:String>
@@ -1758,6 +1757,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Verhindert, dass Windows USB-, Netzwerk- und andere Geräte zum Stromsparen abschaltet. Gilt immer, bis zur Wiederherstellung.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Geräte-Energiesparen wiederherstellen</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">Schaltet das Energiesparen nur bei den von ThreadPilot geänderten Geräten wieder ein.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">Geräte-Energiesparen</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Hält den Prozessor auf 100 % ohne Core Parking und schaltet das Energiesparen dieses Plans ab (USB, PCI Express, Datenträger, WLAN, Bildschirm, Standby).&#10;&#10;Das ist kein allgemeiner FPS-Schub: einem Spiel zuordnen und vergleichen. Die durchschnittlichen FPS können leicht sinken; nach 1%-Lows und Frametime beurteilen. Mehr Wärme und Verbrauch sind zu erwarten.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Wie Anti-Stutter, hält zusätzlich alle Kerne wach (C-States aus).&#10;&#10;Leerlauftemperatur und Verbrauch sind höher, und manche CPUs boosten niedriger. Auf einem Laptop im Akkubetrieb vermeiden. Pro Spiel testen.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">Windows darf derzeit {0} Gerät(e) zum Stromsparen abschalten (USB, Netzwerk und andere).&#10;&#10;Das ausschalten? Es gehört nicht zu einem Energieplan: Es gilt immer, auch ohne Spiel, bis Sie es hier wiederherstellen.</sys:String>

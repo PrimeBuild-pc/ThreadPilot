@@ -183,16 +183,14 @@
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">Planes de energía</sys:String>
     <sys:String x:Key="PowerPlanView_Subtitle">Cambia el plan activo de Windows o importa archivos .pow.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows Planes de energía</sys:String>
+    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Planes de energía de Windows</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">Seleccione el plan Windows para activarlo.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">Establecer como plan activo Windows</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">Cambie el plan de energía activo Windows al plan seleccionado</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">Activar</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Actualizar planes</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Actualizar la lista de planes de energía disponibles</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">Planes de energía personalizados</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">Archivos .pow locales listos para importar a Windows.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">Importar .pow seleccionado</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">Importe el archivo .pow personalizado seleccionado a Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">Importar</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">Agregar archivo .pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Agregue un nuevo archivo de plan de energía personalizado a la biblioteca personalizada</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">¿Más planes?</sys:String>
@@ -1232,6 +1230,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">Agregando el archivo del plan de energía personalizado...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">Plan de energía personalizado agregado a la biblioteca.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">Eliminando el plan de energía {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">¿Eliminar el plan «{0}» de Windows? Esta acción no se puede deshacer.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">Plan de energía eliminado: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">Planes de energía actualizados.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Cargando datos...</sys:String>
@@ -1758,6 +1757,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Impide que Windows apague dispositivos USB, de red y otros para ahorrar energía. Se aplica siempre hasta que lo restaures.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Restaurar ahorro de energía de dispositivos</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">Vuelve a activar el ahorro de energía solo en los dispositivos que cambió ThreadPilot.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">Ahorro de energía de dispositivos</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Mantiene el procesador al 100 % sin core parking y desactiva el ahorro de energía de este plan (USB, PCI Express, discos, wifi, pantalla, suspensión).&#10;&#10;No es una mejora general de FPS: asígnalo a un juego y compara. Los FPS medios pueden ser algo menores; júzgalo por el 1% low y el tiempo de fotograma. Espera más calor y consumo.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Igual que Anti-stutter, y además mantiene despiertos todos los núcleos (C-States desactivados).&#10;&#10;La temperatura y el consumo en reposo son mayores y algunas CPU alcanzan un boost menor. Evítalo en un portátil con batería. Pruébalo juego a juego.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">Ahora Windows puede apagar {0} dispositivo(s) para ahorrar energía (USB, red y otros).&#10;&#10;¿Desactivarlo? No forma parte de un plan de energía: se aplica siempre, también sin juegos, hasta que lo restaures aquí.</sys:String>

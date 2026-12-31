@@ -182,14 +182,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">طرح فعال ویندوز را تغییر دهید یا فایل‌های ‎.pow را درون‌برید.</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">طرح‌های توان ویندوز</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">یک طرح ویندوز را برای فعال کردن انتخاب کنید.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">تنظیم به عنوان طرح فعال ویندوز</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">تغییر طرح توان فعال ویندوز به طرح انتخاب‌شده</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">فعال‌سازی</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">تازه‌سازی طرح‌ها</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">تازه‌سازی فهرست طرح‌های توان موجود</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">طرح‌های توان سفارشی</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">فایل‌های ‎.pow محلی آماده درون‌برد به ویندوز.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">درون‌برد ‎.pow انتخاب‌شده</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">درون‌برد فایل ‎.pow سفارشی انتخاب‌شده به ویندوز</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">درون‌برد</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">افزودن فایل ‎.pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">افزودن فایل طرح توان سفارشی جدید به کتابخانه سفارشی</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">طرح‌های بیشتر می‌خواهید؟</sys:String>
@@ -1221,6 +1219,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">در حال افزودن فایل طرح توان سفارشی...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">طرح توان سفارشی به کتابخانه افزوده شد.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">در حال حذف طرح توان {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">طرح «{0}» از ویندوز حذف شود؟ این کار قابل بازگشت نیست.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">طرح توان حذف شد: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">طرح‌های توان تازه شد.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">در حال بارگیری داده‌ها...</sys:String>
@@ -1758,6 +1757,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">مانع خاموش‌شدن USB، شبکه و دیگر دستگاه‌ها برای صرفه‌جویی انرژی می‌شود. تا بازیابی همیشه برقرار است.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">بازیابی صرفه‌جویی انرژی دستگاه‌ها</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">صرفه‌جویی انرژی را فقط برای دستگاه‌هایی که ThreadPilot تغییر داده دوباره روشن می‌کند.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">صرفه‌جویی انرژی دستگاه‌ها</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">پردازنده را بدون core parking روی ۱۰۰٪ نگه می‌دارد و صرفه‌جویی انرژی این طرح (USB، PCI Express، دیسک، بی‌سیم، صفحه‌نمایش، خواب) را خاموش می‌کند.&#10;&#10;این افزایش کلی FPS نیست: آن را به یک بازی متصل و مقایسه کنید. FPS میانگین ممکن است کمی کمتر شود؛ با 1% low و زمان فریم قضاوت کنید. گرما و مصرف بیشتر خواهد بود.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">مانند Anti-stutter است و همه هسته‌ها را هم بیدار نگه می‌دارد (C-States خاموش).&#10;&#10;دما و مصرف در حالت بیکار بالاتر است و برخی پردازنده‌ها بوست کمتری دارند. روی لپ‌تاپ با باتری استفاده نکنید. برای هر بازی آزمایش کنید.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">اکنون Windows می‌تواند {0} دستگاه (USB، شبکه و دیگر) را برای صرفه‌جویی انرژی خاموش کند.&#10;&#10;این کار غیرفعال شود؟ بخشی از طرح انرژی نیست: همیشه، حتی بدون بازی، برقرار است تا اینجا بازیابی‌اش کنید.</sys:String>

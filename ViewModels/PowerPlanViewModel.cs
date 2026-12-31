@@ -7,6 +7,7 @@ namespace ThreadPilot.ViewModels
     using System.Threading;
     using System.Threading.Tasks;
     using System.Windows.Input;
+    using System.Windows.Threading;
     using CommunityToolkit.Mvvm.ComponentModel;
     using CommunityToolkit.Mvvm.Input;
     using Microsoft.Extensions.Logging;
@@ -42,12 +43,6 @@ namespace ThreadPilot.ViewModels
 
         [ObservableProperty]
         private ObservableCollection<PowerPlanModel> customPowerPlans = new();
-
-        [ObservableProperty]
-        private PowerPlanModel? selectedPowerPlan;
-
-        [ObservableProperty]
-        private PowerPlanModel? selectedCustomPlan;
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(PageSummary))]
@@ -209,14 +204,18 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
-            this.SetStatus(UiText.Text("Msg_PowerPlan_PowerModeFailed", "Windows did not change the power mode."), false);
-            this.ReadPowerMode();
+            var message = UiText.Text("Msg_PowerPlan_PowerModeFailed", "Windows did not change the power mode.");
+            this.SetStatus(message, false);
+            this.SetError(message);
+
+            // Afterwards: a selector that is still changing ignores the value it is told to go back to.
+            _ = Dispatcher.CurrentDispatcher.InvokeAsync(this.ReadPowerMode);
         }
 
         [RelayCommand]
         private void OpenMorePlans() => this.OpenExternalLink(MorePlansUrl);
 
-        /// <summary>Gets the yes/no question asked with the variant's warnings before a plan is created; tests replace it.</summary>
+        /// <summary>Gets the yes/no question asked before a plan is created or deleted and before devices are changed; tests replace it.</summary>
         internal Func<string, string, bool> Confirm { get; init; } = (message, title) =>
             AppMessageBox.Show(message, title, System.Windows.MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Warning)
                 == System.Windows.MessageBoxResult.Yes;
@@ -256,6 +255,7 @@ namespace ThreadPilot.ViewModels
                     return;
                 }
 
+                this.SetStatus(UiText.Text("Interrupts_StatusApplying", "Applying..."));
                 var result = await this.devicePowerSaving.DisableAsync();
                 this.ReportDevicePower(UiText.Text("Msg_PowerPlan_DevicePowerOffDone", "Power saving turned off on {0} devices.", result.Changed), result);
             }
@@ -282,6 +282,7 @@ namespace ThreadPilot.ViewModels
                     return;
                 }
 
+                this.SetStatus(UiText.Text("Interrupts_StatusApplying", "Applying..."));
                 var result = await this.devicePowerSaving.RestoreAsync();
                 this.ReportDevicePower(UiText.Text("Msg_PowerPlan_DevicePowerRestored", "Power saving restored on {0} devices.", result.Changed), result);
             }
@@ -304,6 +305,10 @@ namespace ThreadPilot.ViewModels
             }
 
             this.SetStatus(status, false);
+            if (result.Failed + result.Missing > 0)
+            {
+                this.SetError(status);
+            }
         }
 
         [RelayCommand]
@@ -412,16 +417,15 @@ namespace ThreadPilot.ViewModels
         }
 
         [RelayCommand]
-        private async Task SetActivePlan()
+        private async Task SetActivePlan(PowerPlanModel? targetPlan)
         {
-            if (this.SelectedPowerPlan == null)
+            if (targetPlan == null)
             {
                 return;
             }
 
             try
             {
-                var targetPlan = this.SelectedPowerPlan;
                 this.SetStatus(UiText.Text("Msg_PowerPlan_SettingActivePowerPlanTo", "Setting active power plan to {0}...", targetPlan.Name));
                 var success = await this.powerPlanService.SetActivePowerPlan(targetPlan);
 
@@ -444,16 +448,15 @@ namespace ThreadPilot.ViewModels
         }
 
         [RelayCommand]
-        private async Task ImportCustomPlan()
+        private async Task ImportCustomPlan(PowerPlanModel? customPlan)
         {
-            if (this.SelectedCustomPlan == null)
+            if (customPlan == null)
             {
                 return;
             }
 
             try
             {
-                var customPlan = this.SelectedCustomPlan;
                 this.SetStatus(UiText.Text("Msg_PowerPlan_ImportingCustomPowerPlan", "Importing custom power plan {0}...", customPlan.Name));
                 var success = await this.powerPlanService.ImportCustomPowerPlan(customPlan.FilePath);
 
@@ -515,9 +518,8 @@ namespace ThreadPilot.ViewModels
         }
 
         [RelayCommand]
-        private async Task DeletePowerPlan(PowerPlanModel? powerPlan)
+        private async Task DeletePowerPlan(PowerPlanModel? targetPlan)
         {
-            var targetPlan = powerPlan ?? this.SelectedPowerPlan;
             if (targetPlan == null)
             {
                 return;
@@ -527,6 +529,12 @@ namespace ThreadPilot.ViewModels
             if (targetPlan.IsActive || string.Equals(targetPlan.Guid, activePlan?.Guid, StringComparison.OrdinalIgnoreCase))
             {
                 await this.SetOperationFailedAsync(UiText.Text("Msg_PowerPlan_SwitchToAnotherPowerPlan", "Switch to another power plan before deleting the active plan."), "PowerPlanDeleteBlocked");
+                return;
+            }
+
+            var question = UiText.Text("Msg_PowerPlan_DeleteConfirm", "Delete the plan “{0}” from Windows? This can't be undone.", targetPlan.Name);
+            if (!this.Confirm(question, UiText.Text("PowerPlanView_Delete", "Delete")))
+            {
                 return;
             }
 
@@ -557,21 +565,38 @@ namespace ThreadPilot.ViewModels
             var currentPlans = await this.powerPlanService.GetPowerPlansAsync();
             var customPlans = await this.powerPlanService.GetCustomPowerPlansAsync();
 
-            this.PowerPlans = new ObservableCollection<PowerPlanModel>(currentPlans);
-            this.CustomPowerPlans = new ObservableCollection<PowerPlanModel>(customPlans);
+            this.PowerPlans = KeepRows(this.PowerPlans, currentPlans);
+            this.CustomPowerPlans = KeepRows(this.CustomPowerPlans, customPlans);
             this.ActivePowerPlan = this.PowerPlans.FirstOrDefault(plan => plan.IsActive);
             this.ReadPowerMode();
-
-            if (this.SelectedPowerPlan != null)
-            {
-                this.SelectedPowerPlan = this.PowerPlans.FirstOrDefault(p => p.Guid == this.SelectedPowerPlan.Guid);
-            }
 
             if (reportStatus)
             {
                 this.SetStatus(UiText.Text("Msg_PowerPlan_PowerPlansRefreshed", "Power plans refreshed."), false);
                 await this.LogUserActionAsync("PowerPlansRefreshed", "Refreshed power plan list");
             }
+        }
+
+        /// <summary>
+        /// The rows already shown, unless plans were added, removed or renamed: replacing them at every refresh would take the
+        /// keyboard focus away from the row in use.
+        /// </summary>
+        private static ObservableCollection<PowerPlanModel> KeepRows(ObservableCollection<PowerPlanModel> shown, IEnumerable<PowerPlanModel> read)
+        {
+            var current = read.ToList();
+            if (!shown.Select(Identity).SequenceEqual(current.Select(Identity)))
+            {
+                return new ObservableCollection<PowerPlanModel>(current);
+            }
+
+            foreach (var (row, plan) in shown.Zip(current))
+            {
+                row.IsActive = plan.IsActive;
+            }
+
+            return shown;
+
+            static (string Guid, string Name, string FilePath) Identity(PowerPlanModel plan) => (plan.Guid, plan.Name, plan.FilePath);
         }
 
         private async Task SetOperationFailedAsync(string message, string action)

@@ -183,16 +183,14 @@
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">Планы электропитания</sys:String>
     <sys:String x:Key="PowerPlanView_Subtitle">Смена активной схемы Windows или импорт файлов .pow.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows Планы электропитания</sys:String>
+    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Планы электропитания Windows</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">Выберите план Windows, чтобы активировать его.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">Установить как активный план Windows</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">Измените активный план электропитания Windows на выбранный план.</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">Активировать</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Обновить планы</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Обновить список доступных планов электропитания.</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">Пользовательские планы электропитания</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">Локальные файлы .pow, готовые к импорту в Windows.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">Импортировать выбранный .pow</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">Импортируйте выбранный пользовательский файл .pow в Windows.</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">Импортировать</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">Добавить файл .pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Добавьте новый файл пользовательского плана электропитания в пользовательскую библиотеку.</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Нужны другие планы?</sys:String>
@@ -1232,6 +1230,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">Добавление файла пользовательской схемы электропитания...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">Пользовательская схема электропитания добавлена в библиотеку.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">Удаление схемы электропитания {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">Удалить план «{0}» из Windows? Это действие нельзя отменить.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">Удалена схема электропитания: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">Схемы электропитания обновлены.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Загрузка данных...</sys:String>
@@ -1758,6 +1757,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Запрещает Windows отключать USB, сетевые и другие устройства для экономии энергии. Действует всегда, пока не восстановите.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Восстановить энергосбережение устройств</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">Снова включает энергосбережение только на устройствах, изменённых ThreadPilot.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">Энергосбережение устройств</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Держит процессор на 100 % без парковки ядер и выключает энергосбережение этой схемы (USB, PCI Express, диски, Wi-Fi, экран, сон).&#10;&#10;Это не общий прирост FPS: привяжите к одной игре и сравните. Средний FPS может быть чуть ниже; оценивайте по 1% low и времени кадра. Ожидайте больше тепла и расхода энергии.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">То же, что Anti-stutter, и ещё не даёт ядрам засыпать (C-States выключены).&#10;&#10;Температура и потребление в простое выше, а некоторые процессоры хуже разгоняются в бусте. Не используйте на ноутбуке от батареи. Проверяйте в каждой игре.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">Сейчас Windows может отключать устройства для экономии энергии: {0} (USB, сеть и другие).&#10;&#10;Запретить это? Это не часть схемы питания: действует всегда, даже без игр, пока вы не восстановите настройку здесь.</sys:String>
