@@ -70,6 +70,13 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(Balanced, this.modes[PowerSource.PluggedIn]);
         }
 
+        /// <summary>Screen readers announce a list entry by its text: it must be the name, not the record's fields.</summary>
+        [Fact]
+        public void PowerModeOption_IsAnnouncedByItsName()
+        {
+            Assert.Equal("Balanced", new PowerModeOption(Balanced.ToString("D"), "Balanced").ToString());
+        }
+
         private PowerModeService Create(bool supported = true) => new(NullLogger<PowerModeService>.Instance)
         {
             ReadIsSupported = () => supported,
