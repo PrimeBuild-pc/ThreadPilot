@@ -198,54 +198,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">כללים</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">ניטור האוטומציה עוקב אחר הפעלה ועצירה של תהליכים ומחיל את כללי תוכנית החשמל, מסכת המעבד והעדיפות שהוגדרו.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">עורך הכללים</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">צור כלל מקובץ הפעלה או מתהליך פעיל כדי להפוך לאוטומטיים את תוכנית החשמל, מסכת המעבד והעדיפות.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">קובץ הפעלה להתאמה:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">התאמה לפי נתיב</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">התאמת תהליכים לפי נתיב מלא ולא רק לפי שם קובץ ההפעלה</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">עיון בקובץ הפעלה</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">לחץ לבחירת קובץ הפעלה (‎.exe) מהמחשב</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">בחר קובץ הפעלה. התאמה לפי נתיב מדויקת יותר; התאמה לפי שם חלה על כל תהליך עם אותו שם קובץ.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">שימוש בתהליך פעיל:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">בחר תהליך שפועל כעת כדי להשתמש בקובץ ההפעלה שלו</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">שימוש בתהליך פעיל</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">השתמש בתהליך שנבחר</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">שימוש בקובץ ההפעלה של התהליך הפעיל שנבחר</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">תוכנית החשמל של הכלל (החלפה גלובלית):</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">כשהכלל מתאים, Windows מחליף את תוכנית החשמל הפעילה בכל המערכת.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">מסכת המעבד של הכלל:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">אופציונלי: בחר מסכת מעבד להחלה כשהתהליך מתחיל</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">עדיפות הכלל</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">עדכן</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">אופציונלי: בחר את עדיפות התהליך להחלה כשהוא מתחיל</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">עדיפות השיוך:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">שיוכים בעדיפות גבוהה יותר קודמים כשכמה מתאימים</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">הוסף כלל</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">עדכן את הכלל שנבחר</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">עדכון השיוך שנבחר</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">נקה בחירה</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">כלל חדש</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">הוסף ככלל חדש</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">ניקוי קובץ ההפעלה שנבחר</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">כללים נוכחיים</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">מה ThreadPilot מחיל אוטומטית כשתהליך מתחיל.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">הסר</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">הסרת השיוך שנבחר</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">תוכנית חשמל ברירת מחדל (כשאף כלל לא מתאים)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">תוכנית החשמל לשימוש כשאין תהליכים משויכים פעילים:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">הגדר תוכנית ברירת מחדל</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">תוכנית החשמל לשימוש כשאין תהליכים משויכים פעילים</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">התוכנית שהייתה פעילה לפני הכלל</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">הגדרות ניטור האוטומציה</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">השהיית החלפת תוכנית (ms):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">שמור תצורה</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">השהיית החלפת תוכנית (ms)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">אין עדיין כללי אוטומציה</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">מצב:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">מנטר</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">ניטור</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">התחל ניטור אוטומציה</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">עצור ניטור אוטומציה</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">מוחל על כל תהליך מתאים כשכלל האוטומציה פועל.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">מוחל רק על תהליכים מתאימים; אינו משנה את תוכנית החשמל הגלובלית של Windows.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">קובץ ההפעלה שנבחר:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">תיאור:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">שירות האוטומציה</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">החלפת תוכנית חשמל</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">כללי תהליכים</sys:String>
@@ -275,9 +255,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">קובץ הפעלה</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">תוכנית חשמל</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">מסכת מעבד</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">עדיפות</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">תיאור</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">עדיפות תהליך:</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">תהליכים</sys:String>
@@ -1678,6 +1656,7 @@
     <sys:String x:Key="Rules_AllGames">כל המשחקים</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">טרם הוחל</sys:String>
     <sys:String x:Key="Rules_StatusApplied">הוחל</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">מושבת</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">נכשל: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">הגישה נדחתה</sys:String>
     <sys:String x:Key="Rules_StatusProtected">נחסם על ידי הגנת התהליך</sys:String>

@@ -1,5 +1,6 @@
 namespace ThreadPilot.Core.Tests
 {
+    using System.Collections.ObjectModel;
     using Microsoft.Extensions.Logging.Abstractions;
     using Moq;
     using ThreadPilot.Models;
@@ -31,6 +32,327 @@ namespace ThreadPilot.Core.Tests
             powerPlans.Verify(service => service.GetPowerPlansAsync(), Times.Never);
             processes.Verify(service => service.GetProcessesAsync(), Times.Never);
             masks.Verify(service => service.InitializeAsync(), Times.Never);
+        }
+
+        [Fact]
+        public async Task RunningPrograms_AreReadEachTimeTheListOpens_OnePerExecutable()
+        {
+            static ProcessModel Process(string name, string path = "") => new() { Name = name, ExecutablePath = path };
+            ObservableCollection<ProcessModel> running =
+            [
+                Process("chrome", @"C:\Apps\chrome.exe"),
+                Process("chrome", @"c:\apps\Chrome.exe"),
+                Process("chrome", @"D:\Portable\chrome.exe"),
+                Process("svchost"),
+                Process("SVCHOST"),
+                Process("Battle", @"C:\Games\battle.exe"),
+            ];
+            var processes = new Mock<IProcessService>(MockBehavior.Loose);
+            processes.Setup(service => service.GetProcessesAsync()).ReturnsAsync(() => running);
+            var viewModel = CreateViewModel(processes: processes);
+
+            await viewModel.RefreshRunningProcessesAsync();
+
+            // Two folders are two programs: a rule can match by path.
+            Assert.Equal(
+                [@"C:\Games\battle.exe", @"C:\Apps\chrome.exe", @"D:\Portable\chrome.exe", string.Empty],
+                viewModel.RunningProcesses.Select(process => process.ExecutablePath));
+            viewModel.SelectedProcess = viewModel.RunningProcesses[1];
+
+            running = [Process("notepad", @"C:\Windows\notepad.exe"), Process("chrome", @"C:\APPS\chrome.exe")];
+            await viewModel.RefreshRunningProcessesAsync();
+
+            Assert.Equal(["chrome", "notepad"], viewModel.RunningProcesses.Select(process => process.ToString()));
+            Assert.Same(viewModel.RunningProcesses[0], viewModel.SelectedProcess);
+        }
+
+        [Fact]
+        public async Task ReloadingTheData_DoesNotReadTheProcessesAgain()
+        {
+            var processes = new Mock<IProcessService>(MockBehavior.Loose);
+            processes.Setup(service => service.GetProcessesAsync()).ReturnsAsync([]);
+            var viewModel = CreateViewModel(processes: processes);
+
+            await viewModel.InitializeAsync();
+            await viewModel.LoadDataAsync();
+
+            processes.Verify(service => service.GetProcessesAsync(), Times.Once);
+        }
+
+        [Fact]
+        public async Task ReloadingTheData_KeepsTheOpenRuleAndItsUnsavedChanges_UntilTheRuleItselfChanges()
+        {
+            var associations = new FakeAssociations(Rule("a1", "game.exe"), Rule("a2", "render.exe"));
+            var viewModel = CreateViewModel(associations: associations.Mock);
+            ClearSelectionWhenTheRowsChange(viewModel);
+            await viewModel.LoadDataAsync();
+            viewModel.SelectedAssociation = viewModel.Associations[1];
+            viewModel.SelectedPowerPlan = viewModel.AvailablePowerPlans[1];
+            viewModel.Description = "typed";
+
+            // Any saved change, here or from the command line, reloads the data.
+            await viewModel.LoadDataAsync();
+
+            Assert.Same(viewModel.Associations[1], viewModel.SelectedAssociation);
+            Assert.Equal("typed", viewModel.Description);
+            Assert.Same(viewModel.AvailablePowerPlans[1], viewModel.SelectedPowerPlan);
+
+            associations.Rules[1].Description = "from the command line";
+            associations.Rules[1].UpdatedAt = associations.Rules[1].UpdatedAt.AddSeconds(1);
+            await viewModel.LoadDataAsync();
+
+            Assert.Equal("from the command line", viewModel.Description);
+            Assert.Equal("plan-1", viewModel.SelectedPowerPlan?.Guid);
+        }
+
+        [Fact]
+        public async Task TogglingTheOpenRule_KeepsItsUnsavedChanges()
+        {
+            var associations = new FakeAssociations(Rule("a1", "game.exe"));
+            var viewModel = CreateViewModel(associations: associations.Mock);
+            ClearSelectionWhenTheRowsChange(viewModel);
+            await viewModel.LoadDataAsync();
+            viewModel.SelectedAssociation = viewModel.Associations[0];
+            viewModel.Description = "typed";
+
+            viewModel.Associations[0].IsEnabled = false;
+            await viewModel.LoadDataAsync();
+
+            Assert.False(Assert.Single(associations.Rules).IsEnabled);
+            Assert.False(viewModel.SelectedAssociation?.IsEnabled);
+            Assert.Equal("typed", viewModel.Description);
+        }
+
+        // New rows would take the keyboard focus out of the table at every change.
+        [Fact]
+        public async Task ReloadingTheData_KeepsTheRowsAndTheOutcome_WhenNoRuleChanged()
+        {
+            var associations = new FakeAssociations(Rule("a1", "game.exe"));
+            var viewModel = CreateViewModel(associations: associations.Mock);
+            await viewModel.LoadDataAsync();
+            var rows = viewModel.Associations;
+
+            rows[0].IsEnabled = false;
+            var outcome = viewModel.StatusMessage;
+            await viewModel.LoadDataAsync();
+
+            Assert.Same(rows, viewModel.Associations);
+            Assert.Equal("Rule updated successfully.", outcome);
+            Assert.Equal(outcome, viewModel.StatusMessage);
+        }
+
+        [Fact]
+        public async Task RefusedToggle_PutsTheBoxBack_AndKeepsTheUnsavedChanges()
+        {
+            var associations = new FakeAssociations(Rule("a1", "game.exe"));
+            associations.Mock.Setup(service => service.UpdateAssociationAsync(It.IsAny<ProcessPowerPlanAssociation>())).ReturnsAsync(false);
+            var viewModel = CreateViewModel(associations: associations.Mock);
+            ClearSelectionWhenTheRowsChange(viewModel);
+            await viewModel.LoadDataAsync();
+            viewModel.SelectedAssociation = viewModel.Associations[0];
+            viewModel.Description = "typed";
+
+            viewModel.Associations[0].IsEnabled = false;
+
+            Assert.True(viewModel.SelectedAssociation?.IsEnabled);
+            Assert.Equal("typed", viewModel.Description);
+            Assert.True(viewModel.HasError);
+        }
+
+        // Deleting a mask moves its rules to another one without changing their date.
+        [Fact]
+        public async Task ReloadingTheData_FollowsAMaskReplacedInTheOpenRule()
+        {
+            var associations = new FakeAssociations(Rule("a1", "game.exe"));
+            var viewModel = CreateViewModel(associations: associations.Mock);
+            ClearSelectionWhenTheRowsChange(viewModel);
+            await viewModel.LoadDataAsync();
+            viewModel.SelectedAssociation = viewModel.Associations[0];
+            viewModel.Description = "typed";
+
+            associations.Rules[0].CoreMaskId = "all-cores";
+            await viewModel.LoadDataAsync();
+
+            Assert.Equal("all-cores", viewModel.SelectedAssociation?.CoreMaskId);
+            Assert.Empty(viewModel.Description);
+        }
+
+        [Fact]
+        public async Task ReloadingTheData_WhenTheOpenRuleIsGone_KeepsWhatWasTypedAsANewRule()
+        {
+            var associations = new FakeAssociations(Rule("a1", "game.exe"));
+            var viewModel = CreateViewModel(associations: associations.Mock);
+            ClearSelectionWhenTheRowsChange(viewModel);
+            await viewModel.LoadDataAsync();
+            viewModel.SelectedAssociation = viewModel.Associations[0];
+            viewModel.Description = "typed";
+
+            associations.Rules.Clear();
+            await viewModel.LoadDataAsync();
+
+            Assert.Null(viewModel.SelectedAssociation);
+            Assert.Equal("game.exe", viewModel.NewExecutableName);
+            Assert.Equal("typed", viewModel.Description);
+        }
+
+        [Fact]
+        public async Task LeavingARule_EmptiesTheEditor_SoReopeningItNeverShowsAnotherProgram()
+        {
+            var viewModel = CreateViewModel(associations: new FakeAssociations(Rule("a1", "game.exe")).Mock);
+            await viewModel.LoadDataAsync();
+            viewModel.SelectedAssociation = viewModel.Associations[0];
+
+            // A rule matched by name has no path, and still names its program.
+            Assert.Equal("game.exe", viewModel.NewExecutableName);
+
+            viewModel.SelectedAssociation = null;
+            AssertEmptyEditor(viewModel);
+
+            viewModel.NewExecutableName = "other.exe";
+            viewModel.SelectedAssociation = viewModel.Associations[0];
+            Assert.Equal("game.exe", viewModel.NewExecutableName);
+
+            viewModel.NewAssociationCommand.Execute(null);
+            Assert.Null(viewModel.SelectedAssociation);
+            AssertEmptyEditor(viewModel);
+        }
+
+        [Fact]
+        public async Task AddingARule_SavesIt_AndEmptiesTheEditor()
+        {
+            var associations = new FakeAssociations();
+            var viewModel = CreateViewModel(associations: associations.Mock);
+            await viewModel.LoadDataAsync();
+            viewModel.SelectedProcess = new ProcessModel { Name = "game", ExecutablePath = @"C:\Games\game.exe" };
+            viewModel.UseSelectedProcessForAssociation();
+
+            await viewModel.AddAssociationAsync();
+            Assert.True(viewModel.HasError);
+            Assert.Empty(associations.Rules);
+
+            viewModel.SelectedPowerPlan = viewModel.AvailablePowerPlans[1];
+            await viewModel.AddAssociationAsync();
+
+            var rule = Assert.Single(associations.Rules);
+            Assert.Equal("plan-2", rule.PowerPlanGuid);
+            Assert.Null(rule.ProcessPriority);
+            Assert.False(viewModel.HasError);
+            Assert.Null(viewModel.SelectedAssociation);
+            AssertEmptyEditor(viewModel);
+        }
+
+        [Fact]
+        public async Task RemovingARule_EmptiesTheEditor_AndEndsTheBusyState()
+        {
+            var associations = new FakeAssociations(Rule("a1", "game.exe"));
+            var viewModel = CreateViewModel(associations: associations.Mock);
+            await viewModel.LoadDataAsync();
+            viewModel.SelectedAssociation = viewModel.Associations[0];
+
+            await viewModel.RemoveAssociationAsync();
+
+            Assert.Empty(associations.Rules);
+            AssertEmptyEditor(viewModel);
+            Assert.False(viewModel.IsBusy);
+        }
+
+        [Fact]
+        public async Task RulePriority_CanGoBackToNotSet_AndAValueTheEditorDoesNotOfferSurvives()
+        {
+            var realtime = Rule("a1", "game.exe");
+            realtime.ProcessPriority = "RealTime";
+            var associations = new FakeAssociations(realtime);
+            var viewModel = CreateViewModel(associations: associations.Mock);
+            await viewModel.LoadDataAsync();
+            viewModel.SelectedAssociation = viewModel.Associations[0];
+
+            // The drop-down has no such entry and shows nothing.
+            Assert.DoesNotContain("RealTime", viewModel.SavedRulePriorityOptions.Select(option => option.Value));
+            viewModel.SelectedProcessPriority = null;
+            viewModel.Description = "typed";
+            await viewModel.UpdateAssociationAsync();
+            Assert.Equal("RealTime", associations.Rules[0].ProcessPriority);
+            Assert.Equal("typed", associations.Rules[0].Description);
+
+            viewModel.SelectedProcessPriority = "High";
+            await viewModel.UpdateAssociationAsync();
+            Assert.Equal("High", associations.Rules[0].ProcessPriority);
+
+            viewModel.SelectedProcessPriority = ProcessPowerPlanAssociationViewModel.NoneOption;
+            await viewModel.UpdateAssociationAsync();
+            Assert.Null(associations.Rules[0].ProcessPriority);
+        }
+
+        [Fact]
+        public async Task DefaultPlan_CanBeThePlanActiveBeforeTheRule()
+        {
+            var associations = new FakeAssociations();
+            var viewModel = CreateViewModel(associations: associations.Mock);
+
+            await viewModel.LoadDataAsync();
+            Assert.Equal(["Plan active before the rule", "Plan 1", "Plan 2"], viewModel.DefaultPlanOptions.Select(plan => plan.ToString()));
+            Assert.Same(viewModel.DefaultPlanOptions[0], viewModel.DefaultPowerPlan);
+
+            associations.DefaultPlan = ("PLAN-2", "Plan 2");
+            await viewModel.LoadDataAsync();
+            Assert.Equal("plan-2", viewModel.DefaultPowerPlan?.Guid);
+
+            viewModel.DefaultPowerPlan = viewModel.DefaultPlanOptions[0];
+            await viewModel.SetDefaultPowerPlanAsync();
+            Assert.Equal((string.Empty, string.Empty), associations.DefaultPlan);
+            Assert.False(viewModel.IsBusy);
+
+            associations.DefaultPlan = ("deleted", "Deleted plan");
+            await viewModel.LoadDataAsync();
+            Assert.Null(viewModel.DefaultPowerPlan);
+        }
+
+        [Fact]
+        public async Task ServiceStatus_SaysOnOrOff_AndNeverShowsInternalMessages()
+        {
+            var monitor = new Mock<IProcessMonitorManagerService>(MockBehavior.Loose);
+            monitor.SetupGet(service => service.IsRunning).Returns(true);
+            monitor.SetupGet(service => service.Status).Returns("Monitor: Adaptive polling interval changed to 20000ms");
+            var viewModel = CreateViewModel(monitor: monitor);
+            void Raise(bool running, string status, Exception? error = null) =>
+                monitor.Raise(service => service.ServiceStatusChanged += null, new ServiceStatusEventArgs(running, status, null, error));
+
+            await viewModel.InitializeAsync();
+            Assert.Equal("Running", viewModel.ServiceStatus);
+
+            Raise(true, "Monitor: Adaptive polling interval changed to 20000ms");
+            Assert.Equal("Running", viewModel.ServiceStatus);
+
+            Raise(true, "Error evaluating processes", new InvalidOperationException());
+            Assert.Equal("Error evaluating processes", viewModel.ServiceStatus);
+            Assert.True(viewModel.IsServiceRunning);
+
+            Raise(false, "Stopped");
+            Assert.Equal("Stopped", viewModel.ServiceStatus);
+            Assert.False(viewModel.IsServiceRunning);
+        }
+
+        [Fact]
+        public async Task DisabledRule_SaysSo_InsteadOfNotAppliedYet()
+        {
+            var store = new FakeRuleStore([new PersistentProcessRule { Id = "rule-1", ProcessName = "cs2", IsEnabled = false }]);
+            PersistentRuleLastResult? last = null;
+            var autoApply = new Mock<IPersistentRuleAutoApplyService>();
+            autoApply.Setup(x => x.GetLastResult(It.IsAny<PersistentProcessRule>())).Returns(() => last);
+            var viewModel = CreateViewModel(store, new Mock<IProcessRuleCreationService>().Object, autoApply.Object);
+
+            await viewModel.RefreshSavedProcessRulesAsync();
+            Assert.Equal("Disabled", viewModel.SavedProcessRules[0].Status.FullText);
+
+            // What happened before it was disabled stays in the details and in the summary.
+            last = new PersistentRuleLastResult(
+                new PersistentRuleAutoApplyResult { RuleId = "rule-1", ProcessName = "cs2.exe", Success = true },
+                new DateTime(2026, 1, 2, 3, 4, 0),
+                string.Empty);
+            autoApply.Raise(x => x.LastResultChanged += null, EventArgs.Empty);
+            Assert.Equal("Disabled", viewModel.SavedProcessRules[0].Status.Text);
+            Assert.Contains("cs2.exe", viewModel.SavedProcessRules[0].Status.Details, StringComparison.Ordinal);
+            Assert.Equal("Rules: 1 · Applied: 1 · Failed: 0", viewModel.PageSummary);
         }
 
         [Fact]
@@ -296,22 +618,143 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal("Refused.", viewModel.StatusMessage);
         }
 
+        [Fact]
+        public async Task RefusedDelete_ShowsAnError()
+        {
+            var store = new FakeRuleStore([new PersistentProcessRule { Id = "rule-1", ProcessName = "game.exe", IsEnabled = true }]);
+            var ruleService = new Mock<IProcessRuleCreationService>();
+            ruleService.Setup(service => service.DeleteRuleByIdAsync("rule-1", It.IsAny<CancellationToken>()))
+                .ReturnsAsync(ProcessRuleCreationResult.Failed("Refused", "Refused."));
+            var viewModel = CreateViewModel(store, ruleService.Object);
+            await viewModel.RefreshSavedProcessRulesAsync();
+
+            await viewModel.DeleteSavedProcessRuleCommand.ExecuteAsync(viewModel.SavedProcessRules[0]);
+
+            Assert.True(viewModel.HasError);
+            Assert.Equal("Refused.", viewModel.ErrorMessage);
+        }
+
+        // The editor is hidden while no rule is selected: it must not close and open again around a save.
+        [Fact]
+        public async Task SavingARule_KeepsItOpenWhileItIsApplied()
+        {
+            var store = new FakeRuleStore([new PersistentProcessRule { Id = "rule-1", AppliesToAllGames = true, IsEnabled = true }]);
+            var ruleService = new Mock<IProcessRuleCreationService>();
+            ruleService.Setup(service => service.UpdateRuleAsync(It.IsAny<PersistentProcessRule>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync((PersistentProcessRule rule, CancellationToken _) =>
+                {
+                    store.Rules = [rule];
+                    return new ProcessRuleCreationResult { Success = true, UserMessage = "Saved." };
+                });
+            var monitor = new Mock<IProcessMonitorManagerService>(MockBehavior.Loose);
+            var viewModel = CreateViewModel(store, ruleService.Object, monitor: monitor);
+            var openWhileApplied = false;
+            monitor.Setup(service => service.EvaluateCurrentProcessesAsync())
+                .Callback(() => openWhileApplied = viewModel.SelectedSavedProcessRule != null)
+                .Returns(Task.CompletedTask);
+            await viewModel.RefreshSavedProcessRulesAsync();
+            viewModel.SelectedSavedProcessRule = viewModel.SavedProcessRules[0];
+            viewModel.SavedRulePriority = "High";
+
+            await viewModel.SaveSavedProcessRuleCommand.ExecuteAsync(null);
+
+            Assert.True(openWhileApplied);
+            Assert.Same(viewModel.SavedProcessRules[0], viewModel.SelectedSavedProcessRule);
+            Assert.False(viewModel.HasPendingRuleChanges);
+        }
+
+        private static ProcessPowerPlanAssociation Rule(string id, string executable) =>
+            new(executable, "plan-1", "Plan 1") { Id = id };
+
+        // What the table does: the open row is no longer in the new collection, so it clears the selection.
+        private static void ClearSelectionWhenTheRowsChange(ProcessPowerPlanAssociationViewModel viewModel) =>
+            viewModel.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(viewModel.Associations))
+                {
+                    viewModel.SelectedAssociation = null;
+                }
+            };
+
+        private static void AssertEmptyEditor(ProcessPowerPlanAssociationViewModel viewModel)
+        {
+            Assert.Empty(viewModel.NewExecutableName);
+            Assert.Empty(viewModel.NewExecutablePath);
+            Assert.Null(viewModel.SelectedPowerPlan);
+            Assert.Null(viewModel.SelectedCoreMask);
+            Assert.Equal(ProcessPowerPlanAssociationViewModel.NoneOption, viewModel.SelectedProcessPriority);
+            Assert.False(viewModel.MatchByPath);
+            Assert.Equal(0, viewModel.Priority);
+            Assert.Empty(viewModel.Description);
+        }
+
         private static ProcessPowerPlanAssociationViewModel CreateViewModel(
-            IPersistentProcessRuleStore store,
-            IProcessRuleCreationService ruleService,
+            IPersistentProcessRuleStore? store = null,
+            IProcessRuleCreationService? ruleService = null,
             IPersistentRuleAutoApplyService? autoApplyService = null,
-            ILocalizationService? localizationService = null) =>
-            new(
+            ILocalizationService? localizationService = null,
+            Mock<IProcessPowerPlanAssociationService>? associations = null,
+            Mock<IProcessService>? processes = null,
+            Mock<IProcessMonitorManagerService>? monitor = null)
+        {
+            var plans = new Mock<IPowerPlanService>(MockBehavior.Loose);
+            plans.Setup(service => service.GetPowerPlansAsync()).ReturnsAsync(() =>
+            [
+                new PowerPlanModel { Guid = "plan-1", Name = "Plan 1" },
+                new PowerPlanModel { Guid = "plan-2", Name = "Plan 2" },
+            ]);
+            var masks = new Mock<ICoreMaskService>(MockBehavior.Loose);
+            masks.SetupGet(service => service.AvailableMasks).Returns([]);
+            return new(
                 NullLogger<ProcessPowerPlanAssociationViewModel>.Instance,
-                new Mock<IProcessPowerPlanAssociationService>(MockBehavior.Loose).Object,
-                new Mock<IPowerPlanService>(MockBehavior.Loose).Object,
-                new Mock<IProcessService>(MockBehavior.Loose).Object,
-                new Mock<IProcessMonitorManagerService>(MockBehavior.Loose).Object,
-                new Mock<ICoreMaskService>(MockBehavior.Loose).Object,
+                (associations ?? new FakeAssociations().Mock).Object,
+                plans.Object,
+                (processes ?? new Mock<IProcessService>(MockBehavior.Loose)).Object,
+                (monitor ?? new Mock<IProcessMonitorManagerService>(MockBehavior.Loose)).Object,
+                masks.Object,
                 persistentRuleStore: store,
                 ruleCreationService: ruleService,
                 ruleAutoApplyService: autoApplyService,
                 localizationService: localizationService);
+        }
+
+        // Like the real service, it hands out copies: the page never gets the same rule object twice.
+        private sealed class FakeAssociations
+        {
+            public FakeAssociations(params ProcessPowerPlanAssociation[] rules)
+            {
+                this.Rules = [.. rules];
+                this.Mock.SetupGet(service => service.Configuration).Returns(new ProcessMonitorConfiguration());
+                this.Mock.Setup(service => service.GetAssociationsAsync()).ReturnsAsync(() => this.Rules.Select(rule => rule.CreateSnapshot()).ToList());
+                this.Mock.Setup(service => service.AddAssociationAsync(It.IsAny<ProcessPowerPlanAssociation>()))
+                    .ReturnsAsync((ProcessPowerPlanAssociation rule) =>
+                    {
+                        this.Rules.Add(rule.CreateSnapshot());
+                        return true;
+                    });
+                this.Mock.Setup(service => service.UpdateAssociationAsync(It.IsAny<ProcessPowerPlanAssociation>()))
+                    .ReturnsAsync((ProcessPowerPlanAssociation rule) =>
+                    {
+                        this.Rules[this.Rules.FindIndex(existing => existing.Id == rule.Id)] = rule.CreateSnapshot();
+                        return true;
+                    });
+                this.Mock.Setup(service => service.RemoveAssociationAsync(It.IsAny<string>()))
+                    .ReturnsAsync((string id) => this.Rules.RemoveAll(rule => rule.Id == id) == 1);
+                this.Mock.Setup(service => service.GetDefaultPowerPlanAsync()).ReturnsAsync(() => this.DefaultPlan);
+                this.Mock.Setup(service => service.SetDefaultPowerPlanAsync(It.IsAny<string>(), It.IsAny<string>()))
+                    .ReturnsAsync((string guid, string name) =>
+                    {
+                        this.DefaultPlan = (guid, name);
+                        return true;
+                    });
+            }
+
+            public (string Guid, string Name) DefaultPlan { get; set; } = (string.Empty, string.Empty);
+
+            public List<ProcessPowerPlanAssociation> Rules { get; }
+
+            public Mock<IProcessPowerPlanAssociationService> Mock { get; } = new(MockBehavior.Loose);
+        }
 
         private sealed class FakeRuleStore(IReadOnlyList<PersistentProcessRule> rules) : IPersistentProcessRuleStore
         {

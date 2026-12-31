@@ -198,54 +198,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Правила</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">Моніторинг автоматизації стежить за запуском і завершенням процесів та застосовує налаштовані правила схеми живлення, маски CPU та пріоритету.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">Редактор правил</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">Створіть правило з виконуваного файлу або запущеного процесу, щоб автоматизувати схему живлення, маску CPU та пріоритет.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">Відповідність виконуваному файлу:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">Зіставляти за шляхом</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">Зіставляти процеси за повним шляхом, а не лише за назвою файлу</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">Огляд виконуваного файлу</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">Клацніть, щоб вибрати виконуваний файл (.exe) на комп'ютері</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">Виберіть виконуваний файл. Зіставлення за шляхом точніше; за назвою — поширюється на будь-який процес із тією самою назвою файлу.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Використати запущений процес:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">Виберіть запущений процес, щоб узяти його виконуваний файл</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Використати запущений процес</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">Використати вибраний процес</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">Використати виконуваний файл вибраного запущеного процесу</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">Схема живлення правила (глобальна зміна):</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">Коли правило спрацьовує, Windows змінює глобальну активну схему живлення.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">Маска CPU правила:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">Необов'язково: виберіть маску CPU, яка застосується під час запуску процесу</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">Пріоритет правила</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">Оновити</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">Необов'язково: виберіть пріоритет процесу, який застосується під час його запуску</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">Пріоритет асоціації:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">Коли збігається кілька асоціацій, перевагу має вищий пріоритет</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">Додати правило</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">Оновити вибране правило</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">Оновити вибрану асоціацію</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">Зняти вибір</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">Нове правило</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">Додати як нове</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">Очистити вибраний виконуваний файл</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">Поточні правила</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">Що ThreadPilot застосовує автоматично під час запуску процесу.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">Прибрати</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">Прибрати вибрану асоціацію</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">Типова схема живлення (резервна, коли жодне правило не збігається)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">Схема живлення, коли не запущено жодного пов'язаного процесу:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">Задати типову схему живлення</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">Схема живлення, коли не запущено жодного пов'язаного процесу</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">Схема, активна до правила</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">Налаштування моніторингу автоматизації</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Затримка зміни схеми живлення (мс):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">Зберегти конфігурацію</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Затримка зміни схеми живлення (мс)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Правил автоматизації ще немає</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">Стан:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">Моніторинг</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">Запустити моніторинг автоматизації</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">Зупинити моніторинг автоматизації</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">Застосовується до кожного відповідного процесу, коли виконується правило автоматизації.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">Застосовується лише до відповідних процесів; глобальну схему живлення Windows не змінює.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">Вибраний виконуваний файл:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">Опис:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">Служба автоматизації</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Перемикання схем живлення</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Правила процесів</sys:String>
@@ -275,9 +255,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">Виконуваний файл</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">Схема живлення</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">Маска CPU</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">Пріоритет</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">Опис</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">Пріоритет процесу:</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">Процеси</sys:String>
@@ -1678,6 +1656,7 @@
     <sys:String x:Key="Rules_AllGames">Усі ігри</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">Ще не застосовано</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Застосовано</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">Вимкнено</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">Помилка: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">доступ заборонено</sys:String>
     <sys:String x:Key="Rules_StatusProtected">заблоковано захистом процесу</sys:String>

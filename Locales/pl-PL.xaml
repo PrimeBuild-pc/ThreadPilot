@@ -198,54 +198,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Reguły</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">Monitorowanie automatyzacji śledzi uruchamianie i zamykanie procesów i stosuje skonfigurowane reguły planu zasilania, maski CPU i priorytetu.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">Edytor reguł</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">Utwórz regułę na podstawie pliku wykonywalnego lub działającego procesu, aby zautomatyzować plan zasilania, maskę CPU i priorytet.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">Dopasowanie pliku wykonywalnego:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">Dopasuj według ścieżki</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">Dopasowuj procesy według pełnej ścieżki zamiast samej nazwy pliku wykonywalnego</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">Wybierz plik wykonywalny</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">Kliknij, aby wybrać plik wykonywalny (.exe) z komputera</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">Wybierz plik wykonywalny. Dopasowanie według ścieżki jest dokładniejsze; dopasowanie według nazwy dotyczy każdego procesu o tej nazwie pliku.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Użyj działającego procesu:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">Wybierz działający proces, aby użyć jego pliku wykonywalnego</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Użyj działającego procesu</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">Użyj wybranego procesu</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">Użyj pliku wykonywalnego wybranego działającego procesu</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">Plan zasilania reguły (przełączenie globalne):</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">Gdy reguła zostanie dopasowana, system Windows przełączy globalny aktywny plan zasilania.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">Maska CPU reguły:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">Opcjonalnie: wybierz maskę CPU stosowaną przy uruchomieniu tego procesu</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">Priorytet reguły</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">Aktualizuj</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">Opcjonalnie: wybierz priorytet procesu stosowany przy jego uruchomieniu</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">Priorytet powiązania:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">Gdy pasuje kilka powiązań, pierwszeństwo mają te o wyższym priorytecie</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">Dodaj regułę</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">Zaktualizuj wybraną regułę</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">Zaktualizuj wybrane powiązanie</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">Wyczyść zaznaczenie</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">Nowa reguła</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">Dodaj jako nową</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">Wyczyść wybrany plik wykonywalny</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">Bieżące reguły</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">Co ThreadPilot stosuje automatycznie przy uruchomieniu procesu.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">Usuń</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">Usuń wybrane powiązanie</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">Domyślny plan zasilania (gdy żadna reguła nie pasuje)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">Plan zasilania używany, gdy nie działa żaden powiązany proces:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">Ustaw domyślny plan zasilania</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">Plan zasilania używany, gdy nie działa żaden powiązany proces</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">Plan aktywny przed regułą</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">Ustawienia monitorowania automatyzacji</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Opóźnienie zmiany planu zasilania (ms):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">Zapisz konfigurację</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Opóźnienie zmiany planu zasilania (ms)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Nie ma jeszcze reguł automatyzacji</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">Stan:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">Monitorowanie</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">Uruchom monitorowanie automatyzacji</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">Zatrzymaj monitorowanie automatyzacji</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">Stosowany do każdego pasującego procesu, gdy działa reguła automatyzacji.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">Stosowana tylko do pasujących procesów; nie zmienia globalnego planu zasilania Windows.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">Wybrany plik wykonywalny:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">Opis:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">Usługa automatyzacji</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Przełączanie planu zasilania</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Reguły procesów</sys:String>
@@ -275,9 +255,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">Plik wykonywalny</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">Plan zasilania</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">Maska CPU</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">Priorytet</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">Opis</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">Priorytet procesu:</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">Procesy</sys:String>
@@ -1678,6 +1656,7 @@
     <sys:String x:Key="Rules_AllGames">Wszystkie gry</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">Jeszcze nie zastosowano</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Zastosowano</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">Wyłączona</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">Niepowodzenie: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">odmowa dostępu</sys:String>
     <sys:String x:Key="Rules_StatusProtected">zablokowane przez ochronę procesu</sys:String>

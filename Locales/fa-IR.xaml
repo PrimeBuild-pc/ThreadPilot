@@ -198,54 +198,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">قوانین</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">پایش خودکارسازی شروع و توقف پردازش‌ها را زیر نظر دارد و قوانین پیکربندی‌شده طرح توان، ماسک پردازنده و اولویت را اعمال می‌کند.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">ویرایشگر قانون</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">از یک فایل اجرایی یا پردازش در حال اجرا قانون بسازید تا طرح توان، ماسک پردازنده و اولویت خودکار شود.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">تطبیق فایل اجرایی:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">تطبیق بر اساس مسیر</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">تطبیق پردازش‌ها با مسیر کامل به‌جای فقط نام فایل اجرایی</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">مرور فایل اجرایی</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">برای انتخاب فایل اجرایی (‎.exe) از رایانه کلیک کنید</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">یک فایل اجرایی انتخاب کنید. تطبیق مسیر دقیق‌تر است؛ تطبیق نام بر هر پردازشی با همان نام فایل اعمال می‌شود.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">استفاده از پردازش در حال اجرا:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">برای استفاده از فایل اجرایی، یک پردازش در حال اجرا انتخاب کنید</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">استفاده از پردازش در حال اجرا</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">استفاده از پردازش انتخاب‌شده</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">استفاده از فایل اجرایی پردازش در حال اجرای انتخاب‌شده</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">طرح توان قانون (تغییر سراسری):</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">با تطبیق این قانون، ویندوز طرح توان فعال سراسری را تغییر می‌دهد.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">ماسک پردازنده قانون:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">اختیاری: ماسک پردازنده‌ای برای اعمال هنگام شروع این پردازش انتخاب کنید</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">اولویت قانون</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">به‌روزرسانی</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">اختیاری: اولویت پردازش را برای اعمال هنگام شروع آن انتخاب کنید</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">اولویت ارتباط:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">هنگام تطبیق چند ارتباط، اولویت بالاتر مقدم است</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">افزودن قانون</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">به‌روزرسانی قانون انتخاب‌شده</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">به‌روزرسانی ارتباط انتخاب‌شده</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">پاک کردن انتخاب</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">قانون جدید</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">افزودن به‌عنوان قانون جدید</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">پاک کردن فایل اجرایی انتخاب‌شده</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">قوانین فعلی</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">آنچه ThreadPilot هنگام شروع یک پردازش خودکار اعمال می‌کند.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">برداشتن</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">برداشتن ارتباط انتخاب‌شده</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">طرح توان پیش‌فرض (جایگزین وقتی هیچ قانونی تطبیق ندارد)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">طرح توان وقتی هیچ پردازش مرتبطی در حال اجرا نیست:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">تنظیم طرح توان پیش‌فرض</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">طرح توان وقتی هیچ پردازش مرتبطی در حال اجرا نیست</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">طرح فعال پیش از قانون</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">تنظیمات پایش خودکارسازی</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">تأخیر تغییر طرح توان (میلی‌ثانیه):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">ذخیره پیکربندی</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">تأخیر تغییر طرح توان (میلی‌ثانیه)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">هنوز قانون خودکارسازی وجود ندارد</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">وضعیت:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">پایش</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">شروع پایش خودکارسازی</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">توقف پایش خودکارسازی</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">هنگام اجرای قانون خودکارسازی، بر هر پردازش منطبق اعمال می‌شود.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">فقط بر پردازش‌های منطبق اعمال می‌شود؛ طرح توان سراسری ویندوز را تغییر نمی‌دهد.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">فایل اجرایی انتخاب‌شده:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">توضیحات:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">سرویس خودکارسازی</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">تغییر طرح توان</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">قوانین پردازش</sys:String>
@@ -275,9 +255,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">فایل اجرایی</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">طرح توان</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">ماسک پردازنده</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">اولویت</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">توضیحات</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">اولویت پردازش:</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">پردازش‌ها</sys:String>
@@ -1678,6 +1656,7 @@
     <sys:String x:Key="Rules_AllGames">همه بازی‌ها</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">هنوز اعمال نشده</sys:String>
     <sys:String x:Key="Rules_StatusApplied">اعمال شد</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">غیرفعال</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">ناموفق: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">دسترسی رد شد</sys:String>
     <sys:String x:Key="Rules_StatusProtected">محافظت فرایند آن را مسدود کرد</sys:String>

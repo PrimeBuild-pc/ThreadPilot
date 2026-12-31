@@ -198,54 +198,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Szabályok</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">Az automatizálási figyelés követi a folyamatok indulását és leállását, és alkalmazza a beállított energiaséma-, CPU-maszk- és prioritásszabályokat.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">Szabályszerkesztő</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">Hozzon létre szabályt egy végrehajtható fájlból vagy futó folyamatból az energiaséma, a CPU-maszk és a prioritás automatizálásához.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">Végrehajtható fájl egyezése:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">Egyeztetés elérési út alapján</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">A folyamatok egyeztetése a teljes elérési út alapján, nem csak a fájlnév szerint</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">Végrehajtható fájl tallózása</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">Kattintson egy végrehajtható fájl (.exe) kiválasztásához a számítógépről</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">Válasszon végrehajtható fájlt. Az elérési út szerinti egyeztetés pontosabb; a név szerinti minden ilyen nevű folyamatra vonatkozik.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Futó folyamat használata:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">Válasszon egy jelenleg futó folyamatot a végrehajtható fájljának használatához</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Futó folyamat használata</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">Kijelölt folyamat használata</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">A kijelölt futó folyamat végrehajtható fájljának használata</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">Szabály energiasémája (globális váltás):</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">Ha a szabály egyezik, a Windows átváltja a globális aktív energiasémát.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">Szabály CPU-maszkja:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">Nem kötelező: válassza ki a folyamat indulásakor alkalmazandó CPU-maszkot</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">Szabály prioritása</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">Frissítés</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">Nem kötelező: válassza ki a folyamat indulásakor alkalmazandó folyamatprioritást</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">Társítás prioritása:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">Több egyezés esetén a magasabb prioritású társítások élveznek elsőbbséget</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">Szabály hozzáadása</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">Kijelölt szabály frissítése</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">A kijelölt társítás frissítése</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">Kijelölés törlése</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">Új szabály</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">Hozzáadás új szabályként</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">A kiválasztott végrehajtható fájl törlése</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">Jelenlegi szabályok</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">Amit a ThreadPilot automatikusan alkalmaz egy folyamat indulásakor.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">Eltávolítás</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">A kijelölt társítás eltávolítása</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">Alapértelmezett energiaséma (tartalék, ha egy szabály sem egyezik)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">A használandó energiaséma, ha nem fut társított folyamat:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">Alapértelmezett energiaséma beállítása</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">A használandó energiaséma, ha nem fut társított folyamat</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">A szabály előtt aktív séma</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">Automatizálási figyelés beállításai</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Energiaséma-váltás késleltetése (ms):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">Konfiguráció mentése</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Energiaséma-váltás késleltetése (ms)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Még nincsenek automatizálási szabályok</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">Állapot:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">Figyelés</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">Automatizálási figyelés indítása</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">Automatizálási figyelés leállítása</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">Az automatizálási szabály futásakor minden egyező folyamatra alkalmazza.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">Csak az egyező folyamatokra vonatkozik; a globális Windows energiasémát nem módosítja.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">Kiválasztott végrehajtható fájl:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">Leírás:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">Automatizálási szolgáltatás</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Energiaséma-váltás</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Folyamatszabályok</sys:String>
@@ -275,9 +255,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">Végrehajtható fájl</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">Energiaséma</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">CPU-maszk</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">Prioritás</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">Leírás</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">Folyamatprioritás:</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">Folyamatok</sys:String>
@@ -1678,6 +1656,7 @@
     <sys:String x:Key="Rules_AllGames">Minden játék</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">Még nem lett alkalmazva</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Alkalmazva</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">Letiltva</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">Sikertelen: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">hozzáférés megtagadva</sys:String>
     <sys:String x:Key="Rules_StatusProtected">folyamatvédelem blokkolta</sys:String>

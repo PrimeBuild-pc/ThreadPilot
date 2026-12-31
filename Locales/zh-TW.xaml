@@ -198,54 +198,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">規則</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">自動化監控會監看處理程序的啟動/停止事件，並套用已設定的電源計畫、CPU 遮罩與優先順序規則。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">規則編輯器</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">從可執行檔或執行中的處理程序建立規則，以自動化電源計畫、CPU 遮罩與優先順序行為。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">比對的可執行檔：</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">依路徑比對</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">以完整路徑比對處理程序，而非僅以可執行檔名稱</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">瀏覽可執行檔</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">按一下以從電腦選取可執行檔 (.exe)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">選擇可執行檔。依路徑比對更精確；依名稱比對會套用至任何同名可執行檔的處理程序。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">使用執行中的處理程序：</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">選取目前執行中的處理程序以使用其可執行檔</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">使用執行中的處理程序</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">使用所選處理程序</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">使用所選執行中處理程序的可執行檔</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">規則電源計畫（全域切換）：</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">符合此規則時，Windows 會切換全域使用中的電源計畫。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">規則 CPU 遮罩：</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">選用：選取此處理程序啟動時要套用的 CPU 遮罩</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">規則優先順序</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">更新</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">選用：選取此處理程序啟動時要套用的處理程序優先順序</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">關聯優先順序：</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">多個關聯同時符合時，優先順序較高者優先</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">新增規則</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">更新所選規則</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">更新所選的關聯</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">清除選取</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">新規則</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">新增為新規則</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">清除所選的可執行檔</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">目前的規則</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">處理程序啟動時 ThreadPilot 自動套用的內容。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">移除</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">移除所選的關聯</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">預設電源計畫（沒有規則符合時使用）</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">沒有任何關聯的處理程序執行時使用的電源計畫：</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">設定預設電源計畫</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">沒有任何關聯的處理程序執行時使用的電源計畫</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">規則生效前的計畫</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">自動化監控設定</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">電源計畫變更延遲 (ms)：</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">儲存設定</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">電源計畫變更延遲 (ms)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">尚無自動化規則</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">狀態：</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">監控中</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">監控</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">開始自動化監控</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">停止自動化監控</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">自動化規則執行時套用至每個符合的處理程序。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">僅套用至符合的處理程序；不會變更 Windows 全域電源計畫。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">所選可執行檔：</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">說明：</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">自動化服務</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">電源計畫切換</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">處理程序規則</sys:String>
@@ -275,9 +255,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">可執行檔</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">電源計畫</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">CPU 遮罩</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">優先順序</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">說明</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">處理程序優先順序：</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">處理程序</sys:String>
@@ -1678,6 +1656,7 @@
     <sys:String x:Key="Rules_AllGames">所有遊戲</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">尚未套用</sys:String>
     <sys:String x:Key="Rules_StatusApplied">已套用</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">已停用</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">失敗：{0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">存取被拒</sys:String>
     <sys:String x:Key="Rules_StatusProtected">遭處理程序保護封鎖</sys:String>

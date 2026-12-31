@@ -198,54 +198,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">규칙</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">자동화 모니터링은 프로세스 시작/종료 이벤트를 감시하고 구성된 전원 관리 옵션, CPU 마스크, 우선 순위 규칙을 적용합니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">규칙 편집기</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">실행 파일이나 실행 중인 프로세스로 규칙을 만들어 전원 관리 옵션, CPU 마스크, 우선 순위 동작을 자동화합니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">일치시킬 실행 파일:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">경로로 일치</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">실행 파일 이름만이 아니라 전체 경로로 프로세스를 일치시킵니다</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">실행 파일 찾아보기</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">컴퓨터에서 실행 파일(.exe)을 선택하려면 클릭하세요</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">실행 파일을 선택하세요. 경로 일치는 더 정확하고, 이름 일치는 같은 실행 파일 이름의 모든 프로세스에 적용됩니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">실행 중인 프로세스 사용:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">실행 파일을 사용할 현재 실행 중인 프로세스를 선택하세요</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">실행 중인 프로세스 사용</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">선택한 프로세스 사용</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">선택한 실행 중 프로세스의 실행 파일을 사용합니다</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">규칙 전원 관리 옵션(전역 전환):</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">이 규칙이 일치하면 Windows는 전역 활성 전원 관리 옵션을 전환합니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">규칙 CPU 마스크:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">선택 사항: 이 프로세스가 시작될 때 적용할 CPU 마스크를 선택하세요</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">규칙 우선 순위</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">업데이트</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">선택 사항: 이 프로세스가 시작될 때 적용할 프로세스 우선 순위를 선택하세요</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">연결 우선 순위:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">여러 연결이 일치하면 우선 순위가 높은 항목이 우선합니다</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">규칙 추가</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">선택한 규칙 업데이트</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">선택한 연결 업데이트</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">선택 해제</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">새 규칙</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">새 규칙으로 추가</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">선택한 실행 파일 지우기</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">현재 규칙</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">프로세스가 시작될 때 ThreadPilot이 자동으로 적용하는 내용입니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">제거</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">선택한 연결 제거</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">기본 전원 관리 옵션(일치하는 규칙이 없을 때)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">연결된 프로세스가 실행 중이 아닐 때 사용할 전원 관리 옵션:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">기본 옵션 설정</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">연결된 프로세스가 실행 중이 아닐 때 사용할 전원 관리 옵션</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">규칙 적용 전의 전원 관리 옵션</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">자동화 모니터링 설정</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">옵션 변경 지연(ms):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">구성 저장</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">옵션 변경 지연(ms)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">아직 자동화 규칙이 없습니다</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">상태:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">모니터링 중</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">모니터링</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">자동화 모니터링 시작</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">자동화 모니터링 중지</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">자동화 규칙이 실행될 때 일치하는 각 프로세스에 적용됩니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">일치하는 프로세스에만 적용되며, Windows 전역 전원 관리 옵션은 바꾸지 않습니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">선택한 실행 파일:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">설명:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">자동화 서비스</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">전원 관리 옵션 전환</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">프로세스 규칙</sys:String>
@@ -275,9 +255,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">실행 파일</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">전원 관리 옵션</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">CPU 마스크</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">우선 순위</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">설명</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">프로세스 우선 순위:</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">프로세스</sys:String>
@@ -1678,6 +1656,7 @@
     <sys:String x:Key="Rules_AllGames">모든 게임</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">아직 적용되지 않음</sys:String>
     <sys:String x:Key="Rules_StatusApplied">적용됨</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">사용 안 함</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">실패: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">액세스 거부</sys:String>
     <sys:String x:Key="Rules_StatusProtected">프로세스 보호에 의해 차단됨</sys:String>

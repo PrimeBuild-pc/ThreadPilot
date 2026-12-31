@@ -198,54 +198,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Quy tắc</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">Giám sát tự động theo dõi sự kiện khởi động/dừng tiến trình và áp dụng quy tắc gói nguồn, mặt nạ CPU và độ ưu tiên đã cấu hình.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">Trình sửa quy tắc</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">Tạo quy tắc từ một tệp thực thi hoặc tiến trình đang chạy để tự động hóa gói nguồn, mặt nạ CPU và độ ưu tiên.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">Tệp thực thi khớp:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">Khớp theo đường dẫn</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">Khớp tiến trình theo đường dẫn đầy đủ thay vì chỉ theo tên tệp thực thi</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">Duyệt tệp thực thi</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">Nhấp để chọn tệp thực thi (.exe) trên máy</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">Chọn tệp thực thi. Khớp theo đường dẫn chính xác hơn; khớp theo tên áp dụng cho mọi tiến trình có tên tệp đó.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Dùng tiến trình đang chạy:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">Chọn một tiến trình đang chạy để dùng tệp thực thi của nó</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Dùng tiến trình đang chạy</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">Dùng tiến trình đã chọn</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">Dùng tệp thực thi của tiến trình đang chạy đã chọn</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">Gói nguồn của quy tắc (chuyển toàn cục):</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">Khi quy tắc này khớp, Windows đổi gói nguồn đang hoạt động cho toàn hệ thống.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">Mặt nạ CPU của quy tắc:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">Tùy chọn: chọn mặt nạ CPU để áp dụng khi tiến trình này khởi động</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">Độ ưu tiên của quy tắc</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">Cập nhật</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">Tùy chọn: chọn độ ưu tiên tiến trình để áp dụng khi tiến trình này khởi động</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">Ưu tiên liên kết:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">Liên kết có ưu tiên cao hơn được áp dụng trước khi có nhiều mục khớp</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">Thêm quy tắc</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">Cập nhật quy tắc đã chọn</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">Cập nhật liên kết đã chọn</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">Bỏ chọn</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">Quy tắc mới</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">Thêm thành quy tắc mới</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">Xóa tệp thực thi đã chọn</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">Quy tắc hiện tại</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">Những gì ThreadPilot tự động áp dụng khi một tiến trình khởi động.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">Gỡ bỏ</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">Gỡ liên kết đã chọn</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">Gói nguồn mặc định (dùng khi không quy tắc nào khớp)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">Gói nguồn dùng khi không có tiến trình liên kết nào đang chạy:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">Đặt gói nguồn mặc định</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">Gói nguồn dùng khi không có tiến trình liên kết nào đang chạy</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">Gói nguồn đang dùng trước quy tắc</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">Cài đặt giám sát tự động</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Độ trễ đổi gói nguồn (ms):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">Lưu cấu hình</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Độ trễ đổi gói nguồn (ms)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Chưa có quy tắc tự động</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">Trạng thái:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">Đang giám sát</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">Giám sát</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">Bắt đầu giám sát tự động</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">Dừng giám sát tự động</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">Áp dụng cho từng tiến trình khớp khi quy tắc tự động chạy.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">Chỉ áp dụng cho tiến trình khớp; không đổi gói nguồn toàn cục của Windows.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">Tệp thực thi đã chọn:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">Mô tả:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">Dịch vụ tự động hóa</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Chuyển gói nguồn</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Quy tắc tiến trình</sys:String>
@@ -275,9 +255,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">Tệp thực thi</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">Gói nguồn</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">Mặt nạ CPU</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">Ưu tiên</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">Mô tả</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">Độ ưu tiên tiến trình:</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">Tiến trình</sys:String>
@@ -1678,6 +1656,7 @@
     <sys:String x:Key="Rules_AllGames">Tất cả game</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">Chưa áp dụng</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Đã áp dụng</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">Đã tắt</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">Thất bại: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">truy cập bị từ chối</sys:String>
     <sys:String x:Key="Rules_StatusProtected">bị cơ chế bảo vệ tiến trình chặn</sys:String>

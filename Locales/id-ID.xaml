@@ -198,54 +198,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Aturan</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">Pemantauan otomatisasi mengawasi proses yang mulai/berhenti dan menerapkan aturan paket daya, mask CPU, dan prioritas yang dikonfigurasi.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">Editor aturan</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">Buat aturan dari file eksekusi atau proses yang berjalan untuk mengotomatiskan paket daya, mask CPU, dan prioritas.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">Pencocokan file eksekusi:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">Cocokkan menurut jalur</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">Cocokkan proses menurut jalur file lengkap, bukan hanya nama file eksekusi</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">Telusuri file eksekusi</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">Klik untuk memilih file eksekusi (.exe) dari komputer Anda</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">Pilih file eksekusi. Pencocokan jalur lebih tepat; pencocokan nama berlaku untuk proses apa pun dengan nama file tersebut.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Pakai proses yang berjalan:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">Pilih proses yang berjalan untuk memakai file eksekusinya</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Pakai proses yang berjalan</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">Pakai proses terpilih</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">Pakai file eksekusi dari proses berjalan yang dipilih</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">Paket daya aturan (peralihan global):</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">Saat aturan ini cocok, Windows mengganti paket daya aktif global.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">Mask CPU aturan:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">Opsional: pilih mask CPU yang diterapkan saat proses ini mulai</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">Prioritas aturan</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">Perbarui</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">Opsional: pilih prioritas proses yang diterapkan saat proses ini mulai</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">Prioritas asosiasi:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">Asosiasi berprioritas lebih tinggi didahulukan saat beberapa cocok</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">Tambah aturan</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">Perbarui aturan terpilih</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">Perbarui asosiasi terpilih</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">Hapus pilihan</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">Aturan baru</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">Tambah sebagai aturan baru</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">Kosongkan file eksekusi terpilih</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">Aturan saat ini</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">Yang diterapkan ThreadPilot secara otomatis saat proses mulai.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">Hapus</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">Hapus asosiasi terpilih</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">Paket daya bawaan (saat tidak ada aturan yang cocok)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">Paket daya yang dipakai saat tidak ada proses terkait yang berjalan:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">Tetapkan paket daya bawaan</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">Paket daya yang dipakai saat tidak ada proses terkait yang berjalan</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">Paket yang aktif sebelum aturan</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">Pengaturan pemantauan otomatisasi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Penundaan pergantian paket daya (md):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">Simpan konfigurasi</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Penundaan pergantian paket daya (md)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Belum ada aturan otomatisasi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">Status:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">Memantau</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">Pemantauan</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">Mulai pemantauan otomatisasi</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">Hentikan pemantauan otomatisasi</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">Diterapkan ke setiap proses yang cocok saat aturan otomatisasi berjalan.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">Hanya diterapkan ke proses yang cocok; tidak mengubah paket daya Windows global.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">File eksekusi terpilih:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">Deskripsi:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">Layanan otomatisasi</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Pergantian paket daya</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Aturan proses</sys:String>
@@ -275,9 +255,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">File eksekusi</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">Paket daya</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">Mask CPU</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">Prioritas</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">Deskripsi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">Prioritas proses:</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">Proses</sys:String>
@@ -1678,6 +1656,7 @@
     <sys:String x:Key="Rules_AllGames">Semua game</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">Belum diterapkan</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Diterapkan</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">Nonaktif</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">Gagal: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">akses ditolak</sys:String>
     <sys:String x:Key="Rules_StatusProtected">diblokir oleh perlindungan proses</sys:String>

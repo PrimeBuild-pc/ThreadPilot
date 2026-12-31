@@ -48,6 +48,7 @@ namespace ThreadPilot.Core.Tests
             ["ProcessPowerPlanAssociationViewModel.ClearSelectedExecutableCommand"] = "excluded: form state",
             ["ProcessPowerPlanAssociationViewModel.DeleteSavedProcessRuleCommand"] = "rule remove",
             ["ProcessPowerPlanAssociationViewModel.LoadDataCommand"] = "assoc list",
+            ["ProcessPowerPlanAssociationViewModel.NewAssociationCommand"] = "excluded: form state",
             ["ProcessPowerPlanAssociationViewModel.RemoveAssociationCommand"] = "assoc remove",
             ["ProcessPowerPlanAssociationViewModel.SaveConfigurationCommand"] = "excluded: tp writes each change immediately",
             ["ProcessPowerPlanAssociationViewModel.SaveSavedProcessRuleCommand"] = "rule edit",
