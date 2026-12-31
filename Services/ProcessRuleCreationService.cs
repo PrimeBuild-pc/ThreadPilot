@@ -76,6 +76,8 @@ namespace ThreadPilot.Services
 
         public bool PreventSystemSleepWhileRunning { get; init; }
 
+        public CpuLoadCondition? CpuLoad { get; init; }
+
         public CpuAssignmentMode CpuAssignmentMode { get; init; } = CpuAssignmentMode.Automatic;
     }
 
@@ -293,7 +295,8 @@ namespace ThreadPilot.Services
                         VerifyAffinityAfterStart = rule.VerifyAffinityAfterStart,
                         AffinityVerificationDelaySeconds = rule.AffinityVerificationDelaySeconds,
                         PreventSystemSleepWhileRunning = rule.PreventSystemSleepWhileRunning,
-                        ApplyPriorityOnStart = rule.Priority.HasValue,
+                        ApplyPriorityOnStart = rule.Priority.HasValue && rule.CpuLoad == null,
+                        CpuLoad = rule.CpuLoad,
                         ApplyMemoryPriorityOnStart = rule.MemoryPriority.HasValue,
                         ApplyIoPriorityOnStart = rule.IoPriority.HasValue,
                         ApplyEfficiencyModeOnStart = rule.EfficiencyMode.HasValue,
@@ -304,6 +307,11 @@ namespace ThreadPilot.Services
                     if (updated.ApplyPriorityViaWindows && WindowsPriorityRulePolicy.Refusal(updated, rules) is { } refusal)
                     {
                         return ProcessRuleCreationResult.Failed("WindowsPriorityRefused", refusal);
+                    }
+
+                    if (CpuLoadRulePolicy.Refusal(updated) is { } loadRefusal)
+                    {
+                        return ProcessRuleCreationResult.Failed("CpuLoadConditionRefused", loadRefusal);
                     }
 
                     if (coreSelection != null)
@@ -499,7 +507,8 @@ namespace ThreadPilot.Services
                         IoPriority = ioPriority,
                         EfficiencyMode = efficiencyMode,
                         ApplyAffinityOnStart = HasSelectionPayload(cpuSelection) || legacyAffinityMask.HasValue,
-                        ApplyPriorityOnStart = priority.HasValue,
+                        ApplyPriorityOnStart = priority.HasValue && (payload.CpuLoad ?? existing?.CpuLoad) == null,
+                        CpuLoad = payload.CpuLoad ?? existing?.CpuLoad,
                         ApplyMemoryPriorityOnStart = memoryPriority.HasValue,
                         ApplyIoPriorityOnStart = ioPriority.HasValue,
                         ApplyEfficiencyModeOnStart = efficiencyMode.HasValue,
@@ -507,6 +516,11 @@ namespace ThreadPilot.Services
                         CreatedAt = existing?.CreatedAt ?? now,
                         UpdatedAt = now,
                     };
+
+                    if (CpuLoadRulePolicy.Refusal(rule) is { } loadRefusal)
+                    {
+                        return Task.FromResult(ProcessRuleCreationResult.Failed("CpuLoadConditionRefused", loadRefusal));
+                    }
 
                     if (created)
                     {
@@ -596,7 +610,8 @@ namespace ThreadPilot.Services
             payload.MemoryPriority.HasValue ||
             payload.IoPriority.HasValue ||
             payload.EfficiencyMode.HasValue ||
-            payload.PreventSystemSleepWhileRunning;
+            payload.PreventSystemSleepWhileRunning ||
+            payload.CpuLoad != null;
 
         private static bool HasSelectionPayload(CpuSelection? selection) =>
             selection != null &&

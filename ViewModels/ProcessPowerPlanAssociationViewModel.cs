@@ -198,6 +198,7 @@ namespace ThreadPilot.ViewModels
                 var pending = this.HasPendingRuleChanges;
                 var edit = (this.SavedRuleIsEnabled, this.SavedRulePreventSleep, this.SavedRulePriority, this.SavedRuleMemoryPriority, this.SavedRuleIoPriority, this.SavedRuleEfficiencyMode, this.SavedRuleCpuAssignmentMode, this.SavedRuleCoreMask);
                 var color = this.SavedRuleColor;
+                var load = (this.SavedRuleCpuLoadEnabled, this.SavedRuleCpuLoadPercentText, this.SavedRuleCpuLoadSecondsText, this.SavedRuleCpuLoadPreview);
                 var verification = (this.SavedRuleVerifyAffinityAfterStart, this.SavedRuleAffinityDelayText);
 
                 this.SavedProcessRules.Clear();
@@ -213,6 +214,7 @@ namespace ThreadPilot.ViewModels
                 {
                     (this.SavedRuleIsEnabled, this.SavedRulePreventSleep, this.SavedRulePriority, this.SavedRuleMemoryPriority, this.SavedRuleIoPriority, this.SavedRuleEfficiencyMode, this.SavedRuleCpuAssignmentMode, this.SavedRuleCoreMask) = edit;
                     this.SavedRuleColor = color;
+                    (this.SavedRuleCpuLoadEnabled, this.SavedRuleCpuLoadPercentText, this.SavedRuleCpuLoadSecondsText, this.SavedRuleCpuLoadPreview) = load;
                     (this.SavedRuleVerifyAffinityAfterStart, this.SavedRuleAffinityDelayText) = verification;
                 }
 
@@ -392,6 +394,22 @@ namespace ThreadPilot.ViewModels
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(HasPendingRuleChanges))]
+        private bool savedRuleCpuLoadEnabled;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasPendingRuleChanges))]
+        private string savedRuleCpuLoadPercentText = string.Empty;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasPendingRuleChanges))]
+        private string savedRuleCpuLoadSecondsText = string.Empty;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasPendingRuleChanges))]
+        private bool savedRuleCpuLoadPreview = true;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasPendingRuleChanges))]
         private string savedRulePriority = NoneOption;
 
         [ObservableProperty]
@@ -483,6 +501,11 @@ namespace ThreadPilot.ViewModels
             this.SavedRulePreventSleep = rule.PreventSystemSleepWhileRunning;
             this.SavedRuleColor = rule.Color;
             this.SavedRuleWindowsPriority = rule.ApplyPriorityViaWindows;
+            var load = rule.CpuLoad ?? DefaultCpuLoad;
+            this.SavedRuleCpuLoadEnabled = rule.CpuLoad != null;
+            this.SavedRuleCpuLoadPercentText = load.AbovePercent.ToString(CultureInfo.CurrentCulture);
+            this.SavedRuleCpuLoadSecondsText = load.Seconds.ToString(CultureInfo.CurrentCulture);
+            this.SavedRuleCpuLoadPreview = load.PreviewOnly;
             this.SavedRulePriority = rule.Priority?.ToString() ?? NoneOption;
             this.SavedRuleMemoryPriority = rule.MemoryPriority?.ToString() ?? NoneOption;
             this.SavedRuleIoPriority = rule.IoPriority?.ToString() ?? NoneOption;
@@ -506,6 +529,7 @@ namespace ThreadPilot.ViewModels
              this.SavedRulePreventSleep != selected.Source.PreventSystemSleepWhileRunning ||
              this.SavedRuleColor != selected.Source.Color ||
              this.SavedRuleWindowsPriority != selected.Source.ApplyPriorityViaWindows ||
+             this.EditedCpuLoad() != selected.Source.CpuLoad ||
              this.SavedRulePriority != (selected.Source.Priority?.ToString() ?? NoneOption) ||
              this.SavedRuleMemoryPriority != (selected.Source.MemoryPriority?.ToString() ?? NoneOption) ||
              this.SavedRuleIoPriority != (selected.Source.IoPriority?.ToString() ?? NoneOption) ||
@@ -513,6 +537,16 @@ namespace ThreadPilot.ViewModels
              this.SavedRuleVerifyAffinityAfterStart != selected.Source.VerifyAffinityAfterStart ||
              this.SavedRuleAffinityDelayText != selected.Source.AffinityVerificationDelaySeconds.ToString(CultureInfo.CurrentCulture) ||
              this.SavedRuleCpuAssignmentMode != selected.Source.CpuAssignmentMode.ToString());
+
+        private static readonly CpuLoadCondition DefaultCpuLoad = new() { AbovePercent = 80 };
+
+        // Unreadable numbers become 0, which the save refuses with the accepted ranges.
+        private CpuLoadCondition? EditedCpuLoad() => !this.SavedRuleCpuLoadEnabled ? null : new CpuLoadCondition
+        {
+            AbovePercent = int.TryParse(this.SavedRuleCpuLoadPercentText, NumberStyles.None, CultureInfo.CurrentCulture, out var percent) ? percent : 0,
+            Seconds = int.TryParse(this.SavedRuleCpuLoadSecondsText, NumberStyles.None, CultureInfo.CurrentCulture, out var seconds) ? seconds : 0,
+            PreviewOnly = this.SavedRuleCpuLoadPreview,
+        };
 
         [RelayCommand]
         private async Task SaveSavedProcessRuleAsync()
@@ -543,6 +577,7 @@ namespace ThreadPilot.ViewModels
                 PreventSystemSleepWhileRunning = this.SavedRulePreventSleep,
                 Color = this.SavedRuleColor,
                 ApplyPriorityViaWindows = this.SavedRuleWindowsPriority,
+                CpuLoad = this.EditedCpuLoad(),
                 Priority = ParseOption<System.Diagnostics.ProcessPriorityClass>(this.SavedRulePriority),
                 MemoryPriority = ParseOption<ProcessMemoryPriority>(this.SavedRuleMemoryPriority),
                 IoPriority = ParseOption<ProcessIoPriority>(this.SavedRuleIoPriority),
@@ -618,6 +653,19 @@ namespace ThreadPilot.ViewModels
                 if (rule.ApplyPriorityOnStart && rule.Priority.HasValue)
                 {
                     applies.Add($"{text("ProcessView_RowCpu", "CPU")} {Level(rule.Priority.Value)}");
+                }
+
+                if (rule.CpuLoad is { } load && rule.Priority.HasValue)
+                {
+                    var condition = string.Format(
+                        CultureInfo.CurrentCulture,
+                        text("Rules_AppliesCpuLoad", "CPU {0} above {1}% load for {2} s"),
+                        Level(rule.Priority.Value),
+                        load.AbovePercent,
+                        load.Seconds);
+                    applies.Add(load.PreviewOnly
+                        ? string.Format(CultureInfo.CurrentCulture, text("Rules_AppliesCpuLoadPreview", "{0} (preview)"), condition)
+                        : condition);
                 }
 
                 if (rule.ApplyMemoryPriorityOnStart && rule.MemoryPriority.HasValue)

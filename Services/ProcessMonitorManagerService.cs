@@ -25,6 +25,7 @@ namespace ThreadPilot.Services
         private readonly PowerPlanTransitionGate powerPlanTransitionGate;
         private readonly ILogger<ProcessMonitorManagerService> logger;
         private readonly IEnhancedLoggingService enhancedLogger;
+        private readonly ICpuLoadRuleService? cpuLoadRuleService;
         private readonly object lockObject = new();
 
         private readonly ConcurrentDictionary<int, AssociatedProcess> runningAssociatedProcesses = new();
@@ -61,8 +62,10 @@ namespace ThreadPilot.Services
             IPersistentRuleAutoApplyService persistentRuleAutoApplyService,
             PowerPlanTransitionGate powerPlanTransitionGate,
             ILogger<ProcessMonitorManagerService> logger,
-            IEnhancedLoggingService enhancedLogger)
+            IEnhancedLoggingService enhancedLogger,
+            ICpuLoadRuleService? cpuLoadRuleService = null)
         {
+            this.cpuLoadRuleService = cpuLoadRuleService;
             this.processMonitorService = processMonitorService ?? throw new ArgumentNullException(nameof(processMonitorService));
             this.associationService = associationService ?? throw new ArgumentNullException(nameof(associationService));
             this.powerPlanService = powerPlanService ?? throw new ArgumentNullException(nameof(powerPlanService));
@@ -186,6 +189,12 @@ namespace ThreadPilot.Services
 
                 // Stop process monitoring
                 await this.processMonitorService.StopMonitoringAsync();
+
+                // Priorities raised for CPU load go back with the automation that raised them.
+                if (this.cpuLoadRuleService != null)
+                {
+                    await this.cpuLoadRuleService.RestoreAllAsync();
+                }
 
                 // Clear running processes
                 lock (this.lockObject)

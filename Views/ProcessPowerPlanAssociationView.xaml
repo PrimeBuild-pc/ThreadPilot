@@ -283,6 +283,39 @@
                                                Foreground="{DynamicResource TextSecondaryBrush}"/>
                                 </StackPanel>
 
+                                <StackPanel Margin="0,0,0,10">
+                                    <StackPanel.Style>
+                                        <Style TargetType="StackPanel">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedSavedProcessRule.Source.AppliesToAllGames}" Value="True">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </StackPanel.Style>
+                                    <CheckBox IsChecked="{Binding SavedRuleCpuLoadEnabled, Mode=TwoWay}"
+                                              AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoad}"
+                                              AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint}">
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoad}" TextWrapping="Wrap"/>
+                                    </CheckBox>
+                                    <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint}"
+                                               TextWrapping="Wrap" FontSize="12" Margin="0,4,0,0"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    <StackPanel Visibility="{Binding SavedRuleCpuLoadEnabled, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent}" TextWrapping="Wrap" Margin="0,6,0,3"/>
+                                        <TextBox Text="{Binding SavedRuleCpuLoadPercentText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                 AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent}"/>
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds}" TextWrapping="Wrap" Margin="0,6,0,3"/>
+                                        <TextBox Text="{Binding SavedRuleCpuLoadSecondsText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                 AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds}"/>
+                                        <CheckBox IsChecked="{Binding SavedRuleCpuLoadPreview, Mode=TwoWay}"
+                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview}"
+                                                  Margin="0,8,0,0">
+                                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview}" TextWrapping="Wrap"/>
+                                        </CheckBox>
+                                    </StackPanel>
+                                </StackPanel>
+
                                 <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode}" Margin="0,0,0,3"
                                            ToolTip="{DynamicResource ProcessView_EfficiencyModeTooltip}"/>
                                 <ComboBox ItemsSource="{Binding SavedRuleEfficiencyModeOptions}"

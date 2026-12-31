@@ -57,10 +57,11 @@ namespace ThreadPilot.Cli
             var memory = ProcessCommands.Choice("--memory", "Memory priority.", MemoryPriorities);
             var efficiency = ProcessCommands.Choice("--efficiency", "Efficiency mode (EcoQoS).", Efficiencies);
             var windowsPriority = WindowsPriority();
+            var (cpuAbove, cpuSeconds, cpuPreview) = CpuLoad("Raise --priority only after this share of total CPU (1-100) is sustained.");
             var color = Color();
             var command = new Command("add", "Save a rule applied whenever the process starts (merges into the process's rule if it has one).")
             {
-                fromPid, process, allGames, path, name, priority, affinity, io, memory, efficiency, windowsPriority, color, CliOutput.DryRunOption,
+                fromPid, process, allGames, path, name, priority, affinity, io, memory, efficiency, windowsPriority, color, cpuAbove, cpuSeconds, cpuPreview, CliOutput.DryRunOption,
             };
             command.SetAction((parsed, ct) =>
             {
@@ -86,7 +87,10 @@ namespace ThreadPilot.Cli
                     ("memory", parsed.GetValue(memory)),
                     ("efficiency", parsed.GetValue(efficiency)),
                     ("windowsPriority", parsed.GetValue(windowsPriority)),
-                    ("color", parsed.GetValue(color)));
+                    ("color", parsed.GetValue(color)),
+                    ("cpuAbove", parsed.GetValue(cpuAbove)),
+                    ("cpuSeconds", parsed.GetValue(cpuSeconds)),
+                    ("cpuPreview", parsed.GetValue(cpuPreview)));
             });
             return command;
         }
@@ -101,6 +105,11 @@ namespace ThreadPilot.Cli
             Description = "true: Windows also applies the CPU/I/O priority when ThreadPilot is closed, to every program with this executable name.",
         };
 
+        private static (Option<int?> Above, Option<int?> Seconds, Option<bool?> Preview) CpuLoad(string aboveDescription) => (
+            new Option<int?>("--cpu-above") { Description = aboveDescription },
+            new Option<int?>("--cpu-seconds") { Description = "How long the load must hold, above and back below (10-3600, default 60)." },
+            new Option<bool?>("--cpu-preview") { Description = "true (default): only record when the rule would act; false: change the priority." });
+
         private static Command Edit()
         {
             var rule = new Argument<string>("rule") { Description = "Rule name or ID." };
@@ -112,8 +121,9 @@ namespace ThreadPilot.Cli
             var memory = ProcessCommands.Choice("--memory", "Memory priority ('none' removes it).", WithNone(MemoryPriorities));
             var efficiency = ProcessCommands.Choice("--efficiency", "Efficiency mode ('none' removes it).", WithNone(Efficiencies));
             var windowsPriority = WindowsPriority();
+            var (cpuAbove, cpuSeconds, cpuPreview) = CpuLoad("Share of total CPU (1-100) that triggers the rule's priority; 0 removes the condition.");
             var color = Color();
-            var command = new Command("edit", "Change a saved rule.") { rule, name, enabled, priority, affinity, io, memory, efficiency, windowsPriority, color, CliOutput.DryRunOption };
+            var command = new Command("edit", "Change a saved rule.") { rule, name, enabled, priority, affinity, io, memory, efficiency, windowsPriority, color, cpuAbove, cpuSeconds, cpuPreview, CliOutput.DryRunOption };
             command.SetAction((parsed, ct) => CliOutput.RunWriteAsync(
                 parsed,
                 "rule.edit",
@@ -127,7 +137,10 @@ namespace ThreadPilot.Cli
                 ("memory", parsed.GetValue(memory)),
                 ("efficiency", parsed.GetValue(efficiency)),
                 ("windowsPriority", parsed.GetValue(windowsPriority)),
-                ("color", parsed.GetValue(color))));
+                ("color", parsed.GetValue(color)),
+                ("cpuAbove", parsed.GetValue(cpuAbove)),
+                ("cpuSeconds", parsed.GetValue(cpuSeconds)),
+                ("cpuPreview", parsed.GetValue(cpuPreview))));
             return command;
         }
 

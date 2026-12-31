@@ -868,6 +868,13 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">ThreadPilot 关闭时由 Windows 应用优先级</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">适用于任意文件夹中所有使用此文件名的程序。仅限 CPU 优先级和不高于“正常”的 I/O 优先级；其他设置仍需要 ThreadPilot。杀毒软件或反作弊软件可能会对此 Windows 设置作出反应。</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">优先级同时由 Windows 设置</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">仅在持续高负载时应用 CPU 优先级</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">当此程序在设定时间内至少占用全部处理器的该比例时，优先级会更改；当负载同样长时间低于该值时恢复。其他设置在启动时应用。ThreadPilot 运行期间每 10 秒检查一次。</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">CPU 负载（占全部处理器的 %）</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">持续时间（秒）</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">仅预览：记录何时会执行，不做任何更改</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoad">负载超过 {1}% 持续 {2} 秒时 CPU {0}</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0}（预览）</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">无</sys:String>
     <sys:String x:Key="Rules_Unnamed">（未命名）</sys:String>
     <sys:String x:Key="Rules_AllGames">所有游戏</sys:String>
@@ -1628,6 +1635,9 @@
     <sys:String x:Key="Msg_WindowsPriority_RuleManaged">已保存的规则设置了 {0} 的 Windows 优先级：请在规则中更改。</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows 不再为 {0} 应用优先级。</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">现在，即使 ThreadPilot 已关闭，Windows 也会将保存的优先级应用于所有名为 {0} 的程序。</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Range">请输入 1 到 100% 的 CPU 负载和 {0} 到 {1} 秒的时间。</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Scope">CPU 负载条件需要针对单个程序的规则，且不能使用 Windows 优先级选项。</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Priority">CPU 负载条件需要一个要应用的 CPU 优先级。</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">已删除 {0} 的已保存规则。</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">已为 {0} 保存规则。</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">需要管理员权限。</sys:String>

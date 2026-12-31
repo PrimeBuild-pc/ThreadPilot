@@ -864,6 +864,13 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">Pozwól systemowi Windows stosować priorytet, gdy ThreadPilot jest zamknięty</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Dotyczy każdego programu o tej nazwie pliku, z dowolnego folderu. Tylko priorytet procesora i priorytet we/wy do Normalnego; reszta nadal wymaga ThreadPilot. Antywirus lub anti-cheat może zareagować na to ustawienie Windows.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">priorytet ustawiany także przez Windows</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">Stosuj priorytet CPU tylko przy utrzymującym się obciążeniu</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">Priorytet zmienia się, gdy program przez ustawiony czas używa co najmniej takiej części wszystkich procesorów, i wraca, gdy obciążenie równie długo pozostaje poniżej. Pozostałe ustawienia są stosowane przy uruchomieniu. Sprawdzane co 10 sekund, gdy ThreadPilot działa.</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">Obciążenie CPU (% wszystkich procesorów)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">Utrzymujące się przez (sekundy)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">Tylko podgląd: zapisuj, kiedy by zadziałała, nic nie zmieniaj</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoad">CPU {0} przy obciążeniu powyżej {1}% przez {2} s</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (podgląd)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">nic</sys:String>
     <sys:String x:Key="Rules_Unnamed">(bez nazwy)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Skróty globalne</sys:String>
@@ -1618,6 +1625,9 @@
     <sys:String x:Key="Msg_WindowsPriority_RuleManaged">Zapisana reguła ustawia priorytet systemu Windows dla {0}: zmień go w regule.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows nie stosuje już priorytetu do {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">Windows stosuje teraz zapisany priorytet do każdego programu o nazwie {0}, także gdy ThreadPilot jest zamknięty.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Range">Wpisz obciążenie CPU od 1 do 100% i czas od {0} do {1} sekund.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Scope">Warunek obciążenia CPU wymaga reguły dla jednego programu, bez opcji priorytetu Windows.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Priority">Warunek obciążenia CPU wymaga priorytetu CPU do zastosowania.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">Usunięto zapisaną regułę dla {0}.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">Zapisano regułę dla {0}.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">Wymagane są uprawnienia administratora.</sys:String>

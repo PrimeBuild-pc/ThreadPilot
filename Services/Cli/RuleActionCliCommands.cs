@@ -40,16 +40,33 @@ namespace ThreadPilot.Services.Cli
                 var affinityText = CliArgs.String(args, "affinity");
                 var name = CliArgs.String(args, "name")?.Trim();
                 var color = CliArgs.Color(args, "color");
-                if (priority is null && memory is null && io is null && efficiency is null && affinityText is null)
+                var cpuAbove = CliArgs.Int(args, "cpuAbove", 1, 100);
+                var cpuSeconds = CliArgs.Int(args, "cpuSeconds", CpuLoadCondition.MinSeconds, CpuLoadCondition.MaxSeconds);
+                var cpuPreview = CliArgs.OptionalBool(args, "cpuPreview");
+                if (priority is null && memory is null && io is null && efficiency is null && affinityText is null && cpuAbove is null)
                 {
                     throw new ArgumentException("Nothing to save: give --priority, --affinity, --io, --memory or --efficiency.");
                 }
+
+                if (cpuAbove is null && (cpuSeconds is not null || cpuPreview is not null))
+                {
+                    throw new ArgumentException("--cpu-seconds and --cpu-preview need --cpu-above.");
+                }
+
+                var cpuLoad = cpuAbove is { } above
+                    ? new CpuLoadCondition { AbovePercent = above, Seconds = cpuSeconds ?? CpuLoadCondition.DefaultSeconds, PreviewOnly = cpuPreview ?? true }
+                    : null;
 
                 EnsureAllowed(priority);
                 var windowsPriority = CliArgs.OptionalBool(args, "windowsPriority");
                 var cpus = await ResolveCoresAsync(affinityText, masks, topology, onUi).ConfigureAwait(false);
                 if (CliArgs.Bool(args, "allGames"))
                 {
+                    if (cpuLoad is not null)
+                    {
+                        throw new ArgumentException("--cpu-above needs a rule for one executable, not --all-games.");
+                    }
+
                     if (windowsPriority == true)
                     {
                         throw new ArgumentException("--windows-priority needs a rule for one executable, not --all-games.");
@@ -108,6 +125,11 @@ namespace ThreadPilot.Services.Cli
                     return changes.Select(change => new CliChange(label, change.Item1, null, change.Item2!, CliChange.Applied)).ToList();
                 }
 
+                if (cpuLoad is not null && windowsPriority == true)
+                {
+                    throw new ArgumentException("--cpu-above cannot be combined with --windows-priority true.");
+                }
+
                 var process = await FindProcessAsync(processes, CliArgs.Required(args, "target"), CliArgs.String(args, "path")).ConfigureAwait(false);
                 var all = await rules.LoadAsync().ConfigureAwait(false);
                 EnsureRuleNameFree(all, name, r => string.Equals(r.ProcessName, process.Name, StringComparison.OrdinalIgnoreCase));
@@ -132,6 +154,11 @@ namespace ThreadPilot.Services.Cli
                     values.Add(("windows priority", YesNo(asked)));
                 }
 
+                if (cpuLoad is not null)
+                {
+                    values.Add(("cpu load", RuleCliCommands.Describe(cpuLoad)!));
+                }
+
                 if (dryRun)
                 {
                     return values.Select(v => CliChange.Planned(process.Name, v.Setting, null, v.Value)).ToList();
@@ -143,6 +170,7 @@ namespace ThreadPilot.Services.Cli
                     MemoryPriority = memory,
                     IoPriority = io,
                     EfficiencyMode = efficiency,
+                    CpuLoad = cpuLoad,
                     CpuAssignmentMode = settings.Settings.DefaultCpuAssignmentMode,
                 };
                 var saved = await creation.SaveRuleAsync(process, payload, cpus?.Selection, ct).ConfigureAwait(false);
@@ -187,9 +215,34 @@ namespace ThreadPilot.Services.Cli
                 var affinityText = CliArgs.String(args, "affinity");
                 var windowsPriority = CliArgs.OptionalBool(args, "windowsPriority");
                 var color = CliArgs.Color(args, "color");
-                if (priority is null && memory is null && io is null && efficiency is null && enabled is null && name is null && affinityText is null && windowsPriority is null && color is null)
+                var cpuAbove = CliArgs.Int(args, "cpuAbove", 0, 100);
+                var cpuSeconds = CliArgs.Int(args, "cpuSeconds", CpuLoadCondition.MinSeconds, CpuLoadCondition.MaxSeconds);
+                var cpuPreview = CliArgs.OptionalBool(args, "cpuPreview");
+                var changesLoad = cpuAbove is not null || cpuSeconds is not null || cpuPreview is not null;
+                if (priority is null && memory is null && io is null && efficiency is null && enabled is null && name is null && affinityText is null && windowsPriority is null && color is null && !changesLoad)
                 {
-                    throw new ArgumentException("Nothing to change: give --name, --enabled, --priority, --affinity, --io, --memory, --efficiency, --windows-priority or --color.");
+                    throw new ArgumentException("Nothing to change: give --name, --enabled, --priority, --affinity, --io, --memory, --efficiency, --windows-priority, --color or --cpu-above.");
+                }
+
+                var cpuLoad = rule.CpuLoad;
+                if (cpuAbove == 0)
+                {
+                    cpuLoad = null;
+                }
+                else if (changesLoad)
+                {
+                    if (cpuLoad is null && cpuAbove is null)
+                    {
+                        throw new ArgumentException("The rule has no CPU load condition: give --cpu-above too.");
+                    }
+
+                    var current = cpuLoad ?? new CpuLoadCondition();
+                    cpuLoad = current with
+                    {
+                        AbovePercent = cpuAbove ?? current.AbovePercent,
+                        Seconds = cpuSeconds ?? current.Seconds,
+                        PreviewOnly = cpuPreview ?? current.PreviewOnly,
+                    };
                 }
 
                 EnsureAllowed(priority?.Value);
@@ -203,6 +256,7 @@ namespace ThreadPilot.Services.Cli
                     MemoryPriority = memory is null ? rule.MemoryPriority : memory.Value,
                     IoPriority = io is null ? rule.IoPriority : io.Value,
                     EfficiencyMode = efficiency is null ? rule.EfficiencyMode : efficiency.Value,
+                    CpuLoad = cpuLoad,
                 };
 
                 var changes = new List<(string Setting, string? Before, string After)>();
@@ -251,6 +305,11 @@ namespace ThreadPilot.Services.Cli
                     changes.Add(("windows priority", YesNo(rule.ApplyPriorityViaWindows), YesNo(asked)));
                 }
 
+                if (changesLoad)
+                {
+                    changes.Add(("cpu load", RuleCliCommands.Describe(rule.CpuLoad) ?? None, RuleCliCommands.Describe(cpuLoad) ?? None));
+                }
+
                 if (dryRun)
                 {
                     return changes.Select(c => CliChange.Planned(rule.Name, c.Setting, c.Before, c.After)).ToList();
@@ -268,6 +327,7 @@ namespace ThreadPilot.Services.Cli
                         EfficiencyMode = efficiency is null ? saved.EfficiencyMode : efficiency.Value,
                         ApplyPriorityViaWindows = windowsPriority ?? saved.ApplyPriorityViaWindows,
                         Color = color is null ? saved.Color : ColorOrNull(color),
+                        CpuLoad = changesLoad ? cpuLoad : saved.CpuLoad,
                     },
                     cpus?.Selection,
                     ct).ConfigureAwait(false);

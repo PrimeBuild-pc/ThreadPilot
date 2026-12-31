@@ -864,6 +864,13 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">ThreadPilot이 닫혀 있어도 Windows가 우선 순위를 적용하도록 허용</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">폴더와 관계없이 이 파일 이름의 모든 프로그램에 적용됩니다. CPU 우선 순위와 '보통'까지의 I/O 우선 순위만 해당하며 나머지는 ThreadPilot이 필요합니다. 백신이나 안티치트가 이 Windows 설정에 반응할 수 있습니다.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">우선 순위를 Windows에서도 설정</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">지속적인 부하에서만 CPU 우선 순위 적용</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">이 프로그램이 설정한 시간 동안 전체 프로세서의 이 비율 이상을 사용하면 우선 순위가 변경되고, 같은 시간 동안 그보다 낮으면 원래대로 돌아갑니다. 다른 설정은 시작 시 적용됩니다. ThreadPilot이 실행되는 동안 10초마다 확인합니다.</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">CPU 부하(전체 프로세서의 %)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">지속 시간(초)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">미리 보기만: 작동할 시점을 기록하고 아무것도 변경하지 않음</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoad">부하가 {2}초 동안 {1}%를 넘으면 CPU {0}</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0}(미리 보기)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">없음</sys:String>
     <sys:String x:Key="Rules_Unnamed">(이름 없음)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">전역 바로 가기 키</sys:String>
@@ -1618,6 +1625,9 @@
     <sys:String x:Key="Msg_WindowsPriority_RuleManaged">저장된 규칙이 {0}의 Windows 우선순위를 설정합니다. 규칙에서 변경하세요.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows가 더 이상 {0}에 우선 순위를 적용하지 않습니다.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">이제 ThreadPilot이 닫혀 있어도 Windows가 {0}이라는 모든 프로그램에 저장된 우선 순위를 적용합니다.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Range">CPU 부하는 1~100%, 시간은 {0}~{1}초로 입력하세요.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Scope">CPU 부하 조건에는 Windows 우선 순위 옵션이 없는 단일 프로그램 규칙이 필요합니다.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Priority">CPU 부하 조건에는 적용할 CPU 우선 순위가 필요합니다.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">{0}의 저장된 규칙을 삭제했습니다.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">{0}의 규칙을 저장했습니다.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">관리자 권한이 필요합니다.</sys:String>

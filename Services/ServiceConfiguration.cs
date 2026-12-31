@@ -94,6 +94,7 @@ namespace ThreadPilot.Services
             services.AddSingleton<IPersistentRulePriorityVerificationService, PersistentRulePriorityVerificationService>();
             services.AddSingleton<PersistentRuleAffinityVerificationService>();
             services.AddSingleton<IPersistentRuleAutoApplyService, PersistentRuleAutoApplyService>();
+            services.AddSingleton<ICpuLoadRuleService, CpuLoadRuleService>();
             services.AddSingleton<IProcessRuleCreationService, ProcessRuleCreationService>();
             services.AddSingleton<ProcessFilterService>();
             services.AddSingleton<IVirtualizedProcessService, VirtualizedProcessService>();

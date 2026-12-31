@@ -8,13 +8,16 @@ namespace ThreadPilot.Services.Cli
     using ThreadPilot.Cli.Protocol;
     using ThreadPilot.Models;
 
-    public sealed record RuleRowDto(string Id, string Name, bool Enabled, string Process, string? Cpu, string? Priority, string? Io, string? Memory, string? Efficiency, bool WindowsPriority);
+    public sealed record RuleRowDto(string Id, string Name, bool Enabled, string Process, string? Cpu, string? Priority, string? Io, string? Memory, string? Efficiency, bool WindowsPriority, string? CpuLoad);
 
     public sealed record AssocRowDto(string Id, string Executable, string? Path, string PowerPlan, string? Mask, string? Priority, bool Enabled, int Order);
 
     /// <summary>The "rule" (persistent process rules) and "assoc" (process → power plan) groups, read side.</summary>
     public static class RuleCliCommands
     {
+        internal static string? Describe(CpuLoadCondition? load) =>
+            load is null ? null : $"above {load.AbovePercent}% for {load.Seconds}s{(load.PreviewOnly ? " (preview)" : string.Empty)}";
+
         public static void Register(CliCommandDispatcher dispatcher, IPersistentProcessRuleStore rules, IProcessPowerPlanAssociationService associations)
         {
             dispatcher.Register("rule.list", CliAccess.Read, async (_, _) =>
@@ -29,7 +32,8 @@ namespace ThreadPilot.Services.Cli
                         r.IoPriority?.ToString(),
                         r.MemoryPriority?.ToString(),
                         r.EfficiencyMode?.ToString(),
-                        r.ApplyPriorityViaWindows))
+                        r.ApplyPriorityViaWindows,
+                        Describe(r.CpuLoad)))
                     .ToList());
 
             // The stored rule as is: the same shape the rules file and settings export use.

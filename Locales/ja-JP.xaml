@@ -864,6 +864,13 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">ThreadPilot を閉じていても Windows に優先度を適用させる</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">フォルダーに関係なく、このファイル名のすべてのプログラムに適用されます。CPU 優先度と「通常」までの I/O 優先度のみで、それ以外は引き続き ThreadPilot が必要です。ウイルス対策やアンチチートがこの Windows 設定に反応する場合があります。</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">優先度は Windows でも設定</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">高負荷が続くときだけ CPU 優先度を適用する</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">このプログラムが全プロセッサのうち指定の割合以上を指定時間使い続けると優先度を変更し、同じ時間下回り続けると元に戻します。その他の設定は起動時に適用されます。ThreadPilot の実行中は 10 秒ごとに確認します。</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">CPU 負荷 (全プロセッサに対する %)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">継続時間 (秒)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">プレビューのみ: 動作するタイミングを記録し、何も変更しない</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoad">負荷 {1}% 超が {2} 秒続くと CPU {0}</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (プレビュー)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">なし</sys:String>
     <sys:String x:Key="Rules_Unnamed">(名称未設定)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">グローバル ショートカット</sys:String>
@@ -1618,6 +1625,9 @@
     <sys:String x:Key="Msg_WindowsPriority_RuleManaged">{0} の Windows 優先度は保存済みのルールで設定されています。ルール側で変更してください。</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows は {0} に優先度を適用しなくなりました。</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">ThreadPilot を閉じていても、{0} という名前のすべてのプログラムに保存した優先度が Windows により適用されます。</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Range">CPU 負荷は 1～100%、時間は {0}～{1} 秒で入力してください。</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Scope">CPU 負荷の条件には、Windows 優先度オプションを使わない単一プログラム用のルールが必要です。</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Priority">CPU 負荷の条件には、適用する CPU 優先度が必要です。</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">{0} の保存済みルールを削除しました。</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">{0} のルールを保存しました。</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">管理者権限が必要です。</sys:String>

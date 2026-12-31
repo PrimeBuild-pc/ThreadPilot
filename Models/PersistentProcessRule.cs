@@ -67,11 +67,30 @@ namespace ThreadPilot.Models
         /// </summary>
         public bool ApplyPriorityViaWindows { get; init; }
 
+        /// <summary>When set, Priority is written only under sustained CPU load, never at process start.</summary>
+        public CpuLoadCondition? CpuLoad { get; init; }
+
         public DateTime CreatedAt { get; init; } = DateTime.UtcNow;
 
         public DateTime UpdatedAt { get; init; } = DateTime.UtcNow;
 
         public string? Description { get; init; }
+    }
+
+    /// <summary>Sustained CPU load of one process, as a share of all logical processors.</summary>
+    public sealed record CpuLoadCondition
+    {
+        public const int DefaultSeconds = 60;
+        public const int MinSeconds = 10;
+        public const int MaxSeconds = 3600;
+
+        public int AbovePercent { get; init; }
+
+        /// <summary>How long the load stays at or above the threshold to apply, and below it to restore.</summary>
+        public int Seconds { get; init; } = DefaultSeconds;
+
+        /// <summary>Only record when the rule would act. Writing is the opt-in.</summary>
+        public bool PreviewOnly { get; init; } = true;
     }
 
     public sealed record PersistentRuleApplyResult

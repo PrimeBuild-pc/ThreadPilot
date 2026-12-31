@@ -11,6 +11,19 @@ namespace ThreadPilot.Core.Tests
     public sealed class PersistentRulesEngineTests
     {
         [Fact]
+        public async Task ApplyMatchingRulesAsync_WithCpuLoadCondition_LeavesThePriorityToTheLoadRule()
+        {
+            var rule = CreateRule() with { Priority = ProcessPriorityClass.High, ApplyPriorityOnStart = false, CpuLoad = new() { AbovePercent = 50 } };
+            var processService = CreateProcessService();
+            var engine = CreateEngine([rule], CreateAffinityService().Object, processService.Object, CreateMemoryPriorityService().Object);
+
+            Assert.Empty(await engine.ApplyMatchingRulesAsync(CreateProcess()));
+            processService.Verify(
+                s => s.SetProcessPriority(It.IsAny<ProcessModel>(), It.IsAny<ProcessPriorityClass>(), It.IsAny<ProcessPriorityWriteSource>()),
+                Times.Never);
+        }
+
+        [Fact]
         public async Task ApplyMatchingRulesAsync_WithCpuSelection_AppliesCpuSelection()
         {
             var selection = CreateCpuSelection();

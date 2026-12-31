@@ -864,6 +864,13 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">Biarkan Windows menerapkan prioritas saat ThreadPilot ditutup</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Berlaku untuk setiap program dengan nama file ini, dari folder mana pun. Hanya prioritas CPU dan prioritas I/O hingga Normal; selebihnya tetap memerlukan ThreadPilot. Antivirus atau anti-cheat dapat bereaksi terhadap pengaturan Windows ini.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">prioritas juga diatur oleh Windows</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">Terapkan prioritas CPU hanya saat beban berkelanjutan</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">Prioritas berubah saat program ini memakai setidaknya bagian ini dari semua prosesor selama waktu yang ditentukan, dan kembali saat beban berada di bawahnya selama waktu yang sama. Pengaturan lain diterapkan saat mulai. Diperiksa setiap 10 detik selama ThreadPilot berjalan.</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">Beban CPU (% dari semua prosesor)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">Berlangsung selama (detik)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">Hanya pratinjau: catat kapan akan bertindak, tanpa mengubah apa pun</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoad">CPU {0} saat beban di atas {1}% selama {2} dtk</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (pratinjau)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">tidak ada</sys:String>
     <sys:String x:Key="Rules_Unnamed">(tanpa nama)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Pintasan global</sys:String>
@@ -1618,6 +1625,9 @@
     <sys:String x:Key="Msg_WindowsPriority_RuleManaged">Aturan tersimpan menetapkan prioritas Windows untuk {0}: ubah di aturan tersebut.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">Windows tidak lagi menerapkan prioritas pada {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">Windows kini menerapkan prioritas tersimpan pada setiap program bernama {0}, meski ThreadPilot ditutup.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Range">Masukkan beban CPU 1 hingga 100% dan waktu {0} hingga {1} detik.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Scope">Kondisi beban CPU memerlukan aturan untuk satu program, tanpa opsi prioritas Windows.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Priority">Kondisi beban CPU memerlukan prioritas CPU untuk diterapkan.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">Aturan tersimpan untuk {0} dihapus.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">Aturan untuk {0} disimpan.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">Diperlukan hak administrator.</sys:String>

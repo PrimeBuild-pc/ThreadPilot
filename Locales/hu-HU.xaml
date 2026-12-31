@@ -864,6 +864,13 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">A Windows alkalmazza a prioritást, amikor a ThreadPilot be van zárva</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Minden ilyen fájlnevű programra vonatkozik, bármelyik mappából. Csak a CPU-prioritás és a legfeljebb Normál I/O-prioritás; minden máshoz továbbra is a ThreadPilot kell. A víruskereső vagy a csalásgátló reagálhat erre a Windows-beállításra.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">a prioritást a Windows is beállítja</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">CPU-prioritás alkalmazása csak tartós terhelésnél</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">A prioritás akkor változik, ha a program a megadott ideig legalább ekkora részét használja az összes processzornak, és visszaáll, ha a terhelés ugyanennyi ideig alatta marad. A többi beállítás indításkor lép életbe. 10 másodpercenként ellenőrizve, amíg a ThreadPilot fut.</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">CPU-terhelés (az összes processzor %-a)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">Tartósan (másodperc)</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">Csak előnézet: rögzíti, mikor lépne működésbe, semmit nem módosít</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoad">CPU {0}, ha a terhelés {2} mp-ig meghaladja a {1}%-ot</sys:String>
+    <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (előnézet)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">semmi</sys:String>
     <sys:String x:Key="Rules_Unnamed">(névtelen)</sys:String>
     <sys:String x:Key="SettingsView_Shortcuts">Globális billentyűparancsok</sys:String>
@@ -1618,6 +1625,9 @@
     <sys:String x:Key="Msg_WindowsPriority_RuleManaged">Egy mentett szabály állítja be a(z) {0} Windows-prioritását: a szabályban módosítsa.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Removed">A Windows már nem alkalmaz prioritást erre: {0}.</sys:String>
     <sys:String x:Key="Msg_WindowsPriority_Applied">A Windows mostantól minden {0} nevű programra alkalmazza a mentett prioritást, akkor is, ha a ThreadPilot be van zárva.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Range">Adjon meg 1 és 100% közötti CPU-terhelést és {0} és {1} másodperc közötti időt.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Scope">A CPU-terhelési feltételhez egyetlen programra vonatkozó szabály kell, a Windows-prioritás beállítás nélkül.</sys:String>
+    <sys:String x:Key="Msg_CpuLoadRule_Priority">A CPU-terhelési feltételhez alkalmazandó CPU-prioritás szükséges.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_DeletedSavedRuleFor">A mentett szabály törölve ehhez: {0}.</sys:String>
     <sys:String x:Key="Msg_ProcessRuleCreation_SavedRuleFor">Szabály mentve ehhez: {0}.</sys:String>
     <sys:String x:Key="Msg_SystemTweaks_AdministratorPrivilegesAreRequired">Rendszergazdai jogosultság szükséges.</sys:String>

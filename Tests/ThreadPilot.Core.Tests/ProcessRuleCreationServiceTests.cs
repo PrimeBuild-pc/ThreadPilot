@@ -501,6 +501,23 @@ namespace ThreadPilot.Core.Tests
             }
         }
 
+        [Fact]
+        public async Task SaveRuleAsync_WithCpuLoad_DoesNotApplyThePriorityAtStart_AndEditingItOffDoes()
+        {
+            var service = CreateService(new CapturingRuleStore());
+            var process = new ProcessModel { ProcessId = 10, Name = "game" };
+
+            var saved = await service.SaveRuleAsync(
+                process,
+                new ProcessRuleCreationPayload { Priority = ProcessPriorityClass.High, CpuLoad = new() { AbovePercent = 40 } });
+
+            Assert.True(saved.Success, saved.UserMessage);
+            Assert.False(saved.Rule!.ApplyPriorityOnStart);
+            var edited = await service.EditRuleAsync(saved.Rule.Id, rule => rule with { CpuLoad = null }, null);
+            Assert.True(edited.Rule!.ApplyPriorityOnStart);
+            Assert.False((await service.EditRuleAsync(saved.Rule.Id, rule => rule with { Priority = null, CpuLoad = new() { AbovePercent = 40 } }, null)).Success);
+        }
+
         private static ProcessRuleCreationService CreateService(
             IPersistentProcessRuleStore store,
             ICpuTopologyProvider? topologyProvider = null) =>

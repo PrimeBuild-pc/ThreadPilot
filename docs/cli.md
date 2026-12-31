@@ -30,7 +30,7 @@ Run `tp --help` or `tp <command> --help` for every option.
 | `process` | `list [--filter --sort --top --all]`, `show <pid\|name>`, `set <pid\|name> --priority --affinity --io --memory --efficiency [--save-rule]`, `undo <pid\|name>` |
 | `topology` | `show` |
 | `mask` | `list`, `show`, `create`, `edit`, `duplicate`, `delete` |
-| `rule` | `list`, `show`, `add [--from-pid N \| --process name]`, `edit` (both accept `--windows-priority true\|false` and `--color #RRGGBB\|none`, as do `mask create` and `mask edit`), `remove`, `apply-now` |
+| `rule` | `list`, `show`, `add [--from-pid N \| --process name]`, `edit` (both accept `--windows-priority true\|false` and `--color #RRGGBB\|none`, as do `mask create` and `mask edit`; `--cpu-above`, `--cpu-seconds`, `--cpu-preview`: [CPU load condition](#cpu-load-condition)), `remove`, `apply-now` |
 | `assoc` | `list`, `add <exe> --plan`, `edit`, `remove` (process → power plan) |
 | `powerplan` | `list`, `active`, `set`, `default`, `import <file.pow>`, `delete`, `anti-stutter [--cstates-off]` |
 | `monitor` | `status`, `start`, `stop` |
@@ -88,6 +88,26 @@ tp settings export .\threadpilot-backup.json
 ```
 
 Choosing CPUs for a game, step by step: [CPU placement recipes](cpu-assignment.md).
+
+## CPU load condition
+
+A saved rule for one program can hold back its CPU priority until that program has been busy for a while. Off unless you set it, per rule.
+
+```powershell
+sudo tp rule add --process blender --priority below-normal --cpu-above 50 --cpu-seconds 60
+tp log show --since 1h
+sudo tp rule edit "blender rule" --cpu-preview false
+sudo tp rule edit "blender rule" --cpu-above 0
+```
+
+- **Unit:** `--cpu-above` is the share of **all** logical processors, 1–100. One fully busy thread on a 16-thread CPU is about 6%.
+- **Window:** `--cpu-seconds` (10–3600, default 60) is how long the load must stay at or above the threshold before the priority changes, and then below it before the previous priority comes back.
+- **Preview** is the default: ThreadPilot only records in the log and activity history when it would have acted. `--cpu-preview false` makes it change the priority.
+- **Sampling:** every 10 seconds, on the monitoring ThreadPilot already runs. A missed sample (sleep, a stall) restarts the window.
+- **Once per process:** one change and one restore for each running instance.
+- **Restore:** when the load drops, the rule is changed, disabled or removed, or ThreadPilot stops monitoring or closes. A priority changed by anything else after the rule set it is left alone. If ThreadPilot is killed, the process keeps the priority until it exits.
+- **Precedence:** the other settings of the rule apply at start as usual. While the load lasts, the condition overrides the priority set by another saved rule or before it; a change you make afterwards wins. Game Boost does not set the priority of a program whose load rule is not in preview. With several matching load rules, the most specific one applies.
+- **Limits:** protected and Windows processes are never changed; not available for the all-games rule or together with `--windows-priority`.
 
 ## Tab completion (PowerShell)
 
