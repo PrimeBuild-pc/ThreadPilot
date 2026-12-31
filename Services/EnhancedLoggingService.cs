@@ -349,6 +349,9 @@ namespace ThreadPilot.Services
         private async Task WritePendingBatchAsync()
         {
             var content = string.Join(Environment.NewLine, this.pendingBatch!.Select(this.FormatLogEntry)) + Environment.NewLine;
+
+            // Entries can arrive before InitializeAsync, and the folder can be deleted while the app runs.
+            Directory.CreateDirectory(this.logDirectory);
             await using (var file = new FileStream(this.currentLogFilePath, FileMode.OpenOrCreate, FileAccess.Write, FileShare.Read, 4096, useAsync: true))
             {
                 if (this.pendingWriteOffset is long offset && file.Length > offset)
@@ -408,6 +411,9 @@ namespace ThreadPilot.Services
             return Path.Combine(this.logDirectory, "ThreadPilot.log");
         }
 
+        private string[] GetLogFiles() =>
+            Directory.Exists(this.logDirectory) ? Directory.GetFiles(this.logDirectory, "*.log") : Array.Empty<string>();
+
         public async Task<List<LogEntry>> GetRecentLogEntriesAsync(int count = 100)
         {
             return await this.GetLogEntriesAsync(DateTime.UtcNow.AddDays(-1), DateTime.UtcNow);
@@ -420,7 +426,7 @@ namespace ThreadPilot.Services
             await this.fileLock.WaitAsync();
             try
             {
-                var logFiles = Directory.GetFiles(this.logDirectory, "*.log")
+                var logFiles = this.GetLogFiles()
                     .OrderByDescending(f => new FileInfo(f).CreationTime);
 
                 foreach (var logFile in logFiles)
@@ -500,7 +506,7 @@ namespace ThreadPilot.Services
             {
                 var deleted = 0;
                 var retentionDate = DateTime.UtcNow - age;
-                var logFiles = Directory.GetFiles(this.logDirectory, "*.log");
+                var logFiles = this.GetLogFiles();
 
                 foreach (var logFile in logFiles)
                 {
@@ -534,7 +540,7 @@ namespace ThreadPilot.Services
             try
             {
                 var stats = new LogFileStatistics();
-                var logFiles = Directory.GetFiles(this.logDirectory, "*.log");
+                var logFiles = this.GetLogFiles();
 
                 stats.TotalLogFiles = logFiles.Length;
 

@@ -79,9 +79,24 @@ namespace ThreadPilot.Core.Tests
             Assert.True(File.Exists(service.CurrentLogFilePath));
         }
 
+        [Fact]
+        public async Task MissingLogDirectory_BeforeInitialize_ReadsAsEmptyAndStillWrites()
+        {
+            var missing = Path.Combine(this.directory.FullName, "Logs");
+            using var service = this.CreateService(missing);
+
+            Assert.Equal(0, (await service.GetLogStatisticsAsync()).TotalLogFiles);
+            Assert.Empty(await service.GetLogEntriesAsync(DateTime.UtcNow.AddMinutes(-1), DateTime.UtcNow.AddMinutes(1)));
+            Assert.Equal(0, await service.DeleteLogFilesOlderThanAsync(TimeSpan.FromDays(1)));
+
+            await service.LogSystemEventAsync("Test", "early error", LogLevel.Error);
+
+            Assert.Contains("early error", await File.ReadAllTextAsync(service.CurrentLogFilePath), StringComparison.Ordinal);
+        }
+
         public void Dispose() => this.directory.Delete(recursive: true);
 
-        private EnhancedLoggingService CreateService()
+        private EnhancedLoggingService CreateService(string? logDirectory = null)
         {
             var settings = new Mock<IApplicationSettingsService>();
             settings.SetupGet(x => x.Settings).Returns(new ApplicationSettingsModel
@@ -89,7 +104,7 @@ namespace ThreadPilot.Core.Tests
                 MaxLogFileSizeMb = 1,
                 LogRetentionDays = 2,
             });
-            return new EnhancedLoggingService(NullLogger<EnhancedLoggingService>.Instance, settings.Object, this.directory.FullName);
+            return new EnhancedLoggingService(NullLogger<EnhancedLoggingService>.Instance, settings.Object, logDirectory ?? this.directory.FullName);
         }
     }
 }
