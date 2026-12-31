@@ -73,6 +73,15 @@ namespace ThreadPilot.Core.Tests
             Click("MemoryUsage");
             Assert.Equal("cba", Order());
 
+            // A "Sort by" choice drops the header sort, so the order the list is filled in shows again (#244).
+            ThreadPilot.Views.ProcessView.ClearHeaderSort(grid);
+            window.UpdateLayout();
+            Assert.Equal("bca", Order());
+            Assert.All(grid.Columns, column => Assert.Null(column.SortDirection));
+            Click("MemoryUsage");
+            Click("MemoryUsage");
+            Assert.Equal("cba", Order());
+
             // Grouped (#259): the header sort holds inside each group, and a closed group stays closed.
             grid.CanUserAddRows = false;
             ThreadPilot.Views.ProcessView.GroupProcesses(grid);
