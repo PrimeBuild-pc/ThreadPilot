@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- Saving settings, rules and the Game Boost journal now waits out a file held for a moment by another program, such as an antivirus scan, instead of failing at once.
 - Rules and core masks can have a color (preset swatches or HEX, off by default). Processes they match show it in the Processes list, with a dot and a bold name while the rule is enabled and a ring while it is disabled. Also `tp rule add|edit --color` and `tp mask create|edit --color` (#307, [details](cpu-assignment.md#color-tags)).
 - Game Boost can give the game network priority (off by default): a temporary Windows QoS policy marks the connections the game opens with DSCP 46 and is removed when the session ends, when ThreadPilot closes, after a crash and at uninstall. It only matters if your router or network honours DSCP; no latency gain has been measured. Also `tp settings set gameBoostNetworkPriority true` ([details](cpu-assignment.md#network-priority-optional), #199).
 - Rules: an optional, per-rule **Let Windows apply the priority when ThreadPilot is closed** (IFEO `PerfOptions`; CPU priority and I/O priority up to Normal). Off by default. It applies to every program with that file name, never to protected or Windows executables, and is removed with the rule, the option or ThreadPilot. Also `tp rule add|edit --windows-priority` (#159, [details](TROUBLESHOOTING.md#priorities-applied-by-windows)).
