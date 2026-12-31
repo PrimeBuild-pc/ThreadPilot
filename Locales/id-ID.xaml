@@ -1045,6 +1045,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Sudah ditetapkan</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Akan ditetapkan</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. Di inti audio karena membawa {1} tanpa mouse atau keyboard</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}. Tidak di inti pengontrol USB yang terhubung ke mouse</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}. Mouse berbagi pengontrol ini dengan {1}: jika bisa, pindahkan salah satunya ke port USB pada pengontrol lain</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Program {0:F1}% · driver {1:F1}% · {2:N0} interupsi/dtk</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Berbasis jalur (line)</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Tidak tersedia</sys:String>
@@ -1111,6 +1113,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">Driver tidak dapat dilacak: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} md/dtk</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/dtk · {1:N0} DPC/dtk · terlama {2:N0} µs · terutama CPU {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">Lebih lama dari anjuran Microsoft (DPC 100 µs, ISR 25 µs): DPC terlama {0:0.#} µs, ISR terlama {1:0.#} µs. Mengganti inti mungkin tidak membantu.</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">Driver {0}: {1:F2} md waktu interupsi per detik, terutama di CPU {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">Nonaktifkan {0}? Perangkat berhenti berfungsi sampai Anda mengaktifkannya lagi, di sini atau di Device Manager. {1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">Mulai ulang {0} sekarang agar perubahan berlaku tanpa memulai ulang Windows? {1} ThreadPilot lalu mengukur lagi.</sys:String>

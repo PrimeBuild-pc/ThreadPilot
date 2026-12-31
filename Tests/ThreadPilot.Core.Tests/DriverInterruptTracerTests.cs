@@ -41,7 +41,8 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(2, gpu.DpcCount);
             Assert.Equal(0.01, gpu.IsrMilliseconds, 6);
             Assert.Equal(0.05, gpu.DpcMilliseconds, 6);
-            Assert.Equal(30, gpu.HighestExecutionMicroseconds, 6);
+            Assert.Equal(10, gpu.LongestIsrMicroseconds, 6);
+            Assert.Equal(30, gpu.LongestDpcMicroseconds, 6);
             Assert.Equal(4, gpu.BusiestCpu);
             Assert.Equal(0.01, gpu.CpuMilliseconds![2], 6);
             Assert.Equal(0.05, gpu.CpuMilliseconds[4], 6);
@@ -49,6 +50,14 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(0, drivers[2].IsrMilliseconds);
             Assert.Equal(1, drivers[2].BusiestCpu);
         }
+
+        [Theory]
+        [InlineData(25, 100, false)]
+        [InlineData(25.5, 0, true)]
+        [InlineData(0, 100.5, true)]
+        [InlineData(0, 60, false)]
+        public void DurationGuidance_HasItsOwnLimitForIsrAndDpc(double isr, double dpc, bool expected) =>
+            Assert.Equal(expected, InterruptPolicy.ExceedsDurationGuidance(new DriverInterruptLoad("a.sys", [], 1, 1, 1, 1, isr, dpc, 0)));
 
         [Fact]
         public void MatchDevices_MatchesServicePlusSysIgnoringCase()

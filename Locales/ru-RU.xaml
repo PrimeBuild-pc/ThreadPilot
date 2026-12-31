@@ -1055,6 +1055,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Уже задано</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Будет задано</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. На ядре звука: к контроллеру подключено {1}, а мыши и клавиатуры нет</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}. Не на ядре USB-контроллера, к которому подключена мышь</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}. Мышь подключена к тому же контроллеру, что и {1}: если можно, перенесите одно из устройств на USB-порт другого контроллера</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Программы {0:F1}% · драйверы {1:F1}% · {2:N0} прерываний/с</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Линейные (line-based)</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Не предоставлено</sys:String>
@@ -1121,6 +1123,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">Не удалось трассировать драйверы: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} мс/с</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/с · {1:N0} DPC/с · максимум {2:N0} мкс · в основном ЦП {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">Дольше, чем рекомендует Microsoft (DPC 100 мкс, ISR 25 мкс): самая долгая DPC {0:0.#} мкс, самая долгая ISR {1:0.#} мкс. Смена ядра может не помочь.</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">Драйвер {0}: {1:F2} мс/с времени прерываний, в основном на ЦП {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">Отключить {0}? Оно перестанет работать, пока вы снова не включите его здесь или в диспетчере устройств. {1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">Перезапустить {0} сейчас, чтобы изменение применилось без перезагрузки Windows? {1} Затем ThreadPilot измерит снова.</sys:String>

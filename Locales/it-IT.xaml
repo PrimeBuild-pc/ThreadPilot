@@ -1055,6 +1055,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Già impostato</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Verrà impostato</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. Sul core audio perché porta {1} e nessun mouse o tastiera</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}. Non sul core del controller USB con il mouse</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}. Il mouse condivide questo controller con {1}: se puoi, sposta uno dei due su una porta USB di un altro controller</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programmi {0:F1}% · driver {1:F1}% · {2:N0} interrupt/s</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Su linea (line-based)</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Non esposto</sys:String>
@@ -1121,6 +1123,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">Impossibile tracciare i driver: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} ms/s</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/s · {1:N0} DPC/s · più lungo {2:N0} µs · soprattutto CPU {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">Più di quanto raccomanda Microsoft (DPC 100 µs, ISR 25 µs): DPC più lunga {0:0.#} µs, ISR più lunga {1:0.#} µs. Cambiare core potrebbe non servire.</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">Driver {0}: {1:F2} ms/s di tempo di interrupt, soprattutto sulla CPU {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">Disabilitare {0}? Smette di funzionare finché non lo riabiliti qui o in Gestione dispositivi. {1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">Riavviare ora {0} così la modifica vale senza riavviare Windows? {1} Poi ThreadPilot misura di nuovo.</sys:String>

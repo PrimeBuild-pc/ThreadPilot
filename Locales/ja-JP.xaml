@@ -1045,6 +1045,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">設定済み</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">設定予定</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}。{1} が接続され、マウスやキーボードがないため、オーディオのコアを使います</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}。マウスが接続された USB コントローラーとは別のコアを使います</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}。マウスと {1} が同じコントローラーを共有しています。可能であれば、どちらかを別のコントローラーの USB ポートに移してください</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">プログラム {0:F1}% · ドライバー {1:F1}% · 割り込み {2:N0} 回/秒</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">ライン ベース</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">非公開</sys:String>
@@ -1111,6 +1113,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">ドライバーをトレースできませんでした: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} ms/s</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/s · {1:N0} DPC/s · 最長 {2:N0} µs · 主に CPU {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">Microsoft の推奨 (DPC 100 µs、ISR 25 µs) を超えています: 最長 DPC {0:0.#} µs、最長 ISR {1:0.#} µs。コアを変えても改善しない可能性があります。</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">ドライバー {0}: 割り込み時間 {1:F2} ms/s、主に CPU {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">{0} を無効にしますか? ここかデバイス マネージャーで再び有効にするまで動作しなくなります。{1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">Windows を再起動せずに変更を反映するため、{0} を今すぐ再起動しますか? {1} その後、ThreadPilot が再計測します。</sys:String>

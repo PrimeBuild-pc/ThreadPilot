@@ -1045,6 +1045,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">כבר מוגדר</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">יוגדר</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. בליבת השמע, כי מחובר אליו {1} ללא עכבר או מקלדת</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}. לא בליבה של בקר ה-USB שהעכבר מחובר אליו</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}. העכבר חולק את הבקר הזה עם {1}: אם אפשר, יש להעביר אחד מהם ליציאת USB של בקר אחר</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">תוכניות {0:F1}% · מנהלי התקנים {1:F1}% · {2:N0} פסיקות/שנייה</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">מבוסס קו</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">לא חשוף</sys:String>
@@ -1111,6 +1113,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">לא ניתן היה לעקוב אחר מנהלי ההתקנים: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} ms/s</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/s · {1:N0} DPC/s · הארוכה ביותר {2:N0} µs · בעיקר מעבד {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">ארוך מהמלצת Microsoft ‏(DPC ‏100 µs, ‏ISR ‏25 µs): ה-DPC הארוך ביותר {0:0.#} µs, ה-ISR הארוך ביותר {1:0.#} µs. ייתכן שהחלפת ליבה לא תעזור.</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">מנהל התקן {0}: ‏{1:F2} ms/s של זמן פסיקות, בעיקר במעבד {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">להשבית את {0}? הוא יפסיק לפעול עד שתפעיל אותו שוב כאן או במנהל ההתקנים. {1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">להפעיל מחדש את {0} עכשיו כדי שהשינוי יוחל בלי להפעיל מחדש את Windows?‏ {1} לאחר מכן ThreadPilot ימדוד שוב.</sys:String>

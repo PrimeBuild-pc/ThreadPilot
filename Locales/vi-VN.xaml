@@ -1045,6 +1045,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Đã đặt sẵn</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Sẽ được đặt</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. Trên lõi âm thanh vì có {1} và không có chuột hay bàn phím</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}. Không ở lõi của bộ điều khiển USB có chuột</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}. Chuột dùng chung bộ điều khiển này với {1}: nếu có thể, hãy chuyển một trong hai sang cổng USB của bộ điều khiển khác</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Chương trình {0:F1}% · trình điều khiển {1:F1}% · {2:N0} ngắt/giây</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Theo đường ngắt</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Không hỗ trợ</sys:String>
@@ -1111,6 +1113,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">Không theo dõi được trình điều khiển: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} ms/s</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/s · {1:N0} DPC/s · dài nhất {2:N0} µs · chủ yếu CPU {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">Lâu hơn mức Microsoft khuyến nghị (DPC 100 µs, ISR 25 µs): DPC dài nhất {0:0.#} µs, ISR dài nhất {1:0.#} µs. Đổi lõi có thể không giúp ích.</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">Trình điều khiển {0}: {1:F2} ms/s thời gian ngắt, chủ yếu trên CPU {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">Tắt {0}? Thiết bị ngừng hoạt động cho đến khi bạn bật lại ở đây hoặc trong Device Manager. {1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">Khởi động lại {0} ngay để thay đổi có hiệu lực mà không cần khởi động lại Windows? {1} ThreadPilot sau đó đo lại.</sys:String>

@@ -231,14 +231,15 @@ namespace ThreadPilot.Services
             {
                 s.IsrCount++;
                 s.IsrTicks += elapsedTicks;
+                s.MaxIsrTicks = Math.Max(s.MaxIsrTicks, elapsedTicks);
             }
             else
             {
                 s.DpcCount++;
                 s.DpcTicks += elapsedTicks;
+                s.MaxDpcTicks = Math.Max(s.MaxDpcTicks, elapsedTicks);
             }
 
-            s.MaxTicks = Math.Max(s.MaxTicks, elapsedTicks);
             s.CpuTicks[cpu & 0xFF] += elapsedTicks;
             s.CpuEvents[cpu & 0xFF]++;
             this.EventCount++;
@@ -256,7 +257,8 @@ namespace ThreadPilot.Services
                     p.Value.DpcCount,
                     p.Value.IsrTicks / this.ticksPerMillisecond,
                     p.Value.DpcTicks / this.ticksPerMillisecond,
-                    p.Value.MaxTicks * 1000.0 / this.ticksPerMillisecond,
+                    p.Value.MaxIsrTicks * 1000.0 / this.ticksPerMillisecond,
+                    p.Value.MaxDpcTicks * 1000.0 / this.ticksPerMillisecond,
                     BusiestCpu(p.Value),
                     Enumerable.Range(0, p.Value.CpuTicks.Length)
                         .Where(cpu => p.Value.CpuEvents[cpu] > 0)
@@ -273,7 +275,8 @@ namespace ThreadPilot.Services
             public long DpcCount;
             public long IsrTicks;
             public long DpcTicks;
-            public long MaxTicks;
+            public long MaxIsrTicks;
+            public long MaxDpcTicks;
             public readonly long[] CpuTicks = new long[256];
             public readonly long[] CpuEvents = new long[256];
         }

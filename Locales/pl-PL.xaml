@@ -1045,6 +1045,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Już ustawione</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Zostanie ustawione</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. Na rdzeniu dźwięku, bo obsługuje {1}, a nie ma myszy ani klawiatury</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}. Nie na rdzeniu kontrolera USB, do którego podłączono mysz</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}. Mysz dzieli ten kontroler z: {1}. Jeśli to możliwe, podłącz jedno z nich do portu USB innego kontrolera</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programy {0:F1}% · sterowniki {1:F1}% · przerwań/s: {2:N0}</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Oparte na linii</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Nieudostępnione</sys:String>
@@ -1111,6 +1113,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">Nie udało się prześledzić sterowników: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} ms/s</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">ISR/s: {0:N0} · DPC/s: {1:N0} · najdłuższe {2:N0} µs · głównie CPU {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">Dłużej, niż zaleca Microsoft (DPC 100 µs, ISR 25 µs): najdłuższe DPC {0:0.#} µs, najdłuższe ISR {1:0.#} µs. Zmiana rdzenia może nie pomóc.</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">Sterownik {0}: {1:F2} ms/s czasu przerwań, głównie na CPU {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">Wyłączyć {0}? Przestanie działać, dopóki nie włączysz go ponownie tutaj lub w Menedżerze urządzeń. {1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">Uruchomić teraz ponownie {0}, aby zmiana zadziałała bez restartu Windows? {1} Następnie ThreadPilot wykona ponowny pomiar.</sys:String>

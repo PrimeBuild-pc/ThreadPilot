@@ -1045,6 +1045,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">이미 설정됨</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">설정 예정</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. {1}이(가) 연결되어 있고 마우스나 키보드가 없어 오디오 코어를 사용합니다</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}. 마우스가 연결된 USB 컨트롤러와 다른 코어를 사용합니다</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}. 마우스와 {1}이(가) 이 컨트롤러를 함께 사용합니다. 가능하면 둘 중 하나를 다른 컨트롤러의 USB 포트로 옮기세요</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">프로그램 {0:F1}% · 드라이버 {1:F1}% · 초당 인터럽트 {2:N0}회</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">라인 기반</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">노출 안 됨</sys:String>
@@ -1111,6 +1113,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">드라이버를 추적할 수 없습니다: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} ms/s</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/s · {1:N0} DPC/s · 최장 {2:N0} µs · 주로 CPU {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">Microsoft 권장 시간(DPC 100 µs, ISR 25 µs)보다 깁니다: 최장 DPC {0:0.#} µs, 최장 ISR {1:0.#} µs. 코어를 바꿔도 도움이 되지 않을 수 있습니다.</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">드라이버 {0}: 인터럽트 시간 {1:F2} ms/s, 주로 CPU {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">{0}을(를) 끌까요? 여기나 장치 관리자에서 다시 켤 때까지 작동이 중지됩니다. {1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">Windows를 다시 시작하지 않고 변경 내용이 적용되도록 지금 {0}을(를) 다시 시작할까요? {1} 그 후 ThreadPilot이 다시 측정합니다.</sys:String>

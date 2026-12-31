@@ -1045,6 +1045,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">از قبل تنظیم است</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">تنظیم خواهد شد</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. روی هستهٔ صدا، چون {1} به آن وصل است و ماوس یا صفحه‌کلیدی ندارد</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}. نه روی هستهٔ کنترلر USB که ماوس به آن وصل است</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}. ماوس این کنترلر را با {1} به اشتراک می‌گذارد: اگر می‌توانید، یکی از آن‌ها را به درگاه USB کنترلر دیگری وصل کنید</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">برنامه‌ها {0:F1}% · درایورها {1:F1}% · {2:N0} وقفه در ثانیه</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">مبتنی بر خط</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">در دسترس نیست</sys:String>
@@ -1111,6 +1113,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">ردگیری درایورها ممکن نشد: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} ms/s</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/s · {1:N0} DPC/s · طولانی‌ترین {2:N0} µs · بیشتر CPU {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">بیشتر از توصیهٔ Microsoft ‏(DPC ‏100 µs، ‏ISR ‏25 µs): طولانی‌ترین DPC ‏{0:0.#} µs، طولانی‌ترین ISR ‏{1:0.#} µs. تغییر هسته شاید کمکی نکند.</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">درایور {0}: {1:F2} ms/s زمان وقفه، بیشتر روی CPU {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">{0} غیرفعال شود؟ تا زمانی که دوباره اینجا یا در Device Manager فعالش کنید کار نمی‌کند. {1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">{0} اکنون دوباره راه‌اندازی شود تا تغییر بدون راه‌اندازی مجدد ویندوز اعمال شود؟ {1} سپس ThreadPilot دوباره اندازه می‌گیرد.</sys:String>
