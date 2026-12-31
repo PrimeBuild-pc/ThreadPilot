@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- When the anti-stutter power plan cannot be created, the message now includes the reason Windows gave (the rejected setting), in the app and in `tp`.
 - Keyboard focus now stays inside the startup notices and the unsaved-settings dialog: Tab used to move to the controls behind them (#222).
 - Saving settings, rules and the Game Boost journal now waits out a file held for a moment by another program, such as an antivirus scan, instead of failing at once.
 - Rules and core masks can have a color (preset swatches or HEX, off by default). Processes they match show it in the Processes list, with a dot and a bold name while the rule is enabled and a ring while it is disabled. Also `tp rule add|edit --color` and `tp mask create|edit --color` (#307, [details](cpu-assignment.md#color-tags)).
