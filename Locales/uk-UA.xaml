@@ -102,8 +102,8 @@
     <sys:String x:Key="MasksView_Delete">Видалити</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Дублювати маску</sys:String>
     <sys:String x:Key="MasksView_Info">Відомості про маску</sys:String>
-    <sys:String x:Key="MasksView_Name">Назва:</sys:String>
-    <sys:String x:Key="MasksView_Description">Опис:</sys:String>
+    <sys:String x:Key="MasksView_Name">Назва</sys:String>
+    <sys:String x:Key="MasksView_Description">Опис</sys:String>
     <sys:String x:Key="MasksView_Enabled">Увімкнено</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">Типовий шаблон</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">Вибирається наперед, коли ThreadPilot потрібна резервна маска або під час створення правил для процесів. Прив'язку до CPU автоматично не застосовує.</sys:String>
@@ -1666,6 +1666,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Фізичні ядра ({0}) - ядер: {1}</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Очистити ThreadPilot перед видаленням</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Вибір маски тут лише редагує шаблон. Прив’язка до ЦП не змінюється, доки ви не застосуєте маску до процесу або не збережете її в правилі процесу.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">Маски для перевірки</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">використано</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Метрики в реальному часі:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Останнє оновлення метрик:</sys:String>

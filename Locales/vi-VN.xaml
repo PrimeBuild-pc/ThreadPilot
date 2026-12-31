@@ -102,8 +102,8 @@
     <sys:String x:Key="MasksView_Delete">Xóa</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Nhân bản mặt nạ</sys:String>
     <sys:String x:Key="MasksView_Info">Thông tin mặt nạ</sys:String>
-    <sys:String x:Key="MasksView_Name">Tên:</sys:String>
-    <sys:String x:Key="MasksView_Description">Mô tả:</sys:String>
+    <sys:String x:Key="MasksView_Name">Tên</sys:String>
+    <sys:String x:Key="MasksView_Description">Mô tả</sys:String>
     <sys:String x:Key="MasksView_Enabled">Đã bật</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">Mẫu mặc định</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">Được chọn sẵn khi ThreadPilot cần mặt nạ dự phòng hoặc khi tạo quy tắc cho từng tiến trình. Nó không tự động áp dụng CPU affinity.</sys:String>
@@ -1666,6 +1666,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Lõi vật lý ({0}) - {1} lõi</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Dọn dẹp ThreadPilot trước khi gỡ cài đặt</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Chọn mặt nạ ở đây chỉ chỉnh sửa mẫu đặt sẵn. CPU affinity không thay đổi cho đến khi bạn áp dụng mặt nạ cho một tiến trình hoặc lưu vào quy tắc tiến trình.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">Mặt nạ cần kiểm tra</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">đã dùng</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Số liệu trực tiếp:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Lần cập nhật số liệu gần nhất:</sys:String>

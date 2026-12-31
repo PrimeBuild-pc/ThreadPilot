@@ -102,8 +102,8 @@
     <sys:String x:Key="MasksView_Delete">Usuń</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Duplikuj maskę</sys:String>
     <sys:String x:Key="MasksView_Info">Informacje o masce</sys:String>
-    <sys:String x:Key="MasksView_Name">Nazwa:</sys:String>
-    <sys:String x:Key="MasksView_Description">Opis:</sys:String>
+    <sys:String x:Key="MasksView_Name">Nazwa</sys:String>
+    <sys:String x:Key="MasksView_Description">Opis</sys:String>
     <sys:String x:Key="MasksView_Enabled">Włączona</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">Ustawienie domyślne</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">Wybierana wstępnie, gdy ThreadPilot potrzebuje maski zapasowej lub przy tworzeniu reguł dla procesów. Nie stosuje automatycznie koligacji CPU.</sys:String>
@@ -1666,6 +1666,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Rdzenie fizyczne ({0}) - rdzenie: {1}</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Wyczyść ThreadPilot przed odinstalowaniem</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Wybranie maski w tym miejscu edytuje tylko ustawienie wstępne. Koligacja procesora nie zmieni się, dopóki nie zastosujesz maski do procesu lub nie zapiszesz jej w regule procesu.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">Maski do sprawdzenia</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">w użyciu</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Metryki na żywo:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Ostatnia aktualizacja metryk:</sys:String>

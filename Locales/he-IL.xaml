@@ -98,12 +98,12 @@
     <!-- MasksView -->
     <sys:String x:Key="MasksView_Title">מסכות מעבד</sys:String>
     <sys:String x:Key="MasksView_Subtitle">בחירות ליבות לשימוש חוזר בתהליכים ובכללים.</sys:String>
-    <sys:String x:Key="MasksView_New">חדש</sys:String>
+    <sys:String x:Key="MasksView_New">חדשה</sys:String>
     <sys:String x:Key="MasksView_Delete">מחק</sys:String>
     <sys:String x:Key="MasksView_Duplicate">שכפל מסכה</sys:String>
     <sys:String x:Key="MasksView_Info">פרטי מסכה</sys:String>
-    <sys:String x:Key="MasksView_Name">שם:</sys:String>
-    <sys:String x:Key="MasksView_Description">תיאור:</sys:String>
+    <sys:String x:Key="MasksView_Name">שם</sys:String>
+    <sys:String x:Key="MasksView_Description">תיאור</sys:String>
     <sys:String x:Key="MasksView_Enabled">מופעל</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">ברירת מחדל</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">נבחרת מראש כש-ThreadPilot זקוק למסכת גיבוי או בעת יצירת כללים לתהליך. היא אינה מחילה זיקת מעבד אוטומטית.</sys:String>
@@ -1666,6 +1666,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">ליבות פיזיות ({0}) - {1} ליבות</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">ניקוי ThreadPilot לפני הסרת ההתקנה</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">בחירת מסכה כאן רק עורכת את ההגדרה הקבועה מראש. זיקת המעבד לא משתנה עד שתחיל אותה על תהליך או תשמור אותה בכלל תהליך.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">מסכות לבדיקה</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">בשימוש</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">מדדים חיים:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">עדכון מדדים אחרון:</sys:String>

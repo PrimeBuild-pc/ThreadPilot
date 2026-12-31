@@ -102,8 +102,8 @@
     <sys:String x:Key="MasksView_Delete">Excluir</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Duplicar máscara</sys:String>
     <sys:String x:Key="MasksView_Info">Informações da máscara</sys:String>
-    <sys:String x:Key="MasksView_Name">Nome:</sys:String>
-    <sys:String x:Key="MasksView_Description">Descrição:</sys:String>
+    <sys:String x:Key="MasksView_Name">Nome</sys:String>
+    <sys:String x:Key="MasksView_Description">Descrição</sys:String>
     <sys:String x:Key="MasksView_Enabled">Ativada</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">Predefinição padrão</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">Pré-selecionada quando o ThreadPilot precisa de uma máscara alternativa ou ao criar regras por processo. Não aplica afinidade de CPU automaticamente.</sys:String>
@@ -1666,6 +1666,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Núcleos físicos ({0}) - {1} núcleos</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Limpar o ThreadPilot antes de desinstalar</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Selecionar uma máscara aqui apenas edita a predefinição. A afinidade de CPU não muda até que você a aplique a um processo ou a salve em uma regra de processo.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">Máscaras para conferir</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">em uso</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Métricas em tempo real:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Última atualização das métricas:</sys:String>

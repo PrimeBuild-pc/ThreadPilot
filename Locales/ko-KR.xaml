@@ -102,8 +102,8 @@
     <sys:String x:Key="MasksView_Delete">삭제</sys:String>
     <sys:String x:Key="MasksView_Duplicate">마스크 복제</sys:String>
     <sys:String x:Key="MasksView_Info">마스크 정보</sys:String>
-    <sys:String x:Key="MasksView_Name">이름:</sys:String>
-    <sys:String x:Key="MasksView_Description">설명:</sys:String>
+    <sys:String x:Key="MasksView_Name">이름</sys:String>
+    <sys:String x:Key="MasksView_Description">설명</sys:String>
     <sys:String x:Key="MasksView_Enabled">사용</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">기본 프리셋</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">ThreadPilot에 대체 마스크가 필요하거나 프로세스별 규칙을 만들 때 미리 선택됩니다. CPU 선호도를 자동으로 적용하지는 않습니다.</sys:String>
@@ -1666,6 +1666,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">물리 코어({0}) - 코어 {1}개</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">제거하기 전에 ThreadPilot 정리</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">여기에서 마스크를 선택하면 프리셋만 편집됩니다. 프로세스에 적용하거나 프로세스 규칙에 저장하기 전까지는 CPU 선호도가 바뀌지 않습니다.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">확인할 마스크</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">사용 중</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">실시간 메트릭:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">마지막 메트릭 업데이트:</sys:String>

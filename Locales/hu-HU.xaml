@@ -102,8 +102,8 @@
     <sys:String x:Key="MasksView_Delete">Törlés</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Maszk megkettőzése</sys:String>
     <sys:String x:Key="MasksView_Info">Maszk adatai</sys:String>
-    <sys:String x:Key="MasksView_Name">Név:</sys:String>
-    <sys:String x:Key="MasksView_Description">Leírás:</sys:String>
+    <sys:String x:Key="MasksView_Name">Név</sys:String>
+    <sys:String x:Key="MasksView_Description">Leírás</sys:String>
     <sys:String x:Key="MasksView_Enabled">Engedélyezve</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">Alapértelmezett előbeállítás</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">Előre kiválasztva, ha a ThreadPilotnak tartalékmaszkra van szüksége, vagy folyamatonkénti szabályok létrehozásakor. Nem alkalmaz automatikusan CPU-affinitást.</sys:String>
@@ -1666,6 +1666,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Fizikai magok ({0}) - {1} mag</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">ThreadPilot megtisztítása eltávolítás előtt</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Ha itt kiválaszt egy maszkot, azzal csak a sablont szerkeszti. A CPU-affinitás addig nem változik, amíg nem alkalmazza egy folyamatra, vagy nem menti egy folyamatszabályba.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">Ellenőrizendő maszkok</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">kihasználva</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Élő mérőszámok:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Mérőszámok utolsó frissítése:</sys:String>

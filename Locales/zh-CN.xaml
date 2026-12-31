@@ -99,12 +99,13 @@
     <sys:String x:Key="MasksView_Title">CPU 掩码</sys:String>
     <sys:String x:Key="MasksView_Subtitle">可复用于进程和规则的核心选择。</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">在此选择掩码只会编辑预设。只有将其应用到进程或保存到进程规则后，CPU 相关性才会改变。</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">需要检查的掩码</sys:String>
     <sys:String x:Key="MasksView_New">新建</sys:String>
     <sys:String x:Key="MasksView_Delete">删除</sys:String>
     <sys:String x:Key="MasksView_Duplicate">复制掩码</sys:String>
     <sys:String x:Key="MasksView_Info">掩码信息</sys:String>
-    <sys:String x:Key="MasksView_Name">名称:</sys:String>
-    <sys:String x:Key="MasksView_Description">描述:</sys:String>
+    <sys:String x:Key="MasksView_Name">名称</sys:String>
+    <sys:String x:Key="MasksView_Description">描述</sys:String>
     <sys:String x:Key="MasksView_Enabled">已启用</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">默认预设</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">当 ThreadPilot 需要后备掩码或创建针对每个进程的规则时预先选择。它不会自动应用 CPU 关联性。</sys:String>

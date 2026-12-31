@@ -102,8 +102,8 @@
     <sys:String x:Key="MasksView_Delete">Sil</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Maskeyi çoğalt</sys:String>
     <sys:String x:Key="MasksView_Info">Maske bilgileri</sys:String>
-    <sys:String x:Key="MasksView_Name">Ad:</sys:String>
-    <sys:String x:Key="MasksView_Description">Açıklama:</sys:String>
+    <sys:String x:Key="MasksView_Name">Ad</sys:String>
+    <sys:String x:Key="MasksView_Description">Açıklama</sys:String>
     <sys:String x:Key="MasksView_Enabled">Etkin</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">Varsayılan ön ayar</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">ThreadPilot yedek bir maskeye ihtiyaç duyduğunda veya işlem başına kural oluşturulurken önceden seçilir. CPU benzeşimini otomatik olarak uygulamaz.</sys:String>
@@ -1666,6 +1666,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Fiziksel çekirdekler ({0}) - {1} çekirdek</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Kaldırmadan önce ThreadPilot'ı temizle</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Burada bir maske seçmek yalnızca ön ayarı düzenler. Maskeyi bir işleme uygulamadıkça veya bir işlem kuralına kaydetmedikçe CPU benzeşimi değişmez.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">Denetlenecek maskeler</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">kullanılıyor</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Canlı ölçümler:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Son ölçüm güncellemesi:</sys:String>

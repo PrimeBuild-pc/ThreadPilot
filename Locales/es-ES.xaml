@@ -99,12 +99,13 @@
     <sys:String x:Key="MasksView_Title">Máscaras de CPU</sys:String>
     <sys:String x:Key="MasksView_Subtitle">Selecciones de núcleos reutilizables para procesos y reglas.</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Seleccionar una máscara aquí solo edita el ajuste predefinido. No cambia la afinidad de CPU hasta que la aplique a un proceso o la guarde en una regla de proceso.</sys:String>
-    <sys:String x:Key="MasksView_New">Nuevo</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">Máscaras por revisar</sys:String>
+    <sys:String x:Key="MasksView_New">Nueva</sys:String>
     <sys:String x:Key="MasksView_Delete">Eliminar</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Duplicar máscara</sys:String>
     <sys:String x:Key="MasksView_Info">Información de la máscara</sys:String>
-    <sys:String x:Key="MasksView_Name">Nombre:</sys:String>
-    <sys:String x:Key="MasksView_Description">Descripción:</sys:String>
+    <sys:String x:Key="MasksView_Name">Nombre</sys:String>
+    <sys:String x:Key="MasksView_Description">Descripción</sys:String>
     <sys:String x:Key="MasksView_Enabled">Habilitado</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">Preajuste predeterminado</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">Preseleccionado cuando ThreadPilot necesita una máscara alternativa o al crear reglas por proceso. No aplica la afinidad CPU automáticamente.</sys:String>
@@ -114,7 +115,7 @@
     <sys:String x:Key="MasksView_SavedAutomatically">Los nombres de máscara, las descripciones, las selecciones CPU y las opciones se guardan automáticamente.</sys:String>
     <sys:String x:Key="MasksView_CreateNewTooltip">Crea una nueva máscara CPU</sys:String>
     <sys:String x:Key="MasksView_DeleteTooltip">Eliminar máscara seleccionada</sys:String>
-    <sys:String x:Key="MasksView_CpusHeader">CPUs</sys:String>
+    <sys:String x:Key="MasksView_CpusHeader">CPU</sys:String>
     <sys:String x:Key="MasksView_Cpu">CPU</sys:String>
     <sys:String x:Key="MasksView_Options">Opciones de máscara</sys:String>
     <sys:String x:Key="MasksView_CreateMaskAutomationName">Crear una nueva máscara de CPU</sys:String>

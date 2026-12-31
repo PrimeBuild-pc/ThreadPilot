@@ -99,12 +99,13 @@
     <sys:String x:Key="MasksView_Title">CPU Masks</sys:String>
     <sys:String x:Key="MasksView_Subtitle">Reusable core selections for processes and rules.</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Selecting a mask here only edits the preset. It does not change CPU affinity until you apply it to a process or save it in a process rule.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">Masks to check</sys:String>
     <sys:String x:Key="MasksView_New">New</sys:String>
     <sys:String x:Key="MasksView_Delete">Delete</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Duplicate Mask</sys:String>
     <sys:String x:Key="MasksView_Info">Mask Information</sys:String>
-    <sys:String x:Key="MasksView_Name">Name:</sys:String>
-    <sys:String x:Key="MasksView_Description">Description:</sys:String>
+    <sys:String x:Key="MasksView_Name">Name</sys:String>
+    <sys:String x:Key="MasksView_Description">Description</sys:String>
     <sys:String x:Key="MasksView_Enabled">Enabled</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">Default preset</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">Pre-selected when ThreadPilot needs a fallback mask or when creating per-process rules. It does not apply CPU affinity automatically.</sys:String>
