@@ -273,6 +273,29 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(success ? "Rules: 1 · Applied: 1 · Failed: 0" : "Rules: 1 · Applied: 0 · Failed: 1", viewModel.PageSummary);
         }
 
+        [Fact]
+        public async Task RefusedSave_KeepsTheEdits_AndShowsAnError()
+        {
+            var store = new FakeRuleStore(
+            [
+                new PersistentProcessRule { Id = "rule-1", ProcessName = "game.exe", IsEnabled = true },
+            ]);
+            var ruleService = new Mock<IProcessRuleCreationService>();
+            ruleService.Setup(x => x.UpdateRuleAsync(It.IsAny<PersistentProcessRule>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(ProcessRuleCreationResult.Failed("WindowsPriorityRefused", "Refused."));
+            ruleService.Setup(x => x.GetRulesNeedingTopologyReviewAsync(It.IsAny<CancellationToken>())).ReturnsAsync([]);
+            var viewModel = CreateViewModel(store, ruleService.Object);
+            await viewModel.RefreshSavedProcessRulesAsync();
+            viewModel.SelectedSavedProcessRule = viewModel.SavedProcessRules[0];
+            viewModel.SavedRuleWindowsPriority = true;
+
+            await viewModel.SaveSavedProcessRuleCommand.ExecuteAsync(null);
+
+            Assert.True(viewModel.SavedRuleWindowsPriority);
+            Assert.True(viewModel.HasError);
+            Assert.Equal("Refused.", viewModel.StatusMessage);
+        }
+
         private static ProcessPowerPlanAssociationViewModel CreateViewModel(
             IPersistentProcessRuleStore store,
             IProcessRuleCreationService ruleService,

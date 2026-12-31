@@ -198,6 +198,7 @@ namespace ThreadPilot.ViewModels
                 var pending = this.HasPendingRuleChanges;
                 var edit = (this.SavedRuleIsEnabled, this.SavedRulePreventSleep, this.SavedRulePriority, this.SavedRuleMemoryPriority, this.SavedRuleIoPriority, this.SavedRuleEfficiencyMode, this.SavedRuleCpuAssignmentMode, this.SavedRuleCoreMask);
                 var color = this.SavedRuleColor;
+                var windowsPriority = this.SavedRuleWindowsPriority;
                 var load = (this.SavedRuleCpuLoadEnabled, this.SavedRuleCpuLoadPercentText, this.SavedRuleCpuLoadSecondsText, this.SavedRuleCpuLoadPreview);
                 var verification = (this.SavedRuleVerifyAffinityAfterStart, this.SavedRuleAffinityDelayText);
 
@@ -214,6 +215,7 @@ namespace ThreadPilot.ViewModels
                 {
                     (this.SavedRuleIsEnabled, this.SavedRulePreventSleep, this.SavedRulePriority, this.SavedRuleMemoryPriority, this.SavedRuleIoPriority, this.SavedRuleEfficiencyMode, this.SavedRuleCpuAssignmentMode, this.SavedRuleCoreMask) = edit;
                     this.SavedRuleColor = color;
+                    this.SavedRuleWindowsPriority = windowsPriority;
                     (this.SavedRuleCpuLoadEnabled, this.SavedRuleCpuLoadPercentText, this.SavedRuleCpuLoadSecondsText, this.SavedRuleCpuLoadPreview) = load;
                     (this.SavedRuleVerifyAffinityAfterStart, this.SavedRuleAffinityDelayText) = verification;
                 }
@@ -593,9 +595,10 @@ namespace ThreadPilot.ViewModels
                 var result = this.SavedRuleCoreMask == null
                     ? await this.ruleCreationService.UpdateRuleAsync(updated).ConfigureAwait(true)
                     : await this.ruleCreationService.UpdateRuleWithCoreSelectionAsync(updated, this.SavedRuleCoreMask.BoolMask).ConfigureAwait(true);
-                this.SetStatus(result.UserMessage, false);
                 if (result.Success)
                 {
+                    this.SetStatus(result.UserMessage, false);
+
                     // Deselected so the reload shows what was stored instead of keeping the edits; a failed save keeps them.
                     this.SelectedSavedProcessRule = null;
 
@@ -604,6 +607,10 @@ namespace ThreadPilot.ViewModels
                     {
                         await this.monitorManagerService.EvaluateCurrentProcessesAsync().ConfigureAwait(true);
                     }
+                }
+                else
+                {
+                    this.ShowConfigurationError(result.UserMessage);
                 }
 
                 await this.RefreshSavedProcessRulesAsync().ConfigureAwait(true);
