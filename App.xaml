@@ -47,6 +47,81 @@
                 <Setter Property="IsTabStop" Value="True"/>
                 <EventSetter Event="KeyDown" Handler="TabStopCell_KeyDown"/>
             </Style>
+
+            <!-- Page vocabulary shared by Settings, Power Plans and Rules: a section title, then one row per setting. -->
+            <Style x:Key="SectionHeaderStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="{DynamicResource SectionTitleFontSize}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Margin" Value="0,20,0,8"/>
+                <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+            </Style>
+
+            <Style x:Key="DescriptionStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="{DynamicResource CaptionFontSize}"/>
+                <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                <Setter Property="Margin" Value="0,2,0,0"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+            </Style>
+
+            <!-- One setting = one row: what it is on the left, its control on the right (Windows 11 Settings). -->
+            <Style x:Key="SettingRowStyle" TargetType="Border">
+                <Setter Property="Background" Value="{DynamicResource CardSurfaceBrush}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="CornerRadius" Value="6"/>
+                <Setter Property="Padding" Value="16,12"/>
+                <Setter Property="Margin" Value="0,0,0,4"/>
+            </Style>
+
+            <Style x:Key="SubSettingRowStyle" TargetType="Border" BasedOn="{StaticResource SettingRowStyle}">
+                <Setter Property="Margin" Value="32,0,0,4"/>
+            </Style>
+
+            <Style x:Key="SettingTitleStyle" TargetType="TextBlock">
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+
+            <!-- Label above the field it names, in editors. -->
+            <Style x:Key="FieldLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource SettingTitleStyle}">
+                <Setter Property="Margin" Value="0,12,0,4"/>
+            </Style>
+
+            <!-- Page tabs: the selected one is marked by the accent line and by its text, not by a shade of grey. -->
+            <Style x:Key="PageTabItemStyle" TargetType="TabItem">
+                <Setter Property="Padding" Value="4,8"/>
+                <Setter Property="Margin" Value="0,0,20,0"/>
+                <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                <Setter Property="FocusVisualStyle" Value="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TabItem">
+                            <Grid Margin="{TemplateBinding Margin}" Background="Transparent">
+                                <ContentPresenter ContentSource="Header"
+                                                  Margin="{TemplateBinding Padding}"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  TextElement.Foreground="{TemplateBinding Foreground}"/>
+                                <Border x:Name="Marker"
+                                        Height="3"
+                                        CornerRadius="1.5"
+                                        VerticalAlignment="Bottom"
+                                        Background="{DynamicResource AccentBrush}"
+                                        Visibility="Hidden"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                                    <Setter TargetName="Marker" Property="Visibility" Value="Visible"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>
