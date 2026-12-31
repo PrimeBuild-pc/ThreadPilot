@@ -155,7 +155,7 @@ namespace ThreadPilot.ViewModels
             this.ExportSettingsCommand = new AsyncRelayCommand(this.ExportSettingsAsync);
             this.ImportSettingsCommand = new AsyncRelayCommand(this.ImportSettingsAsync);
             this.TestNotificationCommand = new AsyncRelayCommand(this.TestNotificationAsync);
-            this.OpenWindowsNotificationSettingsCommand = new RelayCommand(() => this.OpenExternalLink("ms-settings:notifications"));
+            this.OpenWindowsNotificationSettingsCommand = new RelayCommand(() => this.OpenLink("ms-settings:notifications"));
             this.RefreshPowerPlansCommand = new AsyncRelayCommand(this.RefreshPowerPlansAsync);
             this.CheckUpdatesCommand = new AsyncRelayCommand(this.CheckUpdatesAsync);
             this.DownloadAndInstallUpdateCommand = new AsyncRelayCommand(
@@ -182,10 +182,29 @@ namespace ThreadPilot.ViewModels
         }
 
         [RelayCommand]
-        private void OpenDiscord() => this.OpenExternalLink(DiscordUrl);
+        private void OpenDiscord() => this.OpenLink(DiscordUrl);
 
         [RelayCommand]
-        private void ReportIssue() => this.OpenExternalLink(IssuesUrl);
+        private void ReportIssue() => this.OpenLink(IssuesUrl);
+
+        private void OpenLink(string url)
+        {
+            this.OpenExternalLink(url);
+
+            // Not HasError: an earlier error may still be on screen, and its text is no longer in ErrorMessage.
+            if (!string.IsNullOrEmpty(this.ErrorMessage))
+            {
+                this.ShowLastingStatus(this.ErrorMessage, isError: true);
+            }
+        }
+
+        // Stays until the next message or edit: SetStatus alone either means work in progress or fades after a moment.
+        private void ShowLastingStatus(string message, bool isError)
+        {
+            this.SetStatus(message);
+            this.IsBusy = false;
+            this.HasError = isError;
+        }
 
         private async Task RefreshReservedCpuSetsStatusAsync()
         {
@@ -221,6 +240,12 @@ namespace ThreadPilot.ViewModels
             if (this.isSyncingFromService)
             {
                 return;
+            }
+
+            // An edit makes the last message old. Saving also edits the settings, and must keep its own.
+            if (!this.IsLoading)
+            {
+                this.SetStatus(string.Empty, false);
             }
 
             if (string.Equals(e.PropertyName, nameof(ApplicationSettingsModel.UseDarkTheme), StringComparison.Ordinal))
@@ -266,16 +291,16 @@ namespace ThreadPilot.ViewModels
                 this.themeService.ApplyTheme(useDarkTheme);
                 this.systemTrayService.ApplyTheme(useDarkTheme);
                 this.appliedThemePreference = useDarkTheme;
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusThemeChangedFormat", "Theme changed to {0}.", themeName);
 
                 if (logUserAction)
                 {
+                    this.SetStatus(this.GetLocalizedString("Settings_StatusThemeChangedFormat", "Theme changed to {0}.", themeName), false);
                     _ = this.LogUserActionAsync("ThemeChanged", $"Theme changed to {themeName}");
                 }
             }
             catch (Exception ex)
             {
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusThemeChangeFailedFormat", "Failed to change theme to {0}.", themeName);
+                this.ShowLastingStatus(this.GetLocalizedString("Settings_StatusThemeChangeFailedFormat", "Failed to change theme to {0}.", themeName), isError: true);
                 this.Logger.LogError(ex, "Failed to apply theme preference {ThemeName}", themeName);
                 _ = this.LogUserActionAsync("ThemeChangeFailed", $"Failed to change theme to {themeName}: {ex.Message}");
             }
@@ -301,16 +326,16 @@ namespace ThreadPilot.ViewModels
                     _ => ("SettingsView_Language" + char.ToUpperInvariant(normalizedLanguage[0]) + normalizedLanguage[1] + normalizedLanguage[3] + char.ToLowerInvariant(normalizedLanguage[4]), normalizedLanguage),
                 };
                 var languageName = this.GetLocalizedString(languageNameKey, languageNameFallback);
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusLanguageChangedFormat", "Language changed to {0}.", languageName);
 
                 if (logUserAction)
                 {
+                    this.SetStatus(this.GetLocalizedString("Settings_StatusLanguageChangedFormat", "Language changed to {0}.", languageName), false);
                     _ = this.LogUserActionAsync("LanguageChanged", $"Language changed to {languageName}");
                 }
             }
             catch (Exception ex)
             {
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusLanguageChangeFailed", "Failed to change language.");
+                this.ShowLastingStatus(this.GetLocalizedString("Settings_StatusLanguageChangeFailed", "Failed to change language."), isError: true);
                 this.Logger.LogError(ex, "Failed to apply language preference {Language}", normalizedLanguage);
                 _ = this.LogUserActionAsync("LanguageChangeFailed", $"Failed to change language to {normalizedLanguage}: {ex.Message}");
             }
@@ -369,7 +394,7 @@ namespace ThreadPilot.ViewModels
             try
             {
                 this.IsLoading = true;
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusSaving", "Saving settings...");
+                this.SetStatus(this.GetLocalizedString("Settings_StatusSaving", "Saving settings..."));
                 var warnings = new List<string>();
 
                 previousDefaultPowerPlanGuid = this.Settings.DefaultPowerPlanId;
@@ -398,7 +423,7 @@ namespace ThreadPilot.ViewModels
                         var installFailure = await this.TryInstallForAutostartAsync();
                         if (installFailure == null)
                         {
-                            this.StatusMessage = this.GetLocalizedString("Settings_StatusUpdateInstallerStarted", "Update installer started.");
+                            this.SetStatus(this.GetLocalizedString("Settings_StatusUpdateInstallerStarted", "Update installer started."), false);
                         }
                         else
                         {
@@ -444,10 +469,9 @@ namespace ThreadPilot.ViewModels
                 this.SetSavedSettingsSnapshot(this.Settings);
                 if (warnings.Count > 0)
                 {
-                    this.StatusMessage = this.GetLocalizedString(
-                        "Settings_StatusSavedWarningsFormat",
-                        "Settings saved with warnings: {0}",
-                        string.Join(" ", warnings));
+                    this.ShowLastingStatus(
+                        this.GetLocalizedString("Settings_StatusSavedWarningsFormat", "Settings saved with warnings: {0}", string.Join(" ", warnings)),
+                        isError: false);
                     await this.notificationService.ShowNotificationAsync(
                         UiText.Text("Msg_Settings_SettingsSavedWithWarnings", "Settings Saved with Warnings"),
                         string.Join(" ", warnings),
@@ -455,7 +479,7 @@ namespace ThreadPilot.ViewModels
                 }
                 else
                 {
-                    this.StatusMessage = this.GetLocalizedString("Settings_StatusSavedApplied", "Settings saved and applied successfully.");
+                    this.SetStatus(this.GetLocalizedString("Settings_StatusSavedApplied", "Settings saved and applied successfully."), false);
                     await this.notificationService.ShowSuccessNotificationAsync(
                         UiText.Text("Msg_Settings_SettingsSaved", "Settings Saved"),
                         UiText.Text("Msg_Settings_ApplicationSettingsHaveBeenSaved", "Application settings have been saved successfully"));
@@ -469,7 +493,7 @@ namespace ThreadPilot.ViewModels
                 this.Settings.DefaultPowerPlanId = previousDefaultPowerPlanGuid;
                 this.Settings.DefaultPowerPlanName = previousDefaultPowerPlanName;
 
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusErrorSavingFormat", "Error saving settings: {0}", ex.Message);
+                this.ShowLastingStatus(this.GetLocalizedString("Settings_StatusErrorSavingFormat", "Error saving settings: {0}", ex.Message), isError: true);
                 this.Logger.LogError(ex, "Error saving settings");
 
                 await this.notificationService.ShowErrorNotificationAsync(
@@ -489,20 +513,20 @@ namespace ThreadPilot.ViewModels
             try
             {
                 this.IsLoading = true;
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusResetting", "Resetting to defaults...");
+                this.SetStatus(this.GetLocalizedString("Settings_StatusResetting", "Resetting to defaults..."));
 
                 var defaultSettings = new ApplicationSettingsModel();
                 this.Settings.CopyFrom(defaultSettings);
 
                 this.UpdatePendingChangesState();
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusResetPending", "Settings reset to defaults (not saved yet)");
+                this.SetStatus(this.GetLocalizedString("Settings_StatusResetPending", "Settings reset to defaults (not saved yet)"), false);
 
                 await this.LogUserActionAsync("SettingsChanged", "Settings reset to defaults pending save");
                 this.Logger.LogInformation("Settings reset to defaults");
             }
             catch (Exception ex)
             {
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusErrorResettingFormat", "Error resetting settings: {0}", ex.Message);
+                this.ShowLastingStatus(this.GetLocalizedString("Settings_StatusErrorResettingFormat", "Error resetting settings: {0}", ex.Message), isError: true);
                 this.Logger.LogError(ex, "Error resetting settings");
                 await this.LogUserActionAsync("SettingsChangeFailed", $"Failed to reset settings: {ex.Message}");
             }
@@ -517,7 +541,7 @@ namespace ThreadPilot.ViewModels
             try
             {
                 this.IsLoading = true;
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusExporting", "Exporting configuration bundle...");
+                this.SetStatus(this.GetLocalizedString("Settings_StatusExporting", "Exporting configuration bundle..."));
 
                 var saveDialog = new SaveFileDialog
                 {
@@ -531,7 +555,7 @@ namespace ThreadPilot.ViewModels
 
                 if (saveDialog.ShowDialog() != true)
                 {
-                    this.StatusMessage = this.GetLocalizedString("Settings_StatusExportCanceled", "Export canceled");
+                    this.SetStatus(this.GetLocalizedString("Settings_StatusExportCanceled", "Export canceled"), false);
                     return;
                 }
 
@@ -540,7 +564,7 @@ namespace ThreadPilot.ViewModels
                 var json = ConfigurationBackupService.Serialize(bundle);
                 await AtomicFileWriter.WriteAllTextAsync(saveDialog.FileName, json, Encoding.UTF8);
 
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusExportedFormat", "Configuration exported to: {0}", saveDialog.FileName);
+                this.ShowLastingStatus(this.GetLocalizedString("Settings_StatusExportedFormat", "Configuration exported to: {0}", saveDialog.FileName), isError: false);
 
                 await this.notificationService.ShowSuccessNotificationAsync(
                     UiText.Text("Msg_Settings_ConfigurationExported", "Configuration Exported"),
@@ -551,7 +575,7 @@ namespace ThreadPilot.ViewModels
             }
             catch (Exception ex)
             {
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusErrorExportingFormat", "Error exporting settings: {0}", ex.Message);
+                this.ShowLastingStatus(this.GetLocalizedString("Settings_StatusErrorExportingFormat", "Error exporting settings: {0}", ex.Message), isError: true);
                 this.Logger.LogError(ex, "Error exporting settings");
 
                 await this.notificationService.ShowErrorNotificationAsync(
@@ -571,7 +595,7 @@ namespace ThreadPilot.ViewModels
             try
             {
                 this.IsLoading = true;
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusImporting", "Importing configuration...");
+                this.SetStatus(this.GetLocalizedString("Settings_StatusImporting", "Importing configuration..."));
 
                 var openDialog = new OpenFileDialog
                 {
@@ -583,7 +607,7 @@ namespace ThreadPilot.ViewModels
 
                 if (openDialog.ShowDialog() != true)
                 {
-                    this.StatusMessage = this.GetLocalizedString("Settings_StatusImportCanceled", "Import canceled");
+                    this.SetStatus(this.GetLocalizedString("Settings_StatusImportCanceled", "Import canceled"), false);
                     return;
                 }
 
@@ -601,6 +625,7 @@ namespace ThreadPilot.ViewModels
                     if (ThreadPilot.Helpers.AppMessageBox.Show(preview, this.GetLocalizedString("Settings_DialogImportTitle", "Import ThreadPilot Configuration"),
                         MessageBoxButton.OKCancel, MessageBoxImage.Question, MessageBoxResult.Cancel) != MessageBoxResult.OK)
                     {
+                        this.SetStatus(this.GetLocalizedString("Settings_StatusImportCanceled", "Import canceled"), false);
                         return;
                     }
 
@@ -608,7 +633,7 @@ namespace ThreadPilot.ViewModels
                     await this.RefreshSettingsAsync();
                     this.HasUnsavedChanges = false;
 
-                    this.StatusMessage = this.GetLocalizedString("Settings_StatusImportedApplied", "Configuration bundle imported and applied");
+                    this.SetStatus(this.GetLocalizedString("Settings_StatusImportedApplied", "Configuration bundle imported and applied"), false);
                     await this.notificationService.ShowSuccessNotificationAsync(
                         UiText.Text("Msg_Settings_ConfigurationImported", "Configuration Imported"),
                         UiText.Text("Msg_Settings_SettingsAndRulesImportedFrom", "Settings and rules imported from {0}", Path.GetFileName(importPath)));
@@ -622,7 +647,7 @@ namespace ThreadPilot.ViewModels
                 await this.RefreshSettingsAsync();
                 this.HasUnsavedChanges = false;
 
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusLegacyImported", "Legacy settings imported (rules unchanged)");
+                this.SetStatus(this.GetLocalizedString("Settings_StatusLegacyImported", "Legacy settings imported (rules unchanged)"), false);
                 await this.notificationService.ShowNotificationAsync(
                     UiText.Text("Msg_Settings_LegacyImportCompleted", "Legacy Import Completed"),
                     UiText.Text("Msg_Settings_ImportedSettingsFromRulesWere", "Imported settings from {0}. Rules were not modified.", Path.GetFileName(importPath)),
@@ -633,7 +658,7 @@ namespace ThreadPilot.ViewModels
             }
             catch (Exception ex)
             {
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusErrorImportingFormat", "Error importing settings: {0}", ex.Message);
+                this.ShowLastingStatus(this.GetLocalizedString("Settings_StatusErrorImportingFormat", "Error importing settings: {0}", ex.Message), isError: true);
                 this.Logger.LogError(ex, "Error importing settings");
 
                 await this.notificationService.ShowErrorNotificationAsync(
@@ -662,12 +687,12 @@ namespace ThreadPilot.ViewModels
                     Tag = "test",
                 });
 
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusTestSent", "Test notification sent");
+                this.SetStatus(this.GetLocalizedString("Settings_StatusTestSent", "Test notification sent"), false);
                 this.Logger.LogInformation("Test notification sent");
             }
             catch (Exception ex)
             {
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusErrorTestFormat", "Error sending test notification: {0}", ex.Message);
+                this.ShowLastingStatus(this.GetLocalizedString("Settings_StatusErrorTestFormat", "Error sending test notification: {0}", ex.Message), isError: true);
                 this.Logger.LogError(ex, "Error sending test notification");
             }
         }
@@ -677,7 +702,7 @@ namespace ThreadPilot.ViewModels
             try
             {
                 this.IsLoading = true;
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusLoading", "Loading settings...");
+                this.SetStatus(this.GetLocalizedString("Settings_StatusLoading", "Loading settings..."));
 
                 await this.settingsService.LoadSettingsAsync();
                 await this.associationService.LoadConfigurationAsync();
@@ -707,13 +732,13 @@ namespace ThreadPilot.ViewModels
                 this.ApplyLanguagePreference(this.Settings.Language, logUserAction: false);
 
                 this.SetSavedSettingsSnapshot(this.Settings);
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusLoaded", "Settings loaded");
+                this.SetStatus(string.Empty, false);
 
                 this.Logger.LogInformation("Settings refreshed");
             }
             catch (Exception ex)
             {
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusErrorLoadingFormat", "Error loading settings: {0}", ex.Message);
+                this.ShowLastingStatus(this.GetLocalizedString("Settings_StatusErrorLoadingFormat", "Error loading settings: {0}", ex.Message), isError: true);
                 this.Logger.LogError(ex, "Error loading settings");
             }
             finally
@@ -759,7 +784,6 @@ namespace ThreadPilot.ViewModels
                 this.Settings.CopyFrom(persistedSettings);
                 this.SetSavedSettingsSnapshot(this.Settings);
                 this.ApplyLanguagePreference(this.Settings.Language, logUserAction: false);
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusSynchronized", "Settings synchronized");
             }
             finally
             {
@@ -797,6 +821,7 @@ namespace ThreadPilot.ViewModels
 
         private void OnLanguageChanged(object? sender, string language)
         {
+            this.RefreshShortcutRows();
             this.UpdateLastCheckedText();
             this.ShowLatestUpdateVersion(this.latestUpdateVersionNumber, this.latestUpdateVersionChecked);
             TaskSafety.FireAndForget(this.RefreshReservedCpuSetsStatusAsync(), ex => this.Logger.LogDebug(ex, "Could not translate the reserved CPU Set state"));
@@ -878,14 +903,14 @@ namespace ThreadPilot.ViewModels
             try
             {
                 this.IsLoading = true;
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusCheckingUpdates", "Checking for updates...");
+                this.SetStatus(this.GetLocalizedString("Settings_StatusCheckingUpdates", "Checking for updates..."));
 
                 var result = await this.updateService.CheckForUpdatesAsync(new UpdateCheckRequest(UpdateCheckTrigger.Manual));
                 this.UpdateLastCheckedText();
 
                 if (result.Status == UpdateCheckStatus.Failed)
                 {
-                    this.StatusMessage = this.GetLocalizedString("Settings_StatusLatestUnknown", "Unable to determine the latest version.");
+                    this.ShowLastingStatus(this.GetLocalizedString("Settings_StatusLatestUnknown", "Unable to determine the latest version."), isError: true);
                     await this.notificationService.ShowErrorNotificationAsync(
                         UiText.Text("Msg_Settings_UpdateCheck", "Update Check"),
                         result.Message);
@@ -895,7 +920,7 @@ namespace ThreadPilot.ViewModels
                 if (result.IsUpdateAvailable && result.Release != null)
                 {
                     this.SetAvailableUpdate(result.Release);
-                    this.StatusMessage = this.GetLocalizedString("Settings_StatusNewVersionFormat", "New version available: {0}", result.Release.Version);
+                    this.SetStatus(this.GetLocalizedString("Settings_StatusNewVersionFormat", "New version available: {0}", result.Release.Version), false);
                     await this.notificationService.ShowNotificationAsync(
                         UiText.Text("Msg_Settings_UpdateAvailable", "Update available"),
                         UiText.Text("Msg_Settings_ThreadpilotIsAvailable", "ThreadPilot {0} is available.", result.Release.Version),
@@ -906,7 +931,7 @@ namespace ThreadPilot.ViewModels
                     this.availableUpdate = null;
                     this.ShowLatestUpdateVersion(result.Release != null ? $"v{result.Release.Version}" : null, isChecked: true);
                     this.IsUpdateAvailable = false;
-                    this.StatusMessage = this.GetLocalizedString("Settings_StatusUpToDateFormat", "Application is up to date. Installed version: {0}", this.ApplicationVersion);
+                    this.SetStatus(this.GetLocalizedString("Settings_StatusUpToDateFormat", "Application is up to date. Installed version: {0}", this.ApplicationVersion), false);
                     await this.notificationService.ShowSuccessNotificationAsync(
                         UiText.Text("Msg_Settings_ApplicationUpToDate", "Application up to date"),
                         UiText.Text("Msg_Settings_InstalledVersion", "Installed version: {0}", this.ApplicationVersion));
@@ -914,7 +939,7 @@ namespace ThreadPilot.ViewModels
             }
             catch (Exception ex)
             {
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusUpdateErrorFormat", "Error while checking updates: {0}", ex.Message);
+                this.ShowLastingStatus(this.GetLocalizedString("Settings_StatusUpdateErrorFormat", "Error while checking updates: {0}", ex.Message), isError: true);
                 this.Logger.LogError(ex, "Error checking for updates");
 
                 await this.notificationService.ShowErrorNotificationAsync(
@@ -932,7 +957,7 @@ namespace ThreadPilot.ViewModels
         {
             if (this.availableUpdate == null)
             {
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusLatestUnknown", "Unable to determine the latest version.");
+                this.ShowLastingStatus(this.GetLocalizedString("Settings_StatusLatestUnknown", "Unable to determine the latest version."), isError: true);
                 return;
             }
 
@@ -948,19 +973,19 @@ namespace ThreadPilot.ViewModels
 
             if (confirmation != MessageBoxResult.Yes)
             {
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusUpdateCanceled", "Update canceled.");
+                this.SetStatus(this.GetLocalizedString("Settings_StatusUpdateCanceled", "Update canceled."), false);
                 return;
             }
 
             try
             {
                 this.IsLoading = true;
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusDownloadingUpdate", "Downloading and verifying update...");
+                this.SetStatus(this.GetLocalizedString("Settings_StatusDownloadingUpdate", "Downloading and verifying update..."));
 
                 var result = await this.updateService.DownloadAndInstallAsync(this.availableUpdate);
                 if (result.Status == UpdateInstallStatus.Started)
                 {
-                    this.StatusMessage = this.GetLocalizedString("Settings_StatusUpdateInstallerStarted", "Update installer started.");
+                    this.SetStatus(this.GetLocalizedString("Settings_StatusUpdateInstallerStarted", "Update installer started."), false);
                     await this.notificationService.ShowNotificationAsync(
                         UiText.Text("Msg_Settings_UpdateInstallerStarted", "Update installer started"),
                         UiText.Text("Msg_Settings_ThreadpilotWillCloseWhileThe", "ThreadPilot will close while the installer runs."),
@@ -968,7 +993,7 @@ namespace ThreadPilot.ViewModels
                 }
                 else
                 {
-                    this.StatusMessage = this.GetLocalizedString("Settings_StatusUpdateInstallFailedFormat", "Update install failed: {0}", result.Message);
+                    this.ShowLastingStatus(this.GetLocalizedString("Settings_StatusUpdateInstallFailedFormat", "Update install failed: {0}", result.Message), isError: true);
                     await this.notificationService.ShowErrorNotificationAsync(
                         UiText.Text("Msg_Settings_UpdateInstallFailed", "Update install failed"),
                         result.Message);
@@ -976,7 +1001,7 @@ namespace ThreadPilot.ViewModels
             }
             catch (Exception ex)
             {
-                this.StatusMessage = this.GetLocalizedString("Settings_StatusUpdateInstallFailedFormat", "Update install failed: {0}", ex.Message);
+                this.ShowLastingStatus(this.GetLocalizedString("Settings_StatusUpdateInstallFailedFormat", "Update install failed: {0}", ex.Message), isError: true);
                 this.Logger.LogError(ex, "Error downloading or installing update");
                 await this.notificationService.ShowErrorNotificationAsync(
                     UiText.Text("Msg_Settings_UpdateInstallFailed", "Update install failed"),
@@ -1040,9 +1065,6 @@ namespace ThreadPilot.ViewModels
         private void UpdatePendingChangesState()
         {
             this.HasUnsavedChanges = !this.Settings.HasSameUserSettingsAs(this.savedSettingsSnapshot);
-            this.StatusMessage = this.HasUnsavedChanges
-                ? this.GetLocalizedString("Settings_StatusModified", "Settings have been modified")
-                : this.GetLocalizedString("Settings_StatusMatchSaved", "Settings match the saved configuration");
         }
 
         private void SetSavedSettingsSnapshot(ApplicationSettingsModel settingsSnapshot)

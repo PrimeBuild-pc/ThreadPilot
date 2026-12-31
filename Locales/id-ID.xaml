@@ -413,7 +413,7 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">Pengaturan aplikasi</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">Notifikasi, baki, permulaan, dan bahasa.</sys:String>
+    <sys:String x:Key="SettingsView_Subtitle">Perubahan berlaku setelah disimpan. Bahasa dan tema langsung dipratinjau.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">Notifikasi</sys:String>
     <sys:String x:Key="SettingsView_EnableNotifications">Aktifkan notifikasi</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevel">Tingkat notifikasi</sys:String>
@@ -422,6 +422,7 @@
     <sys:String x:Key="SettingsView_NotificationLevelSilent">Senyap</sys:String>
     <sys:String x:Key="SettingsView_QuietDuringGameBoost">Selama Game Boost, kirim notifikasi secara senyap ke Pusat Notifikasi</sys:String>
     <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Buka pengaturan notifikasi Windows</sys:String>
+    <sys:String x:Key="SettingsView_WindowsNotificationsHint">Suara, durasi, dan prioritas diatur di Windows.</sys:String>
     <sys:String x:Key="SettingsView_EnableToast">Notifikasi Windows untuk peristiwa otomatis</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">Jenis notifikasi</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">Perubahan paket daya</sys:String>
@@ -438,7 +439,7 @@
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Atur ulang perubahan proses saat keluar</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Memulihkan penetapan CPU dan prioritas yang diubah ThreadPilot saat aplikasi ditutup.</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">Preferensi dasar</sys:String>
+    <sys:String x:Key="SettingsView_BasicPreferences">Umum</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">Mulai bersama Windows</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">Mulai ThreadPilot otomatis saat Windows mulai</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">Mode latar belakang berdampak rendah</sys:String>
@@ -471,7 +472,7 @@
     <sys:String x:Key="SettingsView_LanguageDescription">Menerapkan bahasa tampilan global ke seluruh antarmuka aplikasi.</sys:String>
     
     <sys:String x:Key="SettingsView_RulesAutomation">Aturan &amp; otomatisasi</sys:String>
-    <sys:String x:Key="SettingsView_RuleAutoApply">Penerapan otomatis aturan tersimpan</sys:String>
+    <sys:String x:Key="SettingsView_TabRules">Aturan dan CPU</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">Terapkan aturan tersimpan saat proses yang cocok mulai</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">Menerapkan aturan tersimpan yang aktif selama ThreadPilot berjalan. Ini tidak memasang layanan Windows dan tidak memakai persistensi registry/IFEO.</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControl">Kontrol baris perintah (tp)</sys:String>
@@ -480,12 +481,12 @@
     <sys:String x:Key="SettingsView_WmiDescription">Pakai Windows Management Instrumentation untuk peristiwa mulai/berhenti proses</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">Aktifkan polling cadangan</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Pakai polling sebagai cadangan jika peristiwa proses WMI gagal</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">Interval polling (md):</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">Polling cadangan (md):</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">Interval penyegaran daftar proses</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">Interval polling cadangan</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">Lanjutan</sys:String>
     <sys:String x:Key="SettingsView_NotificationHistory">Aktifkan riwayat notifikasi</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">Maks. item riwayat:</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">Maks. item riwayat</sys:String>
     <sys:String x:Key="SettingsView_DebugLogging">Aktifkan pencatatan debug</sys:String>
     <sys:String x:Key="SettingsView_PerformanceCounters">Aktifkan penghitung performa</sys:String>
     
@@ -496,7 +497,7 @@
     <sys:String x:Key="SettingsView_ReportIssue">Laporkan masalah</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">Bersihkan sebelum mencopot</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">Menghapus data eksternal dan memulihkan Windows sebelum Anda menghapus paket Store.</sys:String>
-    <sys:String x:Key="SettingsView_About">Pembaruan &amp; tentang</sys:String>
+    <sys:String x:Key="SettingsView_About">Tentang</sys:String>
     <sys:String x:Key="SettingsView_Copyright">Copyright © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">License: AGPLv3</sys:String>
     <sys:String x:Key="SettingsView_CheckUpdates">Periksa pembaruan</sys:String>
@@ -505,11 +506,13 @@
     <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Sertakan pembaruan prarilis</sys:String>
     <sys:String x:Key="SettingsView_LatestVersion">Versi terbaru:</sys:String>
     <sys:String x:Key="SettingsView_LastUpdateCheck">Terakhir diperiksa:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">Memeriksa sesuai permintaan dari rilis resmi GitHub.</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">Memakai rilis resmi di GitHub.</sys:String>
     
     <sys:String x:Key="SettingsView_ResetDefaults">Atur ulang ke bawaan</sys:String>
+    <sys:String x:Key="SettingsView_ResetDescription">Mengembalikan semua pengaturan ke nilai awal, termasuk bahasa, pintasan, dan daftar Game Boost. Aturan dan mask tetap ada. Baru menjadi final setelah disimpan.</sys:String>
     <sys:String x:Key="SettingsView_ExportConfig">Ekspor konfigurasi</sys:String>
     <sys:String x:Key="SettingsView_ImportConfig">Impor konfigurasi</sys:String>
+    <sys:String x:Key="SettingsView_BackupDescription">Simpan pengaturan dan aturan ke file, atau muat dari file.</sys:String>
     <sys:String x:Key="SettingsView_SaveSettings">Simpan pengaturan</sys:String>
     <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">Tema diubah menjadi {0}.</sys:String>
@@ -535,9 +538,7 @@
     <sys:String x:Key="Settings_StatusTestSent">Notifikasi uji dikirim</sys:String>
     <sys:String x:Key="Settings_StatusErrorTestFormat">Kesalahan mengirim notifikasi uji: {0}</sys:String>
     <sys:String x:Key="Settings_StatusLoading">Memuat pengaturan...</sys:String>
-    <sys:String x:Key="Settings_StatusLoaded">Pengaturan dimuat</sys:String>
     <sys:String x:Key="Settings_StatusErrorLoadingFormat">Kesalahan memuat pengaturan: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusSynchronized">Pengaturan disinkronkan</sys:String>
     <sys:String x:Key="Settings_StatusCheckingUpdates">Memeriksa pembaruan...</sys:String>
     <sys:String x:Key="Settings_StatusLatestUnknown">Tidak dapat menentukan versi terbaru.</sys:String>
     <sys:String x:Key="Settings_StatusNewVersionFormat">Versi baru tersedia: {0}</sys:String>
@@ -552,8 +553,6 @@
     <sys:String x:Key="Settings_StatusDownloadingUpdate">Mengunduh dan memverifikasi pembaruan...</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallerStarted">Pemasang pembaruan dijalankan.</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallFailedFormat">Gagal memasang pembaruan: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusModified">Pengaturan telah diubah</sys:String>
-    <sys:String x:Key="Settings_StatusMatchSaved">Pengaturan cocok dengan konfigurasi tersimpan</sys:String>
     <sys:String x:Key="Settings_LanguageSimplifiedChinese">Tionghoa Sederhana</sys:String>
     <sys:String x:Key="Settings_LanguageEnglish">Inggris</sys:String>
     <sys:String x:Key="Settings_LanguageItalian">Italia</sys:String>
@@ -872,7 +871,8 @@
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (pratinjau)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">tidak ada</sys:String>
     <sys:String x:Key="Rules_Unnamed">(tanpa nama)</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">Pintasan global</sys:String>
+    <sys:String x:Key="SettingsView_Shortcuts">Pintasan</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutsDescription">Berfungsi di program apa pun. Pilih kombinasi untuk mengubahnya.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Tampilkan atau sembunyikan ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Aktifkan atau nonaktifkan pemantauan otomatisasi</sys:String>
     <sys:String x:Key="SettingsView_ShortcutPerformance">Beralih ke paket daya Performa tinggi</sys:String>
@@ -881,7 +881,7 @@
     <sys:String x:Key="SettingsView_ShortcutApplyGameMask">Terapkan mask CPU ke game di depan</sys:String>
     <sys:String x:Key="SettingsView_ShortcutClearGameMask">Hapus mask CPU dari game di depan</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCpuMask">Mask CPU untuk pintasan</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Dipakai pintasan yang menerapkan mask ke game di depan tanpa keluar darinya.</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Dipakai pintasan “Terapkan mask CPU ke game di depan”. Jika tidak ada mask yang dipilih, pintasan itu tidak menerapkan apa pun.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutKey">Tombol pintasan</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">{0} tidak dapat dipakai. Pilih kombinasi dengan tombol pengubah yang tersedia.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>

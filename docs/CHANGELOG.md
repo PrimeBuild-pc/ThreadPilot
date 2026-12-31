@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- Settings is split into six tabs, with one compact row for each shortcut (select the combination to change it) and refresh intervals in seconds. A reminder next to **Save settings** shows when there are changes to save, and a failed save stays on screen until the next change. **Command line control**, export, import and reset are now under **Advanced**; no setting was removed or changed.
 - Modern Standby PCs: the Power Plans page now offers the Windows **power mode** (best power efficiency, balanced, best performance), and a rule can set one for its program. The mode is put back when no rule asks for it any more. Windows keeps one mode for AC and one for battery: only the one in use is changed (#198).
 - If Windows keeps another plan after a switch, ThreadPilot now reports the switch as failed instead of as done (#198).
 - Processes: choosing an order in **Sort by** now works after a column header was clicked. The header sort stayed in place and the choice did nothing (#244).

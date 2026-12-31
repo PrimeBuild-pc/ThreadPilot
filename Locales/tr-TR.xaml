@@ -413,7 +413,7 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">Uygulama ayarları</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">Bildirimler, bildirim alanı, başlatma ve dil.</sys:String>
+    <sys:String x:Key="SettingsView_Subtitle">Değişiklikler kaydettikten sonra geçerli olur. Dil ve tema hemen önizlenir.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">Bildirimler</sys:String>
     <sys:String x:Key="SettingsView_EnableNotifications">Bildirimleri etkinleştir</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevel">Bildirim düzeyi</sys:String>
@@ -422,6 +422,7 @@
     <sys:String x:Key="SettingsView_NotificationLevelSilent">Sessiz</sys:String>
     <sys:String x:Key="SettingsView_QuietDuringGameBoost">Game Boost sırasında bildirimleri Bildirim Merkezi'ne sessizce gönder</sys:String>
     <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Windows bildirim ayarlarını aç</sys:String>
+    <sys:String x:Key="SettingsView_WindowsNotificationsHint">Ses, süre ve öncelik Windows'ta ayarlanır.</sys:String>
     <sys:String x:Key="SettingsView_EnableToast">Otomatik olaylar için Windows bildirimleri</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">Bildirim türleri</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">Güç planı değişiklikleri</sys:String>
@@ -438,7 +439,7 @@
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Çıkışta işlem değişikliklerini sıfırla</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Uygulama kapanırken ThreadPilot'un değiştirdiği CPU atamalarını ve öncelikleri geri yükler.</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">Temel tercihler</sys:String>
+    <sys:String x:Key="SettingsView_BasicPreferences">Genel</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">Windows ile başlat</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">Windows başladığında ThreadPilot'u otomatik başlat</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">Arka planda düşük etki modu</sys:String>
@@ -471,7 +472,7 @@
     <sys:String x:Key="SettingsView_LanguageDescription">Uygulama arayüzünün tamamına genel bir görüntüleme dili uygular.</sys:String>
     
     <sys:String x:Key="SettingsView_RulesAutomation">Kurallar ve otomasyon</sys:String>
-    <sys:String x:Key="SettingsView_RuleAutoApply">Kayıtlı kuralları otomatik uygula</sys:String>
+    <sys:String x:Key="SettingsView_TabRules">Kurallar ve CPU</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">Eşleşen işlemler başladığında kayıtlı kuralları uygula</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">ThreadPilot çalışırken etkin kayıtlı kuralları uygular. Bir Windows hizmeti kurmaz ve kayıt defteri/IFEO kalıcılığı kullanmaz.</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControl">Komut satırı denetimi (tp)</sys:String>
@@ -480,12 +481,12 @@
     <sys:String x:Key="SettingsView_WmiDescription">İşlem başlama/bitme olayları için Windows Yönetim Araçları'nı kullan</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">Yedek yoklamayı etkinleştir</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">WMI işlem olayları başarısız olursa yedek olarak yoklama kullan</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">Yoklama aralığı (ms):</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">Yedek yoklama (ms):</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">İşlem listesi yenileme aralığı</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">Yedek yoklama aralığı</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">Gelişmiş</sys:String>
     <sys:String x:Key="SettingsView_NotificationHistory">Bildirim geçmişini etkinleştir</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">En fazla geçmiş öğesi:</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">En fazla geçmiş öğesi</sys:String>
     <sys:String x:Key="SettingsView_DebugLogging">Hata ayıklama günlüğünü etkinleştir</sys:String>
     <sys:String x:Key="SettingsView_PerformanceCounters">Performans sayaçlarını etkinleştir</sys:String>
     
@@ -496,7 +497,7 @@
     <sys:String x:Key="SettingsView_ReportIssue">Sorun bildir</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">Kaldırmadan önce temizle</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">Store paketini kaldırmadan önce harici verileri siler ve Windows'u eski haline getirir.</sys:String>
-    <sys:String x:Key="SettingsView_About">Güncellemeler ve hakkında</sys:String>
+    <sys:String x:Key="SettingsView_About">Hakkında</sys:String>
     <sys:String x:Key="SettingsView_Copyright">Copyright © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">License: AGPLv3</sys:String>
     <sys:String x:Key="SettingsView_CheckUpdates">Güncellemeleri denetle</sys:String>
@@ -505,11 +506,13 @@
     <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Ön sürüm güncellemelerini dahil et</sys:String>
     <sys:String x:Key="SettingsView_LatestVersion">En son sürüm:</sys:String>
     <sys:String x:Key="SettingsView_LastUpdateCheck">Son denetim:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">Resmi GitHub sürümleri üzerinden isteğe bağlı denetler.</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">GitHub'daki resmi sürümleri kullanır.</sys:String>
     
     <sys:String x:Key="SettingsView_ResetDefaults">Varsayılanlara sıfırla</sys:String>
+    <sys:String x:Key="SettingsView_ResetDescription">Dil, kısayollar ve Game Boost listeleri dahil tüm ayarları ilk değerlerine döndürür. Kurallar ve maskeler korunur. Yalnızca kaydettikten sonra kesinleşir.</sys:String>
     <sys:String x:Key="SettingsView_ExportConfig">Yapılandırmayı dışa aktar</sys:String>
     <sys:String x:Key="SettingsView_ImportConfig">Yapılandırmayı içe aktar</sys:String>
+    <sys:String x:Key="SettingsView_BackupDescription">Ayarları ve kuralları bir dosyaya kaydedin veya bir dosyadan yükleyin.</sys:String>
     <sys:String x:Key="SettingsView_SaveSettings">Ayarları kaydet</sys:String>
     <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">Tema {0} olarak değiştirildi.</sys:String>
@@ -535,9 +538,7 @@
     <sys:String x:Key="Settings_StatusTestSent">Sınama bildirimi gönderildi</sys:String>
     <sys:String x:Key="Settings_StatusErrorTestFormat">Sınama bildirimi gönderilirken hata: {0}</sys:String>
     <sys:String x:Key="Settings_StatusLoading">Ayarlar yükleniyor...</sys:String>
-    <sys:String x:Key="Settings_StatusLoaded">Ayarlar yüklendi</sys:String>
     <sys:String x:Key="Settings_StatusErrorLoadingFormat">Ayarlar yüklenirken hata: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusSynchronized">Ayarlar eşitlendi</sys:String>
     <sys:String x:Key="Settings_StatusCheckingUpdates">Güncellemeler denetleniyor...</sys:String>
     <sys:String x:Key="Settings_StatusLatestUnknown">En son sürüm belirlenemedi.</sys:String>
     <sys:String x:Key="Settings_StatusNewVersionFormat">Yeni sürüm var: {0}</sys:String>
@@ -552,8 +553,6 @@
     <sys:String x:Key="Settings_StatusDownloadingUpdate">Güncelleme indiriliyor ve doğrulanıyor...</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallerStarted">Güncelleme yükleyicisi başlatıldı.</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallFailedFormat">Güncelleme kurulamadı: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusModified">Ayarlar değiştirildi</sys:String>
-    <sys:String x:Key="Settings_StatusMatchSaved">Ayarlar kayıtlı yapılandırmayla aynı</sys:String>
     <sys:String x:Key="Settings_LanguageSimplifiedChinese">Basitleştirilmiş Çince</sys:String>
     <sys:String x:Key="Settings_LanguageEnglish">İngilizce</sys:String>
     <sys:String x:Key="Settings_LanguageItalian">İtalyanca</sys:String>
@@ -872,7 +871,8 @@
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (önizleme)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">hiçbiri</sys:String>
     <sys:String x:Key="Rules_Unnamed">(adsız)</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">Genel kısayollar</sys:String>
+    <sys:String x:Key="SettingsView_Shortcuts">Kısayollar</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutsDescription">Her programda çalışır. Değiştirmek için bir tuş birleşimi seçin.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">ThreadPilot'u göster veya gizle</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Otomasyon izlemeyi aç veya kapat</sys:String>
     <sys:String x:Key="SettingsView_ShortcutPerformance">Yüksek performans güç planına geç</sys:String>
@@ -881,7 +881,7 @@
     <sys:String x:Key="SettingsView_ShortcutApplyGameMask">Öndeki oyuna CPU maskesi uygula</sys:String>
     <sys:String x:Key="SettingsView_ShortcutClearGameMask">Öndeki oyundan CPU maskesini kaldır</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCpuMask">Kısayol için CPU maskesi</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Oyundan çıkmadan öndeki oyuna maske uygulayan kısayol bunu kullanır.</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">“Öndeki oyuna CPU maskesi uygula” kısayolu bunu kullanır. Maske seçilmezse bu kısayol hiçbir şey uygulamaz.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutKey">Kısayol tuşu</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">{0} kullanılamıyor. Değiştirici tuş içeren ve kullanılabilir bir kombinasyon seçin.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>

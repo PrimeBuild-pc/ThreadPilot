@@ -124,7 +124,7 @@ tp dashboard                                # full-screen view with keys
 
 - Reading works from any terminal; **changes need an administrator terminal** (or `sudo tp` where Windows sudo is on).
 - `--json` on every command for scripts and AI agents, `--dry-run` on every change.
-- The pipe is local only (your user and Administrators). **Settings → Rules & automation → Command line control** turns it off.
+- The pipe is local only (your user and Administrators). **Settings → Advanced → Command line control** turns it off.
 - `threadpilot` in a terminal opens the window. Full reference: [docs/cli.md](docs/cli.md).
 
 ## 🖼️ Screenshots
@@ -179,7 +179,7 @@ It uses standard Windows APIs (CPU Sets, priority, EcoQoS) and injects nothing. 
 <details>
 <summary><strong>How do I undo a change?</strong></summary>
 
-**Undo last change** on the Processes page; disable or delete a rule on the Rules page; turn off Game Boost in Tweaks (it also restores when the game closes). Changes on a running process end when it exits. Use **Settings → Export Configuration** for a backup.
+**Undo last change** on the Processes page; disable or delete a rule on the Rules page; turn off Game Boost in Tweaks (it also restores when the game closes). Changes on a running process end when it exits. Use **Settings → Advanced → Export configuration** for a backup.
 </details>
 
 <details>

@@ -413,7 +413,7 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">應用程式設定</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">通知、系統匣、啟動與語言。</sys:String>
+    <sys:String x:Key="SettingsView_Subtitle">變更會在儲存後生效。語言和佈景主題會立即預覽。</sys:String>
     <sys:String x:Key="SettingsView_Notifications">通知</sys:String>
     <sys:String x:Key="SettingsView_EnableNotifications">啟用通知</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevel">通知層級</sys:String>
@@ -422,6 +422,7 @@
     <sys:String x:Key="SettingsView_NotificationLevelSilent">靜音</sys:String>
     <sys:String x:Key="SettingsView_QuietDuringGameBoost">Game Boost 期間將通知靜默傳送至通知中心</sys:String>
     <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">開啟 Windows 通知設定</sys:String>
+    <sys:String x:Key="SettingsView_WindowsNotificationsHint">音效、持續時間和優先順序在 Windows 中設定。</sys:String>
     <sys:String x:Key="SettingsView_EnableToast">自動事件的 Windows 通知</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">通知類型</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">電源計畫變更</sys:String>
@@ -438,7 +439,7 @@
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">結束時還原處理程序變更</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">應用程式結束時，還原 ThreadPilot 變更過的 CPU 指派與優先順序。</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">基本偏好設定</sys:String>
+    <sys:String x:Key="SettingsView_BasicPreferences">一般</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">隨 Windows 啟動</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">Windows 啟動時自動啟動 ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">背景低影響模式</sys:String>
@@ -471,7 +472,7 @@
     <sys:String x:Key="SettingsView_LanguageDescription">將顯示語言套用至整個應用程式介面。</sys:String>
     
     <sys:String x:Key="SettingsView_RulesAutomation">規則與自動化</sys:String>
-    <sys:String x:Key="SettingsView_RuleAutoApply">已儲存規則自動套用</sys:String>
+    <sys:String x:Key="SettingsView_TabRules">規則與 CPU</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">符合的處理程序啟動時套用已儲存的規則</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">ThreadPilot 執行期間套用已啟用的儲存規則。這不會安裝 Windows 服務，也不使用登錄/IFEO 持續機制。</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControl">命令列控制 (tp)</sys:String>
@@ -480,12 +481,12 @@
     <sys:String x:Key="SettingsView_WmiDescription">使用 Windows Management Instrumentation 取得處理程序啟動/停止事件</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">啟用備援輪詢</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">WMI 處理程序事件失敗時以輪詢作為備援</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">輪詢間隔 (ms)：</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">備援輪詢 (ms)：</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">處理程序清單重新整理間隔</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">備援輪詢間隔</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">進階</sys:String>
     <sys:String x:Key="SettingsView_NotificationHistory">啟用通知歷程記錄</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">歷程記錄項目上限：</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">歷程記錄項目上限</sys:String>
     <sys:String x:Key="SettingsView_DebugLogging">啟用偵錯記錄</sys:String>
     <sys:String x:Key="SettingsView_PerformanceCounters">啟用效能計數器</sys:String>
     
@@ -496,7 +497,7 @@
     <sys:String x:Key="SettingsView_ReportIssue">回報問題</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">解除安裝前清理</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">移除 Store 套件前，移除外部資料並還原 Windows。</sys:String>
-    <sys:String x:Key="SettingsView_About">更新與關於</sys:String>
+    <sys:String x:Key="SettingsView_About">關於</sys:String>
     <sys:String x:Key="SettingsView_Copyright">著作權所有 © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">License: AGPLv3</sys:String>
     <sys:String x:Key="SettingsView_CheckUpdates">檢查更新</sys:String>
@@ -505,11 +506,13 @@
     <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">包含預先發行版更新</sys:String>
     <sys:String x:Key="SettingsView_LatestVersion">最新版本：</sys:String>
     <sys:String x:Key="SettingsView_LastUpdateCheck">上次檢查：</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">依需求透過官方 GitHub Releases 檢查。</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">使用 GitHub 上的官方發行版本。</sys:String>
     
     <sys:String x:Key="SettingsView_ResetDefaults">重設為預設值</sys:String>
+    <sys:String x:Key="SettingsView_ResetDescription">將所有設定還原為初始值，包括語言、快速鍵和 Game Boost 清單。規則與遮罩會保留。儲存後才會確定。</sys:String>
     <sys:String x:Key="SettingsView_ExportConfig">匯出設定</sys:String>
     <sys:String x:Key="SettingsView_ImportConfig">匯入設定</sys:String>
+    <sys:String x:Key="SettingsView_BackupDescription">將設定與規則儲存到檔案，或從檔案載入。</sys:String>
     <sys:String x:Key="SettingsView_SaveSettings">儲存設定</sys:String>
     <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">佈景主題已變更為 {0}。</sys:String>
@@ -535,9 +538,7 @@
     <sys:String x:Key="Settings_StatusTestSent">已傳送測試通知</sys:String>
     <sys:String x:Key="Settings_StatusErrorTestFormat">傳送測試通知時發生錯誤：{0}</sys:String>
     <sys:String x:Key="Settings_StatusLoading">正在載入設定...</sys:String>
-    <sys:String x:Key="Settings_StatusLoaded">設定已載入</sys:String>
     <sys:String x:Key="Settings_StatusErrorLoadingFormat">載入設定時發生錯誤：{0}</sys:String>
-    <sys:String x:Key="Settings_StatusSynchronized">設定已同步</sys:String>
     <sys:String x:Key="Settings_StatusCheckingUpdates">正在檢查更新...</sys:String>
     <sys:String x:Key="Settings_StatusLatestUnknown">無法判斷最新版本。</sys:String>
     <sys:String x:Key="Settings_StatusNewVersionFormat">有新版本可用：{0}</sys:String>
@@ -552,8 +553,6 @@
     <sys:String x:Key="Settings_StatusDownloadingUpdate">正在下載並驗證更新...</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallerStarted">更新安裝程式已啟動。</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallFailedFormat">更新安裝失敗：{0}</sys:String>
-    <sys:String x:Key="Settings_StatusModified">設定已修改</sys:String>
-    <sys:String x:Key="Settings_StatusMatchSaved">設定與已儲存的組態一致</sys:String>
     <sys:String x:Key="Settings_LanguageSimplifiedChinese">簡體中文</sys:String>
     <sys:String x:Key="Settings_LanguageEnglish">英文</sys:String>
     <sys:String x:Key="Settings_LanguageItalian">義大利文</sys:String>
@@ -872,7 +871,8 @@
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0}（預覽）</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">無</sys:String>
     <sys:String x:Key="Rules_Unnamed">（未命名）</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">全域快速鍵</sys:String>
+    <sys:String x:Key="SettingsView_Shortcuts">快速鍵</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutsDescription">在任何程式中都能使用。選取組合鍵即可變更。</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">顯示或隱藏 ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">開啟或關閉自動化監控</sys:String>
     <sys:String x:Key="SettingsView_ShortcutPerformance">切換至高效能電源計畫</sys:String>
@@ -881,7 +881,7 @@
     <sys:String x:Key="SettingsView_ShortcutApplyGameMask">將 CPU 遮罩套用至前景遊戲</sys:String>
     <sys:String x:Key="SettingsView_ShortcutClearGameMask">從前景遊戲清除 CPU 遮罩</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCpuMask">快速鍵使用的 CPU 遮罩</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">用於不需切出即可為前景遊戲套用遮罩的快速鍵。</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">用於「將 CPU 遮罩套用至前景遊戲」快速鍵。如果未選擇遮罩，該快速鍵不會套用任何項目。</sys:String>
     <sys:String x:Key="SettingsView_ShortcutKey">快速鍵</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">無法使用 {0}。請選擇含輔助鍵且可用的按鍵組合。</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>

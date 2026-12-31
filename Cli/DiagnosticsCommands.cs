@@ -168,7 +168,7 @@ namespace ThreadPilot.Cli
         // The app (elevated) never opens a path from the client: it returns the bundle and tp writes the file.
         private static Command ExportSettings()
         {
-            var file = new Argument<string>("file") { Description = "JSON file to write (same format as Settings > Export)." };
+            var file = new Argument<string>("file") { Description = "JSON file to write (same format as Settings > Advanced > Export configuration)." };
             var force = new Option<bool>("--force") { Description = "Overwrite the file if it exists." };
             var command = new Command("export", "Export settings, associations and rules to a file.") { file, force };
             command.SetAction(async (parsed, ct) =>

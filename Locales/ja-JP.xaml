@@ -413,7 +413,7 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">アプリケーションの設定</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">通知、通知領域、起動、言語。</sys:String>
+    <sys:String x:Key="SettingsView_Subtitle">変更は保存後に有効になります。言語とテーマはすぐにプレビューされます。</sys:String>
     <sys:String x:Key="SettingsView_Notifications">通知</sys:String>
     <sys:String x:Key="SettingsView_EnableNotifications">通知を有効にする</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevel">通知レベル</sys:String>
@@ -422,6 +422,7 @@
     <sys:String x:Key="SettingsView_NotificationLevelSilent">サイレント</sys:String>
     <sys:String x:Key="SettingsView_QuietDuringGameBoost">Game Boost 中は通知を通知センターへ静かに送る</sys:String>
     <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Windows の通知設定を開く</sys:String>
+    <sys:String x:Key="SettingsView_WindowsNotificationsHint">音、表示時間、優先度は Windows で設定します。</sys:String>
     <sys:String x:Key="SettingsView_EnableToast">自動イベントの Windows 通知</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">通知の種類</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">電源プランの変更</sys:String>
@@ -438,7 +439,7 @@
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">終了時にプロセスの変更を元に戻す</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">アプリケーションの終了時に、ThreadPilot が変更した CPU の割り当てと優先度を復元します。</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">基本設定</sys:String>
+    <sys:String x:Key="SettingsView_BasicPreferences">全般</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">Windows と同時に起動</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">Windows の起動時に ThreadPilot を自動で起動</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">バックグラウンド低負荷モード</sys:String>
@@ -471,7 +472,7 @@
     <sys:String x:Key="SettingsView_LanguageDescription">表示言語をアプリケーションの画面全体に適用します。</sys:String>
     
     <sys:String x:Key="SettingsView_RulesAutomation">ルールと自動化</sys:String>
-    <sys:String x:Key="SettingsView_RuleAutoApply">保存済みルールの自動適用</sys:String>
+    <sys:String x:Key="SettingsView_TabRules">ルールと CPU</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">一致するプロセスの開始時に保存済みルールを適用</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">ThreadPilot の実行中に、有効な保存済みルールを適用します。Windows Service はインストールせず、レジストリ/IFEO による常駐化も使いません。</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControl">コマンド ライン制御 (tp)</sys:String>
@@ -480,12 +481,12 @@
     <sys:String x:Key="SettingsView_WmiDescription">プロセスの開始/終了イベントに Windows Management Instrumentation を使用</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">代替ポーリングを有効にする</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">WMI プロセス イベントが失敗した場合にポーリングで代替</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">ポーリング間隔 (ms):</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">代替ポーリング (ms):</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">プロセス一覧の更新間隔</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">代替ポーリングの間隔</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">詳細設定</sys:String>
     <sys:String x:Key="SettingsView_NotificationHistory">通知履歴を有効にする</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">履歴の最大件数:</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">履歴の最大件数</sys:String>
     <sys:String x:Key="SettingsView_DebugLogging">デバッグ ログを有効にする</sys:String>
     <sys:String x:Key="SettingsView_PerformanceCounters">パフォーマンス カウンターを有効にする</sys:String>
     
@@ -496,7 +497,7 @@
     <sys:String x:Key="SettingsView_ReportIssue">問題を報告</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">アンインストール前のクリーンアップ</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">Store パッケージを削除する前に、外部データを削除して Windows を元に戻します。</sys:String>
-    <sys:String x:Key="SettingsView_About">更新とバージョン情報</sys:String>
+    <sys:String x:Key="SettingsView_About">バージョン情報</sys:String>
     <sys:String x:Key="SettingsView_Copyright">Copyright © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">License: AGPLv3</sys:String>
     <sys:String x:Key="SettingsView_CheckUpdates">更新を確認</sys:String>
@@ -505,11 +506,13 @@
     <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">プレリリース版の更新を含める</sys:String>
     <sys:String x:Key="SettingsView_LatestVersion">最新バージョン:</sys:String>
     <sys:String x:Key="SettingsView_LastUpdateCheck">最終確認:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">公式の GitHub Releases で必要なときに確認します。</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">GitHub の公式リリースを使用します。</sys:String>
     
     <sys:String x:Key="SettingsView_ResetDefaults">既定値に戻す</sys:String>
+    <sys:String x:Key="SettingsView_ResetDescription">言語、ショートカット、Game Boost のリストを含むすべての設定を初期値に戻します。ルールとマスクは残ります。保存するまで確定しません。</sys:String>
     <sys:String x:Key="SettingsView_ExportConfig">構成をエクスポート</sys:String>
     <sys:String x:Key="SettingsView_ImportConfig">構成をインポート</sys:String>
+    <sys:String x:Key="SettingsView_BackupDescription">設定とルールをファイルに保存するか、ファイルから読み込みます。</sys:String>
     <sys:String x:Key="SettingsView_SaveSettings">設定を保存</sys:String>
     <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">テーマを {0} に変更しました。</sys:String>
@@ -535,9 +538,7 @@
     <sys:String x:Key="Settings_StatusTestSent">テスト通知を送信しました</sys:String>
     <sys:String x:Key="Settings_StatusErrorTestFormat">テスト通知の送信エラー: {0}</sys:String>
     <sys:String x:Key="Settings_StatusLoading">設定を読み込んでいます...</sys:String>
-    <sys:String x:Key="Settings_StatusLoaded">設定を読み込みました</sys:String>
     <sys:String x:Key="Settings_StatusErrorLoadingFormat">設定の読み込みエラー: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusSynchronized">設定を同期しました</sys:String>
     <sys:String x:Key="Settings_StatusCheckingUpdates">更新を確認しています...</sys:String>
     <sys:String x:Key="Settings_StatusLatestUnknown">最新バージョンを確認できません。</sys:String>
     <sys:String x:Key="Settings_StatusNewVersionFormat">新しいバージョンがあります: {0}</sys:String>
@@ -552,8 +553,6 @@
     <sys:String x:Key="Settings_StatusDownloadingUpdate">更新をダウンロードして検証しています...</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallerStarted">更新インストーラーを起動しました。</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallFailedFormat">更新のインストールに失敗しました: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusModified">設定が変更されています</sys:String>
-    <sys:String x:Key="Settings_StatusMatchSaved">設定は保存済みの構成と一致しています</sys:String>
     <sys:String x:Key="Settings_LanguageSimplifiedChinese">中国語 (簡体字)</sys:String>
     <sys:String x:Key="Settings_LanguageEnglish">英語</sys:String>
     <sys:String x:Key="Settings_LanguageItalian">イタリア語</sys:String>
@@ -872,7 +871,8 @@
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (プレビュー)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">なし</sys:String>
     <sys:String x:Key="Rules_Unnamed">(名称未設定)</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">グローバル ショートカット</sys:String>
+    <sys:String x:Key="SettingsView_Shortcuts">ショートカット</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutsDescription">どのプログラムでも使えます。変更するには組み合わせを選択します。</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">ThreadPilot の表示/非表示</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">自動化の監視のオン/オフ</sys:String>
     <sys:String x:Key="SettingsView_ShortcutPerformance">高パフォーマンス電源プランに切り替え</sys:String>
@@ -881,7 +881,7 @@
     <sys:String x:Key="SettingsView_ShortcutApplyGameMask">前面のゲームに CPU マスクを適用</sys:String>
     <sys:String x:Key="SettingsView_ShortcutClearGameMask">前面のゲームから CPU マスクを解除</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCpuMask">ショートカットで使う CPU マスク</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">ゲームを抜けずに前面のゲームへマスクを適用するショートカットで使います。</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">ショートカット「前面のゲームに CPU マスクを適用」で使います。マスクを選択していない場合、このショートカットは何も適用しません。</sys:String>
     <sys:String x:Key="SettingsView_ShortcutKey">ショートカット キー</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">{0} は使用できません。修飾キーを含む、空いている組み合わせを選んでください。</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>

@@ -41,7 +41,7 @@ Game Boost never confines a game to fewer than 6 physical cores.
 
 ## 2. Know the assignment types
 
-`tp process set` and `tp rule add` use the type chosen in **Settings → Default CPU assignment**. Read it with `tp settings get defaultCpuAssignmentMode`.
+`tp process set` and `tp rule add` use the type chosen in **Settings → Rules and CPU → Default CPU assignment**. Read it with `tp settings get defaultCpuAssignmentMode`.
 
 | Type | What it does |
 |---|---|

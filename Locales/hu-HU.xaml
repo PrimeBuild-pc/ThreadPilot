@@ -413,7 +413,7 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">Alkalmazásbeállítások</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">Értesítések, tálca, indítás és nyelv.</sys:String>
+    <sys:String x:Key="SettingsView_Subtitle">A módosítások mentés után lépnek életbe. A nyelv és a téma előnézete azonnal látszik.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">Értesítések</sys:String>
     <sys:String x:Key="SettingsView_EnableNotifications">Értesítések engedélyezése</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevel">Értesítési szint</sys:String>
@@ -422,6 +422,7 @@
     <sys:String x:Key="SettingsView_NotificationLevelSilent">Néma</sys:String>
     <sys:String x:Key="SettingsView_QuietDuringGameBoost">Game Boost közben az értesítések csendben az Értesítési központba kerülnek</sys:String>
     <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Windows értesítési beállítások megnyitása</sys:String>
+    <sys:String x:Key="SettingsView_WindowsNotificationsHint">A hang, az időtartam és a prioritás a Windowsban állítható be.</sys:String>
     <sys:String x:Key="SettingsView_EnableToast">Windows-értesítések automatikus eseményekhez</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">Értesítéstípusok</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">Energiaséma-váltások</sys:String>
@@ -438,7 +439,7 @@
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Folyamatmódosítások visszaállítása kilépéskor</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Kilépéskor visszaállítja a ThreadPilot által módosított CPU-hozzárendeléseket és prioritásokat.</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">Alapbeállítások</sys:String>
+    <sys:String x:Key="SettingsView_BasicPreferences">Általános</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">Indítás a Windowszal</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">A ThreadPilot automatikus indítása a Windows indulásakor</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">Alacsony terhelésű mód a háttérben</sys:String>
@@ -471,7 +472,7 @@
     <sys:String x:Key="SettingsView_LanguageDescription">Globális megjelenítési nyelvet alkalmaz az alkalmazás teljes felületén.</sys:String>
     
     <sys:String x:Key="SettingsView_RulesAutomation">Szabályok és automatizálás</sys:String>
-    <sys:String x:Key="SettingsView_RuleAutoApply">Mentett szabályok automatikus alkalmazása</sys:String>
+    <sys:String x:Key="SettingsView_TabRules">Szabályok és CPU</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">Mentett szabályok alkalmazása egyező folyamatok indulásakor</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">Az engedélyezett mentett szabályokat alkalmazza, amíg a ThreadPilot fut. Nem telepít Windows-szolgáltatást, és nem használ beállításjegyzék/IFEO alapú tartósítást.</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControl">Parancssori vezérlés (tp)</sys:String>
@@ -480,12 +481,12 @@
     <sys:String x:Key="SettingsView_WmiDescription">A Windows Management Instrumentation használata a folyamatok indulási/leállási eseményeihez</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">Tartalék lekérdezés engedélyezése</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Lekérdezés használata tartalékként, ha a WMI-folyamatesemények nem működnek</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">Lekérdezési időköz (ms):</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">Tartalék lekérdezés (ms):</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">Folyamatlista frissítési időköze</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">Tartalék lekérdezés időköze</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">Speciális</sys:String>
     <sys:String x:Key="SettingsView_NotificationHistory">Értesítési előzmények engedélyezése</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">Előzmények legnagyobb elemszáma:</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">Előzmények legnagyobb elemszáma</sys:String>
     <sys:String x:Key="SettingsView_DebugLogging">Hibakeresési naplózás engedélyezése</sys:String>
     <sys:String x:Key="SettingsView_PerformanceCounters">Teljesítményszámlálók engedélyezése</sys:String>
     
@@ -496,7 +497,7 @@
     <sys:String x:Key="SettingsView_ReportIssue">Probléma jelentése</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">Takarítás eltávolítás előtt</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">A külső adatok eltávolítása és a Windows visszaállítása a Store-csomag eltávolítása előtt.</sys:String>
-    <sys:String x:Key="SettingsView_About">Frissítések és névjegy</sys:String>
+    <sys:String x:Key="SettingsView_About">Névjegy</sys:String>
     <sys:String x:Key="SettingsView_Copyright">Copyright © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">Licenc: AGPLv3</sys:String>
     <sys:String x:Key="SettingsView_CheckUpdates">Frissítések keresése</sys:String>
@@ -505,11 +506,13 @@
     <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Előzetes verziók is</sys:String>
     <sys:String x:Key="SettingsView_LatestVersion">Legújabb verzió:</sys:String>
     <sys:String x:Key="SettingsView_LastUpdateCheck">Utolsó ellenőrzés:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">Igény szerint ellenőriz a hivatalos GitHub Releases alapján.</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">A hivatalos GitHub-kiadásokat használja.</sys:String>
     
     <sys:String x:Key="SettingsView_ResetDefaults">Alapértékek visszaállítása</sys:String>
+    <sys:String x:Key="SettingsView_ResetDescription">Minden beállítást visszaállít az eredeti értékére, a nyelvet, a billentyűparancsokat és a Game Boost-listákat is. A szabályok és a maszkok megmaradnak. Csak mentés után válik véglegessé.</sys:String>
     <sys:String x:Key="SettingsView_ExportConfig">Konfiguráció exportálása</sys:String>
     <sys:String x:Key="SettingsView_ImportConfig">Konfiguráció importálása</sys:String>
+    <sys:String x:Key="SettingsView_BackupDescription">Mentse fájlba a beállításokat és a szabályokat, vagy töltse be őket fájlból.</sys:String>
     <sys:String x:Key="SettingsView_SaveSettings">Beállítások mentése</sys:String>
     <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">A téma erre változott: {0}.</sys:String>
@@ -535,9 +538,7 @@
     <sys:String x:Key="Settings_StatusTestSent">Próbaértesítés elküldve</sys:String>
     <sys:String x:Key="Settings_StatusErrorTestFormat">Hiba a próbaértesítés küldésekor: {0}</sys:String>
     <sys:String x:Key="Settings_StatusLoading">Beállítások betöltése...</sys:String>
-    <sys:String x:Key="Settings_StatusLoaded">Beállítások betöltve</sys:String>
     <sys:String x:Key="Settings_StatusErrorLoadingFormat">Hiba a beállítások betöltésekor: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusSynchronized">Beállítások szinkronizálva</sys:String>
     <sys:String x:Key="Settings_StatusCheckingUpdates">Frissítések keresése...</sys:String>
     <sys:String x:Key="Settings_StatusLatestUnknown">Nem állapítható meg a legújabb verzió.</sys:String>
     <sys:String x:Key="Settings_StatusNewVersionFormat">Új verzió érhető el: {0}</sys:String>
@@ -552,8 +553,6 @@
     <sys:String x:Key="Settings_StatusDownloadingUpdate">Frissítés letöltése és ellenőrzése...</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallerStarted">A frissítéstelepítő elindult.</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallFailedFormat">A frissítés telepítése nem sikerült: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusModified">A beállítások módosultak</sys:String>
-    <sys:String x:Key="Settings_StatusMatchSaved">A beállítások megegyeznek a mentett konfigurációval</sys:String>
     <sys:String x:Key="Settings_LanguageSimplifiedChinese">Egyszerűsített kínai</sys:String>
     <sys:String x:Key="Settings_LanguageEnglish">Angol</sys:String>
     <sys:String x:Key="Settings_LanguageItalian">Olasz</sys:String>
@@ -872,7 +871,8 @@
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (előnézet)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">semmi</sys:String>
     <sys:String x:Key="Rules_Unnamed">(névtelen)</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">Globális billentyűparancsok</sys:String>
+    <sys:String x:Key="SettingsView_Shortcuts">Billentyűparancsok</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutsDescription">Bármely programban működnek. Válasszon ki egy kombinációt a módosításához.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">ThreadPilot megjelenítése vagy elrejtése</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Automatizálási figyelés be- vagy kikapcsolása</sys:String>
     <sys:String x:Key="SettingsView_ShortcutPerformance">Váltás a Nagy teljesítmény energiasémára</sys:String>
@@ -880,8 +880,8 @@
     <sys:String x:Key="SettingsView_ShortcutTweaks">Rendszer-finomhangolás megnyitása</sys:String>
     <sys:String x:Key="SettingsView_ShortcutApplyGameMask">CPU-maszk alkalmazása az előtérben lévő játékra</sys:String>
     <sys:String x:Key="SettingsView_ShortcutClearGameMask">CPU-maszk törlése az előtérben lévő játékról</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMask">CPU-maszk a gyorsbillentyűhöz</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Az a gyorsbillentyű használja, amely kilépés nélkül maszkot ad az előtérben lévő játéknak.</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMask">CPU-maszk a billentyűparancshoz</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">A(z) „CPU-maszk alkalmazása az előtérben lévő játékra” billentyűparancs használja. Ha nincs maszk kiválasztva, a billentyűparancs semmit sem alkalmaz.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutKey">Billentyűparancs</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">A(z) {0} nem használható. Válasszon módosítóbillentyűt tartalmazó, szabad kombinációt.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>

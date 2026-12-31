@@ -18,7 +18,7 @@ Email: primebuild.official@gmail.com. Website: https://primebuild.website. Bug r
 
 ## Uninstalling ThreadPilot
 
-With the current EXE installer or portable uninstaller, you can remove app data and request restoration of tracked Windows changes. Both options start selected. Use **Settings → Clean up before uninstalling** in the Microsoft Store edition, then remove the package through Windows Settings. This cleanup is available in builds that include the new uninstaller.
+With the current EXE installer or portable uninstaller, you can remove app data and request restoration of tracked Windows changes. Both options start selected. Use **Settings → Advanced → Clean up before uninstalling** in the Microsoft Store edition, then remove the package through Windows Settings. This cleanup is available in builds that include the new uninstaller.
 
 Cleanup preserves user exports, shared data used by another installation, and settings changed after ThreadPilot wrote them. Power plan files with no ownership record remain in place. Cleanup reports any retained data or failed operations. If recovery fails, retry cleanup before removing the program.
 

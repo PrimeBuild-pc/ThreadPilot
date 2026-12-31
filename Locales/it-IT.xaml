@@ -417,16 +417,17 @@
     <sys:String x:Key="ProcessView_RefreshInfo">Aggiorna informazioni sul processo</sys:String>
 
     <!-- SettingsView -->
-    <sys:String x:Key="SettingsView_Title">Impostazioni dell'applicazione</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">Notifiche, area di notifica, avvio e lingua.</sys:String>
+    <sys:String x:Key="SettingsView_Title">Impostazioni</sys:String>
+    <sys:String x:Key="SettingsView_Subtitle">Le modifiche hanno effetto dopo il salvataggio. Lingua e tema si vedono subito in anteprima.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">Notifiche</sys:String>
     <sys:String x:Key="SettingsView_EnableNotifications">Abilita notifiche</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevel">Livello di notifica</sys:String>
-    <sys:String x:Key="SettingsView_NotificationLevelAll">Tutto</sys:String>
-    <sys:String x:Key="SettingsView_NotificationLevelWarningsErrors">Solo avvisi/errori</sys:String>
+    <sys:String x:Key="SettingsView_NotificationLevelAll">Tutte</sys:String>
+    <sys:String x:Key="SettingsView_NotificationLevelWarningsErrors">Solo avvisi ed errori</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelSilent">Silenzioso</sys:String>
     <sys:String x:Key="SettingsView_QuietDuringGameBoost">Durante Game Boost invia le notifiche in silenzio al Centro notifiche</sys:String>
     <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Apri le impostazioni notifiche di Windows</sys:String>
+    <sys:String x:Key="SettingsView_WindowsNotificationsHint">Suono, durata e priorità si regolano in Windows.</sys:String>
     <sys:String x:Key="SettingsView_EnableToast">Notifiche di Windows per gli eventi automatici</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">Tipi di notifica</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">Modifiche al piano di alimentazione</sys:String>
@@ -435,22 +436,22 @@
     <sys:String x:Key="SettingsView_NotifyGameBoost">Notifiche Game Boost</sys:String>
     <sys:String x:Key="SettingsView_TestNotification">Notifica di prova</sys:String>
 
-    <sys:String x:Key="SettingsView_SystemTray">Vassoio di sistema</sys:String>
-    <sys:String x:Key="SettingsView_ShowTrayIcon">Mostra l'icona nella barra delle applicazioni</sys:String>
-    <sys:String x:Key="SettingsView_MinimizeToTray">Ridurre a icona nel vassoio</sys:String>
-    <sys:String x:Key="SettingsView_CloseToTray">Vicino al vassoio (invece che all'uscita)</sys:String>
-    <sys:String x:Key="SettingsView_StartMinimized">All'avvio di Windows, parti ridotto a icona</sys:String>
-    <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Ripristina le modifiche ai processi all'uscita</sys:String>
+    <sys:String x:Key="SettingsView_SystemTray">Area di notifica</sys:String>
+    <sys:String x:Key="SettingsView_ShowTrayIcon">Mostra l'icona nell'area di notifica</sys:String>
+    <sys:String x:Key="SettingsView_MinimizeToTray">Riduci a icona nell'area di notifica</sys:String>
+    <sys:String x:Key="SettingsView_CloseToTray">Alla chiusura, resta nell'area di notifica invece di uscire</sys:String>
+    <sys:String x:Key="SettingsView_StartMinimized">All'avvio di Windows, apri ridotto a icona nell'area di notifica</sys:String>
+    <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Annulla le modifiche ai processi all'uscita</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Ripristina le assegnazioni CPU e le priorità modificate da ThreadPilot quando l'app viene chiusa.</sys:String>
 
-    <sys:String x:Key="SettingsView_BasicPreferences">Preferenze di base</sys:String>
+    <sys:String x:Key="SettingsView_BasicPreferences">Generale</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">Avvia con Windows</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">Avvia automaticamente ThreadPilot all'avvio di Windows</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">Modalità a basso impatto in background</sys:String>
-    <sys:String x:Key="SettingsView_LowImpactDescription">Diminuisce la priorità del processo di ThreadPilot mentre è ridotto a icona o nascosto nel vassoio.</sys:String>
+    <sys:String x:Key="SettingsView_LowImpactDescription">Abbassa la priorità di ThreadPilot quando è ridotto a icona o nell'area di notifica.</sys:String>
 
-    <sys:String x:Key="SettingsView_UseDarkTheme">Utilizza il tema scuro</sys:String>
-    <sys:String x:Key="SettingsView_ThemeDescription">Applica un tema globale Scuro/Chiaro a tutte le schede</sys:String>
+    <sys:String x:Key="SettingsView_UseDarkTheme">Usa il tema scuro</sys:String>
+    <sys:String x:Key="SettingsView_ThemeDescription">Applica il tema scuro o chiaro a tutta l'app.</sys:String>
 
     <sys:String x:Key="SettingsView_Language">Lingua</sys:String>
     <sys:String x:Key="SettingsView_LanguageZhCn">简体中文 (Simplified Chinese)</sys:String>
@@ -473,25 +474,25 @@
     <sys:String x:Key="SettingsView_LanguageFaIr">فارسی (Persian)</sys:String>
     <sys:String x:Key="SettingsView_LanguageHuHu">Magyar (Hungarian)</sys:String>
     <sys:String x:Key="SettingsView_LanguageUkUa">Українська (Ukrainian)</sys:String>
-    <sys:String x:Key="SettingsView_LanguageDescription">Applica una lingua di visualizzazione globale nell'intera interfaccia dell'applicazione.</sys:String>
+    <sys:String x:Key="SettingsView_LanguageDescription">Cambia la lingua di tutta l'interfaccia.</sys:String>
 
     <sys:String x:Key="SettingsView_RulesAutomation">Regole e automazione</sys:String>
-    <sys:String x:Key="SettingsView_RuleAutoApply">Applicazione automatica della regola salvata</sys:String>
-    <sys:String x:Key="SettingsView_ApplyOnStart">Applica le regole salvate all'avvio dei processi di corrispondenza</sys:String>
-    <sys:String x:Key="SettingsView_ApplyOnStartDescription">Applica le regole salvate abilitate mentre ThreadPilot è in esecuzione. Ciò non installa un servizio Windows e non utilizza la persistenza del registro/IFEO.</sys:String>
+    <sys:String x:Key="SettingsView_TabRules">Regole e CPU</sys:String>
+    <sys:String x:Key="SettingsView_ApplyOnStart">Applica le regole salvate quando si avvia un processo corrispondente</sys:String>
+    <sys:String x:Key="SettingsView_ApplyOnStartDescription">Applica le regole attive mentre ThreadPilot è in esecuzione. Non installa un servizio di Windows e non usa il Registro di sistema (IFEO).</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControl">Controllo da riga di comando (tp)</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControlDescription">Permette al comando tp di leggere ThreadPilot da qualsiasi terminale. Le modifiche da tp richiedono un terminale amministratore e vengono registrate nel registro attività.</sys:String>
-    <sys:String x:Key="SettingsView_EnableWmi">Abilita eventi di processo WMI</sys:String>
-    <sys:String x:Key="SettingsView_WmiDescription">Utilizzare Windows Strumentazione di gestione per gli eventi di avvio/arresto del processo</sys:String>
-    <sys:String x:Key="SettingsView_EnableFallback">Abilita il polling di fallback</sys:String>
-    <sys:String x:Key="SettingsView_FallbackDescription">Utilizza il polling come backup quando gli eventi del processo WMI falliscono</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">Intervallo di interrogazione (ms):</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">Polling di fallback (ms):</sys:String>
+    <sys:String x:Key="SettingsView_EnableWmi">Abilita gli eventi di processo WMI</sys:String>
+    <sys:String x:Key="SettingsView_WmiDescription">Usa Strumentazione gestione Windows (WMI) per rilevare l'avvio e la chiusura dei processi.</sys:String>
+    <sys:String x:Key="SettingsView_EnableFallback">Abilita il polling di riserva</sys:String>
+    <sys:String x:Key="SettingsView_FallbackDescription">Controlla i processi a intervalli regolari quando gli eventi WMI non funzionano.</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">Intervallo di aggiornamento dell'elenco Processi</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">Intervallo del polling di riserva</sys:String>
 
-    <sys:String x:Key="SettingsView_Advanced">Avanzato</sys:String>
+    <sys:String x:Key="SettingsView_Advanced">Avanzate</sys:String>
     <sys:String x:Key="SettingsView_NotificationHistory">Abilita la cronologia delle notifiche</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">Elementi massimi della cronologia:</sys:String>
-    <sys:String x:Key="SettingsView_DebugLogging">Abilita la registrazione del debug</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">Elementi massimi della cronologia</sys:String>
+    <sys:String x:Key="SettingsView_DebugLogging">Abilita la registrazione di debug</sys:String>
     <sys:String x:Key="SettingsView_PerformanceCounters">Abilita i contatori delle prestazioni</sys:String>
 
     <sys:String x:Key="SettingsView_SomethingWrong">Qualcosa non va?</sys:String>
@@ -501,20 +502,22 @@
     <sys:String x:Key="SettingsView_ReportIssue">Segnala un problema</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">Pulisci prima di disinstallare</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">Rimuovi i dati esterni e ripristina Windows prima di rimuovere il pacchetto Store.</sys:String>
-    <sys:String x:Key="SettingsView_About">Aggiornamenti e informazioni</sys:String>
+    <sys:String x:Key="SettingsView_About">Informazioni</sys:String>
     <sys:String x:Key="SettingsView_Copyright">Copyright © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">Licenza: AGPLv3</sys:String>
     <sys:String x:Key="SettingsView_CheckUpdates">Controlla gli aggiornamenti</sys:String>
     <sys:String x:Key="SettingsView_DownloadInstallUpdate">Scarica e installa l'aggiornamento</sys:String>
     <sys:String x:Key="SettingsView_EnableAutomaticUpdateChecks">Controlla automaticamente all'avvio</sys:String>
-    <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Includere aggiornamenti preliminari</sys:String>
+    <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Includi le versioni di anteprima</sys:String>
     <sys:String x:Key="SettingsView_LatestVersion">Ultima versione:</sys:String>
     <sys:String x:Key="SettingsView_LastUpdateCheck">Ultimo controllo:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">Verifiche su richiesta utilizzando le Release ufficiali GitHub.</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">Usa le versioni ufficiali pubblicate su GitHub.</sys:String>
 
     <sys:String x:Key="SettingsView_ResetDefaults">Ripristina le impostazioni predefinite</sys:String>
+    <sys:String x:Key="SettingsView_ResetDescription">Riporta tutte le impostazioni ai valori iniziali, comprese lingua, scorciatoie ed elenchi di Game Boost. Regole e maschere restano. Diventa definitivo quando salvi.</sys:String>
     <sys:String x:Key="SettingsView_ExportConfig">Esporta configurazione</sys:String>
     <sys:String x:Key="SettingsView_ImportConfig">Importa configurazione</sys:String>
+    <sys:String x:Key="SettingsView_BackupDescription">Salva impostazioni e regole in un file, oppure riprendile da un file.</sys:String>
     <sys:String x:Key="SettingsView_SaveSettings">Salva impostazioni</sys:String>
     <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">Tema cambiato in {0}.</sys:String>
@@ -540,25 +543,21 @@
     <sys:String x:Key="Settings_StatusTestSent">Notifica di prova inviata</sys:String>
     <sys:String x:Key="Settings_StatusErrorTestFormat">Errore durante l'invio della notifica di prova: {0}</sys:String>
     <sys:String x:Key="Settings_StatusLoading">Caricamento impostazioni...</sys:String>
-    <sys:String x:Key="Settings_StatusLoaded">Impostazioni caricate</sys:String>
     <sys:String x:Key="Settings_StatusErrorLoadingFormat">Errore durante il caricamento delle impostazioni: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusSynchronized">Impostazioni sincronizzate</sys:String>
     <sys:String x:Key="Settings_StatusCheckingUpdates">Controllo aggiornamenti...</sys:String>
     <sys:String x:Key="Settings_StatusLatestUnknown">Impossibile determinare la versione più recente.</sys:String>
     <sys:String x:Key="Settings_StatusNewVersionFormat">Nuova versione disponibile: {0}</sys:String>
     <sys:String x:Key="Settings_StatusUpToDateFormat">L'applicazione è aggiornata. Versione installata: {0}</sys:String>
     <sys:String x:Key="Settings_StatusUpdateErrorFormat">Errore durante il controllo degli aggiornamenti: {0}</sys:String>
-    <sys:String x:Key="Settings_UpdateLatestUnknown">Sconosciuto</sys:String>
-    <sys:String x:Key="Settings_UpdateNotChecked">Non controllato</sys:String>
+    <sys:String x:Key="Settings_UpdateLatestUnknown">Sconosciuta</sys:String>
+    <sys:String x:Key="Settings_UpdateNotChecked">Non controllata</sys:String>
     <sys:String x:Key="Settings_UpdateLastCheckedNever">Mai</sys:String>
-    <sys:String x:Key="Settings_UpdateConfirmTitle">Installa l'aggiornamento ThreadPilot</sys:String>
+    <sys:String x:Key="Settings_UpdateConfirmTitle">Installa l'aggiornamento di ThreadPilot</sys:String>
     <sys:String x:Key="Settings_UpdateConfirmMessageFormat">ThreadPilot scaricherà, verificherà e installerà la versione {0}, quindi si riavvierà automaticamente. Continuare?</sys:String>
     <sys:String x:Key="Settings_StatusUpdateCanceled">Aggiornamento annullato.</sys:String>
     <sys:String x:Key="Settings_StatusDownloadingUpdate">Download e verifica dell'aggiornamento in corso...</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallerStarted">Avviato il programma di installazione dell'aggiornamento.</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallFailedFormat">Installazione dell'aggiornamento non riuscita: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusModified">Le impostazioni sono state modificate</sys:String>
-    <sys:String x:Key="Settings_StatusMatchSaved">Le impostazioni corrispondono alla configurazione salvata</sys:String>
     <sys:String x:Key="Settings_LanguageSimplifiedChinese">Cinese semplificato</sys:String>
     <sys:String x:Key="Settings_LanguageEnglish">Inglese</sys:String>
     <sys:String x:Key="Settings_LanguageItalian">Italiano</sys:String>
@@ -568,11 +567,11 @@
     <sys:String x:Key="Settings_LanguageRussian">Russo</sys:String>
     <sys:String x:Key="Settings_ThemeDark">Scuro</sys:String>
     <sys:String x:Key="Settings_ThemeLight">Chiaro</sys:String>
-    <sys:String x:Key="Settings_DialogExportTitle">Esporta ThreadPilot Configurazione</sys:String>
-    <sys:String x:Key="Settings_DialogImportTitle">Importa ThreadPilot Configurazione</sys:String>
-    <sys:String x:Key="Settings_WarningAutostartFailed">Impossibile aggiornare l'avvio automatico Windows. Mantenimento dello stato di avvio automatico precedente.</sys:String>
+    <sys:String x:Key="Settings_DialogExportTitle">Esporta la configurazione di ThreadPilot</sys:String>
+    <sys:String x:Key="Settings_DialogImportTitle">Importa la configurazione di ThreadPilot</sys:String>
+    <sys:String x:Key="Settings_WarningAutostartFailed">Impossibile aggiornare l'avvio automatico con Windows: resta lo stato precedente.</sys:String>
     <sys:String x:Key="Settings_WarningAutostartNeedsInstall">L'avvio automatico richiede ThreadPilot installato in Programmi: una copia portable potrebbe essere sostituita da qualsiasi programma e poi avviata come amministratore.</sys:String>
-    <sys:String x:Key="Settings_WarningAutostartNoInstallableRelease">Non è stato trovato un installer ufficiale di questa versione o di una più recente. Per una versione di anteprima, attiva «Includere aggiornamenti preliminari» e salva di nuovo.</sys:String>
+    <sys:String x:Key="Settings_WarningAutostartNoInstallableRelease">Non è stato trovato un installer ufficiale di questa versione o di una più recente. Per una versione di anteprima, attiva «Includi le versioni di anteprima» e salva di nuovo.</sys:String>
     <sys:String x:Key="Settings_AutostartInstallConfirmTitle">Installa ThreadPilot per l'avvio automatico</sys:String>
     <sys:String x:Key="Settings_AutostartInstallConfirmMessage">L'avvio automatico richiede ThreadPilot installato in Programmi. Scaricare, verificare e installare ora la versione ufficiale? ThreadPilot si riavvierà da Programmi con l'avvio automatico attivo; poi potrai eliminare questa cartella portable.</sys:String>
 
@@ -814,7 +813,7 @@
     <sys:String x:Key="CpuAssignmentMode_CpuSetsTooltip">Assegnazione soft per processo ereditata dai nuovi thread. La modalità esplicita non usa fallback affinity.</sys:String>
     <sys:String x:Key="CpuAssignmentMode_Automatic">ThreadPilot automatico</sys:String>
     <sys:String x:Key="CpuAssignmentMode_AutomaticTooltip">Comportamento compatibile con le vecchie regole: CPU Sets con fallback affinity solo quando sicuro.</sys:String>
-    <sys:String x:Key="SettingsView_CpuAssignmentDescription">Usata da nuove azioni e regole, salvo override in una regola salvata.</sys:String>
+    <sys:String x:Key="SettingsView_CpuAssignmentDescription">Usata dalle nuove azioni e regole, a meno che una regola salvata non ne indichi un'altra.</sys:String>
     <sys:String x:Key="SettingsView_ReservedCpuSetsWarning">I CPU Set riservati sono qui in sola lettura. Sono globali, richiedono un riavvio e sono destinati a dispositivi Soft Real-Time dedicati; una configurazione incompleta può causare malfunzionamenti seri.</sys:String>
     <sys:String x:Key="SettingsView_ReservedCpuSetsTooltip">ThreadPilot non modifica ReservedCpuSets. Le modalità per processo sopra indicate sono indipendenti da questa configurazione globale di Windows.</sys:String>
     <sys:String x:Key="SettingsView_ReservedCpuSetsUnknown">CPU Set riservati: stato non disponibile.</sys:String>
@@ -883,16 +882,17 @@
     <sys:String x:Key="Rules_StatusFailedFormat">Non riuscita: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">accesso negato</sys:String>
     <sys:String x:Key="Rules_StatusProtected">bloccata dalla protezione del processo</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">Scorciatoie globali</sys:String>
+    <sys:String x:Key="SettingsView_Shortcuts">Scorciatoie</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutsDescription">Funzionano in qualsiasi programma. Seleziona una combinazione per modificarla.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Mostra o nascondi ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Attiva o disattiva il monitoraggio automatico</sys:String>
     <sys:String x:Key="SettingsView_ShortcutPerformance">Passa al piano Prestazioni elevate</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutOpenTrayMenu">Apri menu dell’area di notifica</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutOpenTrayMenu">Apri il menu dell'area di notifica</sys:String>
     <sys:String x:Key="SettingsView_ShortcutTweaks">Apri Ottimizzazioni di sistema</sys:String>
     <sys:String x:Key="SettingsView_ShortcutApplyGameMask">Applica la maschera CPU al gioco in primo piano</sys:String>
     <sys:String x:Key="SettingsView_ShortcutClearGameMask">Rimuovi la maschera CPU dal gioco in primo piano</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCpuMask">Maschera CPU per la scorciatoia</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Usata dalla scorciatoia che applica una maschera al gioco in primo piano, senza uscirne.</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Usata dalla scorciatoia «Applica la maschera CPU al gioco in primo piano». Se non ne scegli una, quella scorciatoia non applica nulla.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutKey">Tasto della scorciatoia</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">Impossibile usare {0}. Scegli un tasto con un modificatore e una combinazione disponibile.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>
