@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- Keyboard focus now stays inside the startup notices and the unsaved-settings dialog: Tab used to move to the controls behind them (#222).
 - Saving settings, rules and the Game Boost journal now waits out a file held for a moment by another program, such as an antivirus scan, instead of failing at once.
 - Rules and core masks can have a color (preset swatches or HEX, off by default). Processes they match show it in the Processes list, with a dot and a bold name while the rule is enabled and a ring while it is disabled. Also `tp rule add|edit --color` and `tp mask create|edit --color` (#307, [details](cpu-assignment.md#color-tags)).
 - Rules: an optional, per-rule **CPU load condition**. The rule's CPU priority is applied only after the program has used at least a set share of all processors for a set time, and the previous priority comes back when the load stays lower for as long, when the rule changes or when ThreadPilot closes. One change per running instance; preview mode (the default) only records when it would act. Also `tp rule add|edit --cpu-above --cpu-seconds --cpu-preview` (#227, [details](cli.md#cpu-load-condition)).
