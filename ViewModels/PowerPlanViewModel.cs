@@ -7,6 +7,7 @@ namespace ThreadPilot.ViewModels
     using System.Threading;
     using System.Threading.Tasks;
     using System.Windows.Input;
+    using System.Windows.Threading;
     using CommunityToolkit.Mvvm.ComponentModel;
     using CommunityToolkit.Mvvm.Input;
     using Microsoft.Extensions.Logging;
@@ -209,8 +210,12 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
-            this.SetStatus(UiText.Text("Msg_PowerPlan_PowerModeFailed", "Windows did not change the power mode."), false);
-            this.ReadPowerMode();
+            var message = UiText.Text("Msg_PowerPlan_PowerModeFailed", "Windows did not change the power mode.");
+            this.SetStatus(message, false);
+            this.SetError(message);
+
+            // Afterwards: a selector that is still changing ignores the value it is told to go back to.
+            _ = Dispatcher.CurrentDispatcher.InvokeAsync(this.ReadPowerMode);
         }
 
         [RelayCommand]

@@ -1,6 +1,9 @@
 namespace ThreadPilot.Core.Tests
 {
     using System.Collections.ObjectModel;
+    using System.Windows.Controls;
+    using System.Windows.Controls.Primitives;
+    using System.Windows.Threading;
     using Microsoft.Extensions.Logging.Abstractions;
     using Moq;
     using ThreadPilot.Models;
@@ -66,6 +69,39 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public void PowerModeSelector_NeverShowsAModeWindowsDoesNotHave()
+        {
+            var current = PowerModeService.Balanced;
+            var modes = new Mock<IPowerModeService>();
+            modes.SetupGet(service => service.IsSupported).Returns(true);
+            modes.Setup(service => service.GetCurrent()).Returns(() => current);
+            var shown = new List<int>();
+            PowerPlanViewModel? viewModel = null;
+
+            RunOnStaThread(() =>
+            {
+                viewModel = new Harness().CreateViewModel(powerModes: modes.Object);
+                viewModel.ReadPowerMode();
+                var selector = new ComboBox { DataContext = viewModel, DisplayMemberPath = nameof(PowerModeOption.Name) };
+                selector.SetBinding(ItemsControl.ItemsSourceProperty, nameof(viewModel.PowerModeOptions));
+                selector.SetBinding(Selector.SelectedItemProperty, nameof(viewModel.SelectedPowerMode));
+                shown.Add(selector.SelectedIndex);
+
+                selector.SelectedIndex = 2; // refused: Select returns false
+                Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+                shown.Add(selector.SelectedIndex); // SelectedItem is already right when the entry on screen is not
+
+                current = PowerModeService.BestEfficiency; // a rule or the change from mains to battery
+                viewModel.ReadPowerMode();
+                shown.Add(selector.SelectedIndex);
+            });
+
+            Assert.Equal([1, 1, 0], shown);
+            Assert.Equal("Windows did not change the power mode.", viewModel?.ErrorMessage);
+            modes.Verify(service => service.Select(It.IsAny<Guid>()), Times.Once);
+        }
+
+        [Fact]
         public async Task SetActivePlanCommand_ShowsSuccessStatusAndLogs()
         {
             var harness = new Harness();
@@ -108,6 +144,26 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal("Refreshed power plan list", entry.Message);
         }
 
+        private static void RunOnStaThread(Action action)
+        {
+            Exception? failure = null;
+            var thread = new Thread(() =>
+            {
+                try
+                {
+                    action();
+                }
+                catch (Exception ex)
+                {
+                    failure = ex;
+                }
+            });
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            thread.Join();
+            Assert.True(failure == null, failure?.ToString());
+        }
+
         private sealed class Harness
         {
             public const string ActiveGuid = "381b4222-f694-41f0-9685-ff5bb260df2e";
@@ -141,12 +197,13 @@ namespace ThreadPilot.Core.Tests
                     .ReturnsAsync(deleteSucceeds);
             }
 
-            public PowerPlanViewModel CreateViewModel() =>
+            public PowerPlanViewModel CreateViewModel(IPowerModeService? powerModes = null) =>
                 new(
                     NullLogger<PowerPlanViewModel>.Instance,
                     this.PowerPlan.Object,
                     this.Logging.Object,
-                    this.Audit);
+                    this.Audit,
+                    powerModes: powerModes);
         }
     }
 }
