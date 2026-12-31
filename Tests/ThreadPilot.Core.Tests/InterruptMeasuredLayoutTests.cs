@@ -193,7 +193,7 @@ namespace ThreadPilot.Core.Tests
             new($@"PCI\{deviceClass}", deviceClass, deviceClass, true, true, false, null, mask == 0 ? 0 : InterruptDevice.SpecifiedProcessorsPolicy, mask);
 
         private static DriverInterruptLoad Load(string driver, string[] devices, params (int Cpu, double Milliseconds)[] cpus) =>
-            new(driver, devices, 0, 0, 0, 0, 0, 0, cpus.ToDictionary(entry => entry.Cpu, entry => entry.Milliseconds));
+            new(driver, devices, 0, 0, 0, 0, 0, 0, 0, cpus.ToDictionary(entry => entry.Cpu, entry => entry.Milliseconds));
 
         /// <summary>Two equal rounds over the candidate cores of the whole CPU: 300 µs/s and 10 µs unless given.</summary>
         private static CoreMeasurement Measure(CpuTopologySnapshot topology, Dictionary<int, double>? load = null, Dictionary<int, double>? wake = null)

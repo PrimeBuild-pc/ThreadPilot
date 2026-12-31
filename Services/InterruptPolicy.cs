@@ -17,6 +17,14 @@ namespace ThreadPilot.Services
 
         private const int MinimumLayoutCores = 3;
 
+        // A fifth core for the USB controllers without the mouse only when at least one more stays free of interrupts.
+        private const int SeparateUsbMinimumCores = 6;
+
+        // Microsoft: "DPCs should not run longer than 100 microseconds and ISRs should not run longer than 25 microseconds".
+        // https://learn.microsoft.com/windows-hardware/drivers/devtest/example-15--measuring-dpc-isr-time
+        private const double DpcGuidanceMicroseconds = 100;
+        private const double IsrGuidanceMicroseconds = 25;
+
         private const double HotCoreAverageFactor = 2.0;
 
         private const double HotCoreMinimumPercent = 1.0;
@@ -39,6 +47,14 @@ namespace ThreadPilot.Services
 
         // Devices built into the PC share this container, so it does not identify one physical device.
         private static readonly Guid BuiltInContainer = new("00000000-0000-0000-ffff-ffffffffffff");
+
+        /// <summary>Whether one DPC or ISR of the driver ran longer than Microsoft recommends. On another core it would run as long.</summary>
+        public static bool ExceedsDurationGuidance(DriverInterruptLoad driver)
+        {
+            ArgumentNullException.ThrowIfNull(driver);
+
+            return driver.LongestDpcMicroseconds > DpcGuidanceMicroseconds || driver.LongestIsrMicroseconds > IsrGuidanceMicroseconds;
+        }
 
         /// <summary>Whether a mask may be written for this device on this topology.</summary>
         public static InterruptGuardResult CheckAffinity(InterruptDevice device, ulong mask, CpuTopologySnapshot topology)
@@ -135,7 +151,8 @@ namespace ThreadPilot.Services
 
         /// <summary>
         /// Suggested one-core-per-role layout, never CPU 0, outside gameMask, non-V-Cache CCD on asymmetric parts.
-        /// The controllers in usbAudio (see FindUsbAudioControllers) get the audio core instead of the USB core.
+        /// With usb (see FindUsbControllerUse) the controllers with audio only get the audio core, and the one with the mouse
+        /// does not share the USB core with the others when enough cores are left.
         /// A usable measurement (see BasisOf) only changes the order of the cores those rules leave. A role that is already on
         /// a core as good as the suggested one stays there.
         /// </summary>
@@ -143,13 +160,15 @@ namespace ThreadPilot.Services
             CpuTopologySnapshot topology,
             IReadOnlyList<InterruptDevice> devices,
             ulong gameMask,
-            IReadOnlyDictionary<string, string>? usbAudio = null,
+            UsbControllerUse? usb = null,
             CoreMeasurement? measurement = null)
         {
             ArgumentNullException.ThrowIfNull(topology);
             ArgumentNullException.ThrowIfNull(devices);
 
             var placed = new List<(InterruptDevice Device, InterruptRole Role, InterruptLayoutSkip? Skip, string? AudioNames)>();
+            bool HasMouse(InterruptDevice device) => usb?.Mouse.Contains(device.InstanceId) == true;
+            var mouseKnown = devices.Any(device => device.Working && HasMouse(device));
             foreach (var device in devices)
             {
                 // A spread policy from the INF is kept (CheckAffinity refuses it), so it never enters the layout.
@@ -159,9 +178,13 @@ namespace ThreadPilot.Services
                 }
 
                 string? audioNames = null;
-                if (role == InterruptRole.Usb && usbAudio?.TryGetValue(device.InstanceId, out audioNames) == true)
+                if (role == InterruptRole.Usb && usb?.Audio.TryGetValue(device.InstanceId, out audioNames) == true)
                 {
                     role = InterruptRole.Audio;
+                }
+                else if (role == InterruptRole.Usb && mouseKnown && !HasMouse(device))
+                {
+                    role = InterruptRole.UsbOther;
                 }
 
                 var skip = !device.Working ? InterruptLayoutSkip.Disabled
@@ -171,13 +194,20 @@ namespace ThreadPilot.Services
                 placed.Add((device, role, skip, audioNames));
             }
 
+            var separateUsb = placed.Any(row => row.Role == InterruptRole.UsbOther && row.Skip == null)
+                && LayoutCandidates(topology, gameMask).Count >= SeparateUsbMinimumCores;
+            if (!separateUsb)
+            {
+                placed = placed.Select(row => row.Role == InterruptRole.UsbOther ? row with { Role = InterruptRole.Usb } : row).ToList();
+            }
+
             // The mask a role is on now, when every device with a fixed core agrees.
             var current = placed
                 .Where(row => row.Skip == null && row.Device.HasAffinity)
                 .GroupBy(row => row.Role)
                 .Where(group => group.Select(row => row.Device.AffinityMask).Distinct().Count() == 1)
                 .ToDictionary(group => group.Key, group => group.First().Device.AffinityMask);
-            if (PlanCores(topology, gameMask, measurement, current) is not { } cpuByRole)
+            if (PlanCores(topology, gameMask, measurement, current, separateUsb) is not { } cpuByRole)
             {
                 return [];
             }
@@ -190,7 +220,8 @@ namespace ThreadPilot.Services
                     1UL << cpuByRole[row.Role],
                     row.Skip == null && row.Device.HasAffinity && row.Device.AffinityMask == 1UL << cpuByRole[row.Role],
                     row.Skip,
-                    row.AudioNames))
+                    row.AudioNames,
+                    usb?.MouseShared.GetValueOrDefault(row.Device.InstanceId)))
                 .ToList();
         }
 
@@ -209,19 +240,17 @@ namespace ThreadPilot.Services
         }
 
         /// <summary>
-        /// PCI controllers with a default audio endpoint on a USB device below them and no mouse or keyboard, with the
-        /// endpoint names. An endpoint and its USB device share the container ID. A keyboard in that container is the media
+        /// PCI controllers with a mouse, or with a default audio endpoint on a USB device below them. An endpoint and its USB device share the container ID. A keyboard in that container is the media
         /// keys of the headset, not input; a mouse is, because keyboards with a sound card declare one.
-        /// Anything unreadable that could be an input device rules its controller out, or all of them when its place is unknown.
+        /// Anything unreadable that could be an input device counts as one, and gives no result at all when its place is unknown.
         /// </summary>
-        public static IReadOnlyDictionary<string, string> FindUsbAudioControllers(
+        public static UsbControllerUse FindUsbControllerUse(
             IReadOnlyList<DeviceNode>? nodes,
             IReadOnlyList<string>? defaultAudioIds)
         {
-            var none = new Dictionary<string, string>();
-            if (nodes == null || defaultAudioIds == null)
+            if (nodes == null)
             {
-                return none;
+                return UsbControllerUse.None;
             }
 
             var byId = new Dictionary<string, DeviceNode>(StringComparer.OrdinalIgnoreCase);
@@ -230,16 +259,14 @@ namespace ThreadPilot.Services
                 byId.TryAdd(node.InstanceId, node);
             }
 
-            var endpoints = defaultAudioIds
+            var endpoints = (defaultAudioIds ?? [])
                 .Select(id => byId.GetValueOrDefault(AudioEndpointPrefix + id))
                 .OfType<DeviceNode>()
                 .Where(endpoint => endpoint.ContainerId is { } container && container != Guid.Empty && container != BuiltInContainer)
                 .ToList();
-            if (endpoints.Count == 0)
-            {
-                return none;
-            }
 
+            var mice = new List<(string Controller, bool Boot, bool Separate)>();
+            var withUnknown = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var withInput = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var audio = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
             foreach (var node in nodes)
@@ -257,7 +284,7 @@ namespace ThreadPilot.Services
                 var (complete, controller) = FindPciAncestor(node, byId);
                 if (couldBeInput && !complete)
                 {
-                    return none;
+                    return UsbControllerUse.None;
                 }
 
                 if (controller == null)
@@ -268,6 +295,15 @@ namespace ThreadPilot.Services
                 if (couldBeInput)
                 {
                     withInput.Add(controller);
+                    if (node.ClassGuid == null)
+                    {
+                        withUnknown.Add(controller);
+                    }
+                    else if (node.ClassGuid == MouseClass)
+                    {
+                        // The mouse part of the audio device itself (a keyboard with a sound card) cannot be plugged in elsewhere.
+                        mice.Add((controller, node.ParentId is { } id && byId.GetValueOrDefault(id)?.BootMouse == true, ofNode.Count == 0));
+                    }
                 }
 
                 if (isUsbAudio)
@@ -281,9 +317,26 @@ namespace ThreadPilot.Services
                 }
             }
 
-            return audio
-                .Where(entry => !withInput.Contains(entry.Key))
+            Dictionary<string, string> AudioOn(Func<string, bool> controller) => audio
+                .Where(entry => controller(entry.Key))
                 .ToDictionary(entry => entry.Key, entry => string.Join(", ", entry.Value), StringComparer.OrdinalIgnoreCase);
+
+            // Many gaming keyboards add a mouse function. Real mice normally declare the boot protocol, so with one of those the rest is ignored.
+            if (mice.Exists(mouse => mouse.Boot))
+            {
+                mice.RemoveAll(mouse => !mouse.Boot);
+            }
+
+            var withMouse = mice.Select(mouse => mouse.Controller).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var withSeparateMouse = mice.Where(mouse => mouse.Separate).Select(mouse => mouse.Controller).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+            // With a mouse found, a controller with something unreadable is not moved away from it: it could be another mouse.
+            if (withMouse.Count > 0)
+            {
+                withMouse.UnionWith(withUnknown);
+            }
+
+            return new UsbControllerUse(AudioOn(id => !withInput.Contains(id)), withMouse, AudioOn(withSeparateMouse.Contains));
         }
 
         /// <summary>Devices with a fixed interrupt affinity that overlaps the game's cores.</summary>
@@ -455,7 +508,8 @@ namespace ThreadPilot.Services
             CpuTopologySnapshot topology,
             ulong gameMask,
             CoreMeasurement? measurement = null,
-            IReadOnlyDictionary<InterruptRole, ulong>? current = null)
+            IReadOnlyDictionary<InterruptRole, ulong>? current = null,
+            bool separateUsb = false)
         {
             var candidates = RankedCandidates(topology, gameMask, measurement);
             if (candidates.Count < MinimumLayoutCores)
@@ -467,6 +521,10 @@ namespace ThreadPilot.Services
             InterruptRole[] roles = shared
                 ? [InterruptRole.Gpu, InterruptRole.Usb, InterruptRole.Network]
                 : [InterruptRole.Gpu, InterruptRole.Usb, InterruptRole.Network, InterruptRole.Audio];
+            if (separateUsb)
+            {
+                roles = [.. roles, InterruptRole.UsbOther];
+            }
 
             // First the roles that can stay: moving one to an equally good core would only follow the noise.
             var plan = new Dictionary<InterruptRole, int>();

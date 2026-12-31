@@ -1045,6 +1045,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">مضبوط بالفعل</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">سيُضبط</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. على نواة الصوت لأنها تحمل {1} دون فأرة أو لوحة مفاتيح</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}. ليست على نواة وحدة تحكم USB التي عليها الفأرة</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}. تشترك الفأرة في وحدة التحكم هذه مع {1}: إن أمكن، انقل أحدهما إلى منفذ USB تابع لوحدة تحكم أخرى</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">البرامج {0:F1}% · التعريفات {1:F1}% · {2:N0} مقاطعة/ثانية</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">قائم على الخطوط</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">غير متوفر</sys:String>
@@ -1111,6 +1113,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">تعذر تتبع التعريفات: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} ms/s</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/s · {1:N0} DPC/s · الأطول {2:N0} µs · غالبًا CPU {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">أطول مما توصي به Microsoft ‏(DPC ‏100 µs، ‏ISR ‏25 µs): أطول DPC ‏{0:0.#} µs، أطول ISR ‏{1:0.#} µs. قد لا يفيد تغيير النواة.</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">التعريف {0}: {1:F2} ms/s من وقت المقاطعات، غالبًا على CPU {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">هل تريد تعطيل {0}؟ سيتوقف عن العمل حتى تعيد تفعيله هنا أو في «إدارة الأجهزة». {1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">هل تريد إعادة تشغيل {0} الآن ليسري التغيير دون إعادة تشغيل Windows؟ {1} ثم يقيس ThreadPilot مجددًا.</sys:String>

@@ -14,6 +14,9 @@ namespace ThreadPilot.Models
         Usb,
         Network,
         Audio,
+
+        /// <summary>Only in a layout: USB controllers without the mouse, kept off the core of the one that has it.</summary>
+        UsbOther,
     }
 
     /// <summary>Interrupt types a PCI function supports in hardware (DevProp_PciDevice_InterruptType_* in pciprop.h).</summary>
@@ -88,13 +91,27 @@ namespace ThreadPilot.Models
 
     /// <summary>
     /// A present device of the Windows device tree. ContainerId is shared by every function of one physical device.
-    /// Null values could not be read, or Windows has none.
+    /// Null values could not be read, or Windows has none. BootMouse: a USB interface that declares itself a mouse.
     /// </summary>
-    public sealed record DeviceNode(string InstanceId, string? ParentId, System.Guid? ClassGuid, System.Guid? ContainerId, string Name);
+    public sealed record DeviceNode(string InstanceId, string? ParentId, System.Guid? ClassGuid, System.Guid? ContainerId, string Name, bool BootMouse = false);
+
+    /// <summary>
+    /// What is plugged into the USB controllers, by PCI instance ID. Audio: a default playback or recording device and no mouse
+    /// or keyboard, with the audio names. Mouse: the controllers with a mouse. MouseShared: those where the mouse and another
+    /// device with default audio are together, with the audio names. Empty when anything needed cannot be read.
+    /// </summary>
+    public sealed record UsbControllerUse(
+        IReadOnlyDictionary<string, string> Audio,
+        IReadOnlySet<string> Mouse,
+        IReadOnlyDictionary<string, string> MouseShared)
+    {
+        public static UsbControllerUse None { get; } =
+            new(new Dictionary<string, string>(), new HashSet<string>(), new Dictionary<string, string>());
+    }
 
     /// <summary>
     /// One device of a suggested layout and whether its affinity already matches. UsbAudio names the default audio devices
-    /// that put a USB controller on the audio core.
+    /// that put a USB controller on the audio core, MouseSharedWith those that share the controller of the mouse.
     /// </summary>
     public sealed record InterruptLayoutRow(
         InterruptDevice Device,
@@ -103,7 +120,8 @@ namespace ThreadPilot.Models
         ulong Mask,
         bool AlreadySet,
         InterruptLayoutSkip? Skip = null,
-        string? UsbAudio = null);
+        string? UsbAudio = null,
+        string? MouseSharedWith = null);
 
     /// <summary>Why a write is refused; Allowed when it may proceed.</summary>
     public enum InterruptGuardResult
@@ -139,7 +157,7 @@ namespace ThreadPilot.Models
     /// <summary>
     /// Interrupt and DPC work of one kernel driver over a trace. Driver is the module base name (e.g. "amdkmdag.sys");
     /// InstanceIds are the present PCI devices whose service is that driver (empty for non-PCI drivers such as ndis.sys).
-    /// CpuMilliseconds is the ISR + DPC time on each logical CPU where the driver ran.
+    /// The longest times are single runs. CpuMilliseconds is the ISR + DPC time on each logical CPU where the driver ran.
     /// </summary>
     public sealed record DriverInterruptLoad(
         string Driver,
@@ -148,7 +166,8 @@ namespace ThreadPilot.Models
         long DpcCount,
         double IsrMilliseconds,
         double DpcMilliseconds,
-        double HighestExecutionMicroseconds,
+        double LongestIsrMicroseconds,
+        double LongestDpcMicroseconds,
         int BusiestCpu,
         IReadOnlyDictionary<int, double>? CpuMilliseconds = null);
 

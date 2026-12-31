@@ -1,5 +1,5 @@
 /*
- * ThreadPilot - which USB controllers carry the default audio device and no mouse or keyboard, with fake device trees.
+ * ThreadPilot - which USB controllers carry the default audio device or the mouse, with fake device trees.
  */
 namespace ThreadPilot.Core.Tests
 {
@@ -43,7 +43,10 @@ namespace ThreadPilot.Core.Tests
             new(@"SWD\MMDEVAPI\" + id, @"SWD\MMDEVAPI\ROOT", Other, container, name);
 
         private static IReadOnlyDictionary<string, string> Find(List<DeviceNode> nodes, params string[] defaults) =>
-            InterruptPolicy.FindUsbAudioControllers(nodes, defaults);
+            Use(nodes, defaults).Audio;
+
+        private static UsbControllerUse Use(List<DeviceNode> nodes, params string[] defaults) =>
+            InterruptPolicy.FindUsbControllerUse(nodes, defaults);
 
         [Fact]
         public void ControllerWithOnlyTheDefaultPlaybackDevice_IsFoundThroughTheHubs()
@@ -112,9 +115,13 @@ namespace ThreadPilot.Core.Tests
         [Fact]
         public void UnreadableTreeOrEndpoints_FindNothing()
         {
-            Assert.Empty(InterruptPolicy.FindUsbAudioControllers(null, [PlaybackId]));
-            Assert.Empty(InterruptPolicy.FindUsbAudioControllers(Tree(), null));
-            Assert.Empty(InterruptPolicy.FindUsbAudioControllers([], [PlaybackId]));
+            Assert.Same(UsbControllerUse.None, InterruptPolicy.FindUsbControllerUse(null, [PlaybackId]));
+            Assert.Empty(InterruptPolicy.FindUsbControllerUse([], [PlaybackId]).Audio);
+
+            // The mouse is found without the audio endpoints.
+            var use = InterruptPolicy.FindUsbControllerUse(Tree(), null);
+            Assert.Empty(use.Audio);
+            Assert.Equal([Xhci2], use.Mouse);
         }
 
         [Fact]
@@ -154,7 +161,7 @@ namespace ThreadPilot.Core.Tests
             var topology = TopologyFixtures.Amd([8], [96UL * 1024 * 1024]);
             InterruptDevice[] devices = [Usb(Xhci1), Usb(Xhci2)];
 
-            var rows = InterruptPolicy.PlanLayout(topology, devices, 0, Find(Tree(), PlaybackId));
+            var rows = InterruptPolicy.PlanLayout(topology, devices, 0, Use(Tree(), PlaybackId));
 
             Assert.Equal([InterruptRole.Audio, InterruptRole.Usb], rows.Select(row => row.Role));
             Assert.Equal([8, 12], rows.Select(row => row.Cpu));
@@ -170,13 +177,92 @@ namespace ThreadPilot.Core.Tests
         public void PlanLayout_AlreadyOnTheAudioCore_AndDisabledController()
         {
             var topology = TopologyFixtures.Amd([8], [96UL * 1024 * 1024]);
-            var audio = Find(Tree(), PlaybackId);
+            var audio = Use(Tree(), PlaybackId);
 
             var set = Usb(Xhci1) with { Policy = InterruptDevice.SpecifiedProcessorsPolicy, AffinityMask = 1UL << 8 };
             Assert.True(Assert.Single(InterruptPolicy.PlanLayout(topology, [set], 0, audio)).AlreadySet);
 
             var disabled = Usb(Xhci1) with { Working = false };
             Assert.Equal(InterruptLayoutSkip.Disabled, Assert.Single(InterruptPolicy.PlanLayout(topology, [disabled], 0, audio)).Skip);
+        }
+
+        [Fact]
+        public void MouseNextToTheDac_IsReportedAsShared()
+        {
+            var use = Use(Tree(new DeviceNode(@"HID\EXTRA\1", @"USB\ROOT_HUB30\1", Mouse, Guid.NewGuid(), "Mouse")), PlaybackId);
+
+            Assert.Equal([Xhci1, Xhci2], use.Mouse.Order());
+            Assert.Equal((Xhci1, "Headphones (DAC)"), (Assert.Single(use.MouseShared).Key, use.MouseShared[Xhci1]));
+            Assert.Empty(use.Audio);
+            Assert.Empty(Use(Tree(), PlaybackId).MouseShared);
+        }
+
+        [Fact]
+        public void MouseFunctionOfAKeyboard_DoesNotCountNextToARealMouse()
+        {
+            // The keyboard with a mouse function is next to the DAC, the mouse on the other controller.
+            var nodes = Tree(new DeviceNode(@"HID\KEYBOARD&COL04\1", @"USB\ROOT_HUB30\1", Mouse, Guid.NewGuid(), "HID-compliant mouse"));
+            nodes = nodes.Select(node => node.InstanceId == @"USB\MOUSE\1" ? node with { BootMouse = true } : node).ToList();
+
+            var use = Use(nodes, PlaybackId);
+
+            Assert.Equal([Xhci2], use.Mouse);
+            Assert.Empty(use.MouseShared);
+
+            // It still keeps its controller off the audio core.
+            Assert.Empty(use.Audio);
+        }
+
+        [Fact]
+        public void KeyboardOrTheMouseOfTheDacItself_IsNoSharedMouse()
+        {
+            Assert.Empty(Use(Tree(new DeviceNode(@"HID\EXTRA\1", @"USB\ROOT_HUB30\1", Keyboard, Guid.NewGuid(), "Keyboard")), PlaybackId).MouseShared);
+
+            // One physical device: it cannot be moved away from itself.
+            Assert.Empty(Use(Tree(new DeviceNode(@"HID\DAC&MI_03\1", @"USB\DAC\1", Mouse, Dac, "HID-compliant mouse")), PlaybackId).MouseShared);
+        }
+
+        [Fact]
+        public void UnknownDevice_CountsAsAMouseOnlyNextToAKnownOne()
+        {
+            var unknown = new DeviceNode(@"USB\UNKNOWN\1", @"USB\ROOT_HUB30\1", null, Guid.NewGuid(), "Unknown");
+
+            Assert.Equal([Xhci1, Xhci2], Use(Tree(unknown)).Mouse.Order());
+            Assert.Empty(Use(Tree(unknown).Where(node => node.ClassGuid != Mouse).ToList()).Mouse);
+        }
+
+        [Fact]
+        public void PlanLayout_MouseControllerDoesNotShareTheUsbCore()
+        {
+            var topology = TopologyFixtures.Amd([8], [96UL * 1024 * 1024]);
+            InterruptDevice[] devices = [Usb(Xhci1), Usb(Xhci2)];
+
+            var rows = InterruptPolicy.PlanLayout(topology, devices, 0, Use(Tree()));
+
+            Assert.Equal([InterruptRole.UsbOther, InterruptRole.Usb], rows.Select(row => row.Role));
+            Assert.Equal([6, 12], rows.Select(row => row.Cpu));
+
+            // Already there: nothing moves.
+            var set = rows.Select(row => row.Device with { Policy = InterruptDevice.SpecifiedProcessorsPolicy, AffinityMask = row.Mask }).ToArray();
+            Assert.All(InterruptPolicy.PlanLayout(topology, set, 0, Use(Tree())), row => Assert.True(row.AlreadySet));
+        }
+
+        [Fact]
+        public void PlanLayout_WithoutASpareCoreOrAWorkingMouseController_KeepsOneUsbCore()
+        {
+            InterruptDevice[] devices = [Usb(Xhci1), Usb(Xhci2)];
+            var eight = TopologyFixtures.Amd([8], [96UL * 1024 * 1024]);
+            void AllOnTheUsbCore(IReadOnlyList<InterruptLayoutRow> rows)
+            {
+                Assert.All(rows, row => Assert.Equal(InterruptRole.Usb, row.Role));
+                Assert.Single(rows.Select(row => row.Cpu).Distinct());
+            }
+
+            AllOnTheUsbCore(InterruptPolicy.PlanLayout(TopologyFixtures.Amd([6], [32UL * 1024 * 1024]), devices, 0, Use(Tree())));
+
+            // The game holds two cores: five are left.
+            AllOnTheUsbCore(InterruptPolicy.PlanLayout(eight, devices, 0b1111_0000, Use(Tree())));
+            AllOnTheUsbCore(InterruptPolicy.PlanLayout(eight, [devices[0], devices[1] with { Working = false }], 0, Use(Tree())));
         }
 
         private static InterruptDevice Usb(string id) => new(id, "xHCI", "USB", true, true, true, null, 0, 0);

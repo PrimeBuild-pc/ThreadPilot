@@ -71,7 +71,7 @@ namespace ThreadPilot.ViewModels
         private IReadOnlyList<InterruptDevice> devices = [];
         private IReadOnlyList<NetworkRssInfo> adapters = [];
         private IReadOnlyList<InterruptLayoutRow>? layoutPlan;
-        private IReadOnlyDictionary<string, string>? layoutUsbAudio;
+        private UsbControllerUse? layoutUsb;
         private CoreMeasurement? coreMeasurement;
         private readonly HashSet<string> writtenSinceOpen = new(StringComparer.OrdinalIgnoreCase);
         private readonly HashSet<string> restartedSinceOpen = new(StringComparer.OrdinalIgnoreCase);
@@ -328,7 +328,7 @@ namespace ThreadPilot.ViewModels
 
             try
             {
-                this.layoutUsbAudio = await this.ReadUsbAudioAsync();
+                this.layoutUsb = await this.ReadUsbAsync();
                 this.PlanLayout();
             }
             catch (Exception ex)
@@ -614,7 +614,7 @@ namespace ThreadPilot.ViewModels
         }
 
         private void PlanLayout() => this.SetLayoutPlan(
-            InterruptPolicy.PlanLayout(this.topology!, this.devices, this.gameMask, this.layoutUsbAudio, this.coreMeasurement));
+            InterruptPolicy.PlanLayout(this.topology!, this.devices, this.gameMask, this.layoutUsb, this.coreMeasurement));
 
         private void BuildCoreRows()
         {
@@ -658,16 +658,16 @@ namespace ThreadPilot.ViewModels
                 .Aggregate(0UL, (mask, index) => mask | (1UL << index)) ?? 0;
         }
 
-        /// <summary>Read for every plan, because the default audio device can change while the page is open; null when unreadable.</summary>
-        private async Task<IReadOnlyDictionary<string, string>?> ReadUsbAudioAsync()
+        /// <summary>Read for every plan, because the USB devices and the default audio device can change while the page is open; null when unreadable.</summary>
+        private async Task<UsbControllerUse?> ReadUsbAsync()
         {
             try
             {
-                return await this.diagnostics.GetUsbAudioControllersAsync();
+                return await this.diagnostics.GetUsbControllerUseAsync();
             }
             catch (Exception ex)
             {
-                this.Logger.LogWarning(ex, "USB audio controllers could not be read; they stay on the USB core");
+                this.Logger.LogWarning(ex, "USB devices could not be read; every USB controller stays on the USB core");
                 return null;
             }
         }
@@ -898,7 +898,9 @@ namespace ThreadPilot.ViewModels
                 ? this.Localize("Interrupts_DriverTraceFailedFormat", "Drivers could not be traced: {0}", error)
                 : string.Empty;
             var seconds = Math.Max(0.001, (this.trace?.Duration ?? MeasureDuration).TotalSeconds);
-            var top = drivers.Take(MaxDriverRows).ToList();
+
+            // A long but rare DPC adds little time, so those drivers are listed whatever their place.
+            var top = drivers.Where((driver, index) => index < MaxDriverRows || InterruptPolicy.ExceedsDurationGuidance(driver)).ToList();
             var largest = top.Count == 0 ? 0 : top.Max(driver => driver.IsrMilliseconds + driver.DpcMilliseconds);
             foreach (var driver in top)
             {
@@ -912,9 +914,16 @@ namespace ThreadPilot.ViewModels
                         "{0:N0} ISR/s · {1:N0} DPC/s · longest {2:N0} µs · mostly CPU {3}",
                         driver.IsrCount / seconds,
                         driver.DpcCount / seconds,
-                        driver.HighestExecutionMicroseconds,
+                        Math.Max(driver.LongestIsrMicroseconds, driver.LongestDpcMicroseconds),
                         driver.BusiestCpu),
-                    largest <= 0 ? 0 : DriverBarWidth * total / largest));
+                    largest <= 0 ? 0 : DriverBarWidth * total / largest,
+                    InterruptPolicy.ExceedsDurationGuidance(driver)
+                        ? this.Localize(
+                            "Interrupts_DriverOverGuidanceFormat",
+                            "Longer than Microsoft recommends (DPC 100 µs, ISR 25 µs): longest DPC {0:0.#} µs, longest ISR {1:0.#} µs. Changing core may not help.",
+                            driver.LongestDpcMicroseconds,
+                            driver.LongestIsrMicroseconds)
+                        : string.Empty));
             }
 
             if (top.Count == 0)
@@ -1077,13 +1086,29 @@ namespace ThreadPilot.ViewModels
                         status,
                         row.UsbAudio);
                 }
+                else if (row.Skip == null && row.MouseSharedWith != null)
+                {
+                    status = this.Localize(
+                        "Interrupts_LayoutMouseSharedFormat",
+                        "{0}. The mouse shares this controller with {1}: if you can, move one of them to a USB port of another controller",
+                        status,
+                        row.MouseSharedWith);
+                }
+                else if (row.Skip == null && row.Role == InterruptRole.UsbOther)
+                {
+                    status = this.Localize(
+                        "Interrupts_LayoutUsbOtherFormat",
+                        "{0}. Not on the core of the USB controller with the mouse",
+                        status);
+                }
 
                 this.LayoutRows.Add(new InterruptLayoutPreviewRow(
                     this.DisplayName(row.Device),
                     row.Device.HasAffinity ? FormatCpus(row.Device.AffinityMask) : driverDefault,
                     row.Skip == null ? "CPU " + row.Cpu.ToString(CultureInfo.InvariantCulture) : "–",
                     status,
-                    row.Skip == null && !row.AlreadySet));
+                    row.Skip == null && !row.AlreadySet,
+                    row.Skip == null && row.MouseSharedWith != null));
             }
 
             this.HasLayoutPreview = this.LayoutRows.Count > 0;
@@ -1430,14 +1455,14 @@ namespace ThreadPilot.ViewModels
     /// <summary>A device whose explicit affinity includes a CPU; the id links to its card.</summary>
     public sealed record PlacementDevice(string InstanceId, string Name, string LinkName);
 
-    public sealed record DriverLoadRow(string Driver, string DevicesText, string TimeText, string DetailText, double ShareWidth);
+    public sealed record DriverLoadRow(string Driver, string DevicesText, string TimeText, string DetailText, double ShareWidth, string WarningText);
 
     public sealed record CpuChoice(int Cpu, string Label)
     {
         public override string ToString() => this.Label;
     }
 
-    public sealed record InterruptLayoutPreviewRow(string DeviceName, string FromText, string CpuText, string StatusText, bool WillChange);
+    public sealed record InterruptLayoutPreviewRow(string DeviceName, string FromText, string CpuText, string StatusText, bool WillChange, bool HasWarning = false);
 
     /// <summary>Measured numbers of one core, one value per round.</summary>
     public sealed record CoreMeasurementRow(string CpuText, string FixedText, string WakeText);

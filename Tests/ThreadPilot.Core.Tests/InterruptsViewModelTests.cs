@@ -151,8 +151,8 @@ namespace ThreadPilot.Core.Tests
             var harness = new Harness();
             harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>()))
                 .ReturnsAsync([Device("XHCI1", deviceClass: "USB"), Device("XHCI2", deviceClass: "USB")]);
-            harness.Diagnostics.Setup(service => service.GetUsbAudioControllersAsync(It.IsAny<CancellationToken>()))
-                .ReturnsAsync(new Dictionary<string, string> { ["PCI\\XHCI1"] = "Headphones (DAC)" });
+            harness.Diagnostics.Setup(service => service.GetUsbControllerUseAsync(It.IsAny<CancellationToken>()))
+                .ReturnsAsync(UsbControllerUse.None with { Audio = new Dictionary<string, string> { ["PCI\\XHCI1"] = "Headphones (DAC)" } });
             var viewModel = harness.CreateViewModel();
             await viewModel.LoadAsync();
             IReadOnlyList<InterruptLayoutPreviewRow>? shown = null;
@@ -235,11 +235,62 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task ShowLayout_WarnsWhenTheMouseSharesAControllerWithTheDac()
+        {
+            var harness = new Harness();
+            harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>()))
+                .ReturnsAsync([Device("XHCI1", deviceClass: "USB"), Device("XHCI2", deviceClass: "USB")]);
+            harness.Diagnostics.Setup(service => service.GetUsbControllerUseAsync(It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new UsbControllerUse(
+                    new Dictionary<string, string>(),
+                    new HashSet<string> { "PCI\\XHCI1" },
+                    new Dictionary<string, string> { ["PCI\\XHCI1"] = "Headphones (DAC)" }));
+            var viewModel = harness.CreateViewModel();
+            await viewModel.LoadAsync();
+            IReadOnlyList<InterruptLayoutPreviewRow>? shown = null;
+            viewModel.ShowLayoutDialog = rows =>
+            {
+                shown = rows;
+                return null;
+            };
+
+            await viewModel.ShowLayoutAsync();
+
+            Assert.StartsWith("Will be set. The mouse shares this controller with Headphones (DAC): ", shown![0].StatusText);
+            Assert.True(shown[0].HasWarning);
+            Assert.Equal("Will be set. Not on the core of the USB controller with the mouse", shown[1].StatusText);
+            Assert.False(shown[1].HasWarning);
+            Assert.NotEqual(shown[0].CpuText, shown[1].CpuText);
+        }
+
+        [Fact]
+        public async Task Measure_PointsOutDriversOverMicrosoftsGuidance_EvenBelowTheTopOnes()
+        {
+            var harness = new Harness();
+            harness.Diagnostics.Setup(service => service.SampleLoadAsync(It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>())).ReturnsAsync([Load(0, 1.0)]);
+            var drivers = Enumerable.Range(0, 10)
+                .Select(index => new DriverInterruptLoad($"driver{index}.sys", [], 10, 10, 20 - index, 0, 25, 100, 0))
+                .Append(new DriverInterruptLoad("rare.sys", [], 1, 1, 0, 1, 5, 340, 0))
+                .ToList();
+            harness.Tracer.Setup(service => service.TraceAsync(It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(new DriverTraceResult(TimeSpan.FromSeconds(5), drivers, null));
+            var viewModel = harness.CreateViewModel();
+            await viewModel.LoadAsync();
+
+            await viewModel.MeasureAsync();
+
+            Assert.Equal(9, viewModel.DriverRows.Count);
+            Assert.All(viewModel.DriverRows.Take(8), row => Assert.Empty(row.WarningText));
+            Assert.Equal("rare.sys", viewModel.DriverRows[8].Driver);
+            Assert.Contains("longest DPC 340 µs, longest ISR 5 µs", viewModel.DriverRows[8].WarningText);
+        }
+
+        [Fact]
         public async Task ShowLayout_StillOpensWhenUsbAudioCannotBeRead()
         {
             var harness = new Harness();
             harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>())).ReturnsAsync([Device("XHCI", deviceClass: "USB")]);
-            harness.Diagnostics.Setup(service => service.GetUsbAudioControllersAsync(It.IsAny<CancellationToken>())).ThrowsAsync(new InvalidOperationException("no audio"));
+            harness.Diagnostics.Setup(service => service.GetUsbControllerUseAsync(It.IsAny<CancellationToken>())).ThrowsAsync(new InvalidOperationException("no audio"));
             var viewModel = harness.CreateViewModel();
             await viewModel.LoadAsync();
             IReadOnlyList<InterruptLayoutPreviewRow>? shown = null;
@@ -474,7 +525,7 @@ namespace ThreadPilot.Core.Tests
                 .ReturnsAsync([Load(0, 4.0), Load(1, 0.2), Load(2, 0.2), Load(3, 0.2)])
                 .ReturnsAsync([Load(0, 1.0), Load(1, 0.2), Load(2, 0.2), Load(3, 0.2)]);
             harness.Tracer.Setup(service => service.TraceAsync(It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>()))
-                .ReturnsAsync(new DriverTraceResult(TimeSpan.FromSeconds(5), [new("nvlddmkm.sys", ["PCI\\GPU"], 500, 1000, 10, 40, 120, 0)], null));
+                .ReturnsAsync(new DriverTraceResult(TimeSpan.FromSeconds(5), [new("nvlddmkm.sys", ["PCI\\GPU"], 500, 1000, 10, 40, 20, 120, 0)], null));
             var viewModel = harness.CreateViewModel();
             await viewModel.LoadAsync();
 
@@ -686,7 +737,7 @@ namespace ThreadPilot.Core.Tests
             harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>())).ReturnsAsync([Device("GPU")]);
             harness.Diagnostics.Setup(service => service.SampleLoadAsync(It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>())).ReturnsAsync([Load(0, 1.0)]);
             harness.Tracer.Setup(service => service.TraceAsync(It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>()))
-                .ReturnsAsync(new DriverTraceResult(TimeSpan.FromSeconds(5), [new("dxgkrnl.sys", [], 10, 10, 20, 20, 50, 2), new("Wdf01000.sys", [], 10, 10, 5, 5, 50, 0)], null));
+                .ReturnsAsync(new DriverTraceResult(TimeSpan.FromSeconds(5), [new("dxgkrnl.sys", [], 10, 10, 20, 20, 25, 50, 2), new("Wdf01000.sys", [], 10, 10, 5, 5, 25, 50, 0)], null));
             var viewModel = harness.CreateViewModel();
             await viewModel.LoadAsync();
 
@@ -792,7 +843,7 @@ namespace ThreadPilot.Core.Tests
         {
             var harness = new Harness();
             harness.Tracer.Setup(service => service.TraceAsync(It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>()))
-                .ReturnsAsync(new DriverTraceResult(TimeSpan.FromSeconds(5), [new("ndis.sys", [], 10, 10, 20, 20, 50, 2)], null));
+                .ReturnsAsync(new DriverTraceResult(TimeSpan.FromSeconds(5), [new("ndis.sys", [], 10, 10, 20, 20, 25, 50, 2)], null));
             var viewModel = harness.CreateViewModel();
             await viewModel.LoadAsync();
 

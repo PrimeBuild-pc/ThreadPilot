@@ -358,6 +358,8 @@
                                                 <TextBlock Text="{Binding DevicesText}" Style="{StaticResource HintTextStyle}" Foreground="{DynamicResource TextPrimaryBrush}"
                                                            Visibility="{Binding DevicesText, Converter={StaticResource StringToVisibilityConverter}}"/>
                                                 <TextBlock Text="{Binding DetailText}" Style="{StaticResource HintTextStyle}"/>
+                                                <TextBlock Text="{Binding WarningText}" Style="{StaticResource HintTextStyle}" Foreground="{DynamicResource WarningTextBrush}" TextWrapping="Wrap"
+                                                           Visibility="{Binding WarningText, Converter={StaticResource StringToVisibilityConverter}}"/>
                                             </StackPanel>
                                         </Border>
                                     </DataTemplate>
