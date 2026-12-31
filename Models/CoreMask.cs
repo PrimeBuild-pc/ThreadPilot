@@ -43,6 +43,10 @@ namespace ThreadPilot.Models
 
         public CpuSelectionMigrationMetadata? CpuSelectionMigration { get; set; }
 
+        /// <summary>Optional "#RRGGBB" tag for the processes using this mask.</summary>
+        [ObservableProperty]
+        private string? color;
+
         [ObservableProperty]
         private bool isDefault = false;
 
@@ -124,6 +128,7 @@ namespace ThreadPilot.Models
                 Description = this.Description,
                 IsEnabled = this.IsEnabled,
                 IsDefault = false,
+                Color = this.Color,
                 ProfileSchemaVersion = this.ProfileSchemaVersion,
                 CpuSelection = this.CpuSelection,
                 CpuSelectionMigration = this.CpuSelectionMigration,

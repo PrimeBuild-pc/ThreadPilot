@@ -237,6 +237,7 @@ namespace ThreadPilot.Services
                     cpuSelectionMigration = m.CpuSelectionMigration,
                     isDefault = m.IsDefault,
                     isEnabled = m.IsEnabled,
+                    color = m.Color,
                     createdAt = m.CreatedAt,
                     updatedAt = m.UpdatedAt,
                 }).ToList();
@@ -291,6 +292,11 @@ namespace ThreadPilot.Services
                             CreatedAt = item.GetProperty("createdAt").GetDateTime(),
                             UpdatedAt = item.GetProperty("updatedAt").GetDateTime(),
                         };
+
+                        if (item.TryGetProperty("color", out var colorElement) && colorElement.ValueKind == JsonValueKind.String)
+                        {
+                            mask.Color = colorElement.GetString();
+                        }
 
                         var boolMask = item.GetProperty("boolMask");
                         foreach (var bit in boolMask.EnumerateArray())

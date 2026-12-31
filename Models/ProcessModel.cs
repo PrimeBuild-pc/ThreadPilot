@@ -73,6 +73,17 @@ namespace ThreadPilot.Models
         [ObservableProperty]
         private long processorAffinity;
 
+        /// <summary>Gets or sets the "#RRGGBB" tag of the matching rule or mask; only the list uses it.</summary>
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasColorTag))]
+        private string? tagColor;
+
+        /// <summary>Gets or sets a value indicating whether the tagging rule is enabled.</summary>
+        [ObservableProperty]
+        private bool tagActive;
+
+        public bool HasColorTag => this.TagColor != null;
+
         [ObservableProperty]
         private IntPtr mainWindowHandle;
 

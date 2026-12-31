@@ -165,6 +165,17 @@ tp rule remove "RULE NAME"
 
 Then restart the program: changing a rule does not promise to reset a process that is already running.
 
+### Color tags
+
+To spot managed programs in the Processes list, give a rule or a core mask a color: pick a swatch or type a HEX value in the rule editor or in the Masks tab. A rule without its own color takes the color of a mask with the same CPUs.
+
+- Enabled rule: filled dot and bold name. Disabled rule: ring and normal name.
+- With several matching rules, the most specific enabled one wins.
+- The color is lightened or darkened as needed to stay readable on the theme. In High Contrast the name keeps the system color; the dot, ring and weight remain.
+- A mask applied by hand, without a rule, is not tagged.
+
+From `tp`: `--color "#30A46C"` or `--color none` on `rule add`, `rule edit`, `mask create` and `mask edit`. With `rule add`, give it together with at least one setting.
+
 ## Undo, in detail
 
 - `tp process undo` restores what the process had before your first `tp process set`. It works while that process and ThreadPilot are both still running.

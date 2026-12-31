@@ -57,9 +57,10 @@ namespace ThreadPilot.Cli
             var memory = ProcessCommands.Choice("--memory", "Memory priority.", MemoryPriorities);
             var efficiency = ProcessCommands.Choice("--efficiency", "Efficiency mode (EcoQoS).", Efficiencies);
             var windowsPriority = WindowsPriority();
+            var color = Color();
             var command = new Command("add", "Save a rule applied whenever the process starts (merges into the process's rule if it has one).")
             {
-                fromPid, process, allGames, path, name, priority, affinity, io, memory, efficiency, windowsPriority, CliOutput.DryRunOption,
+                fromPid, process, allGames, path, name, priority, affinity, io, memory, efficiency, windowsPriority, color, CliOutput.DryRunOption,
             };
             command.SetAction((parsed, ct) =>
             {
@@ -84,10 +85,16 @@ namespace ThreadPilot.Cli
                     ("io", parsed.GetValue(io)),
                     ("memory", parsed.GetValue(memory)),
                     ("efficiency", parsed.GetValue(efficiency)),
-                    ("windowsPriority", parsed.GetValue(windowsPriority)));
+                    ("windowsPriority", parsed.GetValue(windowsPriority)),
+                    ("color", parsed.GetValue(color)));
             });
             return command;
         }
+
+        private static Option<string?> Color() => new("--color")
+        {
+            Description = "Color of its processes in the list: #RRGGBB, or 'none'.",
+        };
 
         private static Option<bool?> WindowsPriority() => new("--windows-priority")
         {
@@ -105,7 +112,8 @@ namespace ThreadPilot.Cli
             var memory = ProcessCommands.Choice("--memory", "Memory priority ('none' removes it).", WithNone(MemoryPriorities));
             var efficiency = ProcessCommands.Choice("--efficiency", "Efficiency mode ('none' removes it).", WithNone(Efficiencies));
             var windowsPriority = WindowsPriority();
-            var command = new Command("edit", "Change a saved rule.") { rule, name, enabled, priority, affinity, io, memory, efficiency, windowsPriority, CliOutput.DryRunOption };
+            var color = Color();
+            var command = new Command("edit", "Change a saved rule.") { rule, name, enabled, priority, affinity, io, memory, efficiency, windowsPriority, color, CliOutput.DryRunOption };
             command.SetAction((parsed, ct) => CliOutput.RunWriteAsync(
                 parsed,
                 "rule.edit",
@@ -118,7 +126,8 @@ namespace ThreadPilot.Cli
                 ("io", parsed.GetValue(io)),
                 ("memory", parsed.GetValue(memory)),
                 ("efficiency", parsed.GetValue(efficiency)),
-                ("windowsPriority", parsed.GetValue(windowsPriority))));
+                ("windowsPriority", parsed.GetValue(windowsPriority)),
+                ("color", parsed.GetValue(color))));
             return command;
         }
 

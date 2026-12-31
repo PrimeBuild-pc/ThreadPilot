@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- Rules and core masks can have a color (preset swatches or HEX, off by default). Processes they match show it in the Processes list, with a dot and a bold name while the rule is enabled and a ring while it is disabled. Also `tp rule add|edit --color` and `tp mask create|edit --color` (#307, [details](cpu-assignment.md#color-tags)).
 - Game Boost can give the game network priority (off by default): a temporary Windows QoS policy marks the connections the game opens with DSCP 46 and is removed when the session ends, when ThreadPilot closes, after a crash and at uninstall. It only matters if your router or network honours DSCP; no latency gain has been measured. Also `tp settings set gameBoostNetworkPriority true` ([details](cpu-assignment.md#network-priority-optional), #199).
 - Rules: an optional, per-rule **Let Windows apply the priority when ThreadPilot is closed** (IFEO `PerfOptions`; CPU priority and I/O priority up to Normal). Off by default. It applies to every program with that file name, never to protected or Windows executables, and is removed with the rule, the option or ThreadPilot. Also `tp rule add|edit --windows-priority` (#159, [details](TROUBLESHOOTING.md#priorities-applied-by-windows)).
 - The per-process registry priority toggle follows the same rules as rule priorities applied by Windows: it never overwrites or deletes a value ThreadPilot did not set (turning it off restores what was there instead of deleting), leaves a value a saved rule manages, and refuses protected or Windows executables. No screen currently offers this toggle, so this changes nothing you can click today.
@@ -40,7 +41,7 @@ All notable changes to this project are documented in this file.
 ## v1.12.0 - One rule for all games, contention ranking and 20 languages
 
 - The CPU core and thread summary under the sidebar is no longer missing when ThreadPilot started in the tray.
-- A Windows colour or theme change (including turning High Contrast on and off) no longer replaces the light or dark theme chosen in Settings.
+- A Windows color or theme change (including turning High Contrast on and off) no longer replaces the light or dark theme chosen in Settings.
 - A saved CPU affinity is checked once more after a process starts (90 seconds by default) and restored if the process changed it, as some games do while loading. On by default, also for existing rules; each rule can turn it off or change the delay (#257).
 - ThreadPilot closes again when Windows or an installer asks it to (sign out, shutdown, update): the window went away but the process stayed running, so Setup could not update it.
 - A guided capture now ranks the processes that made the game wait for the CPU, in milliseconds, and can move one to Game Boost's background apps with a click.

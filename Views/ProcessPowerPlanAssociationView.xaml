@@ -367,6 +367,8 @@
                                 </CheckBox>
 
 
+                                <local:ColorTagPicker Color="{Binding SavedRuleColor, Mode=TwoWay}" Margin="0,0,0,10"/>
+
                                 <Button Content="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleSave}"
                                         Command="{Binding SaveSavedProcessRuleCommand}"
                                         Padding="10,4"

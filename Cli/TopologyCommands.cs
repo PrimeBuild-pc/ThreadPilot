@@ -35,7 +35,8 @@ namespace ThreadPilot.Cli
         {
             var name = new Argument<string>("name") { Description = "Name of the new mask." };
             var description = new Option<string?>("--description") { Description = "Free text." };
-            var command = new Command("create", "Create a core mask.") { name, Cores, Affinity, description, CliOutput.DryRunOption };
+            var color = Color();
+            var command = new Command("create", "Create a core mask.") { name, Cores, Affinity, description, color, CliOutput.DryRunOption };
             command.SetAction((parsed, ct) => CliOutput.RunWriteAsync(
                 parsed,
                 "mask.create",
@@ -43,7 +44,8 @@ namespace ThreadPilot.Cli
                 ("name", parsed.GetValue(name)),
                 ("cores", parsed.GetValue(Cores)),
                 ("affinity", parsed.GetValue(Affinity)),
-                ("description", parsed.GetValue(description))));
+                ("description", parsed.GetValue(description)),
+                ("color", parsed.GetValue(color))));
             return command;
         }
 
@@ -53,7 +55,8 @@ namespace ThreadPilot.Cli
             var name = new Option<string?>("--name") { Description = "New name." };
             var description = new Option<string?>("--description") { Description = "New description." };
             var enabled = new Option<bool?>("--enabled") { Description = "true or false." };
-            var command = new Command("edit", "Change a core mask.") { mask, name, description, Cores, Affinity, enabled, CliOutput.DryRunOption };
+            var color = Color();
+            var command = new Command("edit", "Change a core mask.") { mask, name, description, Cores, Affinity, enabled, color, CliOutput.DryRunOption };
             command.SetAction((parsed, ct) => CliOutput.RunWriteAsync(
                 parsed,
                 "mask.edit",
@@ -63,9 +66,15 @@ namespace ThreadPilot.Cli
                 ("description", parsed.GetValue(description)),
                 ("cores", parsed.GetValue(Cores)),
                 ("affinity", parsed.GetValue(Affinity)),
-                ("enabled", parsed.GetValue(enabled))));
+                ("enabled", parsed.GetValue(enabled)),
+                ("color", parsed.GetValue(color))));
             return command;
         }
+
+        private static Option<string?> Color() => new("--color")
+        {
+            Description = "Color of its processes in the list: #RRGGBB, or 'none'.",
+        };
 
         private static Command Duplicate()
         {

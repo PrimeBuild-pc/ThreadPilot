@@ -1677,6 +1677,13 @@
     <sys:String x:Key="ProcessView_GroupWindows">Процессы Windows</sys:String>
     <sys:String x:Key="ProcessView_Summary">Запущено: {0} · С правилами: {1} · {2}</sys:String>
     <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost включён</sys:String>
+    <sys:String x:Key="ColorTag_Label">Цвет в списке процессов</sys:String>
+    <sys:String x:Key="ColorTag_Hint">Правило без своего цвета берёт цвет маски с теми же процессорами.</sys:String>
+    <sys:String x:Key="ColorTag_None">Без цвета</sys:String>
+    <sys:String x:Key="ColorTag_HexName">Цвет HEX, например #30A46C</sys:String>
+    <sys:String x:Key="ColorTag_Invalid">Введите цвет HEX, например #30A46C.</sys:String>
+    <sys:String x:Key="ProcessView_ColorTagActive">Цветовая метка: активное правило</sys:String>
+    <sys:String x:Key="ProcessView_ColorTagInactive">Цветовая метка: отключённое правило</sys:String>
     <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost выключен</sys:String>
     <sys:String x:Key="ProcessView_ApplyCount">Применить ({0})</sys:String>
     <sys:String x:Key="ProcessView_ApplyDone">Применено: {0}</sys:String>

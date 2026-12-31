@@ -30,7 +30,7 @@ Run `tp --help` or `tp <command> --help` for every option.
 | `process` | `list [--filter --sort --top --all]`, `show <pid\|name>`, `set <pid\|name> --priority --affinity --io --memory --efficiency [--save-rule]`, `undo <pid\|name>` |
 | `topology` | `show` |
 | `mask` | `list`, `show`, `create`, `edit`, `duplicate`, `delete` |
-| `rule` | `list`, `show`, `add [--from-pid N \| --process name]`, `edit` (both accept `--windows-priority true\|false`), `remove`, `apply-now` |
+| `rule` | `list`, `show`, `add [--from-pid N \| --process name]`, `edit` (both accept `--windows-priority true\|false` and `--color #RRGGBB\|none`, as do `mask create` and `mask edit`), `remove`, `apply-now` |
 | `assoc` | `list`, `add <exe> --plan`, `edit`, `remove` (process → power plan) |
 | `powerplan` | `list`, `active`, `set`, `default`, `import <file.pow>`, `delete`, `anti-stutter [--cstates-off]` |
 | `monitor` | `status`, `start`, `stop` |

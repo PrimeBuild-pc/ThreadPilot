@@ -39,6 +39,7 @@ namespace ThreadPilot.Services.Cli
                 var efficiency = CliArgs.Enum<ProcessEfficiencyMode>(args, "efficiency");
                 var affinityText = CliArgs.String(args, "affinity");
                 var name = CliArgs.String(args, "name")?.Trim();
+                var color = CliArgs.Color(args, "color");
                 if (priority is null && memory is null && io is null && efficiency is null && affinityText is null)
                 {
                     throw new ArgumentException("Nothing to save: give --priority, --affinity, --io, --memory or --efficiency.");
@@ -58,7 +59,7 @@ namespace ThreadPilot.Services.Cli
                     var existing = saved_.FirstOrDefault(r => r.AppliesToAllGames);
                     EnsureRuleNameFree(saved_, name, r => r.AppliesToAllGames);
                     var label = name is { Length: > 0 } ? name : existing?.Name ?? "All games";
-                    var changes = new[] { ("priority", priority?.ToString()), ("memory", memory?.ToString()), ("io", io?.ToString()), ("efficiency", efficiency?.ToString()), ("affinity", cpus?.Label) }
+                    var changes = new[] { ("priority", priority?.ToString()), ("memory", memory?.ToString()), ("io", io?.ToString()), ("efficiency", efficiency?.ToString()), ("affinity", cpus?.Label), ("color", color) }
                         .Where(change => change.Item2 is not null)
                         .ToList();
                     if (dryRun)
@@ -86,6 +87,7 @@ namespace ThreadPilot.Services.Cli
                         rule => rule with
                         {
                             IsEnabled = true,
+                            Color = color is null ? rule.Color : ColorOrNull(color),
                             Priority = priority ?? rule.Priority,
                             MemoryPriority = memory ?? rule.MemoryPriority,
                             IoPriority = io ?? rule.IoPriority,
@@ -120,6 +122,11 @@ namespace ThreadPilot.Services.Cli
                     values.Add(("affinity", cpus.Label));
                 }
 
+                if (color is not null)
+                {
+                    values.Add(("color", color.Length == 0 ? None : color));
+                }
+
                 if (windowsPriority is { } asked)
                 {
                     values.Add(("windows priority", YesNo(asked)));
@@ -151,6 +158,11 @@ namespace ThreadPilot.Services.Cli
                     rule = rule with { Name = name };
                 }
 
+                if (color is not null)
+                {
+                    await creation.EditRuleAsync(rule.Id, r => r with { Color = ColorOrNull(color) }, null, ct).ConfigureAwait(false);
+                }
+
                 string? refused = null;
                 if (windowsPriority is { } viaWindows)
                 {
@@ -174,9 +186,10 @@ namespace ThreadPilot.Services.Cli
                 var name = CliArgs.String(args, "name")?.Trim();
                 var affinityText = CliArgs.String(args, "affinity");
                 var windowsPriority = CliArgs.OptionalBool(args, "windowsPriority");
-                if (priority is null && memory is null && io is null && efficiency is null && enabled is null && name is null && affinityText is null && windowsPriority is null)
+                var color = CliArgs.Color(args, "color");
+                if (priority is null && memory is null && io is null && efficiency is null && enabled is null && name is null && affinityText is null && windowsPriority is null && color is null)
                 {
-                    throw new ArgumentException("Nothing to change: give --name, --enabled, --priority, --affinity, --io, --memory, --efficiency or --windows-priority.");
+                    throw new ArgumentException("Nothing to change: give --name, --enabled, --priority, --affinity, --io, --memory, --efficiency, --windows-priority or --color.");
                 }
 
                 EnsureAllowed(priority?.Value);
@@ -228,6 +241,11 @@ namespace ThreadPilot.Services.Cli
                     changes.Add(("affinity", null, cpus.Label));
                 }
 
+                if (color is not null)
+                {
+                    changes.Add(("color", rule.Color ?? None, ColorOrNull(color) ?? None));
+                }
+
                 if (windowsPriority is { } asked)
                 {
                     changes.Add(("windows priority", YesNo(rule.ApplyPriorityViaWindows), YesNo(asked)));
@@ -249,6 +267,7 @@ namespace ThreadPilot.Services.Cli
                         IoPriority = io is null ? saved.IoPriority : io.Value,
                         EfficiencyMode = efficiency is null ? saved.EfficiencyMode : efficiency.Value,
                         ApplyPriorityViaWindows = windowsPriority ?? saved.ApplyPriorityViaWindows,
+                        Color = color is null ? saved.Color : ColorOrNull(color),
                     },
                     cpus?.Selection,
                     ct).ConfigureAwait(false);
@@ -558,6 +577,8 @@ namespace ThreadPilot.Services.Cli
             where T : struct, Enum => Text(value?.Value);
 
         private static string YesNo(bool value) => value ? "yes" : "no";
+
+        private static string? ColorOrNull(string color) => color.Length == 0 ? null : color;
 
         private static string WithExtension(string exe) => Path.HasExtension(exe) ? exe : exe + ".exe";
 

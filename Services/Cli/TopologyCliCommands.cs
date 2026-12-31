@@ -34,7 +34,8 @@ namespace ThreadPilot.Services.Cli
         bool Enabled,
         DateTime CreatedAt,
         DateTime UpdatedAt,
-        CpuSelection? CpuSelection);
+        CpuSelection? CpuSelection,
+        string? Color);
 
     /// <summary>The "topology" and "mask" groups, read side.</summary>
     public static class TopologyCliCommands
@@ -78,7 +79,8 @@ namespace ThreadPilot.Services.Cli
                     m.IsEnabled,
                     m.CreatedAt,
                     m.UpdatedAt,
-                    m.CpuSelection));
+                    m.CpuSelection,
+                    m.Color));
             }));
         }
 

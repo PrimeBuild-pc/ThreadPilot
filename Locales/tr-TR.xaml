@@ -1677,6 +1677,13 @@
     <sys:String x:Key="ProcessView_GroupWindows">Windows işlemleri</sys:String>
     <sys:String x:Key="ProcessView_Summary">Çalışan: {0} · Kuralı olan: {1} · {2}</sys:String>
     <sys:String x:Key="ProcessView_SummaryGameBoostOn">Game Boost açık</sys:String>
+    <sys:String x:Key="ColorTag_Label">İşlem listesindeki renk</sys:String>
+    <sys:String x:Key="ColorTag_Hint">Kendi rengi olmayan bir kural, aynı CPU'lara sahip bir maskenin rengini kullanır.</sys:String>
+    <sys:String x:Key="ColorTag_None">Renk yok</sys:String>
+    <sys:String x:Key="ColorTag_HexName">HEX renk, örneğin #30A46C</sys:String>
+    <sys:String x:Key="ColorTag_Invalid">#30A46C gibi bir HEX renk girin.</sys:String>
+    <sys:String x:Key="ProcessView_ColorTagActive">Renk etiketi: etkin kural</sys:String>
+    <sys:String x:Key="ProcessView_ColorTagInactive">Renk etiketi: devre dışı kural</sys:String>
     <sys:String x:Key="ProcessView_SummaryGameBoostOff">Game Boost kapalı</sys:String>
     <sys:String x:Key="ProcessView_ApplyCount">Uygula ({0})</sys:String>
     <sys:String x:Key="ProcessView_ApplyDone">Uygulandı: {0}</sys:String>

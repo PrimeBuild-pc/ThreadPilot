@@ -1677,6 +1677,13 @@
     <sys:String x:Key="ProcessView_GroupWindows">فرایندهای Windows</sys:String>
     <sys:String x:Key="ProcessView_Summary">در حال اجرا: {0} · دارای قانون: {1} · {2}</sys:String>
     <sys:String x:Key="ProcessView_SummaryGameBoostOn">‏Game Boost روشن</sys:String>
+    <sys:String x:Key="ColorTag_Label">رنگ در فهرست پردازش‌ها</sys:String>
+    <sys:String x:Key="ColorTag_Hint">قاعده‌ای که رنگ خودش را ندارد از رنگ ماسکی با همان پردازنده‌ها استفاده می‌کند.</sys:String>
+    <sys:String x:Key="ColorTag_None">بدون رنگ</sys:String>
+    <sys:String x:Key="ColorTag_HexName">رنگ HEX، مانند ‎#30A46C</sys:String>
+    <sys:String x:Key="ColorTag_Invalid">یک رنگ HEX مانند ‎#30A46C وارد کنید.</sys:String>
+    <sys:String x:Key="ProcessView_ColorTagActive">برچسب رنگ: قاعده فعال</sys:String>
+    <sys:String x:Key="ProcessView_ColorTagInactive">برچسب رنگ: قاعده غیرفعال</sys:String>
     <sys:String x:Key="ProcessView_SummaryGameBoostOff">‏Game Boost خاموش</sys:String>
     <sys:String x:Key="ProcessView_ApplyCount">اعمال ({0})</sys:String>
     <sys:String x:Key="ProcessView_ApplyDone">اعمال شد: {0}</sys:String>
