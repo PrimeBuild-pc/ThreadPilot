@@ -997,8 +997,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. ThreadPilot nélkül: a Beállításszerkesztőben nyissa meg az eszköz alábbi kulcsát, törölje az Affinity Policy kulcsot, és állítsa vissza a MessageSignaledInterruptProperties alatti MSISupported értéket a korábbira.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">Minden eszköz</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">A(z) {0} a megszakításait ide küldi: {1}; ezeket a magokat a futó játék használja.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">Egy illesztőprogram-frissítés eltávolította a ThreadPilot megszakításbeállításait ennél: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">A ThreadPilotban választott megszakításbeállítások már nem érvényesek ennél: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">A ThreadPilot {0} eszköz megszakításmagját állítja be. A módosítás érvénybe lépéséhez a Windowst újra kell indítani. Ha egy eszköz leáll, használja a Visszaállítás gombot ezen az oldalon, csökkentett módban is. Folytatja?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">A ThreadPilot újra beírja az Ön által választott megszakításbeállításokat ennél: {0}. A közben más program által beállított értékek lecserélődnek. A módosítás érvénybe lépéséhez a Windowst újra kell indítani. Ha egy eszköz leáll, használja a Visszaállítás gombot ezen az oldalon, csökkentett módban is. Folytatja?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">A(z) {0} eszköznek már van egy másik eszközzel beállított megszakításaffinitása. Lecseréli? A módosítás érvénybe lépéséhez a Windowst újra kell indítani.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? A módosítás érvénybe lépéséhez a Windowst újra kell indítani. Ha az eszköz leáll, használja a Visszaállítás gombot ezen az oldalon, csökkentett módban is.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">Visszaállítja a ThreadPilot által módosított összes eszköz eredeti megszakítás- és RSS-értékeit? A módosítás érvénybe lépéséhez a Windowst újra kell indítani.</sys:String>
@@ -1019,6 +1020,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Már beállítva</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Be lesz állítva</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. A hang magján, mert ehhez csatlakozik: {1}, egér vagy billentyűzet viszont nem</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}. Nem azon a magon, amelyen az egér USB-vezérlője van</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}. Az egér ezen a vezérlőn osztozik ezzel: {1}. Ha lehet, az egyiket egy másik vezérlő USB-portjára csatlakoztassa</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programok {0:F1}% · illesztőprogramok {1:F1}% · {2:N0} megszakítás/mp</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Vonalalapú</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Nem elérhető</sys:String>
@@ -1085,6 +1088,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">Az illesztőprogramok nem követhetők nyomon: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} ms/mp</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/mp · {1:N0} DPC/mp · leghosszabb {2:N0} µs · főleg CPU {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">Hosszabb a Microsoft ajánlásánál (DPC 100 µs, ISR 25 µs): leghosszabb DPC {0:0.#} µs, leghosszabb ISR {1:0.#} µs. Lehet, hogy másik mag nem segít.</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">{0} illesztőprogram: {1:F2} ms/mp megszakításidő, főleg a CPU {2}-n</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">Letiltja: {0}? Nem működik, amíg itt vagy az Eszközkezelőben újra nem engedélyezi. {1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">Újraindítja most a(z) {0} eszközt, hogy a módosítás a Windows újraindítása nélkül érvénybe lépjen? {1} A ThreadPilot ezután újra mér.</sys:String>
@@ -1101,6 +1105,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">Az eszközön leáll a hang.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">Több eszköz (USB és mások) által használt, közös Windows-illesztőprogram</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">Ha egy eszköz leáll, használja a Visszaállítás gombot a Megszakítások oldalon, csökkentett módban is.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">Magok mérése</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">Mérés leállítása</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">Mag</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">Nem áthelyezhető illesztőprogramok (µs/s, 1. / 2. kör)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">Ébredési késés (µs, 1. / 2. kör)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">Az eszközhöz nem köthető illesztőprogramok nem számítanak bele.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">A magok mérése folyamatban, körülbelül 25 másodperc. A megbízható eredményhez hagyja tétlenül a számítógépet.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">Mért sorrend: a két kör egyezik. A valódinak túl kicsi különbségek nem számítanak, ezért a már ugyanolyan jó magon lévő eszközök ott maradnak.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">A sorrend a processzor felépítéséből becsült: a két kör eltérő eredményt adott. Zárja be a többi programot, és mérjen újra.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">A sorrend a processzor felépítéséből becsült, nem mért.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">A magokat nem sikerült megmérni: {0}. A sorrend a processzor felépítéséből becsült.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">A hivatkozás nem nyitható meg.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">A művelet sikertelen: {0}</sys:String>
@@ -1416,7 +1431,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">Beállításjegyzékkel kikényszerített prioritás kikapcsolása ehhez: {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">A kikényszerített prioritást nem sikerült bekapcsolni ehhez: {0}</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">A kikényszerített prioritást nem sikerült kikapcsolni ehhez: {0}</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">Alkalmazás újra az illesztőprogram alaphelyzetbe állítása után</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">Indítási sorozat előkészítése.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">Főablak inicializálása...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">Automatizálás figyelésének leállítása...</sys:String>
@@ -1502,6 +1516,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">Már fut egy illesztőprogram-nyomkövetés</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">Nem olvasható a kernel-illesztőprogramok listája (rendszergazdai jogok szükségesek)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">A nyomkövetés nem kapott megszakítási vagy DPC-eseményt</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">A Windows eldobta a nyomkövetés egy részét, ezért a számai hibásak lennének. Próbálja újra kevesebb megnyitott programmal</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">A Windows nem engedte, hogy a ThreadPilot minden magon fusson</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">A kernel-nyomkövetés indításához rendszergazdai jogok szükségesek</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">A Windows elutasította a nyomkövetést: túl sok kernel-nyomkövetési munkamenet fut</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">A Windows elutasította a kernel-nyomkövetést ({0} hiba)</sys:String>
@@ -1527,6 +1543,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: a(z) {1} CPU kívül esik az illesztőprogram által elfogadott tartományon.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: legalább egy RSS-processzor szükséges.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: az illesztőprogram nem teszi elérhetővé ezt: {1}.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: nincs jelen, a beállításai változatlanok maradtak.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">A megszakítási beállítások módosításához a ThreadPilotot rendszergazdaként kell futtatni.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">A 64-nél több logikai processzorral rendelkező számítógépek nem támogatottak.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">A Windows elutasította a módosítást ({0}). Az ebben a lépésben írt értékek visszaálltak.</sys:String>

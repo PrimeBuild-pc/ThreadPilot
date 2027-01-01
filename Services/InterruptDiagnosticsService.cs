@@ -40,8 +40,12 @@ namespace ThreadPilot.Services
 
         // devpkey.h
         private static readonly DevPropKey ClassGuidKey = new(new("a45c254e-df1c-4efd-8020-67d146a850e0"), 10);
+        // USB HID class, boot interface subclass, mouse protocol.
+        private const string BootMouseId = @"USB\Class_03&SubClass_01&Prot_02";
+
         private static readonly DevPropKey FriendlyNameKey = new(new("a45c254e-df1c-4efd-8020-67d146a850e0"), 14);
         private static readonly DevPropKey DescriptionKey = new(new("a45c254e-df1c-4efd-8020-67d146a850e0"), 2);
+        private static readonly DevPropKey CompatibleIdsKey = new(new("a45c254e-df1c-4efd-8020-67d146a850e0"), 4);
         private static readonly DevPropKey ContainerIdKey = new(new("8c7ed206-3f8a-4827-b3ab-ae9e1faefc6c"), 2);
 
         private static readonly Guid PciDevicePropertySet = new("3AB22E31-8264-4b4e-9AF5-A8D2D8E33E62"); // pciprop.h
@@ -79,14 +83,8 @@ namespace ThreadPilot.Services
         public Task<IReadOnlyList<NetworkRssInfo>> GetNetworkRssAsync(CancellationToken cancellationToken = default) =>
             Task.Run<IReadOnlyList<NetworkRssInfo>>(() => ReadNetworkRss(UpInterfaceIds()), cancellationToken);
 
-        public Task<IReadOnlyDictionary<string, string>> GetUsbAudioControllersAsync(CancellationToken cancellationToken = default) =>
-            Task.Run(
-                () =>
-                {
-                    var endpoints = this.ReadDefaultAudioEndpoints();
-                    return InterruptPolicy.FindUsbAudioControllers(endpoints is { Count: > 0 } ? ReadDeviceTree() : null, endpoints);
-                },
-                cancellationToken);
+        public Task<UsbControllerUse> GetUsbControllerUseAsync(CancellationToken cancellationToken = default) =>
+            Task.Run(() => InterruptPolicy.FindUsbControllerUse(ReadDeviceTree(), this.ReadDefaultAudioEndpoints()), cancellationToken);
 
         /// <summary>Every present device; null when the list or a device in it cannot be read.</summary>
         internal static IReadOnlyList<DeviceNode>? ReadDeviceTree()
@@ -115,7 +113,9 @@ namespace ThreadPilot.Services
                     ParentId(id),
                     ReadGuid(node, ClassGuidKey),
                     ReadGuid(node, ContainerIdKey),
-                    ReadText(node, FriendlyNameKey) ?? ReadText(node, DescriptionKey) ?? id));
+                    ReadText(node, FriendlyNameKey) ?? ReadText(node, DescriptionKey) ?? id,
+                    id.StartsWith(@"USB\", StringComparison.OrdinalIgnoreCase)
+                        && ReadText(node, CompatibleIdsKey)?.Contains(BootMouseId, StringComparison.OrdinalIgnoreCase) == true));
             }
 
             return nodes;

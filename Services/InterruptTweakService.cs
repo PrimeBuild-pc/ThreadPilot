@@ -28,6 +28,9 @@ namespace ThreadPilot.Services
         /// <summary>Tracked write (RegistryTweakHistory.Write); a null value deletes.</summary>
         void Write(string path, string name, object? value, RegistryValueKind kind);
 
+        /// <summary>Write that leaves the recorded original and written values as they are.</summary>
+        void WriteUntracked(string path, string name, RegistryTweakHistory.RegistryValue value);
+
         IReadOnlyList<RegistryTweakHistory.TrackedEntry> GetTracked(Func<string, string, bool> filter);
 
         void Restore(Func<string, string, bool> filter, List<string> residuals, List<string> failures);
@@ -54,6 +57,9 @@ namespace ThreadPilot.Services
 
         public void Write(string path, string name, object? value, RegistryValueKind kind) =>
             RegistryTweakHistory.Write(Registry.LocalMachine, path, name, value, kind);
+
+        public void WriteUntracked(string path, string name, RegistryTweakHistory.RegistryValue value) =>
+            RegistryTweakHistory.WriteUntracked(Registry.LocalMachine, path, name, value);
 
         public IReadOnlyList<RegistryTweakHistory.TrackedEntry> GetTracked(Func<string, string, bool> filter) =>
             RegistryTweakHistory.GetTracked(filter);
@@ -162,12 +168,7 @@ namespace ThreadPilot.Services
                 if (change.EnableMsi is bool enable)
                 {
                     var path = MsiPath(device.InstanceId);
-                    var guard = InterruptPolicy.CheckMsi(device, enable);
-                    if (guard == InterruptGuardResult.Allowed && !this.registry.KeyExists(path))
-                    {
-                        guard = InterruptGuardResult.MsiNotExposedByDriver;
-                    }
-
+                    var guard = this.CheckMsi(device, enable);
                     if (guard != InterruptGuardResult.Allowed)
                     {
                         failures.Add($"{device.Name}: {Describe(guard)}");
@@ -193,29 +194,7 @@ namespace ThreadPilot.Services
             var writes = new List<PendingWrite>();
             foreach (var (adapter, baseProcessor, maxProcessors) in changes)
             {
-                if (!adapter.Connected)
-                {
-                    failures.Add($"{adapter.AdapterName}: {Describe(InterruptGuardResult.NetworkWithoutLink)}");
-                    continue;
-                }
-
-                if (baseProcessor < (adapter.BaseProcessorMin ?? 0) || baseProcessor > (adapter.BaseProcessorMax ?? int.MaxValue))
-                {
-                    failures.Add(UiText.Text("Msg_InterruptTweak_CpuIsOutsideTheRange", "{0}: CPU {1} is outside the range the driver accepts.", adapter.AdapterName, baseProcessor));
-                    continue;
-                }
-
-                if (maxProcessors is < 1)
-                {
-                    failures.Add(UiText.Text("Msg_InterruptTweak_AtLeastOneRssProcessor", "{0}: at least one RSS processor is needed.", adapter.AdapterName));
-                    continue;
-                }
-
-                AddRssWrite(adapter, RssBaseName, baseProcessor);
-                if (maxProcessors is int max)
-                {
-                    AddRssWrite(adapter, RssMaxName, max);
-                }
+                this.PlanRss(adapter, baseProcessor, maxProcessors, writes, failures);
             }
 
             if (failures.Count > 0)
@@ -224,11 +203,151 @@ namespace ThreadPilot.Services
             }
 
             return await this.WriteAllAsync(writes, changes.Select(change => change.Adapter).ToList()).ConfigureAwait(false);
+        }
 
-            void AddRssWrite(NetworkRssInfo adapter, string name, int value)
+        public async Task<InterruptWriteResult> ReapplyAsync(IReadOnlyList<InterruptDevice> devices, IReadOnlyList<NetworkRssInfo> adapters)
+        {
+            if (!this.elevationService.IsRunningAsAdministrator())
             {
+                return NotAdministrator();
+            }
+
+            var topology = await this.topologyProvider.GetTopologySnapshotAsync().ConfigureAwait(false);
+            var rss = this.LoadState().RssAdapters;
+            var tracked = this.registry.GetTracked(IsManagedEntry);
+            var notes = new List<string>();
+            var writes = new List<PendingWrite>();
+            var rssAdapters = new List<NetworkRssInfo>();
+            foreach (var group in tracked.Where(IsReset).GroupBy(entry => entry.Path, StringComparer.OrdinalIgnoreCase))
+            {
+                if (this.InstanceIdOf(group.Key, group.First().Name, rss) is not { } id)
+                {
+                    continue;
+                }
+
+                var device = devices.FirstOrDefault(item => item.InstanceId.Equals(id, StringComparison.OrdinalIgnoreCase));
+                if (group.Key.StartsWith(ClassPath, StringComparison.OrdinalIgnoreCase))
+                {
+                    var adapter = adapters.FirstOrDefault(item => item.InstanceId.Equals(id, StringComparison.OrdinalIgnoreCase));
+                    if (adapter == null)
+                    {
+                        notes.Add(NotPresent(device?.Name ?? id));
+                        continue;
+                    }
+
+                    int? WrittenRss(string name) =>
+                        int.TryParse(group.FirstOrDefault(entry => entry.Name == name)?.Written.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) ? value : null;
+
+                    var baseProcessor = WrittenRss(RssBaseName);
+                    if (baseProcessor is int cpu && topology.LogicalProcessors.All(processor => processor.GlobalIndex != cpu))
+                    {
+                        notes.Add($"{adapter.AdapterName}: {Describe(InterruptGuardResult.MaskOutsideProcessors)}");
+                        continue;
+                    }
+
+                    var planned = writes.Count;
+                    this.PlanRss(adapter, baseProcessor, WrittenRss(RssMaxName), writes, notes);
+                    if (writes.Count > planned)
+                    {
+                        rssAdapters.Add(adapter);
+                    }
+                }
+                else if (device == null)
+                {
+                    notes.Add(NotPresent(id));
+                }
+                else if (group.Key.Equals(MsiPath(id), StringComparison.OrdinalIgnoreCase))
+                {
+                    foreach (var entry in group)
+                    {
+                        var guard = this.CheckMsi(device, entry.Written.Text == "1");
+                        if (guard == InterruptGuardResult.Allowed)
+                        {
+                            writes.Add(new PendingWrite(entry.Path, entry.Name, entry.Written.ToObject(), entry.Written.Kind));
+                        }
+                        else
+                        {
+                            notes.Add($"{device.Name}: {Describe(guard)}");
+                        }
+                    }
+                }
+                else
+                {
+                    // Policy and mask only work together. The mask has no entry of its own when it already had the chosen value.
+                    var mask = tracked.FirstOrDefault(entry => entry.Name == "AssignmentSetOverride" && entry.Path.Equals(group.Key, StringComparison.OrdinalIgnoreCase))
+                        ?.Written ?? this.registry.Read(group.Key, "AssignmentSetOverride");
+                    var bits = mask.ToObject() is byte[] { Length: 8 } bytes ? BinaryPrimitives.ReadUInt64LittleEndian(bytes) : 0;
+                    var guard = bits == 0 ? InterruptGuardResult.EmptyMask : InterruptPolicy.CheckAffinity(device, bits, topology);
+                    if (guard == InterruptGuardResult.Allowed)
+                    {
+                        writes.Add(new PendingWrite(group.Key, "DevicePolicy", InterruptDevice.SpecifiedProcessorsPolicy, RegistryValueKind.DWord));
+                        writes.Add(new PendingWrite(group.Key, "AssignmentSetOverride", mask.ToObject(), RegistryValueKind.Binary));
+                    }
+                    else
+                    {
+                        notes.Add($"{device.Name}: {Describe(guard)}");
+                    }
+                }
+            }
+
+            if (writes.Count == 0)
+            {
+                return new InterruptWriteResult(false, notes);
+            }
+
+            var written = tracked.ToDictionary(entry => (entry.Path, entry.Name), entry => entry.Written);
+            var result = await this.WriteAllAsync(
+                writes.Select(write => write with
+                {
+                    KeepHistory = written.TryGetValue((write.Path, write.Name), out var value)
+                        && value == RegistryTweakHistory.RegistryValue.From(write.Value, write.Kind),
+                }).ToList(),
+                rssAdapters).ConfigureAwait(false);
+            return result with { Failures = [.. result.Failures, .. notes] };
+
+            static string NotPresent(string name) =>
+                UiText.Text("Msg_InterruptTweak_NotPresent", "{0}: not present, its settings were left as they are.", name);
+        }
+
+        private InterruptGuardResult CheckMsi(InterruptDevice device, bool enable)
+        {
+            var guard = InterruptPolicy.CheckMsi(device, enable);
+            return guard == InterruptGuardResult.Allowed && !this.registry.KeyExists(MsiPath(device.InstanceId))
+                ? InterruptGuardResult.MsiNotExposedByDriver
+                : guard;
+        }
+
+        /// <summary>Adds the RSS writes of one adapter, or the reason they cannot be done; a null value is not written.</summary>
+        private void PlanRss(NetworkRssInfo adapter, int? baseProcessor, int? maxProcessors, List<PendingWrite> writes, List<string> failures)
+        {
+            if (!adapter.Connected)
+            {
+                failures.Add($"{adapter.AdapterName}: {Describe(InterruptGuardResult.NetworkWithoutLink)}");
+                return;
+            }
+
+            if (baseProcessor < (adapter.BaseProcessorMin ?? 0) || baseProcessor > (adapter.BaseProcessorMax ?? int.MaxValue))
+            {
+                failures.Add(UiText.Text("Msg_InterruptTweak_CpuIsOutsideTheRange", "{0}: CPU {1} is outside the range the driver accepts.", adapter.AdapterName, baseProcessor));
+                return;
+            }
+
+            if (maxProcessors is < 1)
+            {
+                failures.Add(UiText.Text("Msg_InterruptTweak_AtLeastOneRssProcessor", "{0}: at least one RSS processor is needed.", adapter.AdapterName));
+                return;
+            }
+
+            foreach (var (name, number) in new[] { (RssBaseName, baseProcessor), (RssMaxName, maxProcessors) })
+            {
+                if (number is not int value)
+                {
+                    continue;
+                }
+
                 // Keep the driver's own value type: many NICs store RSS keywords as REG_SZ.
-                object? data = this.registry.GetValueKind(adapter.ClassKeyPath, name) switch
+                var kind = this.registry.GetValueKind(adapter.ClassKeyPath, name);
+                object? data = kind switch
                 {
                     RegistryValueKind.String => value.ToString(CultureInfo.InvariantCulture),
                     RegistryValueKind.DWord => value,
@@ -238,10 +357,10 @@ namespace ThreadPilot.Services
                 if (data == null)
                 {
                     failures.Add(UiText.Text("Msg_InterruptTweak_TheDriverDoesNotExpose", "{0}: the driver does not expose {1}.", adapter.AdapterName, name));
-                    return;
+                    continue;
                 }
 
-                writes.Add(new PendingWrite(adapter.ClassKeyPath, name, data, this.registry.GetValueKind(adapter.ClassKeyPath, name)!.Value));
+                writes.Add(new PendingWrite(adapter.ClassKeyPath, name, data, kind!.Value));
             }
         }
 
@@ -257,9 +376,11 @@ namespace ThreadPilot.Services
         public IReadOnlyCollection<string> GetManagedInstanceIds() =>
             this.InstanceIds(entry => entry.Current == entry.Written);
 
-        /// <summary>Any value ThreadPilot wrote that is back to its original marks the device as reset.</summary>
-        public IReadOnlyCollection<string> GetResetByDriverInstanceIds() =>
-            this.InstanceIds(entry => entry.Current == entry.Original);
+        public IReadOnlyCollection<string> GetResetInstanceIds() => this.InstanceIds(IsReset);
+
+        /// <summary>A value ThreadPilot wrote that is no longer there. Entries it put back to the original itself do not count.</summary>
+        private static bool IsReset(RegistryTweakHistory.TrackedEntry entry) =>
+            entry.Original != entry.Written && entry.Current != entry.Written;
 
         internal static bool IsManagedEntry(string path, string name) =>
             (path.StartsWith(EnumPath, StringComparison.OrdinalIgnoreCase) && path.Contains(InterruptManagement, StringComparison.OrdinalIgnoreCase))
@@ -344,7 +465,7 @@ namespace ThreadPilot.Services
             }
 
             await this.gate.WaitAsync().ConfigureAwait(false);
-            var done = new List<(string Path, string Name, RegistryTweakHistory.RegistryValue Previous)>();
+            var done = new List<(PendingWrite Write, RegistryTweakHistory.RegistryValue Previous)>();
             try
             {
                 foreach (var write in writes)
@@ -352,8 +473,15 @@ namespace ThreadPilot.Services
                     var previous = this.registry.Read(write.Path, write.Name);
 
                     // Before the write: Write can throw after it changed the value, when its check fails.
-                    done.Add((write.Path, write.Name, previous));
-                    this.registry.Write(write.Path, write.Name, write.Value, write.Kind);
+                    done.Add((write, previous));
+                    if (write.KeepHistory)
+                    {
+                        this.registry.WriteUntracked(write.Path, write.Name, RegistryTweakHistory.RegistryValue.From(write.Value, write.Kind));
+                    }
+                    else
+                    {
+                        this.registry.Write(write.Path, write.Name, write.Value, write.Kind);
+                    }
                 }
 
                 var state = this.LoadState();
@@ -369,15 +497,22 @@ namespace ThreadPilot.Services
             catch (Exception ex)
             {
                 this.logger.LogWarning(ex, "Interrupt write failed; rolling back {Count} value(s)", done.Count);
-                foreach (var (path, name, previous) in Enumerable.Reverse(done))
+                foreach (var (write, previous) in Enumerable.Reverse(done))
                 {
                     try
                     {
-                        this.registry.Write(path, name, previous.ToObject(), previous.Kind);
+                        if (write.KeepHistory)
+                        {
+                            this.registry.WriteUntracked(write.Path, write.Name, previous);
+                        }
+                        else
+                        {
+                            this.registry.Write(write.Path, write.Name, previous.ToObject(), previous.Kind);
+                        }
                     }
                     catch (Exception rollbackError)
                     {
-                        this.logger.LogWarning(rollbackError, "Could not roll back {Path}\\{Name}", path, name);
+                        this.logger.LogWarning(rollbackError, "Could not roll back {Path}\\{Name}", write.Path, write.Name);
                     }
                 }
 
@@ -424,7 +559,7 @@ namespace ThreadPilot.Services
             }
         }
 
-        private sealed record PendingWrite(string Path, string Name, object? Value, RegistryValueKind Kind);
+        private sealed record PendingWrite(string Path, string Name, object? Value, RegistryValueKind Kind, bool KeepHistory = false);
 
         private sealed record InterruptTweakState(DateTime? LastWriteUtc, Dictionary<string, string> RssAdapters);
     }

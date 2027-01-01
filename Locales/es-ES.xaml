@@ -1009,8 +1009,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. Sin ThreadPilot: en el Editor del Registro abre la clave del dispositivo indicada abajo, elimina Affinity Policy y devuelve MSISupported en MessageSignaledInterruptProperties a su valor anterior.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">Todos los dispositivos</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} envía sus interrupciones a {1}, núcleos que usa el juego en ejecución.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">Una actualización de controladores eliminó la configuración de interrupciones de ThreadPilot para: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">La configuración de interrupciones elegida en ThreadPilot ya no está en vigor para: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot establecerá el núcleo de interrupciones de {0} dispositivos. Windows debe reiniciarse para que el cambio surta efecto. Si un dispositivo deja de funcionar, usa Restaurar en esta página, también en modo seguro. ¿Continuar?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot volverá a escribir la configuración de interrupciones que habías elegido para: {0}. Los valores que otro programa haya establecido mientras tanto se reemplazan. Windows debe reiniciarse para que el cambio surta efecto. Si un dispositivo deja de funcionar, usa Restaurar en esta página, también en modo seguro. ¿Continuar?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} ya tiene una afinidad de interrupciones establecida por otra herramienta. ¿Reemplazarla? Windows debe reiniciarse para que el cambio surta efecto.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: ¿{1}? Windows debe reiniciarse para que el cambio surta efecto. Si el dispositivo deja de funcionar, usa Restaurar en esta página, también en modo seguro.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">¿Restablecer los valores originales de interrupciones y RSS de todos los dispositivos que cambió ThreadPilot? Windows debe reiniciarse para que el cambio surta efecto.</sys:String>
@@ -1031,6 +1032,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Ya establecido</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Se establecerá</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. En el núcleo de audio porque lleva {1} y ningún ratón ni teclado</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}. No en el núcleo del controlador USB que tiene el ratón</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}. El ratón comparte este controlador con {1}: si puedes, conecta uno de los dos a un puerto USB de otro controlador</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programas {0:F1} % · controladores {1:F1} % · {2:N0} interrupciones/s</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Por línea (line-based)</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">No expuesto</sys:String>
@@ -1097,6 +1100,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">No se pudo hacer el seguimiento de los controladores: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} ms/s</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/s · {1:N0} DPC/s · más largo {2:N0} µs · sobre todo CPU {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">Más de lo que recomienda Microsoft (DPC 100 µs, ISR 25 µs): DPC más larga {0:0.#} µs, ISR más larga {1:0.#} µs. Cambiar de núcleo puede no servir.</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">Controlador {0}: {1:F2} ms/s de tiempo de interrupción, sobre todo en la CPU {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">¿Deshabilitar {0}? Dejará de funcionar hasta que lo vuelvas a habilitar aquí o en el Administrador de dispositivos. {1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">¿Reiniciar ahora {0} para que el cambio se aplique sin reiniciar Windows? {1} Después ThreadPilot vuelve a medir.</sys:String>
@@ -1113,6 +1117,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">El sonido de este dispositivo se detiene.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">Controlador compartido de Windows usado por varios dispositivos (USB y otros)</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">Si un dispositivo deja de funcionar, usa Restaurar en la página Interrupciones, también en modo seguro.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">Medir núcleos</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">Detener la medición</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">Núcleo</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">Controladores que no se pueden mover (µs/s, ronda 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">Retraso al despertar (µs, ronda 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">No se cuentan los controladores que no se pueden asociar a un dispositivo.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">Midiendo los núcleos, unos 25 segundos. Deja el PC en reposo para obtener un resultado fiable.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">Orden medido: las dos rondas coinciden. Se ignoran las diferencias demasiado pequeñas para ser reales, así que los dispositivos que ya están en un núcleo igual de bueno se quedan ahí.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">Orden estimado a partir de la estructura de la CPU: las dos rondas dieron resultados distintos. Cierra otros programas y vuelve a medir.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">Orden estimado a partir de la estructura de la CPU, no medido.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">No se pudieron medir los núcleos: {0}. El orden se estima a partir de la estructura de la CPU.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;dispositivo&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">No se puede abrir el vínculo.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">La operación ha fallado: {0}</sys:String>
@@ -1428,7 +1443,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">Desactivando la prioridad forzada mediante el Registro para {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">No se pudo activar la prioridad forzada mediante el Registro para {0}</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">No se pudo desactivar la prioridad forzada mediante el Registro para {0}</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">Volver a aplicar tras el restablecimiento del controlador</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">Preparando la secuencia de inicio.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">Inicializando la ventana principal...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">Deteniendo la supervisión de la automatización...</sys:String>
@@ -1514,6 +1528,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">Ya hay un seguimiento de controladores en curso</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">No se puede leer la lista de controladores del kernel (se requieren derechos de administrador)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">El seguimiento no recibió eventos de interrupción ni de DPC</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows descartó parte del registro, por lo que sus cifras serían erróneas. Inténtalo de nuevo con menos programas abiertos</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows no permitió que ThreadPilot se ejecutara en todos los núcleos</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">Iniciar un seguimiento del kernel requiere derechos de administrador</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows rechazó el seguimiento: hay demasiadas sesiones de seguimiento del kernel en ejecución</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows rechazó el seguimiento del kernel (error {0})</sys:String>
@@ -1539,6 +1555,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: la CPU {1} está fuera del intervalo que acepta el controlador.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: se necesita al menos un procesador RSS.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: el controlador no expone {1}.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: no está presente, su configuración se dejó como está.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot debe ejecutarse como administrador para cambiar los ajustes de interrupciones.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">No se admiten PC con más de 64 procesadores lógicos.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows rechazó el cambio ({0}). Los valores escritos en este paso se han restituido.</sys:String>

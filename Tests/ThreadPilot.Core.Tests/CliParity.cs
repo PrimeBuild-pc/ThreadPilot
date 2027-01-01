@@ -121,6 +121,8 @@ namespace ThreadPilot.Core.Tests
             ["InterruptsViewModel.MeasureCommand"] = "latency",
             ["InterruptsViewModel.ResetBaselineCommand"] = "excluded: the reference measurement is a GUI comparison aid (#213)",
             ["InterruptsViewModel.ShowLayoutCommand"] = "excluded: interrupt writes need a restart and confirmation, GUI only (#213)",
+            ["InterruptsViewModel.MeasureCoresCommand"] = "excluded: orders the suggested layout, which is GUI only (#213)",
+            ["InterruptsViewModel.MeasureCoresCancelCommand"] = "excluded: orders the suggested layout, which is GUI only (#213)",
             ["InterruptDeviceRow.ToggleEnabledCommand"] = "excluded: enabling and disabling devices needs confirmation, GUI only (#213)",
             ["InterruptsViewModel.ApplyAgainCommand"] = "excluded: interrupt writes need a restart and confirmation, GUI only (#213)",
             ["InterruptsViewModel.RestoreAllCommand"] = "excluded: interrupt writes need a restart and confirmation, GUI only (#213)",

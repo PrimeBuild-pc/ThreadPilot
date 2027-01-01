@@ -997,8 +997,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. Không có ThreadPilot: trong Registry Editor mở khóa của thiết bị bên dưới, xóa Affinity Policy và đặt MSISupported trong MessageSignaledInterruptProperties về giá trị trước đó.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">Mọi thiết bị</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} gửi ngắt đến {1}, là lõi mà game đang chạy sử dụng.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">Một bản cập nhật trình điều khiển đã xóa cài đặt ngắt của ThreadPilot cho: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">Cài đặt ngắt đã chọn trong ThreadPilot không còn hiệu lực cho: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot sẽ đặt lõi ngắt cho {0} thiết bị. Windows phải khởi động lại để thay đổi có hiệu lực. Nếu một thiết bị ngừng hoạt động, dùng Khôi phục trên trang này, kể cả trong Safe Mode. Tiếp tục?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot sẽ ghi lại cài đặt ngắt bạn đã chọn cho: {0}. Các giá trị do chương trình khác đặt trong thời gian đó sẽ bị thay thế. Windows phải khởi động lại để thay đổi có hiệu lực. Nếu một thiết bị ngừng hoạt động, dùng Khôi phục trên trang này, kể cả trong Safe Mode. Tiếp tục?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} đã được công cụ khác đặt affinity ngắt. Thay thế? Windows phải khởi động lại để thay đổi có hiệu lực.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? Windows phải khởi động lại để thay đổi có hiệu lực. Nếu thiết bị ngừng hoạt động, dùng Khôi phục trên trang này, kể cả trong Safe Mode.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">Trả lại giá trị ngắt và RSS gốc cho mọi thiết bị ThreadPilot đã đổi? Windows phải khởi động lại để thay đổi có hiệu lực.</sys:String>
@@ -1019,6 +1020,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Đã đặt sẵn</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Sẽ được đặt</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. Trên lõi âm thanh vì có {1} và không có chuột hay bàn phím</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}. Không ở lõi của bộ điều khiển USB có chuột</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}. Chuột dùng chung bộ điều khiển này với {1}: nếu có thể, hãy chuyển một trong hai sang cổng USB của bộ điều khiển khác</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Chương trình {0:F1}% · trình điều khiển {1:F1}% · {2:N0} ngắt/giây</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Theo đường ngắt</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Không hỗ trợ</sys:String>
@@ -1085,6 +1088,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">Không theo dõi được trình điều khiển: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} ms/s</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/s · {1:N0} DPC/s · dài nhất {2:N0} µs · chủ yếu CPU {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">Lâu hơn mức Microsoft khuyến nghị (DPC 100 µs, ISR 25 µs): DPC dài nhất {0:0.#} µs, ISR dài nhất {1:0.#} µs. Đổi lõi có thể không giúp ích.</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">Trình điều khiển {0}: {1:F2} ms/s thời gian ngắt, chủ yếu trên CPU {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">Tắt {0}? Thiết bị ngừng hoạt động cho đến khi bạn bật lại ở đây hoặc trong Device Manager. {1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">Khởi động lại {0} ngay để thay đổi có hiệu lực mà không cần khởi động lại Windows? {1} ThreadPilot sau đó đo lại.</sys:String>
@@ -1101,6 +1105,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">Thiết bị này ngừng phát âm thanh.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">Trình điều khiển dùng chung của Windows cho nhiều thiết bị (USB và khác)</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">Nếu một thiết bị ngừng hoạt động, dùng Khôi phục trên trang Ngắt, kể cả trong Safe Mode.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">Đo các nhân</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">Dừng đo</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">Nhân</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">Trình điều khiển không thể di chuyển (µs/s, lượt 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">Độ trễ đánh thức (µs, lượt 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">Trình điều khiển không thể gắn với một thiết bị sẽ không được tính.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">Đang đo các nhân, khoảng 25 giây. Hãy để PC ở trạng thái rỗi để có kết quả đáng tin cậy.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">Thứ tự đã đo: hai lượt khớp nhau. Những khác biệt quá nhỏ để là thật sẽ bị bỏ qua, nên thiết bị đã ở trên một nhân tốt tương đương sẽ giữ nguyên.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">Thứ tự được ước tính từ cấu trúc CPU: hai lượt cho kết quả khác nhau. Hãy đóng các chương trình khác rồi đo lại.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">Thứ tự được ước tính từ cấu trúc CPU, không phải đo.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">Không thể đo các nhân: {0}. Thứ tự được ước tính từ cấu trúc CPU.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">Không thể mở liên kết.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">Thao tác thất bại: {0}</sys:String>
@@ -1416,7 +1431,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">Đang tắt ép độ ưu tiên qua Registry cho {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">Không thể bật ép độ ưu tiên qua Registry cho {0}</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">Không thể tắt ép độ ưu tiên qua Registry cho {0}</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">Áp dụng lại sau khi trình điều khiển được đặt lại</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">Đang chuẩn bị trình tự khởi động.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">Đang khởi tạo cửa sổ chính...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">Đang dừng giám sát tự động hóa...</sys:String>
@@ -1502,6 +1516,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">Đang có một phiên theo dõi trình điều khiển</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">Không đọc được danh sách trình điều khiển nhân (cần quyền quản trị viên)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">Phiên theo dõi không nhận được sự kiện ngắt hay DPC nào</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows đã làm mất một phần dữ liệu theo dõi nên các con số sẽ sai. Hãy thử lại khi mở ít chương trình hơn</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows không cho phép ThreadPilot chạy trên mọi nhân</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">Bắt đầu theo dõi nhân cần quyền quản trị viên</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows từ chối phiên theo dõi: đang có quá nhiều phiên theo dõi nhân</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows từ chối phiên theo dõi nhân (lỗi {0})</sys:String>
@@ -1527,6 +1543,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: CPU {1} nằm ngoài phạm vi trình điều khiển chấp nhận.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: cần ít nhất một bộ xử lý RSS.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: trình điều khiển không cung cấp {1}.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: không có mặt, cài đặt được giữ nguyên.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot phải chạy với quyền quản trị viên để thay đổi thiết lập ngắt.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">Không hỗ trợ máy tính có hơn 64 bộ xử lý logic.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows từ chối thay đổi ({0}). Các giá trị đã ghi ở bước này đã được trả lại.</sys:String>

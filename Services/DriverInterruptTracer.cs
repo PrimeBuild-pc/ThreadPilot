@@ -52,11 +52,18 @@ namespace ThreadPilot.Services
                 }
 
                 var accumulator = new DriverLoadAccumulator(modules.Value.Bases, modules.Value.Names, Stopwatch.Frequency);
-                var error = await Task.Run(() => RunSession(accumulator, duration, cancellationToken), CancellationToken.None).ConfigureAwait(false);
+                long lost = 0;
+                var error = await Task.Run(() => RunSession(accumulator, duration, cancellationToken, count => Interlocked.Exchange(ref lost, count)), CancellationToken.None).ConfigureAwait(false);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (error is not null)
                 {
                     return this.Fail(duration, error);
+                }
+
+                // Lost events would make a busy driver or CPU look quiet.
+                if (Interlocked.Read(ref lost) > 0)
+                {
+                    return this.Fail(duration, UiText.Text("Msg_DriverInterruptTracer_LostEvents", "Windows dropped part of the trace, so its numbers would be wrong. Try again with fewer programs open"));
                 }
 
                 if (accumulator.EventCount == 0)
@@ -101,7 +108,7 @@ namespace ThreadPilot.Services
                 .Select(d => d.InstanceId)
                 .ToList();
 
-        private static string? RunSession(DriverLoadAccumulator accumulator, TimeSpan duration, CancellationToken cancellationToken)
+        private static string? RunSession(DriverLoadAccumulator accumulator, TimeSpan duration, CancellationToken cancellationToken, Action<long> lost)
         {
             nint callback;
             unsafe
@@ -109,7 +116,7 @@ namespace ThreadPilot.Services
                 callback = (nint)(delegate* unmanaged<byte*, void>)&OnEvent;
             }
 
-            return KernelTraceSession.Run(SessionName, EventTraceFlagInterrupt | EventTraceFlagDpc, callback, accumulator, duration, cancellationToken);
+            return KernelTraceSession.Run(SessionName, EventTraceFlagInterrupt | EventTraceFlagDpc, callback, accumulator, duration, cancellationToken, lost);
         }
 
         /// <summary>EVENT_RECORD callback on the ProcessTrace thread. Must not throw.</summary>
@@ -224,15 +231,17 @@ namespace ThreadPilot.Services
             {
                 s.IsrCount++;
                 s.IsrTicks += elapsedTicks;
+                s.MaxIsrTicks = Math.Max(s.MaxIsrTicks, elapsedTicks);
             }
             else
             {
                 s.DpcCount++;
                 s.DpcTicks += elapsedTicks;
+                s.MaxDpcTicks = Math.Max(s.MaxDpcTicks, elapsedTicks);
             }
 
-            s.MaxTicks = Math.Max(s.MaxTicks, elapsedTicks);
-            s.CpuTicks[cpu & 0xFF] += elapsedTicks + 1; // +1 so zero-length events still count toward the busiest CPU
+            s.CpuTicks[cpu & 0xFF] += elapsedTicks;
+            s.CpuEvents[cpu & 0xFF]++;
             this.EventCount++;
         }
 
@@ -248,9 +257,17 @@ namespace ThreadPilot.Services
                     p.Value.DpcCount,
                     p.Value.IsrTicks / this.ticksPerMillisecond,
                     p.Value.DpcTicks / this.ticksPerMillisecond,
-                    p.Value.MaxTicks * 1000.0 / this.ticksPerMillisecond,
-                    Array.IndexOf(p.Value.CpuTicks, p.Value.CpuTicks.Max())))
+                    p.Value.MaxIsrTicks * 1000.0 / this.ticksPerMillisecond,
+                    p.Value.MaxDpcTicks * 1000.0 / this.ticksPerMillisecond,
+                    BusiestCpu(p.Value),
+                    Enumerable.Range(0, p.Value.CpuTicks.Length)
+                        .Where(cpu => p.Value.CpuEvents[cpu] > 0)
+                        .ToDictionary(cpu => cpu, cpu => p.Value.CpuTicks[cpu] / this.ticksPerMillisecond)))
                 .ToList();
+
+        // The event count is added so zero-length events still count.
+        private static int BusiestCpu(Stats stats) =>
+            Enumerable.Range(0, stats.CpuTicks.Length).MaxBy(cpu => stats.CpuTicks[cpu] + stats.CpuEvents[cpu]);
 
         private sealed class Stats
         {
@@ -258,8 +275,10 @@ namespace ThreadPilot.Services
             public long DpcCount;
             public long IsrTicks;
             public long DpcTicks;
-            public long MaxTicks;
+            public long MaxIsrTicks;
+            public long MaxDpcTicks;
             public readonly long[] CpuTicks = new long[256];
+            public readonly long[] CpuEvents = new long[256];
         }
     }
 }

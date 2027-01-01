@@ -1009,8 +1009,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. Без ThreadPilot: в редакторе реестра откройте ключ устройства ниже, удалите Affinity Policy и верните MSISupported в MessageSignaledInterruptProperties к прежнему значению.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">Все устройства</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} направляет свои прерывания на {1} — ядра, которые использует запущенная игра.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">Обновление драйвера удалило настройки прерываний ThreadPilot для: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">Настройки прерываний, выбранные в ThreadPilot, больше не действуют для: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot задаст ядро прерываний для устройств: {0}. Чтобы изменение вступило в силу, нужна перезагрузка Windows. Если устройство перестанет работать, нажмите «Восстановить» на этой странице, в том числе в безопасном режиме. Продолжить?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot снова запишет выбранные вами настройки прерываний для: {0}. Значения, заданные за это время другой программой, будут заменены. Чтобы изменение вступило в силу, нужна перезагрузка Windows. Если устройство перестанет работать, нажмите «Восстановить» на этой странице, в том числе в безопасном режиме. Продолжить?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">У {0} уже есть привязка прерываний, заданная другой программой. Заменить её? Чтобы изменение вступило в силу, нужна перезагрузка Windows.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? Чтобы изменение вступило в силу, нужна перезагрузка Windows. Если устройство перестанет работать, нажмите «Восстановить» на этой странице, в том числе в безопасном режиме.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">Вернуть исходные значения прерываний и RSS всех устройств, изменённых ThreadPilot? Чтобы изменение вступило в силу, нужна перезагрузка Windows.</sys:String>
@@ -1031,6 +1032,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Уже задано</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Будет задано</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. На ядре звука: к контроллеру подключено {1}, а мыши и клавиатуры нет</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}. Не на ядре USB-контроллера, к которому подключена мышь</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}. Мышь подключена к тому же контроллеру, что и {1}: если можно, перенесите одно из устройств на USB-порт другого контроллера</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Программы {0:F1}% · драйверы {1:F1}% · {2:N0} прерываний/с</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Линейные (line-based)</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Не предоставлено</sys:String>
@@ -1097,6 +1100,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">Не удалось трассировать драйверы: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} мс/с</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/с · {1:N0} DPC/с · максимум {2:N0} мкс · в основном ЦП {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">Дольше, чем рекомендует Microsoft (DPC 100 мкс, ISR 25 мкс): самая долгая DPC {0:0.#} мкс, самая долгая ISR {1:0.#} мкс. Смена ядра может не помочь.</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">Драйвер {0}: {1:F2} мс/с времени прерываний, в основном на ЦП {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">Отключить {0}? Оно перестанет работать, пока вы снова не включите его здесь или в диспетчере устройств. {1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">Перезапустить {0} сейчас, чтобы изменение применилось без перезагрузки Windows? {1} Затем ThreadPilot измерит снова.</sys:String>
@@ -1113,6 +1117,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">Звук на этом устройстве пропадёт.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">Общий драйвер Windows для нескольких устройств (USB и другие)</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">Если устройство перестанет работать, нажмите «Восстановить» на странице прерываний, в том числе в безопасном режиме.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">Измерить ядра</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">Остановить измерение</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">Ядро</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">Драйверы, которые нельзя перенести (µs/s, проход 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">Задержка пробуждения (µs, проход 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">Драйверы, которые нельзя связать с устройством, не учитываются.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">Идёт измерение ядер, около 25 секунд. Чтобы результат был надёжным, не используйте компьютер.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">Порядок измерен: оба прохода совпадают. Слишком малые различия не учитываются, поэтому устройства, которые уже находятся на столь же хорошем ядре, остаются на нём.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">Порядок оценён по строению процессора: два прохода дали разные результаты. Закройте другие программы и измерьте снова.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">Порядок оценён по строению процессора, а не измерен.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">Не удалось измерить ядра: {0}. Порядок оценён по строению процессора.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;устройство&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">Не удалось открыть ссылку.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">Операция не выполнена: {0}</sys:String>
@@ -1428,7 +1443,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">Отключение принудительного приоритета через реестр для {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">Не удалось включить принудительный приоритет через реестр для {0}</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">Не удалось отключить принудительный приоритет через реестр для {0}</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">Применить снова после сброса драйвера</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">Подготовка к запуску.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">Инициализация главного окна...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">Остановка наблюдения автоматизации...</sys:String>
@@ -1514,6 +1528,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">Трассировка драйверов уже выполняется</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">Список драйверов ядра не читается (нужны права администратора)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">Трассировка не получила событий прерываний и DPC</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows потеряла часть трассировки, поэтому её цифры были бы неверными. Повторите попытку, закрыв часть программ</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows не позволила ThreadPilot работать на каждом ядре</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">Для запуска трассировки ядра нужны права администратора</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows отклонила трассировку: запущено слишком много сеансов трассировки ядра</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows отклонила трассировку ядра (ошибка {0})</sys:String>
@@ -1539,6 +1555,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: процессор {1} вне диапазона, допустимого для драйвера.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: нужен хотя бы один процессор RSS.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: драйвер не предоставляет {1}.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: отсутствует, его настройки оставлены как есть.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">Чтобы менять настройки прерываний, ThreadPilot нужно запустить от имени администратора.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">Компьютеры с более чем 64 логическими процессорами не поддерживаются.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows отклонила изменение ({0}). Значения, записанные на этом шаге, возвращены.</sys:String>

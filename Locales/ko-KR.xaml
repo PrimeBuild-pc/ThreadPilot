@@ -997,8 +997,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. ThreadPilot 없이: 레지스트리 편집기에서 아래 장치 키를 열고 Affinity Policy를 삭제한 다음, MessageSignaledInterruptProperties 아래의 MSISupported를 이전 값으로 되돌립니다.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">모든 장치</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0}이(가) 실행 중인 게임이 사용하는 코어인 {1}(으)로 인터럽트를 보냅니다.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">드라이버 업데이트로 다음 장치의 ThreadPilot 인터럽트 설정이 제거되었습니다: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">ThreadPilot에서 선택한 인터럽트 설정이 다음 장치에서 더 이상 적용되어 있지 않습니다: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot이 장치 {0}개의 인터럽트 코어를 설정합니다. 적용하려면 Windows를 다시 시작해야 합니다. 장치가 작동하지 않으면 이 페이지의 '복원'을 사용하세요. 안전 모드에서도 가능합니다. 계속할까요?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot이 선택했던 인터럽트 설정을 다음 장치에 다시 씁니다: {0}. 그동안 다른 프로그램이 설정한 값은 대체됩니다. 적용하려면 Windows를 다시 시작해야 합니다. 장치가 작동하지 않으면 이 페이지의 '복원'을 사용하세요. 안전 모드에서도 가능합니다. 계속할까요?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0}에는 이미 다른 도구가 설정한 인터럽트 선호도가 있습니다. 교체할까요? 적용하려면 Windows를 다시 시작해야 합니다.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? 적용하려면 Windows를 다시 시작해야 합니다. 장치가 작동하지 않으면 이 페이지의 '복원'을 사용하세요. 안전 모드에서도 가능합니다.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">ThreadPilot이 변경한 모든 장치의 인터럽트 및 RSS 값을 원래대로 되돌릴까요? 적용하려면 Windows를 다시 시작해야 합니다.</sys:String>
@@ -1019,6 +1020,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">이미 설정됨</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">설정 예정</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. {1}이(가) 연결되어 있고 마우스나 키보드가 없어 오디오 코어를 사용합니다</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}. 마우스가 연결된 USB 컨트롤러와 다른 코어를 사용합니다</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}. 마우스와 {1}이(가) 이 컨트롤러를 함께 사용합니다. 가능하면 둘 중 하나를 다른 컨트롤러의 USB 포트로 옮기세요</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">프로그램 {0:F1}% · 드라이버 {1:F1}% · 초당 인터럽트 {2:N0}회</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">라인 기반</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">노출 안 됨</sys:String>
@@ -1085,6 +1088,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">드라이버를 추적할 수 없습니다: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} ms/s</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/s · {1:N0} DPC/s · 최장 {2:N0} µs · 주로 CPU {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">Microsoft 권장 시간(DPC 100 µs, ISR 25 µs)보다 깁니다: 최장 DPC {0:0.#} µs, 최장 ISR {1:0.#} µs. 코어를 바꿔도 도움이 되지 않을 수 있습니다.</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">드라이버 {0}: 인터럽트 시간 {1:F2} ms/s, 주로 CPU {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">{0}을(를) 끌까요? 여기나 장치 관리자에서 다시 켤 때까지 작동이 중지됩니다. {1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">Windows를 다시 시작하지 않고 변경 내용이 적용되도록 지금 {0}을(를) 다시 시작할까요? {1} 그 후 ThreadPilot이 다시 측정합니다.</sys:String>
@@ -1101,6 +1105,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">이 장치의 소리가 멈춥니다.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">여러 장치(USB 등)가 함께 사용하는 Windows 드라이버</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">장치가 작동하지 않으면 인터럽트 페이지의 '복원'을 사용하세요. 안전 모드에서도 가능합니다.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">코어 측정</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">측정 중지</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">코어</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">옮길 수 없는 드라이버(µs/s, 1회 / 2회)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">깨어나기 지연(µs, 1회 / 2회)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">장치와 연결할 수 없는 드라이버는 계산에 포함되지 않습니다.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">코어를 측정하는 중입니다(약 25초). 믿을 수 있는 결과를 위해 PC를 사용하지 마세요.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">측정된 순서입니다. 두 번의 결과가 일치합니다. 실제 차이로 보기에 너무 작은 차이는 무시하므로 이미 똑같이 좋은 코어에 있는 장치는 그대로 둡니다.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">CPU 구성으로 추정한 순서입니다. 두 번의 결과가 서로 달랐습니다. 다른 프로그램을 닫고 다시 측정하세요.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">CPU 구성으로 추정한 순서이며 측정하지 않았습니다.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">코어를 측정할 수 없습니다: {0}. 순서는 CPU 구성으로 추정했습니다.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">링크를 열 수 없습니다.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">작업 실패: {0}</sys:String>
@@ -1416,7 +1431,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">{0}의 레지스트리 우선 순위 강제를 해제하는 중...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">{0}의 레지스트리 우선 순위 강제를 설정하지 못했습니다</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">{0}의 레지스트리 우선 순위 강제를 해제하지 못했습니다</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">드라이버 재설정 후 다시 적용</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">시작 절차를 준비하는 중입니다.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">주 창을 초기화하는 중...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">자동화 모니터링을 중지하는 중...</sys:String>
@@ -1502,6 +1516,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">드라이버 추적이 이미 실행 중입니다</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">커널 드라이버 목록을 읽을 수 없습니다(관리자 권한 필요)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">추적에서 인터럽트 또는 DPC 이벤트를 받지 못했습니다</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows가 추적의 일부를 잃어 수치가 틀리게 됩니다. 열린 프로그램을 줄이고 다시 시도하세요</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows가 모든 코어에서 ThreadPilot을 실행하도록 허용하지 않았습니다</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">커널 추적을 시작하려면 관리자 권한이 필요합니다</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows가 추적을 거부했습니다. 실행 중인 커널 추적 세션이 너무 많습니다</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows가 커널 추적을 거부했습니다(오류 {0})</sys:String>
@@ -1527,6 +1543,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: CPU {1}은(는) 드라이버가 허용하는 범위를 벗어났습니다.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: RSS 프로세서가 하나 이상 필요합니다.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: 드라이버가 {1}을(를) 제공하지 않습니다.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: 장치가 없어 설정을 그대로 두었습니다.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">인터럽트 설정을 변경하려면 ThreadPilot을 관리자 권한으로 실행해야 합니다.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">논리 프로세서가 64개를 넘는 PC는 지원하지 않습니다.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows가 변경을 거부했습니다({0}). 이 단계에서 쓴 값은 되돌렸습니다.</sys:String>

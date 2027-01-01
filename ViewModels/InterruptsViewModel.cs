@@ -61,6 +61,7 @@ namespace ThreadPilot.ViewModels
         private readonly ICpuTopologyProvider topologyProvider;
         private readonly ILocalizationService localizationService;
         private readonly IGameSessionService? gameSessionService;
+        private readonly ICoreLatencyMeter? coreLatencyMeter;
 
         private CpuTopologySnapshot? topology;
         private ulong gameMask;
@@ -70,6 +71,8 @@ namespace ThreadPilot.ViewModels
         private IReadOnlyList<InterruptDevice> devices = [];
         private IReadOnlyList<NetworkRssInfo> adapters = [];
         private IReadOnlyList<InterruptLayoutRow>? layoutPlan;
+        private UsbControllerUse? layoutUsb;
+        private CoreMeasurement? coreMeasurement;
         private readonly HashSet<string> writtenSinceOpen = new(StringComparer.OrdinalIgnoreCase);
         private readonly HashSet<string> restartedSinceOpen = new(StringComparer.OrdinalIgnoreCase);
         private bool? restartPendingAtOpen;
@@ -132,13 +135,16 @@ namespace ThreadPilot.ViewModels
         private bool restartPending;
 
         [ObservableProperty]
-        private string resetByDriverText = string.Empty;
+        private string resetText = string.Empty;
 
         [ObservableProperty]
         private string gameConflictText = string.Empty;
 
         [ObservableProperty]
         private bool hasLayoutPreview;
+
+        [ObservableProperty]
+        private string layoutBasisText = string.Empty;
 
         public InterruptsViewModel(
             IInterruptDiagnosticsService diagnostics,
@@ -150,7 +156,8 @@ namespace ThreadPilot.ViewModels
             ILogger<InterruptsViewModel> logger,
             IEnhancedLoggingService? enhancedLoggingService = null,
             IActivityAuditService? activityAuditService = null,
-            IGameSessionService? gameSessionService = null)
+            IGameSessionService? gameSessionService = null,
+            ICoreLatencyMeter? coreLatencyMeter = null)
             : base(logger, enhancedLoggingService, activityAuditService)
         {
             this.diagnostics = diagnostics;
@@ -160,6 +167,12 @@ namespace ThreadPilot.ViewModels
             this.topologyProvider = topologyProvider;
             this.localizationService = localizationService;
             this.gameSessionService = gameSessionService;
+            this.coreLatencyMeter = coreLatencyMeter;
+            this.ShowLayoutDialog = _ =>
+            {
+                var dialog = new Views.InterruptLayoutDialog(this) { Owner = Application.Current?.MainWindow };
+                return dialog.ShowDialog() == true ? dialog.RestartDevices : null;
+            };
             this.localizationService.LanguageChanged += this.OnLanguageChanged;
             this.BuildSortOptions();
         }
@@ -172,6 +185,9 @@ namespace ThreadPilot.ViewModels
 
         public ObservableCollection<InterruptLayoutPreviewRow> LayoutRows { get; } = new();
 
+        /// <summary>Gets the measured numbers of the cores the suggested layout can use; empty until they are measured.</summary>
+        public ObservableCollection<CoreMeasurementRow> CoreRows { get; } = new();
+
         public ObservableCollection<NetworkRssRow> RssRows { get; } = new();
 
         public ObservableCollection<SortOption> SortOptions { get; } = new();
@@ -182,11 +198,7 @@ namespace ThreadPilot.ViewModels
             ThreadPilot.Helpers.AppMessageBox.Show(message, title, MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes;
 
         /// <summary>Gets or sets the layout preview dialog; null means cancelled, otherwise whether to restart the devices now.</summary>
-        internal Func<IReadOnlyList<InterruptLayoutPreviewRow>, bool?> ShowLayoutDialog { get; set; } = rows =>
-        {
-            var dialog = new Views.InterruptLayoutDialog(rows) { Owner = Application.Current?.MainWindow };
-            return dialog.ShowDialog() == true ? dialog.RestartDevices : null;
-        };
+        internal Func<IReadOnlyList<InterruptLayoutPreviewRow>, bool?> ShowLayoutDialog { get; set; }
 
         internal string BaselinePath { get; set; } = Path.Combine(StoragePaths.AppDataRoot, "interrupt_baseline.json");
 
@@ -316,7 +328,8 @@ namespace ThreadPilot.ViewModels
 
             try
             {
-                this.SetLayoutPlan(InterruptPolicy.PlanLayout(this.topology, this.devices, this.gameMask, await this.ReadUsbAudioAsync()));
+                this.layoutUsb = await this.ReadUsbAsync();
+                this.PlanLayout();
             }
             catch (Exception ex)
             {
@@ -338,6 +351,37 @@ namespace ThreadPilot.ViewModels
             this.SetLayoutPlan(null);
         }
 
+        /// <summary>Measures the cores and orders the open suggestion by the result. Writes nothing; Cancel stops it.</summary>
+        [RelayCommand(IncludeCancelCommand = true)]
+        public async Task MeasureCoresAsync(CancellationToken cancellationToken)
+        {
+            if (this.topology == null || this.coreLatencyMeter == null)
+            {
+                return;
+            }
+
+            try
+            {
+                this.LayoutBasisText = this.Localize("Interrupts_CoresMeasuring", "Measuring the cores, about 25 seconds. Leave the PC idle for a reliable result.");
+                this.coreMeasurement = await this.coreLatencyMeter.MeasureAsync(this.topology, this.gameMask, cancellationToken);
+            }
+            catch (OperationCanceledException)
+            {
+                // The previous numbers, if any, still hold.
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogWarning(ex, "Core measurement failed");
+                this.coreMeasurement = new CoreMeasurement([], ex.Message);
+            }
+
+            // The dialog can be closed while the measurement stops: then there is no plan to update.
+            if (this.layoutPlan != null)
+            {
+                this.PlanLayout();
+            }
+        }
+
         /// <summary>Writes the rows of the current plan that change; asks again only before replacing another tool's value.</summary>
         public async Task ApplyLayoutAsync(bool restartDevices = false)
         {
@@ -351,35 +395,38 @@ namespace ThreadPilot.ViewModels
             }
         }
 
-        /// <summary>Applies the suggested layout again to the devices whose values a driver update removed.</summary>
+        /// <summary>Writes again the values ThreadPilot had set and that are no longer in place: core, MSI and RSS, as they were chosen.</summary>
         [RelayCommand]
         public async Task ApplyAgainAsync()
         {
-            if (this.topology == null)
-            {
-                return;
-            }
-
-            var reset = this.tweaks.GetResetByDriverInstanceIds().ToHashSet(StringComparer.OrdinalIgnoreCase);
-            var changes = InterruptPolicy.PlanLayout(this.topology, this.devices, this.gameMask, await this.ReadUsbAudioAsync())
-                .Where(row => row.Skip == null && !row.AlreadySet && reset.Contains(row.Device.InstanceId))
-                .Select(row => new InterruptChange(row.Device, row.Mask, null))
-                .ToList();
-            if (changes.Count == 0)
+            var reset = this.PresentResetDevices();
+            if (reset.Count == 0)
             {
                 this.SetStatus(this.Localize("Interrupts_StatusNothingToChange", "Nothing to change: every device is already set."), false);
                 return;
             }
 
+            var names = string.Join(", ", reset.Values);
             if (this.ConfirmPrompt(
                 this.Localize(
-                    "Interrupts_ConfirmLayoutFormat",
-                    "ThreadPilot will set the interrupt core of {0} devices. Windows must restart for the change to take effect. If a device stops working, use Restore on this page, also in Safe Mode. Continue?",
-                    changes.Count),
-                this.Localize("InterruptsView_LayoutTitle", "Suggested layout")))
+                    "Interrupts_ConfirmApplyAgainFormat",
+                    "ThreadPilot will write again the interrupt settings you had chosen for: {0}. Values set by another program in the meantime are replaced. Windows must restart for the change to take effect. If a device stops working, use Restore on this page, also in Safe Mode. Continue?",
+                    names),
+                this.Localize("InterruptsView_ApplyAgain", "Apply again")))
             {
-                await this.ApplyChangesAsync(changes, UiText.Text("Msg_Interrupts_ApplyAgainAfterDriverReset", "Apply again after driver reset"));
+                await this.WriteAsync("Apply again", names, () => this.tweaks.ReapplyAsync(this.devices, this.adapters), reset.Keys);
             }
+        }
+
+        /// <summary>Names by instance ID. Only present devices: the settings of a removed card are not in effect either, but nothing can be done about it.</summary>
+        private Dictionary<string, string> PresentResetDevices()
+        {
+            var reset = this.tweaks.GetResetInstanceIds().ToHashSet(StringComparer.OrdinalIgnoreCase);
+            return this.devices.Select(device => (device.InstanceId, device.Name))
+                .Concat(this.adapters.Select(adapter => (adapter.InstanceId, Name: adapter.AdapterName)))
+                .Where(item => reset.Contains(item.InstanceId))
+                .GroupBy(item => item.InstanceId, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(group => group.Key, group => group.First().Name, StringComparer.OrdinalIgnoreCase);
         }
 
         [RelayCommand]
@@ -442,7 +489,8 @@ namespace ThreadPilot.ViewModels
             InterruptGuardResult affinityGuard,
             InterruptGuardResult msiGuard,
             bool managed,
-            int logicalProcessorCount)
+            int logicalProcessorCount,
+            bool reset = false)
         {
             var driverDefault = this.Localize("Interrupts_DriverDefault", "Driver default");
             var choices = new List<CpuChoice> { new(-1, driverDefault) };
@@ -476,6 +524,7 @@ namespace ThreadPilot.ViewModels
                     : this.Localize("Interrupts_StatusWorking", "Working"),
                 DriverLoadText = this.DescribeDeviceDriverLoad(device),
                 IsManaged = managed,
+                CanRestore = managed || reset,
                 IsReadOnly = affinityGuard is InterruptGuardResult.StorageController or InterruptGuardResult.SpreadPolicyFromDriver,
                 CanSetAffinity = affinityGuard == InterruptGuardResult.Allowed,
                 AffinityBlockedReason = this.DescribeGuard(affinityGuard),
@@ -564,6 +613,37 @@ namespace ThreadPilot.ViewModels
             }
         }
 
+        private void PlanLayout() => this.SetLayoutPlan(
+            InterruptPolicy.PlanLayout(this.topology!, this.devices, this.gameMask, this.layoutUsb, this.coreMeasurement));
+
+        private void BuildCoreRows()
+        {
+            this.CoreRows.Clear();
+            var rounds = this.coreMeasurement?.Rounds ?? [];
+            string Values(Func<CoreRound, IReadOnlyDictionary<int, double>> read, int cpu) =>
+                string.Join(" / ", rounds.Select(round => read(round).TryGetValue(cpu, out var value) ? value.ToString("N0", CultureInfo.CurrentCulture) : "–"));
+            if (rounds.Count > 0)
+            {
+                foreach (var cpu in rounds[0].WakeMicroseconds.Keys.Order())
+                {
+                    this.CoreRows.Add(new CoreMeasurementRow(
+                        "CPU " + cpu.ToString(CultureInfo.InvariantCulture),
+                        Values(round => round.FixedMicrosecondsPerSecond, cpu),
+                        Values(round => round.WakeMicroseconds, cpu)));
+                }
+            }
+
+            var basis = this.topology == null ? InterruptLayoutBasis.Estimated : InterruptPolicy.BasisOf(this.topology, this.gameMask, this.coreMeasurement);
+            this.LayoutBasisText = this.coreMeasurement?.Error is { Length: > 0 } error
+                ? this.Localize("Interrupts_BasisFailedFormat", "The cores could not be measured: {0}. The order is estimated from the CPU layout.", error)
+                : basis switch
+                {
+                    InterruptLayoutBasis.Measured => this.Localize("Interrupts_BasisMeasured", "Order measured: both rounds agree. Differences too small to be real are ignored, so devices already on an equally good core stay there."),
+                    InterruptLayoutBasis.Unstable => this.Localize("Interrupts_BasisUnstable", "Order estimated from the CPU layout: the two rounds gave different results. Close other programs and measure again."),
+                    _ => this.Localize("Interrupts_BasisEstimated", "Order estimated from the CPU layout, not measured."),
+                };
+        }
+
         private async Task<ulong> ReadGameMaskAsync()
         {
             // The game's CPU Set exists only while a Game Boost session runs; no game, no conflicts to avoid.
@@ -578,16 +658,16 @@ namespace ThreadPilot.ViewModels
                 .Aggregate(0UL, (mask, index) => mask | (1UL << index)) ?? 0;
         }
 
-        /// <summary>Read for every plan, because the default audio device can change while the page is open; null when unreadable.</summary>
-        private async Task<IReadOnlyDictionary<string, string>?> ReadUsbAudioAsync()
+        /// <summary>Read for every plan, because the USB devices and the default audio device can change while the page is open; null when unreadable.</summary>
+        private async Task<UsbControllerUse?> ReadUsbAsync()
         {
             try
             {
-                return await this.diagnostics.GetUsbAudioControllersAsync();
+                return await this.diagnostics.GetUsbControllerUseAsync();
             }
             catch (Exception ex)
             {
-                this.Logger.LogWarning(ex, "USB audio controllers could not be read; they stay on the USB core");
+                this.Logger.LogWarning(ex, "USB devices could not be read; every USB controller stays on the USB core");
                 return null;
             }
         }
@@ -818,7 +898,9 @@ namespace ThreadPilot.ViewModels
                 ? this.Localize("Interrupts_DriverTraceFailedFormat", "Drivers could not be traced: {0}", error)
                 : string.Empty;
             var seconds = Math.Max(0.001, (this.trace?.Duration ?? MeasureDuration).TotalSeconds);
-            var top = drivers.Take(MaxDriverRows).ToList();
+
+            // A long but rare DPC adds little time, so those drivers are listed whatever their place.
+            var top = drivers.Where((driver, index) => index < MaxDriverRows || InterruptPolicy.ExceedsDurationGuidance(driver)).ToList();
             var largest = top.Count == 0 ? 0 : top.Max(driver => driver.IsrMilliseconds + driver.DpcMilliseconds);
             foreach (var driver in top)
             {
@@ -832,9 +914,16 @@ namespace ThreadPilot.ViewModels
                         "{0:N0} ISR/s · {1:N0} DPC/s · longest {2:N0} µs · mostly CPU {3}",
                         driver.IsrCount / seconds,
                         driver.DpcCount / seconds,
-                        driver.HighestExecutionMicroseconds,
+                        Math.Max(driver.LongestIsrMicroseconds, driver.LongestDpcMicroseconds),
                         driver.BusiestCpu),
-                    largest <= 0 ? 0 : DriverBarWidth * total / largest));
+                    largest <= 0 ? 0 : DriverBarWidth * total / largest,
+                    InterruptPolicy.ExceedsDurationGuidance(driver)
+                        ? this.Localize(
+                            "Interrupts_DriverOverGuidanceFormat",
+                            "Longer than Microsoft recommends (DPC 100 µs, ISR 25 µs): longest DPC {0:0.#} µs, longest ISR {1:0.#} µs. Changing core may not help.",
+                            driver.LongestDpcMicroseconds,
+                            driver.LongestIsrMicroseconds)
+                        : string.Empty));
             }
 
             if (top.Count == 0)
@@ -888,6 +977,7 @@ namespace ThreadPilot.ViewModels
         private void BuildDeviceRows()
         {
             var managed = this.tweaks.GetManagedInstanceIds().ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var reset = this.PresentResetDevices();
             var count = this.topology?.LogicalProcessors.Count ?? 0;
             this.DeviceRows.Clear();
             this.RssRows.Clear();
@@ -904,12 +994,13 @@ namespace ThreadPilot.ViewModels
                         InterruptPolicy.CheckAffinity(device, probe, this.topology),
                         InterruptPolicy.CheckMsi(device, enable: !device.MsiEnabled),
                         managed.Contains(device.InstanceId),
-                        count));
+                        count,
+                        reset.ContainsKey(device.InstanceId)));
                 }
 
                 foreach (var adapter in this.adapters)
                 {
-                    this.RssRows.Add(this.CreateRssRow(adapter, InterruptPolicy.SuggestRssBase(this.topology, adapter, this.gameMask), managed.Contains(adapter.InstanceId)));
+                    this.RssRows.Add(this.CreateRssRow(adapter, InterruptPolicy.SuggestRssBase(this.topology, adapter, this.gameMask, this.devices), managed.Contains(adapter.InstanceId), reset.ContainsKey(adapter.InstanceId)));
                 }
             }
 
@@ -918,18 +1009,12 @@ namespace ThreadPilot.ViewModels
             this.restartPendingAtOpen ??= pending;
             this.RestartPending = pending && (this.restartPendingAtOpen == true || !this.restartedSinceOpen.IsSupersetOf(this.writtenSinceOpen));
 
-            // Only present devices: a removed card also reads as "back to the original", but no driver reset it.
-            var present = this.devices.Select(device => (device.InstanceId, device.Name))
-                .Concat(this.adapters.Select(adapter => (adapter.InstanceId, Name: adapter.AdapterName)))
-                .GroupBy(item => item.InstanceId, StringComparer.OrdinalIgnoreCase)
-                .ToDictionary(group => group.Key, group => group.First().Name, StringComparer.OrdinalIgnoreCase);
-            var reset = this.tweaks.GetResetByDriverInstanceIds().Where(present.ContainsKey).ToList();
-            this.ResetByDriverText = reset.Count == 0
+            this.ResetText = reset.Count == 0
                 ? string.Empty
                 : this.Localize(
                     "Interrupts_BannerResetFormat",
-                    "A driver update removed ThreadPilot's interrupt settings for: {0}.",
-                    string.Join(", ", reset.Select(id => present[id])));
+                    "The interrupt settings chosen in ThreadPilot are no longer in effect for: {0}.",
+                    string.Join(", ", reset.Values));
             this.GameConflictText = this.gameMask == 0
                 ? string.Empty
                 : string.Join(
@@ -947,7 +1032,7 @@ namespace ThreadPilot.ViewModels
         /// <summary>Bridges and root ports have no driver-level interrupt settings worth showing.</summary>
         private static bool IsListed(InterruptDevice device) => device.MsiCapable || device.DeviceClass != "System";
 
-        private NetworkRssRow CreateRssRow(NetworkRssInfo adapter, int? suggested, bool managed)
+        private NetworkRssRow CreateRssRow(NetworkRssInfo adapter, int? suggested, bool managed, bool reset)
         {
             var blocked = !adapter.Connected ? this.DescribeGuard(InterruptGuardResult.NetworkWithoutLink)
                 : adapter.Enabled == null || adapter.BaseProcessor == null ? this.Localize("Interrupts_RssNotExposed", "The driver does not expose RSS settings.")
@@ -968,6 +1053,7 @@ namespace ThreadPilot.ViewModels
                 CanApply = blocked.Length == 0,
                 BlockedReason = blocked,
                 IsManaged = managed,
+                CanRestore = managed || reset,
             };
             row.ApplyCommand = new AsyncRelayCommand(() => this.WriteAsync(
                 "RSS base",
@@ -1000,16 +1086,33 @@ namespace ThreadPilot.ViewModels
                         status,
                         row.UsbAudio);
                 }
+                else if (row.Skip == null && row.MouseSharedWith != null)
+                {
+                    status = this.Localize(
+                        "Interrupts_LayoutMouseSharedFormat",
+                        "{0}. The mouse shares this controller with {1}: if you can, move one of them to a USB port of another controller",
+                        status,
+                        row.MouseSharedWith);
+                }
+                else if (row.Skip == null && row.Role == InterruptRole.UsbOther)
+                {
+                    status = this.Localize(
+                        "Interrupts_LayoutUsbOtherFormat",
+                        "{0}. Not on the core of the USB controller with the mouse",
+                        status);
+                }
 
                 this.LayoutRows.Add(new InterruptLayoutPreviewRow(
                     this.DisplayName(row.Device),
                     row.Device.HasAffinity ? FormatCpus(row.Device.AffinityMask) : driverDefault,
                     row.Skip == null ? "CPU " + row.Cpu.ToString(CultureInfo.InvariantCulture) : "–",
                     status,
-                    row.Skip == null && !row.AlreadySet));
+                    row.Skip == null && !row.AlreadySet,
+                    row.Skip == null && row.MouseSharedWith != null));
             }
 
             this.HasLayoutPreview = this.LayoutRows.Count > 0;
+            this.BuildCoreRows();
         }
 
         private async Task<bool> ApplyChangesAsync(IReadOnlyList<InterruptChange> changes, string action)
@@ -1352,14 +1455,17 @@ namespace ThreadPilot.ViewModels
     /// <summary>A device whose explicit affinity includes a CPU; the id links to its card.</summary>
     public sealed record PlacementDevice(string InstanceId, string Name, string LinkName);
 
-    public sealed record DriverLoadRow(string Driver, string DevicesText, string TimeText, string DetailText, double ShareWidth);
+    public sealed record DriverLoadRow(string Driver, string DevicesText, string TimeText, string DetailText, double ShareWidth, string WarningText);
 
     public sealed record CpuChoice(int Cpu, string Label)
     {
         public override string ToString() => this.Label;
     }
 
-    public sealed record InterruptLayoutPreviewRow(string DeviceName, string FromText, string CpuText, string StatusText, bool WillChange);
+    public sealed record InterruptLayoutPreviewRow(string DeviceName, string FromText, string CpuText, string StatusText, bool WillChange, bool HasWarning = false);
+
+    /// <summary>Measured numbers of one core, one value per round.</summary>
+    public sealed record CoreMeasurementRow(string CpuText, string FixedText, string WakeText);
 
     public partial class InterruptDeviceRow : ObservableObject
     {
@@ -1386,6 +1492,9 @@ namespace ThreadPilot.ViewModels
         public string DriverLoadText { get; init; } = string.Empty;
 
         public bool IsManaged { get; init; }
+
+        /// <summary>Gets a value indicating whether ThreadPilot recorded an original value, also when its own is no longer in place.</summary>
+        public bool CanRestore { get; init; }
 
         /// <summary>Gets a value indicating whether the row is shown only (storage, spread policy from the driver).</summary>
         public bool IsReadOnly { get; init; }
@@ -1432,6 +1541,9 @@ namespace ThreadPilot.ViewModels
         public string BlockedReason { get; init; } = string.Empty;
 
         public bool IsManaged { get; init; }
+
+        /// <summary>Gets a value indicating whether ThreadPilot recorded an original value, also when its own is no longer in place.</summary>
+        public bool CanRestore { get; init; }
 
         public IAsyncRelayCommand? ApplyCommand { get; set; }
 

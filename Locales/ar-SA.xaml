@@ -997,8 +997,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. دون ThreadPilot: في «محرر السجل» افتح مفتاح الجهاز أدناه، واحذف Affinity Policy، وأعد القيمة MSISupported ضمن MessageSignaledInterruptProperties إلى قيمتها السابقة.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">كل الأجهزة</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">يرسل {0} مقاطعاته إلى {1}، وهي أنوية تستخدمها اللعبة الجارية.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">أزال تحديث للتعريف إعدادات مقاطعات ThreadPilot لـ: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">لم تعد إعدادات المقاطعات المختارة في ThreadPilot سارية على: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">سيعين ThreadPilot نواة المقاطعة لـ {0} من الأجهزة. يجب إعادة تشغيل Windows ليسري التغيير. إذا توقف جهاز عن العمل، استخدم «استعادة» في هذه الصفحة، حتى في الوضع الآمن. هل تريد المتابعة؟</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">سيكتب ThreadPilot مجددًا إعدادات المقاطعات التي اخترتها لـ: {0}. تُستبدل القيم التي عيّنها برنامج آخر في هذه الأثناء. يجب إعادة تشغيل Windows ليسري التغيير. إذا توقف جهاز عن العمل، استخدم «استعادة» في هذه الصفحة، حتى في الوضع الآمن. هل تريد المتابعة؟</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">لدى {0} تقارب مقاطعات ضبطته أداة أخرى. هل تريد استبداله؟ يجب إعادة تشغيل Windows ليسري التغيير.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}؟ يجب إعادة تشغيل Windows ليسري التغيير. إذا توقف الجهاز عن العمل، استخدم «استعادة» في هذه الصفحة، حتى في الوضع الآمن.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">هل تريد إعادة قيم المقاطعات وRSS الأصلية لكل جهاز غيره ThreadPilot؟ يجب إعادة تشغيل Windows ليسري التغيير.</sys:String>
@@ -1019,6 +1020,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">مضبوط بالفعل</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">سيُضبط</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. على نواة الصوت لأنها تحمل {1} دون فأرة أو لوحة مفاتيح</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}. ليست على نواة وحدة تحكم USB التي عليها الفأرة</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}. تشترك الفأرة في وحدة التحكم هذه مع {1}: إن أمكن، انقل أحدهما إلى منفذ USB تابع لوحدة تحكم أخرى</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">البرامج {0:F1}% · التعريفات {1:F1}% · {2:N0} مقاطعة/ثانية</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">قائم على الخطوط</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">غير متوفر</sys:String>
@@ -1085,6 +1088,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">تعذر تتبع التعريفات: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} ms/s</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/s · {1:N0} DPC/s · الأطول {2:N0} µs · غالبًا CPU {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">أطول مما توصي به Microsoft ‏(DPC ‏100 µs، ‏ISR ‏25 µs): أطول DPC ‏{0:0.#} µs، أطول ISR ‏{1:0.#} µs. قد لا يفيد تغيير النواة.</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">التعريف {0}: {1:F2} ms/s من وقت المقاطعات، غالبًا على CPU {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">هل تريد تعطيل {0}؟ سيتوقف عن العمل حتى تعيد تفعيله هنا أو في «إدارة الأجهزة». {1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">هل تريد إعادة تشغيل {0} الآن ليسري التغيير دون إعادة تشغيل Windows؟ {1} ثم يقيس ThreadPilot مجددًا.</sys:String>
@@ -1101,6 +1105,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">يتوقف الصوت على هذا الجهاز.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">تعريف Windows مشترك تستخدمه عدة أجهزة (USB وغيرها)</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">إذا توقف جهاز عن العمل، استخدم «استعادة» في صفحة المقاطعات، حتى في الوضع الآمن.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">قياس الأنوية</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">إيقاف القياس</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">النواة</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">برامج تشغيل لا يمكن نقلها (µs/s، الجولة 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">تأخر الاستيقاظ (µs، الجولة 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">لا تُحتسب برامج التشغيل التي لا يمكن ربطها بجهاز.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">جارٍ قياس الأنوية، نحو 25 ثانية. اترك الكمبيوتر دون استخدام للحصول على نتيجة موثوقة.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">الترتيب مقاس: الجولتان متفقتان. تُتجاهل الفروق الأصغر من أن تكون حقيقية، لذا تبقى الأجهزة الموجودة على نواة جيدة بالقدر نفسه في مكانها.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">الترتيب مقدّر من بنية المعالج: أعطت الجولتان نتيجتين مختلفتين. أغلق البرامج الأخرى وأعد القياس.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">الترتيب مقدّر من بنية المعالج وليس مقاسًا.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">تعذر قياس الأنوية: {0}. الترتيب مقدّر من بنية المعالج.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">تعذّر فتح الرابط.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">فشلت العملية: {0}</sys:String>
@@ -1416,7 +1431,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">جارٍ تعطيل فرض الأولوية عبر السجل لـ {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">تعذّر تمكين فرض الأولوية عبر السجل لـ {0}</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">تعذّر تعطيل فرض الأولوية عبر السجل لـ {0}</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">إعادة التطبيق بعد إعادة تعيين برنامج التشغيل</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">جارٍ تحضير تسلسل بدء التشغيل.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">جارٍ تهيئة النافذة الرئيسية...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">جارٍ إيقاف مراقبة الأتمتة...</sys:String>
@@ -1502,6 +1516,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">يوجد تتبع لبرامج التشغيل قيد التنفيذ بالفعل</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">تتعذر قراءة قائمة برامج تشغيل النواة (يلزم امتلاك صلاحيات المسؤول)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">لم يتلق التتبع أي أحداث مقاطعة أو DPC</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">أسقط Windows جزءًا من التتبع، لذا ستكون أرقامه خاطئة. حاول مجددًا مع عدد أقل من البرامج المفتوحة</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">لم يسمح Windows لـ ThreadPilot بالعمل على كل نواة</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">يتطلب بدء تتبع النواة صلاحيات المسؤول</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">رفض Windows التتبع: هناك عدد كبير جداً من جلسات تتبع النواة قيد التشغيل</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">رفض Windows تتبع النواة (الخطأ {0})</sys:String>
@@ -1527,6 +1543,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: المعالج {1} خارج النطاق الذي يقبله برنامج التشغيل.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: يلزم معالج RSS واحد على الأقل.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: لا يوفر برنامج التشغيل {1}.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: غير موجود، تُركت إعداداته كما هي.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">يجب تشغيل ThreadPilot كمسؤول لتغيير إعدادات المقاطعة.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">أجهزة الكمبيوتر التي تحتوي على أكثر من 64 معالجاً منطقياً غير مدعومة.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">رفض Windows التغيير ({0}). تمت استعادة القيم المكتوبة في هذه الخطوة.</sys:String>

@@ -997,8 +997,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">۳. بدون ThreadPilot: در Registry Editor کلید دستگاه زیر را باز کنید، Affinity Policy را حذف کنید و MSISupported را زیر MessageSignaledInterruptProperties به مقدار قبلی برگردانید.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">همه دستگاه‌ها</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} وقفه‌هایش را به {1} می‌فرستد؛ هسته‌هایی که بازی در حال اجرا استفاده می‌کند.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">یک به‌روزرسانی درایور تنظیمات وقفه ThreadPilot را حذف کرده است برای: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">تنظیمات وقفه‌ای که در ThreadPilot انتخاب شده بود دیگر برای این موارد برقرار نیست: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot هسته وقفه {0} دستگاه را تعیین می‌کند. برای اعمال باید ویندوز راه‌اندازی مجدد شود. اگر دستگاهی از کار افتاد، از «بازیابی» در این صفحه استفاده کنید، حتی در Safe Mode. ادامه می‌دهید؟</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot تنظیمات وقفه‌ای را که انتخاب کرده بودید دوباره برای این موارد می‌نویسد: {0}. مقادیری که در این میان برنامه دیگری تعیین کرده جایگزین می‌شوند. برای اعمال باید ویندوز راه‌اندازی مجدد شود. اگر دستگاهی از کار افتاد، از «بازیابی» در این صفحه استفاده کنید، حتی در Safe Mode. ادامه می‌دهید؟</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} وابستگی وقفه‌ای دارد که ابزار دیگری تنظیم کرده است. بازنویسی شود؟ برای اعمال باید ویندوز راه‌اندازی مجدد شود.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}؟ برای اعمال باید ویندوز راه‌اندازی مجدد شود. اگر دستگاه از کار افتاد، از «بازیابی» در این صفحه استفاده کنید، حتی در Safe Mode.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">مقادیر اصلی وقفه و RSS همه دستگاه‌هایی که ThreadPilot تغییر داده بازگردانده شوند؟ برای اعمال باید ویندوز راه‌اندازی مجدد شود.</sys:String>
@@ -1019,6 +1020,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">از قبل تنظیم است</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">تنظیم خواهد شد</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. روی هستهٔ صدا، چون {1} به آن وصل است و ماوس یا صفحه‌کلیدی ندارد</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}. نه روی هستهٔ کنترلر USB که ماوس به آن وصل است</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}. ماوس این کنترلر را با {1} به اشتراک می‌گذارد: اگر می‌توانید، یکی از آن‌ها را به درگاه USB کنترلر دیگری وصل کنید</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">برنامه‌ها {0:F1}% · درایورها {1:F1}% · {2:N0} وقفه در ثانیه</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">مبتنی بر خط</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">در دسترس نیست</sys:String>
@@ -1085,6 +1088,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">ردگیری درایورها ممکن نشد: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} ms/s</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/s · {1:N0} DPC/s · طولانی‌ترین {2:N0} µs · بیشتر CPU {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">بیشتر از توصیهٔ Microsoft ‏(DPC ‏100 µs، ‏ISR ‏25 µs): طولانی‌ترین DPC ‏{0:0.#} µs، طولانی‌ترین ISR ‏{1:0.#} µs. تغییر هسته شاید کمکی نکند.</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">درایور {0}: {1:F2} ms/s زمان وقفه، بیشتر روی CPU {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">{0} غیرفعال شود؟ تا زمانی که دوباره اینجا یا در Device Manager فعالش کنید کار نمی‌کند. {1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">{0} اکنون دوباره راه‌اندازی شود تا تغییر بدون راه‌اندازی مجدد ویندوز اعمال شود؟ {1} سپس ThreadPilot دوباره اندازه می‌گیرد.</sys:String>
@@ -1101,6 +1105,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">صدا روی این دستگاه قطع می‌شود.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">یک درایور مشترک ویندوز که چند دستگاه (USB و دیگران) از آن استفاده می‌کنند</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">اگر دستگاهی از کار افتاد، از «بازیابی» در صفحه وقفه‌ها استفاده کنید، حتی در Safe Mode.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">اندازه‌گیری هسته‌ها</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">توقف اندازه‌گیری</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">هسته</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">درایورهایی که جابه‌جا نمی‌شوند (µs/s، دور 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">تأخیر بیدار شدن (µs، دور 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">درایورهایی که نمی‌توان آن‌ها را به دستگاهی نسبت داد شمرده نمی‌شوند.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">در حال اندازه‌گیری هسته‌ها، حدود 25 ثانیه. برای نتیجه قابل اعتماد با رایانه کار نکنید.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">ترتیب اندازه‌گیری شده است: هر دو دور هم‌خوان‌اند. تفاوت‌هایی که برای واقعی بودن بیش از حد کوچک‌اند نادیده گرفته می‌شوند، بنابراین دستگاه‌هایی که روی هسته‌ای به همان خوبی هستند همان‌جا می‌مانند.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">ترتیب از ساختار پردازنده برآورد شده است: دو دور نتایج متفاوتی دادند. برنامه‌های دیگر را ببندید و دوباره اندازه بگیرید.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">ترتیب از ساختار پردازنده برآورد شده و اندازه‌گیری نشده است.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">هسته‌ها اندازه‌گیری نشدند: {0}. ترتیب از ساختار پردازنده برآورد شده است.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">باز کردن پیوند ممکن نیست.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">عملیات ناموفق بود: {0}</sys:String>
@@ -1416,7 +1431,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">در حال غیرفعال کردن اجبار اولویت رجیستری برای {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">فعال کردن اجبار اولویت رجیستری برای {0} ممکن نشد</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">غیرفعال کردن اجبار اولویت رجیستری برای {0} ممکن نشد</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">اعمال دوباره پس از بازنشانی درایور</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">در حال آماده‌سازی توالی راه‌اندازی.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">در حال مقداردهی اولیه پنجره اصلی...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">در حال توقف پایش خودکارسازی...</sys:String>
@@ -1502,6 +1516,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">یک ردیابی درایور از قبل در حال اجراست</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">فهرست درایورهای هسته خوانده نمی‌شود (دسترسی مدیر لازم است)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">ردیابی هیچ رویداد وقفه یا DPC دریافت نکرد</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows بخشی از ردیابی را از دست داد، بنابراین اعداد آن نادرست خواهند بود. با برنامه‌های باز کمتر دوباره امتحان کنید</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows اجازه نداد ThreadPilot روی همه هسته‌ها اجرا شود</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">شروع ردیابی هسته به دسترسی مدیر نیاز دارد</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows ردیابی را نپذیرفت: نشست‌های ردیابی هسته بیش از حد زیادی در حال اجراست</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows ردیابی هسته را نپذیرفت (خطای {0})</sys:String>
@@ -1527,6 +1543,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: CPU {1} خارج از بازه پذیرفته‌شده درایور است.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: دست‌کم یک پردازنده RSS لازم است.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: درایور {1} را ارائه نمی‌کند.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: موجود نیست، تنظیماتش دست‌نخورده ماند.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">برای تغییر تنظیمات وقفه باید ThreadPilot را با دسترسی مدیر اجرا کنید.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">رایانه‌های دارای بیش از 64 پردازنده منطقی پشتیبانی نمی‌شوند.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows تغییر را نپذیرفت ({0}). مقدارهای نوشته‌شده در این مرحله بازگردانده شدند.</sys:String>

@@ -29,7 +29,7 @@
                            Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,0,0,8"/>
                 <TextBlock Text="{DynamicResource InterruptsView_LayoutDescription}" TextWrapping="Wrap"
                            Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,12"/>
-                <Grid Margin="0,0,0,4">
+                <Grid Margin="0,0,14,4">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="130"/>
@@ -43,6 +43,16 @@
                 </Grid>
             </StackPanel>
             <StackPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
+                <DockPanel Margin="0,0,0,12">
+                    <Button x:Name="MeasureButton" DockPanel.Dock="Right" Content="{DynamicResource InterruptsView_MeasureCores}" Command="{Binding MeasureCoresCommand}"
+                            Background="{DynamicResource ControlFillColorDefaultBrush}" Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                            Padding="16,8" VerticalAlignment="Top"/>
+                    <Button x:Name="StopButton" DockPanel.Dock="Right" Content="{DynamicResource InterruptsView_StopMeasuring}" Command="{Binding MeasureCoresCancelCommand}"
+                            Background="{DynamicResource ControlFillColorDefaultBrush}" Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                            Padding="16,8" VerticalAlignment="Top" Visibility="Collapsed"/>
+                    <TextBlock Text="{Binding LayoutBasisText}" TextWrapping="Wrap" FontSize="12" Margin="0,0,16,0" VerticalAlignment="Center"
+                               AutomationProperties.LiveSetting="Polite" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                </DockPanel>
                 <CheckBox x:Name="RestartBox" IsChecked="True" Content="{DynamicResource InterruptsView_LayoutRestartDevices}"
                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                 <TextBlock Text="{DynamicResource [REDACTED-SECRET-2d9a6f2c]}" TextWrapping="Wrap" FontSize="12"
@@ -59,7 +69,8 @@
                 </StackPanel>
             </StackPanel>
             <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <ItemsControl x:Name="Rows">
+                <StackPanel Margin="0,0,14,0">
+                <ItemsControl ItemsSource="{Binding LayoutRows}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <Border BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="0,6">
@@ -86,12 +97,57 @@
                                             </Style>
                                         </TextBlock.Style>
                                     </TextBlock>
-                                    <TextBlock Grid.Column="4" Text="{Binding StatusText}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    <TextBlock Grid.Column="4" Text="{Binding StatusText}" FontSize="12" TextWrapping="Wrap">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasWarning}" Value="True">
+                                                        <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
                                 </Grid>
                             </Border>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+                <ItemsControl ItemsSource="{Binding CoreRows}" Margin="0,16,0,0">
+                    <ItemsControl.Style>
+                        <Style TargetType="ItemsControl">
+                            <Style.Triggers>
+                                <Trigger Property="HasItems" Value="False">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ItemsControl.Style>
+                    <ItemsControl.Template>
+                        <ControlTemplate TargetType="ItemsControl">
+                            <StackPanel>
+                                <UniformGrid Columns="3" Margin="0,0,0,4">
+                                    <TextBlock Text="{DynamicResource InterruptsView_CoreColumn}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    <TextBlock Text="{DynamicResource InterruptsView_CoreFixedColumn}" FontSize="12" TextWrapping="Wrap" Margin="0,0,12,0" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    <TextBlock Text="{DynamicResource InterruptsView_CoreWakeColumn}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                </UniformGrid>
+                                <ItemsPresenter/>
+                                <TextBlock Text="{DynamicResource InterruptsView_CoreNote}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            </StackPanel>
+                        </ControlTemplate>
+                    </ItemsControl.Template>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <UniformGrid Columns="3" Margin="0,2">
+                                <TextBlock Text="{Binding CpuText}" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                <TextBlock Text="{Binding FixedText}" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                <TextBlock Text="{Binding WakeText}" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                            </UniformGrid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                </StackPanel>
             </ScrollViewer>
         </DockPanel>
     </Border>

@@ -1009,8 +1009,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. Without ThreadPilot: in Registry Editor open the device's key below, delete Affinity Policy, and set MSISupported under MessageSignaledInterruptProperties back to its previous value.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">All devices</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} sends its interrupts to {1}, cores the running game uses.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">A driver update removed ThreadPilot's interrupt settings for: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">The interrupt settings chosen in ThreadPilot are no longer in effect for: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot will set the interrupt core of {0} devices. Windows must restart for the change to take effect. If a device stops working, use Restore on this page, also in Safe Mode. Continue?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot will write again the interrupt settings you had chosen for: {0}. Values set by another program in the meantime are replaced. Windows must restart for the change to take effect. If a device stops working, use Restore on this page, also in Safe Mode. Continue?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} already has an interrupt affinity set by another tool. Replace it? Windows must restart for the change to take effect.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? Windows must restart for the change to take effect. If the device stops working, use Restore on this page, also in Safe Mode.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">Put back the original interrupt and RSS values of every device ThreadPilot changed? Windows must restart for the change to take effect.</sys:String>
@@ -1031,6 +1032,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Already set</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Will be set</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. On the audio core because it carries {1} and no mouse or keyboard</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}. Not on the core of the USB controller with the mouse</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}. The mouse shares this controller with {1}: if you can, move one of them to a USB port of another controller</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programs {0:F1}% · drivers {1:F1}% · {2:N0} interrupts/s</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Line-based</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Not exposed</sys:String>
@@ -1097,6 +1100,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">Drivers could not be traced: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} ms/s</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/s · {1:N0} DPC/s · longest {2:N0} µs · mostly CPU {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">Longer than Microsoft recommends (DPC 100 µs, ISR 25 µs): longest DPC {0:0.#} µs, longest ISR {1:0.#} µs. Changing core may not help.</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">Driver {0}: {1:F2} ms/s of interrupt time, mostly on CPU {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">Disable {0}? It stops working until you enable it again here or in Device Manager. {1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">Restart {0} now so the change applies without restarting Windows? {1} ThreadPilot then measures again.</sys:String>
@@ -1113,6 +1117,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">Sound on this device stops.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">Shared Windows driver used by several devices (USB and others)</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">If a device stops working, use Restore on the Interrupts page, also in Safe Mode.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">Measure cores</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">Stop measuring</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">Core</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">Drivers that cannot be moved (µs/s, round 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">Wake-up delay (µs, round 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">Drivers that cannot be tied to a device are not counted.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">Measuring the cores, about 25 seconds. Leave the PC idle for a reliable result.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">Order measured: both rounds agree. Differences too small to be real are ignored, so devices already on an equally good core stay there.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">Order estimated from the CPU layout: the two rounds gave different results. Close other programs and measure again.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">Order estimated from the CPU layout, not measured.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">The cores could not be measured: {0}. The order is estimated from the CPU layout.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">Unable to open the link.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">Operation failed: {0}</sys:String>
@@ -1428,7 +1443,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">Disabling registry priority enforcement for {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">Failed to enable registry priority enforcement for {0}</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">Failed to disable registry priority enforcement for {0}</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">Apply again after driver reset</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">Preparing startup sequence.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">Initializing main window...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">Stopping automation monitoring...</sys:String>
@@ -1514,6 +1528,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">A driver trace is already running</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">Kernel driver list not readable (administrator rights required)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">The trace received no interrupt or DPC events</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows dropped part of the trace, so its numbers would be wrong. Try again with fewer programs open</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows did not let ThreadPilot run on every core</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">Starting a kernel trace requires administrator rights</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows refused the trace: too many kernel trace sessions are running</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows refused the kernel trace (error {0})</sys:String>
@@ -1539,6 +1555,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: CPU {1} is outside the range the driver accepts.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: at least one RSS processor is needed.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: the driver does not expose {1}.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: not present, its settings were left as they are.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot must run as administrator to change interrupt settings.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">PCs with more than 64 logical processors are not supported.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows refused the change ({0}). Values written in this step were put back.</sys:String>

@@ -16,10 +16,10 @@ namespace ThreadPilot.Services
         Task<IReadOnlyList<NetworkRssInfo>> GetNetworkRssAsync(CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// USB controllers (by PCI instance ID) that carry a default playback or recording device and no mouse or keyboard,
-        /// with the names of those audio devices. Empty when anything needed cannot be read.
+        /// Which USB controllers carry the mouse and the default playback and recording devices.
+        /// Empty when anything needed cannot be read.
         /// </summary>
-        Task<IReadOnlyDictionary<string, string>> GetUsbAudioControllersAsync(CancellationToken cancellationToken = default);
+        Task<UsbControllerUse> GetUsbControllerUseAsync(CancellationToken cancellationToken = default);
     }
 
     /// <summary>Write side: every value goes through RegistryTweakHistory, so it can be restored.</summary>
@@ -40,8 +40,15 @@ namespace ThreadPilot.Services
         /// <summary>Instance IDs with interrupt or RSS values written by ThreadPilot and still in place.</summary>
         IReadOnlyCollection<string> GetManagedInstanceIds();
 
-        /// <summary>Instance IDs whose ThreadPilot values were removed by someone else, typically a driver update.</summary>
-        IReadOnlyCollection<string> GetResetByDriverInstanceIds();
+        /// <summary>Instance IDs with at least one ThreadPilot value that is no longer in the registry, whoever changed it.</summary>
+        IReadOnlyCollection<string> GetResetInstanceIds();
+
+        /// <summary>
+        /// Writes again the affinity, MSI and RSS values ThreadPilot had written and that were changed since. The originals
+        /// stay as recorded. What is no longer valid on this PC is left alone and listed in Failures; Success tells whether
+        /// anything was written.
+        /// </summary>
+        Task<InterruptWriteResult> ReapplyAsync(IReadOnlyList<InterruptDevice> devices, IReadOnlyList<NetworkRssInfo> adapters);
     }
 
     /// <summary>
@@ -65,5 +72,11 @@ namespace ThreadPilot.Services
 
         /// <summary>Enables again every device ThreadPilot disabled.</summary>
         Task<DeviceControlResult> EnableAllDisabledByThreadPilotAsync();
+    }
+
+    public interface ICoreLatencyMeter
+    {
+        /// <summary>Two rounds over the cores the suggested layout can use, about 25 seconds on 8 cores. Changes no PC setting.</summary>
+        Task<CoreMeasurement> MeasureAsync(CpuTopologySnapshot topology, ulong gameMask, CancellationToken cancellationToken = default);
     }
 }

@@ -74,7 +74,7 @@ public sealed class InterruptTweakServiceTests : IDisposable
     }
 
     [Fact]
-    public async Task ManagedAndResetByDriverComeFromTrackedEntries()
+    public async Task ManagedAndResetComeFromTrackedEntries()
     {
         var policy = InterruptTweakService.AffinityPolicyPath(GpuId);
         this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)] = new("0", RegistryValueKind.DWord);
@@ -84,11 +84,138 @@ public sealed class InterruptTweakServiceTests : IDisposable
         this.registry.Write(@"SYSTEM\Other", "Tweak", 1, RegistryValueKind.DWord);
 
         Assert.Equal(new HashSet<string> { "nic", GpuId }, service.GetManagedInstanceIds().ToHashSet());
-        Assert.Empty(service.GetResetByDriverInstanceIds());
+        Assert.Empty(service.GetResetInstanceIds());
 
         this.registry.Values.Remove((policy, "DevicePolicy")); // driver update recreated the key
         Assert.Equal(["nic"], service.GetManagedInstanceIds());
-        Assert.Equal([GpuId], service.GetResetByDriverInstanceIds());
+        Assert.Equal([GpuId], service.GetResetInstanceIds());
+
+        this.registry.Values[(policy, "DevicePolicy")] = new("2", RegistryValueKind.DWord); // neither the original nor ours
+        Assert.Equal([GpuId], service.GetResetInstanceIds());
+    }
+
+    [Fact]
+    public async Task ReapplyWritesTheChosenCoreMsiAndRssAgain()
+    {
+        var policy = InterruptTweakService.AffinityPolicyPath(GpuId);
+        var msi = InterruptTweakService.MsiPath(GpuId);
+        this.registry.Values[(msi, "MSISupported")] = new("0", RegistryValueKind.DWord);
+        this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)] = new("0", RegistryValueKind.String);
+        this.registry.Values[(NicClass, InterruptTweakService.RssMaxName)] = new("8", RegistryValueKind.String);
+        var service = this.Create();
+        await service.ApplyAsync([new InterruptChange(Gpu(), 1UL << 3, true)]); // a core the suggested layout would not pick
+        await service.ApplyRssAsync([new RssChange(Nic(NicClass), 2, 4)]);
+        this.registry.Values.Remove((policy, "DevicePolicy"));
+        this.registry.Values.Remove((policy, "AssignmentSetOverride"));
+        this.registry.Values[(msi, "MSISupported")] = new("0", RegistryValueKind.DWord);
+        this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)] = new("0", RegistryValueKind.String);
+        this.registry.Values[(NicClass, InterruptTweakService.RssMaxName)] = new("8", RegistryValueKind.String);
+
+        var result = await service.ReapplyAsync([Gpu()], [Nic(NicClass)]);
+
+        Assert.True(result.Success, string.Join("; ", result.Failures));
+        Assert.Empty(result.Failures);
+        Assert.Equal("4", this.registry.Values[(policy, "DevicePolicy")].Text);
+        Assert.Equal("0800000000000000", this.registry.Values[(policy, "AssignmentSetOverride")].Text);
+        Assert.Equal("1", this.registry.Values[(msi, "MSISupported")].Text);
+        Assert.Equal(new RegValue("2", RegistryValueKind.String), this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)]);
+        Assert.Equal(new RegValue("4", RegistryValueKind.String), this.registry.Values[(NicClass, InterruptTweakService.RssMaxName)]);
+        Assert.Empty(service.GetResetInstanceIds());
+        Assert.True(service.RestartPending);
+
+        await service.RestoreAllAsync();
+        Assert.DoesNotContain(this.registry.Values.Keys, key => key.Path == policy);
+        Assert.Equal("0", this.registry.Values[(msi, "MSISupported")].Text);
+        Assert.Equal("8", this.registry.Values[(NicClass, InterruptTweakService.RssMaxName)].Text);
+    }
+
+    [Fact]
+    public async Task ReapplyOverAnotherToolsValueKeepsTheFirstOriginal()
+    {
+        this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)] = new("0", RegistryValueKind.DWord);
+        var service = this.Create();
+        await service.ApplyRssAsync([new RssChange(Nic(NicClass), 2, null)]);
+        this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)] = new("5", RegistryValueKind.DWord);
+
+        Assert.True((await service.ReapplyAsync([], [Nic(NicClass)])).Success);
+        Assert.Equal("2", this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)].Text);
+
+        await service.RestoreAsync(["nic"]);
+        Assert.Equal("0", this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)].Text);
+    }
+
+    [Fact]
+    public async Task ReapplySkipsAbsentDevicesAndInvalidCoresAndStillWritesTheRest()
+    {
+        var policy = InterruptTweakService.AffinityPolicyPath(GpuId);
+        const string UsbId = @"PCI\VEN_1022&DEV_43EE\5&1";
+        var usbPolicy = InterruptTweakService.AffinityPolicyPath(UsbId);
+        foreach (var (path, mask) in new[] { (policy, 1UL << 20), (usbPolicy, 1UL << 4) })
+        {
+            // Core 20 does not exist on the 8-core test PC: a CPU swap, or cores turned off in the BIOS.
+            this.registry.Write(path, "DevicePolicy", 4, RegistryValueKind.DWord);
+            this.registry.Write(path, "AssignmentSetOverride", InterruptTweakService.MaskToBytes(mask), RegistryValueKind.Binary);
+        }
+
+        this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)] = new("0", RegistryValueKind.DWord);
+        this.registry.Values[(WifiClass, InterruptTweakService.RssBaseName)] = new("0", RegistryValueKind.DWord);
+        var service = this.Create();
+        await service.ApplyRssAsync([new RssChange(Nic(NicClass), 2, null), new RssChange(Nic(WifiClass, "wifi") with { BaseProcessorMax = 63 }, 40, null)]);
+        this.registry.Values.Remove((policy, "DevicePolicy"));
+        this.registry.Values.Remove((usbPolicy, "DevicePolicy"));
+        this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)] = new("0", RegistryValueKind.DWord);
+        this.registry.Values[(WifiClass, InterruptTweakService.RssBaseName)] = new("0", RegistryValueKind.DWord);
+
+        var result = await service.ReapplyAsync([Gpu()], [Nic(NicClass), Nic(WifiClass, "wifi") with { BaseProcessorMax = 63 }]);
+
+        Assert.True(result.Success);
+        Assert.Equal(3, result.Failures.Count);
+        Assert.Contains(result.Failures, note => note.StartsWith("GPU:", StringComparison.Ordinal));
+        Assert.Contains(result.Failures, note => note.StartsWith(UsbId, StringComparison.Ordinal));
+        Assert.DoesNotContain((policy, "DevicePolicy"), this.registry.Values.Keys);
+        Assert.DoesNotContain((usbPolicy, "DevicePolicy"), this.registry.Values.Keys);
+        Assert.Equal("0", this.registry.Values[(WifiClass, InterruptTweakService.RssBaseName)].Text);
+        Assert.Equal("2", this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)].Text);
+    }
+
+    [Fact]
+    public async Task ReapplyReportsWhatTheDriverNowRefuses()
+    {
+        var msi = InterruptTweakService.MsiPath(GpuId);
+        this.registry.Values[(msi, "MSISupported")] = new("0", RegistryValueKind.DWord);
+        var service = this.Create();
+        await service.ApplyAsync([new InterruptChange(Gpu(), 1UL << 3, true)]);
+        this.registry.Values[(msi, "MSISupported")] = new("0", RegistryValueKind.DWord);
+        this.registry.Values[(InterruptTweakService.AffinityPolicyPath(GpuId), "DevicePolicy")] = new("5", RegistryValueKind.DWord);
+
+        var result = await service.ReapplyAsync([Gpu() with { MsiOffByDriver = true, Policy = 5 }], []);
+
+        Assert.False(result.Success);
+        Assert.Equal(2, result.Failures.Count);
+        Assert.Equal("0", this.registry.Values[(msi, "MSISupported")].Text);
+    }
+
+    [Fact]
+    public async Task FailedReapplyPutsTheValueBackAndStillKnowsWhatToWrite()
+    {
+        this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)] = new("0", RegistryValueKind.DWord);
+        var service = this.Create();
+        await service.ApplyRssAsync([new RssChange(Nic(NicClass), 2, null)]);
+        this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)] = new("0", RegistryValueKind.DWord);
+        this.registry.FailAfterWriteOnce = true;
+
+        Assert.False((await service.ReapplyAsync([], [Nic(NicClass)])).Success);
+        Assert.Equal("0", this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)].Text);
+        Assert.Equal(["nic"], service.GetResetInstanceIds());
+
+        Assert.True((await service.ReapplyAsync([], [Nic(NicClass)])).Success);
+        Assert.Equal("2", this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)].Text);
+    }
+
+    [Fact]
+    public async Task ReapplyNeedsAdministrator()
+    {
+        Assert.False((await this.Create(admin: false).ReapplyAsync([Gpu()], [])).Success);
     }
 
     [Fact]
@@ -240,7 +367,12 @@ public sealed class InterruptTweakServiceTests : IDisposable
 
             var original = this.history.TryGetValue((path, name), out var previous) && previous.Written == current ? previous.Original : current;
             this.history[(path, name)] = (original, written);
-            this.Set(path, name, written);
+            this.WriteUntracked(path, name, written);
+        }
+
+        public void WriteUntracked(string path, string name, RegValue value)
+        {
+            this.Set(path, name, value);
             if (this.FailAfterWriteOnce)
             {
                 this.FailAfterWriteOnce = false;

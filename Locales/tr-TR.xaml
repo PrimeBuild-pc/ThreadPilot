@@ -997,8 +997,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. ThreadPilot olmadan: Kayıt Defteri Düzenleyicisi'nde aşağıdaki aygıt anahtarını açın, Affinity Policy'yi silin ve MessageSignaledInterruptProperties altındaki MSISupported değerini önceki değerine geri getirin.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">Tüm aygıtlar</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} kesmelerini, çalışan oyunun kullandığı çekirdeklere gönderiyor: {1}.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">Bir sürücü güncellemesi şunun için ThreadPilot'un kesme ayarlarını kaldırdı: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">ThreadPilot'ta seçilen kesme ayarları şunun için artık geçerli değil: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot {0} aygıtın kesme çekirdeğini ayarlayacak. Değişikliğin etkili olması için Windows yeniden başlatılmalıdır. Bir aygıt çalışmayı durdurursa bu sayfadaki Geri yükle'yi kullanın (Güvenli Mod'da da). Devam edilsin mi?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot, seçtiğiniz kesme ayarlarını şunun için yeniden yazacak: {0}. Bu arada başka bir programın ayarladığı değerler değiştirilir. Değişikliğin etkili olması için Windows yeniden başlatılmalıdır. Bir aygıt çalışmayı durdurursa bu sayfadaki Geri yükle'yi kullanın (Güvenli Mod'da da). Devam edilsin mi?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} için başka bir araç zaten bir kesme benzeşimi ayarlamış. Değiştirilsin mi? Değişikliğin etkili olması için Windows yeniden başlatılmalıdır.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? Değişikliğin etkili olması için Windows yeniden başlatılmalıdır. Aygıt çalışmayı durdurursa bu sayfadaki Geri yükle'yi kullanın (Güvenli Mod'da da).</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">ThreadPilot'un değiştirdiği her aygıtın özgün kesme ve RSS değerleri geri getirilsin mi? Değişikliğin etkili olması için Windows yeniden başlatılmalıdır.</sys:String>
@@ -1019,6 +1020,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">Zaten ayarlı</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">Ayarlanacak</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. Ses çekirdeğinde, çünkü {1} buna bağlı; fare veya klavye bağlı değil</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}. Farenin bağlı olduğu USB denetleyicisinin çekirdeğinde değil</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}. Fare bu denetleyiciyi {1} ile paylaşıyor: mümkünse birini başka bir denetleyicinin USB bağlantı noktasına takın</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">Programlar %{0:F1} · sürücüler %{1:F1} · {2:N0} kesme/sn</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">Hat tabanlı</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">Sunulmuyor</sys:String>
@@ -1085,6 +1088,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">Sürücüler izlenemedi: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} ms/sn</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/sn · {1:N0} DPC/sn · en uzun {2:N0} µs · çoğunlukla CPU {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">Microsoft'un önerdiğinden uzun (DPC 100 µs, ISR 25 µs): en uzun DPC {0:0.#} µs, en uzun ISR {1:0.#} µs. Çekirdek değiştirmek işe yaramayabilir.</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">{0} sürücüsü: saniyede {1:F2} ms kesme süresi, çoğunlukla CPU {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">{0} devre dışı bırakılsın mı? Siz burada veya Aygıt Yöneticisi'nde yeniden etkinleştirene kadar çalışmaz. {1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">Değişikliğin Windows'u yeniden başlatmadan uygulanması için {0} şimdi yeniden başlatılsın mı? {1} ThreadPilot ardından tekrar ölçer.</sys:String>
@@ -1101,6 +1105,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">Bu aygıttaki ses durur.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">Birkaç aygıtın (USB ve diğerleri) kullandığı paylaşılan Windows sürücüsü</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">Bir aygıt çalışmayı durdurursa Kesmeler sayfasındaki Geri yükle'yi kullanın (Güvenli Mod'da da).</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">Çekirdekleri ölç</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">Ölçümü durdur</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">Çekirdek</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">Taşınamayan sürücüler (µs/s, tur 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">Uyanma gecikmesi (µs, tur 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">Bir aygıtla ilişkilendirilemeyen sürücüler sayılmaz.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">Çekirdekler ölçülüyor, yaklaşık 25 saniye. Güvenilir bir sonuç için bilgisayarı boşta bırakın.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">Sıra ölçüldü: iki tur birbiriyle uyuşuyor. Gerçek olamayacak kadar küçük farklar yok sayılır, bu yüzden zaten aynı derecede iyi bir çekirdekte olan aygıtlar orada kalır.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">Sıra işlemci yapısından tahmin edildi: iki tur farklı sonuç verdi. Diğer programları kapatıp yeniden ölçün.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">Sıra işlemci yapısından tahmin edildi, ölçülmedi.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">Çekirdekler ölçülemedi: {0}. Sıra işlemci yapısından tahmin edildi.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">Bağlantı açılamıyor.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">İşlem başarısız: {0}</sys:String>
@@ -1416,7 +1431,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">{0} için Kayıt Defteri ile öncelik zorlama kapatılıyor...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">{0} için Kayıt Defteri ile öncelik zorlama açılamadı</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">{0} için Kayıt Defteri ile öncelik zorlama kapatılamadı</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">Sürücü sıfırlandıktan sonra yeniden uygula</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">Başlatma sırası hazırlanıyor.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">Ana pencere başlatılıyor...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">Otomasyon izlemesi durduruluyor...</sys:String>
@@ -1502,6 +1516,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">Bir sürücü izlemesi zaten çalışıyor</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">Çekirdek sürücü listesi okunamıyor (yönetici hakları gerekir)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">İzleme hiçbir kesme veya DPC olayı almadı</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows izlemenin bir bölümünü kaybetti, bu yüzden sayıları yanlış olur. Daha az program açıkken yeniden deneyin</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows, ThreadPilot'un her çekirdekte çalışmasına izin vermedi</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">Çekirdek izlemesi başlatmak yönetici hakları gerektirir</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows izlemeyi reddetti: çok fazla çekirdek izleme oturumu çalışıyor</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows çekirdek izlemesini reddetti (hata {0})</sys:String>
@@ -1527,6 +1543,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: CPU {1}, sürücünün kabul ettiği aralığın dışında.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: en az bir RSS işlemcisi gerekir.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: sürücü {1} değerini sunmuyor.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: mevcut değil, ayarları olduğu gibi bırakıldı.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">Kesme ayarlarını değiştirmek için ThreadPilot yönetici olarak çalıştırılmalıdır.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">64'ten fazla mantıksal işlemcisi olan bilgisayarlar desteklenmiyor.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows değişikliği reddetti ({0}). Bu adımda yazılan değerler geri yüklendi.</sys:String>

@@ -997,8 +997,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. ללא ThreadPilot: בעורך הרישום פתח את מפתח ההתקן שלמטה, מחק את Affinity Policy, והחזר את MSISupported תחת MessageSignaledInterruptProperties לערכו הקודם.</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">כל ההתקנים</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} שולח את הפסיקות שלו אל {1}, ליבות שהמשחק הפועל משתמש בהן.</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">עדכון מנהל התקן הסיר את הגדרות הפסיקות של ThreadPilot עבור: {0}.</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">הגדרות הפסיקות שנבחרו ב-ThreadPilot אינן בתוקף עוד עבור: {0}.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot יגדיר את ליבת הפסיקות של {0} התקנים. יש להפעיל מחדש את Windows כדי שהשינוי ייכנס לתוקף. אם התקן מפסיק לפעול, השתמש ב„שחזר” בדף זה, גם במצב בטוח. להמשיך?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot יכתוב שוב את הגדרות הפסיקות שבחרת עבור: {0}. ערכים שתוכנה אחרת קבעה בינתיים יוחלפו. יש להפעיל מחדש את Windows כדי שהשינוי ייכנס לתוקף. אם התקן מפסיק לפעול, השתמש ב„שחזר” בדף זה, גם במצב בטוח. להמשיך?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">ל-{0} כבר הוגדרה זיקת פסיקות על ידי כלי אחר. להחליף אותה? יש להפעיל מחדש את Windows כדי שהשינוי ייכנס לתוקף.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? יש להפעיל מחדש את Windows כדי שהשינוי ייכנס לתוקף. אם ההתקן מפסיק לפעול, השתמש ב„שחזר” בדף זה, גם במצב בטוח.</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">להחזיר את ערכי הפסיקות וה-RSS המקוריים של כל התקן ש-ThreadPilot שינה? יש להפעיל מחדש את Windows כדי שהשינוי ייכנס לתוקף.</sys:String>
@@ -1019,6 +1020,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">כבר מוגדר</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">יוגדר</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}. בליבת השמע, כי מחובר אליו {1} ללא עכבר או מקלדת</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}. לא בליבה של בקר ה-USB שהעכבר מחובר אליו</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}. העכבר חולק את הבקר הזה עם {1}: אם אפשר, יש להעביר אחד מהם ליציאת USB של בקר אחר</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">תוכניות {0:F1}% · מנהלי התקנים {1:F1}% · {2:N0} פסיקות/שנייה</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">מבוסס קו</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">לא חשוף</sys:String>
@@ -1085,6 +1088,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">לא ניתן היה לעקוב אחר מנהלי ההתקנים: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} ms/s</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/s · {1:N0} DPC/s · הארוכה ביותר {2:N0} µs · בעיקר מעבד {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">ארוך מהמלצת Microsoft ‏(DPC ‏100 µs, ‏ISR ‏25 µs): ה-DPC הארוך ביותר {0:0.#} µs, ה-ISR הארוך ביותר {1:0.#} µs. ייתכן שהחלפת ליבה לא תעזור.</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">מנהל התקן {0}: ‏{1:F2} ms/s של זמן פסיקות, בעיקר במעבד {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">להשבית את {0}? הוא יפסיק לפעול עד שתפעיל אותו שוב כאן או במנהל ההתקנים. {1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">להפעיל מחדש את {0} עכשיו כדי שהשינוי יוחל בלי להפעיל מחדש את Windows?‏ {1} לאחר מכן ThreadPilot ימדוד שוב.</sys:String>
@@ -1101,6 +1105,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">הצליל בהתקן זה נפסק.</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">מנהל התקן משותף של Windows המשמש כמה התקנים (USB ואחרים)</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">אם התקן מפסיק לפעול, השתמש ב„שחזר” בדף הפסיקות, גם במצב בטוח.</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">מדידת ליבות</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">עצירת המדידה</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">ליבה</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">מנהלי התקנים שאי אפשר להעביר (µs/s, סבב 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">עיכוב בהתעוררות (µs, סבב 1 / 2)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">מנהלי התקנים שאי אפשר לשייך להתקן אינם נספרים.</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">מודד את הליבות, כ-25 שניות. לתוצאה אמינה אין להשתמש במחשב בינתיים.</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">הסדר נמדד: שני הסבבים תואמים. הבדלים קטנים מכדי להיות אמיתיים אינם נחשבים, ולכן התקנים שכבר נמצאים על ליבה טובה באותה מידה נשארים בה.</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">הסדר מוערך לפי מבנה המעבד: שני הסבבים נתנו תוצאות שונות. יש לסגור תוכנות אחרות ולמדוד שוב.</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">הסדר מוערך לפי מבנה המעבד ולא נמדד.</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">לא ניתן היה למדוד את הליבות: {0}. הסדר מוערך לפי מבנה המעבד.</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">לא ניתן לפתוח את הקישור.</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">הפעולה נכשלה: {0}</sys:String>
@@ -1416,7 +1431,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">משבית אכיפת עדיפות דרך הרישום עבור {0}...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">לא ניתן היה להפעיל אכיפת עדיפות דרך הרישום עבור {0}</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">לא ניתן היה להשבית אכיפת עדיפות דרך הרישום עבור {0}</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">החלה מחדש לאחר איפוס מנהל ההתקן</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">מכין את רצף ההפעלה.</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">מאתחל את החלון הראשי...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">עוצר את ניטור האוטומציה...</sys:String>
@@ -1502,6 +1516,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">מעקב אחר מנהלי התקנים כבר פועל</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">לא ניתן לקרוא את רשימת מנהלי ההתקנים של הליבה (נדרשות הרשאות מנהל מערכת)</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">המעקב לא קיבל אירועי פסיקה או DPC</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows השמיט חלק מהמעקב, ולכן המספרים שלו יהיו שגויים. יש לנסות שוב עם פחות תוכנות פתוחות</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows לא אפשר ל-ThreadPilot לרוץ על כל הליבות</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">הפעלת מעקב ליבה דורשת הרשאות מנהל מערכת</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows סירב למעקב: פועלות יותר מדי הפעלות של מעקב ליבה</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows סירב למעקב הליבה (שגיאה {0})</sys:String>
@@ -1527,6 +1543,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: מעבד {1} מחוץ לטווח שמנהל ההתקן מקבל.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: נדרש לפחות מעבד RSS אחד.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: מנהל ההתקן אינו חושף את {1}.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: לא קיים, ההגדרות שלו נשארו כפי שהן.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">יש להפעיל את ThreadPilot כמנהל מערכת כדי לשנות הגדרות פסיקה.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">מחשבים עם יותר מ-64 מעבדים לוגיים אינם נתמכים.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows סירב לשינוי ({0}). הערכים שנכתבו בשלב זה שוחזרו.</sys:String>

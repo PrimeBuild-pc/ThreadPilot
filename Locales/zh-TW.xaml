@@ -997,8 +997,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. 不使用 ThreadPilot：在登錄編輯程式中開啟下方的裝置機碼，刪除 Affinity Policy，並將 MessageSignaledInterruptProperties 下的 MSISupported 改回先前的值。</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">所有裝置</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} 將中斷送往 {1}，也就是執行中遊戲使用的核心。</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">驅動程式更新移除了 ThreadPilot 對下列裝置的中斷設定：{0}。</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">在 ThreadPilot 中選擇的中斷設定對下列裝置已不再生效：{0}。</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot 將為 {0} 個裝置設定中斷核心。必須重新啟動 Windows 變更才會生效。若裝置停止運作，請使用此頁面的「還原」，在安全模式中亦可。要繼續嗎？</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot 將重新寫入您為下列裝置選擇的中斷設定：{0}。其間由其他程式設定的值會被取代。必須重新啟動 Windows 變更才會生效。若裝置停止運作，請使用此頁面的「還原」，在安全模式中亦可。要繼續嗎？</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} 已由其他工具設定中斷親和性。要取代嗎？必須重新啟動 Windows 變更才會生效。</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}：{1}？必須重新啟動 Windows 變更才會生效。若裝置停止運作，請使用此頁面的「還原」，在安全模式中亦可。</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">要將 ThreadPilot 變更過的每個裝置的中斷與 RSS 值恢復原狀嗎？必須重新啟動 Windows 變更才會生效。</sys:String>
@@ -1019,6 +1020,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">已設定</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">將設定</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}。使用音訊核心，因為它連接了 {1}，且沒有滑鼠或鍵盤</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}。不使用連接滑鼠的 USB 控制器所在的核心</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}。滑鼠與 {1} 共用此控制器：如果可以，請將其中一個改插到另一個控制器的 USB 連接埠</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">程式 {0:F1}% · 驅動程式 {1:F1}% · {2:N0} 次中斷/秒</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">線路型</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">未公開</sys:String>
@@ -1085,6 +1088,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">無法追蹤驅動程式：{0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} ms/s</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/s · {1:N0} DPC/s · 最長 {2:N0} µs · 主要在 CPU {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">超過 Microsoft 建議的時間（DPC 100 µs，ISR 25 µs）：最長 DPC {0:0.#} µs，最長 ISR {1:0.#} µs。更換核心可能沒有幫助。</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">驅動程式 {0}：中斷時間 {1:F2} ms/s，主要在 CPU {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">要停用 {0} 嗎？在此處或裝置管理員中重新啟用之前，它會停止運作。{1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">要立即重新啟動 {0}，讓變更不必重新啟動 Windows 就生效嗎？{1} 之後 ThreadPilot 會再次量測。</sys:String>
@@ -1101,6 +1105,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">此裝置的聲音會停止。</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">多個裝置（USB 等）共用的 Windows 驅動程式</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">若裝置停止運作，請使用「中斷」頁面的「還原」，在安全模式中亦可。</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">測量核心</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">停止測量</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">核心</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">無法移動的驅動程式（µs/s，第 1 / 2 輪）</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">喚醒延遲（µs，第 1 / 2 輪）</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">無法對應到裝置的驅動程式不計入。</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">正在測量核心，約 25 秒。請讓電腦保持閒置以取得可靠結果。</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">順序來自測量：兩輪結果一致。過小而不可信的差異會被忽略，因此已經在同樣好的核心上的裝置保持不變。</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">順序根據 CPU 結構估算：兩輪結果不同。請關閉其他程式後重新測量。</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">順序根據 CPU 結構估算，未經測量。</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">無法測量核心：{0}。順序根據 CPU 結構估算。</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">無法開啟連結。</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">作業失敗：{0}</sys:String>
@@ -1416,7 +1431,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">正在為 {0} 停用登錄強制優先順序...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">無法為 {0} 啟用登錄強制優先順序</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">無法為 {0} 停用登錄強制優先順序</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">驅動程式重設後重新套用</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">正在準備啟動程序。</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">正在初始化主視窗...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">正在停止自動化監控...</sys:String>
@@ -1502,6 +1516,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">驅動程式追蹤已在執行</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">無法讀取核心驅動程式清單（需要系統管理員權限）</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">追蹤未收到任何中斷或 DPC 事件</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows 遺失了部分追蹤資料，因此其數值會有誤。請減少開啟的程式後再試一次</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows 未允許 ThreadPilot 在每個核心上執行</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">啟動核心追蹤需要系統管理員權限</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows 拒絕了追蹤：執行中的核心追蹤工作階段過多</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows 拒絕了核心追蹤（錯誤 {0}）</sys:String>
@@ -1527,6 +1543,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}：CPU {1} 超出驅動程式接受的範圍。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}：至少需要一個 RSS 處理器。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}：驅動程式未提供 {1}。</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}：裝置不存在，其設定保持不變。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot 必須以系統管理員身分執行，才能變更中斷設定。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">不支援超過 64 個邏輯處理器的電腦。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows 拒絕了變更（{0}）。此步驟寫入的值已復原。</sys:String>

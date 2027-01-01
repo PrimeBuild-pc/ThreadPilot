@@ -997,8 +997,9 @@
     <sys:String x:Key="InterruptsView_RecoveryStep3">3. ThreadPilot を使わない場合: レジストリ エディターで下のデバイス キーを開き、Affinity Policy を削除して、MessageSignaledInterruptProperties の下の MSISupported を元の値に戻します。</sys:String>
     <sys:String x:Key="Interrupts_AllDevices">すべてのデバイス</sys:String>
     <sys:String x:Key="Interrupts_BannerConflictFormat">{0} は、実行中のゲームが使用しているコアである {1} に割り込みを送っています。</sys:String>
-    <sys:String x:Key="Interrupts_BannerResetFormat">ドライバーの更新により、次のデバイスの ThreadPilot の割り込み設定が削除されました: {0}。</sys:String>
+    <sys:String x:Key="Interrupts_BannerResetFormat">ThreadPilot で選んだ割り込み設定は、次のデバイスで有効ではなくなっています: {0}。</sys:String>
     <sys:String x:Key="Interrupts_ConfirmLayoutFormat">ThreadPilot は {0} 台のデバイスの割り込みコアを設定します。反映には Windows の再起動が必要です。デバイスが動作しなくなった場合は、このページの「元に戻す」を使ってください (セーフ モードでも可能)。続行しますか?</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmApplyAgainFormat">ThreadPilot は、選択済みの割り込み設定を次のデバイスにもう一度書き込みます: {0}。その間に別のプログラムが設定した値は置き換えられます。反映には Windows の再起動が必要です。デバイスが動作しなくなった場合は、このページの「元に戻す」を使ってください (セーフ モードでも可能)。続行しますか?</sys:String>
     <sys:String x:Key="Interrupts_ConfirmOverwriteFormat">{0} には別のツールが設定した割り込みアフィニティがすでにあります。置き換えますか? 反映には Windows の再起動が必要です。</sys:String>
     <sys:String x:Key="Interrupts_ConfirmMsiFormat">{0}: {1}? 反映には Windows の再起動が必要です。デバイスが動作しなくなった場合は、このページの「元に戻す」を使ってください (セーフ モードでも可能)。</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestoreAll">ThreadPilot が変更したすべてのデバイスの割り込みと RSS の値を元に戻しますか? 反映には Windows の再起動が必要です。</sys:String>
@@ -1019,6 +1020,8 @@
     <sys:String x:Key="Interrupts_LayoutAlreadySet">設定済み</sys:String>
     <sys:String x:Key="Interrupts_LayoutWillSet">設定予定</sys:String>
     <sys:String x:Key="Interrupts_LayoutUsbAudioFormat">{0}。{1} が接続され、マウスやキーボードがないため、オーディオのコアを使います</sys:String>
+    <sys:String x:Key="Interrupts_LayoutUsbOtherFormat">{0}。マウスが接続された USB コントローラーとは別のコアを使います</sys:String>
+    <sys:String x:Key="Interrupts_LayoutMouseSharedFormat">{0}。マウスと {1} が同じコントローラーを共有しています。可能であれば、どちらかを別のコントローラーの USB ポートに移してください</sys:String>
     <sys:String x:Key="Interrupts_LoadDetailFormat">プログラム {0:F1}% · ドライバー {1:F1}% · 割り込み {2:N0} 回/秒</sys:String>
     <sys:String x:Key="Interrupts_ModeLine">ライン ベース</sys:String>
     <sys:String x:Key="Interrupts_ModeNotExposed">非公開</sys:String>
@@ -1085,6 +1088,7 @@
     <sys:String x:Key="Interrupts_DriverTraceFailedFormat">ドライバーをトレースできませんでした: {0}</sys:String>
     <sys:String x:Key="Interrupts_DriverTimeFormat">{0:F2} ms/s</sys:String>
     <sys:String x:Key="Interrupts_DriverDetailFormat">{0:N0} ISR/s · {1:N0} DPC/s · 最長 {2:N0} µs · 主に CPU {3}</sys:String>
+    <sys:String x:Key="Interrupts_DriverOverGuidanceFormat">Microsoft の推奨 (DPC 100 µs、ISR 25 µs) を超えています: 最長 DPC {0:0.#} µs、最長 ISR {1:0.#} µs。コアを変えても改善しない可能性があります。</sys:String>
     <sys:String x:Key="Interrupts_DeviceDriverLoadFormat">ドライバー {0}: 割り込み時間 {1:F2} ms/s、主に CPU {2}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmDisableFormat">{0} を無効にしますか? ここかデバイス マネージャーで再び有効にするまで動作しなくなります。{1}</sys:String>
     <sys:String x:Key="Interrupts_ConfirmRestartFormat">Windows を再起動せずに変更を反映するため、{0} を今すぐ再起動しますか? {1} その後、ThreadPilot が再計測します。</sys:String>
@@ -1101,6 +1105,17 @@
     <sys:String x:Key="Interrupts_DisableEffectAudio">このデバイスの音が止まります。</sys:String>
     <sys:String x:Key="Interrupts_SharedDriver">複数のデバイス (USB など) が共有する Windows ドライバー</sys:String>
     <sys:String x:Key="InterruptsView_LayoutRecovery">デバイスが動作しなくなった場合は、割り込みページの「元に戻す」を使ってください (セーフ モードでも可能)。</sys:String>
+    <sys:String x:Key="InterruptsView_MeasureCores">コアを測定</sys:String>
+    <sys:String x:Key="InterruptsView_StopMeasuring">測定を中止</sys:String>
+    <sys:String x:Key="InterruptsView_CoreColumn">コア</sys:String>
+    <sys:String x:Key="InterruptsView_CoreFixedColumn">移動できないドライバー (µs/s、1 回目 / 2 回目)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreWakeColumn">復帰の遅れ (µs、1 回目 / 2 回目)</sys:String>
+    <sys:String x:Key="InterruptsView_CoreNote">デバイスに結び付けられないドライバーは含まれません。</sys:String>
+    <sys:String x:Key="Interrupts_CoresMeasuring">コアを測定しています (約 25 秒)。信頼できる結果を得るため、PC を操作しないでください。</sys:String>
+    <sys:String x:Key="Interrupts_BasisMeasured">測定した順序です。2 回の結果は一致しています。実際の差とは言えない小さな差は無視するため、同じくらい良いコアにあるデバイスはそのままです。</sys:String>
+    <sys:String x:Key="Interrupts_BasisUnstable">CPU の構成から推定した順序です。2 回の測定で結果が異なりました。ほかのプログラムを閉じて、もう一度測定してください。</sys:String>
+    <sys:String x:Key="Interrupts_BasisEstimated">CPU の構成から推定した順序です。測定はしていません。</sys:String>
+    <sys:String x:Key="Interrupts_BasisFailedFormat">コアを測定できませんでした: {0}。順序は CPU の構成から推定しています。</sys:String>
     <sys:String x:Key="InterruptsView_RecoveryKey">HKLM\SYSTEM\CurrentControlSet\Enum\&lt;device&gt;\Device Parameters\Interrupt Management</sys:String>
     <sys:String x:Key="Msg_Base_UnableToOpenTheLink">リンクを開けません。</sys:String>
     <sys:String x:Key="Msg_Base_OperationFailed">操作に失敗しました: {0}</sys:String>
@@ -1416,7 +1431,6 @@
     <sys:String x:Key="Msg_Process_RegistryDisabling">{0} のレジストリによる優先度の強制を無効にしています...</sys:String>
     <sys:String x:Key="Msg_Process_RegistryEnableFailed">{0} のレジストリによる優先度の強制を有効にできませんでした</sys:String>
     <sys:String x:Key="Msg_Process_RegistryDisableFailed">{0} のレジストリによる優先度の強制を無効にできませんでした</sys:String>
-    <sys:String x:Key="Msg_Interrupts_ApplyAgainAfterDriverReset">ドライバーのリセット後に再適用</sys:String>
     <sys:String x:Key="Msg_MainWindow_PreparingStartupSequence">起動シーケンスを準備しています。</sys:String>
     <sys:String x:Key="Msg_MainWindow_InitializingMainWindow">メイン ウィンドウを初期化しています...</sys:String>
     <sys:String x:Key="Msg_MainWindow_StoppingAutomationMonitoring">自動化の監視を停止しています...</sys:String>
@@ -1502,6 +1516,8 @@
     <sys:String x:Key="Msg_DriverInterruptTracer_ADriverTraceIsAlready">ドライバーのトレースは既に実行中です</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_KernelDriverListNotReadable">カーネル ドライバーの一覧を読み取れません（管理者権限が必要です）</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_TheTraceReceivedNoInterrupt">トレースは割り込みイベントも DPC イベントも受信しませんでした</sys:String>
+    <sys:String x:Key="Msg_DriverInterruptTracer_LostEvents">Windows がトレースの一部を失ったため、数値が正しくありません。開いているプログラムを減らして、もう一度お試しください</sys:String>
+    <sys:String x:Key="Msg_CoreLatencyMeter_NotAvailable">Windows が一部のコアでの ThreadPilot の実行を許可しませんでした</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_StartingAKernelTraceRequires">カーネル トレースの開始には管理者権限が必要です</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheTraceToo">Windows がトレースを拒否しました: 実行中のカーネル トレース セッションが多すぎます</sys:String>
     <sys:String x:Key="Msg_DriverInterruptTracer_WindowsRefusedTheKernelTrace">Windows がカーネル トレースを拒否しました（エラー {0}）</sys:String>
@@ -1527,6 +1543,7 @@
     <sys:String x:Key="Msg_InterruptTweak_CpuIsOutsideTheRange">{0}: CPU {1} はドライバーが受け付ける範囲外です。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: RSS プロセッサが少なくとも 1 つ必要です。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: ドライバーは {1} を公開していません。</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: 接続されていないため、設定はそのままにしました。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">割り込み設定を変更するには、ThreadPilot を管理者として実行する必要があります。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">論理プロセッサが 64 個を超える PC には対応していません。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows が変更を拒否しました（{0}）。この手順で書き込んだ値は元に戻しました。</sys:String>
