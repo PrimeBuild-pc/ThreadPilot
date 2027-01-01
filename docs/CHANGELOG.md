@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- Power plans: the power mode replaced by a rule comes back also after ThreadPilot or the PC restarts. When the charger was plugged in or unplugged during a rule, the mode of the other power source could stay changed.
 - A screen reader reads the name of each row in the lists of Interrupts, Tweaks, CPU masks, Power plans, Diagnostics, Activity and the shortcuts in Settings. Before, it could read the name of a class in the code.
 - Rules: a screen reader no longer says to choose a plan first when the rule already has one.
 - Diagnostics: the filter, the sort order and the tables now have a name for screen readers.

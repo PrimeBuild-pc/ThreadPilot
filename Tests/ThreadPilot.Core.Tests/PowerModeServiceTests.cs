@@ -18,6 +18,8 @@ namespace ThreadPilot.Core.Tests
             [PowerSource.OnBattery] = Efficiency,
         };
 
+        private readonly Dictionary<PowerSource, PowerModeChange> saved = new();
+
         private PowerSource source = PowerSource.PluggedIn;
 
         [Fact]
@@ -58,6 +60,36 @@ namespace ThreadPilot.Core.Tests
             this.source = PowerSource.PluggedIn;
             service.ApplyRule(null);
             Assert.Equal(Balanced, this.modes[PowerSource.PluggedIn]);
+        }
+
+        // Windows changes only the mode of the power source in use: the other one waits, also across a restart of the app.
+        [Fact]
+        public void ARestartedApp_PutsBackTheModeARuleLeftOnTheOtherPowerSource()
+        {
+            this.Create().ApplyRule(Performance);
+            this.source = PowerSource.OnBattery;
+            var restarted = this.Create();
+
+            restarted.ApplyRule(null);
+            Assert.Equal(Performance, this.modes[PowerSource.PluggedIn]);
+
+            this.source = PowerSource.PluggedIn;
+            restarted.ApplyRule(null);
+            Assert.Equal(Balanced, this.modes[PowerSource.PluggedIn]);
+            Assert.Empty(this.saved);
+        }
+
+        [Fact]
+        public void ARestartedApp_KeepsTheModeTheUserChose()
+        {
+            var service = this.Create();
+            service.ApplyRule(Performance);
+            service.Select(Efficiency);
+
+            this.Create().ApplyRule(null);
+
+            Assert.Equal(Efficiency, this.modes[PowerSource.PluggedIn]);
+            Assert.Empty(this.saved);
         }
 
         [Fact]
@@ -120,6 +152,18 @@ namespace ThreadPilot.Core.Tests
                 return 0;
             },
             Record = (_, _, _) => { },
+            LoadReplaced = power => this.saved.GetValueOrDefault(power),
+            SaveReplaced = (power, change) =>
+            {
+                if (change == null)
+                {
+                    this.saved.Remove(power);
+                }
+                else
+                {
+                    this.saved[power] = change;
+                }
+            },
         };
     }
 }
