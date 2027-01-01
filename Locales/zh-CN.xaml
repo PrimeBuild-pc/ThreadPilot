@@ -469,6 +469,7 @@
     <sys:String x:Key="SettingsView_EnableFallback">备用检查</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">如果 WMI 进程事件订阅失败，自动启用定时轮询作为备份</sys:String>
     <sys:String x:Key="SettingsView_PollingInterval">列表刷新间隔</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshInterval">网络和磁盘刷新间隔</sys:String>
     <sys:String x:Key="SettingsView_FallbackPollingInterval">检查间隔</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">高级</sys:String>
@@ -1005,6 +1006,7 @@
     <sys:String x:Key="SettingsView_MinimizeToTrayHelp">最小化后窗口从任务栏消失。</sys:String>
     <sys:String x:Key="SettingsView_CloseToTrayHelp">关闭窗口后 ThreadPilot 仍留在通知区域并继续应用规则。</sys:String>
     <sys:String x:Key="SettingsView_PollingIntervalHelp">1 到 30 秒。间隔越短占用略高。</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshIntervalHelp">1 到 10 秒，仅在这些列可见时刷新。</sys:String>
     <sys:String x:Key="SettingsView_FallbackIntervalHelp">备用检查的间隔，5 到 60 秒。</sys:String>
     <sys:String x:Key="SettingsView_EnableNotificationsHelp">开启或关闭 ThreadPilot 的所有提醒。</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelHelp">显示哪些提醒。</sys:String>

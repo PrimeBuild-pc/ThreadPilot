@@ -466,6 +466,7 @@
     <sys:String x:Key="SettingsView_EnableFallback">Sprawdzanie zapasowe</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Używaj odpytywania, gdy zawiodą zdarzenia procesów WMI</sys:String>
     <sys:String x:Key="SettingsView_PollingInterval">Odświeżaj listę co</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshInterval">Sieć i dysk co</sys:String>
     <sys:String x:Key="SettingsView_FallbackPollingInterval">Sprawdzaj co</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">Zaawansowane</sys:String>
@@ -887,6 +888,7 @@
     <sys:String x:Key="SettingsView_MinimizeToTrayHelp">Zminimalizowane okno znika z paska zadań.</sys:String>
     <sys:String x:Key="SettingsView_CloseToTrayHelp">Po zamknięciu okna ThreadPilot zostaje w obszarze powiadomień i nadal stosuje reguły.</sys:String>
     <sys:String x:Key="SettingsView_PollingIntervalHelp">Od 1 do 30 sekund. Krótki odstęp zużywa trochę więcej.</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshIntervalHelp">Od 1 do 10 sekund, tylko gdy te kolumny są widoczne.</sys:String>
     <sys:String x:Key="SettingsView_FallbackIntervalHelp">Odstęp sprawdzania zapasowego, od 5 do 60 sekund.</sys:String>
     <sys:String x:Key="SettingsView_EnableNotificationsHelp">Włącza lub wyłącza wszystkie komunikaty ThreadPilot.</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelHelp">Które komunikaty pokazywać.</sys:String>

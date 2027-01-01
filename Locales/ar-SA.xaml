@@ -466,6 +466,7 @@
     <sys:String x:Key="SettingsView_EnableFallback">فحص احتياطي</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">استخدام الاستطلاع كبديل عند فشل أحداث العمليات عبر WMI</sys:String>
     <sys:String x:Key="SettingsView_PollingInterval">تحديث القائمة كل</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshInterval">الشبكة والقرص كل</sys:String>
     <sys:String x:Key="SettingsView_FallbackPollingInterval">الفحص كل</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">متقدم</sys:String>
@@ -887,6 +888,7 @@
     <sys:String x:Key="SettingsView_MinimizeToTrayHelp">التصغير يزيل النافذة من شريط المهام.</sys:String>
     <sys:String x:Key="SettingsView_CloseToTrayHelp">إغلاق النافذة يبقي ThreadPilot في منطقة الإعلام ويستمر في تطبيق القواعد.</sys:String>
     <sys:String x:Key="SettingsView_PollingIntervalHelp">من 1 إلى 30 ثانية. الفاصل القصير يستهلك أكثر قليلًا.</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshIntervalHelp">من 1 إلى 10 ثوانٍ، فقط عند ظهور هذين العمودين.</sys:String>
     <sys:String x:Key="SettingsView_FallbackIntervalHelp">فاصل الفحص الاحتياطي، من 5 إلى 60 ثانية.</sys:String>
     <sys:String x:Key="SettingsView_EnableNotificationsHelp">يشغّل أو يوقف كل تنبيهات ThreadPilot.</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelHelp">التنبيهات التي تُعرض.</sys:String>

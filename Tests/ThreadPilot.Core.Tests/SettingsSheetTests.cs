@@ -15,7 +15,7 @@ namespace ThreadPilot.Core.Tests
         private static readonly string[] ShownSettings =
         [
             "AutostartWithWindows", "StartMinimized", "Language", "UseDarkTheme", "ClearMasksOnClose", "EnableSelfLowImpactMode",
-            "PollingIntervalMs", "ShowTrayIcon", "MinimizeToTray", "CloseToTray", "ShortcutCpuMaskId",
+            "PollingIntervalMs", "IoRefreshIntervalMs", "ShowTrayIcon", "MinimizeToTray", "CloseToTray", "ShortcutCpuMaskId",
             "ApplyPersistentRulesOnProcessStart", "EnableWmiMonitoring", "EnableFallbackPolling", "FallbackPollingIntervalMs",
             "DefaultCpuAssignmentMode", "EnableNotifications", "NotificationLevel", "EnableToastNotifications",
             "QuietNotificationsDuringGameBoost", "EnablePowerPlanChangeNotifications", "EnableProcessMonitoringNotifications",
@@ -83,9 +83,9 @@ namespace ThreadPilot.Core.Tests
             var harness = Harness.WithShortcuts(out var shortcuts);
             var viewModel = harness.CreateViewModel(shortcuts);
 
-            // 28 settings, seven shortcuts with a switch and a combination, and the mask.
-            Assert.Equal(43, viewModel.Entries.Values.Count(entry => entry.CountsAsDifferent));
-            Assert.Equal("Different from default: 0 of 43", viewModel.Subtitle);
+            // 29 settings, seven shortcuts with a switch and a combination, and the mask.
+            Assert.Equal(44, viewModel.Entries.Values.Count(entry => entry.CountsAsDifferent));
+            Assert.Equal("Different from default: 0 of 44", viewModel.Subtitle);
 
             viewModel.Settings.Language = "it-IT";
             viewModel.Settings.UseDarkTheme = true;
@@ -481,6 +481,7 @@ namespace ThreadPilot.Core.Tests
             ClearMasksOnClose = false,
             EnableSelfLowImpactMode = false,
             PollingIntervalMs = 3000,
+            IoRefreshIntervalMs = 3000,
             ShowTrayIcon = false,
             MinimizeToTray = false,
             CloseToTray = false,

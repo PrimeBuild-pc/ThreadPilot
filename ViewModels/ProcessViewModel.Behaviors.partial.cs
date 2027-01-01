@@ -2170,7 +2170,8 @@ namespace ThreadPilot.ViewModels
 
             if (this.processIoSampler != null)
             {
-                this.ioTimer = new System.Timers.Timer(IoRefreshInterval.TotalMilliseconds);
+                this.ioTimer = new System.Timers.Timer(
+                    Math.Clamp(this.settingsService?.Settings.IoRefreshIntervalMs ?? 1000, 1000, 10000));
                 this.ioTimer.Elapsed += async (s, e) => await this.RefreshIoRatesAsync();
             }
         }

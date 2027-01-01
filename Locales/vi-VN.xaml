@@ -466,6 +466,7 @@
     <sys:String x:Key="SettingsView_EnableFallback">Kiểm tra dự phòng</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Dùng thăm dò định kỳ làm dự phòng khi sự kiện tiến trình WMI lỗi</sys:String>
     <sys:String x:Key="SettingsView_PollingInterval">Làm mới danh sách mỗi</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshInterval">Mạng và ổ đĩa mỗi</sys:String>
     <sys:String x:Key="SettingsView_FallbackPollingInterval">Kiểm tra mỗi</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">Nâng cao</sys:String>
@@ -887,6 +888,7 @@
     <sys:String x:Key="SettingsView_MinimizeToTrayHelp">Thu nhỏ sẽ ẩn cửa sổ khỏi thanh tác vụ.</sys:String>
     <sys:String x:Key="SettingsView_CloseToTrayHelp">Đóng cửa sổ thì ThreadPilot vẫn ở khay thông báo và tiếp tục áp dụng quy tắc.</sys:String>
     <sys:String x:Key="SettingsView_PollingIntervalHelp">Từ 1 đến 30 giây. Khoảng ngắn tốn tài nguyên hơn một chút.</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshIntervalHelp">Từ 1 đến 10 giây, chỉ khi các cột đó đang hiển thị.</sys:String>
     <sys:String x:Key="SettingsView_FallbackIntervalHelp">Khoảng của kiểm tra dự phòng, từ 5 đến 60 giây.</sys:String>
     <sys:String x:Key="SettingsView_EnableNotificationsHelp">Bật hoặc tắt mọi thông báo của ThreadPilot.</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelHelp">Hiện những thông báo nào.</sys:String>

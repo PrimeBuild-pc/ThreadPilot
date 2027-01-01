@@ -469,6 +469,7 @@
     <sys:String x:Key="SettingsView_EnableFallback">Vérification de secours</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Utiliser l'interrogation comme sauvegarde lorsque les événements de processus WMI échouent</sys:String>
     <sys:String x:Key="SettingsView_PollingInterval">Actualiser la liste toutes les</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshInterval">Réseau et disque toutes les</sys:String>
     <sys:String x:Key="SettingsView_FallbackPollingInterval">Vérifier toutes les</sys:String>
 
     <sys:String x:Key="SettingsView_Advanced">Avancé</sys:String>
@@ -1005,6 +1006,7 @@
     <sys:String x:Key="SettingsView_MinimizeToTrayHelp">Réduire retire la fenêtre de la barre des tâches.</sys:String>
     <sys:String x:Key="SettingsView_CloseToTrayHelp">Fermer la fenêtre laisse ThreadPilot dans la zone de notification, qui continue d'appliquer les règles.</sys:String>
     <sys:String x:Key="SettingsView_PollingIntervalHelp">De 1 à 30 secondes. Un intervalle court consomme un peu plus.</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshIntervalHelp">De 1 à 10 secondes, seulement quand ces colonnes sont affichées.</sys:String>
     <sys:String x:Key="SettingsView_FallbackIntervalHelp">Intervalle de la vérification de secours, de 5 à 60 secondes.</sys:String>
     <sys:String x:Key="SettingsView_EnableNotificationsHelp">Active ou désactive tous les avis de ThreadPilot.</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelHelp">Les avis à afficher.</sys:String>

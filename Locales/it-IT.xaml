@@ -469,6 +469,7 @@
     <sys:String x:Key="SettingsView_EnableFallback">Controllo di riserva</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Controlla i processi a intervalli regolari quando gli eventi WMI non funzionano.</sys:String>
     <sys:String x:Key="SettingsView_PollingInterval">Aggiorna l'elenco ogni</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshInterval">Rete e disco ogni</sys:String>
     <sys:String x:Key="SettingsView_FallbackPollingInterval">Controlla ogni</sys:String>
 
     <sys:String x:Key="SettingsView_Advanced">Avanzate</sys:String>
@@ -1005,6 +1006,7 @@
     <sys:String x:Key="SettingsView_MinimizeToTrayHelp">Riducendo a icona, la finestra sparisce dalla barra delle applicazioni.</sys:String>
     <sys:String x:Key="SettingsView_CloseToTrayHelp">Chiudendo la finestra ThreadPilot resta nell'area di notifica e continua ad applicare le regole.</sys:String>
     <sys:String x:Key="SettingsView_PollingIntervalHelp">Da 1 a 30 secondi. Un intervallo breve consuma un po' di più.</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshIntervalHelp">Da 1 a 10 secondi, solo mentre quelle colonne sono visibili.</sys:String>
     <sys:String x:Key="SettingsView_FallbackIntervalHelp">Intervallo del controllo di riserva, da 5 a 60 secondi.</sys:String>
     <sys:String x:Key="SettingsView_EnableNotificationsHelp">Accende o spegne tutti gli avvisi di ThreadPilot.</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelHelp">Quali avvisi mostrare.</sys:String>

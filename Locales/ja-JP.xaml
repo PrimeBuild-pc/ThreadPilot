@@ -466,6 +466,7 @@
     <sys:String x:Key="SettingsView_EnableFallback">予備の確認</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">WMI プロセス イベントが失敗した場合にポーリングで代替</sys:String>
     <sys:String x:Key="SettingsView_PollingInterval">一覧の更新間隔</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshInterval">ネットワークとディスクの更新間隔</sys:String>
     <sys:String x:Key="SettingsView_FallbackPollingInterval">確認の間隔</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">詳細設定</sys:String>
@@ -887,6 +888,7 @@
     <sys:String x:Key="SettingsView_MinimizeToTrayHelp">最小化するとタスク バーから消えます。</sys:String>
     <sys:String x:Key="SettingsView_CloseToTrayHelp">ウィンドウを閉じても通知領域に残り、ルールを適用し続けます。</sys:String>
     <sys:String x:Key="SettingsView_PollingIntervalHelp">1～30 秒。間隔が短いと少し多くリソースを使います。</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshIntervalHelp">1～10 秒。これらの列が表示されている間だけ更新します。</sys:String>
     <sys:String x:Key="SettingsView_FallbackIntervalHelp">予備の確認の間隔は 5～60 秒です。</sys:String>
     <sys:String x:Key="SettingsView_EnableNotificationsHelp">ThreadPilot の通知をすべてオンまたはオフにします。</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelHelp">表示する通知を選びます。</sys:String>

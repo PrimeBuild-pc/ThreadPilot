@@ -466,6 +466,7 @@
     <sys:String x:Key="SettingsView_EnableFallback">보조 확인</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">WMI 프로세스 이벤트가 실패하면 폴링으로 대체</sys:String>
     <sys:String x:Key="SettingsView_PollingInterval">목록 새로 고침 간격</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshInterval">네트워크 및 디스크 갱신 간격</sys:String>
     <sys:String x:Key="SettingsView_FallbackPollingInterval">확인 간격</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">고급</sys:String>
@@ -887,6 +888,7 @@
     <sys:String x:Key="SettingsView_MinimizeToTrayHelp">최소화하면 창이 작업 표시줄에서 사라집니다.</sys:String>
     <sys:String x:Key="SettingsView_CloseToTrayHelp">창을 닫아도 ThreadPilot은 알림 영역에 남아 규칙을 계속 적용합니다.</sys:String>
     <sys:String x:Key="SettingsView_PollingIntervalHelp">1초에서 30초까지. 간격이 짧으면 자원을 조금 더 씁니다.</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshIntervalHelp">1초에서 10초까지. 해당 열이 보일 때만 갱신합니다.</sys:String>
     <sys:String x:Key="SettingsView_FallbackIntervalHelp">보조 확인 간격, 5초에서 60초까지.</sys:String>
     <sys:String x:Key="SettingsView_EnableNotificationsHelp">ThreadPilot의 모든 알림을 켜거나 끕니다.</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelHelp">표시할 알림을 정합니다.</sys:String>

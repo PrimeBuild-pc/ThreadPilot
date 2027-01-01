@@ -24,7 +24,6 @@ namespace ThreadPilot.ViewModels
 
         // Just over the shortest interval the sampler measures.
         private static readonly TimeSpan FirstRatesDelay = TimeSpan.FromMilliseconds(1100);
-        private static readonly TimeSpan IoRefreshInterval = TimeSpan.FromSeconds(1);
 
         private readonly IProcessService processService;
         private readonly ProcessFilterService processFilterService;
@@ -320,6 +319,11 @@ namespace ThreadPilot.ViewModels
             if (this.refreshTimer != null)
             {
                 this.refreshTimer.Interval = Math.Clamp(e.NewSettings.PollingIntervalMs, 1000, 60000);
+            }
+
+            if (this.ioTimer != null)
+            {
+                this.ioTimer.Interval = Math.Clamp(e.NewSettings.IoRefreshIntervalMs, 1000, 10000);
             }
 
             if (!this.cpuAssignmentModeOverriddenByRule)

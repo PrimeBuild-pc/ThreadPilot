@@ -469,6 +469,7 @@
     <sys:String x:Key="SettingsView_EnableFallback">Comprobación de respaldo</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Utilice el sondeo como respaldo cuando fallan los eventos del proceso WMI</sys:String>
     <sys:String x:Key="SettingsView_PollingInterval">Actualizar la lista cada</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshInterval">Red y disco cada</sys:String>
     <sys:String x:Key="SettingsView_FallbackPollingInterval">Comprobar cada</sys:String>
 
     <sys:String x:Key="SettingsView_Advanced">Avanzado</sys:String>
@@ -1005,6 +1006,7 @@
     <sys:String x:Key="SettingsView_MinimizeToTrayHelp">Al minimizar, la ventana desaparece de la barra de tareas.</sys:String>
     <sys:String x:Key="SettingsView_CloseToTrayHelp">Al cerrar la ventana, ThreadPilot sigue en el área de notificación aplicando las reglas.</sys:String>
     <sys:String x:Key="SettingsView_PollingIntervalHelp">De 1 a 30 segundos. Un intervalo corto consume algo más.</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshIntervalHelp">De 1 a 10 segundos, solo mientras se ven esas columnas.</sys:String>
     <sys:String x:Key="SettingsView_FallbackIntervalHelp">Intervalo de la comprobación de respaldo, de 5 a 60 segundos.</sys:String>
     <sys:String x:Key="SettingsView_EnableNotificationsHelp">Activa o desactiva todos los avisos de ThreadPilot.</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelHelp">Qué avisos mostrar.</sys:String>

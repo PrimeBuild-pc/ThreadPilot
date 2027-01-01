@@ -563,6 +563,10 @@ namespace ThreadPilot.ViewModels
                 ("SettingsView_PollingIntervalHelp", "From 1 to 30 seconds. A short interval uses a little more."),
                 s => s.PollingIntervalMs, v => this.Settings.PollingIntervalMs = v, Seconds,
                 words: Text("SettingsView_SearchPolling", "interval refresh polling"));
+            Number("IoRefreshIntervalMs", "Processes", ("SettingsView_IoRefreshInterval", "Network and disk every"),
+                ("SettingsView_IoRefreshIntervalHelp", "From 1 to 10 seconds, only while those columns are on screen."),
+                s => s.IoRefreshIntervalMs, v => this.Settings.IoRefreshIntervalMs = v, Seconds,
+                words: Text("SettingsView_SearchPolling", "interval refresh polling"));
             Switch("ClearMasksOnClose", "Processes", ("SettingsView_ResetProcessChangesOnExit", "Undo changes on exit"),
                 ("SettingsView_ResetProcessChangesOnExitDescription", "When you close ThreadPilot, cores and priorities go back to how they were."),
                 s => s.ClearMasksOnClose, v => this.Settings.ClearMasksOnClose = v);

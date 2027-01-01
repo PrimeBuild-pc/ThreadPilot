@@ -127,6 +127,9 @@ namespace ThreadPilot.Models
         private int pollingIntervalMs = 5000;
 
         [ObservableProperty]
+        private int ioRefreshIntervalMs = 1000;
+
+        [ObservableProperty]
         private int fallbackPollingIntervalMs = 10000;
 
         [ObservableProperty]
@@ -274,6 +277,7 @@ namespace ThreadPilot.Models
 
             // Monitoring Settings
             this.PollingIntervalMs = other.PollingIntervalMs;
+            this.IoRefreshIntervalMs = Math.Clamp(other.IoRefreshIntervalMs, 1000, 10000);
             this.FallbackPollingIntervalMs = other.FallbackPollingIntervalMs;
             this.EnableWmiMonitoring = other.EnableWmiMonitoring;
             this.EnableFallbackPolling = other.EnableFallbackPolling;

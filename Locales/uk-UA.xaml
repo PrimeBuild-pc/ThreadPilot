@@ -466,6 +466,7 @@
     <sys:String x:Key="SettingsView_EnableFallback">Резервна перевірка</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Використовувати опитування, якщо події процесів WMI не працюють</sys:String>
     <sys:String x:Key="SettingsView_PollingInterval">Оновлювати список кожні</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshInterval">Мережа та диск кожні</sys:String>
     <sys:String x:Key="SettingsView_FallbackPollingInterval">Перевіряти кожні</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">Додатково</sys:String>
@@ -887,6 +888,7 @@
     <sys:String x:Key="SettingsView_MinimizeToTrayHelp">Під час згортання вікно зникає з панелі завдань.</sys:String>
     <sys:String x:Key="SettingsView_CloseToTrayHelp">Після закриття вікна ThreadPilot лишається в області сповіщень і далі застосовує правила.</sys:String>
     <sys:String x:Key="SettingsView_PollingIntervalHelp">Від 1 до 30 секунд. Короткий інтервал витрачає трохи більше.</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshIntervalHelp">Від 1 до 10 секунд, лише поки ці стовпці видно.</sys:String>
     <sys:String x:Key="SettingsView_FallbackIntervalHelp">Інтервал резервної перевірки, від 5 до 60 секунд.</sys:String>
     <sys:String x:Key="SettingsView_EnableNotificationsHelp">Вмикає або вимикає всі оповіщення ThreadPilot.</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelHelp">Які оповіщення показувати.</sys:String>
