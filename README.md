@@ -49,7 +49,7 @@ ThreadPilot started as an open-source alternative to [Process Lasso](https://bit
 - Built for modern CPUs: CPU Sets from the real topology (Intel P/E-cores, AMD CCDs and L3 groups), processor groups and more than 64 CPUs.
 - Measure, don't guess: record two runs with Intel PresentMon and compare FPS, 1% low and P99 before you keep a change.
 - Every change is visible and reversible: Activity log, **Undo last change**, and Game Boost restores everything when the game closes.
-- Light: ~0.1% of one core and ~35 MB in the tray. No telemetry ([privacy](docs/PRIVACY.md)), 20 languages, updates through WinGet and Chocolatey.
+- Light: in the tray, 0.01% of one core or less and about 22 MB of working set. No telemetry ([privacy](docs/PRIVACY.md)), 20 languages, updates through WinGet and Chocolatey.
 
 **Different by design**
 
@@ -76,12 +76,12 @@ Releases are not code-signed yet: signing through SignPath Foundation is in prog
 
 ### Performance footprint
 
-ThreadPilot v1.9.2 on a Ryzen 7 5800X3D with about 300 processes. Percentages are of **one logical CPU**.
+ThreadPilot v1.13.0 on a Ryzen 7 5800X3D with about 200 processes, measured over 5-minute intervals. Percentages are of **one logical CPU**.
 
 | State | CPU | Memory |
 |---|---:|---:|
-| Window open, Processes page | ~0.7–1.0% | ~215 MB private |
-| Minimized to the tray | 0–0.13% | ~35 MB working set |
+| Window open, Processes page | ~1.0% | ~270 MB private, ~370 MB working set |
+| Minimized to the tray | 0.00–0.01% | ~22 MB working set, ~214 MB private |
 | Game Boost session, in the tray (v1.7.x measurement) | ~0.1% | – |
 
 This is ThreadPilot's own cost, not an FPS claim. History: [v1.7.8 performance notes](docs/releases/v1.7.8.md#performance-before-and-after).

@@ -275,6 +275,9 @@ namespace ThreadPilot
                         this.ClearUIContentBlur();
                         System.Diagnostics.Debug.WriteLine("=== Loading overlay hidden successfully ===");
 
+                        // The startup spinner is gone: stop the animation it leaves behind.
+                        _ = this.Dispatcher.InvokeAsync(ReleaseOrphanedAnimations, System.Windows.Threading.DispatcherPriority.ContextIdle);
+
                         // Show elevation warning if needed
                         this.TryShowElevationWarning();
                         this.TryShowAutostartOffNotice();
@@ -1679,6 +1682,16 @@ namespace ThreadPilot
         [System.Runtime.InteropServices.DllImport("kernel32.dll")]
         private static extern bool SetProcessWorkingSetSize(nint process, nint minimum, nint maximum);
 
+        // A progress control that stops being indeterminate drops its template, but the template's looping
+        // animation keeps WPF drawing 60 times a second until the garbage collector takes it. An idle app
+        // hardly ever collects, so collect here. Aggressive also returns the freed memory to Windows.
+        private static void ReleaseOrphanedAnimations()
+        {
+            GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
+            GC.WaitForPendingFinalizers();
+            GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
+        }
+
         private AppActivityState requestedRefreshState;
         private bool isDisplayOff;
 
@@ -1717,6 +1730,8 @@ namespace ThreadPilot
             {
                 if (state == AppActivityState.TrayHidden)
                 {
+                    ReleaseOrphanedAnimations();
+
                     // Give the window's pages back to Windows while it sits in the tray; they reload on demand when shown.
                     SetProcessWorkingSetSize(-1, -1, -1);
                 }

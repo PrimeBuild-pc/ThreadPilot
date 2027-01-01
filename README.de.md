@@ -18,7 +18,7 @@ Eine Prozesszentrale für Windows 11: CPU Sets und Affinität, CPU-, Arbeitsspei
 - Für moderne CPUs: CPU Sets aus der echten Topologie (Intel P-/E-Kerne, AMD CCDs und L3-Gruppen), Prozessorgruppen und mehr als 64 CPUs.
 - Messen statt raten: Zwei Durchläufe mit Intel PresentMon aufnehmen und FPS, 1 % Low und P99 vergleichen, bevor du eine Änderung behältst.
 - Jede Änderung ist sichtbar und umkehrbar: Aktivitätsprotokoll, **Letzte Änderung rückgängig**, und Game Boost stellt beim Beenden des Spiels alles wieder her.
-- Leichtgewichtig und ohne Telemetrie ([Datenschutz](docs/PRIVACY.md)), 20 Sprachen, Updates über WinGet und Chocolatey.
+- Leichtgewichtig (im Infobereich: höchstens 0,01 % eines Kerns und etwa 22 MB Working Set) und ohne Telemetrie ([Datenschutz](docs/PRIVACY.md)), 20 Sprachen, Updates über WinGet und Chocolatey.
 
 ThreadPilot begann als Open-Source-Alternative zu [Process Lasso](https://bitsum.com/), einem ausgereiften Werkzeug mit deutlich längerer Geschichte.
 
