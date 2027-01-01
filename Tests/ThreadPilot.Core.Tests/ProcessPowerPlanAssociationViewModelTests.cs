@@ -826,6 +826,21 @@ namespace ThreadPilot.Core.Tests
             Assert.Empty(viewModel.Description);
         }
 
+        [Fact]
+        public async Task OpenRule_SelectsThatRule()
+        {
+            var rules = new FakeAssociations(
+                new ProcessPowerPlanAssociation("game", "plan-1", "Plan 1") { Id = "game" },
+                new ProcessPowerPlanAssociation("editor", "plan-2", "Plan 2") { Id = "editor" });
+            var viewModel = CreateViewModel(associations: rules.Mock);
+            await viewModel.LoadDataAsync();
+
+            viewModel.OpenRule("editor");
+            viewModel.OpenRule("no such rule");
+
+            Assert.Equal("editor", viewModel.SelectedAssociation?.Id);
+        }
+
         private static ProcessPowerPlanAssociationViewModel CreateViewModel(
             IPersistentProcessRuleStore? store = null,
             IProcessRuleCreationService? ruleService = null,

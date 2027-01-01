@@ -132,6 +132,23 @@ namespace ThreadPilot.Services
         public Task<bool> RemoveAssociationAsync(string associationId) =>
             this.CommitAsync(config => config.RemoveAssociation(associationId) ? config : null, "Removed");
 
+        public Task<bool> ReorderAsync(IReadOnlyList<string> idsHighestFirst) =>
+            this.CommitAsync(
+                config =>
+                {
+                    var listed = idsHighestFirst
+                        .Select(id => config.Associations.FirstOrDefault(rule => rule.Id == id))
+                        .OfType<ProcessPowerPlanAssociation>();
+                    var ordered = listed.Concat(PowerPlanRuleSelection.InPrecedence(config.Associations)).Distinct().ToList();
+                    for (var i = 0; i < ordered.Count; i++)
+                    {
+                        ordered[i].Priority = ordered.Count - i;
+                    }
+
+                    return config;
+                },
+                "Reordered");
+
         public Task<ProcessPowerPlanAssociation?> FindMatchingAssociationAsync(ProcessModel process) =>
             Task.FromResult(this.configuration.FindMatchingAssociation(process)?.CreateSnapshot());
 

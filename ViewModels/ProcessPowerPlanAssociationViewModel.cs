@@ -966,6 +966,15 @@ namespace ThreadPilot.ViewModels
             }
         }
 
+        /// <summary>Opens a saved rule, for a link from another page.</summary>
+        public void OpenRule(string associationId)
+        {
+            if (this.Associations.FirstOrDefault(rule => rule.Id == associationId) is { } association)
+            {
+                this.SelectedAssociation = association;
+            }
+        }
+
         [RelayCommand]
         private void NewAssociation()
         {

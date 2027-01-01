@@ -18,6 +18,12 @@ namespace ThreadPilot.Services
     }
 
     /// <summary>
+    /// The power modes of both power sources. <see cref="OwnReplacedByRule"/> is the user's choice a rule has replaced on
+    /// the source in use, null when no rule imposes a mode.
+    /// </summary>
+    public sealed record PowerModeStatus(bool HasBattery, bool OnBattery, Guid PluggedIn, Guid Battery, Guid? OwnReplacedByRule);
+
+    /// <summary>
     /// The Windows power mode. On Modern Standby PCs it replaces the choice between power plans, and Windows keeps one for
     /// AC and one for battery: only the one in use can be changed.
     /// </summary>
@@ -27,6 +33,9 @@ namespace ThreadPilot.Services
         bool IsSupported { get; }
 
         Guid GetCurrent();
+
+        /// <summary>Reads only.</summary>
+        PowerModeStatus GetStatus();
 
         /// <summary>The user's own choice: it also ends what a rule was going to put back on this power source.</summary>
         bool Select(Guid mode);
@@ -72,6 +81,8 @@ namespace ThreadPilot.Services
 
         internal Func<PowerSource, Guid> ReadMode { get; init; } = WindowsPowerSettings.GetChosenPowerMode;
 
+        internal Func<bool> ReadHasBattery { get; init; } = () => WindowsPowerSettings.Instance.HasBattery;
+
         internal Func<Guid, uint> WriteMode { get; init; } = NativeMethods.PowerSetActiveOverlayScheme;
 
         internal Action<PowerSource, Guid, Guid> Record { get; init; } = WindowsTweakHistory.RecordPowerMode;
@@ -79,6 +90,19 @@ namespace ThreadPilot.Services
         public bool IsSupported => this.isSupported.Value;
 
         public Guid GetCurrent() => this.ReadMode(this.ReadSource());
+
+        public PowerModeStatus GetStatus()
+        {
+            lock (this.gate)
+            {
+                var source = this.ReadSource();
+                var pluggedIn = this.ReadMode(PowerSource.PluggedIn);
+                var battery = this.ReadMode(PowerSource.OnBattery);
+                var current = source == PowerSource.PluggedIn ? pluggedIn : battery;
+                Guid? own = this.replaced.TryGetValue(source, out var entry) && entry.Written == current ? entry.Original : null;
+                return new PowerModeStatus(this.ReadHasBattery(), source == PowerSource.OnBattery, pluggedIn, battery, own);
+            }
+        }
 
         public bool Select(Guid mode)
         {
