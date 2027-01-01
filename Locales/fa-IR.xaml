@@ -263,65 +263,13 @@
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">قوانین</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">پایش خودکارسازی شروع و توقف پردازش‌ها را زیر نظر دارد و قوانین پیکربندی‌شده طرح توان، ماسک پردازنده و اولویت را اعمال می‌کند.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">تطبیق بر اساس مسیر</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">تطبیق پردازش‌ها با مسیر کامل به‌جای فقط نام فایل اجرایی</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">مرور فایل اجرایی</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">برای انتخاب فایل اجرایی (‎.exe) از رایانه کلیک کنید</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">یک فایل اجرایی انتخاب کنید. تطبیق مسیر دقیق‌تر است؛ تطبیق نام بر هر پردازشی با همان نام فایل اعمال می‌شود.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">استفاده از پردازش در حال اجرا</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">استفاده از پردازش انتخاب‌شده</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">با تطبیق این قانون، ویندوز طرح توان فعال سراسری را تغییر می‌دهد.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">اختیاری: ماسک پردازنده‌ای برای اعمال هنگام شروع این پردازش انتخاب کنید</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">اولویت قانون</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">اختیاری: اولویت پردازش را برای اعمال هنگام شروع آن انتخاب کنید</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">هنگام تطبیق چند ارتباط، اولویت بالاتر مقدم است</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">افزودن قانون</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">قانون جدید</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">افزودن به‌عنوان قانون جدید</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">پاک کردن فایل اجرایی انتخاب‌شده</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">آنچه ThreadPilot هنگام شروع یک پردازش خودکار اعمال می‌کند.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">طرح توان پیش‌فرض (جایگزین وقتی هیچ قانونی تطبیق ندارد)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">طرح توان وقتی هیچ پردازش مرتبطی در حال اجرا نیست</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">طرح فعال پیش از قانون</sys:String>
     
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">تأخیر تغییر طرح توان (میلی‌ثانیه)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">هنوز قانون خودکارسازی وجود ندارد</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">پایش</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">شروع پایش خودکارسازی</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">توقف پایش خودکارسازی</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">سرویس خودکارسازی</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">تغییر طرح توان</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">قوانین پردازش</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">از صفحه پردازش ذخیره شده‌اند. تا وقتی پایش روشن است، هر بار شروع پردازش اعمال می‌شوند.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">پردازش</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">اعمال می‌کند</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">حالت</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleUpdated">به‌روزشده</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleDelete">حذف</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditor">ویرایش قانون</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCores">هسته‌ها</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuPriority">اولویت پردازنده</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">اولویت حافظه</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">اولویت ورودی/خروجی</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">حالت تخصیص پردازنده</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityAfterStart">بررسی دوبارهٔ وابستگی پردازنده فقط یک بار پس از اجرا</sys:String>
-    <sys:String x:Key="Rules_AffinityDelaySeconds">تأخیر بر حسب ثانیه (1–3600)</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityHint">هسته‌های پردازنده را انتخاب کنید و از حالت «ماسک وابستگی» استفاده کنید. اگر وابستگی تغییر کرده باشد، هنگام بررسی ماسک ذخیره‌شده بازیابی می‌شود.</sys:String>
-    <sys:String x:Key="Rules_InvalidAffinityDelay">تعداد ثانیه‌ها را به‌صورت عددی صحیح از 1 تا 3600 وارد کنید.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">بیدار نگه داشتن سیستم هنگام اجرای این پردازش</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">برای هسته‌های این قانون یک ماسک پردازنده ذخیره‌شده انتخاب کنید. ماسک‌ها در صفحه ماسک‌های پردازنده ویرایش می‌شوند.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">پیش‌تنظیم ماسک پردازنده (هسته‌ها را انتخاب می‌کند؛ حالت بالا میان CPU Sets و وابستگی تصمیم می‌گیرد)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskPlaceholder">حفظ هسته‌های فعلی</sys:String>
     <sys:String x:Key="Rules_TopologyReviewWarning">این قوانین هسته‌هایی از پردازنده‌ای متفاوت با پردازنده فعلی را ثابت می‌کنند، پس ممکن است انتخاب آن‌ها دیگر معنای زمان ذخیره را نداشته باشد: {0}. هسته‌هایشان را از یکی از ماسک‌های ذخیره‌شده زیر دوباره تعیین کنید.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleSave">ذخیره تغییرات</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoSavedRules">هنوز قانون پردازشی ذخیره نشده است. در زبانه پردازش روی یک پردازش راست‌کلیک و «قوانین» را انتخاب کنید تا قانونی ذخیره شود.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">فایل اجرایی</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">طرح توان</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">ماسک پردازنده</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Description">توضیحات</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">پردازش‌ها</sys:String>
@@ -814,9 +762,7 @@
     <sys:String x:Key="Notification_AutomationMonitoringEnabledMessage">خودکارسازی قوانین پردازش و مدیریت طرح توان فعال شده است.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringDisabledMessage">پایش خودکارسازی تا فعال کردن دوباره غیرفعال است. قوانین خودکار پردازش اجرا نمی‌شوند.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringToggleFailed">تغییر پایش خودکارسازی ممکن نشد.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStarting">در حال شروع پایش خودکارسازی...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusEnabled">پایش خودکارسازی فعال شد.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStopping">در حال توقف پایش خودکارسازی...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusDisabled">پایش خودکارسازی غیرفعال شد.</sys:String>
     <sys:String x:Key="Notification_SettingsSavedTitle">تنظیمات ذخیره شد</sys:String>
     <sys:String x:Key="Notification_SettingsSavedMessage">تنظیمات برنامه با موفقیت ذخیره شد</sys:String>
@@ -859,12 +805,10 @@
     <sys:String x:Key="ProcessView_AutomationPaused">خودکارسازی متوقف موقت است. تغییرات دستی همچنان کار می‌کنند؛ قوانین ذخیره‌شده تا ادامه پایش اعمال نمی‌شوند.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">واگرد آخرین تغییر</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">پردازش نمایش‌داده‌شده</sys:String>
-    <sys:String x:Key="Rules_PendingChanges">تغییرات ذخیره‌نشده</sys:String>
     <sys:String x:Key="ProcessView_PriorityRestored">تنظیمات قبلی بازیابی شد.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">حالت کارایی (EcoQoS)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode">حالت کارایی (EcoQoS)</sys:String>
     <sys:String x:Key="ProcessView_EfficiencyModeTooltip">روشن: ویندوز پردازش را با سرعت‌های پایین‌تر اجرا می‌کند و هسته‌های کارایی را ترجیح می‌دهد. خاموش: ویندوز هرگز آن را محدود نمی‌کند. برخلاف Task Manager، اولویت پردازنده تغییر نمی‌کند. تا وقتی Power Throttling در ترفندها غیرفعال است اثری ندارد.</sys:String>
     <sys:String x:Key="EfficiencyMode_SystemManaged">ویندوز تصمیم می‌گیرد</sys:String>
     <sys:String x:Key="EfficiencyMode_On">روشن (EcoQoS)</sys:String>
@@ -882,7 +826,6 @@
     <sys:String x:Key="ProcessView_RowMemory">حافظه</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">کارایی</sys:String>
-    <sys:String x:Key="Rules_NotSet">تعیین نشده</sys:String>
     <sys:String x:Key="CoreMap_NotTouched">بدون تغییر</sys:String>
     <sys:String x:Key="CoreMap_NoneChosen">هیچ هسته‌ای انتخاب نشده</sys:String>
     <sys:String x:Key="CoreMap_WithoutCore0">بدون هستهٔ 0</sys:String>
@@ -898,17 +841,8 @@
     <sys:String x:Key="Rules_ChangedExternally">قانون از خط فرمان تغییر کرده است: ذخیره کردن آن را بازنویسی می‌کند.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">فهرست‌های Game Boost از خط فرمان تغییر کرده‌اند: ذخیره کردن آن‌ها را بازنویسی می‌کند.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">رایانه را بیدار نگه می‌دارد</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">وقتی ThreadPilot بسته است، اولویت را Windows اعمال کند</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">برای هر برنامه‌ای با این نام فایل، از هر پوشه‌ای، اعمال می‌شود. فقط اولویت CPU و اولویت ورودی/خروجی تا «عادی»؛ بقیه تنظیمات همچنان به ThreadPilot نیاز دارند. ممکن است آنتی‌ویروس یا ضدتقلب به این تنظیم Windows واکنش نشان دهد.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">اولویت توسط Windows هم تنظیم می‌شود</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">اعمال اولویت پردازنده فقط هنگام بار مداوم</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">وقتی این برنامه در مدت تعیین‌شده دست‌کم این سهم از همه پردازنده‌ها را مصرف کند اولویت تغییر می‌کند، و وقتی بار به همان مدت پایین‌تر بماند به حالت قبل برمی‌گردد. تنظیمات دیگر هنگام شروع اعمال می‌شوند. تا زمانی که ThreadPilot اجراست هر ۱۰ ثانیه بررسی می‌شود.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">بار پردازنده (٪ از همه پردازنده‌ها)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">به مدت (ثانیه)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">فقط پیش‌نمایش: زمان اقدام ثبت شود و چیزی تغییر نکند</sys:String>
-    <sys:String x:Key="Rules_AppliesCpuLoad">پردازنده {0} هنگام بار بالای {1}% به مدت {2} ثانیه</sys:String>
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (پیش‌نمایش)</sys:String>
-    <sys:String x:Key="Rules_AppliesNothing">هیچ‌کدام</sys:String>
     <sys:String x:Key="Rules_Unnamed">(بی‌نام)</sys:String>
     <sys:String x:Key="SettingsView_ShortcutsDescription">در هر برنامه‌ای کار می‌کنند. برای تغییر، یک ترکیب کلید را انتخاب کنید.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">نمایش یا پنهان کردن ThreadPilot</sys:String>
@@ -1334,33 +1268,17 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">در حال بارگیری داده‌ها...</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorLoadingData">خطا در بارگیری داده‌ها: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectAnExecutableAnd">یک فایل اجرایی و یک طرح توان انتخاب کنید</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_AddingAssociation">در حال افزودن پیوند...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleCreatedAndAppliedSuccessfully">قاعده ساخته و اعمال شد.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorAddingRule">خطا در افزودن قاعده: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo">قاعده‌ای را برای به‌روزرسانی انتخاب کنید</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableAndPowerPlanAre">فایل اجرایی و طرح توان الزامی است</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_UpdatingRule">در حال به‌روزرسانی قاعده...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedAndAppliedSuccessfully">قاعده به‌روز و اعمال شد.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorUpdatingRule">خطا در به‌روزرسانی قاعده: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedSuccessfully">قاعده به‌روز شد.</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo2">قاعده‌ای را برای برداشتن انتخاب کنید</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RemovingRule">در حال برداشتن قاعده...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleRemovedSuccessfully">قاعده برداشته شد</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorRemovingRule">خطا در برداشتن قاعده: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectADefaultPower">یک طرح توان پیش‌فرض انتخاب کنید</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SettingDefaultPowerPlan">در حال تنظیم طرح توان پیش‌فرض...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_DefaultPowerPlanSetSuccessfully">طرح توان پیش‌فرض تنظیم شد</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSettingDefaultPowerPlan">خطا در تنظیم طرح توان پیش‌فرض: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStartingAutomationMonitoring">خطا در آغاز پایش خودکارسازی: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStoppingAutomationMonitoring">خطا در توقف پایش خودکارسازی: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SavingConfiguration">در حال ذخیرهٔ پیکربندی...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ConfigurationSavedAndActive">پیکربندی ذخیره شد و فعال است.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSavingConfiguration">خطا در ذخیرهٔ پیکربندی: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectExecutableFile">انتخاب فایل اجرایی</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedFileIsNotA">فایل انتخاب‌شده یک فایل اجرایی معتبر نیست</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedExecutable">فایل اجرایی انتخاب‌شده: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSelectingExecutable">خطا در انتخاب فایل اجرایی: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableSelectionCleared">انتخاب فایل اجرایی پاک شد</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanChangedFor">طرح توان تغییر کرد: {0} برای {1}</sys:String>
     <sys:String x:Key="Msg_Process_InitializingCpuTopologyAndPower">در حال آماده‌سازی توپولوژی پردازنده و طرح‌های توان...</sys:String>
     <sys:String x:Key="Msg_Process_FailedToInitialize">آماده‌سازی ناموفق بود: {0}</sys:String>
@@ -1578,7 +1496,6 @@
     <sys:String x:Key="Msg_PowerPlan_SwitchToAnotherPowerPlan">پیش از حذف طرح فعال، به طرح توان دیگری بروید.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CouldNotDeletePowerPlan">طرح توان {0} حذف نشد. ممکن است Windows اجازه حذف این طرح را ندهد.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_ErrorDeletingPowerPlan">خطا در حذف طرح توان: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_NoExecutableSelected">فایل اجرایی انتخاب نشده است</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToAddRuleIt">افزودن قانون ناموفق بود - شاید از قبل وجود داشته باشد</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToUpdateRule">به‌روزرسانی قانون ناموفق بود</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToRemoveRule">حذف قانون ناموفق بود</sys:String>
@@ -1784,8 +1701,6 @@
     <sys:String x:Key="Msg_Performance_MetricsStopped">متوقف</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} نمونه</sys:String>
     <sys:String x:Key="PerformanceView_Loading">در حال بارگذاری عیب‌یابی…</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">افزودن قاعده برای همه بازی‌ها</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">یک قاعده برای همه بازی‌هایی که ThreadPilot می‌شناسد؛ هنگام شروع بازی و، وقتی آن را ذخیره می‌کنید، روی بازی‌های در حال اجرا هم اعمال می‌شود. قاعده یک بازی خاص، تنظیم به تنظیم، اولویت دارد. برای کنار گذاشتن یک بازی، آن را در ترفندها &gt; Game Boost به «بازی‌هایی که هرگز تقویت نمی‌شوند» اضافه کنید؛ بازی‌هایی که دستی آنجا افزوده شده‌اند نیز حساب می‌شوند. بازی‌های Intel APO هسته‌های CPU خود را حفظ می‌کنند.</sys:String>
     <sys:String x:Key="Rules_AllGames">همه بازی‌ها</sys:String>
     <sys:String x:Key="Rules_SavedMasks">ذخیره‌شده‌ها</sys:String>
     <sys:String x:Key="Rules_ColPriority">اولویت پردازنده</sys:String>
@@ -1897,9 +1812,7 @@
     <sys:String x:Key="Rules_ModeNeedsPlan">ابتدا یک طرح برق انتخاب کنید: حالت انرژی همراه آن تنظیم می‌شود.</sys:String>
     <sys:String x:Key="Rules_OverriddenLoad">قانون فرایند یک شرط بار پردازنده هم دارد (بیش از {0}٪). دست‌نخورده می‌ماند؛ اولویت بالا متعلق به قانون طرح است.</sys:String>
     <sys:String x:Key="Rules_OverriddenWindows">قانون فرایند از Windows هم می‌خواهد اولویت را تنظیم کند. دست‌نخورده می‌ماند؛ اولویت بالا متعلق به قانون طرح است.</sys:String>
-    <sys:String x:Key="Rules_StatusNotApplied">هنوز اعمال نشده</sys:String>
     <sys:String x:Key="Rules_StatusApplied">اعمال شد</sys:String>
-    <sys:String x:Key="Rules_StatusDisabled">غیرفعال</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">ناموفق: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">دسترسی رد شد</sys:String>
     <sys:String x:Key="Rules_StatusProtected">محافظت فرایند آن را مسدود کرد</sys:String>
@@ -1952,7 +1865,6 @@
     <sys:String x:Key="Interrupts_PlacementRssFormat">RSS شبکه، جدا از وابستگی وقفه: {0}</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">هسته‌ها: {0} · رشته‌ها: {1} · SMT روشن</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">هسته‌ها: {0} · رشته‌ها: {1} · SMT خاموش</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">قوانین: {0} · اعمال‌شده: {1} · ناموفق: {2}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">مطابق پیشنهاد: {0} از {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU گرفته‌شده از بازی</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">انتقال {0} به پس‌زمینه</sys:String>
@@ -2003,7 +1915,6 @@
     <sys:String x:Key="PowerMode_Efficiency">بهترین بازدهی توان</sys:String>
     <sys:String x:Key="PowerMode_Balanced">متعادل</sys:String>
     <sys:String x:Key="PowerMode_Performance">بهترین کارایی</sys:String>
-    <sys:String x:Key="PowerMode_Unchanged">بدون تغییر</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">حالت توان: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows حالت توان را تغییر نداد.</sys:String>
     <sys:String x:Key="ProcessView_AttentionToggle">برجسته کردن فرایندهای نیازمند بررسی</sys:String>

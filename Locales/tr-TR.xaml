@@ -263,65 +263,13 @@
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Kurallar</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">Otomasyon izleme, işlem başlama/bitme olaylarını izler ve yapılandırılan güç planı, CPU maskesi ve öncelik kurallarını uygular.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">Yola göre eşleştir</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">İşlemleri yalnızca dosya adıyla değil tam yolla eşleştir</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">Yürütülebilir dosyaya göz at</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">Bilgisayarınızdan bir yürütülebilir dosya (.exe) seçmek için tıklayın</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">Bir yürütülebilir dosya seçin. Yola göre eşleştirme daha kesindir; ada göre eşleştirme o dosya adına sahip tüm işlemlere uygulanır.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Çalışan işlemi kullan</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">Seçili işlemi kullan</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">Bu kural eşleştiğinde Windows genel etkin güç planını değiştirir.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">İsteğe bağlı: bu işlem başladığında uygulanacak bir CPU maskesi seçin</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">Kural önceliği</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">İsteğe bağlı: bu işlem başladığında uygulanacak işlem önceliğini seçin</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">Birden fazlası eşleştiğinde yüksek öncelikli ilişkilendirmeler önceliklidir</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">Kural ekle</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">Yeni kural</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">Yeni kural olarak ekle</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">Seçili yürütülebilir dosyayı temizle</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">Bir işlem başladığında ThreadPilot'un otomatik olarak uyguladıkları.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">Varsayılan güç planı (hiçbir kural eşleşmediğinde)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">İlişkili hiçbir işlem çalışmadığında kullanılacak güç planı</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">Kuraldan önce etkin olan plan</sys:String>
     
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Güç planı değiştirme gecikmesi (ms)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Henüz otomasyon kuralı yok</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">İzleme</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">Otomasyon izlemeyi başlat</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">Otomasyon izlemeyi durdur</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">Otomasyon hizmeti</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Güç planı değiştirme</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">İşlem kuralları</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">İşlemler sayfasından kaydedildi. İzleme açıkken işlem her başladığında uygulanır.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">İşlem</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">Uygular</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">Mod</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleUpdated">Güncellendi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleDelete">Sil</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditor">Kuralı düzenle</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCores">Çekirdekler</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuPriority">CPU önceliği</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Bellek önceliği</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">G/Ç önceliği</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU atama modu</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Başlatıldıktan sonra CPU benzeşimini bir kez daha denetle</sys:String>
-    <sys:String x:Key="Rules_AffinityDelaySeconds">Saniye cinsinden gecikme (1–3600)</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityHint">CPU çekirdeklerini seçin ve “Benzeşim maskesi” modunu kullanın. Benzeşim değiştiyse denetim sırasında kayıtlı maske geri yüklenir.</sys:String>
-    <sys:String x:Key="Rules_InvalidAffinityDelay">Saniye değerini 1 ile 3600 arasında bir tam sayı olarak girin.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Bu işlem çalışırken sistemi uyanık tut</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Bu kuralın çekirdekleri için kayıtlı bir CPU maskesi seçin. Maskeler CPU maskeleri sayfasında düzenlenir.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU maskesi ön ayarı (çekirdekleri belirler; CPU Sets veya benzeşim kararını yukarıdaki mod verir)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskPlaceholder">Geçerli çekirdekleri koru</sys:String>
     <sys:String x:Key="Rules_TopologyReviewWarning">Bu kurallar şu an çalışandan farklı bir işlemcinin çekirdeklerini sabitliyor; bu yüzden seçtikleri, kaydedildikleri zamanki anlamı taşımayabilir: {0}. Çekirdeklerini aşağıdaki kayıtlı bir maskeden yeniden ayarlayın.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleSave">Değişiklikleri kaydet</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoSavedRules">Henüz kayıtlı işlem kuralı yok. Kaydetmek için İşlemler sekmesinde bir işleme sağ tıklayıp Kurallar'ı seçin.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">Yürütülebilir dosya</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">Güç planı</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">CPU maskesi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Description">Açıklama</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">İşlemler</sys:String>
@@ -814,9 +762,7 @@
     <sys:String x:Key="Notification_AutomationMonitoringEnabledMessage">İşlem kuralı otomasyonu ve güç planı yönetimi etkinleştirildi.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringDisabledMessage">Otomasyon izleme, siz yeniden etkinleştirene kadar devre dışı. Otomatik işlem kuralları çalışmayacak.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringToggleFailed">Otomasyon izleme değiştirilemedi.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStarting">Otomasyon izleme başlatılıyor...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusEnabled">Otomasyon izleme etkinleştirildi.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStopping">Otomasyon izleme durduruluyor...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusDisabled">Otomasyon izleme devre dışı bırakıldı.</sys:String>
     <sys:String x:Key="Notification_SettingsSavedTitle">Ayarlar kaydedildi</sys:String>
     <sys:String x:Key="Notification_SettingsSavedMessage">Uygulama ayarları başarıyla kaydedildi</sys:String>
@@ -859,12 +805,10 @@
     <sys:String x:Key="ProcessView_AutomationPaused">Otomasyon duraklatıldı. Elle yapılan değişiklikler çalışmaya devam eder; kayıtlı kurallar izleme sürene kadar uygulanmaz.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Son değişikliği geri al</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">işlem gösteriliyor</sys:String>
-    <sys:String x:Key="Rules_PendingChanges">Kaydedilmemiş değişiklikler</sys:String>
     <sys:String x:Key="ProcessView_PriorityRestored">Önceki ayarlar geri yüklendi.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Verimlilik modu (EcoQoS)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode">Verimlilik modu (EcoQoS)</sys:String>
     <sys:String x:Key="ProcessView_EfficiencyModeTooltip">Açık: Windows işlemi daha düşük saat hızlarında çalıştırır ve verimlilik çekirdeklerini tercih eder. Kapalı: Windows onu asla kısıtlamaz. Görev Yöneticisi'nden farklı olarak CPU önceliği değiştirilmez. İnce ayarlar'da Windows güç kısıtlaması kapalıyken etkisi yoktur.</sys:String>
     <sys:String x:Key="EfficiencyMode_SystemManaged">Windows karar verir</sys:String>
     <sys:String x:Key="EfficiencyMode_On">Açık (EcoQoS)</sys:String>
@@ -882,7 +826,6 @@
     <sys:String x:Key="ProcessView_RowMemory">Bellek</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Verimlilik</sys:String>
-    <sys:String x:Key="Rules_NotSet">Ayarlanmadı</sys:String>
     <sys:String x:Key="CoreMap_NotTouched">Dokunulmaz</sys:String>
     <sys:String x:Key="CoreMap_NoneChosen">Çekirdek seçilmedi</sys:String>
     <sys:String x:Key="CoreMap_WithoutCore0">Çekirdek 0 hariç</sys:String>
@@ -898,17 +841,8 @@
     <sys:String x:Key="Rules_ChangedExternally">Kural komut satırından değiştirildi: kaydetmek üzerine yazacaktır.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Game Boost listeleri komut satırından değiştirildi: kaydetmek üzerlerine yazacaktır.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">bilgisayarı uyanık tutar</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">ThreadPilot kapalıyken önceliği Windows uygulasın</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Hangi klasörde olursa olsun bu dosya adına sahip her programa uygulanır. Yalnızca CPU önceliği ve Normal'e kadar G/Ç önceliği; diğer her şey için ThreadPilot gerekir. Antivirüs veya hile koruma yazılımı bu Windows ayarına tepki verebilir.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">öncelik Windows tarafından da ayarlanıyor</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">CPU önceliğini yalnızca sürekli yük altında uygula</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">Bu program belirlenen süre boyunca tüm işlemcilerin en az bu payını kullandığında öncelik değişir ve yük aynı süre boyunca altında kaldığında eski haline döner. Diğer ayarlar başlangıçta uygulanır. ThreadPilot çalışırken 10 saniyede bir denetlenir.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">CPU yükü (tüm işlemcilerin %'si)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">Süre boyunca (saniye)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">Yalnızca önizleme: ne zaman işlem yapacağını kaydet, hiçbir şeyi değiştirme</sys:String>
-    <sys:String x:Key="Rules_AppliesCpuLoad">{2} sn boyunca %{1} üzeri yükte CPU {0}</sys:String>
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (önizleme)</sys:String>
-    <sys:String x:Key="Rules_AppliesNothing">hiçbiri</sys:String>
     <sys:String x:Key="Rules_Unnamed">(adsız)</sys:String>
     <sys:String x:Key="SettingsView_ShortcutsDescription">Her programda çalışır. Değiştirmek için bir tuş birleşimi seçin.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">ThreadPilot'u göster veya gizle</sys:String>
@@ -1334,33 +1268,17 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Veriler yükleniyor...</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorLoadingData">Veriler yüklenirken hata: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectAnExecutableAnd">Bir yürütülebilir dosya ve güç planı seçin</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_AddingAssociation">İlişkilendirme ekleniyor...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleCreatedAndAppliedSuccessfully">Kural oluşturuldu ve uygulandı.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorAddingRule">Kural eklenirken hata: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo">Güncellenecek kuralı seçin</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableAndPowerPlanAre">Yürütülebilir dosya ve güç planı gereklidir</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_UpdatingRule">Kural güncelleniyor...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedAndAppliedSuccessfully">Kural güncellendi ve uygulandı.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorUpdatingRule">Kural güncellenirken hata: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedSuccessfully">Kural güncellendi.</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo2">Kaldırılacak kuralı seçin</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RemovingRule">Kural kaldırılıyor...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleRemovedSuccessfully">Kural kaldırıldı</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorRemovingRule">Kural kaldırılırken hata: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectADefaultPower">Varsayılan bir güç planı seçin</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SettingDefaultPowerPlan">Varsayılan güç planı ayarlanıyor...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_DefaultPowerPlanSetSuccessfully">Varsayılan güç planı ayarlandı</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSettingDefaultPowerPlan">Varsayılan güç planı ayarlanırken hata: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStartingAutomationMonitoring">Otomasyon izleme başlatılırken hata: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStoppingAutomationMonitoring">Otomasyon izleme durdurulurken hata: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SavingConfiguration">Yapılandırma kaydediliyor...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ConfigurationSavedAndActive">Yapılandırma kaydedildi ve etkin.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSavingConfiguration">Yapılandırma kaydedilirken hata: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectExecutableFile">Yürütülebilir dosya seçin</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedFileIsNotA">Seçilen dosya geçerli bir yürütülebilir dosya değil</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedExecutable">Seçilen yürütülebilir dosya: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSelectingExecutable">Yürütülebilir dosya seçilirken hata: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableSelectionCleared">Yürütülebilir dosya seçimi temizlendi</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanChangedFor">Güç planı değiştirildi: {1} için {0}</sys:String>
     <sys:String x:Key="Msg_Process_InitializingCpuTopologyAndPower">CPU topolojisi ve güç planları başlatılıyor...</sys:String>
     <sys:String x:Key="Msg_Process_FailedToInitialize">Başlatılamadı: {0}</sys:String>
@@ -1578,7 +1496,6 @@
     <sys:String x:Key="Msg_PowerPlan_SwitchToAnotherPowerPlan">Etkin planı silmeden önce başka bir güç planına geçin.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CouldNotDeletePowerPlan">{0} güç planı silinemedi. Windows bu planın kaldırılmasına izin vermiyor olabilir.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_ErrorDeletingPowerPlan">Güç planı silinirken hata: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_NoExecutableSelected">Seçili yürütülebilir dosya yok</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToAddRuleIt">Kural eklenemedi - zaten var olabilir</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToUpdateRule">Kural güncellenemedi</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToRemoveRule">Kural kaldırılamadı</sys:String>
@@ -1784,8 +1701,6 @@
     <sys:String x:Key="Msg_Performance_MetricsStopped">Durduruldu</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} örnek</sys:String>
     <sys:String x:Key="PerformanceView_Loading">Tanılama yükleniyor…</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Tüm oyunlar için kural ekle</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">ThreadPilot'un tanıdığı tüm oyunlar için tek bir kural: oyun başladığında, kaydettiğinizde ise zaten çalışan oyunlara da uygulanır. Belirli bir oyunun kuralı, ayar ayar önceliklidir. Bir oyunu dışarıda bırakmak için İnce ayarlar &gt; Game Boost altındaki “Asla hızlandırılmayacak oyunlar” listesine ekleyin; oraya elle eklenen oyunlar da sayılır. Intel APO oyunları CPU çekirdeklerini korur.</sys:String>
     <sys:String x:Key="Rules_AllGames">Tüm oyunlar</sys:String>
     <sys:String x:Key="Rules_SavedMasks">Kayıtlılar</sys:String>
     <sys:String x:Key="Rules_ColPriority">CPU önceliği</sys:String>
@@ -1897,9 +1812,7 @@
     <sys:String x:Key="Rules_ModeNeedsPlan">Önce bir güç planı seçin: güç modu onunla birlikte ayarlanır.</sys:String>
     <sys:String x:Key="Rules_OverriddenLoad">İşlem kuralında ayrıca bir CPU yükü koşulu var (%{0} üzeri). Olduğu gibi kalır; yukarıdaki öncelik plan kuralınındır.</sys:String>
     <sys:String x:Key="Rules_OverriddenWindows">İşlem kuralı ayrıca Windows'tan önceliği ayarlamasını ister. Olduğu gibi kalır; yukarıdaki öncelik plan kuralınındır.</sys:String>
-    <sys:String x:Key="Rules_StatusNotApplied">Henüz uygulanmadı</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Uygulandı</sys:String>
-    <sys:String x:Key="Rules_StatusDisabled">Devre dışı</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">Başarısız: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">erişim engellendi</sys:String>
     <sys:String x:Key="Rules_StatusProtected">işlem koruması engelledi</sys:String>
@@ -1952,7 +1865,6 @@
     <sys:String x:Key="Interrupts_PlacementRssFormat">Ağ RSS'si, kesme benzeşiminden ayrıdır: {0}</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Çekirdek: {0} · İş parçacığı: {1} · SMT açık</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Çekirdek: {0} · İş parçacığı: {1} · SMT kapalı</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Kural: {0} · Uygulanan: {1} · Başarısız: {2}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Önerildiği gibi: {0} / {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">Oyundan alınan CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">{0} uygulamasını arka plana al</sys:String>
@@ -2003,7 +1915,6 @@
     <sys:String x:Key="PowerMode_Efficiency">En iyi güç verimliliği</sys:String>
     <sys:String x:Key="PowerMode_Balanced">Dengeli</sys:String>
     <sys:String x:Key="PowerMode_Performance">En iyi performans</sys:String>
-    <sys:String x:Key="PowerMode_Unchanged">Olduğu gibi bırak</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Güç modu: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows güç modunu değiştirmedi.</sys:String>
     <sys:String x:Key="ProcessView_AttentionToggle">Kontrol edilecek işlemleri vurgula</sys:String>

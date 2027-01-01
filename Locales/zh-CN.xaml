@@ -266,67 +266,13 @@
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">规则</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">自动化监控监视进程的启动/停止事件，并应用配置的电源计划、CPU 掩码和优先级规则。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">按路径匹配</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">按完整路径而不是仅按可执行文件名称匹配进程</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">浏览可执行文件</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">点击以从您的计算机选择可执行文件 (.exe)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">选择可执行文件。按路径匹配更精确；按名称匹配适用于任何具有该可执行文件名称的进程。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">使用运行中的进程</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">使用所选进程</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">当此规则匹配时，Windows 将切换全局活动电源计划。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">可选: 选择在该进程启动时要应用的 CPU 掩码</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">规则优先级</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">可选: 选择在该进程启动时要应用的进程优先级</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">当有多个匹配时，优先级较高的关联优先使用</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">添加规则</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">新建规则</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">添加为新规则</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">清除选定的可执行文件</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">进程启动时 ThreadPilot 自动应用的设置。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">默认电源计划 (当无规则匹配时的后备方案)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">当没有关联的进程在运行时要使用的电源计划</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">规则生效前的计划</sys:String>
     
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">电源计划切换延迟 (毫秒)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">尚无自动化规则</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">监控</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">启动自动化监控</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">停止自动化监控</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">自动化服务</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">电源计划切换</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">进程规则</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">从“进程”页面保存。监控开启时，每次进程启动都会应用。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">添加适用于所有游戏的规则</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">一条适用于 ThreadPilot 识别出的所有游戏的规则：在游戏启动时应用，保存时也会应用到正在运行的游戏。针对某个游戏的规则按单项设置优先。如需排除某个游戏，请将其添加到“系统微调 &gt; 游戏加速”中的“从不加速的游戏”；在那里手动添加的游戏也包括在内。Intel APO 游戏保留其 CPU 核心设置。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">进程</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">应用</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">模式</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleUpdated">更新时间</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleDelete">删除</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditor">编辑规则</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCores">核心</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuPriority">CPU 优先级</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">内存优先级</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">I/O 优先级</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU 分配模式</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityAfterStart">启动后复查一次 CPU 亲和性</sys:String>
-    <sys:String x:Key="Rules_AffinityDelaySeconds">延迟秒数（1–3600）</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityHint">选择 CPU 核心并使用“关联掩码”模式后可用。若亲和性发生变化，复查时会恢复已保存的掩码。</sys:String>
-    <sys:String x:Key="Rules_InvalidAffinityDelay">请输入 1 到 3600 之间的整数秒数。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">该进程运行时阻止系统休眠</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">为此规则的核心选择已保存的 CPU 掩码。掩码在“CPU 掩码”页面中编辑。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU 掩码预设（设定核心；上方的模式决定使用 CPU 集或亲和性）</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskPlaceholder">保留当前核心</sys:String>
     <sys:String x:Key="Rules_TopologyReviewWarning">这些规则固定的是另一颗 CPU 的核心，所选内容可能已与保存时含义不同：{0}。请在下方用已保存的掩码重新设置其核心。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleSave">保存更改</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoSavedRules">尚无已保存的进程规则。在“进程”选项卡中右键点击某个进程并选择“规则”即可保存。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">可执行文件</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">电源计划</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">CPU 掩码</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Description">描述</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">进程</sys:String>
@@ -819,9 +765,7 @@
     <sys:String x:Key="Notification_AutomationMonitoringEnabledMessage">进程规则自动化和电源计划管理已启用。</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringDisabledMessage">自动化监控已禁用，直到您再次启用它。自动进程规则不会运行。</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringToggleFailed">无法切换自动化监控。</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStarting">正在启动自动化监控...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusEnabled">自动化监控已启用。</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStopping">正在停止自动化监控...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusDisabled">自动化监控已禁用。</sys:String>
     <sys:String x:Key="Notification_SettingsSavedTitle">设置已保存</sys:String>
     <sys:String x:Key="Notification_SettingsSavedMessage">应用设置已成功保存</sys:String>
@@ -864,12 +808,10 @@
     <sys:String x:Key="ProcessView_AutomationPaused">自动化已暂停。手动更改仍然有效；恢复监控之前不会应用已保存的规则。</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">撤销上次更改</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">个进程已显示</sys:String>
-    <sys:String x:Key="Rules_PendingChanges">未保存的更改</sys:String>
     <sys:String x:Key="ProcessView_PriorityRestored">已恢复之前的设置。</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">效率模式 (EcoQoS)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode">效率模式 (EcoQoS)</sys:String>
     <sys:String x:Key="ProcessView_EfficiencyModeTooltip">开启：Windows 以较低频率运行该进程并优先使用能效核心。关闭：Windows 从不限制它。与任务管理器不同，不会更改 CPU 优先级。如果在优化中禁用了 Windows 电源限制，则此设置无效。</sys:String>
     <sys:String x:Key="EfficiencyMode_SystemManaged">由 Windows 决定</sys:String>
     <sys:String x:Key="EfficiencyMode_On">开启 (EcoQoS)</sys:String>
@@ -887,7 +829,6 @@
     <sys:String x:Key="ProcessView_RowMemory">内存</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">效率</sys:String>
-    <sys:String x:Key="Rules_NotSet">未设置</sys:String>
     <sys:String x:Key="CoreMap_NotTouched">不更改</sys:String>
     <sys:String x:Key="CoreMap_NoneChosen">未选择核心</sys:String>
     <sys:String x:Key="CoreMap_WithoutCore0">不含核心 0</sys:String>
@@ -903,17 +844,8 @@
     <sys:String x:Key="Rules_ChangedExternally">该规则已通过命令行修改：保存将覆盖它。</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Game Boost 列表已通过命令行修改：保存将覆盖它们。</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">保持电脑唤醒</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">ThreadPilot 关闭时由 Windows 应用优先级</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">适用于任意文件夹中所有使用此文件名的程序。仅限 CPU 优先级和不高于“正常”的 I/O 优先级；其他设置仍需要 ThreadPilot。杀毒软件或反作弊软件可能会对此 Windows 设置作出反应。</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">优先级同时由 Windows 设置</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">仅在持续高负载时应用 CPU 优先级</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">当此程序在设定时间内至少占用全部处理器的该比例时，优先级会更改；当负载同样长时间低于该值时恢复。其他设置在启动时应用。ThreadPilot 运行期间每 10 秒检查一次。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">CPU 负载（占全部处理器的 %）</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">持续时间（秒）</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">仅预览：记录何时会执行，不做任何更改</sys:String>
-    <sys:String x:Key="Rules_AppliesCpuLoad">负载超过 {1}% 持续 {2} 秒时 CPU {0}</sys:String>
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0}（预览）</sys:String>
-    <sys:String x:Key="Rules_AppliesNothing">无</sys:String>
     <sys:String x:Key="Rules_Unnamed">（未命名）</sys:String>
     <sys:String x:Key="Rules_AllGames">所有游戏</sys:String>
     <sys:String x:Key="Rules_SavedMasks">已保存</sys:String>
@@ -1026,9 +958,7 @@
     <sys:String x:Key="Rules_ModeNeedsPlan">请先选择电源计划：电源模式随计划一起设置。</sys:String>
     <sys:String x:Key="Rules_OverriddenLoad">进程规则还带有 CPU 负载条件（高于 {0}%）。该条件保持不变；上面的优先级来自计划规则。</sys:String>
     <sys:String x:Key="Rules_OverriddenWindows">进程规则还要求 Windows 设置优先级。该设置保持不变；上面的优先级来自计划规则。</sys:String>
-    <sys:String x:Key="Rules_StatusNotApplied">尚未应用</sys:String>
     <sys:String x:Key="Rules_StatusApplied">已应用</sys:String>
-    <sys:String x:Key="Rules_StatusDisabled">已禁用</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">失败：{0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">访问被拒绝</sys:String>
     <sys:String x:Key="Rules_StatusProtected">被进程保护阻止</sys:String>
@@ -1456,33 +1386,17 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">正在加载数据...</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorLoadingData">加载数据时出错：{0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectAnExecutableAnd">请选择可执行文件和电源计划</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_AddingAssociation">正在添加关联...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleCreatedAndAppliedSuccessfully">规则已创建并应用。</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorAddingRule">添加规则时出错：{0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo">请选择要更新的规则</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableAndPowerPlanAre">必须指定可执行文件和电源计划</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_UpdatingRule">正在更新规则...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedAndAppliedSuccessfully">规则已更新并应用。</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorUpdatingRule">更新规则时出错：{0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedSuccessfully">规则已更新。</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo2">请选择要移除的规则</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RemovingRule">正在移除规则...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleRemovedSuccessfully">规则已移除</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorRemovingRule">移除规则时出错：{0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectADefaultPower">请选择默认电源计划</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SettingDefaultPowerPlan">正在设置默认电源计划...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_DefaultPowerPlanSetSuccessfully">默认电源计划已设置</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSettingDefaultPowerPlan">设置默认电源计划时出错：{0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStartingAutomationMonitoring">启动自动化监控时出错：{0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStoppingAutomationMonitoring">停止自动化监控时出错：{0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SavingConfiguration">正在保存配置...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ConfigurationSavedAndActive">配置已保存并生效。</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSavingConfiguration">保存配置时出错：{0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectExecutableFile">选择可执行文件</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedFileIsNotA">所选文件不是有效的可执行文件</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedExecutable">已选择可执行文件：{0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSelectingExecutable">选择可执行文件时出错：{0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableSelectionCleared">已清除可执行文件选择</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanChangedFor">电源计划已更改：{1} 使用 {0}</sys:String>
     <sys:String x:Key="Msg_Process_InitializingCpuTopologyAndPower">正在初始化 CPU 拓扑和电源计划...</sys:String>
     <sys:String x:Key="Msg_Process_FailedToInitialize">初始化失败：{0}</sys:String>
@@ -1700,7 +1614,6 @@
     <sys:String x:Key="Msg_PowerPlan_SwitchToAnotherPowerPlan">删除当前电源计划前，请先切换到其他计划。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CouldNotDeletePowerPlan">无法删除电源计划 {0}。Windows 可能不允许删除此计划。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_ErrorDeletingPowerPlan">删除电源计划时出错：{0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_NoExecutableSelected">未选择可执行文件</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToAddRuleIt">无法添加规则 - 它可能已存在</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToUpdateRule">无法更新规则</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToRemoveRule">无法移除规则</sys:String>
@@ -1952,7 +1865,6 @@
     <sys:String x:Key="Interrupts_PlacementRssFormat">网络 RSS（与中断关联分开）：{0}</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">核心: {0} · 线程: {1} · SMT 已开启</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">核心: {0} · 线程: {1} · SMT 已关闭</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">规则: {0} · 已应用: {1} · 失败: {2}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">符合建议: {0}/{1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">从游戏中抢走的 CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">将 {0} 移到后台</sys:String>
@@ -2003,7 +1915,6 @@
     <sys:String x:Key="PowerMode_Efficiency">最佳能效</sys:String>
     <sys:String x:Key="PowerMode_Balanced">平衡</sys:String>
     <sys:String x:Key="PowerMode_Performance">最佳性能</sys:String>
-    <sys:String x:Key="PowerMode_Unchanged">保持不变</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">电源模式：{0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows 未更改电源模式。</sys:String>
     <sys:String x:Key="ProcessView_AttentionToggle">突出显示需要检查的进程</sys:String>

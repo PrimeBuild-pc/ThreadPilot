@@ -263,65 +263,13 @@
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">규칙</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">자동화 모니터링은 프로세스 시작/종료 이벤트를 감시하고 구성된 전원 관리 옵션, CPU 마스크, 우선 순위 규칙을 적용합니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">경로로 일치</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">실행 파일 이름만이 아니라 전체 경로로 프로세스를 일치시킵니다</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">실행 파일 찾아보기</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">컴퓨터에서 실행 파일(.exe)을 선택하려면 클릭하세요</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">실행 파일을 선택하세요. 경로 일치는 더 정확하고, 이름 일치는 같은 실행 파일 이름의 모든 프로세스에 적용됩니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">실행 중인 프로세스 사용</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">선택한 프로세스 사용</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">이 규칙이 일치하면 Windows는 전역 활성 전원 관리 옵션을 전환합니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">선택 사항: 이 프로세스가 시작될 때 적용할 CPU 마스크를 선택하세요</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">규칙 우선 순위</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">선택 사항: 이 프로세스가 시작될 때 적용할 프로세스 우선 순위를 선택하세요</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">여러 연결이 일치하면 우선 순위가 높은 항목이 우선합니다</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">규칙 추가</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">새 규칙</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">새 규칙으로 추가</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">선택한 실행 파일 지우기</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">프로세스가 시작될 때 ThreadPilot이 자동으로 적용하는 내용입니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">기본 전원 관리 옵션(일치하는 규칙이 없을 때)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">연결된 프로세스가 실행 중이 아닐 때 사용할 전원 관리 옵션</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">규칙 적용 전의 전원 관리 옵션</sys:String>
     
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">옵션 변경 지연(ms)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">아직 자동화 규칙이 없습니다</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">모니터링</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">자동화 모니터링 시작</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">자동화 모니터링 중지</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">자동화 서비스</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">전원 관리 옵션 전환</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">프로세스 규칙</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">프로세스 페이지에서 저장한 규칙입니다. 모니터링이 켜져 있으면 프로세스가 시작될 때마다 적용됩니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">프로세스</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">적용 내용</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">모드</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleUpdated">업데이트 시각</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleDelete">삭제</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditor">규칙 편집</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCores">코어</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuPriority">CPU 우선 순위</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">메모리 우선 순위</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">I/O 우선 순위</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU 할당 모드</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityAfterStart">시작 후 CPU 선호도를 한 번만 다시 확인</sys:String>
-    <sys:String x:Key="Rules_AffinityDelaySeconds">지연 시간(초, 1~3600)</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityHint">CPU 코어를 선택하고 ‘선호도 마스크’ 모드를 사용하세요. 다시 확인할 때 선호도가 변경되어 있으면 저장된 마스크를 복원합니다.</sys:String>
-    <sys:String x:Key="Rules_InvalidAffinityDelay">초 단위로 1부터 3600까지의 정수를 입력하세요.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">이 프로세스가 실행되는 동안 시스템 절전 방지</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">이 규칙의 코어로 저장된 CPU 마스크를 선택하세요. 마스크는 CPU 마스크 페이지에서 편집합니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU 마스크 프리셋(코어를 결정하며, 위 모드는 CPU Sets 또는 선호도를 결정합니다)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskPlaceholder">현재 코어 유지</sys:String>
     <sys:String x:Key="Rules_TopologyReviewWarning">이 규칙은 지금 실행 중인 CPU와 다른 CPU의 코어를 고정하므로 선택이 처음 의미와 다를 수 있습니다: {0}. 아래에서 저장된 마스크로 코어를 다시 설정하세요.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleSave">변경 내용 저장</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoSavedRules">저장된 프로세스 규칙이 아직 없습니다. 프로세스 탭에서 프로세스를 마우스 오른쪽 단추로 클릭하고 '규칙'을 선택해 저장하세요.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">실행 파일</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">전원 관리 옵션</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">CPU 마스크</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Description">설명</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">프로세스</sys:String>
@@ -814,9 +762,7 @@
     <sys:String x:Key="Notification_AutomationMonitoringEnabledMessage">프로세스 규칙 자동화와 전원 관리 옵션 관리를 켰습니다.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringDisabledMessage">다시 켜기 전까지 자동화 모니터링이 꺼집니다. 자동 프로세스 규칙은 실행되지 않습니다.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringToggleFailed">자동화 모니터링을 전환할 수 없습니다.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStarting">자동화 모니터링 시작 중...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusEnabled">자동화 모니터링이 켜졌습니다.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStopping">자동화 모니터링 중지 중...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusDisabled">자동화 모니터링이 꺼졌습니다.</sys:String>
     <sys:String x:Key="Notification_SettingsSavedTitle">설정 저장됨</sys:String>
     <sys:String x:Key="Notification_SettingsSavedMessage">애플리케이션 설정이 저장되었습니다</sys:String>
@@ -859,12 +805,10 @@
     <sys:String x:Key="ProcessView_AutomationPaused">자동화가 일시 중지되었습니다. 수동 변경은 계속 작동하며, 모니터링을 다시 시작할 때까지 저장된 규칙은 적용되지 않습니다.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">마지막 변경 취소</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">개 프로세스 표시 중</sys:String>
-    <sys:String x:Key="Rules_PendingChanges">저장하지 않은 변경 내용</sys:String>
     <sys:String x:Key="ProcessView_PriorityRestored">이전 설정을 복원했습니다.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">효율성 모드(EcoQoS)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode">효율성 모드(EcoQoS)</sys:String>
     <sys:String x:Key="ProcessView_EfficiencyModeTooltip">켬: Windows가 프로세스를 낮은 클럭에서 실행하고 효율 코어를 우선합니다. 끔: Windows가 절대 제한하지 않습니다. 작업 관리자와 달리 CPU 우선 순위는 바뀌지 않습니다. '조정'에서 Windows 전원 제한을 끄면 효과가 없습니다.</sys:String>
     <sys:String x:Key="EfficiencyMode_SystemManaged">Windows가 결정</sys:String>
     <sys:String x:Key="EfficiencyMode_On">켬(EcoQoS)</sys:String>
@@ -882,7 +826,6 @@
     <sys:String x:Key="ProcessView_RowMemory">메모리</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">효율성</sys:String>
-    <sys:String x:Key="Rules_NotSet">설정 안 됨</sys:String>
     <sys:String x:Key="CoreMap_NotTouched">변경 안 함</sys:String>
     <sys:String x:Key="CoreMap_NoneChosen">선택한 코어 없음</sys:String>
     <sys:String x:Key="CoreMap_WithoutCore0">코어 0 제외</sys:String>
@@ -898,17 +841,8 @@
     <sys:String x:Key="Rules_ChangedExternally">명령줄에서 규칙이 변경되었습니다. 저장하면 덮어씁니다.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">명령줄에서 Game Boost 목록이 수정되었습니다. 저장하면 덮어씁니다.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">PC 절전 방지</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">ThreadPilot이 닫혀 있어도 Windows가 우선 순위를 적용하도록 허용</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">폴더와 관계없이 이 파일 이름의 모든 프로그램에 적용됩니다. CPU 우선 순위와 '보통'까지의 I/O 우선 순위만 해당하며 나머지는 ThreadPilot이 필요합니다. 백신이나 안티치트가 이 Windows 설정에 반응할 수 있습니다.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">우선 순위를 Windows에서도 설정</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">지속적인 부하에서만 CPU 우선 순위 적용</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">이 프로그램이 설정한 시간 동안 전체 프로세서의 이 비율 이상을 사용하면 우선 순위가 변경되고, 같은 시간 동안 그보다 낮으면 원래대로 돌아갑니다. 다른 설정은 시작 시 적용됩니다. ThreadPilot이 실행되는 동안 10초마다 확인합니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">CPU 부하(전체 프로세서의 %)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">지속 시간(초)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">미리 보기만: 작동할 시점을 기록하고 아무것도 변경하지 않음</sys:String>
-    <sys:String x:Key="Rules_AppliesCpuLoad">부하가 {2}초 동안 {1}%를 넘으면 CPU {0}</sys:String>
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0}(미리 보기)</sys:String>
-    <sys:String x:Key="Rules_AppliesNothing">없음</sys:String>
     <sys:String x:Key="Rules_Unnamed">(이름 없음)</sys:String>
     <sys:String x:Key="SettingsView_ShortcutsDescription">모든 프로그램에서 작동합니다. 바꾸려면 키 조합을 선택하세요.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">ThreadPilot 표시 또는 숨기기</sys:String>
@@ -1334,33 +1268,17 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">데이터를 불러오는 중...</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorLoadingData">데이터를 불러오는 중 오류 발생: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectAnExecutableAnd">실행 파일과 전원 관리 옵션을 선택하세요</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_AddingAssociation">연결을 추가하는 중...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleCreatedAndAppliedSuccessfully">규칙을 만들고 적용했습니다.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorAddingRule">규칙을 추가하는 중 오류 발생: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo">업데이트할 규칙을 선택하세요</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableAndPowerPlanAre">실행 파일과 전원 관리 옵션이 필요합니다</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_UpdatingRule">규칙을 업데이트하는 중...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedAndAppliedSuccessfully">규칙을 업데이트하고 적용했습니다.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorUpdatingRule">규칙을 업데이트하는 중 오류 발생: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedSuccessfully">규칙을 업데이트했습니다.</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo2">제거할 규칙을 선택하세요</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RemovingRule">규칙을 제거하는 중...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleRemovedSuccessfully">규칙을 제거했습니다</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorRemovingRule">규칙을 제거하는 중 오류 발생: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectADefaultPower">기본 전원 관리 옵션을 선택하세요</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SettingDefaultPowerPlan">기본 전원 관리 옵션을 설정하는 중...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_DefaultPowerPlanSetSuccessfully">기본 전원 관리 옵션을 설정했습니다</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSettingDefaultPowerPlan">기본 전원 관리 옵션을 설정하는 중 오류 발생: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStartingAutomationMonitoring">자동화 모니터링을 시작하는 중 오류 발생: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStoppingAutomationMonitoring">자동화 모니터링을 중지하는 중 오류 발생: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SavingConfiguration">구성을 저장하는 중...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ConfigurationSavedAndActive">구성을 저장했으며 적용 중입니다.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSavingConfiguration">구성을 저장하는 중 오류 발생: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectExecutableFile">실행 파일 선택</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedFileIsNotA">선택한 파일은 올바른 실행 파일이 아닙니다</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedExecutable">선택한 실행 파일: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSelectingExecutable">실행 파일을 선택하는 중 오류 발생: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableSelectionCleared">실행 파일 선택을 지웠습니다</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanChangedFor">전원 관리 옵션 변경: {1}에 {0}</sys:String>
     <sys:String x:Key="Msg_Process_InitializingCpuTopologyAndPower">CPU 토폴로지와 전원 관리 옵션을 초기화하는 중...</sys:String>
     <sys:String x:Key="Msg_Process_FailedToInitialize">초기화 실패: {0}</sys:String>
@@ -1578,7 +1496,6 @@
     <sys:String x:Key="Msg_PowerPlan_SwitchToAnotherPowerPlan">사용 중인 옵션을 삭제하기 전에 다른 전원 관리 옵션으로 전환하세요.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CouldNotDeletePowerPlan">전원 관리 옵션 {0}을(를) 삭제할 수 없습니다. Windows에서 이 옵션의 제거를 허용하지 않을 수 있습니다.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_ErrorDeletingPowerPlan">전원 관리 옵션 삭제 오류: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_NoExecutableSelected">선택한 실행 파일 없음</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToAddRuleIt">규칙을 추가하지 못했습니다. 이미 있을 수 있습니다</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToUpdateRule">규칙을 업데이트하지 못했습니다</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToRemoveRule">규칙을 제거하지 못했습니다</sys:String>
@@ -1784,8 +1701,6 @@
     <sys:String x:Key="Msg_Performance_MetricsStopped">중지됨</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">샘플 {0}개</sys:String>
     <sys:String x:Key="PerformanceView_Loading">진단 정보를 불러오는 중…</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">모든 게임용 규칙 추가</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">ThreadPilot이 인식하는 모든 게임에 적용되는 하나의 규칙입니다. 게임이 시작될 때 적용되며, 저장하면 이미 실행 중인 게임에도 적용됩니다. 특정 게임의 규칙이 설정 항목별로 우선합니다. 게임을 제외하려면 조정 &gt; Game Boost의 “절대 부스트하지 않는 게임”에 추가하세요. 그곳에 직접 추가한 게임도 포함됩니다. Intel APO 게임은 CPU 코어를 그대로 유지합니다.</sys:String>
     <sys:String x:Key="Rules_AllGames">모든 게임</sys:String>
     <sys:String x:Key="Rules_SavedMasks">저장된 항목</sys:String>
     <sys:String x:Key="Rules_ColPriority">CPU 우선 순위</sys:String>
@@ -1897,9 +1812,7 @@
     <sys:String x:Key="Rules_ModeNeedsPlan">먼저 전원 관리 옵션을 선택하세요. 전원 모드는 함께 설정됩니다.</sys:String>
     <sys:String x:Key="Rules_OverriddenLoad">프로세스 규칙에는 CPU 부하 조건({0}% 초과)도 있습니다. 그대로 유지되며, 위의 우선 순위는 전원 규칙의 것입니다.</sys:String>
     <sys:String x:Key="Rules_OverriddenWindows">프로세스 규칙은 Windows에도 우선 순위 설정을 요청합니다. 그대로 유지되며, 위의 우선 순위는 전원 규칙의 것입니다.</sys:String>
-    <sys:String x:Key="Rules_StatusNotApplied">아직 적용되지 않음</sys:String>
     <sys:String x:Key="Rules_StatusApplied">적용됨</sys:String>
-    <sys:String x:Key="Rules_StatusDisabled">사용 안 함</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">실패: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">액세스 거부</sys:String>
     <sys:String x:Key="Rules_StatusProtected">프로세스 보호에 의해 차단됨</sys:String>
@@ -1952,7 +1865,6 @@
     <sys:String x:Key="Interrupts_PlacementRssFormat">네트워크 RSS(인터럽트 선호도와 별개): {0}</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">코어: {0} · 스레드: {1} · SMT 켜짐</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">코어: {0} · 스레드: {1} · SMT 꺼짐</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">규칙: {0} · 적용됨: {1} · 실패: {2}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">권장 상태와 일치: {0}/{1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">게임에서 빼앗긴 CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">{0}을(를) 백그라운드로 이동</sys:String>
@@ -2003,7 +1915,6 @@
     <sys:String x:Key="PowerMode_Efficiency">최고의 전원 효율성</sys:String>
     <sys:String x:Key="PowerMode_Balanced">균형 조정</sys:String>
     <sys:String x:Key="PowerMode_Performance">최고 성능</sys:String>
-    <sys:String x:Key="PowerMode_Unchanged">그대로 두기</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">전원 모드: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows가 전원 모드를 변경하지 않았습니다.</sys:String>
     <sys:String x:Key="ProcessView_AttentionToggle">확인이 필요한 프로세스 강조</sys:String>

@@ -156,6 +156,29 @@ namespace ThreadPilot.Core.Tests
                 levels.Select(level => texts.GetValueOrDefault("Rules_Level_" + level)));
         }
 
+        // Texts of the page's earlier versions must not pile up in the twenty language files.
+        [Fact]
+        public void EveryTextOfTheRulesPage_IsUsedSomewhere()
+        {
+            var root = Path.GetFullPath(Root); // unresolved, it holds the "bin" this test skips
+            var sources = new[] { "Views", "ViewModels", "Services", "Helpers", "Models", "Converters", "Themes", "Platforms", "Cli", "Shared", "Tests" }
+                .Select(folder => Path.Combine(root, folder))
+                .SelectMany(folder => Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories))
+                .Concat(Directory.EnumerateFiles(root))
+                .Where(file => (file.EndsWith(".cs", StringComparison.Ordinal) || file.EndsWith(".xaml", StringComparison.Ordinal))
+                    && !file.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar, StringComparison.Ordinal)
+                    && !file.Contains(Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar, StringComparison.Ordinal));
+            var words = sources.SelectMany(file => Regex.Matches(File.ReadAllText(file), @"[A-Za-z0-9_]+").Select(match => match.Value))
+                .ToHashSet(StringComparer.Ordinal);
+            var unused = XDocument.Load(Path.Combine(Root, "Locales", "en-US.xaml")).Root!.Elements()
+                .Select(element => element.Attributes().First(a => a.Name.LocalName == "Key").Value)
+                .Where(key => Regex.IsMatch(key, "^(ProcessPowerPlanAssociationView_|Msg_ProcessPowerPlanAssociation_|Rules_|AutomationMonitoring_|PowerMode_)"))
+                .Where(key => !key.StartsWith("Rules_Level_", StringComparison.Ordinal)) // composed from the level's name
+                .Where(key => !words.Contains(key));
+
+            Assert.Equal(string.Empty, string.Join(", ", unused));
+        }
+
         // The seconds of the core check are typed: nothing but a whole number from 0 (never) to one hour goes in.
         [Fact]
         public void TheSecondsOfTheCoreCheck_TakeOnlyWholeNumbersInRange()

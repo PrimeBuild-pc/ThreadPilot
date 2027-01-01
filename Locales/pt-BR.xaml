@@ -263,65 +263,13 @@
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Regras</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">O monitoramento da automação acompanha o início e o fim de processos e aplica as regras configuradas de plano de energia, máscara de CPU e prioridade.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">Corresponder pelo caminho</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">Corresponder processos pelo caminho completo, não apenas pelo nome do executável</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">Procurar executável</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">Clique para selecionar um arquivo executável (.exe) no seu computador</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">Escolha um executável. A correspondência por caminho é mais precisa; por nome, vale para qualquer processo com esse nome de executável.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Usar processo em execução</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">Usar processo selecionado</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">Quando esta regra corresponde, o Windows troca o plano de energia ativo global.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">Opcional: selecione uma máscara de CPU para aplicar quando este processo iniciar</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">Prioridade da regra</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">Opcional: selecione a prioridade do processo a aplicar quando ele iniciar</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">Associações de maior prioridade têm precedência quando várias correspondem</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">Adicionar regra</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">Nova regra</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">Adicionar como nova</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">Limpar o executável selecionado</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">O que o ThreadPilot aplica automaticamente quando um processo inicia.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">Plano de energia padrão (quando nenhuma regra corresponde)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">Plano de energia usado quando nenhum processo associado está em execução</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">Plano ativo antes da regra</sys:String>
     
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Atraso na troca de plano de energia (ms)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Ainda não há regras de automação</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">Monitoramento</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">Iniciar monitoramento da automação</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">Parar monitoramento da automação</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">Serviço de automação</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Troca de plano de energia</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Regras de processos</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">Salvas na página Processos. Aplicadas sempre que o processo inicia, com o monitoramento ativado.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">Processo</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">Aplica</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">Modo</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleUpdated">Atualizada</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleDelete">Excluir</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditor">Editar regra</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCores">Núcleos</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuPriority">Prioridade de CPU</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Prioridade de memória</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Prioridade de E/S</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Modo de atribuição de CPU</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Verificar novamente a afinidade de CPU uma vez após a inicialização</sys:String>
-    <sys:String x:Key="Rules_AffinityDelaySeconds">Atraso em segundos (1–3600)</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityHint">Selecione os núcleos da CPU e use o modo “Máscara de afinidade”. Se a afinidade tiver mudado, a verificação restaurará a máscara salva.</sys:String>
-    <sys:String x:Key="Rules_InvalidAffinityDelay">Insira um número inteiro de segundos entre 1 e 3600.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Manter o sistema ativo enquanto este processo é executado</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Escolha uma máscara de CPU salva para os núcleos desta regra. As máscaras são editadas na página Máscaras de CPU.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Predefinição de máscara de CPU (define os núcleos; o modo acima decide entre CPU Sets e afinidade)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskPlaceholder">Manter os núcleos atuais</sys:String>
     <sys:String x:Key="Rules_TopologyReviewWarning">Estas regras fixam núcleos de uma CPU diferente da que está em uso agora, então a seleção pode não significar o mesmo de quando foi salva: {0}. Defina os núcleos novamente a partir de uma máscara salva abaixo.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleSave">Salvar alterações</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoSavedRules">Ainda não há regras de processo salvas. Clique com o botão direito em um processo na aba Processos e escolha Regras para salvar uma.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">Executável</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">Plano de energia</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">Máscara de CPU</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Description">Descrição</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">Processos</sys:String>
@@ -814,9 +762,7 @@
     <sys:String x:Key="Notification_AutomationMonitoringEnabledMessage">A automação de regras de processos e o gerenciamento de planos de energia foram ativados.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringDisabledMessage">O monitoramento da automação fica desativado até você ativá-lo novamente. As regras automáticas de processos não serão executadas.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringToggleFailed">Falha ao alternar o monitoramento da automação.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStarting">Iniciando o monitoramento da automação...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusEnabled">Monitoramento da automação ativado.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStopping">Parando o monitoramento da automação...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusDisabled">Monitoramento da automação desativado.</sys:String>
     <sys:String x:Key="Notification_SettingsSavedTitle">Configurações salvas</sys:String>
     <sys:String x:Key="Notification_SettingsSavedMessage">As configurações do aplicativo foram salvas</sys:String>
@@ -859,12 +805,10 @@
     <sys:String x:Key="ProcessView_AutomationPaused">A automação está pausada. Alterações manuais continuam funcionando; regras salvas não são aplicadas até o monitoramento ser retomado.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Desfazer última alteração</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">processos exibidos</sys:String>
-    <sys:String x:Key="Rules_PendingChanges">Alterações não salvas</sys:String>
     <sys:String x:Key="ProcessView_PriorityRestored">Configurações anteriores restauradas.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Modo de eficiência (EcoQoS)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode">Modo de eficiência (EcoQoS)</sys:String>
     <sys:String x:Key="ProcessView_EfficiencyModeTooltip">Ligado: o Windows executa o processo em clocks mais baixos e prefere núcleos de eficiência. Desligado: o Windows nunca o limita. Diferentemente do Gerenciador de Tarefas, a prioridade de CPU não é alterada. Sem efeito enquanto o Power Throttling do Windows estiver desativado em Ajustes.</sys:String>
     <sys:String x:Key="EfficiencyMode_SystemManaged">O Windows decide</sys:String>
     <sys:String x:Key="EfficiencyMode_On">Ligado (EcoQoS)</sys:String>
@@ -882,7 +826,6 @@
     <sys:String x:Key="ProcessView_RowMemory">Memória</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Eficiência</sys:String>
-    <sys:String x:Key="Rules_NotSet">Não definido</sys:String>
     <sys:String x:Key="CoreMap_NotTouched">Sem alteração</sys:String>
     <sys:String x:Key="CoreMap_NoneChosen">Nenhum núcleo escolhido</sys:String>
     <sys:String x:Key="CoreMap_WithoutCore0">Sem o núcleo 0</sys:String>
@@ -898,17 +841,8 @@
     <sys:String x:Key="Rules_ChangedExternally">Regra alterada pela linha de comando: salvar vai sobrescrevê-la.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Listas do Game Boost modificadas pela linha de comando: salvar vai sobrescrevê-las.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">mantém o PC ativo</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">Deixar o Windows aplicar a prioridade quando o ThreadPilot estiver fechado</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Vale para todo programa com este nome de arquivo, em qualquer pasta. Somente prioridade de CPU e prioridade de E/S até Normal; o restante continua exigindo o ThreadPilot. Antivírus ou antitrapaça podem reagir a essa configuração do Windows.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">prioridade definida também pelo Windows</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">Aplicar a prioridade de CPU somente sob carga contínua</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">A prioridade muda quando este programa usa pelo menos esta parcela de todos os processadores pelo tempo definido, e volta quando a carga fica abaixo pelo mesmo tempo. As demais configurações são aplicadas na inicialização. Verificado a cada 10 segundos enquanto o ThreadPilot está em execução.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">Carga de CPU (% de todos os processadores)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">Mantida por (segundos)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">Somente prévia: registrar quando agiria, sem alterar nada</sys:String>
-    <sys:String x:Key="Rules_AppliesCpuLoad">CPU {0} acima de {1}% de carga por {2} s</sys:String>
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (prévia)</sys:String>
-    <sys:String x:Key="Rules_AppliesNothing">nada</sys:String>
     <sys:String x:Key="Rules_Unnamed">(sem nome)</sys:String>
     <sys:String x:Key="SettingsView_ShortcutsDescription">Funcionam em qualquer programa. Selecione uma combinação para alterá-la.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Mostrar ou ocultar o ThreadPilot</sys:String>
@@ -1334,33 +1268,17 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Carregando dados...</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorLoadingData">Erro ao carregar os dados: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectAnExecutableAnd">Selecione um executável e um plano de energia</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_AddingAssociation">Adicionando associação...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleCreatedAndAppliedSuccessfully">Regra criada e aplicada.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorAddingRule">Erro ao adicionar a regra: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo">Selecione uma regra para atualizar</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableAndPowerPlanAre">O executável e o plano de energia são obrigatórios</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_UpdatingRule">Atualizando a regra...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedAndAppliedSuccessfully">Regra atualizada e aplicada.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorUpdatingRule">Erro ao atualizar a regra: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedSuccessfully">Regra atualizada.</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo2">Selecione uma regra para remover</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RemovingRule">Removendo a regra...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleRemovedSuccessfully">Regra removida</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorRemovingRule">Erro ao remover a regra: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectADefaultPower">Selecione um plano de energia padrão</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SettingDefaultPowerPlan">Definindo o plano de energia padrão...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_DefaultPowerPlanSetSuccessfully">Plano de energia padrão definido</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSettingDefaultPowerPlan">Erro ao definir o plano de energia padrão: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStartingAutomationMonitoring">Erro ao iniciar o monitoramento da automação: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStoppingAutomationMonitoring">Erro ao parar o monitoramento da automação: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SavingConfiguration">Salvando a configuração...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ConfigurationSavedAndActive">Configuração salva e ativa.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSavingConfiguration">Erro ao salvar a configuração: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectExecutableFile">Selecionar arquivo executável</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedFileIsNotA">O arquivo selecionado não é um executável válido</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedExecutable">Executável selecionado: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSelectingExecutable">Erro ao selecionar o executável: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableSelectionCleared">Seleção de executável limpa</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanChangedFor">Plano de energia alterado: {0} para {1}</sys:String>
     <sys:String x:Key="Msg_Process_InitializingCpuTopologyAndPower">Inicializando a topologia da CPU e os planos de energia...</sys:String>
     <sys:String x:Key="Msg_Process_FailedToInitialize">Falha na inicialização: {0}</sys:String>
@@ -1578,7 +1496,6 @@
     <sys:String x:Key="Msg_PowerPlan_SwitchToAnotherPowerPlan">Mude para outro plano de energia antes de excluir o plano ativo.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CouldNotDeletePowerPlan">Não foi possível excluir o plano de energia {0}. O Windows pode não permitir a remoção deste plano.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_ErrorDeletingPowerPlan">Erro ao excluir o plano de energia: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_NoExecutableSelected">Nenhum executável selecionado</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToAddRuleIt">Falha ao adicionar a regra - ela talvez já exista</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToUpdateRule">Falha ao atualizar a regra</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToRemoveRule">Falha ao remover a regra</sys:String>
@@ -1784,8 +1701,6 @@
     <sys:String x:Key="Msg_Performance_MetricsStopped">Paradas</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} amostras</sys:String>
     <sys:String x:Key="PerformanceView_Loading">Carregando diagnóstico…</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Adicionar regra para todos os jogos</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Uma única regra para todos os jogos que o ThreadPilot reconhece, aplicada quando um jogo inicia e, ao salvar, aos jogos já em execução. A regra de um jogo específico prevalece, configuração por configuração. Para deixar um jogo de fora, adicione-o a “Jogos que nunca recebem boost” em Ajustes &gt; Game Boost; os jogos adicionados ali manualmente também contam. Jogos com Intel APO mantêm seus núcleos de CPU.</sys:String>
     <sys:String x:Key="Rules_AllGames">Todos os jogos</sys:String>
     <sys:String x:Key="Rules_SavedMasks">Salvas</sys:String>
     <sys:String x:Key="Rules_ColPriority">Prioridade de CPU</sys:String>
@@ -1897,9 +1812,7 @@
     <sys:String x:Key="Rules_ModeNeedsPlan">Escolha primeiro um plano de energia: o modo de energia vai junto.</sys:String>
     <sys:String x:Key="Rules_OverriddenLoad">A regra de processo também tem uma condição de carga (acima de {0}% de CPU). Ela permanece; a prioridade acima é a da regra de plano.</sys:String>
     <sys:String x:Key="Rules_OverriddenWindows">A regra de processo também pede ao Windows que defina a prioridade. Isso permanece; a prioridade acima é a da regra de plano.</sys:String>
-    <sys:String x:Key="Rules_StatusNotApplied">Ainda não aplicada</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Aplicada</sys:String>
-    <sys:String x:Key="Rules_StatusDisabled">Desativada</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">Falhou: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">acesso negado</sys:String>
     <sys:String x:Key="Rules_StatusProtected">bloqueada pela proteção do processo</sys:String>
@@ -1952,7 +1865,6 @@
     <sys:String x:Key="Interrupts_PlacementRssFormat">RSS de rede, separado da afinidade de interrupções: {0}</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Núcleos: {0} · Threads: {1} · SMT ativado</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Núcleos: {0} · Threads: {1} · SMT desativado</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Regras: {0} · Aplicadas: {1} · Com falha: {2}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Como sugerido: {0} de {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU tirada do jogo</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Mover {0} para segundo plano</sys:String>
@@ -2003,7 +1915,6 @@
     <sys:String x:Key="PowerMode_Efficiency">Melhor eficiência energética</sys:String>
     <sys:String x:Key="PowerMode_Balanced">Equilibrado</sys:String>
     <sys:String x:Key="PowerMode_Performance">Melhor desempenho</sys:String>
-    <sys:String x:Key="PowerMode_Unchanged">Deixar como está</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Modo de energia: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">O Windows não mudou o modo de energia.</sys:String>
     <sys:String x:Key="ProcessView_AttentionToggle">Destacar processos a verificar</sys:String>

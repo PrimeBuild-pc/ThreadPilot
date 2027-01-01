@@ -263,65 +263,13 @@
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Quy tắc</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">Giám sát tự động theo dõi sự kiện khởi động/dừng tiến trình và áp dụng quy tắc gói nguồn, mặt nạ CPU và độ ưu tiên đã cấu hình.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">Khớp theo đường dẫn</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">Khớp tiến trình theo đường dẫn đầy đủ thay vì chỉ theo tên tệp thực thi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">Duyệt tệp thực thi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">Nhấp để chọn tệp thực thi (.exe) trên máy</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">Chọn tệp thực thi. Khớp theo đường dẫn chính xác hơn; khớp theo tên áp dụng cho mọi tiến trình có tên tệp đó.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Dùng tiến trình đang chạy</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">Dùng tiến trình đã chọn</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">Khi quy tắc này khớp, Windows đổi gói nguồn đang hoạt động cho toàn hệ thống.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">Tùy chọn: chọn mặt nạ CPU để áp dụng khi tiến trình này khởi động</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">Độ ưu tiên của quy tắc</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">Tùy chọn: chọn độ ưu tiên tiến trình để áp dụng khi tiến trình này khởi động</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">Liên kết có ưu tiên cao hơn được áp dụng trước khi có nhiều mục khớp</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">Thêm quy tắc</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">Quy tắc mới</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">Thêm thành quy tắc mới</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">Xóa tệp thực thi đã chọn</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">Những gì ThreadPilot tự động áp dụng khi một tiến trình khởi động.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">Gói nguồn mặc định (dùng khi không quy tắc nào khớp)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">Gói nguồn dùng khi không có tiến trình liên kết nào đang chạy</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">Gói nguồn đang dùng trước quy tắc</sys:String>
     
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Độ trễ đổi gói nguồn (ms)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Chưa có quy tắc tự động</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">Giám sát</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">Bắt đầu giám sát tự động</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">Dừng giám sát tự động</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">Dịch vụ tự động hóa</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Chuyển gói nguồn</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Quy tắc tiến trình</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">Được lưu từ trang Tiến trình. Áp dụng mỗi khi tiến trình khởi động, khi giám sát đang bật.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">Tiến trình</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">Áp dụng</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">Chế độ</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleUpdated">Cập nhật lúc</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleDelete">Xóa</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditor">Sửa quy tắc</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCores">Lõi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuPriority">Độ ưu tiên CPU</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Độ ưu tiên bộ nhớ</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Độ ưu tiên I/O</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Chế độ gán CPU</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Kiểm tra lại CPU affinity một lần sau khi khởi chạy</sys:String>
-    <sys:String x:Key="Rules_AffinityDelaySeconds">Độ trễ tính bằng giây (1–3600)</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityHint">Chọn các lõi CPU và dùng chế độ “Mặt nạ affinity”. Nếu affinity đã thay đổi, lần kiểm tra này sẽ khôi phục mặt nạ đã lưu.</sys:String>
-    <sys:String x:Key="Rules_InvalidAffinityDelay">Nhập số giây là một số nguyên từ 1 đến 3600.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Giữ hệ thống thức khi tiến trình này đang chạy</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Chọn mặt nạ CPU đã lưu làm lõi cho quy tắc này. Mặt nạ được sửa ở trang Mặt nạ CPU.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Mẫu mặt nạ CPU (quyết định lõi; chế độ phía trên quyết định CPU Sets hay affinity)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskPlaceholder">Giữ lõi hiện tại</sys:String>
     <sys:String x:Key="Rules_TopologyReviewWarning">Các quy tắc này ghim lõi của một CPU khác với CPU đang chạy, nên lựa chọn có thể không còn đúng ý nghĩa lúc lưu: {0}. Hãy đặt lại lõi từ một mặt nạ đã lưu bên dưới.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleSave">Lưu thay đổi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoSavedRules">Chưa có quy tắc tiến trình nào. Nhấp chuột phải một tiến trình trong thẻ Tiến trình và chọn Quy tắc để lưu.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">Tệp thực thi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">Gói nguồn</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">Mặt nạ CPU</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Description">Mô tả</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">Tiến trình</sys:String>
@@ -814,9 +762,7 @@
     <sys:String x:Key="Notification_AutomationMonitoringEnabledMessage">Đã bật tự động hóa quy tắc tiến trình và quản lý gói nguồn.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringDisabledMessage">Giám sát tự động đã tắt cho đến khi bạn bật lại. Quy tắc tiến trình tự động sẽ không chạy.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringToggleFailed">Không bật/tắt được giám sát tự động.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStarting">Đang bắt đầu giám sát tự động...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusEnabled">Đã bật giám sát tự động.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStopping">Đang dừng giám sát tự động...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusDisabled">Đã tắt giám sát tự động.</sys:String>
     <sys:String x:Key="Notification_SettingsSavedTitle">Đã lưu cài đặt</sys:String>
     <sys:String x:Key="Notification_SettingsSavedMessage">Cài đặt ứng dụng đã được lưu</sys:String>
@@ -859,12 +805,10 @@
     <sys:String x:Key="ProcessView_AutomationPaused">Tự động hóa đang tạm dừng. Thay đổi thủ công vẫn dùng được; quy tắc đã lưu không được áp dụng cho đến khi giám sát tiếp tục.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Hoàn tác thay đổi cuối</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">tiến trình đang hiển thị</sys:String>
-    <sys:String x:Key="Rules_PendingChanges">Thay đổi chưa lưu</sys:String>
     <sys:String x:Key="ProcessView_PriorityRestored">Đã khôi phục cài đặt trước đó.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Chế độ hiệu quả (EcoQoS)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode">Chế độ hiệu quả (EcoQoS)</sys:String>
     <sys:String x:Key="ProcessView_EfficiencyModeTooltip">Bật: Windows chạy tiến trình ở xung nhịp thấp hơn và ưu tiên lõi tiết kiệm điện. Tắt: Windows không bao giờ giảm hiệu năng nó. Khác với Task Manager, độ ưu tiên CPU không đổi. Không có tác dụng khi power throttling của Windows bị tắt trong Tinh chỉnh.</sys:String>
     <sys:String x:Key="EfficiencyMode_SystemManaged">Windows quyết định</sys:String>
     <sys:String x:Key="EfficiencyMode_On">Bật (EcoQoS)</sys:String>
@@ -882,7 +826,6 @@
     <sys:String x:Key="ProcessView_RowMemory">Bộ nhớ</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Hiệu quả</sys:String>
-    <sys:String x:Key="Rules_NotSet">Chưa đặt</sys:String>
     <sys:String x:Key="CoreMap_NotTouched">Giữ nguyên</sys:String>
     <sys:String x:Key="CoreMap_NoneChosen">Chưa chọn lõi nào</sys:String>
     <sys:String x:Key="CoreMap_WithoutCore0">Trừ lõi 0</sys:String>
@@ -898,17 +841,8 @@
     <sys:String x:Key="Rules_ChangedExternally">Quy tắc đã bị đổi từ dòng lệnh: lưu sẽ ghi đè.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Danh sách Game Boost đã bị sửa từ dòng lệnh: lưu sẽ ghi đè.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">giữ máy không ngủ</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">Để Windows áp dụng mức ưu tiên khi ThreadPilot đã đóng</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Áp dụng cho mọi chương trình có tên tệp này, ở bất kỳ thư mục nào. Chỉ ưu tiên CPU và ưu tiên I/O tối đa mức Bình thường; những thiết lập khác vẫn cần ThreadPilot. Phần mềm diệt virus hoặc chống gian lận có thể phản ứng với thiết lập này của Windows.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">mức ưu tiên cũng do Windows đặt</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">Chỉ áp dụng mức ưu tiên CPU khi tải cao kéo dài</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">Mức ưu tiên thay đổi khi chương trình này dùng ít nhất tỷ lệ này của toàn bộ bộ xử lý trong thời gian đã đặt, và trở lại khi tải ở dưới mức đó trong cùng khoảng thời gian. Các thiết lập khác áp dụng khi khởi động. Kiểm tra mỗi 10 giây khi ThreadPilot đang chạy.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">Tải CPU (% toàn bộ bộ xử lý)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">Kéo dài trong (giây)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">Chỉ xem trước: ghi lại khi nào sẽ tác động, không thay đổi gì</sys:String>
-    <sys:String x:Key="Rules_AppliesCpuLoad">CPU {0} khi tải trên {1}% trong {2} giây</sys:String>
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (xem trước)</sys:String>
-    <sys:String x:Key="Rules_AppliesNothing">không có gì</sys:String>
     <sys:String x:Key="Rules_Unnamed">(không tên)</sys:String>
     <sys:String x:Key="SettingsView_ShortcutsDescription">Hoạt động trong mọi chương trình. Chọn một tổ hợp phím để đổi.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Hiện hoặc ẩn ThreadPilot</sys:String>
@@ -1334,33 +1268,17 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Đang tải dữ liệu...</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorLoadingData">Lỗi khi tải dữ liệu: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectAnExecutableAnd">Hãy chọn tệp thực thi và sơ đồ nguồn</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_AddingAssociation">Đang thêm liên kết...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleCreatedAndAppliedSuccessfully">Đã tạo và áp dụng quy tắc.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorAddingRule">Lỗi khi thêm quy tắc: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo">Hãy chọn quy tắc cần cập nhật</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableAndPowerPlanAre">Cần có tệp thực thi và sơ đồ nguồn</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_UpdatingRule">Đang cập nhật quy tắc...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedAndAppliedSuccessfully">Đã cập nhật và áp dụng quy tắc.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorUpdatingRule">Lỗi khi cập nhật quy tắc: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedSuccessfully">Đã cập nhật quy tắc.</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo2">Hãy chọn quy tắc cần gỡ</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RemovingRule">Đang gỡ quy tắc...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleRemovedSuccessfully">Đã gỡ quy tắc</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorRemovingRule">Lỗi khi gỡ quy tắc: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectADefaultPower">Hãy chọn sơ đồ nguồn mặc định</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SettingDefaultPowerPlan">Đang đặt sơ đồ nguồn mặc định...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_DefaultPowerPlanSetSuccessfully">Đã đặt sơ đồ nguồn mặc định</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSettingDefaultPowerPlan">Lỗi khi đặt sơ đồ nguồn mặc định: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStartingAutomationMonitoring">Lỗi khi bắt đầu giám sát tự động hóa: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStoppingAutomationMonitoring">Lỗi khi dừng giám sát tự động hóa: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SavingConfiguration">Đang lưu cấu hình...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ConfigurationSavedAndActive">Cấu hình đã lưu và đang có hiệu lực.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSavingConfiguration">Lỗi khi lưu cấu hình: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectExecutableFile">Chọn tệp thực thi</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedFileIsNotA">Tệp đã chọn không phải tệp thực thi hợp lệ</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedExecutable">Đã chọn tệp thực thi: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSelectingExecutable">Lỗi khi chọn tệp thực thi: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableSelectionCleared">Đã bỏ chọn tệp thực thi</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanChangedFor">Đã đổi sơ đồ nguồn: {0} cho {1}</sys:String>
     <sys:String x:Key="Msg_Process_InitializingCpuTopologyAndPower">Đang khởi tạo cấu trúc CPU và sơ đồ nguồn...</sys:String>
     <sys:String x:Key="Msg_Process_FailedToInitialize">Khởi tạo thất bại: {0}</sys:String>
@@ -1578,7 +1496,6 @@
     <sys:String x:Key="Msg_PowerPlan_SwitchToAnotherPowerPlan">Hãy chuyển sang kế hoạch nguồn khác trước khi xóa kế hoạch đang dùng.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CouldNotDeletePowerPlan">Không xóa được kế hoạch nguồn {0}. Windows có thể không cho phép gỡ kế hoạch này.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_ErrorDeletingPowerPlan">Lỗi khi xóa kế hoạch nguồn: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_NoExecutableSelected">Chưa chọn tệp thực thi</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToAddRuleIt">Không thêm được quy tắc - có thể quy tắc đã tồn tại</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToUpdateRule">Không cập nhật được quy tắc</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToRemoveRule">Không xóa được quy tắc</sys:String>
@@ -1784,8 +1701,6 @@
     <sys:String x:Key="Msg_Performance_MetricsStopped">Đã dừng</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} mẫu</sys:String>
     <sys:String x:Key="PerformanceView_Loading">Đang tải dữ liệu chẩn đoán…</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Thêm quy tắc cho mọi game</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Một quy tắc cho mọi game mà ThreadPilot nhận diện, được áp dụng khi game khởi động và, khi bạn lưu, cho cả các game đang chạy. Quy tắc riêng cho một game được ưu tiên, theo từng thiết lập. Để loại một game, hãy thêm nó vào “Game không bao giờ tăng tốc” trong Tinh chỉnh &gt; Game Boost; các game thêm thủ công ở đó cũng được tính. Game dùng Intel APO giữ nguyên các lõi CPU.</sys:String>
     <sys:String x:Key="Rules_AllGames">Tất cả game</sys:String>
     <sys:String x:Key="Rules_SavedMasks">Đã lưu</sys:String>
     <sys:String x:Key="Rules_ColPriority">Độ ưu tiên CPU</sys:String>
@@ -1897,9 +1812,7 @@
     <sys:String x:Key="Rules_ModeNeedsPlan">Hãy chọn chế độ nguồn trước: chế độ năng lượng đi kèm với nó.</sys:String>
     <sys:String x:Key="Rules_OverriddenLoad">Quy tắc tiến trình còn có điều kiện tải CPU (trên {0}%). Điều kiện được giữ nguyên; mức ưu tiên ở trên là của quy tắc nguồn.</sys:String>
     <sys:String x:Key="Rules_OverriddenWindows">Quy tắc tiến trình còn yêu cầu Windows đặt mức ưu tiên. Điều đó được giữ nguyên; mức ưu tiên ở trên là của quy tắc nguồn.</sys:String>
-    <sys:String x:Key="Rules_StatusNotApplied">Chưa áp dụng</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Đã áp dụng</sys:String>
-    <sys:String x:Key="Rules_StatusDisabled">Đã tắt</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">Thất bại: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">truy cập bị từ chối</sys:String>
     <sys:String x:Key="Rules_StatusProtected">bị cơ chế bảo vệ tiến trình chặn</sys:String>
@@ -1952,7 +1865,6 @@
     <sys:String x:Key="Interrupts_PlacementRssFormat">RSS mạng, tách biệt với ái lực ngắt: {0}</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Nhân: {0} · Luồng: {1} · SMT bật</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Nhân: {0} · Luồng: {1} · SMT tắt</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Quy tắc: {0} · Đã áp dụng: {1} · Thất bại: {2}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Đúng như đề xuất: {0}/{1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU bị lấy khỏi trò chơi</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Chuyển {0} xuống nền</sys:String>
@@ -2003,7 +1915,6 @@
     <sys:String x:Key="PowerMode_Efficiency">Tiết kiệm năng lượng tối đa</sys:String>
     <sys:String x:Key="PowerMode_Balanced">Cân bằng</sys:String>
     <sys:String x:Key="PowerMode_Performance">Hiệu suất tốt nhất</sys:String>
-    <sys:String x:Key="PowerMode_Unchanged">Giữ nguyên</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Chế độ nguồn: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows không thay đổi chế độ nguồn.</sys:String>
     <sys:String x:Key="ProcessView_AttentionToggle">Làm nổi bật tiến trình cần kiểm tra</sys:String>

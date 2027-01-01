@@ -263,65 +263,13 @@
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Reguły</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">Monitorowanie automatyzacji śledzi uruchamianie i zamykanie procesów i stosuje skonfigurowane reguły planu zasilania, maski CPU i priorytetu.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">Dopasuj według ścieżki</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">Dopasowuj procesy według pełnej ścieżki zamiast samej nazwy pliku wykonywalnego</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">Wybierz plik wykonywalny</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">Kliknij, aby wybrać plik wykonywalny (.exe) z komputera</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">Wybierz plik wykonywalny. Dopasowanie według ścieżki jest dokładniejsze; dopasowanie według nazwy dotyczy każdego procesu o tej nazwie pliku.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Użyj działającego procesu</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">Użyj wybranego procesu</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">Gdy reguła zostanie dopasowana, system Windows przełączy globalny aktywny plan zasilania.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">Opcjonalnie: wybierz maskę CPU stosowaną przy uruchomieniu tego procesu</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">Priorytet reguły</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">Opcjonalnie: wybierz priorytet procesu stosowany przy jego uruchomieniu</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">Gdy pasuje kilka powiązań, pierwszeństwo mają te o wyższym priorytecie</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">Dodaj regułę</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">Nowa reguła</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">Dodaj jako nową</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">Wyczyść wybrany plik wykonywalny</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">Co ThreadPilot stosuje automatycznie przy uruchomieniu procesu.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">Domyślny plan zasilania (gdy żadna reguła nie pasuje)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">Plan zasilania używany, gdy nie działa żaden powiązany proces</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">Plan aktywny przed regułą</sys:String>
     
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Opóźnienie zmiany planu zasilania (ms)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Nie ma jeszcze reguł automatyzacji</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">Monitorowanie</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">Uruchom monitorowanie automatyzacji</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">Zatrzymaj monitorowanie automatyzacji</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">Usługa automatyzacji</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Przełączanie planu zasilania</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Reguły procesów</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">Zapisane na stronie Procesy. Stosowane przy każdym uruchomieniu procesu, gdy monitorowanie jest włączone.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">Proces</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">Stosuje</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">Tryb</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleUpdated">Zaktualizowano</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleDelete">Usuń</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditor">Edytuj regułę</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCores">Rdzenie</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuPriority">Priorytet CPU</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Priorytet pamięci</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Priorytet we/wy</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Tryb przypisywania CPU</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Sprawdź ponownie koligację CPU tylko raz po uruchomieniu</sys:String>
-    <sys:String x:Key="Rules_AffinityDelaySeconds">Opóźnienie w sekundach (1–3600)</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityHint">Wybierz rdzenie CPU i użyj trybu „Maska koligacji”. Jeśli koligacja uległa zmianie, podczas sprawdzania zostanie przywrócona zapisana maska.</sys:String>
-    <sys:String x:Key="Rules_InvalidAffinityDelay">Podaj liczbę sekund jako liczbę całkowitą od 1 do 3600.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Nie usypiaj systemu, gdy ten proces działa</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Wybierz zapisaną maskę CPU z rdzeniami dla tej reguły. Maski edytuje się na stronie Maski CPU.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Ustawienie maski CPU (określa rdzenie; powyższy tryb decyduje o CPU Sets lub koligacji)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskPlaceholder">Zachowaj obecne rdzenie</sys:String>
     <sys:String x:Key="Rules_TopologyReviewWarning">Te reguły przypinają rdzenie innego procesora niż obecnie działający, więc ich wybór może nie oznaczać tego, co w chwili zapisu: {0}. Ustaw ich rdzenie ponownie z zapisanej maski poniżej.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleSave">Zapisz zmiany</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoSavedRules">Nie ma jeszcze zapisanych reguł procesów. Kliknij proces prawym przyciskiem na karcie Procesy i wybierz Reguły, aby zapisać regułę.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">Plik wykonywalny</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">Plan zasilania</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">Maska CPU</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Description">Opis</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">Procesy</sys:String>
@@ -814,9 +762,7 @@
     <sys:String x:Key="Notification_AutomationMonitoringEnabledMessage">Włączono automatyzację reguł procesów i zarządzanie planami zasilania.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringDisabledMessage">Monitorowanie automatyzacji jest wyłączone, dopóki go ponownie nie włączysz. Automatyczne reguły procesów nie będą działać.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringToggleFailed">Nie udało się przełączyć monitorowania automatyzacji.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStarting">Uruchamianie monitorowania automatyzacji...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusEnabled">Włączono monitorowanie automatyzacji.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStopping">Zatrzymywanie monitorowania automatyzacji...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusDisabled">Wyłączono monitorowanie automatyzacji.</sys:String>
     <sys:String x:Key="Notification_SettingsSavedTitle">Zapisano ustawienia</sys:String>
     <sys:String x:Key="Notification_SettingsSavedMessage">Ustawienia aplikacji zostały zapisane</sys:String>
@@ -859,12 +805,10 @@
     <sys:String x:Key="ProcessView_AutomationPaused">Automatyzacja jest wstrzymana. Zmiany ręczne nadal działają; zapisane reguły nie są stosowane do wznowienia monitorowania.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Cofnij ostatnią zmianę</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">wyświetlanych procesów</sys:String>
-    <sys:String x:Key="Rules_PendingChanges">Niezapisane zmiany</sys:String>
     <sys:String x:Key="ProcessView_PriorityRestored">Przywrócono poprzednie ustawienia.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Tryb wydajności energetycznej (EcoQoS)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode">Tryb wydajności energetycznej (EcoQoS)</sys:String>
     <sys:String x:Key="ProcessView_EfficiencyModeTooltip">Wł.: Windows uruchamia proces z niższym taktowaniem i preferuje rdzenie energooszczędne. Wył.: Windows nigdy go nie ogranicza. W odróżnieniu od Menedżera zadań priorytet CPU nie jest zmieniany. Brak efektu, gdy ograniczanie zasilania Windows jest wyłączone w Poprawkach.</sys:String>
     <sys:String x:Key="EfficiencyMode_SystemManaged">Decyduje Windows</sys:String>
     <sys:String x:Key="EfficiencyMode_On">Wł. (EcoQoS)</sys:String>
@@ -882,7 +826,6 @@
     <sys:String x:Key="ProcessView_RowMemory">Pamięć</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Wydajność energetyczna</sys:String>
-    <sys:String x:Key="Rules_NotSet">Nie ustawiono</sys:String>
     <sys:String x:Key="CoreMap_NotTouched">Bez zmian</sys:String>
     <sys:String x:Key="CoreMap_NoneChosen">Nie wybrano rdzenia</sys:String>
     <sys:String x:Key="CoreMap_WithoutCore0">Bez rdzenia 0</sys:String>
@@ -898,17 +841,8 @@
     <sys:String x:Key="Rules_ChangedExternally">Regułę zmieniono z wiersza polecenia: zapis ją nadpisze.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Listy Game Boost zmieniono z wiersza polecenia: zapis je nadpisze.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">nie pozwala uśpić komputera</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">Pozwól systemowi Windows stosować priorytet, gdy ThreadPilot jest zamknięty</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Dotyczy każdego programu o tej nazwie pliku, z dowolnego folderu. Tylko priorytet procesora i priorytet we/wy do Normalnego; reszta nadal wymaga ThreadPilot. Antywirus lub anti-cheat może zareagować na to ustawienie Windows.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">priorytet ustawiany także przez Windows</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">Stosuj priorytet CPU tylko przy utrzymującym się obciążeniu</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">Priorytet zmienia się, gdy program przez ustawiony czas używa co najmniej takiej części wszystkich procesorów, i wraca, gdy obciążenie równie długo pozostaje poniżej. Pozostałe ustawienia są stosowane przy uruchomieniu. Sprawdzane co 10 sekund, gdy ThreadPilot działa.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">Obciążenie CPU (% wszystkich procesorów)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">Utrzymujące się przez (sekundy)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">Tylko podgląd: zapisuj, kiedy by zadziałała, nic nie zmieniaj</sys:String>
-    <sys:String x:Key="Rules_AppliesCpuLoad">CPU {0} przy obciążeniu powyżej {1}% przez {2} s</sys:String>
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (podgląd)</sys:String>
-    <sys:String x:Key="Rules_AppliesNothing">nic</sys:String>
     <sys:String x:Key="Rules_Unnamed">(bez nazwy)</sys:String>
     <sys:String x:Key="SettingsView_ShortcutsDescription">Działają w każdym programie. Wybierz kombinację, aby ją zmienić.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Pokaż lub ukryj ThreadPilot</sys:String>
@@ -1334,33 +1268,17 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Ładowanie danych...</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorLoadingData">Błąd ładowania danych: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectAnExecutableAnd">Wybierz plik wykonywalny i plan zasilania</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_AddingAssociation">Dodawanie powiązania...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleCreatedAndAppliedSuccessfully">Utworzono i zastosowano regułę.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorAddingRule">Błąd podczas dodawania reguły: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo">Wybierz regułę do aktualizacji</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableAndPowerPlanAre">Wymagane są plik wykonywalny i plan zasilania</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_UpdatingRule">Aktualizowanie reguły...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedAndAppliedSuccessfully">Zaktualizowano i zastosowano regułę.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorUpdatingRule">Błąd podczas aktualizowania reguły: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedSuccessfully">Zaktualizowano regułę.</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo2">Wybierz regułę do usunięcia</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RemovingRule">Usuwanie reguły...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleRemovedSuccessfully">Usunięto regułę</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorRemovingRule">Błąd podczas usuwania reguły: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectADefaultPower">Wybierz domyślny plan zasilania</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SettingDefaultPowerPlan">Ustawianie domyślnego planu zasilania...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_DefaultPowerPlanSetSuccessfully">Ustawiono domyślny plan zasilania</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSettingDefaultPowerPlan">Błąd ustawiania domyślnego planu zasilania: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStartingAutomationMonitoring">Błąd uruchamiania monitorowania automatyzacji: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStoppingAutomationMonitoring">Błąd zatrzymywania monitorowania automatyzacji: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SavingConfiguration">Zapisywanie konfiguracji...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ConfigurationSavedAndActive">Konfiguracja zapisana i aktywna.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSavingConfiguration">Błąd zapisywania konfiguracji: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectExecutableFile">Wybierz plik wykonywalny</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedFileIsNotA">Wybrany plik nie jest prawidłowym plikiem wykonywalnym</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedExecutable">Wybrany plik wykonywalny: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSelectingExecutable">Błąd wybierania pliku wykonywalnego: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableSelectionCleared">Wyczyszczono wybór pliku wykonywalnego</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanChangedFor">Zmieniono plan zasilania: {0} dla {1}</sys:String>
     <sys:String x:Key="Msg_Process_InitializingCpuTopologyAndPower">Inicjowanie topologii procesora i planów zasilania...</sys:String>
     <sys:String x:Key="Msg_Process_FailedToInitialize">Inicjowanie nie powiodło się: {0}</sys:String>
@@ -1578,7 +1496,6 @@
     <sys:String x:Key="Msg_PowerPlan_SwitchToAnotherPowerPlan">Przed usunięciem aktywnego planu przełącz się na inny plan zasilania.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CouldNotDeletePowerPlan">Nie można usunąć planu zasilania {0}. System Windows może nie zezwalać na usunięcie tego planu.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_ErrorDeletingPowerPlan">Błąd usuwania planu zasilania: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_NoExecutableSelected">Nie wybrano pliku wykonywalnego</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToAddRuleIt">Nie udało się dodać reguły – może już istnieć</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToUpdateRule">Nie udało się zaktualizować reguły</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToRemoveRule">Nie udało się usunąć reguły</sys:String>
@@ -1784,8 +1701,6 @@
     <sys:String x:Key="Msg_Performance_MetricsStopped">Zatrzymane</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">Próbki: {0}</sys:String>
     <sys:String x:Key="PerformanceView_Loading">Wczytywanie diagnostyki…</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Dodaj regułę dla wszystkich gier</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Jedna reguła dla każdej gry rozpoznawanej przez ThreadPilot, stosowana przy uruchomieniu gry, a po zapisaniu także do już uruchomionych gier. Reguła dla konkretnej gry ma pierwszeństwo, ustawienie po ustawieniu. Aby pominąć grę, dodaj ją do „Gry, które nigdy nie są przyspieszane” w sekcji Poprawki &gt; Game Boost; liczą się także gry dodane tam ręcznie. Gry z Intel APO zachowują swoje rdzenie CPU.</sys:String>
     <sys:String x:Key="Rules_AllGames">Wszystkie gry</sys:String>
     <sys:String x:Key="Rules_SavedMasks">Zapisane</sys:String>
     <sys:String x:Key="Rules_ColPriority">Priorytet CPU</sys:String>
@@ -1897,9 +1812,7 @@
     <sys:String x:Key="Rules_ModeNeedsPlan">Najpierw wybierz plan zasilania: tryb zasilania idzie razem z nim.</sys:String>
     <sys:String x:Key="Rules_OverriddenLoad">Reguła procesu ma też warunek obciążenia (powyżej {0}% CPU). Pozostaje bez zmian; priorytet powyżej pochodzi z reguły planu.</sys:String>
     <sys:String x:Key="Rules_OverriddenWindows">Reguła procesu prosi też system Windows o ustawienie priorytetu. To pozostaje; priorytet powyżej pochodzi z reguły planu.</sys:String>
-    <sys:String x:Key="Rules_StatusNotApplied">Jeszcze nie zastosowano</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Zastosowano</sys:String>
-    <sys:String x:Key="Rules_StatusDisabled">Wyłączona</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">Niepowodzenie: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">odmowa dostępu</sys:String>
     <sys:String x:Key="Rules_StatusProtected">zablokowane przez ochronę procesu</sys:String>
@@ -1952,7 +1865,6 @@
     <sys:String x:Key="Interrupts_PlacementRssFormat">RSS sieci, niezależne od koligacji przerwań: {0}</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Rdzenie: {0} · Wątki: {1} · SMT włączone</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Rdzenie: {0} · Wątki: {1} · SMT wyłączone</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Reguły: {0} · Zastosowane: {1} · Nieudane: {2}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Zgodne z sugestią: {0} z {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU zabrane grze</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Przenieś {0} w tło</sys:String>
@@ -2003,7 +1915,6 @@
     <sys:String x:Key="PowerMode_Efficiency">Najlepsza efektywność energetyczna</sys:String>
     <sys:String x:Key="PowerMode_Balanced">Zrównoważony</sys:String>
     <sys:String x:Key="PowerMode_Performance">Najlepsza wydajność</sys:String>
-    <sys:String x:Key="PowerMode_Unchanged">Bez zmian</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Tryb zasilania: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">System Windows nie zmienił trybu zasilania.</sys:String>
     <sys:String x:Key="ProcessView_AttentionToggle">Wyróżniaj procesy do sprawdzenia</sys:String>

@@ -263,65 +263,13 @@
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Szabályok</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">Az automatizálási figyelés követi a folyamatok indulását és leállását, és alkalmazza a beállított energiaséma-, CPU-maszk- és prioritásszabályokat.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">Egyeztetés elérési út alapján</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">A folyamatok egyeztetése a teljes elérési út alapján, nem csak a fájlnév szerint</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">Végrehajtható fájl tallózása</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">Kattintson egy végrehajtható fájl (.exe) kiválasztásához a számítógépről</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">Válasszon végrehajtható fájlt. Az elérési út szerinti egyeztetés pontosabb; a név szerinti minden ilyen nevű folyamatra vonatkozik.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Futó folyamat használata</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">Kijelölt folyamat használata</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">Ha a szabály egyezik, a Windows átváltja a globális aktív energiasémát.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">Nem kötelező: válassza ki a folyamat indulásakor alkalmazandó CPU-maszkot</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">Szabály prioritása</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">Nem kötelező: válassza ki a folyamat indulásakor alkalmazandó folyamatprioritást</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">Több egyezés esetén a magasabb prioritású társítások élveznek elsőbbséget</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">Szabály hozzáadása</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">Új szabály</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">Hozzáadás új szabályként</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">A kiválasztott végrehajtható fájl törlése</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">Amit a ThreadPilot automatikusan alkalmaz egy folyamat indulásakor.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">Alapértelmezett energiaséma (tartalék, ha egy szabály sem egyezik)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">A használandó energiaséma, ha nem fut társított folyamat</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">A szabály előtt aktív séma</sys:String>
     
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Energiaséma-váltás késleltetése (ms)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Még nincsenek automatizálási szabályok</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">Figyelés</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">Automatizálási figyelés indítása</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">Automatizálási figyelés leállítása</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">Automatizálási szolgáltatás</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Energiaséma-váltás</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Folyamatszabályok</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">A Folyamatok oldalról mentve. A folyamat minden indulásakor alkalmazza, amíg a figyelés be van kapcsolva.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">Folyamat</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">Alkalmazza</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">Mód</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleUpdated">Frissítve</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleDelete">Törlés</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditor">Szabály szerkesztése</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCores">Magok</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuPriority">CPU-prioritás</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Memóriaprioritás</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">I/O-prioritás</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU-hozzárendelési mód</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityAfterStart">A CPU-affinitás egyszeri ellenőrzése indítás után</sys:String>
-    <sys:String x:Key="Rules_AffinityDelaySeconds">Késleltetés másodpercben (1–3600)</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityHint">Válassza ki a CPU-magokat, és használja az „Affinitásmaszk” módot. Ha az affinitás megváltozott, az ellenőrzés visszaállítja a mentett maszkot.</sys:String>
-    <sys:String x:Key="Rules_InvalidAffinityDelay">Adja meg a másodpercek számát 1 és 3600 közötti egész számként.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">A rendszer ébren tartása, amíg ez a folyamat fut</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Válasszon mentett CPU-maszkot a szabály magjaihoz. A maszkok a CPU-maszkok oldalon szerkeszthetők.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU-maszk előbeállítás (a magokat állítja be; a fenti mód dönt a CPU Sets és az affinitás között)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskPlaceholder">Jelenlegi magok megtartása</sys:String>
     <sys:String x:Key="Rules_TopologyReviewWarning">Ezek a szabályok a mostanitól eltérő CPU magjait rögzítik, ezért lehet, hogy amit kijelölnek, már nem azt jelenti, mint mentéskor: {0}. Állítsa be újra a magokat lent egy mentett maszkból.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleSave">Módosítások mentése</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoSavedRules">Még nincs mentett folyamatszabály. Kattintson jobb gombbal egy folyamatra a Folyamat lapon, és válassza a Szabályok lehetőséget a mentéshez.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">Végrehajtható fájl</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">Energiaséma</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">CPU-maszk</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Description">Leírás</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">Folyamatok</sys:String>
@@ -814,9 +762,7 @@
     <sys:String x:Key="Notification_AutomationMonitoringEnabledMessage">A folyamatszabályok automatizálása és az energiasémák kezelése bekapcsolva.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringDisabledMessage">Az automatizálási figyelés letiltva, amíg újra be nem kapcsolja. Az automatikus folyamatszabályok nem futnak.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringToggleFailed">Nem sikerült átkapcsolni az automatizálási figyelést.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStarting">Automatizálási figyelés indítása...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusEnabled">Automatizálási figyelés bekapcsolva.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStopping">Automatizálási figyelés leállítása...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusDisabled">Automatizálási figyelés kikapcsolva.</sys:String>
     <sys:String x:Key="Notification_SettingsSavedTitle">Beállítások mentve</sys:String>
     <sys:String x:Key="Notification_SettingsSavedMessage">Az alkalmazásbeállítások sikeresen mentve</sys:String>
@@ -859,12 +805,10 @@
     <sys:String x:Key="ProcessView_AutomationPaused">Az automatizálás szünetel. A kézi módosítások továbbra is működnek; a mentett szabályok a figyelés folytatásáig nem érvényesülnek.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Utolsó módosítás visszavonása</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">folyamat megjelenítve</sys:String>
-    <sys:String x:Key="Rules_PendingChanges">Nem mentett módosítások</sys:String>
     <sys:String x:Key="ProcessView_PriorityRestored">Az előző beállítások visszaállítva.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Hatékonysági mód (EcoQoS)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode">Hatékonysági mód (EcoQoS)</sys:String>
     <sys:String x:Key="ProcessView_EfficiencyModeTooltip">Be: a Windows alacsonyabb órajelen futtatja a folyamatot, és a hatékonysági magokat részesíti előnyben. Ki: a Windows sosem korlátozza. A Feladatkezelővel ellentétben a CPU-prioritás nem változik. Nincs hatása, amíg a Windows teljesítménykorlátozása le van tiltva a Finomhangolásban.</sys:String>
     <sys:String x:Key="EfficiencyMode_SystemManaged">A Windows dönt</sys:String>
     <sys:String x:Key="EfficiencyMode_On">Be (EcoQoS)</sys:String>
@@ -882,7 +826,6 @@
     <sys:String x:Key="ProcessView_RowMemory">Memória</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Hatékonyság</sys:String>
-    <sys:String x:Key="Rules_NotSet">Nincs beállítva</sys:String>
     <sys:String x:Key="CoreMap_NotTouched">Változatlan</sys:String>
     <sys:String x:Key="CoreMap_NoneChosen">Nincs kiválasztott mag</sys:String>
     <sys:String x:Key="CoreMap_WithoutCore0">A 0. mag nélkül</sys:String>
@@ -898,17 +841,8 @@
     <sys:String x:Key="Rules_ChangedExternally">A szabály módosult a parancssorból: a mentés felülírja.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">A Game Boost listái módosultak a parancssorból: a mentés felülírja őket.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">ébren tartja a gépet</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">A Windows alkalmazza a prioritást, amikor a ThreadPilot be van zárva</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Minden ilyen fájlnevű programra vonatkozik, bármelyik mappából. Csak a CPU-prioritás és a legfeljebb Normál I/O-prioritás; minden máshoz továbbra is a ThreadPilot kell. A víruskereső vagy a csalásgátló reagálhat erre a Windows-beállításra.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">a prioritást a Windows is beállítja</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">CPU-prioritás alkalmazása csak tartós terhelésnél</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">A prioritás akkor változik, ha a program a megadott ideig legalább ekkora részét használja az összes processzornak, és visszaáll, ha a terhelés ugyanennyi ideig alatta marad. A többi beállítás indításkor lép életbe. 10 másodpercenként ellenőrizve, amíg a ThreadPilot fut.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">CPU-terhelés (az összes processzor %-a)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">Tartósan (másodperc)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">Csak előnézet: rögzíti, mikor lépne működésbe, semmit nem módosít</sys:String>
-    <sys:String x:Key="Rules_AppliesCpuLoad">CPU {0}, ha a terhelés {2} mp-ig meghaladja a {1}%-ot</sys:String>
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (előnézet)</sys:String>
-    <sys:String x:Key="Rules_AppliesNothing">semmi</sys:String>
     <sys:String x:Key="Rules_Unnamed">(névtelen)</sys:String>
     <sys:String x:Key="SettingsView_ShortcutsDescription">Bármely programban működnek. Válasszon ki egy kombinációt a módosításához.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">ThreadPilot megjelenítése vagy elrejtése</sys:String>
@@ -1334,33 +1268,17 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Adatok betöltése...</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorLoadingData">Hiba az adatok betöltésekor: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectAnExecutableAnd">Válasszon végrehajtható fájlt és energiasémát</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_AddingAssociation">Társítás hozzáadása...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleCreatedAndAppliedSuccessfully">A szabály létrehozva és alkalmazva.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorAddingRule">Hiba a szabály hozzáadásakor: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo">Válassza ki a frissítendő szabályt</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableAndPowerPlanAre">A végrehajtható fájl és az energiaséma megadása kötelező</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_UpdatingRule">Szabály frissítése...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedAndAppliedSuccessfully">A szabály frissítve és alkalmazva.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorUpdatingRule">Hiba a szabály frissítésekor: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedSuccessfully">A szabály frissítve.</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo2">Válassza ki az eltávolítandó szabályt</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RemovingRule">Szabály eltávolítása...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleRemovedSuccessfully">A szabály eltávolítva</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorRemovingRule">Hiba a szabály eltávolításakor: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectADefaultPower">Válasszon alapértelmezett energiasémát</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SettingDefaultPowerPlan">Alapértelmezett energiaséma beállítása...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_DefaultPowerPlanSetSuccessfully">Az alapértelmezett energiaséma beállítva</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSettingDefaultPowerPlan">Hiba az alapértelmezett energiaséma beállításakor: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStartingAutomationMonitoring">Hiba az automatizálás figyelésének indításakor: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStoppingAutomationMonitoring">Hiba az automatizálás figyelésének leállításakor: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SavingConfiguration">Konfiguráció mentése...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ConfigurationSavedAndActive">A konfiguráció mentve és aktív.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSavingConfiguration">Hiba a konfiguráció mentésekor: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectExecutableFile">Végrehajtható fájl kiválasztása</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedFileIsNotA">A kiválasztott fájl nem érvényes végrehajtható fájl</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedExecutable">Kiválasztott végrehajtható fájl: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSelectingExecutable">Hiba a végrehajtható fájl kiválasztásakor: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableSelectionCleared">A végrehajtható fájl kijelölése törölve</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanChangedFor">Az energiaséma módosult: {0} ehhez: {1}</sys:String>
     <sys:String x:Key="Msg_Process_InitializingCpuTopologyAndPower">Processzortopológia és energiasémák előkészítése...</sys:String>
     <sys:String x:Key="Msg_Process_FailedToInitialize">Az előkészítés sikertelen: {0}</sys:String>
@@ -1578,7 +1496,6 @@
     <sys:String x:Key="Msg_PowerPlan_SwitchToAnotherPowerPlan">Az aktív séma törlése előtt váltson másik energiasémára.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CouldNotDeletePowerPlan">Nem törölhető a következő energiaséma: {0}. Lehet, hogy a Windows nem engedi az eltávolítását.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_ErrorDeletingPowerPlan">Hiba az energiaséma törlésekor: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_NoExecutableSelected">Nincs kiválasztott végrehajtható fájl</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToAddRuleIt">Nem sikerült hozzáadni a szabályt - lehet, hogy már létezik</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToUpdateRule">Nem sikerült frissíteni a szabályt</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToRemoveRule">Nem sikerült eltávolítani a szabályt</sys:String>
@@ -1784,8 +1701,6 @@
     <sys:String x:Key="Msg_Performance_MetricsStopped">Leállítva</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} minta</sys:String>
     <sys:String x:Key="PerformanceView_Loading">Diagnosztika betöltése…</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Szabály hozzáadása minden játékhoz</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Egyetlen szabály a ThreadPilot által felismert összes játékhoz: a játék indulásakor, mentéskor pedig a már futó játékokra is érvényes. Az adott játékra vonatkozó szabály beállításonként elsőbbséget élvez. Ha egy játékot ki szeretne hagyni, adja hozzá a(z) „Soha nem gyorsítandó játékok” listához itt: Finomhangolás &gt; Game Boost; az ott kézzel hozzáadott játékok is számítanak. Az Intel APO játékok megtartják CPU-magjaikat.</sys:String>
     <sys:String x:Key="Rules_AllGames">Minden játék</sys:String>
     <sys:String x:Key="Rules_SavedMasks">Mentettek</sys:String>
     <sys:String x:Key="Rules_ColPriority">CPU-prioritás</sys:String>
@@ -1897,9 +1812,7 @@
     <sys:String x:Key="Rules_ModeNeedsPlan">Előbb válasszon energiasémát: az energiaüzemmód azzal együtt jár.</sys:String>
     <sys:String x:Key="Rules_OverriddenLoad">A folyamatszabálynak processzorterhelési feltétele is van ({0}% felett). Megmarad; a fenti prioritás a sémaszabályé.</sys:String>
     <sys:String x:Key="Rules_OverriddenWindows">A folyamatszabály a Windowstól is kéri a prioritás beállítását. Ez megmarad; a fenti prioritás a sémaszabályé.</sys:String>
-    <sys:String x:Key="Rules_StatusNotApplied">Még nem lett alkalmazva</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Alkalmazva</sys:String>
-    <sys:String x:Key="Rules_StatusDisabled">Letiltva</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">Sikertelen: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">hozzáférés megtagadva</sys:String>
     <sys:String x:Key="Rules_StatusProtected">folyamatvédelem blokkolta</sys:String>
@@ -1952,7 +1865,6 @@
     <sys:String x:Key="Interrupts_PlacementRssFormat">Hálózati RSS, a megszakítás-affinitástól függetlenül: {0}</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Magok: {0} · Szálak: {1} · SMT bekapcsolva</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Magok: {0} · Szálak: {1} · SMT kikapcsolva</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Szabályok: {0} · Alkalmazva: {1} · Sikertelen: {2}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">A javaslat szerint: {0} / {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">A játéktól elvett CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">{0} háttérbe helyezése</sys:String>
@@ -2003,7 +1915,6 @@
     <sys:String x:Key="PowerMode_Efficiency">Legjobb energiahatékonyság</sys:String>
     <sys:String x:Key="PowerMode_Balanced">Kiegyensúlyozott</sys:String>
     <sys:String x:Key="PowerMode_Performance">Legjobb teljesítmény</sys:String>
-    <sys:String x:Key="PowerMode_Unchanged">Maradjon így</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Energiagazdálkodási mód: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">A Windows nem módosította az energiagazdálkodási módot.</sys:String>
     <sys:String x:Key="ProcessView_AttentionToggle">Ellenőrzendő folyamatok kiemelése</sys:String>
