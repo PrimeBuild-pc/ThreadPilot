@@ -111,21 +111,24 @@
                            Margin="0,0,0,4"/>
                 <TextBlock Text="{Binding PageSummary}"
                            Style="{StaticResource PageSubtitleTextStyle}"/>
-                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                    <TextBlock Text="{DynamicResource SystemTweaksView_Status}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
-                    <TextBlock Text="{Binding RefreshStatusText}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="6,0,10,0"/>
-                    <ProgressBar Width="100" Height="4" VerticalAlignment="Center"
-                                 IsIndeterminate="{Binding IsRefreshing}"
-                                 Visibility="{Binding IsRefreshing, Converter={StaticResource BooleanToVisibilityConverter}}"/>
-                </StackPanel>
-                <WrapPanel Margin="0,10,0,0">
-                    <ui:Button Icon="{ui:SymbolIcon CheckmarkCircle24}"
+                <!-- The outcome of the last action sits beside the buttons that cause it, and wraps below them when it is long. -->
+                <WrapPanel Margin="0,12,0,0">
+                    <ui:Button Appearance="Primary"
+                               Icon="{ui:SymbolIcon CheckmarkCircle24}"
                                Content="{Binding ApplySuggestedText}"
                                Command="{Binding ApplySuggestedCommand}"
                                Margin="0,0,8,0"/>
                     <ui:Button Icon="{ui:SymbolIcon ArrowUndo24}"
                                Content="{DynamicResource SystemTweaksView_UndoSuggested}"
-                               Command="{Binding UndoSuggestedCommand}"/>
+                               Command="{Binding UndoSuggestedCommand}"
+                               Margin="0,0,16,0"/>
+                    <TextBlock Text="{Binding RefreshStatusText}"
+                               Style="{StaticResource DescriptionStyle}"
+                               VerticalAlignment="Center"
+                               Margin="0,4,12,4"/>
+                    <ProgressBar Width="100" Height="4" VerticalAlignment="Center"
+                                 IsIndeterminate="{Binding IsRefreshing}"
+                                 Visibility="{Binding IsRefreshing, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                 </WrapPanel>
             </StackPanel>
             <ui:Button Grid.Column="1"
@@ -141,13 +144,14 @@
         <ScrollViewer Grid.Row="1"
                       VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled">
-            <StackPanel MaxWidth="980" HorizontalAlignment="Stretch" Margin="0,0,12,12">
+            <!-- A limited column, not a StackPanel with a MaxWidth: that one is centred, out of line with the header. -->
+            <Grid Margin="0,0,12,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="980"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
             <!-- Game Boost: CPU Sets for the game and selected background apps while a game runs; off restores at once. -->
-            <Border Background="{DynamicResource CardSurfaceBrush}"
-                    BorderBrush="{DynamicResource BorderSubtleBrush}"
-                    BorderThickness="1"
-                    CornerRadius="6"
-                    Padding="16,12"
+            <Border Style="{StaticResource SettingRowStyle}"
                     Margin="0,0,0,12"
                     Visibility="{Binding IsGameBoostAvailable, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <StackPanel>
@@ -163,26 +167,22 @@
                                        AutomationProperties.Name="{DynamicResource GameBoost_Title}"
                                        AutomationProperties.HelpText="{DynamicResource GameBoost_Description}"/>
                             </StackPanel>
-                            <TextBlock Text="{DynamicResource GameBoost_Summary}"
-                                       FontSize="12"
-                                       Foreground="{DynamicResource TextSecondaryBrush}"
-                                       TextWrapping="Wrap"
-                                       Margin="0,2,0,0"/>
-                            <Button Content="{DynamicResource GameDiagnostics_Inspect}" HorizontalAlignment="Left" Command="{Binding InspectGameCommand}" Margin="0,6"/>
-                            <StackPanel Visibility="{Binding GameDiagnostics, Converter={StaticResource StringToVisibilityConverter}}">
-                                <TextBox x:Name="ReportPreview" Text="{Binding GameDiagnostics, Mode=OneWay}" TextWrapping="Wrap" AcceptsReturn="True" AutomationProperties.Name="{DynamicResource GameDiagnostics_Export}"/>
-                                <Button Content="{DynamicResource GameDiagnostics_Export}" Click="ExportReport" HorizontalAlignment="Left" Margin="0,4"/>
-                            </StackPanel>
+                            <TextBlock Text="{DynamicResource GameBoost_Summary}" Style="{StaticResource DescriptionStyle}"/>
                             <TextBlock Text="{Binding GameBoostDecisionText}"
                                        FontSize="12"
                                        Foreground="{DynamicResource TextPrimaryBrush}"
                                        TextWrapping="Wrap"
                                        Margin="0,6,0,0"/>
+                            <Button Content="{DynamicResource GameDiagnostics_Inspect}" HorizontalAlignment="Left" Command="{Binding InspectGameCommand}" Margin="0,8,0,0"/>
+                            <StackPanel Margin="0,8,0,0" Visibility="{Binding GameDiagnostics, Converter={StaticResource StringToVisibilityConverter}}">
+                                <TextBox x:Name="ReportPreview" Text="{Binding GameDiagnostics, Mode=OneWay}" TextWrapping="Wrap" AcceptsReturn="True" AutomationProperties.Name="{DynamicResource GameDiagnostics_Export}"/>
+                                <Button Content="{DynamicResource GameDiagnostics_Export}" Click="ExportReport" HorizontalAlignment="Left" Margin="0,4"/>
+                            </StackPanel>
                         </StackPanel>
                         <ToggleButton Grid.Column="1"
                                       Style="{StaticResource Win11ToggleSwitchStyle}"
                                       IsChecked="{Binding GameBoostEnabled, Mode=TwoWay}"
-                                      VerticalAlignment="Center"
+                                      VerticalAlignment="Top"
                                       Margin="10,0,0,0"
                                       AutomationProperties.Name="{DynamicResource GameBoost_Title}"/>
                     </Grid>
@@ -236,12 +236,8 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{DynamicResource GameBoost_AboveNormal_Name}" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
-                                    <TextBlock Text="{DynamicResource GameBoost_AboveNormal_Description}"
-                                               FontSize="12"
-                                               Foreground="{DynamicResource TextSecondaryBrush}"
-                                               TextWrapping="Wrap"
-                                               Margin="0,2,0,0"/>
+                                    <TextBlock Text="{DynamicResource GameBoost_AboveNormal_Name}" Style="{StaticResource SettingTitleStyle}"/>
+                                    <TextBlock Text="{DynamicResource GameBoost_AboveNormal_Description}" Style="{StaticResource DescriptionStyle}"/>
                                 </StackPanel>
                                 <ToggleButton Grid.Column="1"
                                               Style="{StaticResource Win11ToggleSwitchStyle}"
@@ -257,12 +253,8 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{DynamicResource GameBoost_NetworkPriority_Name}" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
-                                    <TextBlock Text="{DynamicResource GameBoost_NetworkPriority_Description}"
-                                               FontSize="12"
-                                               Foreground="{DynamicResource TextSecondaryBrush}"
-                                               TextWrapping="Wrap"
-                                               Margin="0,2,0,0"/>
+                                    <TextBlock Text="{DynamicResource GameBoost_NetworkPriority_Name}" Style="{StaticResource SettingTitleStyle}"/>
+                                    <TextBlock Text="{DynamicResource GameBoost_NetworkPriority_Description}" Style="{StaticResource DescriptionStyle}"/>
                                 </StackPanel>
                                 <ToggleButton Grid.Column="1"
                                               Style="{StaticResource Win11ToggleSwitchStyle}"
@@ -278,12 +270,8 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{DynamicResource GameBoost_ReleaseOnSwitch_Name}" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
-                                    <TextBlock Text="{DynamicResource GameBoost_ReleaseOnSwitch_Description}"
-                                               FontSize="12"
-                                               Foreground="{DynamicResource TextSecondaryBrush}"
-                                               TextWrapping="Wrap"
-                                               Margin="0,2,0,0"/>
+                                    <TextBlock Text="{DynamicResource GameBoost_ReleaseOnSwitch_Name}" Style="{StaticResource SettingTitleStyle}"/>
+                                    <TextBlock Text="{DynamicResource GameBoost_ReleaseOnSwitch_Description}" Style="{StaticResource DescriptionStyle}"/>
                                 </StackPanel>
                                 <ToggleButton Grid.Column="1"
                                               Style="{StaticResource Win11ToggleSwitchStyle}"
@@ -321,12 +309,7 @@
             <ItemsControl ItemsSource="{Binding TweakItems}" HorizontalAlignment="Stretch">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Background="{DynamicResource CardSurfaceBrush}"
-                                BorderBrush="{DynamicResource BorderSubtleBrush}"
-                                BorderThickness="1"
-                                CornerRadius="6"
-                                Padding="16,12"
-                                Margin="0,0,0,4">
+                        <Border Style="{StaticResource SettingRowStyle}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
@@ -358,19 +341,40 @@
                                 </TextBlock>
 
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding Name}" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                    <TextBlock Text="{Binding Description}"
-                                               FontSize="12"
-                                               Foreground="{DynamicResource TextSecondaryBrush}"
-                                               TextWrapping="Wrap"
-                                               Margin="0,2,0,0"/>
-                                    <TextBlock Text="{Binding StatusText}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}"
+                                    <TextBlock Text="{Binding Name}" Style="{StaticResource SettingTitleStyle}"/>
+                                    <TextBlock Text="{Binding Description}" Style="{StaticResource DescriptionStyle}"/>
+                                    <TextBlock Text="{Binding StatusText}" Style="{StaticResource DescriptionStyle}"
                                                Visibility="{Binding IsGuidedAction, Converter={StaticResource BooleanToVisibilityConverter}}"/>
-                                    <TextBlock Text="{Binding ErrorMessage}"
-                                               FontSize="12"
-                                               Foreground="{DynamicResource ErrorTextBrush}"
-                                               TextWrapping="Wrap"
-                                               Visibility="{Binding ErrorMessage, Converter={StaticResource StringToVisibilityConverter}}"/>
+                                    <!-- Red and the error icon only when something failed; a setting this PC does not have is a plain note. -->
+                                    <DockPanel Margin="0,4,0,0"
+                                               Visibility="{Binding ErrorMessage, Converter={StaticResource StringToVisibilityConverter}}">
+                                        <ui:SymbolIcon DockPanel.Dock="Left" FontSize="14" VerticalAlignment="Top" Margin="0,1,6,0">
+                                            <ui:SymbolIcon.Style>
+                                                <Style TargetType="ui:SymbolIcon">
+                                                    <Setter Property="Symbol" Value="ErrorCircle16"/>
+                                                    <Setter Property="Foreground" Value="{DynamicResource ErrorTextBrush}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsUnsupported}" Value="True">
+                                                            <Setter Property="Symbol" Value="Info16"/>
+                                                            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </ui:SymbolIcon.Style>
+                                        </ui:SymbolIcon>
+                                        <TextBlock Text="{Binding ErrorMessage}" Margin="0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock" BasedOn="{StaticResource DescriptionStyle}">
+                                                    <Setter Property="Foreground" Value="{DynamicResource ErrorTextBrush}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsUnsupported}" Value="True">
+                                                            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </DockPanel>
                                 </StackPanel>
 
                                 <ToggleButton Grid.Column="2"
@@ -419,6 +423,7 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
             </StackPanel>
+            </Grid>
         </ScrollViewer>
     </Grid>
 </UserControl>

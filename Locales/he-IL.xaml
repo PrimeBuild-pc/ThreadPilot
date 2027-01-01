@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">פעילות</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">מה ThreadPilot שינה, ומה נכשל.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">חיפוש:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">קטגוריה:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">רמה:</sys:String>
-    <sys:String x:Key="LogViewerView_From">מתאריך:</sys:String>
-    <sys:String x:Key="LogViewerView_To">עד:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">חיפוש</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">רמה</sys:String>
+    <sys:String x:Key="LogViewerView_From">מתאריך</sys:String>
+    <sys:String x:Key="LogViewerView_To">עד</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">רענן</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">נקה תצוגה</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">ייצא פעילות</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">נקה קובצי אבחון</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">מחק קובצי אבחון ישנים</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">פתח תיקיית אבחון</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">קובצי אבחון</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">חיפוש ברשומות היומן</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">סינון לפי קטגוריה</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">סינון לפי רמת יומן</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">קטגוריה</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">הודעה</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">פרטים</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">מידע</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">הצלחה</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">אזהרה</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">קריטי</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">ביצועים</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">בטיחות</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">העתק רשומה</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">רענן</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">אין רשומות יומן להצגה</sys:String>
@@ -82,28 +87,23 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">פרטי פעילות</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">חותמת זמן:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">מצב:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">הודעה:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">פרטים:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">מזהה מתאם:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">לא נבחרה רשומת יומן</sys:String>
     <sys:String x:Key="LogViewerView_Files">קבצים:</sys:String>
     <sys:String x:Key="LogViewerView_Size">גודל:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">אבחון באגים</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">גודל מרבי (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">שמירה (ימים):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">גודל מרבי (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">שמירה (ימים)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">שמור הגדרות</sys:String>
     
     <!-- MasksView -->
     <sys:String x:Key="MasksView_Title">מסכות מעבד</sys:String>
     <sys:String x:Key="MasksView_Subtitle">בחירות ליבות לשימוש חוזר בתהליכים ובכללים.</sys:String>
-    <sys:String x:Key="MasksView_New">חדש</sys:String>
+    <sys:String x:Key="MasksView_New">חדשה</sys:String>
     <sys:String x:Key="MasksView_Delete">מחק</sys:String>
     <sys:String x:Key="MasksView_Duplicate">שכפל מסכה</sys:String>
     <sys:String x:Key="MasksView_Info">פרטי מסכה</sys:String>
-    <sys:String x:Key="MasksView_Name">שם:</sys:String>
-    <sys:String x:Key="MasksView_Description">תיאור:</sys:String>
+    <sys:String x:Key="MasksView_Name">שם</sys:String>
+    <sys:String x:Key="MasksView_Description">תיאור</sys:String>
     <sys:String x:Key="MasksView_Enabled">מופעל</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">ברירת מחדל</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">נבחרת מראש כש-ThreadPilot זקוק למסכת גיבוי או בעת יצירת כללים לתהליך. היא אינה מחילה זיקת מעבד אוטומטית.</sys:String>
@@ -182,14 +182,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">החלפת תוכנית Windows הפעילה או ייבוא קובצי ‎.pow.</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">תוכניות צריכת החשמל של Windows</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">בחר את תוכנית Windows להפעלה.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">הגדר כתוכנית Windows פעילה</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">החלפת תוכנית החשמל הפעילה של Windows לתוכנית שנבחרה</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">הפעל</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">רענן תוכניות</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">רענון רשימת תוכניות החשמל הזמינות</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">תוכניות חשמל מותאמות אישית</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">קובצי ‎.pow מקומיים מוכנים לייבוא ל-Windows.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">ייבא ‎.pow שנבחר</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">ייבוא קובץ ‎.pow המותאם שנבחר ל-Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">ייבא</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">הוסף קובץ ‎.pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">הוספת קובץ תוכנית חשמל חדש לספרייה המותאמת</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">רוצה עוד תוכניות?</sys:String>
@@ -200,54 +198,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">כללים</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">ניטור האוטומציה עוקב אחר הפעלה ועצירה של תהליכים ומחיל את כללי תוכנית החשמל, מסכת המעבד והעדיפות שהוגדרו.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">עורך הכללים</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">צור כלל מקובץ הפעלה או מתהליך פעיל כדי להפוך לאוטומטיים את תוכנית החשמל, מסכת המעבד והעדיפות.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">קובץ הפעלה להתאמה:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">התאמה לפי נתיב</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">התאמת תהליכים לפי נתיב מלא ולא רק לפי שם קובץ ההפעלה</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">עיון בקובץ הפעלה</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">לחץ לבחירת קובץ הפעלה (‎.exe) מהמחשב</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">בחר קובץ הפעלה. התאמה לפי נתיב מדויקת יותר; התאמה לפי שם חלה על כל תהליך עם אותו שם קובץ.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">שימוש בתהליך פעיל:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">בחר תהליך שפועל כעת כדי להשתמש בקובץ ההפעלה שלו</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">שימוש בתהליך פעיל</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">השתמש בתהליך שנבחר</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">שימוש בקובץ ההפעלה של התהליך הפעיל שנבחר</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">תוכנית החשמל של הכלל (החלפה גלובלית):</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">כשהכלל מתאים, Windows מחליף את תוכנית החשמל הפעילה בכל המערכת.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">מסכת המעבד של הכלל:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">אופציונלי: בחר מסכת מעבד להחלה כשהתהליך מתחיל</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">עדיפות הכלל</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">עדכן</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">אופציונלי: בחר את עדיפות התהליך להחלה כשהוא מתחיל</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">עדיפות השיוך:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">שיוכים בעדיפות גבוהה יותר קודמים כשכמה מתאימים</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">הוסף כלל</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">עדכן את הכלל שנבחר</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">עדכון השיוך שנבחר</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">נקה בחירה</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">כלל חדש</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">הוסף ככלל חדש</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">ניקוי קובץ ההפעלה שנבחר</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">כללים נוכחיים</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">מה ThreadPilot מחיל אוטומטית כשתהליך מתחיל.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">הסר</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">הסרת השיוך שנבחר</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">תוכנית חשמל ברירת מחדל (כשאף כלל לא מתאים)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">תוכנית החשמל לשימוש כשאין תהליכים משויכים פעילים:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">הגדר תוכנית ברירת מחדל</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">תוכנית החשמל לשימוש כשאין תהליכים משויכים פעילים</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">התוכנית שהייתה פעילה לפני הכלל</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">הגדרות ניטור האוטומציה</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">השהיית החלפת תוכנית (ms):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">שמור תצורה</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">השהיית החלפת תוכנית (ms)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">אין עדיין כללי אוטומציה</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">מצב:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">מנטר</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">ניטור</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">התחל ניטור אוטומציה</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">עצור ניטור אוטומציה</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">מוחל על כל תהליך מתאים כשכלל האוטומציה פועל.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">מוחל רק על תהליכים מתאימים; אינו משנה את תוכנית החשמל הגלובלית של Windows.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">קובץ ההפעלה שנבחר:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">תיאור:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">שירות האוטומציה</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">החלפת תוכנית חשמל</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">כללי תהליכים</sys:String>
@@ -277,9 +255,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">קובץ הפעלה</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">תוכנית חשמל</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">מסכת מעבד</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">עדיפות</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">תיאור</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">עדיפות תהליך:</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">תהליכים</sys:String>
@@ -413,7 +389,7 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">הגדרות היישום</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">התראות, מגש מערכת, הפעלה ושפה.</sys:String>
+    <sys:String x:Key="SettingsView_Subtitle">השינויים נכנסים לתוקף אחרי השמירה. השפה וערכת הנושא מוצגות מיד בתצוגה מקדימה.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">התראות</sys:String>
     <sys:String x:Key="SettingsView_EnableNotifications">הפעל התראות</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevel">רמת התראות</sys:String>
@@ -422,6 +398,7 @@
     <sys:String x:Key="SettingsView_NotificationLevelSilent">שקט</sys:String>
     <sys:String x:Key="SettingsView_QuietDuringGameBoost">בזמן Game Boost, שלח התראות בשקט למרכז ההתראות</sys:String>
     <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">פתח את הגדרות ההתראות של Windows</sys:String>
+    <sys:String x:Key="SettingsView_WindowsNotificationsHint">הצליל, המשך והעדיפות נקבעים ב-Windows.</sys:String>
     <sys:String x:Key="SettingsView_EnableToast">התראות Windows לאירועים אוטומטיים</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">סוגי התראות</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">שינויי תוכנית חשמל</sys:String>
@@ -438,7 +415,7 @@
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">אפס שינויי תהליכים ביציאה</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">משחזר ביציאה מהיישום את הקצאות המעבד והעדיפויות ש-ThreadPilot שינה.</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">העדפות בסיסיות</sys:String>
+    <sys:String x:Key="SettingsView_BasicPreferences">כללי</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">הפעל עם Windows</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">הפעלה אוטומטית של ThreadPilot כש-Windows עולה</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">מצב השפעה נמוכה ברקע</sys:String>
@@ -471,7 +448,7 @@
     <sys:String x:Key="SettingsView_LanguageDescription">החלת שפת תצוגה על כל ממשק היישום.</sys:String>
     
     <sys:String x:Key="SettingsView_RulesAutomation">כללים ואוטומציה</sys:String>
-    <sys:String x:Key="SettingsView_RuleAutoApply">החלה אוטומטית של כללים שמורים</sys:String>
+    <sys:String x:Key="SettingsView_TabRules">כללים ומעבד</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">החל כללים שמורים כשתהליכים מתאימים מתחילים</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">מחיל כללים שמורים ומופעלים כל עוד ThreadPilot פועל. אינו מתקין Windows Service ואינו משתמש בהתמדה דרך הרישום/IFEO.</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControl">שליטה משורת הפקודה (tp)</sys:String>
@@ -480,12 +457,12 @@
     <sys:String x:Key="SettingsView_WmiDescription">שימוש ב-Windows Management Instrumentation לאירועי הפעלה ועצירה של תהליכים</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">הפעל תשאול גיבוי</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">שימוש בתשאול מחזורי כגיבוי כשאירועי WMI נכשלים</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">מרווח תשאול (ms):</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">תשאול גיבוי (ms):</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">מרווח רענון של רשימת התהליכים</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">מרווח תשאול הגיבוי</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">מתקדם</sys:String>
     <sys:String x:Key="SettingsView_NotificationHistory">הפעל היסטוריית התראות</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">מספר פריטים מרבי:</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">מספר פריטים מרבי בהיסטוריה</sys:String>
     <sys:String x:Key="SettingsView_DebugLogging">הפעל רישום ניפוי באגים</sys:String>
     <sys:String x:Key="SettingsView_PerformanceCounters">הפעל מוני ביצועים</sys:String>
     
@@ -496,7 +473,7 @@
     <sys:String x:Key="SettingsView_ReportIssue">דווח על בעיה</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">ניקוי לפני הסרה</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">הסרת נתונים חיצוניים ושחזור Windows לפני הסרת חבילת Store.</sys:String>
-    <sys:String x:Key="SettingsView_About">עדכונים ואודות</sys:String>
+    <sys:String x:Key="SettingsView_About">אודות</sys:String>
     <sys:String x:Key="SettingsView_Copyright">כל הזכויות שמורות © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">License: AGPLv3</sys:String>
     <sys:String x:Key="SettingsView_CheckUpdates">בדוק עדכונים</sys:String>
@@ -505,11 +482,13 @@
     <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">כלול גרסאות מוקדמות</sys:String>
     <sys:String x:Key="SettingsView_LatestVersion">הגרסה האחרונה:</sys:String>
     <sys:String x:Key="SettingsView_LastUpdateCheck">נבדק לאחרונה:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">בדיקה לפי דרישה דרך GitHub Releases הרשמי.</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">שימוש בגרסאות הרשמיות ב-GitHub.</sys:String>
     
     <sys:String x:Key="SettingsView_ResetDefaults">אפס לברירות מחדל</sys:String>
+    <sys:String x:Key="SettingsView_ResetDescription">מחזיר את כל ההגדרות לערכים המקוריים, כולל שפה, קיצורי מקשים ורשימות Game Boost. הכללים והמסכות נשמרים. סופי רק אחרי השמירה.</sys:String>
     <sys:String x:Key="SettingsView_ExportConfig">ייצא תצורה</sys:String>
     <sys:String x:Key="SettingsView_ImportConfig">ייבא תצורה</sys:String>
+    <sys:String x:Key="SettingsView_BackupDescription">שמור הגדרות וכללים בקובץ, או טען אותם מקובץ.</sys:String>
     <sys:String x:Key="SettingsView_SaveSettings">שמור הגדרות</sys:String>
     <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">ערכת הנושא שונתה ל{0}.</sys:String>
@@ -535,9 +514,7 @@
     <sys:String x:Key="Settings_StatusTestSent">התראת בדיקה נשלחה</sys:String>
     <sys:String x:Key="Settings_StatusErrorTestFormat">שגיאה בשליחת התראת בדיקה: {0}</sys:String>
     <sys:String x:Key="Settings_StatusLoading">טוען הגדרות...</sys:String>
-    <sys:String x:Key="Settings_StatusLoaded">ההגדרות נטענו</sys:String>
     <sys:String x:Key="Settings_StatusErrorLoadingFormat">שגיאה בטעינת ההגדרות: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusSynchronized">ההגדרות סונכרנו</sys:String>
     <sys:String x:Key="Settings_StatusCheckingUpdates">בודק עדכונים...</sys:String>
     <sys:String x:Key="Settings_StatusLatestUnknown">לא ניתן לקבוע את הגרסה האחרונה.</sys:String>
     <sys:String x:Key="Settings_StatusNewVersionFormat">גרסה חדשה זמינה: {0}</sys:String>
@@ -552,8 +529,6 @@
     <sys:String x:Key="Settings_StatusDownloadingUpdate">מוריד ומאמת את העדכון...</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallerStarted">מתקין העדכון הופעל.</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallFailedFormat">התקנת העדכון נכשלה: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusModified">ההגדרות שונו</sys:String>
-    <sys:String x:Key="Settings_StatusMatchSaved">ההגדרות תואמות את התצורה השמורה</sys:String>
     <sys:String x:Key="Settings_LanguageSimplifiedChinese">סינית פשוטה</sys:String>
     <sys:String x:Key="Settings_LanguageEnglish">אנגלית</sys:String>
     <sys:String x:Key="Settings_LanguageItalian">איטלקית</sys:String>
@@ -594,7 +569,6 @@
     <sys:String x:Key="SystemTweaksView_RefreshAll">רענן הכול</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">רענון מצב כל ההתאמות</sys:String>
     <sys:String x:Key="SystemTweaksView_TweakTooltip">הפעלה או כיבוי של התאמת Windows זו</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">מצב</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">מניעת חניית ליבות</sys:String>
@@ -606,7 +580,7 @@
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Desc">תכונת Prefetch של Windows לטעינה מהירה יותר של יישומים</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">ויסות צריכת חשמל</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">ויסות צריכת החשמל של Windows לחיסכון באנרגיה</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">מכבה את ויסות צריכת החשמל של Windows לביצועים יציבים</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">קטגוריית תזמון גבוהה</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">עדיפות תזמון גבוהה ליישומי משחקים</sys:String>
     <sys:String x:Key="SystemTweak_MenuShowDelay_Name">השהיית הצגת תפריטים</sys:String>
@@ -873,7 +847,8 @@
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (תצוגה מקדימה)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">כלום</sys:String>
     <sys:String x:Key="Rules_Unnamed">(ללא שם)</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">קיצורי דרך גלובליים</sys:String>
+    <sys:String x:Key="SettingsView_Shortcuts">קיצורי מקשים</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutsDescription">פועלים בכל תוכנה. בחר צירוף מקשים כדי לשנות אותו.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">הצג או הסתר את ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">הפעל או כבה את ניטור האוטומציה</sys:String>
     <sys:String x:Key="SettingsView_ShortcutPerformance">עבור לתוכנית „ביצועים גבוהים”</sys:String>
@@ -881,8 +856,8 @@
     <sys:String x:Key="SettingsView_ShortcutTweaks">פתח את התאמות המערכת</sys:String>
     <sys:String x:Key="SettingsView_ShortcutApplyGameMask">החל מסכת מעבד על המשחק שבחזית</sys:String>
     <sys:String x:Key="SettingsView_ShortcutClearGameMask">נקה את מסכת המעבד מהמשחק שבחזית</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMask">מסכת מעבד לקיצור הדרך</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">משמשת את קיצור הדרך שמחיל מסכה על המשחק שבחזית בלי לצאת ממנו.</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMask">מסכת מעבד לקיצור המקשים</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">משמשת את קיצור המקשים "החל מסכת מעבד על המשחק שבחזית". אם לא נבחרה מסכה, קיצור זה לא מחיל דבר.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutKey">מקש קיצור</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">לא ניתן להשתמש ב-{0}. בחר מקש עם מקש צירוף ושילוב פנוי.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>
@@ -1237,6 +1212,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">מוסיף קובץ של תוכנית צריכת חשמל מותאמת אישית...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">תוכנית צריכת החשמל המותאמת אישית נוספה לספרייה.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">מוחק את תוכנית צריכת החשמל {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">למחוק את התוכנית “{0}” מ-Windows? לא ניתן לבטל פעולה זו.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">תוכנית צריכת החשמל שנמחקה: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">תוכניות צריכת החשמל רועננו.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">טוען נתונים...</sys:String>
@@ -1684,6 +1660,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">ליבות פיזיות ({0}) - {1} ליבות</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">ניקוי ThreadPilot לפני הסרת ההתקנה</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">בחירת מסכה כאן רק עורכת את ההגדרה הקבועה מראש. זיקת המעבד לא משתנה עד שתחיל אותה על תהליך או תשמור אותה בכלל תהליך.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">מסכות לבדיקה</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">בשימוש</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">מדדים חיים:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">עדכון מדדים אחרון:</sys:String>
@@ -1696,6 +1673,7 @@
     <sys:String x:Key="Rules_AllGames">כל המשחקים</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">טרם הוחל</sys:String>
     <sys:String x:Key="Rules_StatusApplied">הוחל</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">מושבת</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">נכשל: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">הגישה נדחתה</sys:String>
     <sys:String x:Key="Rules_StatusProtected">נחסם על ידי הגנת התהליך</sys:String>
@@ -1775,6 +1753,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">מונע מ-Windows לכבות התקני USB, רשת ואחרים כדי לחסוך בחשמל. פועל כל הזמן עד לשחזור.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">שחזור חיסכון בחשמל בהתקנים</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">מפעיל מחדש את החיסכון בחשמל רק בהתקנים ש-ThreadPilot שינה.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">חיסכון בחשמל בהתקנים</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">מחזיקה את המעבד ב-100% עם core parking כבוי, ומכבה את החיסכון בחשמל של התוכנית (USB, PCI Express, דיסקים, אלחוט, מסך, שינה).&#10;&#10;זו אינה האצת FPS כללית: קשרו אותה למשחק אחד והשוו. ה-FPS הממוצע עשוי להיות מעט נמוך יותר; שפטו לפי 1% low וזמן פריים. צפו ליותר חום וצריכת חשמל.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">כמו Anti-stutter, וגם משאירה את כל הליבות ערות (C-States כבוי).&#10;&#10;הטמפרטורה וצריכת החשמל במנוחה גבוהות יותר, ויש מעבדים שמגיעים ל-boost נמוך יותר. הימנעו ממנה במחשב נייד על סוללה. בדקו לכל משחק בנפרד.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">כרגע Windows רשאי לכבות {0} התקנים כדי לחסוך בחשמל (USB, רשת ואחרים).&#10;&#10;לבטל זאת? זה לא חלק מתוכנית חשמל: זה פועל כל הזמן, גם בלי משחק, עד שתשחזרו כאן.</sys:String>

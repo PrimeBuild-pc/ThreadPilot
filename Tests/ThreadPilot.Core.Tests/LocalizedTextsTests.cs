@@ -5,6 +5,7 @@ namespace ThreadPilot.Core.Tests
     using System.Text.RegularExpressions;
     using System.Windows.Controls;
     using System.Windows.Data;
+    using System.Windows.Markup;
     using Microsoft.Extensions.Logging.Abstractions;
     using ThreadPilot.Helpers;
     using ThreadPilot.Services;
@@ -65,6 +66,45 @@ namespace ThreadPilot.Core.Tests
         [InlineData(null, "")]
         public void Priority_IsShownWithTheTextOfTheMenu(object? value, string expected) =>
             Assert.Equal(expected, LocalizedTexts.Priority(value));
+
+        [Theory]
+        [InlineData("DED574B5-45A0-4F42-8737-46345C09C238", "Best performance")]
+        [InlineData("00000000-0000-0000-0000-000000000000", "Balanced")]
+        [InlineData(null, "")] // the rule leaves the mode as it is
+        [InlineData("not a mode", "")]
+        public void PowerMode_IsShownWithTheNameOfTheSelector(string? value, string expected) =>
+            Assert.Equal(expected, LocalizedTexts.PowerMode(value));
+
+        // A cell template sets the text on a TextBlock; a text column sets it on its Binding.
+        [Fact]
+        public void PowerModeText_WorksOnATextBlockAndOnAColumn()
+        {
+            string? shown = null;
+            object? columnBinding = null;
+
+            RunOnStaThread(() =>
+            {
+                var text = new TextBlock { DataContext = new { Mode = "ded574b5-45a0-4f42-8737-46345c09c238" } };
+                var column = new DataGridTextColumn();
+                var extension = new PowerModeTextExtension("Mode");
+
+                text.SetValue(TextBlock.TextProperty, extension.ProvideValue(new Target(text, TextBlock.TextProperty)));
+                columnBinding = extension.ProvideValue(new Target(column, typeof(DataGridBoundColumn).GetProperty(nameof(column.Binding))!));
+                shown = text.Text;
+            });
+
+            Assert.Equal("Best performance", shown);
+            Assert.IsType<MultiBinding>(columnBinding);
+        }
+
+        private sealed class Target(object target, object property) : IServiceProvider, IProvideValueTarget
+        {
+            public object TargetObject => target;
+
+            public object TargetProperty => property;
+
+            public object? GetService(Type serviceType) => serviceType == typeof(IProvideValueTarget) ? this : null;
+        }
 
         private static void RunOnStaThread(Action action)
         {

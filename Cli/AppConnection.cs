@@ -113,7 +113,7 @@ namespace ThreadPilot.Cli
             }
             catch (TimeoutException) when (IsAppRunning())
             {
-                return (null, Failed(parsed, "ControlOff", "ThreadPilot is running but command line control is off: turn it on in ThreadPilot, Settings > Rules & automation > Command line control (tp).", CliExitCodes.Unreachable).ExitCode);
+                return (null, Failed(parsed, "ControlOff", "ThreadPilot is running but command line control is off: turn it on in ThreadPilot, Settings > Advanced > Command line control (tp).", CliExitCodes.Unreachable).ExitCode);
             }
             catch (TimeoutException) when (startIfNeeded)
             {

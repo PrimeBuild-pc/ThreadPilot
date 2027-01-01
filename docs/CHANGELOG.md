@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- Processes: coming back to the page keeps the last disk and network values on screen and refreshes them after about a second. Before, both columns stayed empty until the next refresh.
+- Settings is split into six tabs, with one compact row for each shortcut (select the combination to change it) and refresh intervals in seconds. A reminder next to **Save settings** shows when there are changes to save, and a failed save stays on screen until the next change. **Command line control**, export, import and reset are now under **Advanced**; no setting was removed or changed.
+- Rules: one table and one editor on each tab. An open rule stays open, with its unsaved changes, when it is saved, turned on or off, or when the list reloads, and the reason a change was refused stays on screen until it no longer applies.
+- Power Plans opens with the plan in use, its power mode and what sets it. The CPU Masks, Tweaks and Activity pages follow the same look, Activity also shows its categories and states in your language, and text on switched-off controls is now visibly dimmed.
+- When a rule ends and no default plan is set, the plan it replaced comes back. Moving between charger and battery applies the power mode of the running rule to the new source and never touches a plan you chose (#198).
+- **Reset settings** goes back to the settings of a new installation: it no longer switches the app to English, turns off starting with Windows on an installed copy, or changes how saved rules assign CPUs. `tp settings reset` leaves the rules alone too.
+- Shortcuts imported from a file work at once instead of after a restart.
+- Changing the language with a saved rule open no longer empties its priorities.
+- Activity: an app left open overnight shows the entries of the new day.
+- CPU masks saved by ThreadPilot are no longer marked as made for another CPU on the PC that made them.
 - Diagnostics: in a narrow window the search box of Process Hotspots no longer disappears and the process column stays readable; the table scrolls sideways instead.
 - Interrupts: the USB controller with the mouse now has the USB core of the suggested layout to itself. Other USB controllers go to another core when enough cores are left; otherwise they share it as before. When the mouse and the default USB audio device are on the same controller, the layout says so and suggests another port.
 - Interrupts: the driver list now points out drivers with a DPC longer than 100 µs or an ISR longer than 25 µs, the limits Microsoft recommends. Moving those to another core may not help.

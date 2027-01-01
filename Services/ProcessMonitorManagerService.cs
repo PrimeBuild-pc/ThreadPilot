@@ -8,6 +8,7 @@ namespace ThreadPilot.Services
     using System.Threading;
     using System.Threading.Tasks;
     using Microsoft.Extensions.Logging;
+    using Microsoft.Win32;
     using ThreadPilot.Models;
     using ThreadPilot.Helpers;
 
@@ -39,6 +40,9 @@ namespace ThreadPilot.Services
         private bool disposed;
         private ProcessMonitorConfiguration? configuration;
         private int pendingPowerPlanReevaluation;
+
+        // The plan active before the rules took over and the one they set: only used without a default plan.
+        private (string Original, string Written)? replacedPlan;
         private readonly IPowerModeService? powerModeService;
 
         public event EventHandler<ProcessPowerPlanChangeEventArgs>? ProcessPowerPlanChanged;
@@ -50,6 +54,8 @@ namespace ThreadPilot.Services
         public string Status => this.status;
 
         public IEnumerable<ProcessModel> RunningAssociatedProcesses => this.runningAssociatedProcesses.Values.Select(tracked => tracked.Process);
+
+        private System.Windows.Forms.PowerLineStatus lastPowerLine = System.Windows.Forms.SystemInformation.PowerStatus.PowerLineStatus;
 
         public ProcessMonitorManagerService(
             IProcessMonitorService processMonitorService,
@@ -90,6 +96,7 @@ namespace ThreadPilot.Services
             this.processMonitorService.ProcessStopped += this.OnProcessStopped;
             this.processMonitorService.MonitoringStatusChanged += this.OnMonitoringStatusChanged;
             this.associationService.ConfigurationChanged += this.OnConfigurationChanged;
+            SystemEvents.PowerModeChanged += this.OnSystemPowerModeChanged;
         }
 
         public async Task StartAsync()
@@ -622,7 +629,38 @@ namespace ThreadPilot.Services
             await this.ReevaluatePowerPlanAsync(this.automationLifetime.Token);
         }
 
-        private async Task ReevaluatePowerPlanAsync(CancellationToken lifetime, bool forceDefault = false)
+        // Windows keeps a power mode for AC and one for battery: the rule in charge has to be applied to the new one too.
+        // The plan is the same for both, so one chosen by hand stays.
+        internal async Task OnPowerSourceChangedAsync()
+        {
+            await this.WaitForPowerSourceToSettle();
+            if (this.isRunning)
+            {
+                await this.ReevaluatePowerPlanAsync(this.automationLifetime.Token, modeOnly: true);
+            }
+        }
+
+        // Windows announces the change about half a second before it switches mode (measured on a Core Ultra 7 258V).
+        internal Func<Task> WaitForPowerSourceToSettle { get; set; } = () => Task.Delay(TimeSpan.FromSeconds(2));
+
+        // Windows sends the same event when the battery charge changes, which must not undo a mode chosen by hand.
+        internal bool PowerLineChanged(System.Windows.Forms.PowerLineStatus now)
+        {
+            var changed = this.lastPowerLine != now;
+            this.lastPowerLine = now;
+            return changed;
+        }
+
+        private void OnSystemPowerModeChanged(object sender, PowerModeChangedEventArgs e)
+        {
+            if (e.Mode == PowerModes.StatusChange && this.PowerLineChanged(System.Windows.Forms.SystemInformation.PowerStatus.PowerLineStatus))
+            {
+                TaskSafety.FireAndForget(this.OnPowerSourceChangedAsync(), ex =>
+                    this.logger.LogWarning(ex, "Rules not re-evaluated after a power source change"));
+            }
+        }
+
+        private async Task ReevaluatePowerPlanAsync(CancellationToken lifetime, bool forceDefault = false, bool modeOnly = false)
         {
             await this.powerPlanChangeSemaphore.WaitAsync();
             try
@@ -658,8 +696,25 @@ namespace ThreadPilot.Services
 
                 // Before the plan checks: a rule can change the mode while its plan is already the active one.
                 this.powerModeService?.ApplyRule(Guid.TryParse(association?.PowerModeGuid, out var mode) ? mode : null);
+                if (modeOnly)
+                {
+                    return;
+                }
+
+                var currentGuid = currentPowerPlan?.Guid;
+                if (this.replacedPlan is { } replaced && !string.IsNullOrEmpty(currentGuid)
+                    && !string.Equals(replaced.Written, currentGuid, StringComparison.OrdinalIgnoreCase))
+                {
+                    // Someone chose another plan since: that one stays.
+                    this.replacedPlan = null;
+                }
 
                 var planGuid = association?.PowerPlanGuid ?? configuration.DefaultPowerPlanGuid;
+                if (association == null && string.IsNullOrEmpty(planGuid))
+                {
+                    planGuid = this.replacedPlan?.Original;
+                }
+
                 if (string.IsNullOrEmpty(planGuid))
                 {
                     return;
@@ -679,6 +734,10 @@ namespace ThreadPilot.Services
                     this.logger.LogWarning("Failed to change power plan to {PowerPlanGuid}", planGuid);
                     return;
                 }
+
+                this.replacedPlan = association == null || string.IsNullOrEmpty(currentGuid)
+                    ? null
+                    : (this.replacedPlan?.Original ?? currentGuid, planGuid);
 
                 var newPowerPlan = await this.powerPlanService.GetPowerPlanByGuidAsync(planGuid);
                 this.ProcessPowerPlanChanged?.Invoke(this, new ProcessPowerPlanChangeEventArgs(
@@ -1047,6 +1106,7 @@ namespace ThreadPilot.Services
                 this.processMonitorService.ProcessStopped -= this.OnProcessStopped;
                 this.processMonitorService.MonitoringStatusChanged -= this.OnMonitoringStatusChanged;
                 this.associationService.ConfigurationChanged -= this.OnConfigurationChanged;
+                SystemEvents.PowerModeChanged -= this.OnSystemPowerModeChanged;
 
                 this.delayTimer?.Dispose();
                 this.powerPlanChangeSemaphore?.Dispose();

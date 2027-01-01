@@ -4,6 +4,9 @@ namespace ThreadPilot.Models
 
     public partial class PowerPlanModel : ObservableObject
     {
+        // The name a screen reader gives to this plan in a list.
+        public override string ToString() => this.Name;
+
         [ObservableProperty]
         private string guid = string.Empty;
 

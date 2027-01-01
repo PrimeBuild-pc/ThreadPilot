@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">Aktivitas</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">Apa yang diubah ThreadPilot, dan apa yang gagal.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">Cari:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">Kategori:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">Tingkat:</sys:String>
-    <sys:String x:Key="LogViewerView_From">Dari:</sys:String>
-    <sys:String x:Key="LogViewerView_To">Sampai:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">Cari</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">Tingkat</sys:String>
+    <sys:String x:Key="LogViewerView_From">Dari</sys:String>
+    <sys:String x:Key="LogViewerView_To">Sampai</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">Segarkan</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">Bersihkan Tampilan</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">Ekspor Aktivitas</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Bersihkan File Diagnostik</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Hapus file diagnostik lama</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">Buka Folder Diagnostik</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">File diagnostik</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">Cari entri log</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">Filter menurut kategori</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">Filter menurut tingkat log</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">Kategori</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">Pesan</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">Detail</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">Info</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">Berhasil</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">Peringatan</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">Kritis</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">Performa</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">Keamanan</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">Salin Entri</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">Segarkan</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">Tidak ada entri log untuk ditampilkan</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">Detail Aktivitas</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">Stempel waktu:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">Status:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">Pesan:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">Detail:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">ID korelasi:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">Tidak ada entri log yang dipilih</sys:String>
     <sys:String x:Key="LogViewerView_Files">File:</sys:String>
     <sys:String x:Key="LogViewerView_Size">Ukuran:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">Diagnostik Debug</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">Ukuran Maks (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">Retensi (hari):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">Ukuran Maks (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">Retensi (hari)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">Simpan Pengaturan</sys:String>
     
     <!-- MasksView -->
@@ -102,8 +102,8 @@
     <sys:String x:Key="MasksView_Delete">Hapus</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Duplikat mask</sys:String>
     <sys:String x:Key="MasksView_Info">Informasi Mask</sys:String>
-    <sys:String x:Key="MasksView_Name">Nama:</sys:String>
-    <sys:String x:Key="MasksView_Description">Deskripsi:</sys:String>
+    <sys:String x:Key="MasksView_Name">Nama</sys:String>
+    <sys:String x:Key="MasksView_Description">Deskripsi</sys:String>
     <sys:String x:Key="MasksView_Enabled">Aktif</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">Preset bawaan</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">Dipilih lebih dulu saat ThreadPilot memerlukan mask cadangan atau saat membuat aturan per proses. Tidak menerapkan afinitas CPU secara otomatis.</sys:String>
@@ -182,14 +182,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">Ganti paket Windows yang aktif atau impor file .pow.</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Paket daya Windows</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">Pilih paket Windows yang akan diaktifkan.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">Jadikan paket Windows aktif</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">Ubah paket daya Windows aktif ke paket yang dipilih</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">Aktifkan</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Segarkan paket</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Segarkan daftar paket daya yang tersedia</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">Paket daya kustom</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">File .pow lokal yang siap diimpor ke Windows.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">Impor .pow terpilih</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">Impor file .pow kustom yang dipilih ke Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">Impor</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">Tambah file .pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Tambahkan file paket daya baru ke pustaka kustom</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Paket lainnya?</sys:String>
@@ -200,54 +198,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Aturan</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">Pemantauan otomatisasi mengawasi proses yang mulai/berhenti dan menerapkan aturan paket daya, mask CPU, dan prioritas yang dikonfigurasi.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">Editor aturan</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">Buat aturan dari file eksekusi atau proses yang berjalan untuk mengotomatiskan paket daya, mask CPU, dan prioritas.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">Pencocokan file eksekusi:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">Cocokkan menurut jalur</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">Cocokkan proses menurut jalur file lengkap, bukan hanya nama file eksekusi</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">Telusuri file eksekusi</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">Klik untuk memilih file eksekusi (.exe) dari komputer Anda</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">Pilih file eksekusi. Pencocokan jalur lebih tepat; pencocokan nama berlaku untuk proses apa pun dengan nama file tersebut.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Pakai proses yang berjalan:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">Pilih proses yang berjalan untuk memakai file eksekusinya</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Pakai proses yang berjalan</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">Pakai proses terpilih</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">Pakai file eksekusi dari proses berjalan yang dipilih</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">Paket daya aturan (peralihan global):</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">Saat aturan ini cocok, Windows mengganti paket daya aktif global.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">Mask CPU aturan:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">Opsional: pilih mask CPU yang diterapkan saat proses ini mulai</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">Prioritas aturan</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">Perbarui</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">Opsional: pilih prioritas proses yang diterapkan saat proses ini mulai</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">Prioritas asosiasi:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">Asosiasi berprioritas lebih tinggi didahulukan saat beberapa cocok</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">Tambah aturan</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">Perbarui aturan terpilih</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">Perbarui asosiasi terpilih</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">Hapus pilihan</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">Aturan baru</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">Tambah sebagai aturan baru</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">Kosongkan file eksekusi terpilih</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">Aturan saat ini</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">Yang diterapkan ThreadPilot secara otomatis saat proses mulai.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">Hapus</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">Hapus asosiasi terpilih</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">Paket daya bawaan (saat tidak ada aturan yang cocok)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">Paket daya yang dipakai saat tidak ada proses terkait yang berjalan:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">Tetapkan paket daya bawaan</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">Paket daya yang dipakai saat tidak ada proses terkait yang berjalan</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">Paket yang aktif sebelum aturan</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">Pengaturan pemantauan otomatisasi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Penundaan pergantian paket daya (md):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">Simpan konfigurasi</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Penundaan pergantian paket daya (md)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Belum ada aturan otomatisasi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">Status:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">Memantau</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">Pemantauan</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">Mulai pemantauan otomatisasi</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">Hentikan pemantauan otomatisasi</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">Diterapkan ke setiap proses yang cocok saat aturan otomatisasi berjalan.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">Hanya diterapkan ke proses yang cocok; tidak mengubah paket daya Windows global.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">File eksekusi terpilih:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">Deskripsi:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">Layanan otomatisasi</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Pergantian paket daya</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Aturan proses</sys:String>
@@ -277,9 +255,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">File eksekusi</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">Paket daya</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">Mask CPU</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">Prioritas</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">Deskripsi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">Prioritas proses:</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">Proses</sys:String>
@@ -413,7 +389,7 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">Pengaturan aplikasi</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">Notifikasi, baki, permulaan, dan bahasa.</sys:String>
+    <sys:String x:Key="SettingsView_Subtitle">Perubahan berlaku setelah disimpan. Bahasa dan tema langsung dipratinjau.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">Notifikasi</sys:String>
     <sys:String x:Key="SettingsView_EnableNotifications">Aktifkan notifikasi</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevel">Tingkat notifikasi</sys:String>
@@ -422,6 +398,7 @@
     <sys:String x:Key="SettingsView_NotificationLevelSilent">Senyap</sys:String>
     <sys:String x:Key="SettingsView_QuietDuringGameBoost">Selama Game Boost, kirim notifikasi secara senyap ke Pusat Notifikasi</sys:String>
     <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Buka pengaturan notifikasi Windows</sys:String>
+    <sys:String x:Key="SettingsView_WindowsNotificationsHint">Suara, durasi, dan prioritas diatur di Windows.</sys:String>
     <sys:String x:Key="SettingsView_EnableToast">Notifikasi Windows untuk peristiwa otomatis</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">Jenis notifikasi</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">Perubahan paket daya</sys:String>
@@ -438,7 +415,7 @@
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Atur ulang perubahan proses saat keluar</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Memulihkan penetapan CPU dan prioritas yang diubah ThreadPilot saat aplikasi ditutup.</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">Preferensi dasar</sys:String>
+    <sys:String x:Key="SettingsView_BasicPreferences">Umum</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">Mulai bersama Windows</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">Mulai ThreadPilot otomatis saat Windows mulai</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">Mode latar belakang berdampak rendah</sys:String>
@@ -471,7 +448,7 @@
     <sys:String x:Key="SettingsView_LanguageDescription">Menerapkan bahasa tampilan global ke seluruh antarmuka aplikasi.</sys:String>
     
     <sys:String x:Key="SettingsView_RulesAutomation">Aturan &amp; otomatisasi</sys:String>
-    <sys:String x:Key="SettingsView_RuleAutoApply">Penerapan otomatis aturan tersimpan</sys:String>
+    <sys:String x:Key="SettingsView_TabRules">Aturan dan CPU</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">Terapkan aturan tersimpan saat proses yang cocok mulai</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">Menerapkan aturan tersimpan yang aktif selama ThreadPilot berjalan. Ini tidak memasang layanan Windows dan tidak memakai persistensi registry/IFEO.</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControl">Kontrol baris perintah (tp)</sys:String>
@@ -480,12 +457,12 @@
     <sys:String x:Key="SettingsView_WmiDescription">Pakai Windows Management Instrumentation untuk peristiwa mulai/berhenti proses</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">Aktifkan polling cadangan</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Pakai polling sebagai cadangan jika peristiwa proses WMI gagal</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">Interval polling (md):</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">Polling cadangan (md):</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">Interval penyegaran daftar proses</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">Interval polling cadangan</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">Lanjutan</sys:String>
     <sys:String x:Key="SettingsView_NotificationHistory">Aktifkan riwayat notifikasi</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">Maks. item riwayat:</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">Maks. item riwayat</sys:String>
     <sys:String x:Key="SettingsView_DebugLogging">Aktifkan pencatatan debug</sys:String>
     <sys:String x:Key="SettingsView_PerformanceCounters">Aktifkan penghitung performa</sys:String>
     
@@ -496,7 +473,7 @@
     <sys:String x:Key="SettingsView_ReportIssue">Laporkan masalah</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">Bersihkan sebelum mencopot</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">Menghapus data eksternal dan memulihkan Windows sebelum Anda menghapus paket Store.</sys:String>
-    <sys:String x:Key="SettingsView_About">Pembaruan &amp; tentang</sys:String>
+    <sys:String x:Key="SettingsView_About">Tentang</sys:String>
     <sys:String x:Key="SettingsView_Copyright">Copyright © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">License: AGPLv3</sys:String>
     <sys:String x:Key="SettingsView_CheckUpdates">Periksa pembaruan</sys:String>
@@ -505,11 +482,13 @@
     <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Sertakan pembaruan prarilis</sys:String>
     <sys:String x:Key="SettingsView_LatestVersion">Versi terbaru:</sys:String>
     <sys:String x:Key="SettingsView_LastUpdateCheck">Terakhir diperiksa:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">Memeriksa sesuai permintaan dari rilis resmi GitHub.</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">Memakai rilis resmi di GitHub.</sys:String>
     
     <sys:String x:Key="SettingsView_ResetDefaults">Atur ulang ke bawaan</sys:String>
+    <sys:String x:Key="SettingsView_ResetDescription">Mengembalikan semua pengaturan ke nilai awal, termasuk bahasa, pintasan, dan daftar Game Boost. Aturan dan mask tetap ada. Baru menjadi final setelah disimpan.</sys:String>
     <sys:String x:Key="SettingsView_ExportConfig">Ekspor konfigurasi</sys:String>
     <sys:String x:Key="SettingsView_ImportConfig">Impor konfigurasi</sys:String>
+    <sys:String x:Key="SettingsView_BackupDescription">Simpan pengaturan dan aturan ke file, atau muat dari file.</sys:String>
     <sys:String x:Key="SettingsView_SaveSettings">Simpan pengaturan</sys:String>
     <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">Tema diubah menjadi {0}.</sys:String>
@@ -535,9 +514,7 @@
     <sys:String x:Key="Settings_StatusTestSent">Notifikasi uji dikirim</sys:String>
     <sys:String x:Key="Settings_StatusErrorTestFormat">Kesalahan mengirim notifikasi uji: {0}</sys:String>
     <sys:String x:Key="Settings_StatusLoading">Memuat pengaturan...</sys:String>
-    <sys:String x:Key="Settings_StatusLoaded">Pengaturan dimuat</sys:String>
     <sys:String x:Key="Settings_StatusErrorLoadingFormat">Kesalahan memuat pengaturan: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusSynchronized">Pengaturan disinkronkan</sys:String>
     <sys:String x:Key="Settings_StatusCheckingUpdates">Memeriksa pembaruan...</sys:String>
     <sys:String x:Key="Settings_StatusLatestUnknown">Tidak dapat menentukan versi terbaru.</sys:String>
     <sys:String x:Key="Settings_StatusNewVersionFormat">Versi baru tersedia: {0}</sys:String>
@@ -552,8 +529,6 @@
     <sys:String x:Key="Settings_StatusDownloadingUpdate">Mengunduh dan memverifikasi pembaruan...</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallerStarted">Pemasang pembaruan dijalankan.</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallFailedFormat">Gagal memasang pembaruan: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusModified">Pengaturan telah diubah</sys:String>
-    <sys:String x:Key="Settings_StatusMatchSaved">Pengaturan cocok dengan konfigurasi tersimpan</sys:String>
     <sys:String x:Key="Settings_LanguageSimplifiedChinese">Tionghoa Sederhana</sys:String>
     <sys:String x:Key="Settings_LanguageEnglish">Inggris</sys:String>
     <sys:String x:Key="Settings_LanguageItalian">Italia</sys:String>
@@ -594,7 +569,6 @@
     <sys:String x:Key="SystemTweaksView_RefreshAll">Segarkan semua</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">Segarkan semua status penyesuaian</sys:String>
     <sys:String x:Key="SystemTweaksView_TweakTooltip">Alihkan penyesuaian Windows ini</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">Status</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">Cegah core parking</sys:String>
@@ -606,7 +580,7 @@
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Desc">Fitur Windows Prefetch untuk mempercepat pemuatan aplikasi</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">Power Throttling</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Windows Power Throttling untuk efisiensi energi</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Menonaktifkan Windows Power Throttling untuk performa yang stabil</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">Kategori penjadwalan High</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">Prioritas penjadwalan tinggi untuk aplikasi game</sys:String>
     <sys:String x:Key="SystemTweak_MenuShowDelay_Name">Penundaan tampil menu</sys:String>
@@ -873,7 +847,8 @@
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (pratinjau)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">tidak ada</sys:String>
     <sys:String x:Key="Rules_Unnamed">(tanpa nama)</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">Pintasan global</sys:String>
+    <sys:String x:Key="SettingsView_Shortcuts">Pintasan</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutsDescription">Berfungsi di program apa pun. Pilih kombinasi untuk mengubahnya.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Tampilkan atau sembunyikan ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Aktifkan atau nonaktifkan pemantauan otomatisasi</sys:String>
     <sys:String x:Key="SettingsView_ShortcutPerformance">Beralih ke paket daya Performa tinggi</sys:String>
@@ -882,7 +857,7 @@
     <sys:String x:Key="SettingsView_ShortcutApplyGameMask">Terapkan mask CPU ke game di depan</sys:String>
     <sys:String x:Key="SettingsView_ShortcutClearGameMask">Hapus mask CPU dari game di depan</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCpuMask">Mask CPU untuk pintasan</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Dipakai pintasan yang menerapkan mask ke game di depan tanpa keluar darinya.</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Dipakai pintasan “Terapkan mask CPU ke game di depan”. Jika tidak ada mask yang dipilih, pintasan itu tidak menerapkan apa pun.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutKey">Tombol pintasan</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">{0} tidak dapat dipakai. Pilih kombinasi dengan tombol pengubah yang tersedia.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>
@@ -1237,6 +1212,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">Menambahkan file rencana daya kustom...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">Rencana daya kustom ditambahkan ke pustaka.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">Menghapus rencana daya {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">Hapus paket “{0}” dari Windows? Tindakan ini tidak dapat dibatalkan.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">Rencana daya dihapus: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">Rencana daya disegarkan.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Memuat data...</sys:String>
@@ -1684,6 +1660,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Core Fisik ({0}) - {1} core</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Bersihkan ThreadPilot sebelum dicopot</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Memilih mask di sini hanya mengedit preset. Afinitas CPU tidak berubah sampai Anda menerapkannya ke proses atau menyimpannya dalam aturan proses.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">Mask yang perlu diperiksa</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">terpakai</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Metrik langsung:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Pembaruan metrik terakhir:</sys:String>
@@ -1696,6 +1673,7 @@
     <sys:String x:Key="Rules_AllGames">Semua game</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">Belum diterapkan</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Diterapkan</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">Nonaktif</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">Gagal: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">akses ditolak</sys:String>
     <sys:String x:Key="Rules_StatusProtected">diblokir oleh perlindungan proses</sys:String>
@@ -1775,6 +1753,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Mencegah Windows mematikan perangkat USB, jaringan, dan lainnya untuk menghemat daya. Berlaku terus sampai dipulihkan.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Pulihkan penghematan daya perangkat</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">Menyalakan kembali penghematan daya hanya pada perangkat yang diubah ThreadPilot.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">Penghematan daya perangkat</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Menahan prosesor di 100% dengan core parking mati, dan mematikan penghematan daya rencana ini (USB, PCI Express, disk, Wi-Fi, layar, tidur).&#10;&#10;Ini bukan penambah FPS umum: kaitkan ke satu game lalu bandingkan. FPS rata-rata bisa sedikit lebih rendah; nilai dari 1% low dan frame time. Harapkan panas dan konsumsi daya lebih tinggi.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Sama seperti Anti-stutter, dan juga menjaga semua core tetap terjaga (C-States mati).&#10;&#10;Suhu dan konsumsi daya saat diam lebih tinggi, dan sebagian CPU mencapai boost lebih rendah. Hindari pada laptop dengan baterai. Uji per game.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">Saat ini Windows boleh mematikan {0} perangkat untuk menghemat daya (USB, jaringan, dan lainnya).&#10;&#10;Matikan itu? Ini bukan bagian dari rencana daya: berlaku sepanjang waktu, juga tanpa game, sampai Anda memulihkannya di sini.</sys:String>

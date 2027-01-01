@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              xmlns:converters="clr-namespace:ThreadPilot.Converters"
              xmlns:local="clr-namespace:ThreadPilot.Views"
              xmlns:helpers="clr-namespace:ThreadPilot.Helpers"
@@ -10,109 +11,229 @@
              d:DesignHeight="800" d:DesignWidth="1200">
 
     <UserControl.Resources>
-        <converters:BoolToColorConverter x:Key="BoolToColorConverter"/>
-        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
-        <converters:InverseBooleanConverter x:Key="InverseBoolConverter"/>
+        <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter"/>
+
+        <!-- Text inside a check box or a button: it wraps, and it fades with the control. The page text style fixes the
+             colour, so without this a control that is off looks like one that is on. -->
+        <Style x:Key="FieldTextStyle" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="EditorSectionStyle" TargetType="TextBlock" BasedOn="{StaticResource FieldLabelStyle}">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,12,0,0"/>
+        </Style>
+
+        <!-- The box lines up with the fields and with the column title: the default style indents it. -->
+        <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="Padding" Value="0,5,0,6"/>
+        </Style>
+
+        <!-- Table text wraps, so names stay whole in a narrow window too. -->
+        <Style x:Key="CellTextStyle" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,4"/>
+        </Style>
+
+        <!-- One line under it, close to it; what does not fit is in the tooltip. -->
+        <Style x:Key="CellDetailStyle" TargetType="TextBlock" BasedOn="{StaticResource DescriptionStyle}">
+            <Setter Property="Margin" Value="0,-4,0,4"/>
+            <Setter Property="TextWrapping" Value="NoWrap"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+            <Style.Triggers>
+                <Trigger Property="Text" Value="">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Screen readers name an entry with ToString, which for a mask is not the text shown. -->
+        <Style x:Key="MaskItemStyle" TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+            <Setter Property="AutomationProperties.Name" Value="{Binding Name}"/>
+        </Style>
+
+        <!-- Tab enters a table on the last cell used and leaves it at once. For that every cell must take the focus from
+             Tab, and the cells of a row must not be a Tab group of their own, which is what their panel makes them. -->
+        <Style x:Key="RuleRowStyle" TargetType="DataGridRow" BasedOn="{StaticResource DefaultDataGridRowStyle}">
+            <Setter Property="ItemsPanel">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <DataGridCellsPanel KeyboardNavigation.TabNavigation="Continue"/>
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="EnabledCellStyle" TargetType="DataGridCell" BasedOn="{StaticResource TabStopCellStyle}">
+            <Setter Property="AutomationProperties.Name" Value="{DynamicResource MasksView_Enabled}"/>
+            <EventSetter Event="KeyDown" Handler="EnabledCell_KeyDown"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsEnabled}" Value="False">
+                    <Setter Property="AutomationProperties.Name" Value="{DynamicResource Rules_StatusDisabled}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="WithSavedRuleStyle" TargetType="FrameworkElement">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding SelectedSavedProcessRule}" Value="{x:Null}">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="WithAssociationStyle" TargetType="FrameworkElement">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding SelectedAssociation}" Value="{x:Null}">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="OneProgramStyle" TargetType="StackPanel">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding SelectedSavedProcessRule.Source.AppliesToAllGames}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
     </UserControl.Resources>
-    <Grid Margin="10">
+
+    <Grid Margin="12">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Standardized Header -->
-        <StackPanel Grid.Row="0" Margin="0,0,0,16">
-            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_Title}" Style="{StaticResource PageTitleTextStyle}" Margin="0,0,0,4"/>
-            <TextBlock Text="{Binding PageSummary}"
-                       Style="{StaticResource PageSubtitleTextStyle}"/>
-        </StackPanel>
+        <Grid Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_Title}" Style="{StaticResource PageTitleTextStyle}" Margin="0,0,0,4"/>
+                <TextBlock Text="{Binding PageSummary}" Style="{StaticResource PageSubtitleTextStyle}"/>
+            </StackPanel>
 
-        <!-- Main Content -->
-        <TabControl Grid.Row="1" Background="{DynamicResource SurfaceBrush}" BorderThickness="0">
+            <!-- Outcome of the last action, away from the buttons at the bottom of the editors. Errors stay until the next message. -->
+            <Border Grid.Column="1"
+                    MaxWidth="400"
+                    VerticalAlignment="Top"
+                    Margin="16,0,0,0"
+                    Padding="10,7"
+                    CornerRadius="{DynamicResource StandardCardCornerRadius}"
+                    BorderThickness="1">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Background" Value="{DynamicResource SuccessBackgroundBrush}"/>
+                        <Setter Property="BorderBrush" Value="{DynamicResource SuccessBorderBrush}"/>
+                        <Setter Property="Opacity" Value="{Binding StatusOpacity}"/>
+                        <Setter Property="Visibility" Value="{Binding StatusMessage, Converter={StaticResource StringToVisibilityConverter}}"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasError}" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource ErrorBackgroundBrush}"/>
+                                <Setter Property="BorderBrush" Value="{DynamicResource ErrorBorderBrush}"/>
+                                <Setter Property="Opacity" Value="1"/>
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <TextBlock TextWrapping="Wrap"
+                           helpers:LiveRegion.Announce="{Binding Text, RelativeSource={RelativeSource Self}}">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Text" Value="{Binding StatusMessage}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding HasError}" Value="True">
+                                    <Setter Property="Text" Value="{Binding ErrorMessage}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource ErrorTextBrush}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Border>
+        </Grid>
+
+        <!-- With monitoring off no rule is applied: said here, not only in the third tab. -->
+        <Border Grid.Row="1"
+                Background="{DynamicResource CardSurfaceBrush}"
+                BorderBrush="{DynamicResource BorderSubtleBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="12,8"
+                Margin="0,0,0,8"
+                Visibility="{Binding IsServiceRunning, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+            <DockPanel>
+                <ui:SymbolIcon Symbol="Warning24" FontSize="18" Margin="0,0,10,0" VerticalAlignment="Center"
+                               Foreground="{DynamicResource WarningTextBrush}"/>
+                <TextBlock Text="{DynamicResource Notification_AutomationMonitoringDisabledMessage}"
+                           TextWrapping="Wrap" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+
+        <TabControl Grid.Row="2" Background="Transparent" BorderThickness="0">
             <TabControl.Resources>
-                <Style TargetType="TabItem">
-                    <Setter Property="Padding" Value="14,7"/>
-                    <Setter Property="Margin" Value="0,0,8,0"/>
-                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="TabItem">
-                                <Border x:Name="TabBorder"
-                                        Background="{DynamicResource ControlFillColorSecondaryBrush}"
-                                        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
-                                        BorderThickness="1"
-                                        CornerRadius="8"
-                                        Padding="{TemplateBinding Padding}"
-                                        Margin="{TemplateBinding Margin}">
-                                    <ContentPresenter ContentSource="Header"
-                                                      HorizontalAlignment="Center"
-                                                      VerticalAlignment="Center"
-                                                      TextElement.Foreground="{TemplateBinding Foreground}"/>
-                                </Border>
-                                <ControlTemplate.Triggers>
-                                    <Trigger Property="IsSelected" Value="True">
-                                        <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource SoftSelectionBackgroundBrush}"/>
-                                        <Setter TargetName="TabBorder" Property="BorderBrush" Value="{DynamicResource SoftSelectionBorderBrush}"/>
-                                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
-                                    </Trigger>
-                                </ControlTemplate.Triggers>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </Style>
+                <Style TargetType="TabItem" BasedOn="{StaticResource PageTabItemStyle}"/>
             </TabControl.Resources>
 
-            <!-- Saved Process Rules Tab -->
+            <!-- Rules saved from the Processes page -->
             <TabItem Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRulesHeader}">
-                <Grid Margin="10">
+                <Grid Margin="0,12,0,0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <DockPanel Grid.Row="0" Margin="0,0,0,10">
-                        <Button DockPanel.Dock="Right"
-                                Content="{DynamicResource ProcessPowerPlanAssociationView_AllGamesRuleAdd}"
-                                ToolTip="{DynamicResource ProcessPowerPlanAssociationView_AllGamesRuleHint}"
-                                Command="{Binding AddAllGamesRuleCommand}"
-                                VerticalAlignment="Top"
-                                Padding="10,4"
-                                Margin="10,0,0,0"/>
+                    <DockPanel Margin="0,0,0,12">
+                        <ui:Button DockPanel.Dock="Right"
+                                   Content="{DynamicResource ProcessPowerPlanAssociationView_AllGamesRuleAdd}"
+                                   ToolTip="{DynamicResource ProcessPowerPlanAssociationView_AllGamesRuleHint}"
+                                   Command="{Binding AddAllGamesRuleCommand}"
+                                   VerticalAlignment="Top"
+                                   Margin="16,0,0,0"/>
                         <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRulesDescription}"
                                    Foreground="{DynamicResource TextSecondaryBrush}"
-                                   TextWrapping="Wrap"/>
+                                   TextWrapping="Wrap"
+                                   VerticalAlignment="Center"/>
                     </DockPanel>
 
                     <Border Grid.Row="1"
                             Background="{DynamicResource CardSurfaceBrush}"
                             BorderBrush="{DynamicResource BorderSubtleBrush}"
                             BorderThickness="1"
+                            CornerRadius="6"
                             Padding="12,8"
-                            Margin="0,0,0,10">
-                        <Border.Style>
-                            <Style TargetType="Border">
-                                <Setter Property="Visibility" Value="Visible"/>
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding SavedRulesReviewMessage}" Value="">
-                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Border.Style>
+                            Margin="0,0,0,12"
+                            Visibility="{Binding SavedRulesReviewMessage, Converter={StaticResource StringToVisibilityConverter}}">
                         <TextBlock Text="{Binding SavedRulesReviewMessage}" TextWrapping="Wrap" FontSize="12"/>
                     </Border>
 
                     <Grid Grid.Row="2">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="2*"/>
-                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
 
-                        <DataGrid Grid.Column="0"
+                        <DataGrid x:Name="SavedRulesTable"
                                   ItemsSource="{Binding SavedProcessRules}"
                                   SelectedItem="{Binding SelectedSavedProcessRule, Mode=TwoWay}"
+                                  SizeChanged="SavedRulesTable_SizeChanged"
+                                  RowStyle="{StaticResource RuleRowStyle}"
+                                  CellStyle="{StaticResource TabStopCellStyle}"
+                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRulesHeader}"
                                   KeyboardNavigation.TabNavigation="Once"
                                   AutoGenerateColumns="False"
                                   CanUserAddRows="False"
@@ -120,39 +241,25 @@
                                   GridLinesVisibility="Horizontal"
                                   HeadersVisibility="Column"
                                   BorderThickness="1">
-                            <!-- Tab leaves the table at once: walking through the rows would select, and so edit, another rule. -->
                             <DataGrid.InputBindings>
                                 <KeyBinding Key="Delete"
                                             Command="{Binding DeleteSavedProcessRuleCommand}"
                                             CommandParameter="{Binding SelectedSavedProcessRule}"/>
                             </DataGrid.InputBindings>
                             <DataGrid.Columns>
-                                <DataGridCheckBoxColumn Header="{helpers:ColumnText MasksView_Enabled}"
-                                                       Binding="{Binding IsEnabled}"
-                                                       Width="60"
-                                                       MinWidth="60"/>
                                 <!-- Each star weight equals its MinWidth, so all four reach the minimum together. Otherwise WPF
-                                     stops shrinking them when the first one gets there, and the table scrolls sideways.
-                                     The other columns have a MinWidth too: without it a narrow window squeezes Delete. -->
+                                     stops shrinking them when the first one gets there, and the table scrolls sideways. -->
                                 <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_SavedRuleProcess}"
-                                                   Binding="{Binding ProcessName}"
-                                                   Width="112*"
-                                                   MinWidth="112"
-                                                   CellStyle="{StaticResource TabStopCellStyle}">
-                                    <DataGridTextColumn.ElementStyle>
-                                        <Style TargetType="TextBlock">
-                                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
-                                            <Setter Property="ToolTip" Value="{Binding ProcessName}"/>
-                                        </Style>
-                                    </DataGridTextColumn.ElementStyle>
-                                </DataGridTextColumn>
+                                                    Binding="{Binding ProcessName}"
+                                                    ElementStyle="{StaticResource CellTextStyle}"
+                                                    Width="116*"
+                                                    MinWidth="116"/>
                                 <DataGridTextColumn Header="{helpers:ColumnText LogViewerView_HeaderStatus}"
-                                                   Binding="{Binding Status.Text, Mode=OneWay}"
-                                                   Width="112*"
-                                                   MinWidth="112">
+                                                    Binding="{Binding Status.Text, Mode=OneWay}"
+                                                    Width="130*"
+                                                    MinWidth="130">
                                     <DataGridTextColumn.ElementStyle>
-                                        <Style TargetType="TextBlock">
-                                            <Setter Property="TextWrapping" Value="Wrap"/>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource CellTextStyle}">
                                             <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
                                             <!-- Exactly two lines, whatever the font: a lower cap leaves room for one and stops the wrapping. -->
                                             <Setter Property="LineHeight" Value="19"/>
@@ -163,27 +270,23 @@
                                     </DataGridTextColumn.ElementStyle>
                                     <!-- Screen readers get the tooltip's details too. -->
                                     <DataGridTextColumn.CellStyle>
-                                        <Style TargetType="DataGridCell" BasedOn="{StaticResource DefaultDataGridCellStyle}">
+                                        <Style TargetType="DataGridCell" BasedOn="{StaticResource TabStopCellStyle}">
                                             <Setter Property="AutomationProperties.Name" Value="{Binding Status.FullText}"/>
                                         </Style>
                                     </DataGridTextColumn.CellStyle>
                                 </DataGridTextColumn>
                                 <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_SavedRuleApplies}"
-                                                   Binding="{Binding Applies}"
-                                                   Width="110*"
-                                                   MinWidth="110">
+                                                    Binding="{Binding Applies}"
+                                                    ElementStyle="{StaticResource CellTextStyle}"
+                                                    Width="116*"
+                                                    MinWidth="116"/>
+                                <DataGridTextColumn x:Name="ModeColumn"
+                                                    Header="{helpers:ColumnText ProcessPowerPlanAssociationView_SavedRuleMode}"
+                                                    Binding="{Binding Mode}"
+                                                    Width="72*"
+                                                    MinWidth="72">
                                     <DataGridTextColumn.ElementStyle>
-                                        <Style TargetType="TextBlock">
-                                            <Setter Property="TextWrapping" Value="Wrap"/>
-                                        </Style>
-                                    </DataGridTextColumn.ElementStyle>
-                                </DataGridTextColumn>
-                                <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_SavedRuleMode}"
-                                                   Binding="{Binding Mode}"
-                                                   Width="72*"
-                                                   MinWidth="72">
-                                    <DataGridTextColumn.ElementStyle>
-                                        <Style TargetType="TextBlock">
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource CellTextStyle}">
                                             <!-- Breaks between words only; a word that does not fit ends in an ellipsis. -->
                                             <Setter Property="TextWrapping" Value="WrapWithOverflow"/>
                                             <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
@@ -191,232 +294,24 @@
                                         </Style>
                                     </DataGridTextColumn.ElementStyle>
                                 </DataGridTextColumn>
-                                <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_SavedRuleUpdated}"
-                                                   Binding="{Binding UpdatedAt, StringFormat=g}"
-                                                   Width="92"
-                                                   MinWidth="92">
-                                    <!-- Date over time: the table has no room for both side by side at the default window size. -->
-                                    <DataGridTextColumn.ElementStyle>
-                                        <Style TargetType="TextBlock">
-                                            <Setter Property="TextWrapping" Value="Wrap"/>
-                                        </Style>
-                                    </DataGridTextColumn.ElementStyle>
-                                </DataGridTextColumn>
-                                <DataGridTemplateColumn Width="Auto"
-                                                        MinWidth="98">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <Button Content="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleDelete}"
-                                                    Padding="8,2"
-                                                    Margin="2"
-                                                    Command="{Binding DataContext.DeleteSavedProcessRuleCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                                    CommandParameter="{Binding}"/>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
+                                <DataGridTextColumn x:Name="UpdatedColumn"
+                                                    Header="{helpers:ColumnText ProcessPowerPlanAssociationView_SavedRuleUpdated}"
+                                                    Binding="{Binding UpdatedAt, StringFormat=g}"
+                                                    Width="Auto"/>
                             </DataGrid.Columns>
                         </DataGrid>
 
-                        <GroupBox Grid.Column="2"
-                                  Width="330"
-                                  Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleEditor}"
-                                  VerticalAlignment="Top">
-                            <!-- Scrolls instead of cutting off Cores and Save when the window is short. -->
-                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                            <StackPanel IsEnabled="{Binding SelectedSavedProcessRule, Converter={StaticResource NullToBoolConverter}}">
-                                <TextBlock Text="{DynamicResource Rules_PendingChanges}" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,0,0,10"
-                                           helpers:LiveRegion.Announce="{Binding HasPendingRuleChanges}"
-                                           Visibility="{Binding HasPendingRuleChanges, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                                    <TextBlock Text="{Binding SelectedSavedProcessRule.ProcessName}" FontWeight="SemiBold"/>
-                                    <Label Style="{StaticResource InfoIconStyle}"
-                                           Visibility="{Binding SelectedSavedProcessRule.Source.AppliesToAllGames, Converter={StaticResource BoolToVisibilityConverter}, FallbackValue=Collapsed}"
-                                           AutomationProperties.Name="{Binding SelectedSavedProcessRule.ProcessName}"
-                                           AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_AllGamesRuleHint}"/>
-                                </StackPanel>
-
-                                <CheckBox Content="{DynamicResource MasksView_Enabled}"
-                                          IsChecked="{Binding SavedRuleIsEnabled, Mode=TwoWay}"
-                                          Margin="0,0,0,10"/>
-
-                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuPriority}" Margin="0,0,0,3"/>
-                                <ComboBox ItemsSource="{Binding SavedRulePriorityOptions}"
-                                          SelectedValuePath="Value"
-                                          DisplayMemberPath="Label"
-                                          SelectedValue="{Binding SavedRulePriority, Mode=TwoWay}"
-                                          AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuPriority}"
-                                          Margin="0,0,0,10"/>
-
-                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMemoryPriority}" Margin="0,0,0,3"/>
-                                <ComboBox ItemsSource="{Binding SavedRuleMemoryPriorityOptions}"
-                                          SelectedValuePath="Value"
-                                          DisplayMemberPath="Label"
-                                          SelectedValue="{Binding SavedRuleMemoryPriority, Mode=TwoWay}"
-                                          AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMemoryPriority}"
-                                          Margin="0,0,0,10"/>
-
-                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleIoPriority}" Margin="0,0,0,3"/>
-                                <ComboBox ItemsSource="{Binding SavedRuleIoPriorityOptions}"
-                                          SelectedValuePath="Value"
-                                          DisplayMemberPath="Label"
-                                          SelectedValue="{Binding SavedRuleIoPriority, Mode=TwoWay}"
-                                          AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleIoPriority}"
-                                          Margin="0,0,0,10"/>
-
-                                <StackPanel Margin="0,0,0,10">
-                                    <StackPanel.Style>
-                                        <Style TargetType="StackPanel">
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding SelectedSavedProcessRule.Source.AppliesToAllGames}" Value="True">
-                                                    <Setter Property="Visibility" Value="Collapsed"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </StackPanel.Style>
-                                    <CheckBox IsChecked="{Binding SavedRuleWindowsPriority, Mode=TwoWay}"
-                                              AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleWindowsPriority}"
-                                              AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint}">
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleWindowsPriority}" TextWrapping="Wrap"/>
-                                    </CheckBox>
-                                    <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint}"
-                                               TextWrapping="Wrap" FontSize="12" Margin="0,4,0,0"
-                                               Foreground="{DynamicResource TextSecondaryBrush}"/>
-                                </StackPanel>
-
-                                <StackPanel Margin="0,0,0,10">
-                                    <StackPanel.Style>
-                                        <Style TargetType="StackPanel">
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding SelectedSavedProcessRule.Source.AppliesToAllGames}" Value="True">
-                                                    <Setter Property="Visibility" Value="Collapsed"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </StackPanel.Style>
-                                    <CheckBox IsChecked="{Binding SavedRuleCpuLoadEnabled, Mode=TwoWay}"
-                                              AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoad}"
-                                              AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint}">
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoad}" TextWrapping="Wrap"/>
-                                    </CheckBox>
-                                    <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint}"
-                                               TextWrapping="Wrap" FontSize="12" Margin="0,4,0,0"
-                                               Foreground="{DynamicResource TextSecondaryBrush}"/>
-                                    <StackPanel Visibility="{Binding SavedRuleCpuLoadEnabled, Converter={StaticResource BoolToVisibilityConverter}}">
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent}" TextWrapping="Wrap" Margin="0,6,0,3"/>
-                                        <TextBox Text="{Binding SavedRuleCpuLoadPercentText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                 AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent}"/>
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds}" TextWrapping="Wrap" Margin="0,6,0,3"/>
-                                        <TextBox Text="{Binding SavedRuleCpuLoadSecondsText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                 AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds}"/>
-                                        <CheckBox IsChecked="{Binding SavedRuleCpuLoadPreview, Mode=TwoWay}"
-                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview}"
-                                                  Margin="0,8,0,0">
-                                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview}" TextWrapping="Wrap"/>
-                                        </CheckBox>
-                                    </StackPanel>
-                                </StackPanel>
-
-                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode}" Margin="0,0,0,3"
-                                           ToolTip="{DynamicResource ProcessView_EfficiencyModeTooltip}"/>
-                                <ComboBox ItemsSource="{Binding SavedRuleEfficiencyModeOptions}"
-                                          SelectedValuePath="Value"
-                                          DisplayMemberPath="Label"
-                                          SelectedValue="{Binding SavedRuleEfficiencyMode, Mode=TwoWay}"
-                                          AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode}"
-                                          ToolTip="{DynamicResource ProcessView_EfficiencyModeTooltip}"
-                                          Margin="0,0,0,10"/>
-
-                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleModeLabel}" Margin="0,0,0,3"/>
-                                <ComboBox ItemsSource="{Binding SavedRuleCpuAssignmentModeOptions}"
-                                          SelectedValuePath="Value"
-                                          DisplayMemberPath="Label"
-                                          SelectedValue="{Binding SavedRuleCpuAssignmentMode, Mode=TwoWay}"
-                                          ToolTip="{Binding SelectedItem.Help, RelativeSource={RelativeSource Self}}"
-                                          AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleModeLabel}"
-                                          AutomationProperties.HelpText="{Binding SelectedItem.Help, RelativeSource={RelativeSource Self}}"
-                                          Margin="0,0,0,10">
-                                    <ComboBox.ItemContainerStyle>
-                                        <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
-                                            <Setter Property="ToolTip" Value="{Binding Help}"/>
-                                        </Style>
-                                    </ComboBox.ItemContainerStyle>
-                                </ComboBox>
-
-                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCores}" Margin="0,0,0,3"/>
-                                <TextBlock Text="{Binding SelectedSavedProcessRule.Cores}"
-                                           FontWeight="SemiBold"
-                                           TextWrapping="Wrap"
-                                           Margin="0,0,0,6"/>
-                                <!-- Masks are only a set of cores: the rule's CPU assignment mode above decides
-                                     whether they become CPU Sets, a hard affinity mask or ideal processors. -->
-                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMaskLabel}"
-                                           TextWrapping="Wrap"
-                                           Margin="0,0,0,3"/>
-                                <Grid Margin="0,0,0,6">
-                                    <ComboBox ItemsSource="{Binding AvailableCoreMasks}"
-                                              ToolTip="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleEditorHint}"
-                                              SelectedItem="{Binding SavedRuleCoreMask, Mode=TwoWay}"
-                                              DisplayMemberPath="Name"
-                                              AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMaskLabel}"/>
-                                    <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMaskPlaceholder}"
-                                               IsHitTestVisible="False"
-                                               VerticalAlignment="Center"
-                                               Margin="12,0,36,0"
-                                               TextTrimming="CharacterEllipsis"
-                                               Foreground="{DynamicResource TextSecondaryBrush}">
-                                        <TextBlock.Style>
-                                            <Style TargetType="TextBlock">
-                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding SavedRuleCoreMask}" Value="{x:Null}">
-                                                        <Setter Property="Visibility" Value="Visible"/>
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </TextBlock.Style>
-                                    </TextBlock>
-                                </Grid>
-
-                                <StackPanel IsEnabled="{Binding CanConfigureAffinityVerification}"
-                                            ToolTip="{DynamicResource Rules_VerifyAffinityHint}"
-                                            ToolTipService.ShowOnDisabled="True"
-                                            Margin="0,0,0,10">
-                                    <CheckBox IsChecked="{Binding SavedRuleVerifyAffinityAfterStart, Mode=TwoWay}"
-                                              AutomationProperties.Name="{DynamicResource Rules_VerifyAffinityAfterStart}">
-                                        <TextBlock Text="{DynamicResource Rules_VerifyAffinityAfterStart}" TextWrapping="Wrap"/>
-                                    </CheckBox>
-                                    <DockPanel IsEnabled="{Binding SavedRuleVerifyAffinityAfterStart}" Margin="0,4,0,0">
-                                        <TextBox DockPanel.Dock="Right" Width="76" Margin="8,0,0,0"
-                                                 AutomationProperties.Name="{DynamicResource Rules_AffinityDelaySeconds}"
-                                                 Text="{Binding SavedRuleAffinityDelayText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                        <TextBlock Text="{DynamicResource Rules_AffinityDelaySeconds}"
-                                                   TextWrapping="Wrap" VerticalAlignment="Center"/>
-                                    </DockPanel>
-                                </StackPanel>
-
-                                <CheckBox IsChecked="{Binding SavedRulePreventSleep, Mode=TwoWay}"
-                                          Margin="0,0,0,10">
-                                    <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRulePreventSleep}" TextWrapping="Wrap"/>
-                                </CheckBox>
-
-
-                                <local:ColorTagPicker Color="{Binding SavedRuleColor, Mode=TwoWay}" Margin="0,0,0,10"/>
-
-                                <Button Content="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleSave}"
-                                        Command="{Binding SaveSavedProcessRuleCommand}"
-                                        Padding="10,4"
-                                        HorizontalAlignment="Left"/>
-                            </StackPanel>
-                            </ScrollViewer>
-                        </GroupBox>
-
-                        <Border Grid.Column="0"
-                                Padding="18"
-                                IsHitTestVisible="False"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center">
-                            <Border.Style>
-                                <Style TargetType="Border">
+                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_NoSavedRules}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"
+                                   IsHitTestVisible="False"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   MaxWidth="320"
+                                   Margin="18">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
                                     <Setter Property="Visibility" Value="Collapsed"/>
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding SavedProcessRules.Count}" Value="0">
@@ -424,347 +319,639 @@
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
-                            </Border.Style>
-                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_NoSavedRules}"
-                                       Foreground="{DynamicResource TextSecondaryBrush}"
-                                       TextWrapping="Wrap"
-                                       TextAlignment="Center"/>
-                        </Border>
+                            </TextBlock.Style>
+                        </TextBlock>
+
+                        <GroupBox Grid.Column="2"
+                                  Width="330"
+                                  Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleEditor}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Text="{DynamicResource Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo}"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           TextWrapping="Wrap">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedSavedProcessRule}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+
+                                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                    <StackPanel Style="{StaticResource WithSavedRuleStyle}" Margin="0,0,12,0">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding SelectedSavedProcessRule.ProcessName}" FontWeight="SemiBold"
+                                                       MaxWidth="250" TextWrapping="Wrap"/>
+                                            <Label Style="{StaticResource InfoIconStyle}"
+                                                   Visibility="{Binding SelectedSavedProcessRule.Source.AppliesToAllGames, Converter={StaticResource BoolToVisibilityConverter}, FallbackValue=Collapsed}"
+                                                   AutomationProperties.Name="{Binding SelectedSavedProcessRule.ProcessName}"
+                                                   AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_AllGamesRuleHint}"/>
+                                        </StackPanel>
+                                        <TextBlock Style="{StaticResource DescriptionStyle}"><Run Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleUpdated}"/>: <Run Text="{Binding SelectedSavedProcessRule.UpdatedAt, StringFormat=g, Mode=OneWay}"/></TextBlock>
+
+                                        <CheckBox Content="{DynamicResource MasksView_Enabled}"
+                                                  IsChecked="{Binding SavedRuleIsEnabled, Mode=TwoWay}"
+                                                  Margin="0,8,0,0"/>
+
+                                        <TextBlock Text="{DynamicResource ProcessView_PrioritySection}" Style="{StaticResource EditorSectionStyle}"/>
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuPriority}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <ComboBox ItemsSource="{Binding SavedRulePriorityOptions}"
+                                                  SelectedValuePath="Value"
+                                                  DisplayMemberPath="Label"
+                                                  SelectedValue="{Binding SavedRulePriority, Mode=TwoWay}"
+                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuPriority}"/>
+
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMemoryPriority}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <ComboBox ItemsSource="{Binding SavedRuleMemoryPriorityOptions}"
+                                                  SelectedValuePath="Value"
+                                                  DisplayMemberPath="Label"
+                                                  SelectedValue="{Binding SavedRuleMemoryPriority, Mode=TwoWay}"
+                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMemoryPriority}"/>
+
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleIoPriority}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <ComboBox ItemsSource="{Binding SavedRuleIoPriorityOptions}"
+                                                  SelectedValuePath="Value"
+                                                  DisplayMemberPath="Label"
+                                                  SelectedValue="{Binding SavedRuleIoPriority, Mode=TwoWay}"
+                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleIoPriority}"/>
+
+                                        <StackPanel Style="{StaticResource OneProgramStyle}" Margin="0,12,0,0">
+                                            <CheckBox IsChecked="{Binding SavedRuleWindowsPriority, Mode=TwoWay}"
+                                                      AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleWindowsPriority}"
+                                                      AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint}">
+                                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleWindowsPriority}" Style="{StaticResource FieldTextStyle}"/>
+                                            </CheckBox>
+                                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint}" Style="{StaticResource DescriptionStyle}"/>
+                                        </StackPanel>
+
+                                        <StackPanel Style="{StaticResource OneProgramStyle}" Margin="0,12,0,0">
+                                            <CheckBox IsChecked="{Binding SavedRuleCpuLoadEnabled, Mode=TwoWay}"
+                                                      AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoad}"
+                                                      AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint}">
+                                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoad}" Style="{StaticResource FieldTextStyle}"/>
+                                            </CheckBox>
+                                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint}" Style="{StaticResource DescriptionStyle}"/>
+                                            <StackPanel Visibility="{Binding SavedRuleCpuLoadEnabled, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent}" Style="{StaticResource FieldLabelStyle}"/>
+                                                <TextBox Text="{Binding SavedRuleCpuLoadPercentText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                         AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent}"/>
+                                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds}" Style="{StaticResource FieldLabelStyle}"/>
+                                                <TextBox Text="{Binding SavedRuleCpuLoadSecondsText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                         AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds}"/>
+                                                <CheckBox IsChecked="{Binding SavedRuleCpuLoadPreview, Mode=TwoWay}"
+                                                          AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview}"
+                                                          Margin="0,8,0,0">
+                                                    <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview}" Style="{StaticResource FieldTextStyle}"/>
+                                                </CheckBox>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode}" Style="{StaticResource FieldLabelStyle}"
+                                                   ToolTip="{DynamicResource ProcessView_EfficiencyModeTooltip}"/>
+                                        <ComboBox ItemsSource="{Binding SavedRuleEfficiencyModeOptions}"
+                                                  SelectedValuePath="Value"
+                                                  DisplayMemberPath="Label"
+                                                  SelectedValue="{Binding SavedRuleEfficiencyMode, Mode=TwoWay}"
+                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode}"
+                                                  ToolTip="{DynamicResource ProcessView_EfficiencyModeTooltip}"/>
+
+                                        <Separator Margin="0,16,0,0"/>
+                                        <TextBlock Text="{DynamicResource ProcessView_CoresSection}" Style="{StaticResource EditorSectionStyle}"/>
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleModeLabel}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <ComboBox ItemsSource="{Binding SavedRuleCpuAssignmentModeOptions}"
+                                                  SelectedValuePath="Value"
+                                                  DisplayMemberPath="Label"
+                                                  SelectedValue="{Binding SavedRuleCpuAssignmentMode, Mode=TwoWay}"
+                                                  ToolTip="{Binding SelectedItem.Help, RelativeSource={RelativeSource Self}}"
+                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleModeLabel}"
+                                                  AutomationProperties.HelpText="{Binding SelectedItem.Help, RelativeSource={RelativeSource Self}}">
+                                            <ComboBox.ItemContainerStyle>
+                                                <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+                                                    <Setter Property="ToolTip" Value="{Binding Help}"/>
+                                                </Style>
+                                            </ComboBox.ItemContainerStyle>
+                                        </ComboBox>
+
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCores}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBlock Text="{Binding SelectedSavedProcessRule.Cores}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                        <!-- Masks are only a set of cores: the rule's CPU assignment mode above decides
+                                             whether they become CPU Sets, a hard affinity mask or ideal processors. -->
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMaskLabel}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <Grid>
+                                            <ComboBox ItemsSource="{Binding AvailableCoreMasks}"
+                                                      ItemContainerStyle="{StaticResource MaskItemStyle}"
+                                                      ToolTip="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleEditorHint}"
+                                                      SelectedItem="{Binding SavedRuleCoreMask, Mode=TwoWay}"
+                                                      DisplayMemberPath="Name"
+                                                      AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMaskLabel}"/>
+                                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMaskPlaceholder}"
+                                                       IsHitTestVisible="False"
+                                                       VerticalAlignment="Center"
+                                                       Margin="12,0,36,0"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding SavedRuleCoreMask}" Value="{x:Null}">
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Grid>
+
+                                        <StackPanel IsEnabled="{Binding CanConfigureAffinityVerification}"
+                                                    ToolTip="{DynamicResource Rules_VerifyAffinityHint}"
+                                                    ToolTipService.ShowOnDisabled="True"
+                                                    Margin="0,12,0,0">
+                                            <CheckBox IsChecked="{Binding SavedRuleVerifyAffinityAfterStart, Mode=TwoWay}"
+                                                      AutomationProperties.Name="{DynamicResource Rules_VerifyAffinityAfterStart}">
+                                                <TextBlock Text="{DynamicResource Rules_VerifyAffinityAfterStart}" Style="{StaticResource FieldTextStyle}"/>
+                                            </CheckBox>
+                                            <DockPanel IsEnabled="{Binding SavedRuleVerifyAffinityAfterStart}" Margin="0,4,0,0">
+                                                <TextBox DockPanel.Dock="Right" Width="76" Margin="8,0,0,0"
+                                                         AutomationProperties.Name="{DynamicResource Rules_AffinityDelaySeconds}"
+                                                         Text="{Binding SavedRuleAffinityDelayText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                                <TextBlock Text="{DynamicResource Rules_AffinityDelaySeconds}" Style="{StaticResource FieldTextStyle}" VerticalAlignment="Center"/>
+                                            </DockPanel>
+                                        </StackPanel>
+
+                                        <Separator Margin="0,16,0,12"/>
+                                        <CheckBox IsChecked="{Binding SavedRulePreventSleep, Mode=TwoWay}"
+                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRulePreventSleep}"
+                                                  Margin="0,0,0,12">
+                                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRulePreventSleep}" Style="{StaticResource FieldTextStyle}"/>
+                                        </CheckBox>
+                                        <local:ColorTagPicker Color="{Binding SavedRuleColor, Mode=TwoWay}"/>
+                                    </StackPanel>
+                                </ScrollViewer>
+
+                                <StackPanel Grid.Row="1" Style="{StaticResource WithSavedRuleStyle}" Margin="0,12,0,0">
+                                    <TextBlock Text="{DynamicResource Rules_PendingChanges}" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,0,0,8"
+                                               helpers:LiveRegion.Announce="{Binding HasPendingRuleChanges}"
+                                               Visibility="{Binding HasPendingRuleChanges, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                    <WrapPanel>
+                                        <ui:Button Content="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleSave}"
+                                                   Appearance="Primary"
+                                                   Command="{Binding SaveSavedProcessRuleCommand}"
+                                                   Margin="0,0,8,0"/>
+                                        <ui:Button Content="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleDelete}"
+                                                   Command="{Binding DeleteSavedProcessRuleCommand}"
+                                                   CommandParameter="{Binding SelectedSavedProcessRule}"
+                                                   Click="DeleteSavedRule_Click"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Grid>
+                        </GroupBox>
                     </Grid>
                 </Grid>
             </TabItem>
 
-            <!-- Rules Tab -->
+            <!-- Rules that switch the power plan -->
             <TabItem Header="{DynamicResource ProcessPowerPlanAssociationView_RulesHeader}">
-                <Grid Margin="10">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="2*"/>
-                        <ColumnDefinition Width="10"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
+                <Grid Margin="0,12,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
 
-                    <!-- Rules List -->
-                    <GroupBox Grid.Column="0" Header="{DynamicResource ProcessPowerPlanAssociationView_CurrentRules}">
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="*"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
+                    <DockPanel Margin="0,0,0,12">
+                        <ui:Button DockPanel.Dock="Right"
+                                   Content="{DynamicResource ProcessPowerPlanAssociationView_NewRule}"
+                                   Command="{Binding NewAssociationCommand}"
+                                   VerticalAlignment="Top"
+                                   Margin="16,0,0,0"/>
+                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_RulePowerPlanHelp}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   TextWrapping="Wrap"
+                                   VerticalAlignment="Center"/>
+                    </DockPanel>
 
-                            <DataGrid Grid.Row="0"
-                                     ItemsSource="{Binding Associations}"
-                                     SelectedItem="{Binding SelectedAssociation}"
-                                     AutoGenerateColumns="False"
-                                     CanUserAddRows="False"
-                                     IsReadOnly="True"
-                                     GridLinesVisibility="Horizontal"
-                                     HeadersVisibility="Column"
-                                     BorderThickness="1">
-                                <DataGrid.Columns>
-                                    <DataGridTemplateColumn Header="{helpers:ColumnText MasksView_Enabled}" Width="60">
-                                        <DataGridTemplateColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <CheckBox IsChecked="{Binding IsEnabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                          AutomationProperties.Name="{DynamicResource MasksView_Enabled}"/>
-                                            </DataTemplate>
-                                        </DataGridTemplateColumn.CellTemplate>
-                                    </DataGridTemplateColumn>
-                                    <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_Executable}"
-                                                       Binding="{Binding ExecutableName}"
-                                                       Width="150"
-                                                       CellStyle="{StaticResource TabStopCellStyle}"/>
-                                    <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_PowerPlan}"
-                                                       Binding="{Binding PowerPlanName}"
-                                                       Width="120"/>
-                                    <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_CpuMask}"
-                                                       Binding="{Binding CoreMaskName}"
-                                                       Width="100"/>
-                                    <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_Priority}"
-                                                       Binding="{helpers:PriorityText ProcessPriority}" SortMemberPath="ProcessPriority"
-                                                       Width="80"/>
-                                     <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_RulePriority}"
-                                                        Binding="{Binding Priority}"
-                                                        Width="60"/>
-                                    <DataGridCheckBoxColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_MatchByPath}"
-                                                           Binding="{Binding MatchByPath}"
-                                                           Width="100"/>
-                                    <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_Description}"
-                                                       Binding="{Binding Description}"
-                                                       Width="*"/>
-                                </DataGrid.Columns>
-                            </DataGrid>
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
 
-                            <Border Grid.Row="0"
-                                    Padding="18"
-                                    IsHitTestVisible="False"
-                                    HorizontalAlignment="Center"
-                                    VerticalAlignment="Center">
-                                <Border.Style>
-                                    <Style TargetType="Border">
-                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Associations.Count}" Value="0">
-                                                <Setter Property="Visibility" Value="Visible"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Border.Style>
-                                <StackPanel>
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_NoRules}" FontWeight="SemiBold"/>
-                                        <Label Style="{StaticResource InfoIconStyle}"
-                                               AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_NoRules}"
-                                               AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_EditorSubtitle}"/>
+                        <DataGrid x:Name="AssociationsTable"
+                                  ItemsSource="{Binding Associations}"
+                                  SelectedItem="{Binding SelectedAssociation}"
+                                  SizeChanged="AssociationsTable_SizeChanged"
+                                  RowStyle="{StaticResource RuleRowStyle}"
+                                  CellStyle="{StaticResource TabStopCellStyle}"
+                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_RulesHeader}"
+                                  KeyboardNavigation.TabNavigation="Once"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  IsReadOnly="True"
+                                  GridLinesVisibility="Horizontal"
+                                  HeadersVisibility="Column"
+                                  BorderThickness="1">
+                            <DataGrid.InputBindings>
+                                <KeyBinding Key="Delete" Command="{Binding RemoveAssociationCommand}"/>
+                            </DataGrid.InputBindings>
+                            <DataGrid.Columns>
+                                <!-- The keyboard reaches this cell with the arrows and changes it with Space. -->
+                                <DataGridTemplateColumn Header="{helpers:ColumnText MasksView_Enabled}"
+                                                        SortMemberPath="IsEnabled"
+                                                        Width="Auto"
+                                                        CellStyle="{StaticResource EnabledCellStyle}">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding IsEnabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                      Focusable="False"
+                                                      MinWidth="0"
+                                                      AutomationProperties.Name="{Binding ExecutableName}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_Executable}"
+                                                        SortMemberPath="ExecutableName"
+                                                        Width="112*"
+                                                        MinWidth="112">
+                                    <DataGridTemplateColumn.CellStyle>
+                                        <Style TargetType="DataGridCell" BasedOn="{StaticResource TabStopCellStyle}">
+                                            <Setter Property="AutomationProperties.Name" Value="{Binding ExecutableName}"/>
+                                            <Setter Property="AutomationProperties.HelpText" Value="{Binding Description}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding MatchByPath}" Value="True">
+                                                    <Setter Property="AutomationProperties.HelpText">
+                                                        <Setter.Value>
+                                                            <MultiBinding StringFormat="{}{0} {1}">
+                                                                <Binding Path="Description"/>
+                                                                <Binding Path="ExecutablePath"/>
+                                                            </MultiBinding>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </DataGridTemplateColumn.CellStyle>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding ExecutableName}" Style="{StaticResource CellTextStyle}"/>
+                                                <TextBlock Text="{Binding Description}" Style="{StaticResource CellDetailStyle}"/>
+                                                <StackPanel Visibility="{Binding MatchByPath, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                    <TextBlock Text="{Binding ExecutablePath}" Style="{StaticResource CellDetailStyle}" FlowDirection="LeftToRight"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_PowerPlan}"
+                                                        SortMemberPath="PowerPlanName"
+                                                        Width="134*"
+                                                        MinWidth="134">
+                                    <DataGridTemplateColumn.CellStyle>
+                                        <Style TargetType="DataGridCell" BasedOn="{StaticResource TabStopCellStyle}">
+                                            <Setter Property="AutomationProperties.Name" Value="{Binding PowerPlanName}"/>
+                                            <Setter Property="AutomationProperties.HelpText" Value="{helpers:PowerModeText PowerModeGuid}"/>
+                                        </Style>
+                                    </DataGridTemplateColumn.CellStyle>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding PowerPlanName}" Style="{StaticResource CellTextStyle}"/>
+                                                <StackPanel Visibility="{Binding DataContext.IsPowerModeSupported, RelativeSource={RelativeSource AncestorType=DataGrid}, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                    <TextBlock Text="{helpers:PowerModeText PowerModeGuid}" Style="{StaticResource CellDetailStyle}" TextWrapping="Wrap"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn x:Name="MaskColumn"
+                                                    Header="{helpers:ColumnText ProcessPowerPlanAssociationView_CpuMask}"
+                                                    Binding="{Binding CoreMaskName}"
+                                                    ElementStyle="{StaticResource CellTextStyle}"
+                                                    Width="Auto"
+                                                    MaxWidth="130"/>
+                                <DataGridTextColumn x:Name="CpuPriorityColumn"
+                                                    Header="{helpers:ColumnText ProcessPowerPlanAssociationView_SavedRuleCpuPriority}"
+                                                    Binding="{helpers:PriorityText ProcessPriority}" SortMemberPath="ProcessPriority"
+                                                    ElementStyle="{StaticResource CellTextStyle}"
+                                                    Width="Auto"
+                                                    MaxWidth="120"/>
+                                <DataGridTextColumn x:Name="RulePriorityColumn"
+                                                    Header="{helpers:ColumnText ProcessPowerPlanAssociationView_RulePriority}"
+                                                    Binding="{Binding Priority}"
+                                                    Width="Auto"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_NoRules}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"
+                                   IsHitTestVisible="False"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   MaxWidth="320"
+                                   Margin="18">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Associations.Count}" Value="0">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+
+                        <GroupBox Grid.Column="2" Width="330"
+                                  AutomationProperties.Name="{Binding Text, ElementName=AssociationEditorTitle}">
+                            <GroupBox.Header>
+                                <TextBlock x:Name="AssociationEditorTitle">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                                            <Setter Property="Text" Value="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleEditor}"/>
+                                            <Setter Property="FontWeight" Value="SemiBold"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedAssociation}" Value="{x:Null}">
+                                                    <Setter Property="Text" Value="{DynamicResource ProcessPowerPlanAssociationView_NewRule}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </GroupBox.Header>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                    <StackPanel Margin="0,0,12,0">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_Executable}"/>
+                                            <Label Style="{StaticResource InfoIconStyle}"
+                                                   AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_Executable}"
+                                                   AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_ExecutableHelp}"/>
+                                        </StackPanel>
+                                        <Border Background="{DynamicResource SurfaceAltBrush}"
+                                                BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="4"
+                                                Padding="10,6"
+                                                MinHeight="36">
+                                            <DockPanel>
+                                                <ui:Button DockPanel.Dock="Right"
+                                                           Icon="{ui:SymbolIcon Dismiss24}"
+                                                           Appearance="Transparent"
+                                                           Padding="4"
+                                                           Margin="8,0,0,0"
+                                                           VerticalAlignment="Top"
+                                                           Command="{Binding ClearSelectedExecutableCommand}"
+                                                           ToolTip="{DynamicResource ProcessPowerPlanAssociationView_ClearSelectionTooltip}"
+                                                           AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_ClearSelectionTooltip}"
+                                                           Visibility="{Binding NewExecutableName, Converter={StaticResource StringToVisibilityConverter}}"/>
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock TextWrapping="Wrap">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                                                                <Setter Property="Text" Value="{Binding NewExecutableName}"/>
+                                                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding NewExecutableName}" Value="">
+                                                                        <Setter Property="Text" Value="{DynamicResource Msg_ProcessPowerPlanAssociation_NoExecutableSelected}"/>
+                                                                        <Setter Property="FontWeight" Value="Normal"/>
+                                                                        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                    <TextBlock Text="{Binding NewExecutablePath}"
+                                                               Style="{StaticResource DescriptionStyle}"
+                                                               FlowDirection="LeftToRight"
+                                                               Visibility="{Binding NewExecutablePath, Converter={StaticResource StringToVisibilityConverter}}"/>
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Border>
+
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_UseRunningProcess}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <ComboBox ItemsSource="{Binding RunningProcesses}"
+                                                  SelectedItem="{Binding SelectedProcess}"
+                                                  DisplayMemberPath="Name"
+                                                  DropDownOpened="RunningProcesses_DropDownOpened"
+                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_UseRunningProcess}">
+                                            <ComboBox.ItemContainerStyle>
+                                                <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+                                                    <Setter Property="ToolTip" Value="{Binding ExecutablePath}"/>
+                                                    <Setter Property="AutomationProperties.HelpText" Value="{Binding ExecutablePath}"/>
+                                                </Style>
+                                            </ComboBox.ItemContainerStyle>
+                                        </ComboBox>
+                                        <WrapPanel>
+                                            <ui:Button Command="{Binding UseSelectedProcessForAssociationCommand}"
+                                                       IsEnabled="{Binding SelectedProcess, Converter={StaticResource NullToBoolConverter}}"
+                                                       Margin="0,8,8,0">
+                                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_UseSelectedProcess}" Style="{StaticResource FieldTextStyle}"/>
+                                            </ui:Button>
+                                            <ui:Button Content="{DynamicResource ProcessPowerPlanAssociationView_Browse}"
+                                                       Command="{Binding BrowseExecutableCommand}"
+                                                       ToolTip="{DynamicResource ProcessPowerPlanAssociationView_BrowseTooltip}"
+                                                       Margin="0,8,0,0"/>
+                                        </WrapPanel>
+
+                                        <CheckBox IsChecked="{Binding MatchByPath}"
+                                                  ToolTip="{DynamicResource ProcessPowerPlanAssociationView_MatchByPathTooltip}"
+                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_MatchByPath}"
+                                                  AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_MatchByPathTooltip}"
+                                                  Margin="0,8,0,0">
+                                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_MatchByPath}" Style="{StaticResource FieldTextStyle}"/>
+                                        </CheckBox>
+
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_PowerPlan}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <ComboBox ItemsSource="{Binding AvailablePowerPlans}"
+                                                  SelectedItem="{Binding SelectedPowerPlan}"
+                                                  DisplayMemberPath="Name"
+                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_PowerPlan}"/>
+
+                                        <StackPanel Visibility="{Binding IsPowerModeSupported, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <TextBlock Text="{DynamicResource PowerPlanView_PowerMode}" Style="{StaticResource FieldLabelStyle}"/>
+                                            <ComboBox ItemsSource="{Binding PowerModeOptions}"
+                                                      SelectedItem="{Binding SelectedPowerMode}"
+                                                      DisplayMemberPath="Name"
+                                                      AutomationProperties.Name="{DynamicResource PowerPlanView_PowerMode}"/>
+                                        </StackPanel>
+
+                                        <Separator Margin="0,16,0,0"/>
+                                        <TextBlock Text="{DynamicResource SettingsView_Advanced}" Style="{StaticResource EditorSectionStyle}"/>
+
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_CpuMask}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <Grid>
+                                            <ComboBox ItemsSource="{Binding AvailableCoreMasks}"
+                                                      ItemContainerStyle="{StaticResource MaskItemStyle}"
+                                                      SelectedItem="{Binding SelectedCoreMask}"
+                                                      DisplayMemberPath="Name"
+                                                      AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_CpuMask}"
+                                                      AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_RuleCpuMaskHelp}"/>
+                                            <TextBlock Text="{DynamicResource Rules_NotSet}"
+                                                       IsHitTestVisible="False"
+                                                       VerticalAlignment="Center"
+                                                       Margin="12,0,36,0"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding SelectedCoreMask}" Value="{x:Null}">
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Grid>
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_RuleCpuMaskHelp}" Style="{StaticResource DescriptionStyle}"/>
+
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuPriority}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <ComboBox ItemsSource="{Binding SavedRulePriorityOptions}"
+                                                  SelectedValuePath="Value"
+                                                  DisplayMemberPath="Label"
+                                                  SelectedValue="{Binding SelectedProcessPriority, Mode=TwoWay}"
+                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuPriority}"
+                                                  AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_RulePriorityHelp}"/>
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_RulePriorityHelp}" Style="{StaticResource DescriptionStyle}"/>
+
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_RulePriority}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox Text="{Binding Priority}"
+                                                 AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_RulePriority}"
+                                                 AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_AssociationPriorityHelp}"/>
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_AssociationPriorityHelp}" Style="{StaticResource DescriptionStyle}"/>
+
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_Description}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox Text="{Binding Description}"
+                                                 AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_Description}"/>
                                     </StackPanel>
-                                </StackPanel>
-                            </Border>
+                                </ScrollViewer>
 
-                            <StackPanel Grid.Row="1" Orientation="Horizontal" 
-                                       HorizontalAlignment="Right" Margin="0,10,0,0">
-                                <Button Content="{DynamicResource ProcessPowerPlanAssociationView_Update}"
-                                       Command="{Binding UpdateAssociationCommand}"
-                                       Margin="0,0,5,0" Padding="10,5"
-                                       ToolTip="{DynamicResource ProcessPowerPlanAssociationView_UpdateRuleTooltip}"/>
-                                <Button Content="{DynamicResource ProcessPowerPlanAssociationView_Remove}"
-                                       Command="{Binding RemoveAssociationCommand}"
-                                       Padding="10,5"
-                                       ToolTip="{DynamicResource ProcessPowerPlanAssociationView_RemoveTooltip}"/>
-                            </StackPanel>
-                        </Grid>
-                    </GroupBox>
-
-                    <!-- Rule Editor -->
-                    <GroupBox Grid.Column="2" Header="{DynamicResource ProcessPowerPlanAssociationView_RuleEditor}">
-                        <ScrollViewer VerticalScrollBarVisibility="Auto">
-                            <StackPanel>
-                            <!-- Executable Selection Section -->
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_ExecutableMatch}" FontWeight="SemiBold"/>
-                                <Label Style="{StaticResource InfoIconStyle}"
-                                       AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_ExecutableMatch}"
-                                       AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_ExecutableHelp}"/>
-                            </StackPanel>
-
-                            <!-- Browse Button -->
-                            <Button Content="{DynamicResource ProcessPowerPlanAssociationView_Browse}"
-                                   Command="{Binding BrowseExecutableCommand}"
-                                   Padding="10,8" Margin="0,0,0,10"
-                                   HorizontalAlignment="Left"
-                                   ToolTip="{DynamicResource ProcessPowerPlanAssociationView_BrowseTooltip}"/>
-
-                            <!-- Selected Executable Display -->
-                             <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
-                                    Background="{DynamicResource SurfaceAltBrush}" Padding="8" Margin="0,0,0,10"
-                                    Visibility="{Binding HasSelectedExecutable, Converter={StaticResource BoolToVisibilityConverter}}">
-                                 <StackPanel>
-                                     <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SelectedExecutable}" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,2"/>
-                                     <TextBlock Text="{Binding SelectedExecutableDisplayName}"
-                                               FontWeight="SemiBold" Margin="0,0,0,2"/>
-                                     <TextBlock FlowDirection="LeftToRight" Text="{Binding SelectedExecutableFullPath}"
-                                               FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
-                                 </StackPanel>
-                             </Border>
-
-                            <!-- Clear Selection Button -->
-                            <Button Content="{DynamicResource ProcessPowerPlanAssociationView_ClearSelection}"
-                                   Command="{Binding ClearSelectedExecutableCommand}"
-                                   Padding="5,3" Margin="0,0,0,15"
-                                   HorizontalAlignment="Left" FontSize="13"
-                                   Visibility="{Binding HasSelectedExecutable, Converter={StaticResource BoolToVisibilityConverter}}"
-                                   ToolTip="{DynamicResource ProcessPowerPlanAssociationView_ClearSelectionTooltip}"/>
-
-                            <CheckBox Content="{DynamicResource ProcessPowerPlanAssociationView_MatchByPath}"
-                                     IsChecked="{Binding MatchByPath}"
-                                     Margin="0,0,0,10"
-                                     ToolTip="{DynamicResource ProcessPowerPlanAssociationView_MatchByPathTooltip}"/>
-
-                             <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_RulePowerPlan}" Margin="0,0,0,5" FontWeight="SemiBold"/>
-                             <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_RulePowerPlanHelp}"
-                                        Foreground="{DynamicResource TextSecondaryBrush}"
-                                        FontSize="13"
-                                        TextWrapping="Wrap"
-                                        Margin="0,0,0,5"/>
-                            <ComboBox ItemsSource="{Binding AvailablePowerPlans}"
-                                     SelectedItem="{Binding SelectedPowerPlan}"
-                                     DisplayMemberPath="Name"
-                                     Padding="5" Margin="0,0,0,10"/>
-
-                            <StackPanel Visibility="{Binding IsPowerModeSupported, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                <TextBlock Text="{DynamicResource PowerPlanView_PowerMode}" Margin="0,0,0,5"/>
-                                <ComboBox ItemsSource="{Binding PowerModeOptions}"
-                                          SelectedItem="{Binding SelectedPowerMode}"
-                                          DisplayMemberPath="Name"
-                                          Padding="5" Margin="0,0,0,10"
-                                          AutomationProperties.Name="{DynamicResource PowerPlanView_PowerMode}"/>
-                            </StackPanel>
-
-                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_RuleCpuMask}" Margin="0,0,0,5"/>
-                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_AppliedOnlyToMatching}"
-                                       Foreground="{DynamicResource TextSecondaryBrush}"
-                                       FontSize="13"
-                                       TextWrapping="Wrap"
-                                       Margin="0,0,0,5"/>
-                            <ComboBox ItemsSource="{Binding AvailableCoreMasks}"
-                                     SelectedItem="{Binding SelectedCoreMask}"
-                                     DisplayMemberPath="Name"
-                                     Padding="5" Margin="0,0,0,10"
-                                     AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_RuleCpuMask}"
-                                     ToolTip="{DynamicResource ProcessPowerPlanAssociationView_RuleCpuMaskHelp}"/>
-
-                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_ProcessPriority}" Margin="0,0,0,5"/>
-                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_AppliedToMatching}"
-                                       Foreground="{DynamicResource TextSecondaryBrush}"
-                                       FontSize="13"
-                                       TextWrapping="Wrap"
-                                       Margin="0,0,0,5"/>
-                            <ComboBox ItemsSource="{Binding AvailablePriorities}"
-                                     SelectedItem="{Binding SelectedProcessPriority}"
-                                     Padding="5" Margin="0,0,0,10"
-                                     ToolTip="{DynamicResource ProcessPowerPlanAssociationView_RulePriorityHelp}"/>
-
-                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_AssociationPriority}" Margin="0,0,0,5"/>
-                            <TextBox Text="{Binding Priority}"
-                                    Padding="5" Margin="0,0,0,10"
-                                    ToolTip="{DynamicResource ProcessPowerPlanAssociationView_AssociationPriorityHelp}"/>
-
-                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_DescriptionLabel}" Margin="0,0,0,5"/>
-                            <TextBox Text="{Binding Description}"
-                                    Padding="5" Margin="0,0,0,15"/>
-
-                            <Button Content="{DynamicResource ProcessPowerPlanAssociationView_AddRule}"
-                                    Command="{Binding AddAssociationCommand}"
-                                    Padding="10,8"/>
-
-                            <Button Content="{DynamicResource ProcessPowerPlanAssociationView_UpdateRule}"
-                                    Command="{Binding UpdateAssociationCommand}"
-                                    Padding="10,8"
-                                    Margin="0,8,0,0"/>
-
-                            <Separator Margin="0,15,0,15"/>
-
-                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_UseRunningProcess}"
-                                       FontWeight="SemiBold" Margin="0,0,0,10"/>
-
-                            <ComboBox ItemsSource="{Binding RunningProcesses}"
-                                     SelectedItem="{Binding SelectedProcess}"
-                                     DisplayMemberPath="Name"
-                                     Padding="5" Margin="0,0,0,10"
-                                     ToolTip="{DynamicResource ProcessPowerPlanAssociationView_UseRunningProcessTooltip}"/>
-
-                            <Button Content="{DynamicResource ProcessPowerPlanAssociationView_UseSelectedProcess}"
-                                    Command="{Binding UseSelectedProcessForAssociationCommand}"
-                                    Padding="10,5"
-                                    ToolTip="{DynamicResource ProcessPowerPlanAssociationView_UseSelectedProcessTooltip}"/>
-                            </StackPanel>
-                        </ScrollViewer>
-                    </GroupBox>
+                                <Grid Grid.Row="1" Margin="0,4,0,0">
+                                    <ui:Button Content="{DynamicResource ProcessPowerPlanAssociationView_AddRule}"
+                                               Appearance="Primary"
+                                               Command="{Binding AddAssociationCommand}"
+                                               HorizontalAlignment="Left"
+                                               Margin="0,8,0,0">
+                                        <ui:Button.Style>
+                                            <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding SelectedAssociation}" Value="{x:Null}">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ui:Button.Style>
+                                    </ui:Button>
+                                    <WrapPanel Style="{StaticResource WithAssociationStyle}">
+                                        <ui:Button Content="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleSave}"
+                                                   Appearance="Primary"
+                                                   Command="{Binding UpdateAssociationCommand}"
+                                                   Margin="0,8,8,0"/>
+                                        <ui:Button Content="{DynamicResource ProcessPowerPlanAssociationView_AddAsNew}"
+                                                   Command="{Binding AddAssociationCommand}"
+                                                   Margin="0,8,8,0"/>
+                                        <ui:Button Content="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleDelete}"
+                                                   Command="{Binding RemoveAssociationCommand}"
+                                                   Click="DeleteAssociation_Click"
+                                                   Margin="0,8,0,0"/>
+                                    </WrapPanel>
+                                </Grid>
+                            </Grid>
+                        </GroupBox>
+                    </Grid>
                 </Grid>
             </TabItem>
 
-            <!-- Automation Monitoring Tab -->
+            <!-- Monitoring -->
             <TabItem Header="{DynamicResource ProcessPowerPlanAssociationView_AutomationMonitoring}">
-                <ScrollViewer Margin="10">
-                    <StackPanel>
-                        <!-- Service Control -->
-                        <GroupBox AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_AutomationService}" Margin="0,0,0,15">
-                            <GroupBox.Header>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_AutomationService}"/>
-                                    <Label Style="{StaticResource InfoIconStyle}"
-                                           AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_AutomationService}"
-                                           AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_Subtitle}"/>
-                                </StackPanel>
-                            </GroupBox.Header>
-                            <StackPanel>
-                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                                    <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_Status}" VerticalAlignment="Center"/>
-                                    <TextBlock Text="{Binding ServiceStatus}"
-                                              Foreground="{Binding IsServiceRunning, Converter={StaticResource BoolToColorConverter}}"
-                                              FontWeight="SemiBold" VerticalAlignment="Center"/>
-                                </StackPanel>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,12,0,0">
+                    <Grid Margin="0,0,12,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" MaxWidth="980"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <ui:Button DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                               Content="{DynamicResource ProcessPowerPlanAssociationView_StartAutomation}"
+                                               Command="{Binding StartMonitoringCommand}"
+                                               Visibility="{Binding IsServiceRunning, Converter={StaticResource InverseBoolToVisibilityConverter}}"/>
+                                    <ui:Button DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                               Content="{DynamicResource ProcessPowerPlanAssociationView_StopAutomation}"
+                                               Command="{Binding StopMonitoringCommand}"
+                                               Visibility="{Binding IsServiceRunning, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_AutomationService}" Style="{StaticResource SettingTitleStyle}"/>
+                                        <TextBlock Text="{Binding ServiceStatus}"
+                                                   FontWeight="SemiBold"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,2,0,0"
+                                                   helpers:LiveRegion.Announce="{Binding ServiceStatus}"/>
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_Subtitle}" Style="{StaticResource DescriptionStyle}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
 
-                                <StackPanel Orientation="Horizontal">
-                                    <Button Content="{DynamicResource ProcessPowerPlanAssociationView_StartAutomation}"
-                                           Command="{Binding StartMonitoringCommand}"
-                                           IsEnabled="{Binding IsServiceRunning, Converter={StaticResource InverseBoolConverter}}"
-                                           Padding="15,8" Margin="0,0,10,0"/>
-                                    <Button Content="{DynamicResource ProcessPowerPlanAssociationView_StopAutomation}"
-                                           Command="{Binding StopMonitoringCommand}"
-                                           IsEnabled="{Binding IsServiceRunning}"
-                                           Padding="15,8"/>
-                                </StackPanel>
-                            </StackPanel>
-                        </GroupBox>
-
-                        <!-- Default Power Plan -->
-                         <GroupBox Header="{DynamicResource ProcessPowerPlanAssociationView_DefaultPowerPlan}" Margin="0,0,0,15">
-                             <StackPanel>
-                                 <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_DefaultPowerPlanHelp}"
-                                            Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,10"/>
-
-                                <ComboBox ItemsSource="{Binding AvailablePowerPlans}"
-                                         SelectedItem="{Binding DefaultPowerPlan}"
-                                         DisplayMemberPath="Name"
-                                         Padding="5" Margin="0,0,0,10"/>
-
-                                <Button Content="{DynamicResource ProcessPowerPlanAssociationView_SetDefault}"
-                                       Command="{Binding SetDefaultPowerPlanCommand}"
-                                       Padding="10,5" HorizontalAlignment="Left"/>
-                            </StackPanel>
-                        </GroupBox>
-
-                        <!-- Automation Monitoring Settings -->
-                        <GroupBox Header="{DynamicResource ProcessPowerPlanAssociationView_SettingsTitle}" Margin="0,0,0,15">
-                            <StackPanel>
-                                <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
-                                    <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_ChangeDelay}"
-                                              VerticalAlignment="Center" Margin="0,0,10,0"/>
-                                    <TextBox Text="{Binding PowerPlanChangeDelayMs}"
-                                            Width="80" Padding="5"/>
-                                </StackPanel>
-
-                                <Button Content="{DynamicResource ProcessPowerPlanAssociationView_SaveConfig}"
-                                       Command="{Binding SaveConfigurationCommand}"
-                                       Padding="15,8" HorizontalAlignment="Left"/>
-                            </StackPanel>
-                        </GroupBox>
-                    </StackPanel>
+                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_RulesHeader}" Style="{StaticResource SectionHeaderStyle}"/>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
+                                        <ComboBox ItemsSource="{Binding DefaultPlanOptions}"
+                                                  SelectedItem="{Binding DefaultPowerPlan}"
+                                                  DisplayMemberPath="Name"
+                                                  MinWidth="240"
+                                                  MaxWidth="320"
+                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_DefaultPowerPlan}"
+                                                  AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_DefaultPowerPlanHelp}"/>
+                                        <ui:Button Content="{DynamicResource SettingsWindow_Save}"
+                                                   Command="{Binding SetDefaultPowerPlanCommand}"
+                                                   AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_DefaultPowerPlan}"
+                                                   Margin="8,0,0,0"/>
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_DefaultPowerPlan}" Style="{StaticResource SettingTitleStyle}"/>
+                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_DefaultPowerPlanHelp}" Style="{StaticResource DescriptionStyle}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
+                                        <TextBox Text="{Binding PowerPlanChangeDelayMs}"
+                                                 Width="80"
+                                                 AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_ChangeDelay}"/>
+                                        <ui:Button Content="{DynamicResource SettingsWindow_Save}"
+                                                   Command="{Binding SaveConfigurationCommand}"
+                                                   AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_ChangeDelay}"
+                                                   Margin="8,0,0,0"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_ChangeDelay}" Style="{StaticResource SettingTitleStyle}"/>
+                                </DockPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
                 </ScrollViewer>
             </TabItem>
         </TabControl>
-
-        <Border Grid.Row="1"
-                VerticalAlignment="Bottom"
-                Margin="10"
-                Padding="10,7"
-                CornerRadius="{StaticResource StandardCardCornerRadius}"
-                BorderThickness="1"
-            Opacity="{Binding StatusOpacity}"
-                Visibility="{Binding StatusMessage, Converter={x:Static converters:StringToVisibilityConverter.Instance}}">
-            <Border.Style>
-                <Style TargetType="Border">
-                    <Setter Property="Background" Value="{DynamicResource SuccessBackgroundBrush}"/>
-                    <Setter Property="BorderBrush" Value="{DynamicResource SuccessBorderBrush}"/>
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding HasError}" Value="True">
-                            <Setter Property="Background" Value="{DynamicResource ErrorBackgroundBrush}"/>
-                            <Setter Property="BorderBrush" Value="{DynamicResource ErrorBorderBrush}"/>
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </Border.Style>
-            <TextBlock Text="{Binding StatusMessage}" AutomationProperties.Name="{Binding StatusMessage}">
-                <TextBlock.Style>
-                    <Style TargetType="TextBlock">
-                        <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}"/>
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding HasError}" Value="True">
-                                <Setter Property="Foreground" Value="{DynamicResource ErrorTextBrush}"/>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
-        </Border>
     </Grid>
 </UserControl>

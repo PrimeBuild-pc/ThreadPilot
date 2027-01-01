@@ -34,6 +34,31 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task ATweakThisPcDoesNotSupport_IsToldApartFromAFault()
+        {
+            var harness = new Harness();
+            harness.Tweaks.Setup(service => service.GetEthernetPowerSavingStatusAsync())
+                .ReturnsAsync(new TweakStatus { IsUnsupported = true, ErrorMessage = "not offered by the driver" });
+            harness.Tweaks.Setup(service => service.GetPrefetchStatusAsync())
+                .ReturnsAsync(new TweakStatus { ErrorMessage = "registry value is missing" });
+            harness.Tweaks.Setup(service => service.GetSysMainStatusAsync()).ThrowsAsync(new InvalidOperationException("boom"));
+            var viewModel = harness.CreateViewModel();
+            SystemTweakItem Item(SystemTweak tweak) => viewModel.TweakItems.Single(item => item.TweakType == tweak);
+
+            await viewModel.LoadAsync();
+
+            Assert.True(Item(SystemTweak.EthernetPowerSaving).IsUnsupported);
+            Assert.False(Item(SystemTweak.Prefetch).IsUnsupported);
+            Assert.False(Item(SystemTweak.SysMain).IsUnsupported);
+
+            harness.Tweaks.Raise(
+                service => service.TweakStatusChanged += null,
+                new TweakStatusChangedEventArgs(nameof(SystemTweak.EthernetPowerSaving), new TweakStatus { ErrorMessage = "access denied" }));
+
+            Assert.False(Item(SystemTweak.EthernetPowerSaving).IsUnsupported);
+        }
+
+        [Fact]
         public void LocalDiagnosticSnapshotIncludesParking()
             => Assert.Contains("parked logical processors", GameDiagnosticReport.Read());
 

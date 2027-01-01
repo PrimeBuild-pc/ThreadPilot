@@ -75,35 +75,50 @@ namespace ThreadPilot.Services
 
         public Guid GetPowerMode(PowerSource source)
         {
+            // The mode in effect now also covers what Energy saver puts in its place; the other power source has only
+            // the mode chosen in Windows Settings.
+            var onBattery = NativeMethods.GetSystemPowerStatus(out var status) && status.AcLineStatus == 0;
+            return onBattery == (source == PowerSource.OnBattery) ? GetModeInEffect() : GetChosenPowerMode(source);
+        }
+
+        /// <summary>
+        /// The mode set for a power source. Unlike the one in effect, it is right as soon as the charger is plugged in
+        /// (Windows takes about half a second to switch) and it is not the one Energy saver puts in its place.
+        /// </summary>
+        internal static Guid GetChosenPowerMode(PowerSource source) => ChosenOr(
+            () => (source == PowerSource.OnBattery
+                ? NativeMethods.PowerGetUserConfiguredDCPowerMode(out var chosen)
+                : NativeMethods.PowerGetUserConfiguredACPowerMode(out chosen), chosen),
+            GetModeInEffect);
+
+        private static Guid GetModeInEffect()
+        {
             try
             {
-                // The mode in effect now also covers what Energy saver puts in its place; the other power source has only
-                // the mode chosen in Windows Settings.
-                var onBattery = NativeMethods.GetSystemPowerStatus(out var status) && status.AcLineStatus == 0;
-                if (onBattery != (source == PowerSource.OnBattery))
-                {
-                    try
-                    {
-                        var configured = source == PowerSource.OnBattery
-                            ? NativeMethods.PowerGetUserConfiguredDCPowerMode(out var chosen)
-                            : NativeMethods.PowerGetUserConfiguredACPowerMode(out chosen);
-                        if (configured == 0)
-                        {
-                            return chosen;
-                        }
-                    }
-                    catch (EntryPointNotFoundException)
-                    {
-                        // Older Windows builds: use the mode in effect for both power sources.
-                    }
-                }
-
                 return NativeMethods.PowerGetEffectiveOverlayScheme(out var mode) == 0 ? mode : Guid.Empty;
             }
             catch (EntryPointNotFoundException)
             {
                 return Guid.Empty;
             }
+        }
+
+        internal static Guid ChosenOr(Func<(uint Result, Guid Mode)> chosen, Func<Guid> inEffect)
+        {
+            try
+            {
+                var (result, mode) = chosen();
+                if (result == 0)
+                {
+                    return mode;
+                }
+            }
+            catch (EntryPointNotFoundException)
+            {
+                // Older Windows builds: use the mode in effect for both power sources.
+            }
+
+            return inEffect();
         }
 
         public bool TryRead(PowerSettingId id, out uint value, out string? error)

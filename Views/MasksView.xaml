@@ -4,6 +4,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:ThreadPilot.Views"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              mc:Ignorable="d"
              d:DesignHeight="600" d:DesignWidth="900">
 
@@ -52,6 +53,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
@@ -67,12 +69,12 @@
         </StackPanel>
 
         <Border Grid.Row="1"
-                Background="{DynamicResource CardSurfaceBrush}"
-                BorderBrush="{DynamicResource BorderSubtleBrush}"
+                Background="{DynamicResource WarningBackgroundBrush}"
+                BorderBrush="{DynamicResource WarningBorderBrush}"
                 BorderThickness="1"
                 CornerRadius="{DynamicResource StandardCardCornerRadius}"
-                Padding="12,8"
-                Margin="0,0,0,10"
+                Padding="16,12"
+                Margin="0,0,0,12"
                 VerticalAlignment="Top">
             <Border.Style>
                 <Style TargetType="Border">
@@ -84,30 +86,39 @@
                     </Style.Triggers>
                 </Style>
             </Border.Style>
-            <TextBlock Text="{Binding TopologyReviewMessage}"
-                       TextWrapping="Wrap"
-                       FontSize="12"/>
+            <DockPanel>
+                <ui:SymbolIcon DockPanel.Dock="Left" Symbol="Warning24" FontSize="20" VerticalAlignment="Top" Margin="0,0,12,0"
+                               Foreground="{DynamicResource WarningTextBrush}"/>
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource MasksView_ReviewTitle}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding TopologyReviewMessage}" Style="{StaticResource DescriptionStyle}"/>
+                </StackPanel>
+            </DockPanel>
         </Border>
 
-        <Grid Grid.Row="2">
+        <!-- Above both columns, so the list and the editor start on the same line. -->
+        <WrapPanel Grid.Row="2" Margin="0,0,0,8">
+            <ui:Button Appearance="Primary" Icon="{ui:SymbolIcon Add24}"
+                       Content="{DynamicResource MasksView_New}" Command="{Binding CreateMaskCommand}"
+                       Margin="0,0,8,4"
+                       AutomationProperties.Name="{DynamicResource MasksView_CreateMaskAutomationName}"
+                       ToolTip="{DynamicResource MasksView_CreateNewTooltip}"/>
+            <ui:Button Icon="{ui:SymbolIcon Copy24}"
+                       Content="{DynamicResource MasksView_Duplicate}" Command="{Binding DuplicateMaskCommand}"
+                       Margin="0,0,8,4"/>
+            <ui:Button Icon="{ui:SymbolIcon Delete24}"
+                       Content="{DynamicResource MasksView_Delete}" Command="{Binding DeleteMaskCommand}"
+                       Margin="0,0,0,4"
+                       AutomationProperties.Name="{DynamicResource MasksView_DeleteMaskAutomationName}"
+                       ToolTip="{DynamicResource MasksView_DeleteTooltip}"/>
+        </WrapPanel>
+
+        <Grid Grid.Row="3">
              <Grid.ColumnDefinitions>
                  <ColumnDefinition Width="2*" MinWidth="200"/>
                  <ColumnDefinition Width="Auto"/>
                  <ColumnDefinition Width="3*" MinWidth="300"/>
              </Grid.ColumnDefinitions>
-
-            <DockPanel Grid.Column="0">
-                <!-- Mask list actions -->
-                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
-                    <Button Content="{DynamicResource MasksView_New}" Command="{Binding CreateMaskCommand}"
-                            Padding="10,5" FontSize="13" Margin="0,0,5,0"
-                            AutomationProperties.Name="{DynamicResource MasksView_CreateMaskAutomationName}"
-                            ToolTip="{DynamicResource MasksView_CreateNewTooltip}"/>
-                    <Button Content="{DynamicResource MasksView_Delete}" Command="{Binding DeleteMaskCommand}"
-                            Padding="10,5" FontSize="13"
-                            AutomationProperties.Name="{DynamicResource MasksView_DeleteMaskAutomationName}"
-                            ToolTip="{DynamicResource MasksView_DeleteTooltip}"/>
-                </StackPanel>
 
                 <Border BorderBrush="{DynamicResource BorderSubtleBrush}"
                         Background="{DynamicResource CardSurfaceBrush}"
@@ -128,12 +139,11 @@
                                     </Grid.ColumnDefinitions>
 
                                     <StackPanel Grid.Column="0">
-                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13"/>
-                                         <TextBlock Text="{Binding Description}"
-                                                   FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                                   TextTrimming="CharacterEllipsis"
-                                                   Margin="0,2,0,0"/>
-                                        <TextBlock FontSize="10" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,0">
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding Description}" Style="{StaticResource DescriptionStyle}"
+                                                   TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
+                                                   ToolTip="{Binding Description}"/>
+                                        <TextBlock Style="{StaticResource DescriptionStyle}">
                                             <Run Text="{Binding SelectedCoreCount, Mode=OneWay}"/>
                                             <Run Text="/"/>
                                             <Run Text="{Binding BoolMask.Count, Mode=OneWay}"/>
@@ -141,34 +151,25 @@
                                         </TextBlock>
                                     </StackPanel>
 
-                                    <TextBlock Grid.Column="1"
-                                               Text="⭐" FontSize="14"
-                                               VerticalAlignment="Center"
-                                               Margin="5,0,0,0">
-                                        <TextBlock.Style>
-                                            <Style TargetType="TextBlock">
-                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding IsDefault}" Value="True">
-                                                        <Setter Property="Visibility" Value="Visible"/>
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </TextBlock.Style>
-                                    </TextBlock>
+                                    <ui:SymbolIcon Grid.Column="1" Symbol="Star16" Filled="True" FontSize="16"
+                                                   VerticalAlignment="Center"
+                                                   Margin="8,0,0,0"
+                                                   ToolTip="{DynamicResource MasksView_DefaultPreset}"
+                                                   AutomationProperties.Name="{DynamicResource MasksView_DefaultPreset}"
+                                                   Visibility="{Binding IsDefault, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                                 </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
                 </Border>
-            </DockPanel>
 
             <!-- DIVIDER -->
             <GridSplitter Grid.Column="1" Width="8" HorizontalAlignment="Stretch" Background="Transparent"
                           AutomationProperties.Name="{DynamicResource MasksView_MaskListSplitterAutomationName}"/>
 
             <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
-                <StackPanel Margin="10,0,0,0">
+                <!-- The right margin keeps the scroll bar off the cards' borders. -->
+                <StackPanel Margin="4,0,14,0">
                     <StackPanel.Style>
                         <Style TargetType="StackPanel">
                             <Setter Property="IsEnabled" Value="True"/>
@@ -180,33 +181,26 @@
                         </Style>
                     </StackPanel.Style>
 
-                      <GroupBox Header="{DynamicResource MasksView_Info}" Padding="{DynamicResource CompactCardPadding}" Margin="0,0,0,10">
+                    <GroupBox Header="{DynamicResource MasksView_Info}" Padding="{DynamicResource CompactCardPadding}" Margin="0,0,0,8">
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource MasksView_SavedAutomatically}"
-                                       FontSize="11"
-                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                       TextWrapping="Wrap"
-                                       Margin="0,0,0,10"/>
-                            <TextBlock Text="{DynamicResource MasksView_Name}" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBlock Text="{DynamicResource MasksView_SavedAutomatically}" Style="{StaticResource DescriptionStyle}" Margin="0"/>
+                            <TextBlock Text="{DynamicResource MasksView_Name}" Style="{StaticResource FieldLabelStyle}"/>
                             <TextBox Text="{Binding SelectedCoreMask.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                     Padding="8,6" FontSize="13" Margin="0,0,0,10"
                                      AutomationProperties.Name="{DynamicResource MasksView_MaskNameAutomationName}"/>
 
-                            <TextBlock Text="{DynamicResource MasksView_Description}" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBlock Text="{DynamicResource MasksView_Description}" Style="{StaticResource FieldLabelStyle}"/>
                             <TextBox Text="{Binding SelectedCoreMask.Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                     Padding="8,6" MinHeight="52" MaxHeight="90" TextWrapping="Wrap" AcceptsReturn="True"
+                                     MinHeight="52" MaxHeight="90" TextWrapping="Wrap" AcceptsReturn="True"
                                      VerticalScrollBarVisibility="Auto"
                                      AutomationProperties.Name="{DynamicResource MasksView_MaskDescriptionAutomationName}"/>
-
-                            <local:ColorTagPicker Color="{Binding SelectedCoreMask.Color, Mode=TwoWay}" Margin="0,10,0,0"/>
                         </StackPanel>
                     </GroupBox>
 
                     <!-- CPU Selection Grid -->
-                    <GroupBox AutomationProperties.Name="{DynamicResource MasksView_SelectCpus}" Padding="{DynamicResource CompactCardPadding}" Margin="0,10,0,10">
+                    <GroupBox AutomationProperties.Name="{DynamicResource MasksView_SelectCpus}" Padding="{DynamicResource CompactCardPadding}" Margin="0,0,0,8">
                         <GroupBox.Header>
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{DynamicResource MasksView_SelectCpus}"/>
+                                <TextBlock Text="{DynamicResource MasksView_SelectCpus}" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                 <Label Style="{StaticResource InfoIconStyle}"
                                        AutomationProperties.Name="{DynamicResource MasksView_SelectCpus}"
                                        AutomationProperties.HelpText="{DynamicResource MasksView_SelectCpusTip}"/>
@@ -262,21 +256,20 @@
 
                     <GroupBox Header="{DynamicResource MasksView_Options}" Padding="{DynamicResource CompactCardPadding}">
                         <StackPanel>
-                            <Button Content="{DynamicResource MasksView_Duplicate}" Command="{Binding DuplicateMaskCommand}"
-                                    HorizontalAlignment="Left" Padding="10,6" Margin="0,0,0,5"
-                                    AutomationProperties.Name="{DynamicResource MasksView_Duplicate}"/>
+                            <WrapPanel>
+                                <CheckBox Content="{DynamicResource MasksView_DefaultPreset}"
+                                          IsChecked="{Binding SelectedCoreMask.IsDefault, Mode=TwoWay}"
+                                          Margin="0,0,24,0"
+                                          AutomationProperties.Name="{DynamicResource MasksView_DefaultPreset}"
+                                          ToolTip="{DynamicResource MasksView_DefaultPresetTip}"/>
 
-                            <CheckBox Content="{DynamicResource MasksView_DefaultPreset}"
-                                      IsChecked="{Binding SelectedCoreMask.IsDefault, Mode=TwoWay}"
-                                      Margin="0,10,0,5"
-                                      AutomationProperties.Name="{DynamicResource MasksView_DefaultPreset}"
-                                      ToolTip="{DynamicResource MasksView_DefaultPresetTip}"/>
+                                <CheckBox Content="{DynamicResource MasksView_Enabled}"
+                                          IsChecked="{Binding SelectedCoreMask.IsEnabled, Mode=TwoWay}"
+                                          AutomationProperties.Name="{DynamicResource MasksView_Enabled}"
+                                          ToolTip="{DynamicResource MasksView_DisableTip}"/>
+                            </WrapPanel>
 
-                            <CheckBox Content="{DynamicResource MasksView_Enabled}"
-                                      IsChecked="{Binding SelectedCoreMask.IsEnabled, Mode=TwoWay}"
-                                      Margin="0,5"
-                                      AutomationProperties.Name="{DynamicResource MasksView_Enabled}"
-                                      ToolTip="{DynamicResource MasksView_DisableTip}"/>
+                            <local:ColorTagPicker Color="{Binding SelectedCoreMask.Color, Mode=TwoWay}" Margin="0,8,0,0"/>
                         </StackPanel>
                     </GroupBox>
                 </StackPanel>
@@ -284,7 +277,7 @@
         </Grid>
 
         <!-- Status Bar -->
-        <Border Grid.Row="3"
+        <Border Grid.Row="4"
                 Background="{DynamicResource StatusPillBackgroundBrush}"
                 BorderBrush="{DynamicResource StatusPillBorderBrush}"
                 BorderThickness="1"
@@ -293,7 +286,6 @@
                 CornerRadius="{DynamicResource StandardCardCornerRadius}">
             <TextBlock Text="{Binding StatusMessage}"
                        FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                       Opacity="{Binding StatusOpacity}"
                        TextTrimming="CharacterEllipsis"/>
         </Border>
     </Grid>

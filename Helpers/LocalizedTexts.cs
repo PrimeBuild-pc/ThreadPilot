@@ -6,6 +6,7 @@ namespace ThreadPilot.Helpers
     using System.Globalization;
     using System.Windows.Data;
     using System.Windows.Markup;
+    using ThreadPilot.Services;
 
     /// <summary>The texts of the display language as a binding source, for places a DynamicResource does not reach.</summary>
     public sealed class LocalizedTexts : INotifyPropertyChanged
@@ -43,6 +44,9 @@ namespace ThreadPilot.Helpers
             "0" => string.Empty, // not a priority: Windows did not let ThreadPilot read it
             var other => other ?? string.Empty,
         };
+
+        internal static string PowerMode(object? value) =>
+            PowerModeService.Options().Find(mode => string.Equals(mode.Guid, value as string, StringComparison.OrdinalIgnoreCase))?.Name ?? string.Empty;
     }
 
     /// <summary>
@@ -65,12 +69,21 @@ namespace ThreadPilot.Helpers
     }
 
     /// <summary>A CPU priority in a table cell, translated. Set SortMemberPath too: the table cannot tell it from this binding.</summary>
+    public sealed class PriorityTextExtension(string path) : TranslatedValueExtension(path, LocalizedTexts.Priority);
+
+    /// <summary>The power mode of a rule in a table cell, translated; empty when the rule leaves the mode as it is.</summary>
+    public sealed class PowerModeTextExtension(string path) : TranslatedValueExtension(path, LocalizedTexts.PowerMode);
+
+    /// <summary>A value translated by a function, read again when the language changes.</summary>
     [MarkupExtensionReturnType(typeof(BindingBase))]
-    public sealed class PriorityTextExtension : MarkupExtension
+    public abstract class TranslatedValueExtension : MarkupExtension
     {
-        public PriorityTextExtension(string path)
+        private readonly Translate converter;
+
+        private protected TranslatedValueExtension(string path, Func<object?, string> translate)
         {
             this.Path = path;
+            this.converter = new Translate(translate);
         }
 
         [ConstructorArgument("path")]
@@ -79,20 +92,18 @@ namespace ThreadPilot.Helpers
         public override object ProvideValue(IServiceProvider serviceProvider) => new MultiBinding
         {
             Mode = BindingMode.OneWay,
-            Converter = Translate.Instance,
+            Converter = this.converter,
             Bindings =
             {
                 new Binding(this.Path) { Mode = BindingMode.OneWay },
                 new Binding(nameof(LocalizedTexts.Revision)) { Source = LocalizedTexts.Instance, Mode = BindingMode.OneWay },
             },
-        };
+        }.ProvideValue(serviceProvider);
 
-        private sealed class Translate : IMultiValueConverter
+        private sealed class Translate(Func<object?, string> translate) : IMultiValueConverter
         {
-            public static readonly Translate Instance = new();
-
             public object Convert(object[] values, Type targetType, object? parameter, CultureInfo culture) =>
-                values[0] == System.Windows.DependencyProperty.UnsetValue ? string.Empty : LocalizedTexts.Priority(values[0]);
+                values[0] == System.Windows.DependencyProperty.UnsetValue ? string.Empty : translate(values[0]);
 
             public object[] ConvertBack(object value, Type[] targetTypes, object? parameter, CultureInfo culture) =>
                 throw new NotSupportedException();

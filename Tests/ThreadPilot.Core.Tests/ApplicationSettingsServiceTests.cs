@@ -601,6 +601,19 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal("de-DE", service.Settings.Language);
         }
 
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task ResetToDefaultsAsync_DoesNotMigrateTheSavedRulesAgain(bool migrated)
+        {
+            var service = CreateService(new FakeSettingsStorage(), "de-AT");
+            await service.EditSettingsAsync(settings => settings.HasMigratedPersistentRuleCpuAssignmentModes = migrated);
+
+            await service.ResetToDefaultsAsync();
+
+            Assert.Equal(migrated, service.Settings.HasMigratedPersistentRuleCpuAssignmentModes);
+        }
+
         [Fact]
         public async Task ImportSettingsAsync_UsesWindowsLanguage_WhenLanguageIsInvalid()
         {

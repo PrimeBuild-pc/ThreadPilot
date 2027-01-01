@@ -1339,16 +1339,161 @@ namespace ThreadPilot.Core.Tests
             powerPlans.Service.Verify(x => x.SetActivePowerPlanByGuidAsync("plan-secondary", true), Times.Never);
         }
 
+        [Fact]
+        public async Task RuleEnd_WithoutADefaultPlan_PutsBackThePlanTheRuleReplaced()
+        {
+            var monitor = new FakeProcessMonitorService { RunningProcesses = { new ProcessModel { ProcessId = 21, Name = "game" } } };
+            var plans = new PowerPlanState();
+            plans.SetActive("vendor-plan");
+            using var manager = CreatePowerPlanManager(monitor, plans, CreateProcessService(), defaultPlanGuid: string.Empty);
+            await manager.StartAsync();
+            Assert.Equal("plan-game", plans.Active);
+
+            monitor.RunningProcesses.Clear();
+            await manager.EvaluateCurrentProcessesAsync();
+
+            Assert.Equal("vendor-plan", plans.Active);
+        }
+
+        [Fact]
+        public async Task RuleEnd_WithoutADefaultPlan_KeepsAPlanChosenMeanwhile()
+        {
+            var monitor = new FakeProcessMonitorService { RunningProcesses = { new ProcessModel { ProcessId = 21, Name = "game" } } };
+            var plans = new PowerPlanState();
+            plans.SetActive("vendor-plan");
+            using var manager = CreatePowerPlanManager(monitor, plans, CreateProcessService(), defaultPlanGuid: string.Empty);
+            await manager.StartAsync();
+            plans.SetActive("chosen-by-hand");
+
+            monitor.RunningProcesses.Clear();
+            await manager.EvaluateCurrentProcessesAsync();
+
+            Assert.Equal("chosen-by-hand", plans.Active);
+        }
+
+        [Fact]
+        public async Task RuleEnd_AfterAnotherRuleTookOver_PutsBackThePlanBeforeBoth()
+        {
+            var monitor = new FakeProcessMonitorService { RunningProcesses = { new ProcessModel { ProcessId = 21, Name = "game" } } };
+            var plans = new PowerPlanState();
+            plans.SetActive("vendor-plan");
+            using var manager = CreatePowerPlanManager(
+                monitor,
+                plans,
+                CreateProcessService(),
+                additionalAssociation: new ProcessPowerPlanAssociation("render", "plan-render", "Render"),
+                defaultPlanGuid: string.Empty);
+            await manager.StartAsync();
+            monitor.RunningProcesses.Clear();
+            monitor.RunningProcesses.Add(new ProcessModel { ProcessId = 22, Name = "render" });
+            await manager.EvaluateCurrentProcessesAsync();
+            Assert.Equal("plan-render", plans.Active);
+
+            monitor.RunningProcesses.Clear();
+            await manager.EvaluateCurrentProcessesAsync();
+
+            Assert.Equal("vendor-plan", plans.Active);
+        }
+
+        [Fact]
+        public async Task StopAsync_WithoutADefaultPlan_PutsBackThePlanTheRuleReplaced()
+        {
+            var monitor = new FakeProcessMonitorService { RunningProcesses = { new ProcessModel { ProcessId = 21, Name = "game" } } };
+            var plans = new PowerPlanState();
+            plans.SetActive("vendor-plan");
+            using var manager = CreatePowerPlanManager(monitor, plans, CreateProcessService(), defaultPlanGuid: string.Empty);
+            await manager.StartAsync();
+            Assert.Equal("plan-game", plans.Active);
+
+            await manager.StopAsync();
+
+            Assert.Equal("vendor-plan", plans.Active);
+        }
+
+        [Fact]
+        public async Task PowerSourceChange_WhileARuleIsInCharge_AppliesItsModeToTheNewSource()
+        {
+            var efficiency = PowerModeService.BestEfficiency;
+            var configuration = new ProcessMonitorConfiguration
+            {
+                PowerPlanChangeDelayMs = 0,
+                Associations = { new ProcessPowerPlanAssociation("game", "plan-game", "Game") { PowerModeGuid = efficiency.ToString("D") } },
+            };
+            var source = PowerSource.PluggedIn;
+            var modes = new Dictionary<PowerSource, Guid>
+            {
+                [PowerSource.PluggedIn] = PowerModeService.Balanced,
+                [PowerSource.OnBattery] = PowerModeService.Balanced,
+            };
+            var powerModes = new PowerModeService(NullLogger<PowerModeService>.Instance)
+            {
+                ReadIsSupported = () => true,
+                ReadSource = () => source,
+                ReadMode = power => modes[power],
+                WriteMode = mode =>
+                {
+                    modes[source] = mode;
+                    return 0;
+                },
+                Record = (_, _, _) => { },
+            };
+            var monitor = new FakeProcessMonitorService { RunningProcesses = { new ProcessModel { ProcessId = 21, Name = "game" } } };
+            using var manager = CreateService(
+                monitor, CreateAssociationService(configuration), new PowerPlanState().Service, CreateNotificationService(),
+                CreateProcessService(), CreateCoreMaskService(), CreateAffinityApplyService(), powerModeService: powerModes);
+            await manager.StartAsync();
+            Assert.Equal(efficiency, modes[PowerSource.PluggedIn]);
+
+            // Windows still works on the old source when it announces the change: a mode written then would go to that one.
+            manager.WaitForPowerSourceToSettle = () =>
+            {
+                source = PowerSource.OnBattery;
+                return Task.CompletedTask;
+            };
+            await manager.OnPowerSourceChangedAsync();
+
+            Assert.Equal(efficiency, modes[PowerSource.OnBattery]);
+        }
+
+        [Fact]
+        public async Task PowerSourceChange_KeepsAPlanChosenByHand()
+        {
+            var plans = new PowerPlanState();
+            using var manager = CreatePowerPlanManager(new FakeProcessMonitorService(), plans, CreateProcessService());
+            await manager.StartAsync();
+            plans.SetActive("chosen-by-hand");
+            manager.WaitForPowerSourceToSettle = () => Task.CompletedTask;
+
+            await manager.OnPowerSourceChangedAsync();
+
+            Assert.Equal("chosen-by-hand", plans.Active);
+        }
+
+        // Windows sends the same event each time the battery charge changes.
+        [Fact]
+        public void PowerStatusEvents_CountOnlyWhenTheSourceChanges()
+        {
+            using var manager = CreatePowerPlanManager(new FakeProcessMonitorService(), new PowerPlanState(), CreateProcessService());
+            var now = System.Windows.Forms.SystemInformation.PowerStatus.PowerLineStatus;
+            var other = now == System.Windows.Forms.PowerLineStatus.Online ? System.Windows.Forms.PowerLineStatus.Offline : System.Windows.Forms.PowerLineStatus.Online;
+
+            Assert.False(manager.PowerLineChanged(now));
+            Assert.True(manager.PowerLineChanged(other));
+            Assert.False(manager.PowerLineChanged(other));
+            Assert.True(manager.PowerLineChanged(now));
+        }
+
         private static ProcessMonitorManagerService CreatePowerPlanManager(
             FakeProcessMonitorService processMonitor,
             PowerPlanState powerPlans,
             Mock<IProcessService> processService,
             int delayMs = 0,
-            ProcessPowerPlanAssociation? additionalAssociation = null)
+            ProcessPowerPlanAssociation? additionalAssociation = null,
+            string defaultPlanGuid = "balanced")
         {
             var configuration = new ProcessMonitorConfiguration
             {
-                DefaultPowerPlanGuid = "balanced",
+                DefaultPowerPlanGuid = defaultPlanGuid,
                 DefaultPowerPlanName = "Balanced",
                 PowerPlanChangeDelayMs = delayMs,
                 Associations = { new ProcessPowerPlanAssociation("game", "plan-game", "Game") },
@@ -1375,7 +1520,8 @@ namespace ThreadPilot.Core.Tests
             Mock<IPersistentRuleAutoApplyService>? autoApplyService = null,
             ILogger<ProcessMonitorManagerService>? logger = null,
             Mock<IEnhancedLoggingService>? enhancedLogger = null,
-            ApplicationSettingsModel? settings = null)
+            ApplicationSettingsModel? settings = null,
+            IPowerModeService? powerModeService = null)
         {
             var resolvedEnhancedLogger = enhancedLogger ?? CreateEnhancedLogger();
 
@@ -1399,7 +1545,8 @@ namespace ThreadPilot.Core.Tests
                 (autoApplyService ?? CreateAutoApplyService()).Object,
                 new PowerPlanTransitionGate(TimeSpan.FromSeconds(2), () => DateTimeOffset.UtcNow),
                 logger ?? NullLogger<ProcessMonitorManagerService>.Instance,
-                resolvedEnhancedLogger.Object);
+                resolvedEnhancedLogger.Object,
+                powerModeService: powerModeService);
         }
 
         private static Mock<IEnhancedLoggingService> CreateEnhancedLogger()

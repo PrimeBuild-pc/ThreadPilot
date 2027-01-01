@@ -10,6 +10,7 @@ namespace ThreadPilot.Helpers
             ArgumentNullException.ThrowIfNull(settings);
 
             return behavior.ShouldShowWindow
+                && settings.AutostartWithWindows
                 && !settings.StartMinimized
                 && !settings.HasSeenStartupMinimizedSuggestion;
         }

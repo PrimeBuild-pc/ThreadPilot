@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">活动</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">ThreadPilot 所做的更改及失败记录。</sys:String>
-    <sys:String x:Key="LogViewerView_Search">搜索:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">类别:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">级别:</sys:String>
-    <sys:String x:Key="LogViewerView_From">从:</sys:String>
-    <sys:String x:Key="LogViewerView_To">至:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">搜索</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">级别</sys:String>
+    <sys:String x:Key="LogViewerView_From">从</sys:String>
+    <sys:String x:Key="LogViewerView_To">至</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">刷新</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">清除显示</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">导出活动</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">清理诊断文件</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">删除旧的诊断文件</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">打开诊断文件夹</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">诊断文件</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">搜索日志条目</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">按类别筛选</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">按日志级别筛选</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">类别</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">消息</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">详情</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">信息</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">成功</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">警告</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">严重</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">性能</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">安全</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">复制条目</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">刷新</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">没有要显示的日志条目</sys:String>
@@ -82,29 +87,25 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">活动详情</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">时间戳:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">状态:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">消息:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">详情:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">相关性 ID:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">未选择日志条目</sys:String>
     <sys:String x:Key="LogViewerView_Files">文件:</sys:String>
     <sys:String x:Key="LogViewerView_Size">大小:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">调试诊断</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">最大大小 (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">保留天数 (天):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">最大大小 (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">保留天数 (天)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">保存设置</sys:String>
     
     <!-- MasksView -->
     <sys:String x:Key="MasksView_Title">CPU 掩码</sys:String>
     <sys:String x:Key="MasksView_Subtitle">可复用于进程和规则的核心选择。</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">在此选择掩码只会编辑预设。只有将其应用到进程或保存到进程规则后，CPU 相关性才会改变。</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">需要检查的掩码</sys:String>
     <sys:String x:Key="MasksView_New">新建</sys:String>
     <sys:String x:Key="MasksView_Delete">删除</sys:String>
     <sys:String x:Key="MasksView_Duplicate">复制掩码</sys:String>
     <sys:String x:Key="MasksView_Info">掩码信息</sys:String>
-    <sys:String x:Key="MasksView_Name">名称:</sys:String>
-    <sys:String x:Key="MasksView_Description">描述:</sys:String>
+    <sys:String x:Key="MasksView_Name">名称</sys:String>
+    <sys:String x:Key="MasksView_Description">描述</sys:String>
     <sys:String x:Key="MasksView_Enabled">已启用</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">默认预设</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">当 ThreadPilot 需要后备掩码或创建针对每个进程的规则时预先选择。它不会自动应用 CPU 关联性。</sys:String>
@@ -184,14 +185,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">切换当前 Windows 电源计划或导入 .pow 文件。</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows 电源计划</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">选择要激活的 Windows 电源计划。</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">设为活动 Windows 电源计划</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">将活动的 Windows 电源计划更改为所选计划</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">激活</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">刷新计划</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">刷新可用电源计划的列表</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">自定义电源计划</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">已准备好导入 Windows 的本地 .pow 文件。</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">导入选中的 .pow</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">将所选的自定义 .pow 文件导入 Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">导入</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">添加 .pow 文件</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">向自定义库添加新的自定义电源计划文件</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">需要更多计划？</sys:String>
@@ -202,54 +201,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">规则</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">自动化监控监视进程的启动/停止事件，并应用配置的电源计划、CPU 掩码和优先级规则。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">规则编辑器</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">从可执行文件或运行中的进程创建规则，以实现电源计划、CPU 掩码和优先级行为的自动化。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">可执行文件匹配:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">按路径匹配</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">按完整路径而不是仅按可执行文件名称匹配进程</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">浏览可执行文件</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">点击以从您的计算机选择可执行文件 (.exe)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">选择可执行文件。按路径匹配更精确；按名称匹配适用于任何具有该可执行文件名称的进程。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">使用运行中的进程:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">选择当前运行的进程以使用其可执行文件</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">使用运行中的进程</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">使用所选进程</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">使用所选运行中进程的可执行文件</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">规则电源计划 (全局切换):</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">当此规则匹配时，Windows 将切换全局活动电源计划。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">规则 CPU 掩码:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">可选: 选择在该进程启动时要应用的 CPU 掩码</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">规则优先级</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">更新</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">可选: 选择在该进程启动时要应用的进程优先级</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">关联优先级:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">当有多个匹配时，优先级较高的关联优先使用</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">添加规则</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">更新选定规则</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">更新所选的关联</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">清除选择</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">新建规则</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">添加为新规则</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">清除选定的可执行文件</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">当前规则</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">进程启动时 ThreadPilot 自动应用的设置。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">删除</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">删除所选关联</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">默认电源计划 (当无规则匹配时的后备方案)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">当没有关联的进程在运行时要使用的电源计划:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">设置默认电源计划</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">当没有关联的进程在运行时要使用的电源计划</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">规则生效前的计划</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">自动化监控设置</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">电源计划切换延迟 (毫秒):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">保存配置</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">电源计划切换延迟 (毫秒)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">尚无自动化规则</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">状态:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">监控</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">启动自动化监控</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">停止自动化监控</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">在运行自动化规则时应用于每个匹配的进程。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">仅应用于匹配的进程；它不会更改全局 Windows 电源计划。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">选定的可执行文件:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">描述:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">自动化服务</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">电源计划切换</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">进程规则</sys:String>
@@ -281,9 +260,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">可执行文件</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">电源计划</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">CPU 掩码</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">优先级</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">描述</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">进程优先级:</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">进程</sys:String>
@@ -417,7 +394,7 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">ThreadPilot 系统设置</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">通知、托盘、启动和语言。</sys:String>
+    <sys:String x:Key="SettingsView_Subtitle">更改在保存后生效。语言和主题会立即预览。</sys:String>
     <sys:String x:Key="SettingsView_Notifications">系统通知</sys:String>
     <sys:String x:Key="SettingsView_EnableNotifications">启用应用通知</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevel">通知级别</sys:String>
@@ -426,6 +403,7 @@
     <sys:String x:Key="SettingsView_NotificationLevelSilent">静音模式</sys:String>
     <sys:String x:Key="SettingsView_QuietDuringGameBoost">Game Boost 期间将通知静默发送到通知中心</sys:String>
     <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">打开 Windows 通知设置</sys:String>
+    <sys:String x:Key="SettingsView_WindowsNotificationsHint">声音、时长和优先级在 Windows 中设置。</sys:String>
     <sys:String x:Key="SettingsView_EnableToast">自动事件的 Windows 通知</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">通知事件类别</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">电源计划变更</sys:String>
@@ -442,7 +420,7 @@
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">退出时重置进程更改</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">退出应用时恢复 ThreadPilot 更改的 CPU 分配和优先级。</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">基本偏好设置</sys:String>
+    <sys:String x:Key="SettingsView_BasicPreferences">常规</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">随 Windows 开机启动</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">在 Windows 系统启动时自动开启 ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">后台低系统影响模式</sys:String>
@@ -475,7 +453,7 @@
     <sys:String x:Key="SettingsView_LanguageDescription">在整个应用程序界面应用全局的语言设置。</sys:String>
     
     <sys:String x:Key="SettingsView_RulesAutomation">规则与自动化</sys:String>
-    <sys:String x:Key="SettingsView_RuleAutoApply">保存规则自动应用</sys:String>
+    <sys:String x:Key="SettingsView_TabRules">规则与 CPU</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">在匹配的进程启动时自动应用已保存规则</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">在 ThreadPilot 运行时自动应用已启用的保存规则。这不会注册 Windows 服务，也不使用注册表/IFEO 进行常驻。</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControl">命令行控制 (tp)</sys:String>
@@ -484,12 +462,12 @@
     <sys:String x:Key="SettingsView_WmiDescription">使用 Windows Management Instrumentation 来监听进程启动/退出事件</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">启用后备轮询监控</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">如果 WMI 进程事件订阅失败，自动启用定时轮询作为备份</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">轮询间隔时间 (毫秒):</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">后备轮询间隔时间 (毫秒):</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">进程列表刷新间隔</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">后备轮询间隔</sys:String>
     
-    <sys:String x:Key="SettingsView_Advanced">高级与调试设置</sys:String>
+    <sys:String x:Key="SettingsView_Advanced">高级</sys:String>
     <sys:String x:Key="SettingsView_NotificationHistory">启用通知历史记录</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">最大历史条目数:</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">最大历史条目数</sys:String>
     <sys:String x:Key="SettingsView_DebugLogging">开启调试诊断日志记录</sys:String>
     <sys:String x:Key="SettingsView_PerformanceCounters">启用内部性能计数器</sys:String>
     
@@ -500,7 +478,7 @@
     <sys:String x:Key="SettingsView_ReportIssue">报告问题</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">卸载前清理</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">移除 Microsoft Store 软件包之前，清除外部数据并还原 Windows 设置。</sys:String>
-    <sys:String x:Key="SettingsView_About">更新和关于</sys:String>
+    <sys:String x:Key="SettingsView_About">关于</sys:String>
     <sys:String x:Key="SettingsView_Copyright">版权所有 © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">软件授权: AGPLv3</sys:String>
     <sys:String x:Key="SettingsView_CheckUpdates">检查新版本</sys:String>
@@ -509,11 +487,13 @@
     <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">包含预发布版本</sys:String>
     <sys:String x:Key="SettingsView_LatestVersion">最新版本:</sys:String>
     <sys:String x:Key="SettingsView_LastUpdateCheck">上次检查:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">按需通过官方 GitHub Releases API 检索最新稳定版本。</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">使用 GitHub 上的官方发布版本。</sys:String>
     
     <sys:String x:Key="SettingsView_ResetDefaults">重置为默认值</sys:String>
+    <sys:String x:Key="SettingsView_ResetDescription">将所有设置恢复为初始值，包括语言、快捷键和 Game Boost 列表。规则和掩码会保留。保存后才会最终生效。</sys:String>
     <sys:String x:Key="SettingsView_ExportConfig">导出配置包</sys:String>
     <sys:String x:Key="SettingsView_ImportConfig">导入配置包</sys:String>
+    <sys:String x:Key="SettingsView_BackupDescription">将设置和规则保存到文件，或从文件加载。</sys:String>
     <sys:String x:Key="SettingsView_SaveSettings">保存并应用设置</sys:String>
     <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">主题已切换为{0}。</sys:String>
@@ -539,9 +519,7 @@
     <sys:String x:Key="Settings_StatusTestSent">测试通知已发送</sys:String>
     <sys:String x:Key="Settings_StatusErrorTestFormat">发送测试通知时出错: {0}</sys:String>
     <sys:String x:Key="Settings_StatusLoading">正在加载设置...</sys:String>
-    <sys:String x:Key="Settings_StatusLoaded">设置已加载</sys:String>
     <sys:String x:Key="Settings_StatusErrorLoadingFormat">加载设置时出错: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusSynchronized">设置已同步</sys:String>
     <sys:String x:Key="Settings_StatusCheckingUpdates">正在检查更新...</sys:String>
     <sys:String x:Key="Settings_StatusLatestUnknown">无法确定最新版本。</sys:String>
     <sys:String x:Key="Settings_StatusNewVersionFormat">发现新版本: {0}</sys:String>
@@ -556,8 +534,6 @@
     <sys:String x:Key="Settings_StatusDownloadingUpdate">正在下载并验证更新...</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallerStarted">更新安装程序已启动。</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallFailedFormat">更新安装失败: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusModified">设置已被修改</sys:String>
-    <sys:String x:Key="Settings_StatusMatchSaved">设置与已保存的配置一致</sys:String>
     <sys:String x:Key="Settings_LanguageSimplifiedChinese">简体中文</sys:String>
     <sys:String x:Key="Settings_LanguageEnglish">英文</sys:String>
     <sys:String x:Key="Settings_LanguageItalian">意大利语</sys:String>
@@ -598,7 +574,6 @@
     <sys:String x:Key="SystemTweaksView_RefreshAll">刷新状态</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">刷新所有微调选项的状态</sys:String>
     <sys:String x:Key="SystemTweaksView_TweakTooltip">切换此 Windows 系统微调项</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">当前状态</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">禁止核心停驻</sys:String>
@@ -610,7 +585,7 @@
     <sys:String x:Key="SystemTweak_Prefetch_Name">预取 (Prefetch)</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Desc">Windows Prefetch 功能，用于加速应用程序加载</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">电源限流 (Power Throttling)</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Windows 电源限流功能，用于能效优化</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">关闭 Windows 电源限流功能，以保持稳定性能</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">高调度优先级类别</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">为游戏应用程序提供高调度优先级</sys:String>
     <sys:String x:Key="SystemTweak_MenuShowDelay_Name">菜单显示延迟</sys:String>
@@ -880,10 +855,12 @@
     <sys:String x:Key="Rules_AllGames">所有游戏</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">尚未应用</sys:String>
     <sys:String x:Key="Rules_StatusApplied">已应用</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">已禁用</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">失败：{0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">访问被拒绝</sys:String>
     <sys:String x:Key="Rules_StatusProtected">被进程保护阻止</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">全局快捷键</sys:String>
+    <sys:String x:Key="SettingsView_Shortcuts">快捷键</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutsDescription">在任何程序中都可使用。选择组合键即可更改。</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">显示或隐藏 ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">开启或关闭自动监控</sys:String>
     <sys:String x:Key="SettingsView_ShortcutPerformance">切换到高性能电源计划</sys:String>
@@ -892,7 +869,7 @@
     <sys:String x:Key="SettingsView_ShortcutApplyGameMask">将 CPU 掩码应用到前台游戏</sys:String>
     <sys:String x:Key="SettingsView_ShortcutClearGameMask">从前台游戏清除 CPU 掩码</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCpuMask">快捷键使用的 CPU 掩码</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">用于无需切出即可为前台游戏应用掩码的快捷键。</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">用于“将 CPU 掩码应用到前台游戏”快捷键。如果未选择掩码，该快捷键不会应用任何内容。</sys:String>
     <sys:String x:Key="SettingsView_ShortcutKey">快捷键按键</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">无法使用 {0}。请选择包含修饰键且可用的组合。</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>
@@ -1247,6 +1224,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">正在添加自定义电源计划文件...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">自定义电源计划已添加到库中。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">正在删除电源计划 {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">要从 Windows 中删除电源计划“{0}”吗？此操作无法撤销。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">已删除电源计划：{0}。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">电源计划已刷新。</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">正在加载数据...</sys:String>
@@ -1775,6 +1753,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">阻止 Windows 为节能而关闭 USB、网络等设备。一直生效，直到恢复。</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">恢复设备节能</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">仅为 ThreadPilot 改过的设备重新开启节能。</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">设备节能</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">让处理器保持 100% 并关闭核心停放，同时关闭此计划的节能（USB、PCI Express、磁盘、无线、屏幕、睡眠）。&#10;&#10;这并不是通用的 FPS 提升：请绑定到一个游戏进行对比。平均 FPS 可能略低；请以 1% low 和帧时间判断。发热和耗电会增加。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">与防卡顿计划相同，并让所有核心保持唤醒（关闭 C-States）。&#10;&#10;待机温度和功耗更高，部分 CPU 的加速频率会降低。笔记本使用电池时请勿使用。请逐个游戏测试。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">目前 Windows 可以为节能而关闭 {0} 个设备（USB、网络等）。&#10;&#10;要禁止吗？这不属于电源计划：即使没有游戏运行也一直生效，直到你在此处恢复。</sys:String>

@@ -4,6 +4,7 @@ namespace ThreadPilot.Core.Tests
     using System.Windows.Controls;
     using System.Windows.Markup;
     using System.Windows.Media;
+    using System.Xml.Linq;
     using Wpf.Ui.Appearance;
     using Wpf.Ui.Controls;
     using TextBlock = System.Windows.Controls.TextBlock;
@@ -55,7 +56,11 @@ namespace ThreadPilot.Core.Tests
             var button = new Wpf.Ui.Controls.Button { Appearance = ControlAppearance.Primary, Content = "Apply" };
             var disabled = new Wpf.Ui.Controls.Button { Appearance = ControlAppearance.Primary, Content = "Apply", IsEnabled = false };
             var plain = new Wpf.Ui.Controls.Button { Content = "Cancel" };
-            var panel = new StackPanel { Children = { button, disabled, plain } };
+            var plainDisabled = new Wpf.Ui.Controls.Button { Content = "Delete", IsEnabled = false };
+            var selectedTab = new TabItem { Header = "General", Style = PageTabItemStyle(), IsSelected = true };
+            var otherTab = new TabItem { Header = "Shortcuts", Style = PageTabItemStyle() };
+            var tabs = new TabControl { Items = { selectedTab, otherTab } };
+            var panel = new StackPanel { Children = { button, disabled, plain, plainDisabled, tabs } };
             var window = new Window
             {
                 Content = panel,
@@ -80,6 +85,11 @@ namespace ThreadPilot.Core.Tests
                 // WCAG exempts disabled controls; the label only has to follow the disabled colour.
                 Assert.NotEqual(app.FindResource("TextPrimaryBrush").ToString(), FindText(disabled).Foreground.ToString());
                 Assert.Equal(app.FindResource("TextPrimaryBrush").ToString(), FindText(plain).Foreground.ToString());
+                Assert.Equal(app.FindResource("TextDisabledBrush").ToString(), FindText(plainDisabled).Foreground.ToString());
+
+                // Which tab is open must not depend on the underline alone.
+                Assert.Equal(app.FindResource("TextPrimaryBrush").ToString(), FindText(selectedTab).Foreground.ToString());
+                Assert.Equal(app.FindResource("TextSecondaryBrush").ToString(), FindText(otherTab).Foreground.ToString());
 
                 // Text placed directly on the accent fill follows the colour wpfui picks for it.
                 Assert.Equal(
@@ -135,7 +145,17 @@ namespace ThreadPilot.Core.Tests
             return (0.2126 * Linear(color.R)) + (0.7152 * Linear(color.G)) + (0.0722 * Linear(color.B));
         }
 
-        private static string GetThemePath(ApplicationTheme theme)
+        private static Style PageTabItemStyle()
+        {
+            XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
+            var app = XDocument.Load(Path.Combine(RepositoryRoot(), "App.xaml"));
+            var style = app.Descendants().Single(element => (string?)element.Attribute(x + "Key") == "PageTabItemStyle");
+            return (Style)XamlReader.Parse(style.ToString());
+        }
+
+        private static string GetThemePath(ApplicationTheme theme) => Path.Combine(RepositoryRoot(), "Themes", $"Fluent{theme}.xaml");
+
+        private static string RepositoryRoot()
         {
             var directory = new DirectoryInfo(AppContext.BaseDirectory);
             while (directory != null && !File.Exists(Path.Combine(directory.FullName, "ThreadPilot_1.sln")))
@@ -143,7 +163,7 @@ namespace ThreadPilot.Core.Tests
                 directory = directory.Parent;
             }
 
-            return Path.Combine(directory!.FullName, "Themes", $"Fluent{theme}.xaml");
+            return directory!.FullName;
         }
     }
 }
