@@ -125,7 +125,7 @@ tp dashboard                                # full-screen view with keys
 
 - Reading works from any terminal; **changes need an administrator terminal** (or `sudo tp` where Windows sudo is on).
 - `--json` on every command for scripts and AI agents, `--dry-run` on every change.
-- The pipe is local only (your user and Administrators). **Settings → Advanced → Command line control** turns it off.
+- The pipe is local only (your user and Administrators). **Settings → Advanced → tp command in the terminal** turns it off.
 - `threadpilot` in a terminal opens the window. Full reference: [docs/cli.md](docs/cli.md).
 
 ## 🖼️ Screenshots

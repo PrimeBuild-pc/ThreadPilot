@@ -475,16 +475,16 @@ namespace ThreadPilot.ViewModels
                 Func<ApplicationSettingsModel, bool>? available = null,
                 Func<string>? words = null,
                 bool counts = true) => Add(new SettingEntry(key, group)
-            {
-                ReadTitle = title,
-                ReadHelp = help,
-                ReadWords = words ?? (() => string.Empty),
-                Read = settings => read(settings),
-                Write = source => write(read(source)),
-                Format = format,
-                Available = available,
-                CountsAsDifferent = counts,
-            });
+                {
+                    ReadTitle = title,
+                    ReadHelp = help,
+                    ReadWords = words ?? (() => string.Empty),
+                    Read = settings => read(settings),
+                    Write = source => write(read(source)),
+                    Format = format,
+                    Available = available,
+                    CountsAsDifferent = counts,
+                });
 
             void Switch(
                 string key,

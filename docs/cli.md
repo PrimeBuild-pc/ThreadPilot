@@ -17,7 +17,7 @@
 - Reading works from any terminal. **Changing** something (priority, power plan, rules, settings...) needs an administrator terminal, or `sudo tp ...` where Windows sudo is enabled in inline mode. A normal terminal gets exit code 4 and this hint.
 - Every change made with `tp` is recorded in the activity log with source `CLI`. `tp` changes do not show notifications.
 - The pipe is local only: no network access, and only your user account and Administrators can open it.
-- **Settings > Advanced > Command line control (tp)** turns the pipe off. `tp` then says so.
+- **Settings > Advanced > tp command in the terminal** turns the pipe off. `tp` then says so.
 - Files (`settings export/import`, `powerplan import`, `log export`) are read and written by `tp` itself, with your permissions; the elevated app only receives or returns their content.
 
 ## Commands
