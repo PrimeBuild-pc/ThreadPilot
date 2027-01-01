@@ -202,7 +202,7 @@ namespace ThreadPilot.ViewModels
 
         internal string BaselinePath { get; set; } = Path.Combine(StoragePaths.AppDataRoot, "interrupt_baseline.json");
 
-        /// <summary>Change against the baseline where lower is better; small differences below the noise floor are "same".</summary>
+        /// <summary>Change against the baseline where lower is better; small differences below the noise floor are "same". The sign is the change of the value, so a drop is "−" and green.</summary>
         public static DeltaBadge CompareToBaseline(double? baselineValue, double current, double noiseFloor)
         {
             if (baselineValue is not { } previous)
@@ -223,8 +223,8 @@ namespace ThreadPilot.ViewModels
 
             var rounded = Math.Round(Math.Abs(improvement)).ToString("0", CultureInfo.CurrentCulture);
             return improvement > 0
-                ? new DeltaBadge("+" + rounded + "%", DeltaKind.Better)
-                : new DeltaBadge("−" + rounded + "%", DeltaKind.Worse);
+                ? new DeltaBadge("−" + rounded + "%", DeltaKind.Better)
+                : new DeltaBadge("+" + rounded + "%", DeltaKind.Worse);
         }
 
         /// <summary>Reads the topology and the device list; never measures (that waits for the user).</summary>

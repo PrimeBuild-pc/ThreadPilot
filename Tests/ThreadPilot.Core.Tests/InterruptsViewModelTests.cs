@@ -542,7 +542,7 @@ namespace ThreadPilot.Core.Tests
             await viewModel.MeasureAsync();
 
             Assert.Equal(DeltaKind.Better, viewModel.HotDelta.Kind);
-            Assert.Equal("+75%", viewModel.HotDelta.Text);
+            Assert.Equal("\u221275%", viewModel.HotDelta.Text);
             Assert.Equal(DeltaKind.Better, viewModel.CpuLoads.Single(row => row.CpuText == "CPU 0").Delta.Kind);
             Assert.Equal(DeltaKind.Same, viewModel.CpuLoads.Single(row => row.CpuText == "CPU 1").Delta.Kind);
         }
@@ -580,8 +580,8 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Theory]
-        [InlineData(4.0, 1.0, DeltaKind.Better, "+75%")]
-        [InlineData(1.0, 4.0, DeltaKind.Worse, "\u2212300%")]
+        [InlineData(4.0, 1.0, DeltaKind.Better, "\u221275%")]
+        [InlineData(1.0, 4.0, DeltaKind.Worse, "+300%")]
         [InlineData(1.0, 1.2, DeltaKind.Same, "= 0%")]
         public void CompareToBaseline_GreenBetterBlueSameRedWorse(double before, double after, DeltaKind kind, string text)
         {
