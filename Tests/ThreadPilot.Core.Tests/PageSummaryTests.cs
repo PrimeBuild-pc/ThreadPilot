@@ -28,16 +28,13 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
-        public void PowerPlanSummary_NamesTheActivePlan()
+        public void PowerPlanSummary_CountsThePlans()
         {
             var viewModel = new PowerPlanViewModel(NullLogger<PowerPlanViewModel>.Instance, new Mock<IPowerPlanService>().Object);
-            Assert.Equal("Switch the active Windows plan or import .pow files.", viewModel.PageSummary);
 
-            var balanced = new PowerPlanModel { Name = "Balanced", IsActive = true };
-            viewModel.PowerPlans = [balanced, new PowerPlanModel { Name = "High performance" }];
-            viewModel.ActivePowerPlan = balanced;
+            viewModel.PowerPlans = [new PowerPlanModel { Name = "Balanced", IsActive = true }, new PowerPlanModel { Name = "High performance" }];
 
-            Assert.Equal("Active: Balanced · Plans: 2", viewModel.PageSummary);
+            Assert.Equal("Plans: 2", viewModel.PageSummary);
         }
 
         [Fact]

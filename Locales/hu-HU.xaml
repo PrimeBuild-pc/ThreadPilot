@@ -179,83 +179,97 @@
 
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">Energiasémák</sys:String>
-    <sys:String x:Key="PowerPlanView_Subtitle">Váltsa az aktív Windows-sémát, vagy importáljon .pow fájlokat.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows energiasémák</sys:String>
-    <sys:String x:Key="PowerPlanView_SelectActiveTip">Válassza ki az aktívvá teendő Windows-sémát.</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">Aktiválás</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Sémák frissítése</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Az elérhető energiasémák listájának frissítése</sys:String>
-    <sys:String x:Key="PowerPlanView_CustomPowerPlans">Egyéni energiasémák</sys:String>
-    <sys:String x:Key="PowerPlanView_LocalPlansTip">Helyi .pow fájlok, készen a Windowsba importálásra.</sys:String>
     <sys:String x:Key="PowerPlanView_ImportSelected">Importálás</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">.pow fájl hozzáadása</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Új egyéni energiaséma-fájl hozzáadása az egyéni tárhoz</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">További sémák?</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlansTooltip">Böngésszen további közösségi energiasémák között a Discordon.</sys:String>
     <sys:String x:Key="PowerPlanView_Delete">Törlés</sys:String>
-    <sys:String x:Key="PowerPlanView_Active">Aktív</sys:String>
+    <sys:String x:Key="PowerPlanView_CountPlans" xml:space="preserve">Sémák: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_Counts" xml:space="preserve">Sémák: {0} · Váltások a ThreadPilot megnyitása óta: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_InUse" xml:space="preserve">Használatban</sys:String>
+    <sys:String x:Key="PowerPlanView_ReturnsTo" xml:space="preserve">Visszatér, ha egy szabály sem dönt</sys:String>
+    <sys:String x:Key="PowerPlanView_MorePrograms" xml:space="preserve">További: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramDecides" xml:space="preserve">{0}, most ez dönt. Szabály megnyitása</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOff" xml:space="preserve">{0}, a szabály ki van kapcsolva. Szabály megnyitása</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOpen" xml:space="preserve">{0}, fut. Szabály megnyitása</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramClosed" xml:space="preserve">{0}, nem fut. Szabály megnyitása</sys:String>
+    <sys:String x:Key="PowerPlanView_LostPlans" xml:space="preserve">Törölt sémák</sys:String>
+    <sys:String x:Key="PowerPlanView_MonitoringOff" xml:space="preserve">A figyelés ki van kapcsolva: a séma marad, amíg meg nem változtatja.</sys:String>
+    <sys:String x:Key="PowerPlanView_ManualStays" xml:space="preserve">Marad, amíg meg nem nyitja vagy be nem zárja valamelyik programot, vagy nem módosít egy szabályt</sys:String>
+    <sys:String x:Key="PowerPlanView_Idle" xml:space="preserve">Akkor vált, amikor megnyitja valamelyik programot</sys:String>
+    <sys:String x:Key="PowerPlanView_NoRules" xml:space="preserve">Egyik program sem kér sémát: marad, amíg meg nem változtatja</sys:String>
+    <sys:String x:Key="PowerPlanView_RuleOff" xml:space="preserve">A(z) {0} szabálya ki van kapcsolva</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItCloses" xml:space="preserve">Ha bezárja: {0}, ehhez: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesNoRule" xml:space="preserve">Ha bezárja: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesStays" xml:space="preserve">Ha bezárja, marad: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfClose" xml:space="preserve">Ha bezárja ezt: {0}, akkor {1}, ehhez: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseNoRule" xml:space="preserve">Ha bezárja ezt: {0}, akkor {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpen" xml:space="preserve">Ha megnyitja ezt: {0}, akkor {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenFor" xml:space="preserve">Ha megnyitja ezt: {0}, akkor {1}, ehhez: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameClose" xml:space="preserve">Ha bezárja ezt: {0}, a séma nem változik, dönt: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">Ha bezárja ezt: {0}, a séma nem változik</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">Ha megnyitja ezt: {0}, a séma nem változik, dönt: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">Ha megnyitja ezt: {0}, a séma nem változik</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseMissing" xml:space="preserve">Ha bezárja ezt: {0}, a séma nem változik: a szükséges séma már nem létezik</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenMissing" xml:space="preserve">Ha megnyitja ezt: {0}, a séma nem változik: a szükséges séma már nem létezik</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">{0} óta, ehhez: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">{0} óta, Ön választotta</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">{0} óta, a ThreadPiloton kívül módosítva</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceNoRule" xml:space="preserve">{0} óta, nincs szabály</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceOpened" xml:space="preserve">{0} óta, a ThreadPilot megnyitásakor</sys:String>
+    <sys:String x:Key="PowerPlanView_PastRule" xml:space="preserve">{0}–{1}, ehhez: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_PastUser" xml:space="preserve">{0}–{1}, Ön választotta</sys:String>
+    <sys:String x:Key="PowerPlanView_PastExternal" xml:space="preserve">{0}–{1}, a ThreadPiloton kívül módosítva</sys:String>
+    <sys:String x:Key="PowerPlanView_PastNoRule" xml:space="preserve">{0}–{1}, nincs szabály</sys:String>
+    <sys:String x:Key="PowerPlanView_PastOpened" xml:space="preserve">{0}–{1}, a ThreadPilot megnyitásakor</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterShort" xml:space="preserve">CPU 100%-on, egy mag sem pihen</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsedAndReturn" xml:space="preserve">Törli a(z) {0} sémát a Windowsból? Ezek a programok kérik: {1}. Ez az a séma is, amelyre visszaáll: nélküle a szabályaik már nem váltanak sémát, és a jelenlegi marad. A művelet nem vonható vissza.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsed" xml:space="preserve">Törli a(z) {0} sémát a Windowsból? Ezek a programok kérik: {1}. A szabályaik már nem váltanak sémát. A művelet nem vonható vissza.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteReturn" xml:space="preserve">Törli a(z) {0} sémát a Windowsból? Erre a sémára áll vissza: nélküle a szabályok után a jelenlegi marad. A művelet nem vonható vissza.</sys:String>
+    <sys:String x:Key="PowerPlanView_Linked" xml:space="preserve">A(z) {0} mostantól ezt kéri: {1}.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkFailed" xml:space="preserve">A(z) {0} szabályát nem sikerült menteni.</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeYours" xml:space="preserve">Az Ön választása</sys:String>
+    <sys:String x:Key="PowerPlanView_PluggedIn" xml:space="preserve">Hálózatról</sys:String>
+    <sys:String x:Key="PowerPlanView_OnBattery" xml:space="preserve">Akkumulátorról</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeWhenPlugged" xml:space="preserve">Hálózatról módosítható</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeOnBattery" xml:space="preserve">Akkumulátorról módosítható</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedByRule" xml:space="preserve">Egy szabály kéri. Az Öné: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedBy" xml:space="preserve">Kéri: {0}. Az Öné: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_Now" xml:space="preserve">most</sys:String>
+    <sys:String x:Key="PowerPlanView_Opened" xml:space="preserve">{0}, megnyitás</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineName" xml:space="preserve">A ThreadPilot megnyitása óta használt sémák</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineHelp" xml:space="preserve">A nyílbillentyűk egyszerre egy időszakaszt olvasnak fel.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkTitle" xml:space="preserve">Melyik program kéri?</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkNow" xml:space="preserve">Most ezt kéri: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkRules" xml:space="preserve">Új szabály a Szabályok oldalon…</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkShort" xml:space="preserve">Program hozzárendelése</sys:String>
+    <sys:String x:Key="PowerPlanView_WhatItDoes" xml:space="preserve">Mit csinál</sys:String>
+    <sys:String x:Key="PowerPlanView_Rewrite" xml:space="preserve">Beállításainak újraírása</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeSubtitle" xml:space="preserve">Ezen a gépen többet számít, mint a séma</sys:String>
+    <sys:String x:Key="PowerPlanView_InUseSuffix" xml:space="preserve">, használatban</sys:String>
+    <sys:String x:Key="PowerPlanView_ResumeMonitoring" xml:space="preserve">Figyelés bekapcsolása</sys:String>
+    <sys:String x:Key="PowerPlanView_Plan" xml:space="preserve">Séma</sys:String>
+    <sys:String x:Key="PowerPlanView_Programs" xml:space="preserve">Programok, amelyek kérik</sys:String>
+    <sys:String x:Key="PowerPlanView_InWindows" xml:space="preserve">A Windowsban</sys:String>
+    <sys:String x:Key="PowerPlanView_ToAdd" xml:space="preserve">Hozzáadható</sys:String>
+    <sys:String x:Key="PowerPlanView_Create" xml:space="preserve">Létrehozás</sys:String>
+    <sys:String x:Key="PowerPlanView_TurnOff" xml:space="preserve">Kikapcsolás</sys:String>
+    <sys:String x:Key="PowerPlanView_Restore" xml:space="preserve">Visszaállítás</sys:String>
+    <sys:String x:Key="PowerPlanView_Cancel" xml:space="preserve">Mégse</sys:String>
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Szabályok</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">Az automatizálási figyelés követi a folyamatok indulását és leállását, és alkalmazza a beállított energiaséma-, CPU-maszk- és prioritásszabályokat.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">Egyeztetés elérési út alapján</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">A folyamatok egyeztetése a teljes elérési út alapján, nem csak a fájlnév szerint</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">Végrehajtható fájl tallózása</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">Kattintson egy végrehajtható fájl (.exe) kiválasztásához a számítógépről</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">Válasszon végrehajtható fájlt. Az elérési út szerinti egyeztetés pontosabb; a név szerinti minden ilyen nevű folyamatra vonatkozik.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Futó folyamat használata</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">Kijelölt folyamat használata</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">Ha a szabály egyezik, a Windows átváltja a globális aktív energiasémát.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">Nem kötelező: válassza ki a folyamat indulásakor alkalmazandó CPU-maszkot</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">Szabály prioritása</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">Nem kötelező: válassza ki a folyamat indulásakor alkalmazandó folyamatprioritást</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">Több egyezés esetén a magasabb prioritású társítások élveznek elsőbbséget</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">Szabály hozzáadása</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">Új szabály</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">Hozzáadás új szabályként</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">A kiválasztott végrehajtható fájl törlése</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">Amit a ThreadPilot automatikusan alkalmaz egy folyamat indulásakor.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">Alapértelmezett energiaséma (tartalék, ha egy szabály sem egyezik)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">A használandó energiaséma, ha nem fut társított folyamat</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">A szabály előtt aktív séma</sys:String>
     
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Energiaséma-váltás késleltetése (ms)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Még nincsenek automatizálási szabályok</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">Figyelés</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">Automatizálási figyelés indítása</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">Automatizálási figyelés leállítása</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">Automatizálási szolgáltatás</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Energiaséma-váltás</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Folyamatszabályok</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">A Folyamatok oldalról mentve. A folyamat minden indulásakor alkalmazza, amíg a figyelés be van kapcsolva.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">Folyamat</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">Alkalmazza</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">Mód</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleUpdated">Frissítve</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleDelete">Törlés</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditor">Szabály szerkesztése</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCores">Magok</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuPriority">CPU-prioritás</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Memóriaprioritás</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">I/O-prioritás</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU-hozzárendelési mód</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityAfterStart">A CPU-affinitás egyszeri ellenőrzése indítás után</sys:String>
-    <sys:String x:Key="Rules_AffinityDelaySeconds">Késleltetés másodpercben (1–3600)</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityHint">Válassza ki a CPU-magokat, és használja az „Affinitásmaszk” módot. Ha az affinitás megváltozott, az ellenőrzés visszaállítja a mentett maszkot.</sys:String>
-    <sys:String x:Key="Rules_InvalidAffinityDelay">Adja meg a másodpercek számát 1 és 3600 közötti egész számként.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">A rendszer ébren tartása, amíg ez a folyamat fut</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Válasszon mentett CPU-maszkot a szabály magjaihoz. A maszkok a CPU-maszkok oldalon szerkeszthetők.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU-maszk előbeállítás (a magokat állítja be; a fenti mód dönt a CPU Sets és az affinitás között)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskPlaceholder">Jelenlegi magok megtartása</sys:String>
     <sys:String x:Key="Rules_TopologyReviewWarning">Ezek a szabályok a mostanitól eltérő CPU magjait rögzítik, ezért lehet, hogy amit kijelölnek, már nem azt jelenti, mint mentéskor: {0}. Állítsa be újra a magokat lent egy mentett maszkból.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleSave">Módosítások mentése</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoSavedRules">Még nincs mentett folyamatszabály. Kattintson jobb gombbal egy folyamatra a Folyamat lapon, és válassza a Szabályok lehetőséget a mentéshez.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">Végrehajtható fájl</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">Energiaséma</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">CPU-maszk</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Description">Leírás</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">Folyamatok</sys:String>
@@ -389,39 +403,34 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">Alkalmazásbeállítások</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">A módosítások mentés után lépnek életbe. A nyelv és a téma előnézete azonnal látszik.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">Értesítések</sys:String>
-    <sys:String x:Key="SettingsView_EnableNotifications">Értesítések engedélyezése</sys:String>
-    <sys:String x:Key="SettingsView_NotificationLevel">Értesítési szint</sys:String>
+    <sys:String x:Key="SettingsView_EnableNotifications">Értesítések</sys:String>
+    <sys:String x:Key="SettingsView_NotificationLevel">Szint</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelAll">Mind</sys:String>
-    <sys:String x:Key="SettingsView_NotificationLevelWarningsErrors">Csak figyelmeztetések/hibák</sys:String>
+    <sys:String x:Key="SettingsView_NotificationLevelWarningsErrors">Figyelmeztetések és hibák</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelSilent">Néma</sys:String>
-    <sys:String x:Key="SettingsView_QuietDuringGameBoost">Game Boost közben az értesítések csendben az Értesítési központba kerülnek</sys:String>
-    <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Windows értesítési beállítások megnyitása</sys:String>
+    <sys:String x:Key="SettingsView_QuietDuringGameBoost">Csendes Game Boost alatt</sys:String>
+    <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Hang és időtartam</sys:String>
     <sys:String x:Key="SettingsView_WindowsNotificationsHint">A hang, az időtartam és a prioritás a Windowsban állítható be.</sys:String>
-    <sys:String x:Key="SettingsView_EnableToast">Windows-értesítések automatikus eseményekhez</sys:String>
-    <sys:String x:Key="SettingsView_NotificationTypes">Értesítéstípusok</sys:String>
+    <sys:String x:Key="SettingsView_EnableToast">Windows-értesítések is</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">Energiaséma-váltások</sys:String>
-    <sys:String x:Key="SettingsView_NotifyProcess">Folyamatfigyelési események</sys:String>
-    <sys:String x:Key="SettingsView_NotifyError">Hibaértesítések</sys:String>
-    <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost értesítések</sys:String>
-    <sys:String x:Key="SettingsView_TestNotification">Próbaértesítés</sys:String>
+    <sys:String x:Key="SettingsView_NotifyProcess">Folyamatok</sys:String>
+    <sys:String x:Key="SettingsView_NotifyError">Hibák</sys:String>
+    <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost</sys:String>
+    <sys:String x:Key="SettingsView_TestNotification">Próba küldése</sys:String>
     
-    <sys:String x:Key="SettingsView_SystemTray">Értesítési terület</sys:String>
-    <sys:String x:Key="SettingsView_ShowTrayIcon">Tálcaikon megjelenítése</sys:String>
-    <sys:String x:Key="SettingsView_MinimizeToTray">Kis méretre állítás a tálcára</sys:String>
-    <sys:String x:Key="SettingsView_CloseToTray">Bezárás a tálcára (kilépés helyett)</sys:String>
-    <sys:String x:Key="SettingsView_StartMinimized">Indítás kis méretben a tálcán a Windows indulásakor</sys:String>
-    <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Folyamatmódosítások visszaállítása kilépéskor</sys:String>
+    <sys:String x:Key="SettingsView_ShowTrayIcon">Ikon az értesítési területen</sys:String>
+    <sys:String x:Key="SettingsView_MinimizeToTray">Kis méretre az értesítési területre</sys:String>
+    <sys:String x:Key="SettingsView_CloseToTray">Nyitva marad az X megnyomásakor</sys:String>
+    <sys:String x:Key="SettingsView_StartMinimized">Megnyitás kis méretben</sys:String>
+    <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Módosítások visszavonása kilépéskor</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Kilépéskor visszaállítja a ThreadPilot által módosított CPU-hozzárendeléseket és prioritásokat.</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">Általános</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">Indítás a Windowszal</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">A ThreadPilot automatikus indítása a Windows indulásakor</sys:String>
-    <sys:String x:Key="SettingsView_LowImpactMode">Alacsony terhelésű mód a háttérben</sys:String>
+    <sys:String x:Key="SettingsView_LowImpactMode">Kis terhelés a háttérben</sys:String>
     <sys:String x:Key="SettingsView_LowImpactDescription">A ThreadPilot folyamatprioritásának csökkentése kis méretben vagy tálcára rejtve.</sys:String>
     
-    <sys:String x:Key="SettingsView_UseDarkTheme">Sötét téma használata</sys:String>
     <sys:String x:Key="SettingsView_ThemeDescription">Globális sötét/világos témát alkalmaz minden lapon</sys:String>
     
     <sys:String x:Key="SettingsView_Language">Nyelv</sys:String>
@@ -447,50 +456,42 @@
     <sys:String x:Key="SettingsView_LanguageUkUa">Українська (Ukrainian)</sys:String>
     <sys:String x:Key="SettingsView_LanguageDescription">Globális megjelenítési nyelvet alkalmaz az alkalmazás teljes felületén.</sys:String>
     
-    <sys:String x:Key="SettingsView_RulesAutomation">Szabályok és automatizálás</sys:String>
     <sys:String x:Key="SettingsView_TabRules">Szabályok és CPU</sys:String>
-    <sys:String x:Key="SettingsView_ApplyOnStart">Mentett szabályok alkalmazása egyező folyamatok indulásakor</sys:String>
+    <sys:String x:Key="SettingsView_ApplyOnStart">Szabályok alkalmazása indításkor</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">Az engedélyezett mentett szabályokat alkalmazza, amíg a ThreadPilot fut. Nem telepít Windows-szolgáltatást, és nem használ beállításjegyzék/IFEO alapú tartósítást.</sys:String>
-    <sys:String x:Key="SettingsView_CommandLineControl">Parancssori vezérlés (tp)</sys:String>
+    <sys:String x:Key="SettingsView_CommandLineControl">tp parancs a terminálban</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControlDescription">Lehetővé teszi, hogy a tp parancs bármely terminálból olvassa a ThreadPilot adatait. A tp-ből végzett módosításokhoz rendszergazdai terminál szükséges, és bekerülnek a tevékenységnaplóba.</sys:String>
-    <sys:String x:Key="SettingsView_EnableWmi">WMI-folyamatesemények engedélyezése</sys:String>
+    <sys:String x:Key="SettingsView_EnableWmi">WMI folyamatesemények</sys:String>
     <sys:String x:Key="SettingsView_WmiDescription">A Windows Management Instrumentation használata a folyamatok indulási/leállási eseményeihez</sys:String>
-    <sys:String x:Key="SettingsView_EnableFallback">Tartalék lekérdezés engedélyezése</sys:String>
+    <sys:String x:Key="SettingsView_EnableFallback">Tartalék ellenőrzés</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Lekérdezés használata tartalékként, ha a WMI-folyamatesemények nem működnek</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">Folyamatlista frissítési időköze</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">Tartalék lekérdezés időköze</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">Lista frissítése ennyi időnként</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">Ellenőrzés ennyi időnként</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">Speciális</sys:String>
-    <sys:String x:Key="SettingsView_NotificationHistory">Értesítési előzmények engedélyezése</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">Előzmények legnagyobb elemszáma</sys:String>
-    <sys:String x:Key="SettingsView_DebugLogging">Hibakeresési naplózás engedélyezése</sys:String>
-    <sys:String x:Key="SettingsView_PerformanceCounters">Teljesítményszámlálók engedélyezése</sys:String>
+    <sys:String x:Key="SettingsView_NotificationHistory">Előzmények</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">Elemek legnagyobb száma</sys:String>
+    <sys:String x:Key="SettingsView_DebugLogging">Hibakeresési napló</sys:String>
+    <sys:String x:Key="SettingsView_PerformanceCounters">Teljesítményszámlálók</sys:String>
     
-    <sys:String x:Key="SettingsView_SomethingWrong">Valami nem működik?</sys:String>
-    <sys:String x:Key="SettingsView_DiscordDescription">Csatlakozzon a ThreadPilot Discord-közösséghez segítségért és beszélgetésért.</sys:String>
-    <sys:String x:Key="SettingsView_OpenDiscord">Discord megnyitása</sys:String>
-    <sys:String x:Key="SettingsView_IssuesDescription">A hibákat vagy váratlan viselkedést a GitHub Issues felületen jelezheti.</sys:String>
+    <sys:String x:Key="SettingsView_OpenDiscord">Kérdezz a Discordon</sys:String>
     <sys:String x:Key="SettingsView_ReportIssue">Probléma jelentése</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">Takarítás eltávolítás előtt</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">A külső adatok eltávolítása és a Windows visszaállítása a Store-csomag eltávolítása előtt.</sys:String>
-    <sys:String x:Key="SettingsView_About">Névjegy</sys:String>
     <sys:String x:Key="SettingsView_Copyright">Copyright © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">Licenc: AGPLv3</sys:String>
-    <sys:String x:Key="SettingsView_CheckUpdates">Frissítések keresése</sys:String>
-    <sys:String x:Key="SettingsView_DownloadInstallUpdate">Frissítés letöltése és telepítése</sys:String>
-    <sys:String x:Key="SettingsView_EnableAutomaticUpdateChecks">Automatikus ellenőrzés indításkor</sys:String>
-    <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Előzetes verziók is</sys:String>
-    <sys:String x:Key="SettingsView_LatestVersion">Legújabb verzió:</sys:String>
-    <sys:String x:Key="SettingsView_LastUpdateCheck">Utolsó ellenőrzés:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">A hivatalos GitHub-kiadásokat használja.</sys:String>
+    <sys:String x:Key="SettingsView_CheckUpdates">Ellenőrzés most</sys:String>
+    <sys:String x:Key="SettingsView_DownloadInstallUpdate">Letöltés és telepítés</sys:String>
+    <sys:String x:Key="SettingsView_EnableAutomaticUpdateChecks">Ellenőrzés indításkor</sys:String>
+    <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Előzetes verziók</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">A GitHub hivatalos kiadásait használja. Legújabb verzió: {0}. Utolsó ellenőrzés: {1}.</sys:String>
     
-    <sys:String x:Key="SettingsView_ResetDefaults">Alapértékek visszaállítása</sys:String>
+    <sys:String x:Key="SettingsView_ResetDefaults">Minden alapértékre</sys:String>
     <sys:String x:Key="SettingsView_ResetDescription">Minden beállítást visszaállít az eredeti értékére, a nyelvet, a billentyűparancsokat és a Game Boost-listákat is. A szabályok és a maszkok megmaradnak. Csak mentés után válik véglegessé.</sys:String>
-    <sys:String x:Key="SettingsView_ExportConfig">Konfiguráció exportálása</sys:String>
-    <sys:String x:Key="SettingsView_ImportConfig">Konfiguráció importálása</sys:String>
+    <sys:String x:Key="SettingsView_ExportConfig">Exportálás</sys:String>
+    <sys:String x:Key="SettingsView_ImportConfig">Importálás</sys:String>
     <sys:String x:Key="SettingsView_BackupDescription">Mentse fájlba a beállításokat és a szabályokat, vagy töltse be őket fájlból.</sys:String>
-    <sys:String x:Key="SettingsView_SaveSettings">Beállítások mentése</sys:String>
-    <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
+    <sys:String x:Key="SettingsView_SaveSettings">Mentés</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">A téma erre változott: {0}.</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangeFailedFormat">Nem sikerült a témát erre váltani: {0}.</sys:String>
     <sys:String x:Key="Settings_StatusLanguageChangedFormat">A nyelv erre változott: {0}.</sys:String>
@@ -761,9 +762,7 @@
     <sys:String x:Key="Notification_AutomationMonitoringEnabledMessage">A folyamatszabályok automatizálása és az energiasémák kezelése bekapcsolva.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringDisabledMessage">Az automatizálási figyelés letiltva, amíg újra be nem kapcsolja. Az automatikus folyamatszabályok nem futnak.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringToggleFailed">Nem sikerült átkapcsolni az automatizálási figyelést.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStarting">Automatizálási figyelés indítása...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusEnabled">Automatizálási figyelés bekapcsolva.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStopping">Automatizálási figyelés leállítása...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusDisabled">Automatizálási figyelés kikapcsolva.</sys:String>
     <sys:String x:Key="Notification_SettingsSavedTitle">Beállítások mentve</sys:String>
     <sys:String x:Key="Notification_SettingsSavedMessage">Az alkalmazásbeállítások sikeresen mentve</sys:String>
@@ -773,9 +772,7 @@
     <sys:String x:Key="Notification_TestNotificationMessage">Ez egy próbaértesítés, amely ellenőrzi, hogy a beállítások megfelelően működnek-e.</sys:String>
 
     <!-- CPU assignment -->
-    <sys:String x:Key="SettingsView_CpuAssignment">CPU-hozzárendelés</sys:String>
-    <sys:String x:Key="SettingsView_DefaultCpuAssignment">Alapértelmezett CPU-hozzárendelés</sys:String>
-    <sys:String x:Key="SettingsView_CpuAssignmentTooltip">Válassza ki, hogyan rendeljék hozzá az új kézi műveletek és szabályok a kijelölt CPU-kat.</sys:String>
+    <sys:String x:Key="SettingsView_DefaultCpuAssignment">Hozzárendelés</sys:String>
     <sys:String x:Key="CpuAssignmentMode_AffinityMask">Affinitásmaszk</sys:String>
     <sys:String x:Key="CpuAssignmentMode_AffinityMaskTooltip">Szigorú korlátozás. A több csoportot érintő kijelölés szálanként érvényesül; az új szálakra akkor terjed ki, ha az automatizálási figyelés be van kapcsolva.</sys:String>
     <sys:String x:Key="CpuAssignmentMode_IdealProcessor">Ideális processzor</sys:String>
@@ -787,9 +784,9 @@
     <sys:String x:Key="SettingsView_CpuAssignmentDescription">Az új műveletek és szabályok ezt használják, hacsak egy mentett szabály felül nem írja.</sys:String>
     <sys:String x:Key="SettingsView_ReservedCpuSetsWarning">A lefoglalt CPU Sets itt csak olvasható. Az egész rendszerre vonatkoznak, újraindítást igényelnek, és dedikált Soft Real-Time eszközökhöz valók; a hiányos konfiguráció súlyos hibás működést okozhat.</sys:String>
     <sys:String x:Key="SettingsView_ReservedCpuSetsTooltip">A ThreadPilot nem módosítja a ReservedCpuSets értéket. A fenti folyamatonkénti CPU-hozzárendelési módok függetlenek ettől a globális Windows-beállítástól.</sys:String>
-    <sys:String x:Key="SettingsView_ReservedCpuSetsUnknown">Lefoglalt CPU Sets: az állapot nem érhető el.</sys:String>
-    <sys:String x:Key="SettingsView_ReservedCpuSetsNone">Lefoglalt CPU Sets: nem észlelhető.</sys:String>
-    <sys:String x:Key="SettingsView_ReservedCpuSetsDetectedFormat">Lefoglalt CPU Sets a következő logikai processzorokon: {0}.</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSetsUnknown">Nem elérhető</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSetsNone">Nincs</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSetsDetectedFormat">CPU {0}</sys:String>
     <sys:String x:Key="ProcessView_CpuAssignmentMode">CPU-hozzárendelési mód</sys:String>
     <sys:String x:Key="ProcessView_CpuAssignmentModeTooltip">Ez az előkészített mód az egyező szabályt követi, ha van ilyen; egyébként a globális alapértelmezést használja.</sys:String>
 
@@ -808,12 +805,10 @@
     <sys:String x:Key="ProcessView_AutomationPaused">Az automatizálás szünetel. A kézi módosítások továbbra is működnek; a mentett szabályok a figyelés folytatásáig nem érvényesülnek.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Utolsó módosítás visszavonása</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">folyamat megjelenítve</sys:String>
-    <sys:String x:Key="Rules_PendingChanges">Nem mentett módosítások</sys:String>
     <sys:String x:Key="ProcessView_PriorityRestored">Az előző beállítások visszaállítva.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Hatékonysági mód (EcoQoS)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode">Hatékonysági mód (EcoQoS)</sys:String>
     <sys:String x:Key="ProcessView_EfficiencyModeTooltip">Be: a Windows alacsonyabb órajelen futtatja a folyamatot, és a hatékonysági magokat részesíti előnyben. Ki: a Windows sosem korlátozza. A Feladatkezelővel ellentétben a CPU-prioritás nem változik. Nincs hatása, amíg a Windows teljesítménykorlátozása le van tiltva a Finomhangolásban.</sys:String>
     <sys:String x:Key="EfficiencyMode_SystemManaged">A Windows dönt</sys:String>
     <sys:String x:Key="EfficiencyMode_On">Be (EcoQoS)</sys:String>
@@ -831,39 +826,94 @@
     <sys:String x:Key="ProcessView_RowMemory">Memória</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Hatékonyság</sys:String>
-    <sys:String x:Key="Rules_NotSet">Nincs beállítva</sys:String>
+    <sys:String x:Key="CoreMap_NotTouched">Változatlan</sys:String>
+    <sys:String x:Key="CoreMap_NoneChosen">Nincs kiválasztott mag</sys:String>
+    <sys:String x:Key="CoreMap_WithoutCore0">A 0. mag nélkül</sys:String>
+    <sys:String x:Key="CoreMap_All">Mind</sys:String>
+    <sys:String x:Key="CoreMap_Cores">Magok: {0}</sys:String>
+    <sys:String x:Key="CoreStrip_CountsName">Nyitott programok magonként</sys:String>
+    <sys:String x:Key="CoreStrip_CountsHelp">A nyilak egyszerre egy magot olvasnak fel.</sys:String>
+    <sys:String x:Key="CoreStrip_EditHelp">A nyilak mozgatnak, a szóköz vált, Shift és nyíl kiterjeszt.</sys:String>
+    <sys:String x:Key="CoreStrip_Chosen">{0}. mag kiválasztva</sys:String>
+    <sys:String x:Key="CoreStrip_NotChosen">{0}. mag nincs kiválasztva</sys:String>
+    <sys:String x:Key="CoreStrip_Value">{0}. {1}</sys:String>
+    <sys:String x:Key="CoreStrip_Count">{0}. mag, nyitott programok: {1}</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">A szabály módosult a parancssorból: a mentés felülírja.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">A Game Boost listái módosultak a parancssorból: a mentés felülírja őket.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">ébren tartja a gépet</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">A Windows alkalmazza a prioritást, amikor a ThreadPilot be van zárva</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Minden ilyen fájlnevű programra vonatkozik, bármelyik mappából. Csak a CPU-prioritás és a legfeljebb Normál I/O-prioritás; minden máshoz továbbra is a ThreadPilot kell. A víruskereső vagy a csalásgátló reagálhat erre a Windows-beállításra.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">a prioritást a Windows is beállítja</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">CPU-prioritás alkalmazása csak tartós terhelésnél</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">A prioritás akkor változik, ha a program a megadott ideig legalább ekkora részét használja az összes processzornak, és visszaáll, ha a terhelés ugyanennyi ideig alatta marad. A többi beállítás indításkor lép életbe. 10 másodpercenként ellenőrizve, amíg a ThreadPilot fut.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">CPU-terhelés (az összes processzor %-a)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">Tartósan (másodperc)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">Csak előnézet: rögzíti, mikor lépne működésbe, semmit nem módosít</sys:String>
-    <sys:String x:Key="Rules_AppliesCpuLoad">CPU {0}, ha a terhelés {2} mp-ig meghaladja a {1}%-ot</sys:String>
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (előnézet)</sys:String>
-    <sys:String x:Key="Rules_AppliesNothing">semmi</sys:String>
     <sys:String x:Key="Rules_Unnamed">(névtelen)</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">Billentyűparancsok</sys:String>
     <sys:String x:Key="SettingsView_ShortcutsDescription">Bármely programban működnek. Válasszon ki egy kombinációt a módosításához.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">ThreadPilot megjelenítése vagy elrejtése</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutMonitoring">Automatizálási figyelés be- vagy kikapcsolása</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutPerformance">Váltás a Nagy teljesítmény energiasémára</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutMonitoring">Figyelés be- vagy kikapcsolása</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutPerformance">Váltás Nagy teljesítményre</sys:String>
     <sys:String x:Key="SettingsView_ShortcutOpenTrayMenu">Tálcamenü megnyitása</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutTweaks">Rendszer-finomhangolás megnyitása</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutApplyGameMask">CPU-maszk alkalmazása az előtérben lévő játékra</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutClearGameMask">CPU-maszk törlése az előtérben lévő játékról</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMask">CPU-maszk a billentyűparancshoz</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">A(z) „CPU-maszk alkalmazása az előtérben lévő játékra” billentyűparancs használja. Ha nincs maszk kiválasztva, a billentyűparancs semmit sem alkalmaz.</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutKey">Billentyűparancs</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutTweaks">Rendszerbeállítások megnyitása</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutApplyGameMask">Maszk alkalmazása a futó játékra</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutClearGameMask">Maszk eltávolítása a futó játékról</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMask">Alkalmazandó maszk</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Az alább választott maszkot használja. Kikapcsolva marad, amíg nem választ egyet.</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">A(z) {0} nem használható. Válasszon módosítóbillentyűt tartalmazó, szabad kombinációt.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>
     <sys:String x:Key="SettingsView_ShortcutAlt">Alt</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShift">Shift</sys:String>
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
+    <sys:String x:Key="SettingsView_Theme">Téma</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSets">Fenntartott CPU Sets</sys:String>
+    <sys:String x:Key="SettingsView_On">Be</sys:String>
+    <sys:String x:Key="SettingsView_Off">Ki</sys:String>
+    <sys:String x:Key="SettingsView_None">Nincs</sys:String>
+    <sys:String x:Key="SettingsView_OnlyDifferent">Csak a módosítottak</sys:String>
+    <sys:String x:Key="SettingsView_Search">Keresés (Ctrl+F)</sys:String>
+    <sys:String x:Key="SettingsView_SearchName">Keresés a beállításokban</sys:String>
+    <sys:String x:Key="SettingsView_DifferentCount">Alapértéktől eltér: {0} / {1}</sys:String>
+    <sys:String x:Key="SettingsView_FoundCount">Találat: {0}</sys:String>
+    <sys:String x:Key="SettingsView_PendingCount">Mentendő módosítások: {0}</sys:String>
+    <sys:String x:Key="SettingsView_UndoAll">Összes visszavonása</sys:String>
+    <sys:String x:Key="SettingsView_Undo">Visszavonás: {0}</sys:String>
+    <sys:String x:Key="SettingsView_Restore">{0} visszaállítása: {1}</sys:String>
+    <sys:String x:Key="SettingsView_OtherChanges">Itt fel nem sorolt további módosítások</sys:String>
+    <sys:String x:Key="SettingsView_RecordPrompt">Nyomja le a billentyűket</sys:String>
+    <sys:String x:Key="SettingsView_RecordHint">Nyomja le az új kombinációt, legalább Ctrl, Alt, Shift vagy Win billentyűvel. Az Esc megszakítja.</sys:String>
+    <sys:String x:Key="SettingsView_RecordNeedsModifier">Legalább Ctrl, Alt, Shift vagy Win kell egy betűvel, számmal vagy F billentyűvel.</sys:String>
+    <sys:String x:Key="SettingsView_RecordConflict">{0} már foglalt: {1}.</sys:String>
+    <sys:String x:Key="SettingsView_LicenseLink">Licenc</sys:String>
+    <sys:String x:Key="SettingsView_Version">{0} verzió</sys:String>
+    <sys:String x:Key="SettingsView_VersionLatest">{0} verzió, a legújabb</sys:String>
+    <sys:String x:Key="SettingsView_VersionAvailable">{0} verzió elérhető</sys:String>
+    <sys:String x:Key="SettingsView_StartMinimizedHelp">A Windows indulásakor az értesítési területen marad, ablak megnyitása nélkül.</sys:String>
+    <sys:String x:Key="SettingsView_ShowTrayIconHelp">A ThreadPilotot az óra mellett mutatja.</sys:String>
+    <sys:String x:Key="SettingsView_MinimizeToTrayHelp">Kis méretre zárva az ablak eltűnik a tálcáról.</sys:String>
+    <sys:String x:Key="SettingsView_CloseToTrayHelp">Az ablak bezárása után a ThreadPilot az értesítési területen marad, és tovább alkalmazza a szabályokat.</sys:String>
+    <sys:String x:Key="SettingsView_PollingIntervalHelp">1 és 30 másodperc között. A rövid időköz kicsit többet fogyaszt.</sys:String>
+    <sys:String x:Key="SettingsView_FallbackIntervalHelp">A tartalék ellenőrzés időköze, 5 és 60 másodperc között.</sys:String>
+    <sys:String x:Key="SettingsView_EnableNotificationsHelp">A ThreadPilot összes jelzését be- vagy kikapcsolja.</sys:String>
+    <sys:String x:Key="SettingsView_NotificationLevelHelp">Mely jelzések jelenjenek meg.</sys:String>
+    <sys:String x:Key="SettingsView_EnableToastHelp">Windows-értesítéseket használ az automatikus eseményekhez.</sys:String>
+    <sys:String x:Key="SettingsView_QuietHelp">Game Boost alatt az értesítési központba kerülnek, nem a játék fölé.</sys:String>
+    <sys:String x:Key="SettingsView_NotifyTypeHelp">Jelzi az ilyen típusú eseményeket.</sys:String>
+    <sys:String x:Key="SettingsView_NotificationHistoryHelp">A korábbi jelzéseket a Tevékenység oldalon őrzi.</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistoryHelp">10 és 1000 közötti jelzést őriz meg.</sys:String>
+    <sys:String x:Key="SettingsView_DebugLoggingHelp">Több részletet ír a naplóba, hibabejelentéskor hasznos.</sys:String>
+    <sys:String x:Key="SettingsView_PerformanceCountersHelp">Bekapcsolja a Windows teljesítményszámlálóit.</sys:String>
+    <sys:String x:Key="SettingsView_PrereleaseHelp">A még nem végleges verziókat is tartalmazza.</sys:String>
+    <sys:String x:Key="SettingsView_SearchClose">bezárás kilépés</sys:String>
+    <sys:String x:Key="SettingsView_SearchTheme">téma sötét világos</sys:String>
+    <sys:String x:Key="SettingsView_SearchCommandLine">cli parancssor</sys:String>
+    <sys:String x:Key="SettingsView_SearchPolling">időköz frissítés lekérdezés</sys:String>
+    <sys:String x:Key="SettingsView_SearchAssignment">affinitás maszk magok</sys:String>
+    <sys:String x:Key="SettingsView_SearchShortcutMask">billentyűparancs magok</sys:String>
+    <sys:String x:Key="SettingsView_GroupStartup">Indítás és ablak</sys:String>
+    <sys:String x:Key="SettingsView_GroupAppearance">Megjelenés</sys:String>
+    <sys:String x:Key="SettingsView_GroupProcesses">Folyamatok</sys:String>
+    <sys:String x:Key="SettingsView_GroupFile">Beállítások és szabályok fájlban</sys:String>
+    <sys:String x:Key="SettingsView_GroupUpdates">Frissítések</sys:String>
+    <sys:String x:Key="SettingsView_GroupShortcuts">Billentyűparancsok, bármely programban</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_AffinityMaskSummary">Nem léphet ki a kiválasztott magokról</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_CpuSetsSummary">Ezeket részesíti előnyben, a Windows mást is használhat</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_IdealProcessorSummary">Szálanként egy ajánlott mag</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_AutomaticSummary">CPU Sets, affinitás csak ha kell</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Játékbeállítások vizsgálata</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Két rögzítés összehasonlítása</sys:String>
     <sys:String x:Key="PerformanceView_ShaderStutterHint">Még mindig akad, amikor új effektek jelennek meg? Az ok a shaderfordítás lehet:</sys:String>
@@ -1218,33 +1268,17 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Adatok betöltése...</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorLoadingData">Hiba az adatok betöltésekor: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectAnExecutableAnd">Válasszon végrehajtható fájlt és energiasémát</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_AddingAssociation">Társítás hozzáadása...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleCreatedAndAppliedSuccessfully">A szabály létrehozva és alkalmazva.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorAddingRule">Hiba a szabály hozzáadásakor: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo">Válassza ki a frissítendő szabályt</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableAndPowerPlanAre">A végrehajtható fájl és az energiaséma megadása kötelező</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_UpdatingRule">Szabály frissítése...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedAndAppliedSuccessfully">A szabály frissítve és alkalmazva.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorUpdatingRule">Hiba a szabály frissítésekor: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedSuccessfully">A szabály frissítve.</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo2">Válassza ki az eltávolítandó szabályt</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RemovingRule">Szabály eltávolítása...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleRemovedSuccessfully">A szabály eltávolítva</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorRemovingRule">Hiba a szabály eltávolításakor: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectADefaultPower">Válasszon alapértelmezett energiasémát</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SettingDefaultPowerPlan">Alapértelmezett energiaséma beállítása...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_DefaultPowerPlanSetSuccessfully">Az alapértelmezett energiaséma beállítva</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSettingDefaultPowerPlan">Hiba az alapértelmezett energiaséma beállításakor: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStartingAutomationMonitoring">Hiba az automatizálás figyelésének indításakor: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStoppingAutomationMonitoring">Hiba az automatizálás figyelésének leállításakor: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SavingConfiguration">Konfiguráció mentése...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ConfigurationSavedAndActive">A konfiguráció mentve és aktív.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSavingConfiguration">Hiba a konfiguráció mentésekor: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectExecutableFile">Végrehajtható fájl kiválasztása</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedFileIsNotA">A kiválasztott fájl nem érvényes végrehajtható fájl</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedExecutable">Kiválasztott végrehajtható fájl: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSelectingExecutable">Hiba a végrehajtható fájl kiválasztásakor: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableSelectionCleared">A végrehajtható fájl kijelölése törölve</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanChangedFor">Az energiaséma módosult: {0} ehhez: {1}</sys:String>
     <sys:String x:Key="Msg_Process_InitializingCpuTopologyAndPower">Processzortopológia és energiasémák előkészítése...</sys:String>
     <sys:String x:Key="Msg_Process_FailedToInitialize">Az előkészítés sikertelen: {0}</sys:String>
@@ -1462,7 +1496,6 @@
     <sys:String x:Key="Msg_PowerPlan_SwitchToAnotherPowerPlan">Az aktív séma törlése előtt váltson másik energiasémára.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CouldNotDeletePowerPlan">Nem törölhető a következő energiaséma: {0}. Lehet, hogy a Windows nem engedi az eltávolítását.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_ErrorDeletingPowerPlan">Hiba az energiaséma törlésekor: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_NoExecutableSelected">Nincs kiválasztott végrehajtható fájl</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToAddRuleIt">Nem sikerült hozzáadni a szabályt - lehet, hogy már létezik</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToUpdateRule">Nem sikerült frissíteni a szabályt</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToRemoveRule">Nem sikerült eltávolítani a szabályt</sys:String>
@@ -1668,12 +1701,118 @@
     <sys:String x:Key="Msg_Performance_MetricsStopped">Leállítva</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} minta</sys:String>
     <sys:String x:Key="PerformanceView_Loading">Diagnosztika betöltése…</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Szabály hozzáadása minden játékhoz</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Egyetlen szabály a ThreadPilot által felismert összes játékhoz: a játék indulásakor, mentéskor pedig a már futó játékokra is érvényes. Az adott játékra vonatkozó szabály beállításonként elsőbbséget élvez. Ha egy játékot ki szeretne hagyni, adja hozzá a(z) „Soha nem gyorsítandó játékok” listához itt: Finomhangolás &gt; Game Boost; az ott kézzel hozzáadott játékok is számítanak. Az Intel APO játékok megtartják CPU-magjaikat.</sys:String>
     <sys:String x:Key="Rules_AllGames">Minden játék</sys:String>
-    <sys:String x:Key="Rules_StatusNotApplied">Még nem lett alkalmazva</sys:String>
+    <sys:String x:Key="Rules_SavedMasks">Mentettek</sys:String>
+    <sys:String x:Key="Rules_ColPriority">CPU-prioritás</sys:String>
+    <sys:String x:Key="Rules_ColPlan">Energiaséma</sys:String>
+    <sys:String x:Key="Rules_EnergyMode">Energiagazdálkodási mód</sys:String>
+    <sys:String x:Key="Rules_Memory">Memóriaprioritás</sys:String>
+    <sys:String x:Key="Rules_Io">I/O-prioritás</sys:String>
+    <sys:String x:Key="Rules_Efficiency">Hatékonyság</sys:String>
+    <sys:String x:Key="Rules_Timing">Prioritás módosítása</sys:String>
+    <sys:String x:Key="Rules_TimingHelp">A Windows által, mindig: bezárt ThreadPilot mellett is érvényes, minden ilyen nevű programra. A vírusirtó vagy a csalásgátló reagálhat.</sys:String>
+    <sys:String x:Key="Rules_TimingStart">Induláskor</sys:String>
+    <sys:String x:Key="Rules_TimingLoad">Terhelés alatt</sys:String>
+    <sys:String x:Key="Rules_TimingWindows">A Windows által, mindig</sys:String>
+    <sys:String x:Key="Rules_CpuLoad">CPU-terhelés</sys:String>
+    <sys:String x:Key="Rules_AboveFormat">{0}% felett</sys:String>
+    <sys:String x:Key="Rules_ForAtLeast">Legalább ennyi ideig</sys:String>
+    <sys:String x:Key="Rules_SecondsFormat">{0} mp</sys:String>
+    <sys:String x:Key="Rules_AboveThreshold">A küszöb felett</sys:String>
+    <sys:String x:Key="Rules_PreviewOnly">Csak előnézet</sys:String>
+    <sys:String x:Key="Rules_Acts">Beavatkozik</sys:String>
+    <sys:String x:Key="Rules_PcSleep">PC alvó állapota</sys:String>
+    <sys:String x:Key="Rules_SleepAllowed">Engedélyezve</sys:String>
+    <sys:String x:Key="Rules_SleepBlocked">Megakadályozva</sys:String>
+    <sys:String x:Key="Rules_AppliesTo">Érvényes</sys:String>
+    <sys:String x:Key="Rules_AnyPath">Bármely útvonalra</sys:String>
+    <sys:String x:Key="Rules_ThisPath">Csak erre az útvonalra</sys:String>
+    <sys:String x:Key="Rules_Assignment">Hozzárendelés</sys:String>
+    <sys:String x:Key="Rules_Recheck">Magok újraellenőrzése</sys:String>
+    <sys:String x:Key="Rules_RecheckFormat">{0} mp után</sys:String>
+    <sys:String x:Key="Rules_Never">Soha</sys:String>
+    <sys:String x:Key="Rules_Color">Szín a Folyamatok oldalon</sys:String>
+    <sys:String x:Key="Rules_NoColor">Nincs</sys:String>
+    <sys:String x:Key="Rules_Note">Megjegyzés</sys:String>
+    <sys:String x:Key="Rules_ProgramName">Program neve</sys:String>
+    <sys:String x:Key="Rules_Browse">Tallózás…</sys:String>
+    <sys:String x:Key="Rules_OpenPrograms">Nyitott programok…</sys:String>
+    <sys:String x:Key="Rules_SaveAsNew">Mentés új szabályként</sys:String>
+    <sys:String x:Key="Rules_ApplyNow">Alkalmazás most</sys:String>
+    <sys:String x:Key="Rules_MoreOptions">További beállítások</sys:String>
+    <sys:String x:Key="Rules_Delete">Törlés</sys:String>
+    <sys:String x:Key="Rules_Cancel">Mégse</sys:String>
+    <sys:String x:Key="Rules_Save">Mentés</sys:String>
+    <sys:String x:Key="Rules_DragHandle">Húzza az elsőbbség módosításához (Alt+Fel, Alt+Le)</sys:String>
+    <sys:String x:Key="Rules_Unchanged">Nem változik</sys:String>
+    <sys:String x:Key="Rules_Monitoring">Figyelés</sys:String>
+    <sys:String x:Key="Rules_NewRule">Új szabály</sys:String>
+    <sys:String x:Key="Rules_Undo">Visszavonás</sys:String>
+    <sys:String x:Key="Rules_ColProgram">Végrehajtható fájl</sys:String>
+    <sys:String x:Key="Rules_OpenPerCore">Nyitott programok magonként</sys:String>
+    <sys:String x:Key="Rules_GroupPlan">Az egész PC energiasémáját váltják</sys:String>
+    <sys:String x:Key="Rules_GroupPlanNote">A nyitott programok közül a legfelső dönt</sys:String>
+    <sys:String x:Key="Rules_NoneOpen">Ezek egyike sincs nyitva</sys:String>
+    <sys:String x:Key="Rules_DelayFormat">A váltás {0} ms-ot vár</sys:String>
+    <sys:String x:Key="Rules_ReturnPlan">Visszaállítandó séma</sys:String>
+    <sys:String x:Key="Rules_GroupOwn">Csak a saját programjukra érvényesek</sys:String>
+    <sys:String x:Key="Rules_Empty">Még nincs szabály. Kezdje egy program nevével.</sys:String>
+    <sys:String x:Key="Rules_AddPlaceholder">Írja be egy program nevét, vagy válasszon a nyitottak közül</sys:String>
+    <sys:String x:Key="Rules_Suggestions">Most nyitva, szabály nélkül</sys:String>
+    <sys:String x:Key="Rules_CoresFromMasks">A CPU-maszkok oldalról</sys:String>
+    <sys:String x:Key="Rules_CoresAlone">A magok maradjanak</sys:String>
+    <sys:String x:Key="Rules_MoveUp">Feljebb</sys:String>
+    <sys:String x:Key="Rules_MoveDown">Lejjebb</sys:String>
+    <sys:String x:Key="Rules_MoveTop">Legfelülre</sys:String>
+    <sys:String x:Key="Rules_CreateFor">Szabály létrehozása ehhez: „{0}”</sys:String>
+    <sys:String x:Key="Rules_CoreUnused">{0}. mag: nincs nyitott program szabállyal</sys:String>
+    <sys:String x:Key="Rules_CoreUsedBy">{0}. mag: {1}</sys:String>
+    <sys:String x:Key="Rules_PlanStays">A séma nem változik: a(z) {0} nyitva van, és feljebb áll.</sys:String>
+    <sys:String x:Key="Rules_MoveAbove">Áthelyezés {0} fölé</sys:String>
+    <sys:String x:Key="Rules_NoCoreChosen">Válasszon legalább egy magot, vagy „A magok maradjanak”.</sys:String>
+    <sys:String x:Key="Rules_SayWindows">A vírusirtó vagy a csalásgátló reagálhat a Windows által adott prioritásra.</sys:String>
+    <sys:String x:Key="Rules_SayAllGames">Egy adott játék szabálya elsőbbséget élvez, tételenként. Kizáráshoz: Finomhangolás, Game Boost.</sys:String>
+    <sys:String x:Key="Rules_MonitoringOff">A figyelés ki van kapcsolva: egyetlen szabály sem érvényesül.</sys:String>
+    <sys:String x:Key="Rules_ChosenByHand">Ön által választott séma: {0}. Addig marad, amíg meg nem nyit vagy be nem zár egy ilyen programot, vagy nem módosít egy szabályt.</sys:String>
+    <sys:String x:Key="Rules_Summary">Szabályok: {0} · Nyitott programok: {1} · Alkalmazva: {2} · Sikertelen: {3}</sys:String>
+    <sys:String x:Key="Rules_DraftOpen">Piszkozat: mentéskor lép életbe</sys:String>
+    <sys:String x:Key="Rules_DraftClosed">Mentendő piszkozat</sys:String>
+    <sys:String x:Key="Rules_PriorityWaiting">A prioritás várakozik</sys:String>
+    <sys:String x:Key="Rules_Off">Ki</sys:String>
+    <sys:String x:Key="Rules_WaitingForMonitoring">A figyelésre vár</sys:String>
+    <sys:String x:Key="Rules_AppliedAt">Alkalmazva: {0}</sys:String>
+    <sys:String x:Key="Rules_GamesWithoutRule">Csak szabály nélküli játékok</sys:String>
+    <sys:String x:Key="Rules_Open">Nyitva</sys:String>
+    <sys:String x:Key="Rules_NotOpen">Nincs nyitva</sys:String>
+    <sys:String x:Key="Rules_DecidingNow">Most dönt</sys:String>
+    <sys:String x:Key="Rules_NextInLine">Nyitva, ő a következő</sys:String>
+    <sys:String x:Key="Rules_AboveLoad">{0}% CPU felett</sys:String>
+    <sys:String x:Key="Rules_OverriddenCores">A folyamatszabály ezt kéri: {0}. Nincs hatása, amíg a sémaszabály maszkja érvényes.</sys:String>
+    <sys:String x:Key="Rules_OverriddenPriority">A folyamatszabály {0} prioritást kér: nincs hatása, amíg a sémaszabály mást ad meg.</sys:String>
+    <sys:String x:Key="Rules_Updated">Frissítve: {0}</sys:String>
+    <sys:String x:Key="Rules_InUseNow">Most használatban</sys:String>
+    <sys:String x:Key="Rules_ErrorApplying">A szabály nem alkalmazható: {0}</sys:String>
+    <sys:String x:Key="Rules_Deleted">{0} szabálya törölve.</sys:String>
+    <sys:String x:Key="Rules_NothingChosen">Mentés előtt válasszon magokat, prioritást vagy sémát.</sys:String>
+    <sys:String x:Key="Rules_PlanBefore">A korábbi séma</sys:String>
+    <sys:String x:Key="Rules_ClearPath">Útvonal eltávolítása</sys:String>
+    <sys:String x:Key="Rules_LastApplied">Utoljára alkalmazva: {0}</sys:String>
+    <sys:String x:Key="Rules_LastAttempt">Utolsó próbálkozás: {0}</sys:String>
+    <sys:String x:Key="Rules_CaptionLevel">{0} {1}</sys:String>
+    <sys:String x:Key="Rules_Level_VeryLow">Nagyon alacsony</sys:String>
+    <sys:String x:Key="Rules_Level_Low">Alacsony</sys:String>
+    <sys:String x:Key="Rules_Level_BelowNormal">A normálnál alacsonyabb</sys:String>
+    <sys:String x:Key="Rules_Level_Normal">Normál</sys:String>
+    <sys:String x:Key="Rules_Level_Medium">Közepes</sys:String>
+    <sys:String x:Key="Rules_Level_AboveNormal">A normálnál magasabb</sys:String>
+    <sys:String x:Key="Rules_Level_High">Magas</sys:String>
+    <sys:String x:Key="Rules_DecidingNowWith">Most dönt: {0}</sys:String>
+    <sys:String x:Key="Rules_NoPlanForAllGames">Az összes játékra vonatkozó szabály nem válthat energiasémát.</sys:String>
+    <sys:String x:Key="Rules_NameTaken">A(z) {0} programnak már van sémaszabálya: azt módosítsa.</sys:String>
+    <sys:String x:Key="Rules_ModeNeedsPlan">Előbb válasszon energiasémát: az energiaüzemmód azzal együtt jár.</sys:String>
+    <sys:String x:Key="Rules_OverriddenLoad">A folyamatszabálynak processzorterhelési feltétele is van ({0}% felett). Megmarad; a fenti prioritás a sémaszabályé.</sys:String>
+    <sys:String x:Key="Rules_OverriddenWindows">A folyamatszabály a Windowstól is kéri a prioritás beállítását. Ez megmarad; a fenti prioritás a sémaszabályé.</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Alkalmazva</sys:String>
-    <sys:String x:Key="Rules_StatusDisabled">Letiltva</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">Sikertelen: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">hozzáférés megtagadva</sys:String>
     <sys:String x:Key="Rules_StatusProtected">folyamatvédelem blokkolta</sys:String>
@@ -1726,8 +1865,6 @@
     <sys:String x:Key="Interrupts_PlacementRssFormat">Hálózati RSS, a megszakítás-affinitástól függetlenül: {0}</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Magok: {0} · Szálak: {1} · SMT bekapcsolva</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Magok: {0} · Szálak: {1} · SMT kikapcsolva</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Szabályok: {0} · Alkalmazva: {1} · Sikertelen: {2}</sys:String>
-    <sys:String x:Key="PowerPlanView_SummaryFormat">Aktív: {0} · Sémák: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">A javaslat szerint: {0} / {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">A játéktól elvett CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">{0} háttérbe helyezése</sys:String>
@@ -1743,12 +1880,10 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">Akadások</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">A(z) {0} bekerült a Game Boost háttéralkalmazásai közé</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">A(z) {0} bekerült a Game Boost háttéralkalmazásai közé. A Game Boost ki van kapcsolva: kapcsold be a beállításokban.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Anti-stutter séma létrehozása</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Az aktív séma másolata: processzor 100%-on, core parking és a séma energiatakarékossága kikapcsolva. Nem aktiválódik: rendeld egy játékhoz.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">C-States nélküli séma létrehozása</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU mindig 100%-on (C-States kikapcsolva): melegebb és többet fogyaszt.</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">Az Anti-stutter sémáról</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">Mit csinál: az aktív energiaséma másolatát hozza létre, amely a processzort 100%-on tartja core parking nélkül, és a teljesítmény előnyben részesítését kéri tőle. Kikapcsolja a séma energiatakarékosságát is: USB, PCI Express, lemezek, Wi-Fi adapter, képernyő, alvás és hibernálás.&#10;&#10;A külön „Eszközök energiatakarékosságának kikapcsolása” gomb megakadályozza, hogy a Windows lekapcsolja az USB-, hálózati és egyéb eszközöket. Ez mindig érvényes, nem csak játék közben, amíg vissza nem állítod.&#10;&#10;Mire ne számíts: az átlagos FPS nem lesz magasabb, sőt kicsit alacsonyabb lehet. Több hő, nagyobb fogyasztás és rövidebb akkumulátoridő várható.&#10;&#10;Egy konkrét problémát old meg konkrét esetekben, például az akadozást a Fiesta Online zsúfolt lobbitérképén. Akkor próbáld ki, ha a normál Windows-séma mellett látható akadozás vagy egyenetlen képkockaidő marad, majd hasonlítsd össze vele és nélküle.</sys:String>
+    <sys:String x:Key="PowerPlanView_CStatesOffInfo" xml:space="preserve">Mit csinál: az aktív energiaséma másolatát hozza létre C-States nélkül, így a magok sosem pihennek, a processzor pedig 100%-on jár. A séma energiatakarékosságát is kikapcsolja.&#10;&#10;A gép jóval melegebb lesz és többet fogyaszt, üresjáratban is.&#10;&#10;A létrehozás nem aktiválja.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerOff" xml:space="preserve">Eszközök energiatakarékosságának kikapcsolása</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Megakadályozza, hogy a Windows energiatakarékosságból lekapcsolja az USB-, hálózati és egyéb eszközöket. Visszaállításig mindig érvényes.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Eszközök energiatakarékosságának visszaállítása</sys:String>
@@ -1774,11 +1909,12 @@
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} már létezett: a beállításai újra ki lettek írva. Rendeld játékhoz a Szabályok oldalon.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Nem sikerült létrehozni a(z) {0} energiasémát</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">Energiagazdálkodási mód</sys:String>
-    <sys:String x:Key="PowerPlanView_PowerModeHelp">A használt áramforrásra (hálózat vagy akkumulátor) vonatkozik. Ez a gép Modern Standbyt használ, ahol a mód többet számít, mint a séma.</sys:String>
+    <sys:String x:Key="NumberValue_Range">{0} és {1} között</sys:String>
+    <sys:String x:Key="NumberValue_Set">Beállítás</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">Adj meg egy egész számot {0} és {1} között.</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">Legjobb energiahatékonyság</sys:String>
     <sys:String x:Key="PowerMode_Balanced">Kiegyensúlyozott</sys:String>
     <sys:String x:Key="PowerMode_Performance">Legjobb teljesítmény</sys:String>
-    <sys:String x:Key="PowerMode_Unchanged">Maradjon így</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Energiagazdálkodási mód: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">A Windows nem módosította az energiagazdálkodási módot.</sys:String>
     <sys:String x:Key="ProcessView_AttentionToggle">Ellenőrzendő folyamatok kiemelése</sys:String>

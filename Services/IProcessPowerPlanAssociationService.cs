@@ -28,6 +28,9 @@ namespace ThreadPilot.Services
 
         Task<bool> RemoveAssociationAsync(string associationId);
 
+        /// <summary>Gives the rules this order of precedence, the first one highest; rules not listed stay at the bottom.</summary>
+        Task<bool> ReorderAsync(IReadOnlyList<string> idsHighestFirst);
+
         Task<ProcessPowerPlanAssociation?> FindMatchingAssociationAsync(ProcessModel process);
 
         Task<ProcessPowerPlanAssociation?> FindAssociationByExecutableAsync(string executableName);

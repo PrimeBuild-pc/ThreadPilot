@@ -70,6 +70,23 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(Balanced, this.modes[PowerSource.PluggedIn]);
         }
 
+        [Fact]
+        public void GetStatus_ReportsBothModes_AndTheOneARuleReplacedOnThisSource()
+        {
+            var service = this.Create();
+            Assert.Equal(new PowerModeStatus(true, false, Balanced, Efficiency, null), service.GetStatus());
+
+            service.ApplyRule(Performance);
+            Assert.Equal(new PowerModeStatus(true, false, Performance, Efficiency, Balanced), service.GetStatus());
+
+            this.source = PowerSource.OnBattery;
+            Assert.Equal(new PowerModeStatus(true, true, Performance, Efficiency, null), service.GetStatus());
+
+            this.source = PowerSource.PluggedIn;
+            this.modes[PowerSource.PluggedIn] = Efficiency;
+            Assert.Equal(new PowerModeStatus(true, false, Efficiency, Efficiency, null), service.GetStatus());
+        }
+
         /// <summary>Screen readers announce a list entry by its text: it must be the name, not the record's fields.</summary>
         [Fact]
         public void PowerModeOption_IsAnnouncedByItsName()
@@ -95,6 +112,7 @@ namespace ThreadPilot.Core.Tests
         {
             ReadIsSupported = () => supported,
             ReadSource = () => this.source,
+            ReadHasBattery = () => true,
             ReadMode = power => this.modes[power],
             WriteMode = mode =>
             {

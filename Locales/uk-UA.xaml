@@ -179,83 +179,97 @@
 
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">Схеми живлення</sys:String>
-    <sys:String x:Key="PowerPlanView_Subtitle">Змініть активну схему Windows або імпортуйте файли .pow.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Схеми живлення Windows</sys:String>
-    <sys:String x:Key="PowerPlanView_SelectActiveTip">Виберіть схему Windows, щоб зробити її активною.</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">Активувати</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Оновити схеми</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Оновити список доступних схем живлення</sys:String>
-    <sys:String x:Key="PowerPlanView_CustomPowerPlans">Власні схеми живлення</sys:String>
-    <sys:String x:Key="PowerPlanView_LocalPlansTip">Локальні файли .pow, готові до імпорту у Windows.</sys:String>
     <sys:String x:Key="PowerPlanView_ImportSelected">Імпортувати</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">Додати файл .pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Додати новий файл схеми живлення до власної бібліотеки</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Потрібно більше схем?</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlansTooltip">Перегляньте додаткові схеми живлення спільноти в Discord.</sys:String>
     <sys:String x:Key="PowerPlanView_Delete">Видалити</sys:String>
-    <sys:String x:Key="PowerPlanView_Active">Активна</sys:String>
+    <sys:String x:Key="PowerPlanView_CountPlans" xml:space="preserve">Схеми: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_Counts" xml:space="preserve">Схеми: {0} · Перемикання із запуску ThreadPilot: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_InUse" xml:space="preserve">Використовується</sys:String>
+    <sys:String x:Key="PowerPlanView_ReturnsTo" xml:space="preserve">Повернеться, коли жодне правило не діє</sys:String>
+    <sys:String x:Key="PowerPlanView_MorePrograms" xml:space="preserve">Ще: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramDecides" xml:space="preserve">{0}, діє зараз. Відкрити правило</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOff" xml:space="preserve">{0}, правило вимкнено. Відкрити правило</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOpen" xml:space="preserve">{0}, запущена. Відкрити правило</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramClosed" xml:space="preserve">{0}, не запущена. Відкрити правило</sys:String>
+    <sys:String x:Key="PowerPlanView_LostPlans" xml:space="preserve">Видалені схеми</sys:String>
+    <sys:String x:Key="PowerPlanView_MonitoringOff" xml:space="preserve">Моніторинг вимкнено: схема не зміниться, доки ви не зміните її самі.</sys:String>
+    <sys:String x:Key="PowerPlanView_ManualStays" xml:space="preserve">Залишиться, доки ви не запустите чи не закриєте одну з цих програм або не зміните правило</sys:String>
+    <sys:String x:Key="PowerPlanView_Idle" xml:space="preserve">Зміниться, коли ви запустите одну з цих програм</sys:String>
+    <sys:String x:Key="PowerPlanView_NoRules" xml:space="preserve">Жодна програма не запитує схему: залишиться, доки ви її не зміните</sys:String>
+    <sys:String x:Key="PowerPlanView_RuleOff" xml:space="preserve">Правило для {0} вимкнено</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItCloses" xml:space="preserve">Якщо закрити: {0}, для {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesNoRule" xml:space="preserve">Якщо закрити: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesStays" xml:space="preserve">Якщо закрити, залишиться {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfClose" xml:space="preserve">Якщо закрити {0}: {1}, для {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseNoRule" xml:space="preserve">Якщо закрити {0}: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpen" xml:space="preserve">Якщо запустити {0}: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenFor" xml:space="preserve">Якщо запустити {0}: {1}, для {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameClose" xml:space="preserve">Якщо закрити {0}, схема не зміниться, діє {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">Якщо закрити {0}, схема не зміниться</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">Якщо запустити {0}, схема не зміниться, діє {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">Якщо запустити {0}, схема не зміниться</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseMissing" xml:space="preserve">Якщо закрити {0}, план не зміниться: потрібного плану більше не існує</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenMissing" xml:space="preserve">Якщо відкрити {0}, план не зміниться: потрібного плану більше не існує</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">З {0}, для {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">З {0}, вибрана вами</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">З {0}, змінена поза ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceNoRule" xml:space="preserve">З {0}, без правила</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceOpened" xml:space="preserve">З {0}, під час запуску ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_PastRule" xml:space="preserve">З {0} до {1}, для {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_PastUser" xml:space="preserve">З {0} до {1}, вибрана вами</sys:String>
+    <sys:String x:Key="PowerPlanView_PastExternal" xml:space="preserve">З {0} до {1}, змінена поза ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_PastNoRule" xml:space="preserve">З {0} до {1}, без правила</sys:String>
+    <sys:String x:Key="PowerPlanView_PastOpened" xml:space="preserve">З {0} до {1}, під час запуску ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterShort" xml:space="preserve">ЦП на 100 %, жодне ядро не простоює</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsedAndReturn" xml:space="preserve">Видалити {0} з Windows? Її запитують програми: {1}. До цієї схеми також відбувається повернення: без неї їхні правила більше не змінюватимуть схему й залишиться поточна. Скасувати це не можна.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsed" xml:space="preserve">Видалити {0} з Windows? Її запитують програми: {1}. Їхні правила більше не змінюватимуть схему. Скасувати це не можна.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteReturn" xml:space="preserve">Видалити {0} з Windows? До цієї схеми відбувається повернення: без неї після правил залишиться поточна. Скасувати це не можна.</sys:String>
+    <sys:String x:Key="PowerPlanView_Linked" xml:space="preserve">Тепер {0} запитує {1}.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkFailed" xml:space="preserve">Не вдалося зберегти правило для {0}.</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeYours" xml:space="preserve">Ваш вибір</sys:String>
+    <sys:String x:Key="PowerPlanView_PluggedIn" xml:space="preserve">Від мережі</sys:String>
+    <sys:String x:Key="PowerPlanView_OnBattery" xml:space="preserve">Від акумулятора</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeWhenPlugged" xml:space="preserve">Можна змінити під час живлення від мережі</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeOnBattery" xml:space="preserve">Можна змінити під час живлення від акумулятора</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedByRule" xml:space="preserve">Його запитує правило. Ваш: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedBy" xml:space="preserve">Його запитує {0}. Ваш: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_Now" xml:space="preserve">зараз</sys:String>
+    <sys:String x:Key="PowerPlanView_Opened" xml:space="preserve">{0}, запуск</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineName" xml:space="preserve">Схеми, використані із запуску ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineHelp" xml:space="preserve">Стрілки зачитують по одному відрізку часу.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkTitle" xml:space="preserve">Яка програма її запитує?</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkNow" xml:space="preserve">Зараз запитує {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkRules" xml:space="preserve">Нове правило в розділі «Правила»…</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkShort" xml:space="preserve">Прив’язати програму</sys:String>
+    <sys:String x:Key="PowerPlanView_WhatItDoes" xml:space="preserve">Що вона робить</sys:String>
+    <sys:String x:Key="PowerPlanView_Rewrite" xml:space="preserve">Записати налаштування знову</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeSubtitle" xml:space="preserve">На цьому ПК він важливіший за схему</sys:String>
+    <sys:String x:Key="PowerPlanView_InUseSuffix" xml:space="preserve">, використовується</sys:String>
+    <sys:String x:Key="PowerPlanView_ResumeMonitoring" xml:space="preserve">Увімкнути моніторинг</sys:String>
+    <sys:String x:Key="PowerPlanView_Plan" xml:space="preserve">Схема</sys:String>
+    <sys:String x:Key="PowerPlanView_Programs" xml:space="preserve">Програми, які її запитують</sys:String>
+    <sys:String x:Key="PowerPlanView_InWindows" xml:space="preserve">У Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ToAdd" xml:space="preserve">Можна додати</sys:String>
+    <sys:String x:Key="PowerPlanView_Create" xml:space="preserve">Створити</sys:String>
+    <sys:String x:Key="PowerPlanView_TurnOff" xml:space="preserve">Вимкнути</sys:String>
+    <sys:String x:Key="PowerPlanView_Restore" xml:space="preserve">Відновити</sys:String>
+    <sys:String x:Key="PowerPlanView_Cancel" xml:space="preserve">Скасувати</sys:String>
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Правила</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">Моніторинг автоматизації стежить за запуском і завершенням процесів та застосовує налаштовані правила схеми живлення, маски CPU та пріоритету.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">Зіставляти за шляхом</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">Зіставляти процеси за повним шляхом, а не лише за назвою файлу</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">Огляд виконуваного файлу</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">Клацніть, щоб вибрати виконуваний файл (.exe) на комп'ютері</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">Виберіть виконуваний файл. Зіставлення за шляхом точніше; за назвою — поширюється на будь-який процес із тією самою назвою файлу.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Використати запущений процес</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">Використати вибраний процес</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">Коли правило спрацьовує, Windows змінює глобальну активну схему живлення.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">Необов'язково: виберіть маску CPU, яка застосується під час запуску процесу</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">Пріоритет правила</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">Необов'язково: виберіть пріоритет процесу, який застосується під час його запуску</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">Коли збігається кілька асоціацій, перевагу має вищий пріоритет</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">Додати правило</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">Нове правило</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">Додати як нове</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">Очистити вибраний виконуваний файл</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">Що ThreadPilot застосовує автоматично під час запуску процесу.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">Типова схема живлення (резервна, коли жодне правило не збігається)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">Схема живлення, коли не запущено жодного пов'язаного процесу</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">Схема, активна до правила</sys:String>
     
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Затримка зміни схеми живлення (мс)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Правил автоматизації ще немає</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">Моніторинг</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">Запустити моніторинг автоматизації</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">Зупинити моніторинг автоматизації</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">Служба автоматизації</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Перемикання схем живлення</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Правила процесів</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">Збережені зі сторінки «Процес». Застосовуються щоразу під час запуску процесу, поки ввімкнено моніторинг.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">Процес</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">Застосовує</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">Режим</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleUpdated">Оновлено</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleDelete">Видалити</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditor">Редагувати правило</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCores">Ядра</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuPriority">Пріоритет CPU</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Пріоритет пам'яті</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Пріоритет введення-виведення</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Режим призначення CPU</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Повторно перевірити прив'язку до процесорів один раз після запуску</sys:String>
-    <sys:String x:Key="Rules_AffinityDelaySeconds">Затримка в секундах (1–3600)</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityHint">Виберіть ядра процесора й увімкніть режим «Маска прив'язки». Якщо прив'язка змінилася, під час перевірки буде відновлено збережену маску.</sys:String>
-    <sys:String x:Key="Rules_InvalidAffinityDelay">Введіть цілу кількість секунд від 1 до 3600.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Не давати системі засинати, поки працює цей процес</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Виберіть збережену маску CPU для ядер цього правила. Маски редагуються на сторінці «Маски CPU».</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Шаблон маски CPU (вибирає ядра; режим вище визначає: CPU Sets чи прив'язка)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskPlaceholder">Залишити поточні ядра</sys:String>
     <sys:String x:Key="Rules_TopologyReviewWarning">Ці правила закріплюють ядра процесора, відмінного від поточного, тож вибрані ними ядра можуть означати не те, що під час збереження: {0}. Призначте їм ядра заново зі збереженої маски нижче.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleSave">Зберегти зміни</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoSavedRules">Збережених правил процесів ще немає. Клацніть процес правою кнопкою на вкладці «Процес» і виберіть «Правила», щоб зберегти правило.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">Виконуваний файл</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">Схема живлення</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">Маска CPU</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Description">Опис</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">Процеси</sys:String>
@@ -389,39 +403,34 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">Налаштування програми</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">Зміни набувають чинності після збереження. Мову й тему одразу видно в попередньому перегляді.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">Сповіщення</sys:String>
-    <sys:String x:Key="SettingsView_EnableNotifications">Увімкнути сповіщення</sys:String>
-    <sys:String x:Key="SettingsView_NotificationLevel">Рівень сповіщень</sys:String>
+    <sys:String x:Key="SettingsView_EnableNotifications">Сповіщення</sys:String>
+    <sys:String x:Key="SettingsView_NotificationLevel">Рівень</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelAll">Усі</sys:String>
-    <sys:String x:Key="SettingsView_NotificationLevelWarningsErrors">Лише попередження й помилки</sys:String>
+    <sys:String x:Key="SettingsView_NotificationLevelWarningsErrors">Попередження та помилки</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelSilent">Без сповіщень</sys:String>
-    <sys:String x:Key="SettingsView_QuietDuringGameBoost">Під час Game Boost надсилати сповіщення тихо до центру сповіщень</sys:String>
-    <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Відкрити налаштування сповіщень Windows</sys:String>
+    <sys:String x:Key="SettingsView_QuietDuringGameBoost">Без звуку в Game Boost</sys:String>
+    <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Звук і тривалість</sys:String>
     <sys:String x:Key="SettingsView_WindowsNotificationsHint">Звук, тривалість і пріоритет налаштовуються у Windows.</sys:String>
-    <sys:String x:Key="SettingsView_EnableToast">Сповіщення Windows про автоматичні події</sys:String>
-    <sys:String x:Key="SettingsView_NotificationTypes">Типи сповіщень</sys:String>
-    <sys:String x:Key="SettingsView_NotifyPowerPlan">Зміни схеми живлення</sys:String>
-    <sys:String x:Key="SettingsView_NotifyProcess">Події моніторингу процесів</sys:String>
-    <sys:String x:Key="SettingsView_NotifyError">Сповіщення про помилки</sys:String>
-    <sys:String x:Key="SettingsView_NotifyGameBoost">Сповіщення Game Boost</sys:String>
-    <sys:String x:Key="SettingsView_TestNotification">Тестове сповіщення</sys:String>
+    <sys:String x:Key="SettingsView_EnableToast">Також сповіщення Windows</sys:String>
+    <sys:String x:Key="SettingsView_NotifyPowerPlan">Зміна схеми</sys:String>
+    <sys:String x:Key="SettingsView_NotifyProcess">Процеси</sys:String>
+    <sys:String x:Key="SettingsView_NotifyError">Помилки</sys:String>
+    <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost</sys:String>
+    <sys:String x:Key="SettingsView_TestNotification">Надіслати пробне</sys:String>
     
-    <sys:String x:Key="SettingsView_SystemTray">Область сповіщень</sys:String>
-    <sys:String x:Key="SettingsView_ShowTrayIcon">Показувати значок в області сповіщень</sys:String>
+    <sys:String x:Key="SettingsView_ShowTrayIcon">Значок в області сповіщень</sys:String>
     <sys:String x:Key="SettingsView_MinimizeToTray">Згортати в область сповіщень</sys:String>
-    <sys:String x:Key="SettingsView_CloseToTray">Закривати в область сповіщень (замість виходу)</sys:String>
-    <sys:String x:Key="SettingsView_StartMinimized">Запускати згорнутим в область сповіщень під час запуску Windows</sys:String>
-    <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Повертати зміни процесів під час виходу</sys:String>
+    <sys:String x:Key="SettingsView_CloseToTray">Не закриватися після натискання X</sys:String>
+    <sys:String x:Key="SettingsView_StartMinimized">Відкривати згорнутим</sys:String>
+    <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Скасовувати зміни під час виходу</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Під час закриття програми відновлює призначення CPU та пріоритети, змінені ThreadPilot.</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">Загальні</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">Запуск разом із Windows</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">Автоматично запускати ThreadPilot під час запуску Windows</sys:String>
-    <sys:String x:Key="SettingsView_LowImpactMode">Фоновий режим із малим впливом</sys:String>
+    <sys:String x:Key="SettingsView_LowImpactMode">Низьке навантаження у фоні</sys:String>
     <sys:String x:Key="SettingsView_LowImpactDescription">Знижує пріоритет процесу ThreadPilot, коли його згорнуто або сховано в області сповіщень.</sys:String>
     
-    <sys:String x:Key="SettingsView_UseDarkTheme">Темна тема</sys:String>
     <sys:String x:Key="SettingsView_ThemeDescription">Застосовує темну/світлу тему до всіх вкладок</sys:String>
     
     <sys:String x:Key="SettingsView_Language">Мова</sys:String>
@@ -447,50 +456,42 @@
     <sys:String x:Key="SettingsView_LanguageUkUa">Українська (Ukrainian)</sys:String>
     <sys:String x:Key="SettingsView_LanguageDescription">Застосовує мову інтерфейсу до всієї програми.</sys:String>
     
-    <sys:String x:Key="SettingsView_RulesAutomation">Правила й автоматизація</sys:String>
     <sys:String x:Key="SettingsView_TabRules">Правила й CPU</sys:String>
-    <sys:String x:Key="SettingsView_ApplyOnStart">Застосовувати збережені правила під час запуску відповідних процесів</sys:String>
+    <sys:String x:Key="SettingsView_ApplyOnStart">Застосовувати правила під час запуску</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">Застосовує ввімкнені збережені правила, поки працює ThreadPilot. Не встановлює службу Windows і не використовує закріплення через реєстр чи IFEO.</sys:String>
-    <sys:String x:Key="SettingsView_CommandLineControl">Керування з командного рядка (tp)</sys:String>
+    <sys:String x:Key="SettingsView_CommandLineControl">Команда tp у терміналі</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControlDescription">Дозволяє команді tp читати дані ThreadPilot з будь-якого термінала. Для змін через tp потрібен термінал адміністратора; вони записуються в журнал активності.</sys:String>
-    <sys:String x:Key="SettingsView_EnableWmi">Увімкнути події процесів WMI</sys:String>
+    <sys:String x:Key="SettingsView_EnableWmi">Події процесів WMI</sys:String>
     <sys:String x:Key="SettingsView_WmiDescription">Використовувати Windows Management Instrumentation для подій запуску й завершення процесів</sys:String>
-    <sys:String x:Key="SettingsView_EnableFallback">Увімкнути резервне опитування</sys:String>
+    <sys:String x:Key="SettingsView_EnableFallback">Резервна перевірка</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Використовувати опитування, якщо події процесів WMI не працюють</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">Інтервал оновлення списку процесів</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">Інтервал резервного опитування</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">Оновлювати список кожні</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">Перевіряти кожні</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">Додатково</sys:String>
-    <sys:String x:Key="SettingsView_NotificationHistory">Увімкнути історію сповіщень</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">Макс. записів історії</sys:String>
-    <sys:String x:Key="SettingsView_DebugLogging">Увімкнути налагоджувальний журнал</sys:String>
-    <sys:String x:Key="SettingsView_PerformanceCounters">Увімкнути лічильники продуктивності</sys:String>
+    <sys:String x:Key="SettingsView_NotificationHistory">Історія</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">Не більше записів</sys:String>
+    <sys:String x:Key="SettingsView_DebugLogging">Журнал налагодження</sys:String>
+    <sys:String x:Key="SettingsView_PerformanceCounters">Лічильники продуктивності</sys:String>
     
-    <sys:String x:Key="SettingsView_SomethingWrong">Щось не так?</sys:String>
-    <sys:String x:Key="SettingsView_DiscordDescription">Приєднуйтеся до спільноти ThreadPilot у Discord по допомогу й обговорення.</sys:String>
-    <sys:String x:Key="SettingsView_OpenDiscord">Відкрити Discord</sys:String>
-    <sys:String x:Key="SettingsView_IssuesDescription">Повідомляйте про помилки чи несподівану поведінку через GitHub Issues.</sys:String>
+    <sys:String x:Key="SettingsView_OpenDiscord">Запитати в Discord</sys:String>
     <sys:String x:Key="SettingsView_ReportIssue">Повідомити про проблему</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">Очищення перед видаленням</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">Видаліть зовнішні дані та відновіть Windows перед видаленням пакета з Магазину.</sys:String>
-    <sys:String x:Key="SettingsView_About">Про програму</sys:String>
     <sys:String x:Key="SettingsView_Copyright">Copyright © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">Ліцензія: AGPLv3</sys:String>
-    <sys:String x:Key="SettingsView_CheckUpdates">Перевірити оновлення</sys:String>
-    <sys:String x:Key="SettingsView_DownloadInstallUpdate">Завантажити й установити оновлення</sys:String>
-    <sys:String x:Key="SettingsView_EnableAutomaticUpdateChecks">Перевіряти автоматично під час запуску</sys:String>
-    <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Включати попередні версії</sys:String>
-    <sys:String x:Key="SettingsView_LatestVersion">Остання версія:</sys:String>
-    <sys:String x:Key="SettingsView_LastUpdateCheck">Остання перевірка:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">Використовує офіційні випуски на GitHub.</sys:String>
+    <sys:String x:Key="SettingsView_CheckUpdates">Перевірити</sys:String>
+    <sys:String x:Key="SettingsView_DownloadInstallUpdate">Завантажити та встановити</sys:String>
+    <sys:String x:Key="SettingsView_EnableAutomaticUpdateChecks">Перевіряти під час запуску</sys:String>
+    <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Попередні версії</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">Використовує офіційні випуски на GitHub. Остання версія: {0}. Остання перевірка: {1}.</sys:String>
     
-    <sys:String x:Key="SettingsView_ResetDefaults">Скинути до типових</sys:String>
+    <sys:String x:Key="SettingsView_ResetDefaults">Усе за замовчуванням</sys:String>
     <sys:String x:Key="SettingsView_ResetDescription">Повертає всім налаштуванням початкові значення, зокрема мові, комбінаціям клавіш і спискам Game Boost. Правила й маски зберігаються. Стає остаточним лише після збереження.</sys:String>
-    <sys:String x:Key="SettingsView_ExportConfig">Експортувати конфігурацію</sys:String>
-    <sys:String x:Key="SettingsView_ImportConfig">Імпортувати конфігурацію</sys:String>
+    <sys:String x:Key="SettingsView_ExportConfig">Експорт</sys:String>
+    <sys:String x:Key="SettingsView_ImportConfig">Імпорт</sys:String>
     <sys:String x:Key="SettingsView_BackupDescription">Збережіть налаштування та правила у файл або завантажте їх із файлу.</sys:String>
-    <sys:String x:Key="SettingsView_SaveSettings">Зберегти налаштування</sys:String>
-    <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
+    <sys:String x:Key="SettingsView_SaveSettings">Зберегти</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">Тему змінено на {0}.</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangeFailedFormat">Не вдалося змінити тему на {0}.</sys:String>
     <sys:String x:Key="Settings_StatusLanguageChangedFormat">Мову змінено на {0}.</sys:String>
@@ -761,9 +762,7 @@
     <sys:String x:Key="Notification_AutomationMonitoringEnabledMessage">Автоматизацію правил процесів і керування схемами живлення ввімкнено.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringDisabledMessage">Моніторинг автоматизації вимкнено, доки ви не ввімкнете його знову. Автоматичні правила процесів не виконуватимуться.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringToggleFailed">Не вдалося перемкнути моніторинг автоматизації.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStarting">Запуск моніторингу автоматизації...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusEnabled">Моніторинг автоматизації ввімкнено.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStopping">Зупинка моніторингу автоматизації...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusDisabled">Моніторинг автоматизації вимкнено.</sys:String>
     <sys:String x:Key="Notification_SettingsSavedTitle">Налаштування збережено</sys:String>
     <sys:String x:Key="Notification_SettingsSavedMessage">Налаштування програми успішно збережено</sys:String>
@@ -773,9 +772,7 @@
     <sys:String x:Key="Notification_TestNotificationMessage">Це тестове сповіщення, щоб перевірити, чи правильно працюють ваші налаштування.</sys:String>
 
     <!-- CPU assignment -->
-    <sys:String x:Key="SettingsView_CpuAssignment">Призначення CPU</sys:String>
-    <sys:String x:Key="SettingsView_DefaultCpuAssignment">Типове призначення CPU</sys:String>
-    <sys:String x:Key="SettingsView_CpuAssignmentTooltip">Виберіть, як ручні дії та нові правила призначають вибрані CPU.</sys:String>
+    <sys:String x:Key="SettingsView_DefaultCpuAssignment">Призначення</sys:String>
     <sys:String x:Key="CpuAssignmentMode_AffinityMask">Маска прив'язки</sys:String>
     <sys:String x:Key="CpuAssignmentMode_AffinityMaskTooltip">Жорстке обмеження. Вибір із кількох груп застосовується до кожного потоку; нові потоки охоплюються, поки ввімкнено моніторинг автоматизації.</sys:String>
     <sys:String x:Key="CpuAssignmentMode_IdealProcessor">Ідеальний процесор</sys:String>
@@ -787,9 +784,9 @@
     <sys:String x:Key="SettingsView_CpuAssignmentDescription">Його використовують нові дії та правила, якщо збережене правило не задає інше.</sys:String>
     <sys:String x:Key="SettingsView_ReservedCpuSetsWarning">Зарезервовані CPU Sets тут лише для читання. Вони діють на всю систему, потребують перезавантаження й призначені для виділених пристроїв Soft Real-Time; неповна конфігурація може спричинити серйозні збої.</sys:String>
     <sys:String x:Key="SettingsView_ReservedCpuSetsTooltip">ThreadPilot не змінює ReservedCpuSets. Режими призначення CPU для процесів вище незалежні від цієї глобальної конфігурації Windows.</sys:String>
-    <sys:String x:Key="SettingsView_ReservedCpuSetsUnknown">Зарезервовані CPU Sets: стан недоступний.</sys:String>
-    <sys:String x:Key="SettingsView_ReservedCpuSetsNone">Зарезервовані CPU Sets: не виявлено.</sys:String>
-    <sys:String x:Key="SettingsView_ReservedCpuSetsDetectedFormat">Виявлено зарезервовані CPU Sets на логічних процесорах: {0}.</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSetsUnknown">Недоступно</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSetsNone">Немає</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSetsDetectedFormat">CPU {0}</sys:String>
     <sys:String x:Key="ProcessView_CpuAssignmentMode">Режим призначення CPU</sys:String>
     <sys:String x:Key="ProcessView_CpuAssignmentModeTooltip">Цей підготовлений режим відповідає правилу, якщо воно є; інакше використовує глобальний типовий.</sys:String>
 
@@ -808,12 +805,10 @@
     <sys:String x:Key="ProcessView_AutomationPaused">Автоматизацію призупинено. Ручні зміни працюють; збережені правила не застосовуються, доки моніторинг не відновлено.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Скасувати останню зміну</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">процесів показано</sys:String>
-    <sys:String x:Key="Rules_PendingChanges">Незбережені зміни</sys:String>
     <sys:String x:Key="ProcessView_PriorityRestored">Попередні налаштування відновлено.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Режим ефективності (EcoQoS)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode">режим ефективності (EcoQoS)</sys:String>
     <sys:String x:Key="ProcessView_EfficiencyModeTooltip">Увімк.: Windows запускає процес на нижчих частотах і віддає перевагу ефективним ядрам. Вимк.: Windows ніколи його не обмежує. На відміну від Диспетчера завдань, пріоритет CPU не змінюється. Не діє, поки Power Throttling вимкнено в Твіках.</sys:String>
     <sys:String x:Key="EfficiencyMode_SystemManaged">Вирішує Windows</sys:String>
     <sys:String x:Key="EfficiencyMode_On">Увімк. (EcoQoS)</sys:String>
@@ -831,39 +826,94 @@
     <sys:String x:Key="ProcessView_RowMemory">Пам'ять</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Ефективність</sys:String>
-    <sys:String x:Key="Rules_NotSet">Не задано</sys:String>
+    <sys:String x:Key="CoreMap_NotTouched">Без змін</sys:String>
+    <sys:String x:Key="CoreMap_NoneChosen">Не вибрано жодного ядра</sys:String>
+    <sys:String x:Key="CoreMap_WithoutCore0">Без ядра 0</sys:String>
+    <sys:String x:Key="CoreMap_All">Усі</sys:String>
+    <sys:String x:Key="CoreMap_Cores">Ядра {0}</sys:String>
+    <sys:String x:Key="CoreStrip_CountsName">Відкриті програми по ядрах</sys:String>
+    <sys:String x:Key="CoreStrip_CountsHelp">Стрілки зачитують по одному ядру.</sys:String>
+    <sys:String x:Key="CoreStrip_EditHelp">Стрілки переміщують, пробіл змінює, Shift зі стрілкою розширює.</sys:String>
+    <sys:String x:Key="CoreStrip_Chosen">Ядро {0} вибрано</sys:String>
+    <sys:String x:Key="CoreStrip_NotChosen">Ядро {0} не вибрано</sys:String>
+    <sys:String x:Key="CoreStrip_Value">{0}. {1}</sys:String>
+    <sys:String x:Key="CoreStrip_Count">Ядро {0}, відкритих програм: {1}</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">Правило змінено з командного рядка: збереження перезапише його.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Списки Game Boost змінено з командного рядка: збереження перезапише їх.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">Не дає комп'ютеру засинати</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">Дозволити Windows застосовувати пріоритет, коли ThreadPilot закрито</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Діє на всі програми з цією назвою файлу з будь-якої папки. Лише пріоритет ЦП і пріоритет введення-виведення не вище звичайного; для решти все ще потрібен ThreadPilot. Антивірус або античит може відреагувати на цей параметр Windows.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">пріоритет задає також Windows</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">Застосовувати пріоритет ЦП лише за тривалого навантаження</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">Пріоритет змінюється, коли програма протягом заданого часу використовує щонайменше цю частку всіх процесорів, і повертається, коли навантаження стільки ж часу лишається нижчим. Інші параметри застосовуються під час запуску. Перевірка кожні 10 секунд, доки працює ThreadPilot.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">Навантаження ЦП (% усіх процесорів)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">Тривалість (секунди)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">Лише перегляд: записувати, коли спрацювало б, нічого не змінюючи</sys:String>
-    <sys:String x:Key="Rules_AppliesCpuLoad">ЦП {0} за навантаження понад {1}% протягом {2} с</sys:String>
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (перегляд)</sys:String>
-    <sys:String x:Key="Rules_AppliesNothing">Немає</sys:String>
     <sys:String x:Key="Rules_Unnamed">(без назви)</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">Комбінації клавіш</sys:String>
     <sys:String x:Key="SettingsView_ShortcutsDescription">Працюють у будь-якій програмі. Виберіть комбінацію, щоб змінити її.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Показати або сховати ThreadPilot</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutMonitoring">Увімкнути або вимкнути моніторинг автоматизації</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutPerformance">Перемкнути на схему «Висока продуктивність»</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutMonitoring">Увімкнути або вимкнути моніторинг</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutPerformance">Перейти на Високу продуктивність</sys:String>
     <sys:String x:Key="SettingsView_ShortcutOpenTrayMenu">Відкрити меню області сповіщень</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutTweaks">Відкрити системні твіки</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutApplyGameMask">Застосувати маску ЦП до активної гри</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutClearGameMask">Зняти маску ЦП з активної гри</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMask">Маска ЦП для комбінації клавіш</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Використовується комбінацією клавіш «Застосувати маску ЦП до активної гри». Якщо маску не вибрано, вона нічого не застосовує.</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutKey">Клавіша</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutTweaks">Відкрити налаштування системи</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutApplyGameMask">Застосувати маску до поточної гри</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutClearGameMask">Зняти маску з поточної гри</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMask">Маска для застосування</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Використовує маску, вибрану нижче. Лишається вимкненим, доки маску не вибрано.</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">Не можна використати {0}. Виберіть клавішу з модифікатором і вільну комбінацію.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>
     <sys:String x:Key="SettingsView_ShortcutAlt">Alt</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShift">Shift</sys:String>
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
+    <sys:String x:Key="SettingsView_Theme">Тема</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSets">Зарезервовані CPU Sets</sys:String>
+    <sys:String x:Key="SettingsView_On">Увімк.</sys:String>
+    <sys:String x:Key="SettingsView_Off">Вимк.</sys:String>
+    <sys:String x:Key="SettingsView_None">Немає</sys:String>
+    <sys:String x:Key="SettingsView_OnlyDifferent">Лише змінені</sys:String>
+    <sys:String x:Key="SettingsView_Search">Пошук (Ctrl+F)</sys:String>
+    <sys:String x:Key="SettingsView_SearchName">Пошук у налаштуваннях</sys:String>
+    <sys:String x:Key="SettingsView_DifferentCount">Відрізняються від типових: {0} з {1}</sys:String>
+    <sys:String x:Key="SettingsView_FoundCount">Знайдено: {0}</sys:String>
+    <sys:String x:Key="SettingsView_PendingCount">Незбережені зміни: {0}</sys:String>
+    <sys:String x:Key="SettingsView_UndoAll">Скасувати всі</sys:String>
+    <sys:String x:Key="SettingsView_Undo">Скасувати: {0}</sys:String>
+    <sys:String x:Key="SettingsView_Restore">Відновити {0}: {1}</sys:String>
+    <sys:String x:Key="SettingsView_OtherChanges">Інші зміни, не показані тут</sys:String>
+    <sys:String x:Key="SettingsView_RecordPrompt">Натисніть клавіші</sys:String>
+    <sys:String x:Key="SettingsView_RecordHint">Натисніть нову комбінацію принаймні з Ctrl, Alt, Shift або Win. Esc — скасувати.</sys:String>
+    <sys:String x:Key="SettingsView_RecordNeedsModifier">Потрібен Ctrl, Alt, Shift або Win разом із літерою, цифрою чи клавішею F.</sys:String>
+    <sys:String x:Key="SettingsView_RecordConflict">{0} вже зайнято: {1}.</sys:String>
+    <sys:String x:Key="SettingsView_LicenseLink">Ліцензія</sys:String>
+    <sys:String x:Key="SettingsView_Version">Версія {0}</sys:String>
+    <sys:String x:Key="SettingsView_VersionLatest">Версія {0}, найновіша</sys:String>
+    <sys:String x:Key="SettingsView_VersionAvailable">Доступна версія {0}</sys:String>
+    <sys:String x:Key="SettingsView_StartMinimizedHelp">Під час запуску Windows лишається в області сповіщень, не відкриваючи вікно.</sys:String>
+    <sys:String x:Key="SettingsView_ShowTrayIconHelp">Показує ThreadPilot біля годинника.</sys:String>
+    <sys:String x:Key="SettingsView_MinimizeToTrayHelp">Під час згортання вікно зникає з панелі завдань.</sys:String>
+    <sys:String x:Key="SettingsView_CloseToTrayHelp">Після закриття вікна ThreadPilot лишається в області сповіщень і далі застосовує правила.</sys:String>
+    <sys:String x:Key="SettingsView_PollingIntervalHelp">Від 1 до 30 секунд. Короткий інтервал витрачає трохи більше.</sys:String>
+    <sys:String x:Key="SettingsView_FallbackIntervalHelp">Інтервал резервної перевірки, від 5 до 60 секунд.</sys:String>
+    <sys:String x:Key="SettingsView_EnableNotificationsHelp">Вмикає або вимикає всі оповіщення ThreadPilot.</sys:String>
+    <sys:String x:Key="SettingsView_NotificationLevelHelp">Які оповіщення показувати.</sys:String>
+    <sys:String x:Key="SettingsView_EnableToastHelp">Використовує сповіщення Windows для автоматичних подій.</sys:String>
+    <sys:String x:Key="SettingsView_QuietHelp">Під час Game Boost вони потрапляють у центр сповіщень і не перекривають гру.</sys:String>
+    <sys:String x:Key="SettingsView_NotifyTypeHelp">Повідомляє про події цього типу.</sys:String>
+    <sys:String x:Key="SettingsView_NotificationHistoryHelp">Зберігає минулі оповіщення на сторінці «Активність».</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistoryHelp">Зберігається від 10 до 1000 оповіщень.</sys:String>
+    <sys:String x:Key="SettingsView_DebugLoggingHelp">Записує в журнал більше подробиць, корисно під час звіту про проблему.</sys:String>
+    <sys:String x:Key="SettingsView_PerformanceCountersHelp">Вмикає лічильники продуктивності Windows.</sys:String>
+    <sys:String x:Key="SettingsView_PrereleaseHelp">Включає ще не остаточні версії.</sys:String>
+    <sys:String x:Key="SettingsView_SearchClose">закрити вийти вихід</sys:String>
+    <sys:String x:Key="SettingsView_SearchTheme">тема темна світла</sys:String>
+    <sys:String x:Key="SettingsView_SearchCommandLine">cli командний рядок</sys:String>
+    <sys:String x:Key="SettingsView_SearchPolling">інтервал оновлення опитування</sys:String>
+    <sys:String x:Key="SettingsView_SearchAssignment">спорідненість маска ядра</sys:String>
+    <sys:String x:Key="SettingsView_SearchShortcutMask">комбінація ядра</sys:String>
+    <sys:String x:Key="SettingsView_GroupStartup">Запуск і вікно</sys:String>
+    <sys:String x:Key="SettingsView_GroupAppearance">Вигляд</sys:String>
+    <sys:String x:Key="SettingsView_GroupProcesses">Процеси</sys:String>
+    <sys:String x:Key="SettingsView_GroupFile">Налаштування та правила у файлі</sys:String>
+    <sys:String x:Key="SettingsView_GroupUpdates">Оновлення</sys:String>
+    <sys:String x:Key="SettingsView_GroupShortcuts">Комбінації клавіш, у будь-якій програмі</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_AffinityMaskSummary">Не може вийти за вибрані ядра</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_CpuSetsSummary">Надає їм перевагу, Windows може брати інші</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_IdealProcessorSummary">Одне рекомендоване ядро на потік</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_AutomaticSummary">CPU Sets, прив'язка лише за потреби</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Перевірка налаштувань гри</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Порівняти два записи</sys:String>
     <sys:String x:Key="PerformanceView_ShaderStutterHint">Досі є ривки, коли з’являються нові ефекти? Причиною може бути компіляція шейдерів:</sys:String>
@@ -1218,33 +1268,17 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Завантаження даних...</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorLoadingData">Помилка завантаження даних: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectAnExecutableAnd">Виберіть виконуваний файл і схему живлення</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_AddingAssociation">Додавання прив'язки...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleCreatedAndAppliedSuccessfully">Правило створено та застосовано.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorAddingRule">Помилка під час додавання правила: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo">Виберіть правило для оновлення</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableAndPowerPlanAre">Потрібні виконуваний файл і схема живлення</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_UpdatingRule">Оновлення правила...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedAndAppliedSuccessfully">Правило оновлено та застосовано.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorUpdatingRule">Помилка під час оновлення правила: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedSuccessfully">Правило оновлено.</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo2">Виберіть правило для видалення</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RemovingRule">Видалення правила...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleRemovedSuccessfully">Правило видалено</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorRemovingRule">Помилка під час видалення правила: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectADefaultPower">Виберіть схему живлення за замовчуванням</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SettingDefaultPowerPlan">Встановлення схеми живлення за замовчуванням...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_DefaultPowerPlanSetSuccessfully">Схему живлення за замовчуванням встановлено</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSettingDefaultPowerPlan">Помилка встановлення схеми живлення за замовчуванням: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStartingAutomationMonitoring">Помилка запуску моніторингу автоматизації: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStoppingAutomationMonitoring">Помилка зупинення моніторингу автоматизації: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SavingConfiguration">Збереження конфігурації...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ConfigurationSavedAndActive">Конфігурацію збережено, вона діє.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSavingConfiguration">Помилка збереження конфігурації: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectExecutableFile">Виберіть виконуваний файл</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedFileIsNotA">Вибраний файл не є дійсним виконуваним файлом</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedExecutable">Вибрано виконуваний файл: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSelectingExecutable">Помилка вибору виконуваного файлу: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableSelectionCleared">Вибір виконуваного файлу скинуто</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanChangedFor">Схему живлення змінено: {0} для {1}</sys:String>
     <sys:String x:Key="Msg_Process_InitializingCpuTopologyAndPower">Ініціалізація топології процесора та схем живлення...</sys:String>
     <sys:String x:Key="Msg_Process_FailedToInitialize">Не вдалося ініціалізувати: {0}</sys:String>
@@ -1462,7 +1496,6 @@
     <sys:String x:Key="Msg_PowerPlan_SwitchToAnotherPowerPlan">Перш ніж видаляти активну схему, перемкніться на іншу схему живлення.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CouldNotDeletePowerPlan">Не вдалося видалити схему живлення {0}. Можливо, Windows не дозволяє видалити цю схему.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_ErrorDeletingPowerPlan">Помилка видалення схеми живлення: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_NoExecutableSelected">Виконуваний файл не вибрано</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToAddRuleIt">Не вдалося додати правило — можливо, воно вже існує</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToUpdateRule">Не вдалося оновити правило</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToRemoveRule">Не вдалося видалити правило</sys:String>
@@ -1668,12 +1701,118 @@
     <sys:String x:Key="Msg_Performance_MetricsStopped">Зупинені</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">Вибірок: {0}</sys:String>
     <sys:String x:Key="PerformanceView_Loading">Завантаження діагностики…</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Додати правило для всіх ігор</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Одне правило для кожної гри, яку розпізнає ThreadPilot: застосовується під час запуску гри, а після збереження також до вже запущених ігор. Правило для конкретної гри має перевагу, параметр за параметром. Щоб не застосовувати його до гри, додайте її до списку «Ігри, які ніколи не прискорювати» у Твіки &gt; Game Boost; ігри, додані туди вручну, також враховуються. Ігри з Intel APO зберігають свої ядра CPU.</sys:String>
     <sys:String x:Key="Rules_AllGames">Усі ігри</sys:String>
-    <sys:String x:Key="Rules_StatusNotApplied">Ще не застосовано</sys:String>
+    <sys:String x:Key="Rules_SavedMasks">Збережені</sys:String>
+    <sys:String x:Key="Rules_ColPriority">Пріоритет CPU</sys:String>
+    <sys:String x:Key="Rules_ColPlan">План</sys:String>
+    <sys:String x:Key="Rules_EnergyMode">Режим живлення</sys:String>
+    <sys:String x:Key="Rules_Memory">Пріоритет пам'яті</sys:String>
+    <sys:String x:Key="Rules_Io">Пріоритет введення-виведення</sys:String>
+    <sys:String x:Key="Rules_Efficiency">Ефективність</sys:String>
+    <sys:String x:Key="Rules_Timing">Зміна пріоритету</sys:String>
+    <sys:String x:Key="Rules_TimingHelp">Засобами Windows, завжди: діє і коли ThreadPilot закрито, для кожної програми з цією назвою. Антивірус або античит можуть відреагувати.</sys:String>
+    <sys:String x:Key="Rules_TimingStart">Під час запуску</sys:String>
+    <sys:String x:Key="Rules_TimingLoad">Під навантаженням</sys:String>
+    <sys:String x:Key="Rules_TimingWindows">Засобами Windows, завжди</sys:String>
+    <sys:String x:Key="Rules_CpuLoad">Навантаження ЦП</sys:String>
+    <sys:String x:Key="Rules_AboveFormat">Понад {0}%</sys:String>
+    <sys:String x:Key="Rules_ForAtLeast">Щонайменше</sys:String>
+    <sys:String x:Key="Rules_SecondsFormat">{0} с</sys:String>
+    <sys:String x:Key="Rules_AboveThreshold">Понад поріг</sys:String>
+    <sys:String x:Key="Rules_PreviewOnly">Лише перегляд</sys:String>
+    <sys:String x:Key="Rules_Acts">Застосовується</sys:String>
+    <sys:String x:Key="Rules_PcSleep">Сон ПК</sys:String>
+    <sys:String x:Key="Rules_SleepAllowed">Дозволено</sys:String>
+    <sys:String x:Key="Rules_SleepBlocked">Заборонено</sys:String>
+    <sys:String x:Key="Rules_AppliesTo">Діє для</sys:String>
+    <sys:String x:Key="Rules_AnyPath">Будь-якого шляху</sys:String>
+    <sys:String x:Key="Rules_ThisPath">Лише цього шляху</sys:String>
+    <sys:String x:Key="Rules_Assignment">Призначення</sys:String>
+    <sys:String x:Key="Rules_Recheck">Перевірити ядра знову</sys:String>
+    <sys:String x:Key="Rules_RecheckFormat">Через {0} с</sys:String>
+    <sys:String x:Key="Rules_Never">Ніколи</sys:String>
+    <sys:String x:Key="Rules_Color">Колір у «Процесах»</sys:String>
+    <sys:String x:Key="Rules_NoColor">Немає</sys:String>
+    <sys:String x:Key="Rules_Note">Нотатка</sys:String>
+    <sys:String x:Key="Rules_ProgramName">Назва програми</sys:String>
+    <sys:String x:Key="Rules_Browse">Огляд…</sys:String>
+    <sys:String x:Key="Rules_OpenPrograms">Відкриті програми…</sys:String>
+    <sys:String x:Key="Rules_SaveAsNew">Зберегти як нове правило</sys:String>
+    <sys:String x:Key="Rules_ApplyNow">Застосувати зараз</sys:String>
+    <sys:String x:Key="Rules_MoreOptions">Більше параметрів</sys:String>
+    <sys:String x:Key="Rules_Delete">Видалити</sys:String>
+    <sys:String x:Key="Rules_Cancel">Скасувати</sys:String>
+    <sys:String x:Key="Rules_Save">Зберегти</sys:String>
+    <sys:String x:Key="Rules_DragHandle">Перетягніть, щоб змінити старшинство (Alt+Вгору, Alt+Вниз)</sys:String>
+    <sys:String x:Key="Rules_Unchanged">Не змінювати</sys:String>
+    <sys:String x:Key="Rules_Monitoring">Моніторинг</sys:String>
+    <sys:String x:Key="Rules_NewRule">Нове правило</sys:String>
+    <sys:String x:Key="Rules_Undo">Скасувати</sys:String>
+    <sys:String x:Key="Rules_ColProgram">Виконуваний файл</sys:String>
+    <sys:String x:Key="Rules_OpenPerCore">Відкриті програми по ядрах</sys:String>
+    <sys:String x:Key="Rules_GroupPlan">Змінюють план живлення всього ПК</sys:String>
+    <sys:String x:Key="Rules_GroupPlanNote">Серед відкритих програм вирішує та, що вище</sys:String>
+    <sys:String x:Key="Rules_NoneOpen">Жодну з них не відкрито</sys:String>
+    <sys:String x:Key="Rules_DelayFormat">Зміна чекає {0} мс</sys:String>
+    <sys:String x:Key="Rules_ReturnPlan">План для повернення</sys:String>
+    <sys:String x:Key="Rules_GroupOwn">Діють лише на свою програму</sys:String>
+    <sys:String x:Key="Rules_Empty">Правил ще немає. Почніть із назви програми.</sys:String>
+    <sys:String x:Key="Rules_AddPlaceholder">Введіть назву програми або виберіть із відкритих</sys:String>
+    <sys:String x:Key="Rules_Suggestions">Зараз відкриті, без правила</sys:String>
+    <sys:String x:Key="Rules_CoresFromMasks">Зі сторінки «Маски ЦП»</sys:String>
+    <sys:String x:Key="Rules_CoresAlone">Не змінювати ядра</sys:String>
+    <sys:String x:Key="Rules_MoveUp">Вище</sys:String>
+    <sys:String x:Key="Rules_MoveDown">Нижче</sys:String>
+    <sys:String x:Key="Rules_MoveTop">На самий верх</sys:String>
+    <sys:String x:Key="Rules_CreateFor">Створити правило для «{0}»</sys:String>
+    <sys:String x:Key="Rules_CoreUnused">Ядро {0}: немає відкритих програм із правилом</sys:String>
+    <sys:String x:Key="Rules_CoreUsedBy">Ядро {0}: {1}</sys:String>
+    <sys:String x:Key="Rules_PlanStays">План не змінюється: {0} відкрита й стоїть вище.</sys:String>
+    <sys:String x:Key="Rules_MoveAbove">Поставити вище {0}</sys:String>
+    <sys:String x:Key="Rules_NoCoreChosen">Виберіть принаймні одне ядро або «Не змінювати ядра».</sys:String>
+    <sys:String x:Key="Rules_SayWindows">Антивірус або античит можуть відреагувати на пріоритет, заданий Windows.</sys:String>
+    <sys:String x:Key="Rules_SayAllGames">Правило окремої гри має перевагу за кожним пунктом. Щоб виключити гру: Твіки, Game Boost.</sys:String>
+    <sys:String x:Key="Rules_MonitoringOff">Моніторинг вимкнено: правила не застосовуються.</sys:String>
+    <sys:String x:Key="Rules_ChosenByHand">План вибрано вами: {0}. Він залишиться, доки ви не відкриєте чи не закриєте одну з цих програм або не зміните правило.</sys:String>
+    <sys:String x:Key="Rules_Summary">Правил: {0} · Відкритих програм: {1} · Застосовано: {2} · Збоїв: {3}</sys:String>
+    <sys:String x:Key="Rules_DraftOpen">Чернетка: набуде чинності після збереження</sys:String>
+    <sys:String x:Key="Rules_DraftClosed">Чернетку не збережено</sys:String>
+    <sys:String x:Key="Rules_PriorityWaiting">Пріоритет очікує</sys:String>
+    <sys:String x:Key="Rules_Off">Вимк.</sys:String>
+    <sys:String x:Key="Rules_WaitingForMonitoring">Очікування моніторингу</sys:String>
+    <sys:String x:Key="Rules_AppliedAt">Застосовано о {0}</sys:String>
+    <sys:String x:Key="Rules_GamesWithoutRule">Лише ігри без правила</sys:String>
+    <sys:String x:Key="Rules_Open">Відкрита</sys:String>
+    <sys:String x:Key="Rules_NotOpen">Не відкрита</sys:String>
+    <sys:String x:Key="Rules_DecidingNow">Вирішує зараз</sys:String>
+    <sys:String x:Key="Rules_NextInLine">Відкрита, наступна</sys:String>
+    <sys:String x:Key="Rules_AboveLoad">Коли ЦП понад {0}%</sys:String>
+    <sys:String x:Key="Rules_OverriddenCores">Правило процесу вимагає {0}: не діє, доки є маска з правила плану.</sys:String>
+    <sys:String x:Key="Rules_OverriddenPriority">Правило процесу вимагає пріоритет {0}: не діє, доки правило плану задає інший.</sys:String>
+    <sys:String x:Key="Rules_Updated">Оновлено: {0}</sys:String>
+    <sys:String x:Key="Rules_InUseNow">Використовується зараз</sys:String>
+    <sys:String x:Key="Rules_ErrorApplying">Не вдалося застосувати правило: {0}</sys:String>
+    <sys:String x:Key="Rules_Deleted">Правило для {0} видалено.</sys:String>
+    <sys:String x:Key="Rules_NothingChosen">Перед збереженням виберіть ядра, пріоритет або план.</sys:String>
+    <sys:String x:Key="Rules_PlanBefore">Попередній план</sys:String>
+    <sys:String x:Key="Rules_ClearPath">Прибрати шлях</sys:String>
+    <sys:String x:Key="Rules_LastApplied">Останнє застосування: {0}</sys:String>
+    <sys:String x:Key="Rules_LastAttempt">Остання спроба: {0}</sys:String>
+    <sys:String x:Key="Rules_CaptionLevel">{0}: {1}</sys:String>
+    <sys:String x:Key="Rules_Level_VeryLow">Дуже низький</sys:String>
+    <sys:String x:Key="Rules_Level_Low">Низький</sys:String>
+    <sys:String x:Key="Rules_Level_BelowNormal">Нижче звичайного</sys:String>
+    <sys:String x:Key="Rules_Level_Normal">Звичайний</sys:String>
+    <sys:String x:Key="Rules_Level_Medium">Середній</sys:String>
+    <sys:String x:Key="Rules_Level_AboveNormal">Вище звичайного</sys:String>
+    <sys:String x:Key="Rules_Level_High">Високий</sys:String>
+    <sys:String x:Key="Rules_DecidingNowWith">Вирішує зараз: {0}</sys:String>
+    <sys:String x:Key="Rules_NoPlanForAllGames">Правило для всіх ігор не може змінювати план живлення.</sys:String>
+    <sys:String x:Key="Rules_NameTaken">{0} уже має правило з планом: змініть його.</sys:String>
+    <sys:String x:Key="Rules_ModeNeedsPlan">Спочатку виберіть план живлення: режим живлення задається разом із ним.</sys:String>
+    <sys:String x:Key="Rules_OverriddenLoad">Правило процесу також має умову навантаження (понад {0}% ЦП). Вона зберігається; пріоритет вище задано правилом плану.</sys:String>
+    <sys:String x:Key="Rules_OverriddenWindows">Правило процесу також просить Windows задати пріоритет. Це зберігається; пріоритет вище задано правилом плану.</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Застосовано</sys:String>
-    <sys:String x:Key="Rules_StatusDisabled">Вимкнено</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">Помилка: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">доступ заборонено</sys:String>
     <sys:String x:Key="Rules_StatusProtected">заблоковано захистом процесу</sys:String>
@@ -1726,8 +1865,6 @@
     <sys:String x:Key="Interrupts_PlacementRssFormat">Мережевий RSS, окремо від прив'язки переривань: {0}</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Ядра: {0} · Потоки: {1} · SMT увімкнено</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Ядра: {0} · Потоки: {1} · SMT вимкнено</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Правила: {0} · Застосовано: {1} · З помилкою: {2}</sys:String>
-    <sys:String x:Key="PowerPlanView_SummaryFormat">Активна: {0} · Схеми: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Як рекомендовано: {0} з {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU, відібраний у гри</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Перевести {0} у фон</sys:String>
@@ -1743,12 +1880,10 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">Ривки</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} додано до фонових програм Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} додано до фонових програм Game Boost. Game Boost вимкнено: увімкніть його в налаштуваннях.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Створити схему Anti-stutter</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Копія активної схеми: процесор на 100 %, паркування ядер і енергозбереження схеми вимкнені. Не вмикається: прив'яжіть до гри.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Створити схему без C-States</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">ЦП завжди на 100 % (C-States вимкнено): більше гріється та споживає.</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">Про схему Anti-stutter</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">Що робить: створює копію активної схеми живлення, яка тримає процесор на 100 % без паркування ядер і просить його віддавати перевагу продуктивності. Також вимикає енергозбереження цієї схеми: USB, PCI Express, диски, Wi-Fi-адаптер, екран, сон і гібернацію.&#10;&#10;Окрема кнопка «Вимкнути енергозбереження пристроїв» забороняє Windows вимикати USB, мережеві та інші пристрої. Це діє завжди, а не лише під час гри, доки ви не відновите налаштування.&#10;&#10;Чого не чекати: середній FPS не зросте і може бути трохи нижчим. Буде більше тепла та споживання, менше часу від батареї.&#10;&#10;Розв'язує конкретну проблему в конкретних випадках, наприклад підгальмовування на переповненій карті лобі у Fiesta Online. Спробуйте, якщо на звичайній схемі Windows лишаються помітні статери чи нерівний час кадру, і порівняйте з нею та без неї.</sys:String>
+    <sys:String x:Key="PowerPlanView_CStatesOffInfo" xml:space="preserve">Що робить: створює копію активного плану живлення без C-States, щоб ядра ніколи не відпочивали, з процесором на 100%. Також вимикає енергозбереження цього плану.&#10;&#10;Комп’ютер гріється значно сильніше та споживає більше енергії, навіть у простої.&#10;&#10;Створення плану не вмикає його.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerOff" xml:space="preserve">Вимкнути енергозбереження пристроїв</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Забороняє Windows вимикати USB, мережеві та інші пристрої для економії енергії. Діє завжди, доки не відновите.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Відновити енергозбереження пристроїв</sys:String>
@@ -1774,11 +1909,12 @@
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">Схема {0} вже існувала: налаштування записано знову. Прив'яжіть її до гри на сторінці «Правила».</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Не вдалося створити схему живлення {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">Режим живлення</sys:String>
-    <sys:String x:Key="PowerPlanView_PowerModeHelp">Діє для поточного джерела живлення (мережа або акумулятор). Цей ПК використовує Modern Standby, де режим важливіший за схему.</sys:String>
+    <sys:String x:Key="NumberValue_Range">Від {0} до {1}</sys:String>
+    <sys:String x:Key="NumberValue_Set">Задати</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">Введіть ціле число від {0} до {1}.</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">Найкраща енергоефективність</sys:String>
     <sys:String x:Key="PowerMode_Balanced">Збалансований</sys:String>
     <sys:String x:Key="PowerMode_Performance">Найкраща продуктивність</sys:String>
-    <sys:String x:Key="PowerMode_Unchanged">Не змінювати</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Режим живлення: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows не змінила режим живлення.</sys:String>
     <sys:String x:Key="ProcessView_AttentionToggle">Виділяти процеси для перевірки</sys:String>

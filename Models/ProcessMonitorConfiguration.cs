@@ -34,10 +34,7 @@ namespace ThreadPilot.Models
 
         public IEnumerable<ProcessPowerPlanAssociation> GetEnabledAssociations()
         {
-            return this.Associations
-                .Where(a => a.IsEnabled)
-                .OrderByDescending(a => a.Priority)
-                .ThenBy(a => a.ExecutableName);
+            return Services.PowerPlanRuleSelection.InPrecedence(this.Associations.Where(a => a.IsEnabled));
         }
 
         public ProcessPowerPlanAssociation? FindMatchingAssociation(ProcessModel process)

@@ -126,6 +126,8 @@ namespace ThreadPilot.Services
             services.AddSingleton<IProcessMonitorService, ProcessMonitorService>();
             services.AddSingleton<IProcessPowerPlanAssociationService, ProcessPowerPlanAssociationService>();
             services.AddSingleton<IProcessMonitorManagerService, ProcessMonitorManagerService>();
+            services.AddSingleton<IPowerPlanTimeline, PowerPlanTimeline>();
+            services.AddSingleton<IRunningPrograms, RunningPrograms>();
 
             // Performance monitoring services
             services.AddSingleton<IPerformanceMonitoringService, PerformanceMonitoringService>();

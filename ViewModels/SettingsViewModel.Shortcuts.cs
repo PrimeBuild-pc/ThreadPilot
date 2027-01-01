@@ -14,9 +14,6 @@ namespace ThreadPilot.ViewModels
         [ObservableProperty]
         private IReadOnlyList<ShortcutSettingsRow> shortcutRows = [];
 
-        /// <summary>The masks the foreground-game shortcut can apply.</summary>
-        public IEnumerable<CoreMask>? ShortcutMasks { get; }
-
         private void RefreshShortcutRows()
         {
             if (this.keyboardShortcutService == null)
@@ -24,7 +21,7 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
-            // The mask picker sits under the list, so the action that uses it comes last.
+            // The mask picker sits under the second half of the list, so the action that uses it comes last.
             var shortcuts = this.GetEffectiveShortcuts(this.Settings.KeyboardShortcuts).OrderBy(shortcut => shortcut.ActionName switch
             {
                 ShortcutActions.ApplyGameMask => 2,
@@ -32,8 +29,21 @@ namespace ThreadPilot.ViewModels
                 _ => 0,
             });
 
-            this.ShortcutRows = shortcuts.Select(shortcut => new ShortcutSettingsRow(shortcut, this.OnShortcutRowChanged)).ToArray();
+            this.StopRecording();
+            this.ShortcutRows = shortcuts.Select(shortcut =>
+            {
+                var row = new ShortcutSettingsRow(shortcut, this.OnShortcutRowChanged);
+                row.KeysEntry = this.Entries.GetValueOrDefault(KeysEntryKey(row.ActionName));
+                row.EnabledEntry = this.Entries.GetValueOrDefault(EnabledEntryKey(row.ActionName));
+                return row;
+            }).ToArray();
+            this.OnPropertyChanged(nameof(this.FirstShortcutRows));
+            this.OnPropertyChanged(nameof(this.LastShortcutRows));
         }
+
+        public IEnumerable<ShortcutSettingsRow> FirstShortcutRows => this.ShortcutRows.Take((this.ShortcutRows.Count + 1) / 2);
+
+        public IEnumerable<ShortcutSettingsRow> LastShortcutRows => this.ShortcutRows.Skip((this.ShortcutRows.Count + 1) / 2);
 
         /// <summary>What a saved list means: an empty one stands for the defaults, and a missing action is off.</summary>
         private List<KeyboardShortcut> GetEffectiveShortcuts(List<KeyboardShortcut> configured)
@@ -83,29 +93,58 @@ namespace ThreadPilot.ViewModels
 
         private readonly KeyboardShortcut shortcut;
         private readonly Action onChanged;
+        private bool isRecording;
 
         public ShortcutSettingsRow(KeyboardShortcut shortcut, Action onChanged)
         {
             this.shortcut = shortcut.Clone();
             this.onChanged = onChanged;
-            this.Keys = CommonKeys.Contains(shortcut.Key) ? CommonKeys : [shortcut.Key, .. CommonKeys];
         }
 
         public string ActionName => this.shortcut.ActionName;
 
         public string Description => this.shortcut.Description;
 
-        public IReadOnlyList<Key> Keys { get; }
-
         /// <summary>The combination as people read it, with the key names of the current language.</summary>
-        public string GestureText => string.Join(" + ", new[]
+        public string GestureText => string.Join(" + ", this.KeyCaps);
+
+        /// <summary>The same combination, one string for each key cap.</summary>
+        public IReadOnlyList<string> KeyCaps => GestureFor(this.shortcut.Modifiers, this.shortcut.Key);
+
+        /// <summary>The entries of the sheet that describe this row: its combination and its switch.</summary>
+        public SettingEntry? KeysEntry { get; set; }
+
+        public SettingEntry? EnabledEntry { get; set; }
+
+        public bool IsRecording
         {
-            this.Control ? UiText.Text("SettingsView_ShortcutCtrl", "Ctrl") : null,
-            this.Alt ? UiText.Text("SettingsView_ShortcutAlt", "Alt") : null,
-            this.Shift ? UiText.Text("SettingsView_ShortcutShift", "Shift") : null,
-            this.Windows ? UiText.Text("SettingsView_ShortcutWin", "Win") : null,
-            new KeyConverter().ConvertToInvariantString(this.Key),
-        }.Where(part => !string.IsNullOrEmpty(part)));
+            get => this.isRecording;
+            set => this.SetProperty(ref this.isRecording, value);
+        }
+
+        internal static bool IsAssignable(Key key) => CommonKeys.Contains(key);
+
+        internal static IReadOnlyList<string> GestureFor(ModifierKeys modifiers, Key key) => new[]
+        {
+            modifiers.HasFlag(ModifierKeys.Control) ? UiText.Text("SettingsView_ShortcutCtrl", "Ctrl") : null,
+            modifiers.HasFlag(ModifierKeys.Alt) ? UiText.Text("SettingsView_ShortcutAlt", "Alt") : null,
+            modifiers.HasFlag(ModifierKeys.Shift) ? UiText.Text("SettingsView_ShortcutShift", "Shift") : null,
+            modifiers.HasFlag(ModifierKeys.Windows) ? UiText.Text("SettingsView_ShortcutWin", "Win") : null,
+            new KeyConverter().ConvertToInvariantString(key),
+        }.OfType<string>().Where(part => part.Length > 0).ToArray();
+
+        internal void SetGesture(ModifierKeys modifiers, Key key)
+        {
+            if (this.shortcut.Modifiers == modifiers && this.shortcut.Key == key)
+            {
+                return;
+            }
+
+            this.shortcut.Modifiers = modifiers;
+            this.shortcut.Key = key;
+            this.OnPropertyChanged(string.Empty);
+            this.onChanged();
+        }
 
         public bool IsEnabled
         {
@@ -135,6 +174,7 @@ namespace ThreadPilot.ViewModels
                 if (this.SetProperty(this.shortcut.Key, value, this.shortcut, (model, key) => model.Key = key))
                 {
                     this.OnPropertyChanged(nameof(this.GestureText));
+                    this.OnPropertyChanged(nameof(this.KeyCaps));
                     this.onChanged();
                 }
             }
@@ -172,6 +212,7 @@ namespace ThreadPilot.ViewModels
             if (this.SetProperty(this.shortcut.Modifiers, modifiers, this.shortcut, (model, value) => model.Modifiers = value, propertyName))
             {
                 this.OnPropertyChanged(nameof(this.GestureText));
+                this.OnPropertyChanged(nameof(this.KeyCaps));
                 this.onChanged();
             }
         }

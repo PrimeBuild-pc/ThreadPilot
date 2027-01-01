@@ -179,83 +179,97 @@
 
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">電源計畫</sys:String>
-    <sys:String x:Key="PowerPlanView_Subtitle">切換使用中的 Windows 計畫，或匯入 .pow 檔案。</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows 電源計畫</sys:String>
-    <sys:String x:Key="PowerPlanView_SelectActiveTip">選取要啟用的 Windows 計畫。</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">啟用</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">重新整理計畫</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">重新整理可用的電源計畫清單</sys:String>
-    <sys:String x:Key="PowerPlanView_CustomPowerPlans">自訂電源計畫</sys:String>
-    <sys:String x:Key="PowerPlanView_LocalPlansTip">可匯入 Windows 的本機 .pow 檔案。</sys:String>
     <sys:String x:Key="PowerPlanView_ImportSelected">匯入</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">新增 .pow 檔案</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">將新的自訂電源計畫檔案加入自訂庫</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">想要更多計畫？</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlansTooltip">到 Discord 瀏覽更多社群電源計畫。</sys:String>
     <sys:String x:Key="PowerPlanView_Delete">刪除</sys:String>
-    <sys:String x:Key="PowerPlanView_Active">使用中</sys:String>
+    <sys:String x:Key="PowerPlanView_CountPlans" xml:space="preserve">計劃：{0}</sys:String>
+    <sys:String x:Key="PowerPlanView_Counts" xml:space="preserve">計劃：{0} · 自開啟 ThreadPilot 以來的切換次數：{1}</sys:String>
+    <sys:String x:Key="PowerPlanView_InUse" xml:space="preserve">使用中</sys:String>
+    <sys:String x:Key="PowerPlanView_ReturnsTo" xml:space="preserve">沒有規則生效時還原</sys:String>
+    <sys:String x:Key="PowerPlanView_MorePrograms" xml:space="preserve">其他：{0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramDecides" xml:space="preserve">{0}，目前生效。開啟規則</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOff" xml:space="preserve">{0}，規則已關閉。開啟規則</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOpen" xml:space="preserve">{0}，已開啟。開啟規則</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramClosed" xml:space="preserve">{0}，未開啟。開啟規則</sys:String>
+    <sys:String x:Key="PowerPlanView_LostPlans" xml:space="preserve">已刪除的計劃</sys:String>
+    <sys:String x:Key="PowerPlanView_MonitoringOff" xml:space="preserve">監控已關閉：在你變更之前，計劃保持不變。</sys:String>
+    <sys:String x:Key="PowerPlanView_ManualStays" xml:space="preserve">保持不變，直到你開啟或關閉其中某個程式，或變更規則</sys:String>
+    <sys:String x:Key="PowerPlanView_Idle" xml:space="preserve">開啟其中某個程式時會切換</sys:String>
+    <sys:String x:Key="PowerPlanView_NoRules" xml:space="preserve">沒有程式要求計劃：在你變更之前保持不變</sys:String>
+    <sys:String x:Key="PowerPlanView_RuleOff" xml:space="preserve">{0} 的規則已關閉</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItCloses" xml:space="preserve">關閉它後：{0}，因為 {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesNoRule" xml:space="preserve">關閉它後：{0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesStays" xml:space="preserve">關閉它後仍為 {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfClose" xml:space="preserve">關閉 {0} 後：{1}，因為 {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseNoRule" xml:space="preserve">關閉 {0} 後：{1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpen" xml:space="preserve">開啟 {0} 後：{1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenFor" xml:space="preserve">開啟 {0} 後：{1}，因為 {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameClose" xml:space="preserve">關閉 {0} 後計劃不變，由 {1} 決定</sys:String>
+    <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">關閉 {0} 後計劃不變</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">開啟 {0} 後計劃不變，由 {1} 決定</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">開啟 {0} 後計劃不變</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseMissing" xml:space="preserve">關閉 {0} 後電源計畫不會改變：原本要使用的計畫已不存在</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenMissing" xml:space="preserve">開啟 {0} 後電源計畫不會改變：原本要使用的計畫已不存在</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">自 {0} 起，因為 {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">自 {0} 起，由你選擇</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">自 {0} 起，在 ThreadPilot 之外變更</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceNoRule" xml:space="preserve">自 {0} 起，無規則</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceOpened" xml:space="preserve">自 {0} 起，ThreadPilot 開啟時</sys:String>
+    <sys:String x:Key="PowerPlanView_PastRule" xml:space="preserve">{0} 至 {1}，因為 {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_PastUser" xml:space="preserve">{0} 至 {1}，由你選擇</sys:String>
+    <sys:String x:Key="PowerPlanView_PastExternal" xml:space="preserve">{0} 至 {1}，在 ThreadPilot 之外變更</sys:String>
+    <sys:String x:Key="PowerPlanView_PastNoRule" xml:space="preserve">{0} 至 {1}，無規則</sys:String>
+    <sys:String x:Key="PowerPlanView_PastOpened" xml:space="preserve">{0} 至 {1}，ThreadPilot 開啟時</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterShort" xml:space="preserve">CPU 100%，沒有核心休眠</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsedAndReturn" xml:space="preserve">要從 Windows 刪除 {0} 嗎？下列程式要求使用它：{1}。它也是還原時使用的計劃：刪除後，這些規則將不再切換計劃，目前的計劃保持不變。此動作無法復原。</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsed" xml:space="preserve">要從 Windows 刪除 {0} 嗎？下列程式要求使用它：{1}。這些規則將不再切換計劃。此動作無法復原。</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteReturn" xml:space="preserve">要從 Windows 刪除 {0} 嗎？它是還原時使用的計劃：刪除後，規則結束時會保留目前的計劃。此動作無法復原。</sys:String>
+    <sys:String x:Key="PowerPlanView_Linked" xml:space="preserve">{0} 現在要求 {1}。</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkFailed" xml:space="preserve">無法儲存 {0} 的規則。</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeYours" xml:space="preserve">你的選擇</sys:String>
+    <sys:String x:Key="PowerPlanView_PluggedIn" xml:space="preserve">接上電源</sys:String>
+    <sys:String x:Key="PowerPlanView_OnBattery" xml:space="preserve">使用電池</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeWhenPlugged" xml:space="preserve">接上電源時可以變更</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeOnBattery" xml:space="preserve">使用電池時可以變更</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedByRule" xml:space="preserve">某條規則要求使用。你的設定：{0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedBy" xml:space="preserve">{0} 要求使用。你的設定：{1}</sys:String>
+    <sys:String x:Key="PowerPlanView_Now" xml:space="preserve">現在</sys:String>
+    <sys:String x:Key="PowerPlanView_Opened" xml:space="preserve">{0} 開啟</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineName" xml:space="preserve">自開啟 ThreadPilot 以來使用的計劃</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineHelp" xml:space="preserve">方向鍵每次讀出一個時段。</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkTitle" xml:space="preserve">哪個程式要求使用它？</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkNow" xml:space="preserve">目前要求 {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkRules" xml:space="preserve">在「規則」中新增規則…</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkShort" xml:space="preserve">連結程式</sys:String>
+    <sys:String x:Key="PowerPlanView_WhatItDoes" xml:space="preserve">它的作用</sys:String>
+    <sys:String x:Key="PowerPlanView_Rewrite" xml:space="preserve">重新寫入其設定</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeSubtitle" xml:space="preserve">在這台電腦上，它比電源計劃更重要</sys:String>
+    <sys:String x:Key="PowerPlanView_InUseSuffix" xml:space="preserve">，使用中</sys:String>
+    <sys:String x:Key="PowerPlanView_ResumeMonitoring" xml:space="preserve">開啟監控</sys:String>
+    <sys:String x:Key="PowerPlanView_Plan" xml:space="preserve">計劃</sys:String>
+    <sys:String x:Key="PowerPlanView_Programs" xml:space="preserve">要求它的程式</sys:String>
+    <sys:String x:Key="PowerPlanView_InWindows" xml:space="preserve">Windows 中</sys:String>
+    <sys:String x:Key="PowerPlanView_ToAdd" xml:space="preserve">可新增</sys:String>
+    <sys:String x:Key="PowerPlanView_Create" xml:space="preserve">建立</sys:String>
+    <sys:String x:Key="PowerPlanView_TurnOff" xml:space="preserve">關閉</sys:String>
+    <sys:String x:Key="PowerPlanView_Restore" xml:space="preserve">還原</sys:String>
+    <sys:String x:Key="PowerPlanView_Cancel" xml:space="preserve">取消</sys:String>
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">規則</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">自動化監控會監看處理程序的啟動/停止事件，並套用已設定的電源計畫、CPU 遮罩與優先順序規則。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">依路徑比對</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">以完整路徑比對處理程序，而非僅以可執行檔名稱</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">瀏覽可執行檔</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">按一下以從電腦選取可執行檔 (.exe)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">選擇可執行檔。依路徑比對更精確；依名稱比對會套用至任何同名可執行檔的處理程序。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">使用執行中的處理程序</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">使用所選處理程序</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">符合此規則時，Windows 會切換全域使用中的電源計畫。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">選用：選取此處理程序啟動時要套用的 CPU 遮罩</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">規則優先順序</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">選用：選取此處理程序啟動時要套用的處理程序優先順序</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">多個關聯同時符合時，優先順序較高者優先</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">新增規則</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">新規則</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">新增為新規則</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">清除所選的可執行檔</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">處理程序啟動時 ThreadPilot 自動套用的內容。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">預設電源計畫（沒有規則符合時使用）</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">沒有任何關聯的處理程序執行時使用的電源計畫</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">規則生效前的計畫</sys:String>
     
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">電源計畫變更延遲 (ms)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">尚無自動化規則</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">監控</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">開始自動化監控</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">停止自動化監控</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">自動化服務</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">電源計畫切換</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">處理程序規則</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">由「處理程序」頁面儲存。監控開啟時，每次處理程序啟動都會套用。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">處理程序</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">套用內容</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">模式</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleUpdated">更新時間</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleDelete">刪除</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditor">編輯規則</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCores">核心</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuPriority">CPU 優先順序</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">記憶體優先順序</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">I/O 優先順序</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">CPU 指派模式</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityAfterStart">啟動後再檢查一次 CPU 親和性</sys:String>
-    <sys:String x:Key="Rules_AffinityDelaySeconds">延遲秒數（1–3600）</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityHint">選取 CPU 核心並使用「親和性遮罩」模式。若親和性已變更，重新檢查時會還原已儲存的遮罩。</sys:String>
-    <sys:String x:Key="Rules_InvalidAffinityDelay">請輸入 1 到 3600 之間的整數秒數。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">此處理程序執行時讓系統保持喚醒</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">為此規則的核心選擇已儲存的 CPU 遮罩。遮罩在「CPU 遮罩」頁面編輯。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">CPU 遮罩組合（決定核心；上方模式決定使用 CPU Sets 或親和性）</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskPlaceholder">保留目前的核心</sys:String>
     <sys:String x:Key="Rules_TopologyReviewWarning">這些規則固定的核心來自與目前不同的 CPU，因此所選內容的意義可能與儲存時不同：{0}。請在下方以已儲存的遮罩重新設定核心。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleSave">儲存變更</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoSavedRules">尚無已儲存的處理程序規則。在「處理程序」分頁中以滑鼠右鍵按一下處理程序並選擇「規則」即可儲存。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">可執行檔</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">電源計畫</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">CPU 遮罩</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Description">說明</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">處理程序</sys:String>
@@ -389,39 +403,34 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">應用程式設定</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">變更會在儲存後生效。語言和佈景主題會立即預覽。</sys:String>
     <sys:String x:Key="SettingsView_Notifications">通知</sys:String>
-    <sys:String x:Key="SettingsView_EnableNotifications">啟用通知</sys:String>
-    <sys:String x:Key="SettingsView_NotificationLevel">通知層級</sys:String>
+    <sys:String x:Key="SettingsView_EnableNotifications">通知</sys:String>
+    <sys:String x:Key="SettingsView_NotificationLevel">層級</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelAll">全部</sys:String>
-    <sys:String x:Key="SettingsView_NotificationLevelWarningsErrors">僅警告/錯誤</sys:String>
+    <sys:String x:Key="SettingsView_NotificationLevelWarningsErrors">警告與錯誤</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelSilent">靜音</sys:String>
-    <sys:String x:Key="SettingsView_QuietDuringGameBoost">Game Boost 期間將通知靜默傳送至通知中心</sys:String>
-    <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">開啟 Windows 通知設定</sys:String>
+    <sys:String x:Key="SettingsView_QuietDuringGameBoost">Game Boost 時靜音</sys:String>
+    <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">音效與時間長度</sys:String>
     <sys:String x:Key="SettingsView_WindowsNotificationsHint">音效、持續時間和優先順序在 Windows 中設定。</sys:String>
-    <sys:String x:Key="SettingsView_EnableToast">自動事件的 Windows 通知</sys:String>
-    <sys:String x:Key="SettingsView_NotificationTypes">通知類型</sys:String>
-    <sys:String x:Key="SettingsView_NotifyPowerPlan">電源計畫變更</sys:String>
-    <sys:String x:Key="SettingsView_NotifyProcess">處理程序監控事件</sys:String>
-    <sys:String x:Key="SettingsView_NotifyError">錯誤通知</sys:String>
-    <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost 通知</sys:String>
-    <sys:String x:Key="SettingsView_TestNotification">測試通知</sys:String>
+    <sys:String x:Key="SettingsView_EnableToast">同時使用 Windows 通知</sys:String>
+    <sys:String x:Key="SettingsView_NotifyPowerPlan">電源計劃變更</sys:String>
+    <sys:String x:Key="SettingsView_NotifyProcess">處理程序</sys:String>
+    <sys:String x:Key="SettingsView_NotifyError">錯誤</sys:String>
+    <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost</sys:String>
+    <sys:String x:Key="SettingsView_TestNotification">傳送測試</sys:String>
     
-    <sys:String x:Key="SettingsView_SystemTray">系統匣</sys:String>
-    <sys:String x:Key="SettingsView_ShowTrayIcon">顯示系統匣圖示</sys:String>
-    <sys:String x:Key="SettingsView_MinimizeToTray">最小化到系統匣</sys:String>
-    <sys:String x:Key="SettingsView_CloseToTray">關閉到系統匣（而非結束）</sys:String>
-    <sys:String x:Key="SettingsView_StartMinimized">Windows 啟動時最小化到系統匣啟動</sys:String>
-    <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">結束時還原處理程序變更</sys:String>
+    <sys:String x:Key="SettingsView_ShowTrayIcon">通知區域圖示</sys:String>
+    <sys:String x:Key="SettingsView_MinimizeToTray">最小化到通知區域</sys:String>
+    <sys:String x:Key="SettingsView_CloseToTray">按 X 後保持執行</sys:String>
+    <sys:String x:Key="SettingsView_StartMinimized">開啟時最小化</sys:String>
+    <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">結束時復原變更</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">應用程式結束時，還原 ThreadPilot 變更過的 CPU 指派與優先順序。</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">一般</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">隨 Windows 啟動</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">Windows 啟動時自動啟動 ThreadPilot</sys:String>
-    <sys:String x:Key="SettingsView_LowImpactMode">背景低影響模式</sys:String>
+    <sys:String x:Key="SettingsView_LowImpactMode">背景低負載</sys:String>
     <sys:String x:Key="SettingsView_LowImpactDescription">最小化或隱藏到系統匣時降低 ThreadPilot 的處理程序優先順序。</sys:String>
     
-    <sys:String x:Key="SettingsView_UseDarkTheme">使用深色佈景主題</sys:String>
     <sys:String x:Key="SettingsView_ThemeDescription">在所有分頁套用全域深色/淺色佈景主題</sys:String>
     
     <sys:String x:Key="SettingsView_Language">語言</sys:String>
@@ -447,50 +456,42 @@
     <sys:String x:Key="SettingsView_LanguageUkUa">Українська (Ukrainian)</sys:String>
     <sys:String x:Key="SettingsView_LanguageDescription">將顯示語言套用至整個應用程式介面。</sys:String>
     
-    <sys:String x:Key="SettingsView_RulesAutomation">規則與自動化</sys:String>
     <sys:String x:Key="SettingsView_TabRules">規則與 CPU</sys:String>
-    <sys:String x:Key="SettingsView_ApplyOnStart">符合的處理程序啟動時套用已儲存的規則</sys:String>
+    <sys:String x:Key="SettingsView_ApplyOnStart">啟動時套用規則</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">ThreadPilot 執行期間套用已啟用的儲存規則。這不會安裝 Windows 服務，也不使用登錄/IFEO 持續機制。</sys:String>
-    <sys:String x:Key="SettingsView_CommandLineControl">命令列控制 (tp)</sys:String>
+    <sys:String x:Key="SettingsView_CommandLineControl">終端機中的 tp 命令</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControlDescription">讓 tp 命令可從任何終端機讀取 ThreadPilot。透過 tp 進行變更需要系統管理員終端機，並會記錄在活動記錄中。</sys:String>
-    <sys:String x:Key="SettingsView_EnableWmi">啟用 WMI 處理程序事件</sys:String>
+    <sys:String x:Key="SettingsView_EnableWmi">WMI 處理程序事件</sys:String>
     <sys:String x:Key="SettingsView_WmiDescription">使用 Windows Management Instrumentation 取得處理程序啟動/停止事件</sys:String>
-    <sys:String x:Key="SettingsView_EnableFallback">啟用備援輪詢</sys:String>
+    <sys:String x:Key="SettingsView_EnableFallback">備用檢查</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">WMI 處理程序事件失敗時以輪詢作為備援</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">處理程序清單重新整理間隔</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">備援輪詢間隔</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">清單更新間隔</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">檢查間隔</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">進階</sys:String>
-    <sys:String x:Key="SettingsView_NotificationHistory">啟用通知歷程記錄</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">歷程記錄項目上限</sys:String>
-    <sys:String x:Key="SettingsView_DebugLogging">啟用偵錯記錄</sys:String>
-    <sys:String x:Key="SettingsView_PerformanceCounters">啟用效能計數器</sys:String>
+    <sys:String x:Key="SettingsView_NotificationHistory">歷程記錄</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">最多項目數</sys:String>
+    <sys:String x:Key="SettingsView_DebugLogging">偵錯記錄</sys:String>
+    <sys:String x:Key="SettingsView_PerformanceCounters">效能計數器</sys:String>
     
-    <sys:String x:Key="SettingsView_SomethingWrong">哪裡不對勁嗎？</sys:String>
-    <sys:String x:Key="SettingsView_DiscordDescription">加入 ThreadPilot Discord 社群尋求協助與討論。</sys:String>
-    <sys:String x:Key="SettingsView_OpenDiscord">開啟 Discord</sys:String>
-    <sys:String x:Key="SettingsView_IssuesDescription">透過 GitHub Issues 回報錯誤或異常行為。</sys:String>
+    <sys:String x:Key="SettingsView_OpenDiscord">在 Discord 提問</sys:String>
     <sys:String x:Key="SettingsView_ReportIssue">回報問題</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">解除安裝前清理</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">移除 Store 套件前，移除外部資料並還原 Windows。</sys:String>
-    <sys:String x:Key="SettingsView_About">關於</sys:String>
     <sys:String x:Key="SettingsView_Copyright">著作權所有 © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">License: AGPLv3</sys:String>
-    <sys:String x:Key="SettingsView_CheckUpdates">檢查更新</sys:String>
-    <sys:String x:Key="SettingsView_DownloadInstallUpdate">下載並安裝更新</sys:String>
-    <sys:String x:Key="SettingsView_EnableAutomaticUpdateChecks">啟動時自動檢查</sys:String>
-    <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">包含預先發行版更新</sys:String>
-    <sys:String x:Key="SettingsView_LatestVersion">最新版本：</sys:String>
-    <sys:String x:Key="SettingsView_LastUpdateCheck">上次檢查：</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">使用 GitHub 上的官方發行版本。</sys:String>
+    <sys:String x:Key="SettingsView_CheckUpdates">立即檢查</sys:String>
+    <sys:String x:Key="SettingsView_DownloadInstallUpdate">下載並安裝</sys:String>
+    <sys:String x:Key="SettingsView_EnableAutomaticUpdateChecks">啟動時檢查</sys:String>
+    <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">預覽版本</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">使用 GitHub 上的官方版本。最新版本：{0}。上次檢查：{1}。</sys:String>
     
-    <sys:String x:Key="SettingsView_ResetDefaults">重設為預設值</sys:String>
+    <sys:String x:Key="SettingsView_ResetDefaults">全部還原預設</sys:String>
     <sys:String x:Key="SettingsView_ResetDescription">將所有設定還原為初始值，包括語言、快速鍵和 Game Boost 清單。規則與遮罩會保留。儲存後才會確定。</sys:String>
-    <sys:String x:Key="SettingsView_ExportConfig">匯出設定</sys:String>
-    <sys:String x:Key="SettingsView_ImportConfig">匯入設定</sys:String>
+    <sys:String x:Key="SettingsView_ExportConfig">匯出</sys:String>
+    <sys:String x:Key="SettingsView_ImportConfig">匯入</sys:String>
     <sys:String x:Key="SettingsView_BackupDescription">將設定與規則儲存到檔案，或從檔案載入。</sys:String>
-    <sys:String x:Key="SettingsView_SaveSettings">儲存設定</sys:String>
-    <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
+    <sys:String x:Key="SettingsView_SaveSettings">儲存</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">佈景主題已變更為 {0}。</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangeFailedFormat">無法將佈景主題變更為 {0}。</sys:String>
     <sys:String x:Key="Settings_StatusLanguageChangedFormat">語言已變更為 {0}。</sys:String>
@@ -761,9 +762,7 @@
     <sys:String x:Key="Notification_AutomationMonitoringEnabledMessage">已啟用處理程序規則自動化與電源計畫管理。</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringDisabledMessage">自動化監控已停用，直到您再次啟用。自動處理程序規則不會執行。</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringToggleFailed">無法切換自動化監控。</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStarting">正在啟動自動化監控...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusEnabled">自動化監控已啟用。</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStopping">正在停止自動化監控...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusDisabled">自動化監控已停用。</sys:String>
     <sys:String x:Key="Notification_SettingsSavedTitle">設定已儲存</sys:String>
     <sys:String x:Key="Notification_SettingsSavedMessage">應用程式設定已成功儲存</sys:String>
@@ -773,9 +772,7 @@
     <sys:String x:Key="Notification_TestNotificationMessage">這是用來確認您的設定運作正常的測試通知。</sys:String>
 
     <!-- CPU assignment -->
-    <sys:String x:Key="SettingsView_CpuAssignment">CPU 指派</sys:String>
-    <sys:String x:Key="SettingsView_DefaultCpuAssignment">預設 CPU 指派方式</sys:String>
-    <sys:String x:Key="SettingsView_CpuAssignmentTooltip">選擇新的手動操作與規則如何指派所選的 CPU。</sys:String>
+    <sys:String x:Key="SettingsView_DefaultCpuAssignment">指派方式</sys:String>
     <sys:String x:Key="CpuAssignmentMode_AffinityMask">親和性遮罩</sys:String>
     <sys:String x:Key="CpuAssignmentMode_AffinityMaskTooltip">硬性限制。跨多個處理器群組的選取會逐執行緒套用；自動化監控啟用時涵蓋新執行緒。</sys:String>
     <sys:String x:Key="CpuAssignmentMode_IdealProcessor">理想處理器</sys:String>
@@ -787,9 +784,9 @@
     <sys:String x:Key="SettingsView_CpuAssignmentDescription">用於新的操作與規則，除非已儲存的規則覆寫它。</sys:String>
     <sys:String x:Key="SettingsView_ReservedCpuSetsWarning">保留的 CPU Sets 在此為唯讀。它們作用於整個系統、需要重新啟動，且用於專用的軟即時 (Soft Real-Time) 裝置；設定不完整可能造成嚴重故障。</sys:String>
     <sys:String x:Key="SettingsView_ReservedCpuSetsTooltip">ThreadPilot 不會修改 ReservedCpuSets。上方的個別處理程序 CPU 指派模式與此 Windows 全域設定無關。</sys:String>
-    <sys:String x:Key="SettingsView_ReservedCpuSetsUnknown">保留的 CPU Sets：無法取得狀態。</sys:String>
-    <sys:String x:Key="SettingsView_ReservedCpuSetsNone">保留的 CPU Sets：未偵測到。</sys:String>
-    <sys:String x:Key="SettingsView_ReservedCpuSetsDetectedFormat">偵測到下列邏輯處理器上有保留的 CPU Sets：{0}。</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSetsUnknown">無法使用</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSetsNone">無</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSetsDetectedFormat">CPU {0}</sys:String>
     <sys:String x:Key="ProcessView_CpuAssignmentMode">CPU 指派模式</sys:String>
     <sys:String x:Key="ProcessView_CpuAssignmentModeTooltip">此待定模式在有符合規則時沿用該規則；否則使用全域預設值。</sys:String>
 
@@ -808,12 +805,10 @@
     <sys:String x:Key="ProcessView_AutomationPaused">自動化已暫停。手動變更仍可使用；監控恢復前不會套用已儲存的規則。</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">復原上次變更</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">個處理程序顯示中</sys:String>
-    <sys:String x:Key="Rules_PendingChanges">未儲存的變更</sys:String>
     <sys:String x:Key="ProcessView_PriorityRestored">已還原先前的設定。</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">效率模式 (EcoQoS)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode">效率模式 (EcoQoS)</sys:String>
     <sys:String x:Key="ProcessView_EfficiencyModeTooltip">開：Windows 以較低時脈執行處理程序並偏好效率核心。關：Windows 絕不節流。與工作管理員不同，CPU 優先順序不會變更。當「調整」中停用 Windows 電源節流時沒有作用。</sys:String>
     <sys:String x:Key="EfficiencyMode_SystemManaged">由 Windows 決定</sys:String>
     <sys:String x:Key="EfficiencyMode_On">開 (EcoQoS)</sys:String>
@@ -831,39 +826,94 @@
     <sys:String x:Key="ProcessView_RowMemory">記憶體</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">效率</sys:String>
-    <sys:String x:Key="Rules_NotSet">未設定</sys:String>
+    <sys:String x:Key="CoreMap_NotTouched">不變更</sys:String>
+    <sys:String x:Key="CoreMap_NoneChosen">未選取核心</sys:String>
+    <sys:String x:Key="CoreMap_WithoutCore0">不含核心 0</sys:String>
+    <sys:String x:Key="CoreMap_All">全部</sys:String>
+    <sys:String x:Key="CoreMap_Cores">核心 {0}</sys:String>
+    <sys:String x:Key="CoreStrip_CountsName">各核心上開啟的程式</sys:String>
+    <sys:String x:Key="CoreStrip_CountsHelp">使用方向鍵逐一朗讀核心。</sys:String>
+    <sys:String x:Key="CoreStrip_EditHelp">方向鍵移動，空白鍵切換，Shift 加方向鍵擴大選取。</sys:String>
+    <sys:String x:Key="CoreStrip_Chosen">已選取核心 {0}</sys:String>
+    <sys:String x:Key="CoreStrip_NotChosen">未選取核心 {0}</sys:String>
+    <sys:String x:Key="CoreStrip_Value">{0}。{1}</sys:String>
+    <sys:String x:Key="CoreStrip_Count">核心 {0}，開啟的程式：{1}</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">規則已從命令列變更：儲存將覆寫它。</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Game Boost 清單已從命令列修改：儲存將覆寫它們。</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">讓電腦保持喚醒</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">ThreadPilot 關閉時由 Windows 套用優先順序</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">適用於任何資料夾中所有使用此檔案名稱的程式。僅限 CPU 優先順序和不高於「一般」的 I/O 優先順序；其他設定仍需要 ThreadPilot。防毒軟體或反作弊軟體可能會對此 Windows 設定作出反應。</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">優先順序同時由 Windows 設定</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">僅在持續高負載時套用 CPU 優先順序</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">當此程式在設定時間內至少使用全部處理器的該比例時，會變更優先順序；當負載同樣長時間低於該值時還原。其他設定在啟動時套用。ThreadPilot 執行期間每 10 秒檢查一次。</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">CPU 負載（占全部處理器的 %）</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">持續時間（秒）</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">僅預覽：記錄何時會動作，不做任何變更</sys:String>
-    <sys:String x:Key="Rules_AppliesCpuLoad">負載超過 {1}% 持續 {2} 秒時 CPU {0}</sys:String>
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0}（預覽）</sys:String>
-    <sys:String x:Key="Rules_AppliesNothing">無</sys:String>
     <sys:String x:Key="Rules_Unnamed">（未命名）</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">快速鍵</sys:String>
     <sys:String x:Key="SettingsView_ShortcutsDescription">在任何程式中都能使用。選取組合鍵即可變更。</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">顯示或隱藏 ThreadPilot</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutMonitoring">開啟或關閉自動化監控</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutPerformance">切換至高效能電源計畫</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutMonitoring">開啟或關閉監控</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutPerformance">切換到高效能</sys:String>
     <sys:String x:Key="SettingsView_ShortcutOpenTrayMenu">開啟系統匣功能表</sys:String>
     <sys:String x:Key="SettingsView_ShortcutTweaks">開啟系統調整</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutApplyGameMask">將 CPU 遮罩套用至前景遊戲</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutClearGameMask">從前景遊戲清除 CPU 遮罩</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMask">快速鍵使用的 CPU 遮罩</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">用於「將 CPU 遮罩套用至前景遊戲」快速鍵。如果未選擇遮罩，該快速鍵不會套用任何項目。</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutKey">快速鍵</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutApplyGameMask">將遮罩套用到目前的遊戲</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutClearGameMask">移除目前遊戲的遮罩</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMask">要套用的遮罩</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">使用下方選擇的遮罩。選擇之前保持關閉。</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">無法使用 {0}。請選擇含輔助鍵且可用的按鍵組合。</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>
     <sys:String x:Key="SettingsView_ShortcutAlt">Alt</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShift">Shift</sys:String>
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
+    <sys:String x:Key="SettingsView_Theme">佈景主題</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSets">保留的 CPU Sets</sys:String>
+    <sys:String x:Key="SettingsView_On">開</sys:String>
+    <sys:String x:Key="SettingsView_Off">關</sys:String>
+    <sys:String x:Key="SettingsView_None">無</sys:String>
+    <sys:String x:Key="SettingsView_OnlyDifferent">僅顯示已變更</sys:String>
+    <sys:String x:Key="SettingsView_Search">搜尋 (Ctrl+F)</sys:String>
+    <sys:String x:Key="SettingsView_SearchName">搜尋設定</sys:String>
+    <sys:String x:Key="SettingsView_DifferentCount">與預設不同：{0} / {1}</sys:String>
+    <sys:String x:Key="SettingsView_FoundCount">找到：{0}</sys:String>
+    <sys:String x:Key="SettingsView_PendingCount">待儲存的變更：{0}</sys:String>
+    <sys:String x:Key="SettingsView_UndoAll">全部復原</sys:String>
+    <sys:String x:Key="SettingsView_Undo">復原：{0}</sys:String>
+    <sys:String x:Key="SettingsView_Restore">還原{0}：{1}</sys:String>
+    <sys:String x:Key="SettingsView_OtherChanges">此處未列出的其他變更</sys:String>
+    <sys:String x:Key="SettingsView_RecordPrompt">請按按鍵</sys:String>
+    <sys:String x:Key="SettingsView_RecordHint">按下新的組合鍵，至少包含 Ctrl、Alt、Shift 或 Win。按 Esc 取消。</sys:String>
+    <sys:String x:Key="SettingsView_RecordNeedsModifier">至少需要 Ctrl、Alt、Shift 或 Win 加上字母、數字或 F 鍵。</sys:String>
+    <sys:String x:Key="SettingsView_RecordConflict">{0} 已被使用：{1}。</sys:String>
+    <sys:String x:Key="SettingsView_LicenseLink">授權</sys:String>
+    <sys:String x:Key="SettingsView_Version">版本 {0}</sys:String>
+    <sys:String x:Key="SettingsView_VersionLatest">版本 {0}，已是最新</sys:String>
+    <sys:String x:Key="SettingsView_VersionAvailable">版本 {0} 可供使用</sys:String>
+    <sys:String x:Key="SettingsView_StartMinimizedHelp">Windows 啟動時停留在通知區域，不開啟視窗。</sys:String>
+    <sys:String x:Key="SettingsView_ShowTrayIconHelp">在時鐘旁顯示 ThreadPilot。</sys:String>
+    <sys:String x:Key="SettingsView_MinimizeToTrayHelp">最小化後視窗會從工作列消失。</sys:String>
+    <sys:String x:Key="SettingsView_CloseToTrayHelp">關閉視窗後 ThreadPilot 仍留在通知區域並繼續套用規則。</sys:String>
+    <sys:String x:Key="SettingsView_PollingIntervalHelp">1 到 30 秒。間隔越短負載略高。</sys:String>
+    <sys:String x:Key="SettingsView_FallbackIntervalHelp">備用檢查的間隔，5 到 60 秒。</sys:String>
+    <sys:String x:Key="SettingsView_EnableNotificationsHelp">開啟或關閉 ThreadPilot 的所有提醒。</sys:String>
+    <sys:String x:Key="SettingsView_NotificationLevelHelp">顯示哪些提醒。</sys:String>
+    <sys:String x:Key="SettingsView_EnableToastHelp">自動事件使用 Windows 通知。</sys:String>
+    <sys:String x:Key="SettingsView_QuietHelp">Game Boost 期間送到通知中心，不遮擋遊戲。</sys:String>
+    <sys:String x:Key="SettingsView_NotifyTypeHelp">發生這類事件時提醒你。</sys:String>
+    <sys:String x:Key="SettingsView_NotificationHistoryHelp">在「活動」頁面保留過去的提醒。</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistoryHelp">保留 10 到 1000 則提醒。</sys:String>
+    <sys:String x:Key="SettingsView_DebugLoggingHelp">在記錄中寫入更多細節，回報問題時很有用。</sys:String>
+    <sys:String x:Key="SettingsView_PerformanceCountersHelp">啟用 Windows 效能計數器。</sys:String>
+    <sys:String x:Key="SettingsView_PrereleaseHelp">包含尚未正式發行的版本。</sys:String>
+    <sys:String x:Key="SettingsView_SearchClose">關閉 結束</sys:String>
+    <sys:String x:Key="SettingsView_SearchTheme">佈景主題 深色 淺色</sys:String>
+    <sys:String x:Key="SettingsView_SearchCommandLine">cli 命令列</sys:String>
+    <sys:String x:Key="SettingsView_SearchPolling">間隔 更新 輪詢</sys:String>
+    <sys:String x:Key="SettingsView_SearchAssignment">相似性 遮罩 核心</sys:String>
+    <sys:String x:Key="SettingsView_SearchShortcutMask">快速鍵 核心</sys:String>
+    <sys:String x:Key="SettingsView_GroupStartup">啟動與視窗</sys:String>
+    <sys:String x:Key="SettingsView_GroupAppearance">外觀</sys:String>
+    <sys:String x:Key="SettingsView_GroupProcesses">處理程序</sys:String>
+    <sys:String x:Key="SettingsView_GroupFile">以檔案保存設定與規則</sys:String>
+    <sys:String x:Key="SettingsView_GroupUpdates">更新</sys:String>
+    <sys:String x:Key="SettingsView_GroupShortcuts">快速鍵（在任何程式中有效）</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_AffinityMaskSummary">無法離開所選核心</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_CpuSetsSummary">優先使用，Windows 可使用其他核心</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_IdealProcessorSummary">每個執行緒一個建議核心</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_AutomaticSummary">CPU Sets，僅在需要時使用相似性</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">檢查遊戲設定</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">比較兩次擷取</sys:String>
     <sys:String x:Key="PerformanceView_ShaderStutterHint">出現新特效時仍然卡頓？原因可能是著色器編譯：</sys:String>
@@ -1218,33 +1268,17 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">正在載入資料...</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorLoadingData">載入資料時發生錯誤：{0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectAnExecutableAnd">請選取執行檔與電源計劃</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_AddingAssociation">正在新增關聯...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleCreatedAndAppliedSuccessfully">規則已建立並套用。</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorAddingRule">新增規則時發生錯誤：{0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo">請選取要更新的規則</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableAndPowerPlanAre">必須指定執行檔與電源計劃</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_UpdatingRule">正在更新規則...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedAndAppliedSuccessfully">規則已更新並套用。</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorUpdatingRule">更新規則時發生錯誤：{0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedSuccessfully">規則已更新。</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo2">請選取要移除的規則</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RemovingRule">正在移除規則...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleRemovedSuccessfully">規則已移除</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorRemovingRule">移除規則時發生錯誤：{0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectADefaultPower">請選取預設電源計劃</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SettingDefaultPowerPlan">正在設定預設電源計劃...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_DefaultPowerPlanSetSuccessfully">預設電源計劃已設定</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSettingDefaultPowerPlan">設定預設電源計劃時發生錯誤：{0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStartingAutomationMonitoring">啟動自動化監控時發生錯誤：{0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStoppingAutomationMonitoring">停止自動化監控時發生錯誤：{0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SavingConfiguration">正在儲存組態...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ConfigurationSavedAndActive">組態已儲存並生效。</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSavingConfiguration">儲存組態時發生錯誤：{0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectExecutableFile">選取執行檔</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedFileIsNotA">所選檔案不是有效的執行檔</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedExecutable">已選取執行檔：{0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSelectingExecutable">選取執行檔時發生錯誤：{0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableSelectionCleared">已清除執行檔選取</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanChangedFor">電源計劃已變更：{1} 使用 {0}</sys:String>
     <sys:String x:Key="Msg_Process_InitializingCpuTopologyAndPower">正在初始化 CPU 拓撲與電源計劃...</sys:String>
     <sys:String x:Key="Msg_Process_FailedToInitialize">初始化失敗：{0}</sys:String>
@@ -1462,7 +1496,6 @@
     <sys:String x:Key="Msg_PowerPlan_SwitchToAnotherPowerPlan">刪除目前使用的電源計劃前，請先切換到其他計劃。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CouldNotDeletePowerPlan">無法刪除電源計劃 {0}。Windows 可能不允許移除此計劃。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_ErrorDeletingPowerPlan">刪除電源計劃時發生錯誤：{0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_NoExecutableSelected">未選取可執行檔</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToAddRuleIt">無法新增規則 - 它可能已經存在</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToUpdateRule">無法更新規則</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToRemoveRule">無法移除規則</sys:String>
@@ -1668,12 +1701,118 @@
     <sys:String x:Key="Msg_Performance_MetricsStopped">已停止</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} 個樣本</sys:String>
     <sys:String x:Key="PerformanceView_Loading">正在載入診斷資料…</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">新增適用所有遊戲的規則</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">一條規則套用到 ThreadPilot 辨識出的所有遊戲：遊戲啟動時套用，儲存時也會套用到已在執行的遊戲。個別遊戲的規則會逐項優先。若要排除某個遊戲，請將它加入 調整 &gt; Game Boost 中的「永不加速的遊戲」；手動加入該清單的遊戲也算在內。使用 Intel APO 的遊戲會保留原本的 CPU 核心。</sys:String>
     <sys:String x:Key="Rules_AllGames">所有遊戲</sys:String>
-    <sys:String x:Key="Rules_StatusNotApplied">尚未套用</sys:String>
+    <sys:String x:Key="Rules_SavedMasks">已儲存</sys:String>
+    <sys:String x:Key="Rules_ColPriority">CPU 優先順序</sys:String>
+    <sys:String x:Key="Rules_ColPlan">電源計畫</sys:String>
+    <sys:String x:Key="Rules_EnergyMode">電源模式</sys:String>
+    <sys:String x:Key="Rules_Memory">記憶體優先順序</sys:String>
+    <sys:String x:Key="Rules_Io">I/O 優先順序</sys:String>
+    <sys:String x:Key="Rules_Efficiency">效率</sys:String>
+    <sys:String x:Key="Rules_Timing">變更優先順序</sys:String>
+    <sys:String x:Key="Rules_TimingHelp">由 Windows 一律設定：即使 ThreadPilot 已關閉，也對同名的所有程式生效。防毒或反作弊軟體可能會有反應。</sys:String>
+    <sys:String x:Key="Rules_TimingStart">啟動時</sys:String>
+    <sys:String x:Key="Rules_TimingLoad">高負載時</sys:String>
+    <sys:String x:Key="Rules_TimingWindows">由 Windows 一律設定</sys:String>
+    <sys:String x:Key="Rules_CpuLoad">CPU 負載</sys:String>
+    <sys:String x:Key="Rules_AboveFormat">超過 {0}%</sys:String>
+    <sys:String x:Key="Rules_ForAtLeast">持續至少</sys:String>
+    <sys:String x:Key="Rules_SecondsFormat">{0} 秒</sys:String>
+    <sys:String x:Key="Rules_AboveThreshold">超過閾值時</sys:String>
+    <sys:String x:Key="Rules_PreviewOnly">僅預覽</sys:String>
+    <sys:String x:Key="Rules_Acts">執行</sys:String>
+    <sys:String x:Key="Rules_PcSleep">電腦睡眠</sys:String>
+    <sys:String x:Key="Rules_SleepAllowed">允許</sys:String>
+    <sys:String x:Key="Rules_SleepBlocked">阻止</sys:String>
+    <sys:String x:Key="Rules_AppliesTo">適用於</sys:String>
+    <sys:String x:Key="Rules_AnyPath">任何路徑</sys:String>
+    <sys:String x:Key="Rules_ThisPath">僅此路徑</sys:String>
+    <sys:String x:Key="Rules_Assignment">指派方式</sys:String>
+    <sys:String x:Key="Rules_Recheck">重新檢查核心</sys:String>
+    <sys:String x:Key="Rules_RecheckFormat">{0} 秒後</sys:String>
+    <sys:String x:Key="Rules_Never">從未</sys:String>
+    <sys:String x:Key="Rules_Color">在「處理程序」中的顏色</sys:String>
+    <sys:String x:Key="Rules_NoColor">無</sys:String>
+    <sys:String x:Key="Rules_Note">備註</sys:String>
+    <sys:String x:Key="Rules_ProgramName">程式名稱</sys:String>
+    <sys:String x:Key="Rules_Browse">瀏覽…</sys:String>
+    <sys:String x:Key="Rules_OpenPrograms">已開啟的程式…</sys:String>
+    <sys:String x:Key="Rules_SaveAsNew">另存為新規則</sys:String>
+    <sys:String x:Key="Rules_ApplyNow">立即套用</sys:String>
+    <sys:String x:Key="Rules_MoreOptions">更多選項</sys:String>
+    <sys:String x:Key="Rules_Delete">刪除</sys:String>
+    <sys:String x:Key="Rules_Cancel">取消</sys:String>
+    <sys:String x:Key="Rules_Save">儲存</sys:String>
+    <sys:String x:Key="Rules_DragHandle">拖曳以變更優先次序（Alt+上、Alt+下）</sys:String>
+    <sys:String x:Key="Rules_Unchanged">不變更</sys:String>
+    <sys:String x:Key="Rules_Monitoring">監控</sys:String>
+    <sys:String x:Key="Rules_NewRule">新規則</sys:String>
+    <sys:String x:Key="Rules_Undo">復原</sys:String>
+    <sys:String x:Key="Rules_ColProgram">可執行檔</sys:String>
+    <sys:String x:Key="Rules_OpenPerCore">各核心上開啟的程式</sys:String>
+    <sys:String x:Key="Rules_GroupPlan">變更整台電腦電源計畫的規則</sys:String>
+    <sys:String x:Key="Rules_GroupPlanNote">已開啟的程式中，最上面的決定</sys:String>
+    <sys:String x:Key="Rules_NoneOpen">這些程式皆未開啟</sys:String>
+    <sys:String x:Key="Rules_DelayFormat">切換前等待 {0} 毫秒</sys:String>
+    <sys:String x:Key="Rules_ReturnPlan">要恢復的計畫</sys:String>
+    <sys:String x:Key="Rules_GroupOwn">僅對各自程式生效的規則</sys:String>
+    <sys:String x:Key="Rules_Empty">尚無規則。從程式名稱開始。</sys:String>
+    <sys:String x:Key="Rules_AddPlaceholder">輸入程式名稱，或從已開啟的程式中選擇</sys:String>
+    <sys:String x:Key="Rules_Suggestions">目前已開啟、沒有規則</sys:String>
+    <sys:String x:Key="Rules_CoresFromMasks">來自「CPU 遮罩」頁面</sys:String>
+    <sys:String x:Key="Rules_CoresAlone">不更動核心</sys:String>
+    <sys:String x:Key="Rules_MoveUp">上移</sys:String>
+    <sys:String x:Key="Rules_MoveDown">下移</sys:String>
+    <sys:String x:Key="Rules_MoveTop">移到最上方</sys:String>
+    <sys:String x:Key="Rules_CreateFor">為「{0}」建立規則</sys:String>
+    <sys:String x:Key="Rules_CoreUnused">核心 {0}：沒有具規則的已開啟程式</sys:String>
+    <sys:String x:Key="Rules_CoreUsedBy">核心 {0}：{1}</sys:String>
+    <sys:String x:Key="Rules_PlanStays">計畫不變：{0} 已開啟且位置更上面。</sys:String>
+    <sys:String x:Key="Rules_MoveAbove">移到 {0} 上方</sys:String>
+    <sys:String x:Key="Rules_NoCoreChosen">請至少選擇一個核心，或選擇「不更動核心」。</sys:String>
+    <sys:String x:Key="Rules_SayWindows">防毒或反作弊軟體可能會對 Windows 設定的優先順序產生反應。</sys:String>
+    <sys:String x:Key="Rules_SayAllGames">單一遊戲的規則逐項優先。若要排除某款遊戲：調整，Game Boost。</sys:String>
+    <sys:String x:Key="Rules_MonitoringOff">監控已關閉：不會套用任何規則。</sys:String>
+    <sys:String x:Key="Rules_ChosenByHand">你選擇的計畫：{0}。在你開啟或關閉其中某個程式、或變更規則之前維持不變。</sys:String>
+    <sys:String x:Key="Rules_Summary">規則：{0} · 已開啟程式：{1} · 已套用：{2} · 失敗：{3}</sys:String>
+    <sys:String x:Key="Rules_DraftOpen">草稿：儲存後生效</sys:String>
+    <sys:String x:Key="Rules_DraftClosed">待儲存的草稿</sys:String>
+    <sys:String x:Key="Rules_PriorityWaiting">優先順序等待中</sys:String>
+    <sys:String x:Key="Rules_Off">關</sys:String>
+    <sys:String x:Key="Rules_WaitingForMonitoring">等待監控</sys:String>
+    <sys:String x:Key="Rules_AppliedAt">已於 {0} 套用</sys:String>
+    <sys:String x:Key="Rules_GamesWithoutRule">僅沒有規則的遊戲</sys:String>
+    <sys:String x:Key="Rules_Open">已開啟</sys:String>
+    <sys:String x:Key="Rules_NotOpen">未開啟</sys:String>
+    <sys:String x:Key="Rules_DecidingNow">目前決定</sys:String>
+    <sys:String x:Key="Rules_NextInLine">已開啟，下一個</sys:String>
+    <sys:String x:Key="Rules_AboveLoad">CPU 超過 {0}% 時</sys:String>
+    <sys:String x:Key="Rules_OverriddenCores">處理程序規則要求 {0}：只要計畫規則的遮罩存在，就不生效。</sys:String>
+    <sys:String x:Key="Rules_OverriddenPriority">處理程序規則要求優先順序 {0}：只要計畫規則設定了其他值，就不生效。</sys:String>
+    <sys:String x:Key="Rules_Updated">更新時間：{0}</sys:String>
+    <sys:String x:Key="Rules_InUseNow">目前使用中</sys:String>
+    <sys:String x:Key="Rules_ErrorApplying">無法套用規則：{0}</sys:String>
+    <sys:String x:Key="Rules_Deleted">已刪除 {0} 的規則。</sys:String>
+    <sys:String x:Key="Rules_NothingChosen">儲存前請選擇核心、優先順序或計畫。</sys:String>
+    <sys:String x:Key="Rules_PlanBefore">先前的計畫</sys:String>
+    <sys:String x:Key="Rules_ClearPath">移除路徑</sys:String>
+    <sys:String x:Key="Rules_LastApplied">上次套用：{0}</sys:String>
+    <sys:String x:Key="Rules_LastAttempt">上次嘗試：{0}</sys:String>
+    <sys:String x:Key="Rules_CaptionLevel">{0} {1}</sys:String>
+    <sys:String x:Key="Rules_Level_VeryLow">極低</sys:String>
+    <sys:String x:Key="Rules_Level_Low">低</sys:String>
+    <sys:String x:Key="Rules_Level_BelowNormal">低於標準</sys:String>
+    <sys:String x:Key="Rules_Level_Normal">標準</sys:String>
+    <sys:String x:Key="Rules_Level_Medium">中</sys:String>
+    <sys:String x:Key="Rules_Level_AboveNormal">高於標準</sys:String>
+    <sys:String x:Key="Rules_Level_High">高</sys:String>
+    <sys:String x:Key="Rules_DecidingNowWith">目前決定：{0}</sys:String>
+    <sys:String x:Key="Rules_NoPlanForAllGames">適用於所有遊戲的規則無法變更電源計畫。</sys:String>
+    <sys:String x:Key="Rules_NameTaken">{0} 已有電源計畫規則：請修改該規則。</sys:String>
+    <sys:String x:Key="Rules_ModeNeedsPlan">請先選擇電源計畫：電源模式隨計畫一起設定。</sys:String>
+    <sys:String x:Key="Rules_OverriddenLoad">程序規則還帶有 CPU 負載條件（高於 {0}%）。該條件保持不變；上面的優先順序來自計畫規則。</sys:String>
+    <sys:String x:Key="Rules_OverriddenWindows">程序規則還要求 Windows 設定優先順序。該設定保持不變；上面的優先順序來自計畫規則。</sys:String>
     <sys:String x:Key="Rules_StatusApplied">已套用</sys:String>
-    <sys:String x:Key="Rules_StatusDisabled">已停用</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">失敗：{0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">存取被拒</sys:String>
     <sys:String x:Key="Rules_StatusProtected">遭處理程序保護封鎖</sys:String>
@@ -1726,8 +1865,6 @@
     <sys:String x:Key="Interrupts_PlacementRssFormat">網路 RSS（與中斷親和性分開）：{0}</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">核心: {0} · 執行緒: {1} · SMT 已開啟</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">核心: {0} · 執行緒: {1} · SMT 已關閉</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">規則: {0} · 已套用: {1} · 失敗: {2}</sys:String>
-    <sys:String x:Key="PowerPlanView_SummaryFormat">使用中: {0} · 計劃數: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">符合建議: {0}/{1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">從遊戲搶走的 CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">將 {0} 移到背景</sys:String>
@@ -1743,12 +1880,10 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">卡頓</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">已將 {0} 加入 Game Boost 的背景應用程式</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">已將 {0} 加入 Game Boost 的背景應用程式。Game Boost 已關閉：請在調整頁面中開啟。</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">建立防卡頓計劃</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">複製目前計劃：處理器 100%、關閉核心暫停、關閉計劃內的省電。不會自動啟用：請綁定到某個遊戲。</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">建立關閉 C-States 的計劃</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU 一律 100%（關閉 C-States）：溫度與耗電更高。</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">關於防卡頓計劃</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">作用：複製目前的電源計劃，讓處理器維持 100%、關閉核心暫停，並要求以效能優先。同時關閉該計劃的省電：USB、PCI Express、磁碟、無線網卡、螢幕、睡眠與休眠。&#10;&#10;獨立的「關閉裝置省電」按鈕會阻止 Windows 關閉 USB、網路等裝置。它隨時有效，不只在遊戲執行時，直到你還原為止。&#10;&#10;請勿期待：平均 FPS 不會提高，還可能略低。發熱與耗電增加，電池續航縮短。&#10;&#10;它解決特定情況下的特定問題，例如 Fiesta Online 擁擠大廳地圖上的卡頓。當一般 Windows 計劃仍有明顯卡頓或畫格時間不穩時再嘗試，並比較啟用前後。</sys:String>
+    <sys:String x:Key="PowerPlanView_CStatesOffInfo" xml:space="preserve">作用：複製目前的電源計畫並關閉 C-States，讓核心永不休眠，處理器維持 100%。同時關閉該計畫的省電功能。&#10;&#10;電腦即使閒置也會明顯更熱、更耗電。&#10;&#10;建立後不會自動啟用。</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerOff" xml:space="preserve">關閉裝置省電</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">阻止 Windows 為省電而關閉 USB、網路等裝置。隨時有效，直到還原。</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">還原裝置省電</sys:String>
@@ -1774,11 +1909,12 @@
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} 已存在：已重新寫入其設定。請在「規則」頁面將其綁定到遊戲。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">無法建立電源計劃 {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">電源模式</sys:String>
-    <sys:String x:Key="PowerPlanView_PowerModeHelp">套用於目前使用的電源（插電或電池）。此電腦使用新式待命，模式比電源計畫更重要。</sys:String>
+    <sys:String x:Key="NumberValue_Range">{0} 到 {1}</sys:String>
+    <sys:String x:Key="NumberValue_Set">設定</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">請輸入 {0} 到 {1} 之間的整數。</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">最佳電源效率</sys:String>
     <sys:String x:Key="PowerMode_Balanced">平衡</sys:String>
     <sys:String x:Key="PowerMode_Performance">最佳效能</sys:String>
-    <sys:String x:Key="PowerMode_Unchanged">保持不變</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">電源模式：{0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows 未變更電源模式。</sys:String>
     <sys:String x:Key="ProcessView_AttentionToggle">醒目提示需要檢查的處理程序</sys:String>

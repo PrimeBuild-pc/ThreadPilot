@@ -179,83 +179,97 @@
 
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">Gói nguồn</sys:String>
-    <sys:String x:Key="PowerPlanView_Subtitle">Đổi gói Windows đang hoạt động hoặc nhập tệp .pow.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Gói nguồn của Windows</sys:String>
-    <sys:String x:Key="PowerPlanView_SelectActiveTip">Chọn gói Windows để kích hoạt.</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">Kích hoạt</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Làm mới gói</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Làm mới danh sách gói nguồn khả dụng</sys:String>
-    <sys:String x:Key="PowerPlanView_CustomPowerPlans">Gói nguồn tùy chỉnh</sys:String>
-    <sys:String x:Key="PowerPlanView_LocalPlansTip">Tệp .pow trên máy, sẵn sàng nhập vào Windows.</sys:String>
     <sys:String x:Key="PowerPlanView_ImportSelected">Nhập</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">Thêm tệp .pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Thêm tệp gói nguồn tùy chỉnh mới vào thư viện</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Muốn thêm gói?</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlansTooltip">Xem thêm gói nguồn từ cộng đồng trên Discord.</sys:String>
     <sys:String x:Key="PowerPlanView_Delete">Xóa</sys:String>
-    <sys:String x:Key="PowerPlanView_Active">Đang hoạt động</sys:String>
+    <sys:String x:Key="PowerPlanView_CountPlans" xml:space="preserve">Gói: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_Counts" xml:space="preserve">Gói: {0} · Số lần đổi từ khi mở ThreadPilot: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_InUse" xml:space="preserve">Đang dùng</sys:String>
+    <sys:String x:Key="PowerPlanView_ReturnsTo" xml:space="preserve">Trở lại khi không quy tắc nào quyết định</sys:String>
+    <sys:String x:Key="PowerPlanView_MorePrograms" xml:space="preserve">Khác: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramDecides" xml:space="preserve">{0}, đang quyết định. Mở quy tắc</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOff" xml:space="preserve">{0}, quy tắc đã tắt. Mở quy tắc</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOpen" xml:space="preserve">{0}, đang mở. Mở quy tắc</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramClosed" xml:space="preserve">{0}, đã đóng. Mở quy tắc</sys:String>
+    <sys:String x:Key="PowerPlanView_LostPlans" xml:space="preserve">Gói đã xóa</sys:String>
+    <sys:String x:Key="PowerPlanView_MonitoringOff" xml:space="preserve">Giám sát đang tắt: gói giữ nguyên cho đến khi bạn đổi.</sys:String>
+    <sys:String x:Key="PowerPlanView_ManualStays" xml:space="preserve">Giữ nguyên cho đến khi bạn mở hoặc đóng một trong các chương trình này, hoặc đổi quy tắc</sys:String>
+    <sys:String x:Key="PowerPlanView_Idle" xml:space="preserve">Sẽ đổi khi bạn mở một trong các chương trình này</sys:String>
+    <sys:String x:Key="PowerPlanView_NoRules" xml:space="preserve">Không chương trình nào yêu cầu gói: giữ nguyên cho đến khi bạn đổi</sys:String>
+    <sys:String x:Key="PowerPlanView_RuleOff" xml:space="preserve">Quy tắc của {0} đã tắt</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItCloses" xml:space="preserve">Nếu đóng: {0}, cho {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesNoRule" xml:space="preserve">Nếu đóng: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesStays" xml:space="preserve">Nếu đóng, vẫn là {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfClose" xml:space="preserve">Nếu đóng {0}: {1}, cho {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseNoRule" xml:space="preserve">Nếu đóng {0}: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpen" xml:space="preserve">Nếu mở {0}: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenFor" xml:space="preserve">Nếu mở {0}: {1}, cho {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameClose" xml:space="preserve">Nếu đóng {0} thì gói không đổi, {1} quyết định</sys:String>
+    <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">Nếu đóng {0} thì gói không đổi</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">Nếu mở {0} thì gói không đổi, {1} quyết định</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">Nếu mở {0} thì gói không đổi</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseMissing" xml:space="preserve">Nếu bạn đóng {0}, gói nguồn không đổi: gói cần dùng không còn nữa</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenMissing" xml:space="preserve">Nếu bạn mở {0}, gói nguồn không đổi: gói cần dùng không còn nữa</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">Từ {0}, cho {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">Từ {0}, do bạn chọn</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">Từ {0}, được đổi ngoài ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceNoRule" xml:space="preserve">Từ {0}, không có quy tắc</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceOpened" xml:space="preserve">Từ {0}, khi mở ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_PastRule" xml:space="preserve">Từ {0} đến {1}, cho {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_PastUser" xml:space="preserve">Từ {0} đến {1}, do bạn chọn</sys:String>
+    <sys:String x:Key="PowerPlanView_PastExternal" xml:space="preserve">Từ {0} đến {1}, được đổi ngoài ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_PastNoRule" xml:space="preserve">Từ {0} đến {1}, không có quy tắc</sys:String>
+    <sys:String x:Key="PowerPlanView_PastOpened" xml:space="preserve">Từ {0} đến {1}, khi mở ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterShort" xml:space="preserve">CPU 100%, không lõi nào nghỉ</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsedAndReturn" xml:space="preserve">Xóa {0} khỏi Windows? Các chương trình này yêu cầu gói đó: {1}. Đây cũng là gói để quay về: không có nó, quy tắc của chúng sẽ không đổi gói nữa và gói đang dùng được giữ. Không thể hoàn tác.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsed" xml:space="preserve">Xóa {0} khỏi Windows? Các chương trình này yêu cầu gói đó: {1}. Quy tắc của chúng sẽ không đổi gói nữa. Không thể hoàn tác.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteReturn" xml:space="preserve">Xóa {0} khỏi Windows? Đây là gói để quay về: không có nó, sau các quy tắc gói đang dùng được giữ. Không thể hoàn tác.</sys:String>
+    <sys:String x:Key="PowerPlanView_Linked" xml:space="preserve">{0} giờ yêu cầu {1}.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkFailed" xml:space="preserve">Không lưu được quy tắc của {0}.</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeYours" xml:space="preserve">Lựa chọn của bạn</sys:String>
+    <sys:String x:Key="PowerPlanView_PluggedIn" xml:space="preserve">Cắm điện</sys:String>
+    <sys:String x:Key="PowerPlanView_OnBattery" xml:space="preserve">Dùng pin</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeWhenPlugged" xml:space="preserve">Có thể đổi khi cắm điện</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeOnBattery" xml:space="preserve">Có thể đổi khi dùng pin</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedByRule" xml:space="preserve">Một quy tắc yêu cầu. Của bạn: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedBy" xml:space="preserve">{0} yêu cầu. Của bạn: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_Now" xml:space="preserve">hiện tại</sys:String>
+    <sys:String x:Key="PowerPlanView_Opened" xml:space="preserve">{0}, lúc mở</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineName" xml:space="preserve">Các gói đã dùng từ khi mở ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineHelp" xml:space="preserve">Phím mũi tên đọc từng khoảng thời gian.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkTitle" xml:space="preserve">Chương trình nào yêu cầu gói này?</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkNow" xml:space="preserve">Đang yêu cầu {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkRules" xml:space="preserve">Quy tắc mới trong Quy tắc…</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkShort" xml:space="preserve">Liên kết chương trình</sys:String>
+    <sys:String x:Key="PowerPlanView_WhatItDoes" xml:space="preserve">Tác dụng</sys:String>
+    <sys:String x:Key="PowerPlanView_Rewrite" xml:space="preserve">Ghi lại thiết lập</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeSubtitle" xml:space="preserve">Trên máy này nó quan trọng hơn gói nguồn</sys:String>
+    <sys:String x:Key="PowerPlanView_InUseSuffix" xml:space="preserve">, đang dùng</sys:String>
+    <sys:String x:Key="PowerPlanView_ResumeMonitoring" xml:space="preserve">Bật giám sát</sys:String>
+    <sys:String x:Key="PowerPlanView_Plan" xml:space="preserve">Gói</sys:String>
+    <sys:String x:Key="PowerPlanView_Programs" xml:space="preserve">Chương trình yêu cầu</sys:String>
+    <sys:String x:Key="PowerPlanView_InWindows" xml:space="preserve">Trong Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ToAdd" xml:space="preserve">Có thể thêm</sys:String>
+    <sys:String x:Key="PowerPlanView_Create" xml:space="preserve">Tạo</sys:String>
+    <sys:String x:Key="PowerPlanView_TurnOff" xml:space="preserve">Tắt</sys:String>
+    <sys:String x:Key="PowerPlanView_Restore" xml:space="preserve">Khôi phục</sys:String>
+    <sys:String x:Key="PowerPlanView_Cancel" xml:space="preserve">Hủy</sys:String>
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Quy tắc</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">Giám sát tự động theo dõi sự kiện khởi động/dừng tiến trình và áp dụng quy tắc gói nguồn, mặt nạ CPU và độ ưu tiên đã cấu hình.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">Khớp theo đường dẫn</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">Khớp tiến trình theo đường dẫn đầy đủ thay vì chỉ theo tên tệp thực thi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">Duyệt tệp thực thi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">Nhấp để chọn tệp thực thi (.exe) trên máy</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">Chọn tệp thực thi. Khớp theo đường dẫn chính xác hơn; khớp theo tên áp dụng cho mọi tiến trình có tên tệp đó.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Dùng tiến trình đang chạy</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">Dùng tiến trình đã chọn</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">Khi quy tắc này khớp, Windows đổi gói nguồn đang hoạt động cho toàn hệ thống.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">Tùy chọn: chọn mặt nạ CPU để áp dụng khi tiến trình này khởi động</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">Độ ưu tiên của quy tắc</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">Tùy chọn: chọn độ ưu tiên tiến trình để áp dụng khi tiến trình này khởi động</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">Liên kết có ưu tiên cao hơn được áp dụng trước khi có nhiều mục khớp</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">Thêm quy tắc</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">Quy tắc mới</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">Thêm thành quy tắc mới</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">Xóa tệp thực thi đã chọn</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">Những gì ThreadPilot tự động áp dụng khi một tiến trình khởi động.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">Gói nguồn mặc định (dùng khi không quy tắc nào khớp)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">Gói nguồn dùng khi không có tiến trình liên kết nào đang chạy</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">Gói nguồn đang dùng trước quy tắc</sys:String>
     
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Độ trễ đổi gói nguồn (ms)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Chưa có quy tắc tự động</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">Giám sát</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">Bắt đầu giám sát tự động</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">Dừng giám sát tự động</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">Dịch vụ tự động hóa</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Chuyển gói nguồn</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Quy tắc tiến trình</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">Được lưu từ trang Tiến trình. Áp dụng mỗi khi tiến trình khởi động, khi giám sát đang bật.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">Tiến trình</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">Áp dụng</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">Chế độ</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleUpdated">Cập nhật lúc</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleDelete">Xóa</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditor">Sửa quy tắc</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCores">Lõi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuPriority">Độ ưu tiên CPU</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Độ ưu tiên bộ nhớ</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Độ ưu tiên I/O</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Chế độ gán CPU</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Kiểm tra lại CPU affinity một lần sau khi khởi chạy</sys:String>
-    <sys:String x:Key="Rules_AffinityDelaySeconds">Độ trễ tính bằng giây (1–3600)</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityHint">Chọn các lõi CPU và dùng chế độ “Mặt nạ affinity”. Nếu affinity đã thay đổi, lần kiểm tra này sẽ khôi phục mặt nạ đã lưu.</sys:String>
-    <sys:String x:Key="Rules_InvalidAffinityDelay">Nhập số giây là một số nguyên từ 1 đến 3600.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Giữ hệ thống thức khi tiến trình này đang chạy</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Chọn mặt nạ CPU đã lưu làm lõi cho quy tắc này. Mặt nạ được sửa ở trang Mặt nạ CPU.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Mẫu mặt nạ CPU (quyết định lõi; chế độ phía trên quyết định CPU Sets hay affinity)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskPlaceholder">Giữ lõi hiện tại</sys:String>
     <sys:String x:Key="Rules_TopologyReviewWarning">Các quy tắc này ghim lõi của một CPU khác với CPU đang chạy, nên lựa chọn có thể không còn đúng ý nghĩa lúc lưu: {0}. Hãy đặt lại lõi từ một mặt nạ đã lưu bên dưới.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleSave">Lưu thay đổi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoSavedRules">Chưa có quy tắc tiến trình nào. Nhấp chuột phải một tiến trình trong thẻ Tiến trình và chọn Quy tắc để lưu.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">Tệp thực thi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">Gói nguồn</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">Mặt nạ CPU</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Description">Mô tả</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">Tiến trình</sys:String>
@@ -389,39 +403,34 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">Cài đặt ứng dụng</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">Thay đổi có hiệu lực sau khi lưu. Ngôn ngữ và giao diện được xem trước ngay.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">Thông báo</sys:String>
-    <sys:String x:Key="SettingsView_EnableNotifications">Bật thông báo</sys:String>
-    <sys:String x:Key="SettingsView_NotificationLevel">Mức thông báo</sys:String>
+    <sys:String x:Key="SettingsView_EnableNotifications">Thông báo</sys:String>
+    <sys:String x:Key="SettingsView_NotificationLevel">Mức</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelAll">Tất cả</sys:String>
-    <sys:String x:Key="SettingsView_NotificationLevelWarningsErrors">Chỉ cảnh báo/lỗi</sys:String>
+    <sys:String x:Key="SettingsView_NotificationLevelWarningsErrors">Cảnh báo và lỗi</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelSilent">Im lặng</sys:String>
-    <sys:String x:Key="SettingsView_QuietDuringGameBoost">Trong Game Boost, gửi thông báo im lặng vào Trung tâm thông báo</sys:String>
-    <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Mở cài đặt thông báo của Windows</sys:String>
+    <sys:String x:Key="SettingsView_QuietDuringGameBoost">Im lặng khi Game Boost</sys:String>
+    <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Âm thanh và thời lượng</sys:String>
     <sys:String x:Key="SettingsView_WindowsNotificationsHint">Âm thanh, thời lượng và mức ưu tiên được đặt trong Windows.</sys:String>
-    <sys:String x:Key="SettingsView_EnableToast">Thông báo Windows cho sự kiện tự động</sys:String>
-    <sys:String x:Key="SettingsView_NotificationTypes">Loại thông báo</sys:String>
-    <sys:String x:Key="SettingsView_NotifyPowerPlan">Thay đổi gói nguồn</sys:String>
-    <sys:String x:Key="SettingsView_NotifyProcess">Sự kiện giám sát tiến trình</sys:String>
-    <sys:String x:Key="SettingsView_NotifyError">Thông báo lỗi</sys:String>
-    <sys:String x:Key="SettingsView_NotifyGameBoost">Thông báo Game Boost</sys:String>
-    <sys:String x:Key="SettingsView_TestNotification">Thử thông báo</sys:String>
+    <sys:String x:Key="SettingsView_EnableToast">Cả thông báo của Windows</sys:String>
+    <sys:String x:Key="SettingsView_NotifyPowerPlan">Đổi gói nguồn</sys:String>
+    <sys:String x:Key="SettingsView_NotifyProcess">Tiến trình</sys:String>
+    <sys:String x:Key="SettingsView_NotifyError">Lỗi</sys:String>
+    <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost</sys:String>
+    <sys:String x:Key="SettingsView_TestNotification">Gửi thử</sys:String>
     
-    <sys:String x:Key="SettingsView_SystemTray">Khay hệ thống</sys:String>
-    <sys:String x:Key="SettingsView_ShowTrayIcon">Hiện biểu tượng khay</sys:String>
-    <sys:String x:Key="SettingsView_MinimizeToTray">Thu nhỏ vào khay</sys:String>
-    <sys:String x:Key="SettingsView_CloseToTray">Đóng vào khay (thay vì thoát)</sys:String>
-    <sys:String x:Key="SettingsView_StartMinimized">Khởi động thu nhỏ ở khay khi Windows khởi động</sys:String>
-    <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Hoàn nguyên thay đổi tiến trình khi thoát</sys:String>
+    <sys:String x:Key="SettingsView_ShowTrayIcon">Biểu tượng ở khay thông báo</sys:String>
+    <sys:String x:Key="SettingsView_MinimizeToTray">Thu nhỏ xuống khay thông báo</sys:String>
+    <sys:String x:Key="SettingsView_CloseToTray">Vẫn chạy khi bấm X</sys:String>
+    <sys:String x:Key="SettingsView_StartMinimized">Mở ở dạng thu nhỏ</sys:String>
+    <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Hoàn tác thay đổi khi thoát</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Khôi phục gán CPU và độ ưu tiên mà ThreadPilot đã đổi khi ứng dụng thoát.</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">Chung</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">Khởi động cùng Windows</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">Tự khởi động ThreadPilot khi Windows khởi động</sys:String>
-    <sys:String x:Key="SettingsView_LowImpactMode">Chế độ ít tác động khi chạy nền</sys:String>
+    <sys:String x:Key="SettingsView_LowImpactMode">Tác động thấp khi chạy nền</sys:String>
     <sys:String x:Key="SettingsView_LowImpactDescription">Hạ độ ưu tiên tiến trình của ThreadPilot khi thu nhỏ hoặc ẩn vào khay.</sys:String>
     
-    <sys:String x:Key="SettingsView_UseDarkTheme">Dùng giao diện tối</sys:String>
     <sys:String x:Key="SettingsView_ThemeDescription">Áp dụng giao diện Tối/Sáng cho mọi thẻ</sys:String>
     
     <sys:String x:Key="SettingsView_Language">Ngôn ngữ</sys:String>
@@ -447,50 +456,42 @@
     <sys:String x:Key="SettingsView_LanguageUkUa">Українська (Ukrainian)</sys:String>
     <sys:String x:Key="SettingsView_LanguageDescription">Áp dụng ngôn ngữ hiển thị cho toàn bộ giao diện ứng dụng.</sys:String>
     
-    <sys:String x:Key="SettingsView_RulesAutomation">Quy tắc &amp; tự động hóa</sys:String>
     <sys:String x:Key="SettingsView_TabRules">Quy tắc và CPU</sys:String>
-    <sys:String x:Key="SettingsView_ApplyOnStart">Áp dụng quy tắc đã lưu khi tiến trình khớp khởi động</sys:String>
+    <sys:String x:Key="SettingsView_ApplyOnStart">Áp dụng quy tắc khi khởi động</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">Áp dụng các quy tắc đã lưu và bật trong khi ThreadPilot đang chạy. Tùy chọn này không cài Windows Service và không dùng cơ chế lưu qua registry/IFEO.</sys:String>
-    <sys:String x:Key="SettingsView_CommandLineControl">Điều khiển bằng dòng lệnh (tp)</sys:String>
+    <sys:String x:Key="SettingsView_CommandLineControl">Lệnh tp trong terminal</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControlDescription">Cho phép lệnh tp đọc ThreadPilot từ bất kỳ terminal nào. Thay đổi từ tp cần terminal quản trị viên và được ghi vào nhật ký hoạt động.</sys:String>
-    <sys:String x:Key="SettingsView_EnableWmi">Bật sự kiện tiến trình WMI</sys:String>
+    <sys:String x:Key="SettingsView_EnableWmi">Sự kiện tiến trình WMI</sys:String>
     <sys:String x:Key="SettingsView_WmiDescription">Dùng Windows Management Instrumentation cho sự kiện khởi động/dừng tiến trình</sys:String>
-    <sys:String x:Key="SettingsView_EnableFallback">Bật thăm dò dự phòng</sys:String>
+    <sys:String x:Key="SettingsView_EnableFallback">Kiểm tra dự phòng</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Dùng thăm dò định kỳ làm dự phòng khi sự kiện tiến trình WMI lỗi</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">Chu kỳ làm mới danh sách tiến trình</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">Chu kỳ thăm dò dự phòng</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">Làm mới danh sách mỗi</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">Kiểm tra mỗi</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">Nâng cao</sys:String>
-    <sys:String x:Key="SettingsView_NotificationHistory">Bật lịch sử thông báo</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">Số mục lịch sử tối đa</sys:String>
-    <sys:String x:Key="SettingsView_DebugLogging">Bật ghi nhật ký gỡ lỗi</sys:String>
-    <sys:String x:Key="SettingsView_PerformanceCounters">Bật bộ đếm hiệu năng</sys:String>
+    <sys:String x:Key="SettingsView_NotificationHistory">Lịch sử</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">Số mục tối đa</sys:String>
+    <sys:String x:Key="SettingsView_DebugLogging">Nhật ký gỡ lỗi</sys:String>
+    <sys:String x:Key="SettingsView_PerformanceCounters">Bộ đếm hiệu năng</sys:String>
     
-    <sys:String x:Key="SettingsView_SomethingWrong">Có gì không ổn?</sys:String>
-    <sys:String x:Key="SettingsView_DiscordDescription">Tham gia cộng đồng Discord của ThreadPilot để được trợ giúp và trao đổi.</sys:String>
-    <sys:String x:Key="SettingsView_OpenDiscord">Mở Discord</sys:String>
-    <sys:String x:Key="SettingsView_IssuesDescription">Báo lỗi hoặc hành vi bất thường qua GitHub Issues.</sys:String>
+    <sys:String x:Key="SettingsView_OpenDiscord">Hỏi trên Discord</sys:String>
     <sys:String x:Key="SettingsView_ReportIssue">Báo vấn đề</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">Dọn dẹp trước khi gỡ cài đặt</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">Xóa dữ liệu bên ngoài và khôi phục Windows trước khi gỡ gói từ Store.</sys:String>
-    <sys:String x:Key="SettingsView_About">Giới thiệu</sys:String>
     <sys:String x:Key="SettingsView_Copyright">Bản quyền © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">License: AGPLv3</sys:String>
-    <sys:String x:Key="SettingsView_CheckUpdates">Kiểm tra cập nhật</sys:String>
-    <sys:String x:Key="SettingsView_DownloadInstallUpdate">Tải và cài đặt bản cập nhật</sys:String>
-    <sys:String x:Key="SettingsView_EnableAutomaticUpdateChecks">Tự kiểm tra khi khởi động</sys:String>
-    <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Bao gồm bản phát hành thử</sys:String>
-    <sys:String x:Key="SettingsView_LatestVersion">Phiên bản mới nhất:</sys:String>
-    <sys:String x:Key="SettingsView_LastUpdateCheck">Lần kiểm tra cuối:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">Dùng các bản phát hành chính thức trên GitHub.</sys:String>
+    <sys:String x:Key="SettingsView_CheckUpdates">Kiểm tra ngay</sys:String>
+    <sys:String x:Key="SettingsView_DownloadInstallUpdate">Tải xuống và cài đặt</sys:String>
+    <sys:String x:Key="SettingsView_EnableAutomaticUpdateChecks">Kiểm tra khi khởi động</sys:String>
+    <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Bản xem trước</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">Dùng bản phát hành chính thức trên GitHub. Phiên bản mới nhất: {0}. Lần kiểm tra cuối: {1}.</sys:String>
     
-    <sys:String x:Key="SettingsView_ResetDefaults">Đặt lại mặc định</sys:String>
+    <sys:String x:Key="SettingsView_ResetDefaults">Đặt lại tất cả</sys:String>
     <sys:String x:Key="SettingsView_ResetDescription">Đưa mọi cài đặt về giá trị ban đầu, gồm cả ngôn ngữ, phím tắt và danh sách Game Boost. Quy tắc và mặt nạ được giữ lại. Chỉ hoàn tất sau khi bạn lưu.</sys:String>
-    <sys:String x:Key="SettingsView_ExportConfig">Xuất cấu hình</sys:String>
-    <sys:String x:Key="SettingsView_ImportConfig">Nhập cấu hình</sys:String>
+    <sys:String x:Key="SettingsView_ExportConfig">Xuất</sys:String>
+    <sys:String x:Key="SettingsView_ImportConfig">Nhập</sys:String>
     <sys:String x:Key="SettingsView_BackupDescription">Lưu cài đặt và quy tắc vào tệp, hoặc tải chúng từ tệp.</sys:String>
-    <sys:String x:Key="SettingsView_SaveSettings">Lưu cài đặt</sys:String>
-    <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
+    <sys:String x:Key="SettingsView_SaveSettings">Lưu</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">Đã đổi giao diện sang {0}.</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangeFailedFormat">Không đổi được giao diện sang {0}.</sys:String>
     <sys:String x:Key="Settings_StatusLanguageChangedFormat">Đã đổi ngôn ngữ sang {0}.</sys:String>
@@ -761,9 +762,7 @@
     <sys:String x:Key="Notification_AutomationMonitoringEnabledMessage">Đã bật tự động hóa quy tắc tiến trình và quản lý gói nguồn.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringDisabledMessage">Giám sát tự động đã tắt cho đến khi bạn bật lại. Quy tắc tiến trình tự động sẽ không chạy.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringToggleFailed">Không bật/tắt được giám sát tự động.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStarting">Đang bắt đầu giám sát tự động...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusEnabled">Đã bật giám sát tự động.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStopping">Đang dừng giám sát tự động...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusDisabled">Đã tắt giám sát tự động.</sys:String>
     <sys:String x:Key="Notification_SettingsSavedTitle">Đã lưu cài đặt</sys:String>
     <sys:String x:Key="Notification_SettingsSavedMessage">Cài đặt ứng dụng đã được lưu</sys:String>
@@ -773,9 +772,7 @@
     <sys:String x:Key="Notification_TestNotificationMessage">Đây là thông báo thử để xác nhận cài đặt của bạn hoạt động đúng.</sys:String>
 
     <!-- CPU assignment -->
-    <sys:String x:Key="SettingsView_CpuAssignment">Gán CPU</sys:String>
-    <sys:String x:Key="SettingsView_DefaultCpuAssignment">Cách gán CPU mặc định</sys:String>
-    <sys:String x:Key="SettingsView_CpuAssignmentTooltip">Chọn cách các thao tác thủ công và quy tắc mới gán những CPU đã chọn.</sys:String>
+    <sys:String x:Key="SettingsView_DefaultCpuAssignment">Cách gán</sys:String>
     <sys:String x:Key="CpuAssignmentMode_AffinityMask">Mặt nạ affinity</sys:String>
     <sys:String x:Key="CpuAssignmentMode_AffinityMaskTooltip">Ràng buộc cứng. Lựa chọn nhiều nhóm được áp dụng theo từng luồng; luồng mới được xử lý khi giám sát tự động đang bật.</sys:String>
     <sys:String x:Key="CpuAssignmentMode_IdealProcessor">Bộ xử lý lý tưởng</sys:String>
@@ -787,9 +784,9 @@
     <sys:String x:Key="SettingsView_CpuAssignmentDescription">Dùng cho thao tác và quy tắc mới, trừ khi quy tắc đã lưu ghi đè.</sys:String>
     <sys:String x:Key="SettingsView_ReservedCpuSetsWarning">Reserved CPU Sets ở đây chỉ đọc. Chúng áp dụng toàn hệ thống, cần khởi động lại và dành cho thiết bị Soft Real-Time chuyên dụng; cấu hình thiếu sót có thể gây trục trặc nghiêm trọng.</sys:String>
     <sys:String x:Key="SettingsView_ReservedCpuSetsTooltip">ThreadPilot không sửa ReservedCpuSets. Các chế độ gán CPU theo tiến trình ở trên độc lập với cấu hình toàn cục này của Windows.</sys:String>
-    <sys:String x:Key="SettingsView_ReservedCpuSetsUnknown">Reserved CPU Sets: không có thông tin trạng thái.</sys:String>
-    <sys:String x:Key="SettingsView_ReservedCpuSetsNone">Reserved CPU Sets: không phát hiện.</sys:String>
-    <sys:String x:Key="SettingsView_ReservedCpuSetsDetectedFormat">Phát hiện Reserved CPU Sets trên bộ xử lý logic: {0}.</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSetsUnknown">Không khả dụng</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSetsNone">Không có</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSetsDetectedFormat">CPU {0}</sys:String>
     <sys:String x:Key="ProcessView_CpuAssignmentMode">Chế độ gán CPU</sys:String>
     <sys:String x:Key="ProcessView_CpuAssignmentModeTooltip">Chế độ đang chờ này theo quy tắc khớp nếu có; nếu không thì dùng mặc định toàn cục.</sys:String>
 
@@ -808,12 +805,10 @@
     <sys:String x:Key="ProcessView_AutomationPaused">Tự động hóa đang tạm dừng. Thay đổi thủ công vẫn dùng được; quy tắc đã lưu không được áp dụng cho đến khi giám sát tiếp tục.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Hoàn tác thay đổi cuối</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">tiến trình đang hiển thị</sys:String>
-    <sys:String x:Key="Rules_PendingChanges">Thay đổi chưa lưu</sys:String>
     <sys:String x:Key="ProcessView_PriorityRestored">Đã khôi phục cài đặt trước đó.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Chế độ hiệu quả (EcoQoS)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode">Chế độ hiệu quả (EcoQoS)</sys:String>
     <sys:String x:Key="ProcessView_EfficiencyModeTooltip">Bật: Windows chạy tiến trình ở xung nhịp thấp hơn và ưu tiên lõi tiết kiệm điện. Tắt: Windows không bao giờ giảm hiệu năng nó. Khác với Task Manager, độ ưu tiên CPU không đổi. Không có tác dụng khi power throttling của Windows bị tắt trong Tinh chỉnh.</sys:String>
     <sys:String x:Key="EfficiencyMode_SystemManaged">Windows quyết định</sys:String>
     <sys:String x:Key="EfficiencyMode_On">Bật (EcoQoS)</sys:String>
@@ -831,39 +826,94 @@
     <sys:String x:Key="ProcessView_RowMemory">Bộ nhớ</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Hiệu quả</sys:String>
-    <sys:String x:Key="Rules_NotSet">Chưa đặt</sys:String>
+    <sys:String x:Key="CoreMap_NotTouched">Giữ nguyên</sys:String>
+    <sys:String x:Key="CoreMap_NoneChosen">Chưa chọn lõi nào</sys:String>
+    <sys:String x:Key="CoreMap_WithoutCore0">Trừ lõi 0</sys:String>
+    <sys:String x:Key="CoreMap_All">Tất cả</sys:String>
+    <sys:String x:Key="CoreMap_Cores">Lõi {0}</sys:String>
+    <sys:String x:Key="CoreStrip_CountsName">Chương trình đang mở theo lõi</sys:String>
+    <sys:String x:Key="CoreStrip_CountsHelp">Phím mũi tên đọc từng lõi một.</sys:String>
+    <sys:String x:Key="CoreStrip_EditHelp">Phím mũi tên để di chuyển, phím cách để đổi, Shift kèm mũi tên để mở rộng.</sys:String>
+    <sys:String x:Key="CoreStrip_Chosen">Lõi {0} đã chọn</sys:String>
+    <sys:String x:Key="CoreStrip_NotChosen">Lõi {0} chưa chọn</sys:String>
+    <sys:String x:Key="CoreStrip_Value">{0}. {1}</sys:String>
+    <sys:String x:Key="CoreStrip_Count">Lõi {0}, chương trình đang mở: {1}</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">Quy tắc đã bị đổi từ dòng lệnh: lưu sẽ ghi đè.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Danh sách Game Boost đã bị sửa từ dòng lệnh: lưu sẽ ghi đè.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">giữ máy không ngủ</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">Để Windows áp dụng mức ưu tiên khi ThreadPilot đã đóng</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Áp dụng cho mọi chương trình có tên tệp này, ở bất kỳ thư mục nào. Chỉ ưu tiên CPU và ưu tiên I/O tối đa mức Bình thường; những thiết lập khác vẫn cần ThreadPilot. Phần mềm diệt virus hoặc chống gian lận có thể phản ứng với thiết lập này của Windows.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">mức ưu tiên cũng do Windows đặt</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">Chỉ áp dụng mức ưu tiên CPU khi tải cao kéo dài</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">Mức ưu tiên thay đổi khi chương trình này dùng ít nhất tỷ lệ này của toàn bộ bộ xử lý trong thời gian đã đặt, và trở lại khi tải ở dưới mức đó trong cùng khoảng thời gian. Các thiết lập khác áp dụng khi khởi động. Kiểm tra mỗi 10 giây khi ThreadPilot đang chạy.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">Tải CPU (% toàn bộ bộ xử lý)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">Kéo dài trong (giây)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">Chỉ xem trước: ghi lại khi nào sẽ tác động, không thay đổi gì</sys:String>
-    <sys:String x:Key="Rules_AppliesCpuLoad">CPU {0} khi tải trên {1}% trong {2} giây</sys:String>
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (xem trước)</sys:String>
-    <sys:String x:Key="Rules_AppliesNothing">không có gì</sys:String>
     <sys:String x:Key="Rules_Unnamed">(không tên)</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">Phím tắt</sys:String>
     <sys:String x:Key="SettingsView_ShortcutsDescription">Hoạt động trong mọi chương trình. Chọn một tổ hợp phím để đổi.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Hiện hoặc ẩn ThreadPilot</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutMonitoring">Bật hoặc tắt giám sát tự động</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutPerformance">Chuyển sang gói nguồn Hiệu năng cao</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutMonitoring">Bật hoặc tắt giám sát</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutPerformance">Chuyển sang Hiệu năng cao</sys:String>
     <sys:String x:Key="SettingsView_ShortcutOpenTrayMenu">Mở menu khay</sys:String>
     <sys:String x:Key="SettingsView_ShortcutTweaks">Mở Tinh chỉnh hệ thống</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutApplyGameMask">Áp dụng mặt nạ CPU cho trò chơi đang ở trước</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutClearGameMask">Gỡ mặt nạ CPU khỏi trò chơi đang ở trước</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMask">Mặt nạ CPU cho phím tắt</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Dùng cho phím tắt “Áp dụng mặt nạ CPU cho trò chơi đang ở trước”. Nếu chưa chọn mặt nạ, phím tắt đó không áp dụng gì.</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutKey">Phím tắt</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutApplyGameMask">Áp dụng mặt nạ cho trò chơi đang chơi</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutClearGameMask">Gỡ mặt nạ khỏi trò chơi đang chơi</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMask">Mặt nạ áp dụng</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Dùng mặt nạ chọn ở bên dưới. Vẫn tắt cho đến khi bạn chọn.</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">Không dùng được {0}. Hãy chọn một phím kèm phím bổ trợ và tổ hợp còn trống.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>
     <sys:String x:Key="SettingsView_ShortcutAlt">Alt</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShift">Shift</sys:String>
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
+    <sys:String x:Key="SettingsView_Theme">Giao diện</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSets">CPU Sets dành riêng</sys:String>
+    <sys:String x:Key="SettingsView_On">Bật</sys:String>
+    <sys:String x:Key="SettingsView_Off">Tắt</sys:String>
+    <sys:String x:Key="SettingsView_None">Không có</sys:String>
+    <sys:String x:Key="SettingsView_OnlyDifferent">Chỉ mục đã đổi</sys:String>
+    <sys:String x:Key="SettingsView_Search">Tìm (Ctrl+F)</sys:String>
+    <sys:String x:Key="SettingsView_SearchName">Tìm trong cài đặt</sys:String>
+    <sys:String x:Key="SettingsView_DifferentCount">Khác mặc định: {0} trên {1}</sys:String>
+    <sys:String x:Key="SettingsView_FoundCount">Tìm thấy: {0}</sys:String>
+    <sys:String x:Key="SettingsView_PendingCount">Thay đổi cần lưu: {0}</sys:String>
+    <sys:String x:Key="SettingsView_UndoAll">Hoàn tác tất cả</sys:String>
+    <sys:String x:Key="SettingsView_Undo">Hoàn tác: {0}</sys:String>
+    <sys:String x:Key="SettingsView_Restore">Khôi phục {0}: {1}</sys:String>
+    <sys:String x:Key="SettingsView_OtherChanges">Thay đổi khác không liệt kê ở đây</sys:String>
+    <sys:String x:Key="SettingsView_RecordPrompt">Nhấn phím</sys:String>
+    <sys:String x:Key="SettingsView_RecordHint">Nhấn tổ hợp mới, có ít nhất Ctrl, Alt, Shift hoặc Win. Esc để hủy.</sys:String>
+    <sys:String x:Key="SettingsView_RecordNeedsModifier">Cần ít nhất Ctrl, Alt, Shift hoặc Win kèm một chữ cái, chữ số hoặc phím F.</sys:String>
+    <sys:String x:Key="SettingsView_RecordConflict">{0} đã được dùng: {1}.</sys:String>
+    <sys:String x:Key="SettingsView_LicenseLink">Giấy phép</sys:String>
+    <sys:String x:Key="SettingsView_Version">Phiên bản {0}</sys:String>
+    <sys:String x:Key="SettingsView_VersionLatest">Phiên bản {0}, mới nhất</sys:String>
+    <sys:String x:Key="SettingsView_VersionAvailable">Đã có phiên bản {0}</sys:String>
+    <sys:String x:Key="SettingsView_StartMinimizedHelp">Khi Windows khởi động, ứng dụng nằm ở khay thông báo, không mở cửa sổ.</sys:String>
+    <sys:String x:Key="SettingsView_ShowTrayIconHelp">Hiện ThreadPilot cạnh đồng hồ.</sys:String>
+    <sys:String x:Key="SettingsView_MinimizeToTrayHelp">Thu nhỏ sẽ ẩn cửa sổ khỏi thanh tác vụ.</sys:String>
+    <sys:String x:Key="SettingsView_CloseToTrayHelp">Đóng cửa sổ thì ThreadPilot vẫn ở khay thông báo và tiếp tục áp dụng quy tắc.</sys:String>
+    <sys:String x:Key="SettingsView_PollingIntervalHelp">Từ 1 đến 30 giây. Khoảng ngắn tốn tài nguyên hơn một chút.</sys:String>
+    <sys:String x:Key="SettingsView_FallbackIntervalHelp">Khoảng của kiểm tra dự phòng, từ 5 đến 60 giây.</sys:String>
+    <sys:String x:Key="SettingsView_EnableNotificationsHelp">Bật hoặc tắt mọi thông báo của ThreadPilot.</sys:String>
+    <sys:String x:Key="SettingsView_NotificationLevelHelp">Hiện những thông báo nào.</sys:String>
+    <sys:String x:Key="SettingsView_EnableToastHelp">Dùng thông báo Windows cho các sự kiện tự động.</sys:String>
+    <sys:String x:Key="SettingsView_QuietHelp">Khi Game Boost, thông báo vào trung tâm thông báo, không hiện đè trò chơi.</sys:String>
+    <sys:String x:Key="SettingsView_NotifyTypeHelp">Báo cho bạn về loại sự kiện này.</sys:String>
+    <sys:String x:Key="SettingsView_NotificationHistoryHelp">Giữ thông báo cũ ở trang Hoạt động.</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistoryHelp">Giữ từ 10 đến 1000 thông báo.</sys:String>
+    <sys:String x:Key="SettingsView_DebugLoggingHelp">Ghi thêm chi tiết vào nhật ký, hữu ích khi báo lỗi.</sys:String>
+    <sys:String x:Key="SettingsView_PerformanceCountersHelp">Bật bộ đếm hiệu năng của Windows.</sys:String>
+    <sys:String x:Key="SettingsView_PrereleaseHelp">Gồm cả phiên bản chưa chính thức.</sys:String>
+    <sys:String x:Key="SettingsView_SearchClose">đóng thoát</sys:String>
+    <sys:String x:Key="SettingsView_SearchTheme">giao diện tối sáng</sys:String>
+    <sys:String x:Key="SettingsView_SearchCommandLine">cli dòng lệnh</sys:String>
+    <sys:String x:Key="SettingsView_SearchPolling">khoảng làm mới thăm dò</sys:String>
+    <sys:String x:Key="SettingsView_SearchAssignment">ái lực mặt nạ nhân</sys:String>
+    <sys:String x:Key="SettingsView_SearchShortcutMask">phím tắt nhân</sys:String>
+    <sys:String x:Key="SettingsView_GroupStartup">Khởi động và cửa sổ</sys:String>
+    <sys:String x:Key="SettingsView_GroupAppearance">Giao diện</sys:String>
+    <sys:String x:Key="SettingsView_GroupProcesses">Tiến trình</sys:String>
+    <sys:String x:Key="SettingsView_GroupFile">Cài đặt và quy tắc trong tệp</sys:String>
+    <sys:String x:Key="SettingsView_GroupUpdates">Cập nhật</sys:String>
+    <sys:String x:Key="SettingsView_GroupShortcuts">Phím tắt, trong mọi chương trình</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_AffinityMaskSummary">Không thể rời các nhân đã chọn</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_CpuSetsSummary">Ưu tiên chúng, Windows có thể dùng nhân khác</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_IdealProcessorSummary">Một nhân đề xuất cho mỗi luồng</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_AutomaticSummary">CPU Sets, ái lực chỉ khi cần</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Xem cài đặt game</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">So sánh hai lần ghi</sys:String>
     <sys:String x:Key="PerformanceView_ShaderStutterHint">Vẫn bị giật khi có hiệu ứng mới? Nguyên nhân có thể là do biên dịch shader:</sys:String>
@@ -1218,33 +1268,17 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Đang tải dữ liệu...</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorLoadingData">Lỗi khi tải dữ liệu: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectAnExecutableAnd">Hãy chọn tệp thực thi và sơ đồ nguồn</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_AddingAssociation">Đang thêm liên kết...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleCreatedAndAppliedSuccessfully">Đã tạo và áp dụng quy tắc.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorAddingRule">Lỗi khi thêm quy tắc: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo">Hãy chọn quy tắc cần cập nhật</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableAndPowerPlanAre">Cần có tệp thực thi và sơ đồ nguồn</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_UpdatingRule">Đang cập nhật quy tắc...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedAndAppliedSuccessfully">Đã cập nhật và áp dụng quy tắc.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorUpdatingRule">Lỗi khi cập nhật quy tắc: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedSuccessfully">Đã cập nhật quy tắc.</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo2">Hãy chọn quy tắc cần gỡ</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RemovingRule">Đang gỡ quy tắc...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleRemovedSuccessfully">Đã gỡ quy tắc</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorRemovingRule">Lỗi khi gỡ quy tắc: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectADefaultPower">Hãy chọn sơ đồ nguồn mặc định</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SettingDefaultPowerPlan">Đang đặt sơ đồ nguồn mặc định...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_DefaultPowerPlanSetSuccessfully">Đã đặt sơ đồ nguồn mặc định</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSettingDefaultPowerPlan">Lỗi khi đặt sơ đồ nguồn mặc định: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStartingAutomationMonitoring">Lỗi khi bắt đầu giám sát tự động hóa: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStoppingAutomationMonitoring">Lỗi khi dừng giám sát tự động hóa: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SavingConfiguration">Đang lưu cấu hình...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ConfigurationSavedAndActive">Cấu hình đã lưu và đang có hiệu lực.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSavingConfiguration">Lỗi khi lưu cấu hình: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectExecutableFile">Chọn tệp thực thi</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedFileIsNotA">Tệp đã chọn không phải tệp thực thi hợp lệ</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedExecutable">Đã chọn tệp thực thi: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSelectingExecutable">Lỗi khi chọn tệp thực thi: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableSelectionCleared">Đã bỏ chọn tệp thực thi</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanChangedFor">Đã đổi sơ đồ nguồn: {0} cho {1}</sys:String>
     <sys:String x:Key="Msg_Process_InitializingCpuTopologyAndPower">Đang khởi tạo cấu trúc CPU và sơ đồ nguồn...</sys:String>
     <sys:String x:Key="Msg_Process_FailedToInitialize">Khởi tạo thất bại: {0}</sys:String>
@@ -1462,7 +1496,6 @@
     <sys:String x:Key="Msg_PowerPlan_SwitchToAnotherPowerPlan">Hãy chuyển sang kế hoạch nguồn khác trước khi xóa kế hoạch đang dùng.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CouldNotDeletePowerPlan">Không xóa được kế hoạch nguồn {0}. Windows có thể không cho phép gỡ kế hoạch này.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_ErrorDeletingPowerPlan">Lỗi khi xóa kế hoạch nguồn: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_NoExecutableSelected">Chưa chọn tệp thực thi</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToAddRuleIt">Không thêm được quy tắc - có thể quy tắc đã tồn tại</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToUpdateRule">Không cập nhật được quy tắc</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToRemoveRule">Không xóa được quy tắc</sys:String>
@@ -1668,12 +1701,118 @@
     <sys:String x:Key="Msg_Performance_MetricsStopped">Đã dừng</sys:String>
     <sys:String x:Key="Msg_Performance_Samples">{0} mẫu</sys:String>
     <sys:String x:Key="PerformanceView_Loading">Đang tải dữ liệu chẩn đoán…</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Thêm quy tắc cho mọi game</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Một quy tắc cho mọi game mà ThreadPilot nhận diện, được áp dụng khi game khởi động và, khi bạn lưu, cho cả các game đang chạy. Quy tắc riêng cho một game được ưu tiên, theo từng thiết lập. Để loại một game, hãy thêm nó vào “Game không bao giờ tăng tốc” trong Tinh chỉnh &gt; Game Boost; các game thêm thủ công ở đó cũng được tính. Game dùng Intel APO giữ nguyên các lõi CPU.</sys:String>
     <sys:String x:Key="Rules_AllGames">Tất cả game</sys:String>
-    <sys:String x:Key="Rules_StatusNotApplied">Chưa áp dụng</sys:String>
+    <sys:String x:Key="Rules_SavedMasks">Đã lưu</sys:String>
+    <sys:String x:Key="Rules_ColPriority">Độ ưu tiên CPU</sys:String>
+    <sys:String x:Key="Rules_ColPlan">Sơ đồ nguồn</sys:String>
+    <sys:String x:Key="Rules_EnergyMode">Chế độ nguồn</sys:String>
+    <sys:String x:Key="Rules_Memory">Độ ưu tiên bộ nhớ</sys:String>
+    <sys:String x:Key="Rules_Io">Độ ưu tiên I/O</sys:String>
+    <sys:String x:Key="Rules_Efficiency">Hiệu quả</sys:String>
+    <sys:String x:Key="Rules_Timing">Đổi mức ưu tiên</sys:String>
+    <sys:String x:Key="Rules_TimingHelp">Bởi Windows, luôn luôn: áp dụng cả khi ThreadPilot đã đóng, cho mọi chương trình trùng tên. Phần mềm diệt virus hoặc chống gian lận có thể phản ứng.</sys:String>
+    <sys:String x:Key="Rules_TimingStart">Khi khởi động</sys:String>
+    <sys:String x:Key="Rules_TimingLoad">Khi tải cao</sys:String>
+    <sys:String x:Key="Rules_TimingWindows">Bởi Windows, luôn luôn</sys:String>
+    <sys:String x:Key="Rules_CpuLoad">Tải CPU</sys:String>
+    <sys:String x:Key="Rules_AboveFormat">Trên {0}%</sys:String>
+    <sys:String x:Key="Rules_ForAtLeast">Trong ít nhất</sys:String>
+    <sys:String x:Key="Rules_SecondsFormat">{0} giây</sys:String>
+    <sys:String x:Key="Rules_AboveThreshold">Khi vượt ngưỡng</sys:String>
+    <sys:String x:Key="Rules_PreviewOnly">Chỉ xem trước</sys:String>
+    <sys:String x:Key="Rules_Acts">Thực hiện</sys:String>
+    <sys:String x:Key="Rules_PcSleep">Chế độ ngủ của PC</sys:String>
+    <sys:String x:Key="Rules_SleepAllowed">Cho phép</sys:String>
+    <sys:String x:Key="Rules_SleepBlocked">Ngăn lại</sys:String>
+    <sys:String x:Key="Rules_AppliesTo">Áp dụng cho</sys:String>
+    <sys:String x:Key="Rules_AnyPath">Mọi đường dẫn</sys:String>
+    <sys:String x:Key="Rules_ThisPath">Chỉ đường dẫn này</sys:String>
+    <sys:String x:Key="Rules_Assignment">Cách gán</sys:String>
+    <sys:String x:Key="Rules_Recheck">Kiểm tra lại lõi</sys:String>
+    <sys:String x:Key="Rules_RecheckFormat">Sau {0} giây</sys:String>
+    <sys:String x:Key="Rules_Never">Chưa bao giờ</sys:String>
+    <sys:String x:Key="Rules_Color">Màu trong Tiến trình</sys:String>
+    <sys:String x:Key="Rules_NoColor">Không có</sys:String>
+    <sys:String x:Key="Rules_Note">Ghi chú</sys:String>
+    <sys:String x:Key="Rules_ProgramName">Tên chương trình</sys:String>
+    <sys:String x:Key="Rules_Browse">Duyệt…</sys:String>
+    <sys:String x:Key="Rules_OpenPrograms">Chương trình đang mở…</sys:String>
+    <sys:String x:Key="Rules_SaveAsNew">Lưu thành quy tắc mới</sys:String>
+    <sys:String x:Key="Rules_ApplyNow">Áp dụng ngay</sys:String>
+    <sys:String x:Key="Rules_MoreOptions">Tùy chọn khác</sys:String>
+    <sys:String x:Key="Rules_Delete">Xóa</sys:String>
+    <sys:String x:Key="Rules_Cancel">Hủy</sys:String>
+    <sys:String x:Key="Rules_Save">Lưu</sys:String>
+    <sys:String x:Key="Rules_DragHandle">Kéo để đổi thứ tự ưu tiên (Alt+Lên, Alt+Xuống)</sys:String>
+    <sys:String x:Key="Rules_Unchanged">Giữ nguyên</sys:String>
+    <sys:String x:Key="Rules_Monitoring">Giám sát</sys:String>
+    <sys:String x:Key="Rules_NewRule">Quy tắc mới</sys:String>
+    <sys:String x:Key="Rules_Undo">Hoàn tác</sys:String>
+    <sys:String x:Key="Rules_ColProgram">Tệp thực thi</sys:String>
+    <sys:String x:Key="Rules_OpenPerCore">Chương trình đang mở theo lõi</sys:String>
+    <sys:String x:Key="Rules_GroupPlan">Đổi sơ đồ nguồn của cả PC</sys:String>
+    <sys:String x:Key="Rules_GroupPlanNote">Trong các chương trình đang mở, mục trên cùng quyết định</sys:String>
+    <sys:String x:Key="Rules_NoneOpen">Không mục nào đang mở</sys:String>
+    <sys:String x:Key="Rules_DelayFormat">Chờ {0} ms trước khi đổi</sys:String>
+    <sys:String x:Key="Rules_ReturnPlan">Sơ đồ để quay về</sys:String>
+    <sys:String x:Key="Rules_GroupOwn">Chỉ áp dụng cho chương trình của chúng</sys:String>
+    <sys:String x:Key="Rules_Empty">Chưa có quy tắc. Hãy bắt đầu từ tên một chương trình.</sys:String>
+    <sys:String x:Key="Rules_AddPlaceholder">Nhập tên chương trình hoặc chọn trong số đang mở</sys:String>
+    <sys:String x:Key="Rules_Suggestions">Đang mở, chưa có quy tắc</sys:String>
+    <sys:String x:Key="Rules_CoresFromMasks">Từ trang Mặt nạ CPU</sys:String>
+    <sys:String x:Key="Rules_CoresAlone">Không đụng tới lõi</sys:String>
+    <sys:String x:Key="Rules_MoveUp">Chuyển lên</sys:String>
+    <sys:String x:Key="Rules_MoveDown">Chuyển xuống</sys:String>
+    <sys:String x:Key="Rules_MoveTop">Chuyển lên đầu</sys:String>
+    <sys:String x:Key="Rules_CreateFor">Tạo quy tắc cho "{0}"</sys:String>
+    <sys:String x:Key="Rules_CoreUnused">Lõi {0}: không có chương trình đang mở nào có quy tắc</sys:String>
+    <sys:String x:Key="Rules_CoreUsedBy">Lõi {0}: {1}</sys:String>
+    <sys:String x:Key="Rules_PlanStays">Sơ đồ không đổi: {0} đang mở và đứng cao hơn.</sys:String>
+    <sys:String x:Key="Rules_MoveAbove">Chuyển lên trên {0}</sys:String>
+    <sys:String x:Key="Rules_NoCoreChosen">Chọn ít nhất một lõi, hoặc "Không đụng tới lõi".</sys:String>
+    <sys:String x:Key="Rules_SayWindows">Phần mềm diệt virus hoặc chống gian lận có thể phản ứng với mức ưu tiên do Windows đặt.</sys:String>
+    <sys:String x:Key="Rules_SayAllGames">Quy tắc của từng trò chơi được ưu tiên, theo từng mục. Để loại trừ: Tinh chỉnh, Game Boost.</sys:String>
+    <sys:String x:Key="Rules_MonitoringOff">Đã tắt giám sát: không quy tắc nào được áp dụng.</sys:String>
+    <sys:String x:Key="Rules_ChosenByHand">Sơ đồ bạn đã chọn: {0}. Giữ nguyên cho đến khi bạn mở hoặc đóng một trong các chương trình này, hoặc đổi quy tắc.</sys:String>
+    <sys:String x:Key="Rules_Summary">Quy tắc: {0} · Chương trình đang mở: {1} · Đã áp dụng: {2} · Thất bại: {3}</sys:String>
+    <sys:String x:Key="Rules_DraftOpen">Bản nháp: có hiệu lực khi lưu</sys:String>
+    <sys:String x:Key="Rules_DraftClosed">Bản nháp chưa lưu</sys:String>
+    <sys:String x:Key="Rules_PriorityWaiting">Ưu tiên đang chờ</sys:String>
+    <sys:String x:Key="Rules_Off">Tắt</sys:String>
+    <sys:String x:Key="Rules_WaitingForMonitoring">Đang chờ giám sát</sys:String>
+    <sys:String x:Key="Rules_AppliedAt">Đã áp dụng lúc {0}</sys:String>
+    <sys:String x:Key="Rules_GamesWithoutRule">Chỉ trò chơi chưa có quy tắc</sys:String>
+    <sys:String x:Key="Rules_Open">Đang mở</sys:String>
+    <sys:String x:Key="Rules_NotOpen">Chưa mở</sys:String>
+    <sys:String x:Key="Rules_DecidingNow">Đang quyết định</sys:String>
+    <sys:String x:Key="Rules_NextInLine">Đang mở, là mục kế tiếp</sys:String>
+    <sys:String x:Key="Rules_AboveLoad">Khi CPU trên {0}%</sys:String>
+    <sys:String x:Key="Rules_OverriddenCores">Quy tắc tiến trình yêu cầu {0}: không có tác dụng khi mặt nạ của quy tắc nguồn còn đó.</sys:String>
+    <sys:String x:Key="Rules_OverriddenPriority">Quy tắc tiến trình yêu cầu ưu tiên {0}: không có tác dụng khi quy tắc nguồn đặt mức khác.</sys:String>
+    <sys:String x:Key="Rules_Updated">Cập nhật: {0}</sys:String>
+    <sys:String x:Key="Rules_InUseNow">Đang dùng</sys:String>
+    <sys:String x:Key="Rules_ErrorApplying">Không thể áp dụng quy tắc: {0}</sys:String>
+    <sys:String x:Key="Rules_Deleted">Đã xóa quy tắc của {0}.</sys:String>
+    <sys:String x:Key="Rules_NothingChosen">Hãy chọn lõi, mức ưu tiên hoặc sơ đồ trước khi lưu.</sys:String>
+    <sys:String x:Key="Rules_PlanBefore">Sơ đồ trước đó</sys:String>
+    <sys:String x:Key="Rules_ClearPath">Bỏ đường dẫn</sys:String>
+    <sys:String x:Key="Rules_LastApplied">Áp dụng lần cuối: {0}</sys:String>
+    <sys:String x:Key="Rules_LastAttempt">Lần thử cuối: {0}</sys:String>
+    <sys:String x:Key="Rules_CaptionLevel">{0} {1}</sys:String>
+    <sys:String x:Key="Rules_Level_VeryLow">Rất thấp</sys:String>
+    <sys:String x:Key="Rules_Level_Low">Thấp</sys:String>
+    <sys:String x:Key="Rules_Level_BelowNormal">Dưới bình thường</sys:String>
+    <sys:String x:Key="Rules_Level_Normal">Bình thường</sys:String>
+    <sys:String x:Key="Rules_Level_Medium">Trung bình</sys:String>
+    <sys:String x:Key="Rules_Level_AboveNormal">Trên bình thường</sys:String>
+    <sys:String x:Key="Rules_Level_High">Cao</sys:String>
+    <sys:String x:Key="Rules_DecidingNowWith">Đang quyết định: {0}</sys:String>
+    <sys:String x:Key="Rules_NoPlanForAllGames">Quy tắc cho mọi trò chơi không thể đổi chế độ nguồn.</sys:String>
+    <sys:String x:Key="Rules_NameTaken">{0} đã có quy tắc chế độ nguồn: hãy sửa quy tắc đó.</sys:String>
+    <sys:String x:Key="Rules_ModeNeedsPlan">Hãy chọn chế độ nguồn trước: chế độ năng lượng đi kèm với nó.</sys:String>
+    <sys:String x:Key="Rules_OverriddenLoad">Quy tắc tiến trình còn có điều kiện tải CPU (trên {0}%). Điều kiện được giữ nguyên; mức ưu tiên ở trên là của quy tắc nguồn.</sys:String>
+    <sys:String x:Key="Rules_OverriddenWindows">Quy tắc tiến trình còn yêu cầu Windows đặt mức ưu tiên. Điều đó được giữ nguyên; mức ưu tiên ở trên là của quy tắc nguồn.</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Đã áp dụng</sys:String>
-    <sys:String x:Key="Rules_StatusDisabled">Đã tắt</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">Thất bại: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">truy cập bị từ chối</sys:String>
     <sys:String x:Key="Rules_StatusProtected">bị cơ chế bảo vệ tiến trình chặn</sys:String>
@@ -1726,8 +1865,6 @@
     <sys:String x:Key="Interrupts_PlacementRssFormat">RSS mạng, tách biệt với ái lực ngắt: {0}</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Nhân: {0} · Luồng: {1} · SMT bật</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Nhân: {0} · Luồng: {1} · SMT tắt</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Quy tắc: {0} · Đã áp dụng: {1} · Thất bại: {2}</sys:String>
-    <sys:String x:Key="PowerPlanView_SummaryFormat">Đang dùng: {0} · Gói nguồn: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Đúng như đề xuất: {0}/{1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU bị lấy khỏi trò chơi</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Chuyển {0} xuống nền</sys:String>
@@ -1743,12 +1880,10 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">Giật hình</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">Đã thêm {0} vào ứng dụng nền của Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">Đã thêm {0} vào ứng dụng nền của Game Boost. Game Boost đang tắt: hãy bật trong phần tinh chỉnh.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Tạo gói Anti-stutter</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Bản sao của gói đang dùng với bộ xử lý ở 100%, tắt core parking và tắt tiết kiệm điện của gói. Không được kích hoạt: hãy gắn vào một trò chơi.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Tạo gói tắt C-States</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU luôn ở 100% (tắt C-States): nóng hơn và tốn điện hơn.</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">Giới thiệu gói Anti-stutter</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">Công dụng: tạo bản sao của gói nguồn đang dùng, giữ bộ xử lý ở 100% với core parking tắt và yêu cầu ưu tiên hiệu năng. Đồng thời tắt tiết kiệm điện của gói đó: USB, PCI Express, ổ đĩa, card Wi-Fi, màn hình, ngủ và ngủ đông.&#10;&#10;Nút riêng “Tắt tiết kiệm điện thiết bị” ngăn Windows tắt thiết bị USB, mạng và thiết bị khác. Nó áp dụng mọi lúc, không chỉ khi chơi, cho đến khi bạn khôi phục.&#10;&#10;Đừng mong đợi: FPS trung bình không tăng và có thể thấp hơn một chút. Máy nóng hơn, tốn điện hơn, pin hết nhanh hơn.&#10;&#10;Nó giải quyết một vấn đề cụ thể trong trường hợp cụ thể, ví dụ giật hình ở bản đồ sảnh đông người của Fiesta Online. Hãy thử khi gói Windows thông thường vẫn còn giật thấy rõ hoặc thời gian khung hình không đều, rồi so sánh khi có và không có nó.</sys:String>
+    <sys:String x:Key="PowerPlanView_CStatesOffInfo" xml:space="preserve">Chức năng: tạo bản sao của gói nguồn đang dùng với C-States tắt, nên các lõi không bao giờ nghỉ, và bộ xử lý chạy ở 100%. Đồng thời tắt tiết kiệm điện của gói đó.&#10;&#10;Máy nóng hơn nhiều và tốn điện hơn, kể cả khi không làm gì.&#10;&#10;Tạo gói không kích hoạt nó.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerOff" xml:space="preserve">Tắt tiết kiệm điện thiết bị</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Ngăn Windows tắt thiết bị USB, mạng và thiết bị khác để tiết kiệm điện. Áp dụng mọi lúc cho đến khi khôi phục.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Khôi phục tiết kiệm điện thiết bị</sys:String>
@@ -1774,11 +1909,12 @@
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} đã tồn tại: thiết lập đã được ghi lại. Hãy gán cho trò chơi ở trang Quy tắc.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Không thể tạo gói nguồn {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">Chế độ nguồn</sys:String>
-    <sys:String x:Key="PowerPlanView_PowerModeHelp">Áp dụng cho nguồn điện đang dùng (cắm điện hoặc pin). PC này dùng Modern Standby, nơi chế độ quan trọng hơn gói nguồn.</sys:String>
+    <sys:String x:Key="NumberValue_Range">Từ {0} đến {1}</sys:String>
+    <sys:String x:Key="NumberValue_Set">Đặt</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">Nhập một số nguyên từ {0} đến {1}.</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">Tiết kiệm năng lượng tối đa</sys:String>
     <sys:String x:Key="PowerMode_Balanced">Cân bằng</sys:String>
     <sys:String x:Key="PowerMode_Performance">Hiệu suất tốt nhất</sys:String>
-    <sys:String x:Key="PowerMode_Unchanged">Giữ nguyên</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Chế độ nguồn: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows không thay đổi chế độ nguồn.</sys:String>
     <sys:String x:Key="ProcessView_AttentionToggle">Làm nổi bật tiến trình cần kiểm tra</sys:String>

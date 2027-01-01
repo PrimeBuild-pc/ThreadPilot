@@ -182,85 +182,97 @@
 
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">Piani di alimentazione</sys:String>
-    <sys:String x:Key="PowerPlanView_Subtitle">Cambia il piano Windows attivo o importa file .pow.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Piani di alimentazione di Windows</sys:String>
-    <sys:String x:Key="PowerPlanView_SelectActiveTip">Scegli il piano da attivare.</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">Attiva</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Aggiorna i piani</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Aggiorna l'elenco dei piani</sys:String>
-    <sys:String x:Key="PowerPlanView_CustomPowerPlans">Piani di alimentazione personalizzati</sys:String>
-    <sys:String x:Key="PowerPlanView_LocalPlansTip">File .pow locali pronti per essere importati in Windows.</sys:String>
     <sys:String x:Key="PowerPlanView_ImportSelected">Importa</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">Aggiungi file .pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Copia un file .pow nella raccolta di ThreadPilot</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Altri piani?</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlansTooltip">Scopri altri piani di alimentazione della community su Discord.</sys:String>
     <sys:String x:Key="PowerPlanView_Delete">Elimina</sys:String>
-    <sys:String x:Key="PowerPlanView_Active">Attivo</sys:String>
+    <sys:String x:Key="PowerPlanView_CountPlans" xml:space="preserve">Piani: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_Counts" xml:space="preserve">Piani: {0} · Cambi da quando ThreadPilot è aperto: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_InUse" xml:space="preserve">In uso</sys:String>
+    <sys:String x:Key="PowerPlanView_ReturnsTo" xml:space="preserve">Torna se nessuna regola decide</sys:String>
+    <sys:String x:Key="PowerPlanView_MorePrograms" xml:space="preserve">Altri: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramDecides" xml:space="preserve">{0}, decide ora. Apri la regola</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOff" xml:space="preserve">{0}, regola spenta. Apri la regola</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOpen" xml:space="preserve">{0}, aperto. Apri la regola</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramClosed" xml:space="preserve">{0}, non aperto. Apri la regola</sys:String>
+    <sys:String x:Key="PowerPlanView_LostPlans" xml:space="preserve">Piani eliminati</sys:String>
+    <sys:String x:Key="PowerPlanView_MonitoringOff" xml:space="preserve">Monitoraggio spento: il piano resta questo finché non lo cambi tu.</sys:String>
+    <sys:String x:Key="PowerPlanView_ManualStays" xml:space="preserve">Resta finché non apri o chiudi uno di questi programmi, o non cambi una regola</sys:String>
+    <sys:String x:Key="PowerPlanView_Idle" xml:space="preserve">Cambia quando apri uno di questi programmi</sys:String>
+    <sys:String x:Key="PowerPlanView_NoRules" xml:space="preserve">Nessun programma chiede un piano: resta finché non lo cambi</sys:String>
+    <sys:String x:Key="PowerPlanView_RuleOff" xml:space="preserve">La regola di {0} è spenta</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItCloses" xml:space="preserve">Se lo chiudi: {0}, per {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesNoRule" xml:space="preserve">Se lo chiudi: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesStays" xml:space="preserve">Se lo chiudi resta {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfClose" xml:space="preserve">Se chiudi {0}: {1}, per {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseNoRule" xml:space="preserve">Se chiudi {0}: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpen" xml:space="preserve">Se apri {0}: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenFor" xml:space="preserve">Se apri {0}: {1}, per {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameClose" xml:space="preserve">Se chiudi {0} il piano non cambia, decide {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">Se chiudi {0} il piano non cambia</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">Se apri {0} il piano non cambia, decide {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">Se apri {0} il piano non cambia</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseMissing" xml:space="preserve">Se chiudi {0} il piano non cambia: quello che servirebbe non esiste più</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenMissing" xml:space="preserve">Se apri {0} il piano non cambia: quello che servirebbe non esiste più</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">Dalle {0}, per {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">Dalle {0}, scelto da te</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">Dalle {0}, cambiato fuori da ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceNoRule" xml:space="preserve">Dalle {0}, nessuna regola</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceOpened" xml:space="preserve">Dalle {0}, apertura di ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_PastRule" xml:space="preserve">Dalle {0} alle {1}, per {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_PastUser" xml:space="preserve">Dalle {0} alle {1}, scelto da te</sys:String>
+    <sys:String x:Key="PowerPlanView_PastExternal" xml:space="preserve">Dalle {0} alle {1}, cambiato fuori da ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_PastNoRule" xml:space="preserve">Dalle {0} alle {1}, nessuna regola</sys:String>
+    <sys:String x:Key="PowerPlanView_PastOpened" xml:space="preserve">Dalle {0} alle {1}, apertura di ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterShort" xml:space="preserve">CPU al 100%, nessun core a riposo</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsedAndReturn" xml:space="preserve">Eliminare {0} da Windows? Lo chiedono questi programmi: {1}. È anche il piano a cui si torna: senza, le loro regole non cambieranno più il piano e resterà quello in uso. Non si può annullare.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsed" xml:space="preserve">Eliminare {0} da Windows? Lo chiedono questi programmi: {1}. Le loro regole non cambieranno più il piano. Non si può annullare.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteReturn" xml:space="preserve">Eliminare {0} da Windows? È il piano a cui si torna: senza, dopo le regole resterà quello in uso. Non si può annullare.</sys:String>
+    <sys:String x:Key="PowerPlanView_Linked" xml:space="preserve">Ora {0} chiede {1}.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkFailed" xml:space="preserve">Non è stato possibile salvare la regola di {0}.</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeYours" xml:space="preserve">La tua scelta</sys:String>
+    <sys:String x:Key="PowerPlanView_PluggedIn" xml:space="preserve">Da rete</sys:String>
+    <sys:String x:Key="PowerPlanView_OnBattery" xml:space="preserve">A batteria</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeWhenPlugged" xml:space="preserve">Si cambia quando sei in rete</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeOnBattery" xml:space="preserve">Si cambia quando sei a batteria</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedByRule" xml:space="preserve">La chiede una regola. La tua: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedBy" xml:space="preserve">La chiede {0}. La tua: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_Now" xml:space="preserve">adesso</sys:String>
+    <sys:String x:Key="PowerPlanView_Opened" xml:space="preserve">{0}, apertura</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineName" xml:space="preserve">Piani in uso da quando ThreadPilot è aperto</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineHelp" xml:space="preserve">Le frecce leggono un intervallo di tempo alla volta.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkTitle" xml:space="preserve">Quale programma lo chiede?</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkNow" xml:space="preserve">Ora chiede {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkRules" xml:space="preserve">Nuova regola in Regole…</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkShort" xml:space="preserve">Collega un programma</sys:String>
+    <sys:String x:Key="PowerPlanView_WhatItDoes" xml:space="preserve">Cosa fa</sys:String>
+    <sys:String x:Key="PowerPlanView_Rewrite" xml:space="preserve">Riscrivi le impostazioni</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeSubtitle" xml:space="preserve">Su questo PC conta più del piano</sys:String>
+    <sys:String x:Key="PowerPlanView_InUseSuffix" xml:space="preserve">, in uso</sys:String>
+    <sys:String x:Key="PowerPlanView_ResumeMonitoring" xml:space="preserve">Riaccendi il monitoraggio</sys:String>
+    <sys:String x:Key="PowerPlanView_Plan" xml:space="preserve">Piano</sys:String>
+    <sys:String x:Key="PowerPlanView_Programs" xml:space="preserve">Programmi che lo chiedono</sys:String>
+    <sys:String x:Key="PowerPlanView_InWindows" xml:space="preserve">In Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ToAdd" xml:space="preserve">Da aggiungere</sys:String>
+    <sys:String x:Key="PowerPlanView_Create" xml:space="preserve">Crea</sys:String>
+    <sys:String x:Key="PowerPlanView_TurnOff" xml:space="preserve">Disattiva</sys:String>
+    <sys:String x:Key="PowerPlanView_Restore" xml:space="preserve">Ripristina</sys:String>
+    <sys:String x:Key="PowerPlanView_Cancel" xml:space="preserve">Annulla</sys:String>
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Regole</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">Applica le regole quando un programma si avvia o si chiude. Se è fermo, nessuna regola viene applicata.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">Solo da questo percorso</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">Confronta il percorso completo, non solo il nome del file</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">Sfoglia...</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">Scegli un file .exe del PC</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">Per nome, la regola vale per ogni programma con quel nome di file. Per percorso, solo per quel file.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Programmi in esecuzione</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">Usa questo programma</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">Mentre il programma è in esecuzione, Windows usa il piano della regola, per tutto il PC. Alla chiusura torna il piano predefinito, scelto nella scheda Monitoraggio.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">Facoltativa: i core da usare, applicati all'avvio del programma.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">Priorità regola</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">Facoltativa: applicata all'avvio del programma.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">Se sono aperti più programmi con una regola, vale la regola con il numero più alto.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">Aggiungi regola</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">Nuova regola</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">Aggiungi come nuova</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">Annulla la scelta del programma</sys:String>
 
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">Cosa applica ThreadPilot in automatico all'avvio di un processo.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">Piano di alimentazione predefinito</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">Usato quando nessun programma con una regola è in esecuzione. «Piano attivo prima della regola» rimette il piano che c'era, a meno che nel frattempo tu ne abbia scelto un altro.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">Piano attivo prima della regola</sys:String>
 
     <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Ritardo prima del cambio di piano (ms)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Nessuna regola. Scegli un programma e un piano, poi «Aggiungi regola».</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">Monitoraggio</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">Avvia monitoraggio</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">Arresta monitoraggio</sys:String>
 
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">Monitoraggio dell'automazione</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Cambio piano di alimentazione</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Regole dei processi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesDescription">Salvate dalla pagina Processi. Applicate a ogni avvio del processo, con il monitoraggio attivo.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleAdd">Aggiungi regola per tutti i giochi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AllGamesRuleHint">Una sola regola per ogni gioco riconosciuto da ThreadPilot, applicata all'avvio di un gioco e, quando la salvi, ai giochi già in esecuzione. La regola di un singolo gioco prevale, impostazione per impostazione. Per escludere un gioco, aggiungilo a “Giochi da non ottimizzare mai” in Ottimizzazioni &gt; Game Boost; valgono anche i giochi aggiunti lì a mano. I giochi Intel APO mantengono i loro core CPU.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleProcess">Processo</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleApplies">Applica</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMode">Modalità</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleUpdated">Aggiornata</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleDelete">Elimina</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditor">Modifica regola</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCores">Core</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuPriority">Priorità CPU</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMemoryPriority">Priorità memoria</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleIoPriority">Priorità I/O</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleModeLabel">Modalità di assegnazione CPU</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityAfterStart">Ricontrolla una volta l’affinità CPU dopo l’avvio</sys:String>
-    <sys:String x:Key="Rules_AffinityDelaySeconds">Ritardo in secondi (1–3600)</sys:String>
-    <sys:String x:Key="Rules_VerifyAffinityHint">Seleziona i core e la modalità Maschera di affinità. Se l’affinità cambia, il controllo ripristina la maschera salvata.</sys:String>
-    <sys:String x:Key="Rules_InvalidAffinityDelay">Inserisci un numero intero di secondi da 1 a 3600.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulePreventSleep">Impedisci la sospensione mentre il processo è in esecuzione</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEditorHint">Scegli una maschera CPU salvata per i core di questa regola. Le maschere si modificano nella pagina Maschere CPU.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskLabel">Preset maschera CPU (imposta i core; la modalità sopra decide CPU Set o affinità)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleMaskPlaceholder">Mantieni i core attuali</sys:String>
     <sys:String x:Key="Rules_TopologyReviewWarning">Queste regole fissano core di una CPU diversa da quella in uso, quindi la loro selezione potrebbe non significare più ciò che significava al salvataggio: {0}. Reimposta i loro core con una maschera salvata qui sotto.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleSave">Salva modifiche</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_NoSavedRules">Nessuna regola di processo salvata. Fai clic destro su un processo nella pagina Processi e scegli Regole per salvarne una.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">Programma</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">Piano di alimentazione</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">Maschera CPU</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Description">Descrizione</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">Processi</sys:String>
@@ -394,39 +406,34 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">Impostazioni</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">Le modifiche hanno effetto dopo il salvataggio. Lingua e tema si vedono subito in anteprima.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">Notifiche</sys:String>
-    <sys:String x:Key="SettingsView_EnableNotifications">Abilita notifiche</sys:String>
-    <sys:String x:Key="SettingsView_NotificationLevel">Livello di notifica</sys:String>
+    <sys:String x:Key="SettingsView_EnableNotifications">Notifiche</sys:String>
+    <sys:String x:Key="SettingsView_NotificationLevel">Livello</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelAll">Tutte</sys:String>
-    <sys:String x:Key="SettingsView_NotificationLevelWarningsErrors">Solo avvisi ed errori</sys:String>
+    <sys:String x:Key="SettingsView_NotificationLevelWarningsErrors">Avvisi ed errori</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelSilent">Silenzioso</sys:String>
-    <sys:String x:Key="SettingsView_QuietDuringGameBoost">Durante Game Boost invia le notifiche in silenzio al Centro notifiche</sys:String>
-    <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Apri le impostazioni notifiche di Windows</sys:String>
+    <sys:String x:Key="SettingsView_QuietDuringGameBoost">Silenziose in Game Boost</sys:String>
+    <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Suono e durata</sys:String>
     <sys:String x:Key="SettingsView_WindowsNotificationsHint">Suono, durata e priorità si regolano in Windows.</sys:String>
-    <sys:String x:Key="SettingsView_EnableToast">Notifiche di Windows per gli eventi automatici</sys:String>
-    <sys:String x:Key="SettingsView_NotificationTypes">Tipi di notifica</sys:String>
-    <sys:String x:Key="SettingsView_NotifyPowerPlan">Modifiche al piano di alimentazione</sys:String>
-    <sys:String x:Key="SettingsView_NotifyProcess">Eventi di monitoraggio dei processi</sys:String>
-    <sys:String x:Key="SettingsView_NotifyError">Notifiche di errore</sys:String>
-    <sys:String x:Key="SettingsView_NotifyGameBoost">Notifiche Game Boost</sys:String>
-    <sys:String x:Key="SettingsView_TestNotification">Notifica di prova</sys:String>
+    <sys:String x:Key="SettingsView_EnableToast">Anche notifiche di Windows</sys:String>
+    <sys:String x:Key="SettingsView_NotifyPowerPlan">Cambi di piano</sys:String>
+    <sys:String x:Key="SettingsView_NotifyProcess">Processi</sys:String>
+    <sys:String x:Key="SettingsView_NotifyError">Errori</sys:String>
+    <sys:String x:Key="SettingsView_NotifyGameBoost">Game Boost</sys:String>
+    <sys:String x:Key="SettingsView_TestNotification">Invia una prova</sys:String>
 
-    <sys:String x:Key="SettingsView_SystemTray">Area di notifica</sys:String>
-    <sys:String x:Key="SettingsView_ShowTrayIcon">Mostra l'icona nell'area di notifica</sys:String>
-    <sys:String x:Key="SettingsView_MinimizeToTray">Riduci a icona nell'area di notifica</sys:String>
-    <sys:String x:Key="SettingsView_CloseToTray">Alla chiusura, resta nell'area di notifica invece di uscire</sys:String>
-    <sys:String x:Key="SettingsView_StartMinimized">All'avvio di Windows, apri ridotto a icona nell'area di notifica</sys:String>
-    <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Annulla le modifiche ai processi all'uscita</sys:String>
+    <sys:String x:Key="SettingsView_ShowTrayIcon">Icona nell'area di notifica</sys:String>
+    <sys:String x:Key="SettingsView_MinimizeToTray">Riduci nell'area di notifica</sys:String>
+    <sys:String x:Key="SettingsView_CloseToTray">Resta aperto se premi la X</sys:String>
+    <sys:String x:Key="SettingsView_StartMinimized">Apri ridotto a icona</sys:String>
+    <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Annulla le modifiche all'uscita</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Ripristina le assegnazioni CPU e le priorità modificate da ThreadPilot quando l'app viene chiusa.</sys:String>
 
-    <sys:String x:Key="SettingsView_BasicPreferences">Generale</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">Avvia con Windows</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">Avvia automaticamente ThreadPilot all'avvio di Windows</sys:String>
-    <sys:String x:Key="SettingsView_LowImpactMode">Modalità a basso impatto in background</sys:String>
+    <sys:String x:Key="SettingsView_LowImpactMode">Basso impatto in background</sys:String>
     <sys:String x:Key="SettingsView_LowImpactDescription">Abbassa la priorità di ThreadPilot quando è ridotto a icona o nell'area di notifica.</sys:String>
 
-    <sys:String x:Key="SettingsView_UseDarkTheme">Usa il tema scuro</sys:String>
     <sys:String x:Key="SettingsView_ThemeDescription">Applica il tema scuro o chiaro a tutta l'app.</sys:String>
 
     <sys:String x:Key="SettingsView_Language">Lingua</sys:String>
@@ -452,50 +459,42 @@
     <sys:String x:Key="SettingsView_LanguageUkUa">Українська (Ukrainian)</sys:String>
     <sys:String x:Key="SettingsView_LanguageDescription">Cambia la lingua di tutta l'interfaccia.</sys:String>
 
-    <sys:String x:Key="SettingsView_RulesAutomation">Regole e automazione</sys:String>
     <sys:String x:Key="SettingsView_TabRules">Regole e CPU</sys:String>
-    <sys:String x:Key="SettingsView_ApplyOnStart">Applica le regole salvate quando si avvia un processo corrispondente</sys:String>
+    <sys:String x:Key="SettingsView_ApplyOnStart">Applica le regole all'avvio</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">Applica le regole attive mentre ThreadPilot è in esecuzione. Non installa un servizio di Windows e non usa il Registro di sistema (IFEO).</sys:String>
-    <sys:String x:Key="SettingsView_CommandLineControl">Controllo da riga di comando (tp)</sys:String>
+    <sys:String x:Key="SettingsView_CommandLineControl">Comando tp nel terminale</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControlDescription">Permette al comando tp di leggere ThreadPilot da qualsiasi terminale. Le modifiche da tp richiedono un terminale amministratore e vengono registrate nel registro attività.</sys:String>
-    <sys:String x:Key="SettingsView_EnableWmi">Abilita gli eventi di processo WMI</sys:String>
+    <sys:String x:Key="SettingsView_EnableWmi">Eventi di processo WMI</sys:String>
     <sys:String x:Key="SettingsView_WmiDescription">Usa Strumentazione gestione Windows (WMI) per rilevare l'avvio e la chiusura dei processi.</sys:String>
-    <sys:String x:Key="SettingsView_EnableFallback">Abilita il polling di riserva</sys:String>
+    <sys:String x:Key="SettingsView_EnableFallback">Controllo di riserva</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Controlla i processi a intervalli regolari quando gli eventi WMI non funzionano.</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">Intervallo di aggiornamento dell'elenco Processi</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">Intervallo del polling di riserva</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">Aggiorna l'elenco ogni</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">Controlla ogni</sys:String>
 
     <sys:String x:Key="SettingsView_Advanced">Avanzate</sys:String>
-    <sys:String x:Key="SettingsView_NotificationHistory">Abilita la cronologia delle notifiche</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">Elementi massimi della cronologia</sys:String>
-    <sys:String x:Key="SettingsView_DebugLogging">Abilita la registrazione di debug</sys:String>
-    <sys:String x:Key="SettingsView_PerformanceCounters">Abilita i contatori delle prestazioni</sys:String>
+    <sys:String x:Key="SettingsView_NotificationHistory">Cronologia</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">Elementi al massimo</sys:String>
+    <sys:String x:Key="SettingsView_DebugLogging">Registro di debug</sys:String>
+    <sys:String x:Key="SettingsView_PerformanceCounters">Contatori delle prestazioni</sys:String>
 
-    <sys:String x:Key="SettingsView_SomethingWrong">Qualcosa non va?</sys:String>
-    <sys:String x:Key="SettingsView_DiscordDescription">Entra nella community Discord di ThreadPilot per assistenza e discussioni.</sys:String>
-    <sys:String x:Key="SettingsView_OpenDiscord">Apri Discord</sys:String>
-    <sys:String x:Key="SettingsView_IssuesDescription">Segnala bug o comportamenti anomali tramite GitHub Issues.</sys:String>
+    <sys:String x:Key="SettingsView_OpenDiscord">Chiedi su Discord</sys:String>
     <sys:String x:Key="SettingsView_ReportIssue">Segnala un problema</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">Pulisci prima di disinstallare</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">Rimuovi i dati esterni e ripristina Windows prima di rimuovere il pacchetto Store.</sys:String>
-    <sys:String x:Key="SettingsView_About">Informazioni</sys:String>
     <sys:String x:Key="SettingsView_Copyright">Copyright © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">Licenza: AGPLv3</sys:String>
-    <sys:String x:Key="SettingsView_CheckUpdates">Controlla gli aggiornamenti</sys:String>
-    <sys:String x:Key="SettingsView_DownloadInstallUpdate">Scarica e installa l'aggiornamento</sys:String>
-    <sys:String x:Key="SettingsView_EnableAutomaticUpdateChecks">Controlla automaticamente all'avvio</sys:String>
-    <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Includi le versioni di anteprima</sys:String>
-    <sys:String x:Key="SettingsView_LatestVersion">Ultima versione:</sys:String>
-    <sys:String x:Key="SettingsView_LastUpdateCheck">Ultimo controllo:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">Usa le versioni ufficiali pubblicate su GitHub.</sys:String>
+    <sys:String x:Key="SettingsView_CheckUpdates">Controlla ora</sys:String>
+    <sys:String x:Key="SettingsView_DownloadInstallUpdate">Scarica e installa</sys:String>
+    <sys:String x:Key="SettingsView_EnableAutomaticUpdateChecks">Controlla all'avvio</sys:String>
+    <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Versioni di anteprima</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">Usa le versioni ufficiali su GitHub. Ultima versione: {0}. Ultimo controllo: {1}.</sys:String>
 
-    <sys:String x:Key="SettingsView_ResetDefaults">Ripristina le impostazioni predefinite</sys:String>
+    <sys:String x:Key="SettingsView_ResetDefaults">Tutto predefinito</sys:String>
     <sys:String x:Key="SettingsView_ResetDescription">Riporta tutte le impostazioni ai valori iniziali, comprese lingua, scorciatoie ed elenchi di Game Boost. Regole e maschere restano. Diventa definitivo quando salvi.</sys:String>
-    <sys:String x:Key="SettingsView_ExportConfig">Esporta configurazione</sys:String>
-    <sys:String x:Key="SettingsView_ImportConfig">Importa configurazione</sys:String>
+    <sys:String x:Key="SettingsView_ExportConfig">Esporta</sys:String>
+    <sys:String x:Key="SettingsView_ImportConfig">Importa</sys:String>
     <sys:String x:Key="SettingsView_BackupDescription">Salva impostazioni e regole in un file, oppure riprendile da un file.</sys:String>
-    <sys:String x:Key="SettingsView_SaveSettings">Salva impostazioni</sys:String>
-    <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
+    <sys:String x:Key="SettingsView_SaveSettings">Salva</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">Tema cambiato in {0}.</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangeFailedFormat">Impossibile modificare il tema in {0}.</sys:String>
     <sys:String x:Key="Settings_StatusLanguageChangedFormat">Lingua modificata in {0}.</sys:String>
@@ -766,9 +765,7 @@
     <sys:String x:Key="Notification_AutomationMonitoringEnabledMessage">L'automazione delle regole dei processi e la gestione del piano di alimentazione sono state abilitate.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringDisabledMessage">Il monitoraggio dell'automazione è disabilitato finché non lo riabiliti. Le regole automatiche dei processi non verranno eseguite.</sys:String>
     <sys:String x:Key="Notification_AutomationMonitoringToggleFailed">Impossibile modificare il monitoraggio dell'automazione.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStarting">Avvio del monitoraggio dell'automazione...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusEnabled">Monitoraggio dell'automazione abilitato.</sys:String>
-    <sys:String x:Key="AutomationMonitoring_StatusStopping">Arresto del monitoraggio dell'automazione...</sys:String>
     <sys:String x:Key="AutomationMonitoring_StatusDisabled">Monitoraggio dell'automazione disabilitato.</sys:String>
     <sys:String x:Key="Notification_SettingsSavedTitle">Impostazioni salvate</sys:String>
     <sys:String x:Key="Notification_SettingsSavedMessage">Le impostazioni dell'applicazione sono state salvate correttamente</sys:String>
@@ -778,9 +775,7 @@
     <sys:String x:Key="Notification_TestNotificationMessage">Questa è una notifica di prova per verificare che le tue impostazioni funzionino correttamente.</sys:String>
 
     <!-- Assegnazione CPU -->
-    <sys:String x:Key="SettingsView_CpuAssignment">Assegnazione CPU</sys:String>
-    <sys:String x:Key="SettingsView_DefaultCpuAssignment">Assegnazione CPU predefinita</sys:String>
-    <sys:String x:Key="SettingsView_CpuAssignmentTooltip">Scegli come le nuove azioni manuali e le regole assegnano le CPU selezionate.</sys:String>
+    <sys:String x:Key="SettingsView_DefaultCpuAssignment">Assegnazione</sys:String>
     <sys:String x:Key="CpuAssignmentMode_AffinityMask">Maschera di affinità</sys:String>
     <sys:String x:Key="CpuAssignmentMode_AffinityMaskTooltip">Vincolo rigido. Le selezioni multi-group vengono applicate per thread; i nuovi thread sono coperti quando il monitoraggio automatico è attivo.</sys:String>
     <sys:String x:Key="CpuAssignmentMode_IdealProcessor">Processore ideale</sys:String>
@@ -792,9 +787,9 @@
     <sys:String x:Key="SettingsView_CpuAssignmentDescription">Usata dalle nuove azioni e regole, a meno che una regola salvata non ne indichi un'altra.</sys:String>
     <sys:String x:Key="SettingsView_ReservedCpuSetsWarning">I CPU Set riservati sono qui in sola lettura. Sono globali, richiedono un riavvio e sono destinati a dispositivi Soft Real-Time dedicati; una configurazione incompleta può causare malfunzionamenti seri.</sys:String>
     <sys:String x:Key="SettingsView_ReservedCpuSetsTooltip">ThreadPilot non modifica ReservedCpuSets. Le modalità per processo sopra indicate sono indipendenti da questa configurazione globale di Windows.</sys:String>
-    <sys:String x:Key="SettingsView_ReservedCpuSetsUnknown">CPU Set riservati: stato non disponibile.</sys:String>
-    <sys:String x:Key="SettingsView_ReservedCpuSetsNone">CPU Set riservati: nessuno rilevato.</sys:String>
-    <sys:String x:Key="SettingsView_ReservedCpuSetsDetectedFormat">CPU Set riservati rilevati sui processori logici: {0}.</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSetsUnknown">Non disponibile</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSetsNone">Nessuno</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSetsDetectedFormat">CPU {0}</sys:String>
     <sys:String x:Key="ProcessView_CpuAssignmentMode">Modalità di assegnazione CPU</sys:String>
     <sys:String x:Key="ProcessView_CpuAssignmentModeTooltip">Questa modalità in sospeso segue la regola corrispondente, se presente; altrimenti usa il valore predefinito globale.</sys:String>
 
@@ -813,12 +808,10 @@
     <sys:String x:Key="ProcessView_AutomationPaused">Automazione in pausa. Le modifiche manuali funzionano; le regole salvate non vengono applicate finché il monitoraggio non riprende.</sys:String>
     <sys:String x:Key="ProcessView_UndoPriority">Annulla ultima modifica</sys:String>
     <sys:String x:Key="ProcessView_VisibleCountSuffix">processi visibili</sys:String>
-    <sys:String x:Key="Rules_PendingChanges">Modifiche non salvate</sys:String>
     <sys:String x:Key="ProcessView_PriorityRestored">Impostazioni precedenti ripristinate.</sys:String>
 
     <!-- Efficiency mode (EcoQoS) -->
     <sys:String x:Key="ProcessView_SetEfficiencyMode">Modalità efficienza (EcoQoS)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode">Modalità efficienza (EcoQoS)</sys:String>
     <sys:String x:Key="ProcessView_EfficiencyModeTooltip">Attiva: Windows esegue il processo a frequenze più basse e preferisce i core efficienti. Disattivata: Windows non lo rallenta mai. A differenza del Task Manager, la priorità CPU non cambia. Nessun effetto se il power throttling di Windows è disattivato nelle Ottimizzazioni.</sys:String>
     <sys:String x:Key="EfficiencyMode_SystemManaged">Decide Windows</sys:String>
     <sys:String x:Key="EfficiencyMode_On">Attiva (EcoQoS)</sys:String>
@@ -836,46 +829,209 @@
     <sys:String x:Key="ProcessView_RowMemory">Memoria</sys:String>
     <sys:String x:Key="ProcessView_RowIo">I/O</sys:String>
     <sys:String x:Key="ProcessView_RowEfficiency">Efficienza</sys:String>
-    <sys:String x:Key="Rules_NotSet">Non impostata</sys:String>
+    <sys:String x:Key="CoreMap_NotTouched">Non toccati</sys:String>
+    <sys:String x:Key="CoreMap_NoneChosen">Nessun core scelto</sys:String>
+    <sys:String x:Key="CoreMap_WithoutCore0">Senza core 0</sys:String>
+    <sys:String x:Key="CoreMap_All">Tutti</sys:String>
+    <sys:String x:Key="CoreMap_Cores">Core {0}</sys:String>
+    <sys:String x:Key="CoreStrip_CountsName">Programmi aperti per core</sys:String>
+    <sys:String x:Key="CoreStrip_CountsHelp">Le frecce leggono un core alla volta.</sys:String>
+    <sys:String x:Key="CoreStrip_EditHelp">Le frecce spostano, Spazio cambia, Maiusc con una freccia estende.</sys:String>
+    <sys:String x:Key="CoreStrip_Chosen">Core {0} scelto</sys:String>
+    <sys:String x:Key="CoreStrip_NotChosen">Core {0} non scelto</sys:String>
+    <sys:String x:Key="CoreStrip_Value">{0}. {1}</sys:String>
+    <sys:String x:Key="CoreStrip_Count">Core {0}, programmi aperti: {1}</sys:String>
     <sys:String x:Key="Rules_ChangedExternally">Regola modificata dalla riga di comando: salvando la sovrascrivi.</sys:String>
     <sys:String x:Key="GameBoost_ListsChangedExternally">Liste di Game Boost modificate dalla riga di comando: salvando le sovrascrivi.</sys:String>
     <sys:String x:Key="Rules_AppliesKeepAwake">tiene acceso il PC</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriority">Fai applicare la priorità a Windows quando ThreadPilot è chiuso</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint">Vale per ogni programma con questo nome di file, in qualsiasi cartella. Solo priorità CPU e priorità I/O fino a Normale; tutto il resto richiede ancora ThreadPilot. Antivirus o anti-cheat possono reagire a questa impostazione di Windows.</sys:String>
     <sys:String x:Key="Rules_AppliesViaWindows">priorità impostata anche da Windows</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoad">Applica la priorità CPU solo sotto carico prolungato</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint">La priorità cambia quando il programma usa almeno questa quota di tutti i processori per il tempo indicato, e torna com'era quando il carico resta sotto la soglia per altrettanto. Le altre impostazioni si applicano all'avvio. Controllo ogni 10 secondi mentre ThreadPilot è in esecuzione.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent">Carico CPU (% di tutti i processori)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds">Per almeno (secondi)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview">Solo anteprima: registra quando agirebbe, senza modificare nulla</sys:String>
-    <sys:String x:Key="Rules_AppliesCpuLoad">CPU {0} oltre il {1}% di carico per {2} s</sys:String>
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (anteprima)</sys:String>
-    <sys:String x:Key="Rules_AppliesNothing">niente</sys:String>
     <sys:String x:Key="Rules_Unnamed">(senza nome)</sys:String>
     <sys:String x:Key="Rules_AllGames">Tutti i giochi</sys:String>
-    <sys:String x:Key="Rules_StatusNotApplied">Non ancora applicata</sys:String>
+    <sys:String x:Key="Rules_SavedMasks">Salvate</sys:String>
+    <sys:String x:Key="Rules_ColPriority">Priorità CPU</sys:String>
+    <sys:String x:Key="Rules_ColPlan">Piano</sys:String>
+    <sys:String x:Key="Rules_EnergyMode">Modalità risparmio energia</sys:String>
+    <sys:String x:Key="Rules_Memory">Priorità memoria</sys:String>
+    <sys:String x:Key="Rules_Io">Priorità I/O</sys:String>
+    <sys:String x:Key="Rules_Efficiency">Efficienza</sys:String>
+    <sys:String x:Key="Rules_Timing">Cambia priorità</sys:String>
+    <sys:String x:Key="Rules_TimingHelp">Da Windows, sempre: vale anche con ThreadPilot chiuso, per ogni programma con questo nome. Antivirus o anti-cheat possono reagire.</sys:String>
+    <sys:String x:Key="Rules_TimingStart">All'avvio</sys:String>
+    <sys:String x:Key="Rules_TimingLoad">Sotto carico</sys:String>
+    <sys:String x:Key="Rules_TimingWindows">Da Windows, sempre</sys:String>
+    <sys:String x:Key="Rules_CpuLoad">Carico CPU</sys:String>
+    <sys:String x:Key="Rules_AboveFormat">Oltre {0}%</sys:String>
+    <sys:String x:Key="Rules_ForAtLeast">Per almeno</sys:String>
+    <sys:String x:Key="Rules_SecondsFormat">{0} s</sys:String>
+    <sys:String x:Key="Rules_AboveThreshold">Sopra la soglia</sys:String>
+    <sys:String x:Key="Rules_PreviewOnly">Solo anteprima</sys:String>
+    <sys:String x:Key="Rules_Acts">Agisce</sys:String>
+    <sys:String x:Key="Rules_PcSleep">Sospensione PC</sys:String>
+    <sys:String x:Key="Rules_SleepAllowed">Permessa</sys:String>
+    <sys:String x:Key="Rules_SleepBlocked">Impedita</sys:String>
+    <sys:String x:Key="Rules_AppliesTo">Vale per</sys:String>
+    <sys:String x:Key="Rules_AnyPath">Qualsiasi percorso</sys:String>
+    <sys:String x:Key="Rules_ThisPath">Solo questo percorso</sys:String>
+    <sys:String x:Key="Rules_Assignment">Assegnazione</sys:String>
+    <sys:String x:Key="Rules_Recheck">Ricontrolla i core</sys:String>
+    <sys:String x:Key="Rules_RecheckFormat">Dopo {0} s</sys:String>
+    <sys:String x:Key="Rules_Never">Mai</sys:String>
+    <sys:String x:Key="Rules_Color">Colore in Processi</sys:String>
+    <sys:String x:Key="Rules_NoColor">Nessuno</sys:String>
+    <sys:String x:Key="Rules_Note">Nota</sys:String>
+    <sys:String x:Key="Rules_ProgramName">Nome del programma</sys:String>
+    <sys:String x:Key="Rules_Browse">Sfoglia…</sys:String>
+    <sys:String x:Key="Rules_OpenPrograms">Programmi aperti…</sys:String>
+    <sys:String x:Key="Rules_SaveAsNew">Salva come nuova regola</sys:String>
+    <sys:String x:Key="Rules_ApplyNow">Applica ora</sys:String>
+    <sys:String x:Key="Rules_MoreOptions">Altre opzioni</sys:String>
+    <sys:String x:Key="Rules_Delete">Elimina</sys:String>
+    <sys:String x:Key="Rules_Cancel">Annulla</sys:String>
+    <sys:String x:Key="Rules_Save">Salva</sys:String>
+    <sys:String x:Key="Rules_DragHandle">Trascina per cambiare la precedenza (Alt+Su, Alt+Giù)</sys:String>
+    <sys:String x:Key="Rules_Unchanged">Non cambia</sys:String>
+    <sys:String x:Key="Rules_Monitoring">Monitoraggio</sys:String>
+    <sys:String x:Key="Rules_NewRule">Nuova regola</sys:String>
+    <sys:String x:Key="Rules_Undo">Annulla</sys:String>
+    <sys:String x:Key="Rules_ColProgram">Programma</sys:String>
+    <sys:String x:Key="Rules_OpenPerCore">Programmi aperti per core</sys:String>
+    <sys:String x:Key="Rules_GroupPlan">Cambiano il piano di tutto il PC</sys:String>
+    <sys:String x:Key="Rules_GroupPlanNote">Tra i programmi aperti decide il più in alto</sys:String>
+    <sys:String x:Key="Rules_NoneOpen">Nessuno di questi è aperto</sys:String>
+    <sys:String x:Key="Rules_DelayFormat">Il cambio aspetta {0} ms</sys:String>
+    <sys:String x:Key="Rules_ReturnPlan">Piano a cui tornare</sys:String>
+    <sys:String x:Key="Rules_GroupOwn">Valgono solo per il loro programma</sys:String>
+    <sys:String x:Key="Rules_Empty">Nessuna regola per ora. Parti dal nome di un programma.</sys:String>
+    <sys:String x:Key="Rules_AddPlaceholder">Scrivi il nome di un programma o scegli tra quelli aperti</sys:String>
+    <sys:String x:Key="Rules_Suggestions">Aperti adesso, senza regola</sys:String>
+    <sys:String x:Key="Rules_CoresFromMasks">Dalla pagina Maschere CPU</sys:String>
+    <sys:String x:Key="Rules_CoresAlone">Non toccare i core</sys:String>
+    <sys:String x:Key="Rules_MoveUp">Sposta su</sys:String>
+    <sys:String x:Key="Rules_MoveDown">Sposta giù</sys:String>
+    <sys:String x:Key="Rules_MoveTop">Sposta in cima</sys:String>
+    <sys:String x:Key="Rules_CreateFor">Crea la regola per «{0}»</sys:String>
+    <sys:String x:Key="Rules_CoreUnused">Core {0}: nessun programma aperto con una regola</sys:String>
+    <sys:String x:Key="Rules_CoreUsedBy">Core {0}: {1}</sys:String>
+    <sys:String x:Key="Rules_PlanStays">Il piano non cambia: {0} è aperto e sta più in alto.</sys:String>
+    <sys:String x:Key="Rules_MoveAbove">Sposta sopra {0}</sys:String>
+    <sys:String x:Key="Rules_NoCoreChosen">Scegli almeno un core, oppure «Non toccare i core».</sys:String>
+    <sys:String x:Key="Rules_SayWindows">Antivirus o anti-cheat possono reagire alla priorità data da Windows.</sys:String>
+    <sys:String x:Key="Rules_SayAllGames">La regola di un singolo gioco prevale, voce per voce. Per escluderne uno: Ottimizzazioni, Game Boost.</sys:String>
+    <sys:String x:Key="Rules_MonitoringOff">Monitoraggio spento: nessuna regola viene applicata.</sys:String>
+    <sys:String x:Key="Rules_ChosenByHand">Piano scelto da te: {0}. Resta finché non apri o chiudi uno di questi programmi, o non cambi una regola.</sys:String>
+    <sys:String x:Key="Rules_Summary">Regole: {0} · Programmi aperti: {1} · Applicate: {2} · Non riuscite: {3}</sys:String>
+    <sys:String x:Key="Rules_DraftOpen">Bozza: vale quando salvi</sys:String>
+    <sys:String x:Key="Rules_DraftClosed">Bozza da salvare</sys:String>
+    <sys:String x:Key="Rules_PriorityWaiting">Priorità in attesa</sys:String>
+    <sys:String x:Key="Rules_Off">Spenta</sys:String>
+    <sys:String x:Key="Rules_WaitingForMonitoring">In attesa del monitoraggio</sys:String>
+    <sys:String x:Key="Rules_AppliedAt">Applicata alle {0}</sys:String>
+    <sys:String x:Key="Rules_GamesWithoutRule">Solo giochi senza regola</sys:String>
+    <sys:String x:Key="Rules_Open">Aperto</sys:String>
+    <sys:String x:Key="Rules_NotOpen">Non aperto</sys:String>
+    <sys:String x:Key="Rules_DecidingNow">Decide adesso</sys:String>
+    <sys:String x:Key="Rules_NextInLine">Aperto, è il prossimo</sys:String>
+    <sys:String x:Key="Rules_AboveLoad">Con CPU oltre {0}%</sys:String>
+    <sys:String x:Key="Rules_OverriddenCores">La regola di processo chiede {0}: resta senza effetto finché c'è la maschera della regola del piano.</sys:String>
+    <sys:String x:Key="Rules_OverriddenPriority">La regola di processo chiede la priorità {0}: resta senza effetto finché la regola del piano ne imposta un'altra.</sys:String>
+    <sys:String x:Key="Rules_Updated">Aggiornata: {0}</sys:String>
+    <sys:String x:Key="Rules_InUseNow">In uso adesso</sys:String>
+    <sys:String x:Key="Rules_ErrorApplying">Impossibile applicare la regola: {0}</sys:String>
+    <sys:String x:Key="Rules_Deleted">Regola di {0} eliminata.</sys:String>
+    <sys:String x:Key="Rules_NothingChosen">Scegli i core, una priorità o un piano prima di salvare.</sys:String>
+    <sys:String x:Key="Rules_PlanBefore">Il piano di prima</sys:String>
+    <sys:String x:Key="Rules_ClearPath">Togli il percorso</sys:String>
+    <sys:String x:Key="Rules_LastApplied">Ultima applicazione: {0}</sys:String>
+    <sys:String x:Key="Rules_LastAttempt">Ultimo tentativo: {0}</sys:String>
+    <sys:String x:Key="Rules_CaptionLevel">{0} {1}</sys:String>
+    <sys:String x:Key="Rules_Level_VeryLow">Molto bassa</sys:String>
+    <sys:String x:Key="Rules_Level_Low">Bassa</sys:String>
+    <sys:String x:Key="Rules_Level_BelowNormal">Sotto la norma</sys:String>
+    <sys:String x:Key="Rules_Level_Normal">Normale</sys:String>
+    <sys:String x:Key="Rules_Level_Medium">Media</sys:String>
+    <sys:String x:Key="Rules_Level_AboveNormal">Sopra la norma</sys:String>
+    <sys:String x:Key="Rules_Level_High">Alta</sys:String>
+    <sys:String x:Key="Rules_DecidingNowWith">Decide adesso: {0}</sys:String>
+    <sys:String x:Key="Rules_NoPlanForAllGames">La regola per tutti i giochi non può cambiare il piano.</sys:String>
+    <sys:String x:Key="Rules_NameTaken">{0} ha già una regola di piano: modifica quella.</sys:String>
+    <sys:String x:Key="Rules_ModeNeedsPlan">Scegli prima un piano: la modalità energia va insieme al piano.</sys:String>
+    <sys:String x:Key="Rules_OverriddenLoad">La regola di processo ha anche una condizione di carico (sopra il {0}% di CPU). Resta com'è; la priorità qui sopra è quella della regola di piano.</sys:String>
+    <sys:String x:Key="Rules_OverriddenWindows">La regola di processo chiede anche a Windows di impostare la priorità. Resta com'è; la priorità qui sopra è quella della regola di piano.</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Applicata</sys:String>
-    <sys:String x:Key="Rules_StatusDisabled">Disabilitata</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">Non riuscita: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">accesso negato</sys:String>
     <sys:String x:Key="Rules_StatusProtected">bloccata dalla protezione del processo</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">Scorciatoie</sys:String>
     <sys:String x:Key="SettingsView_ShortcutsDescription">Funzionano in qualsiasi programma. Seleziona una combinazione per modificarla.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Mostra o nascondi ThreadPilot</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutMonitoring">Attiva o disattiva il monitoraggio automatico</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutPerformance">Passa al piano Prestazioni elevate</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutMonitoring">Accendi o spegni il monitoraggio</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutPerformance">Passa a Prestazioni elevate</sys:String>
     <sys:String x:Key="SettingsView_ShortcutOpenTrayMenu">Apri il menu dell'area di notifica</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutTweaks">Apri Ottimizzazioni di sistema</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutApplyGameMask">Applica la maschera CPU al gioco in primo piano</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutClearGameMask">Rimuovi la maschera CPU dal gioco in primo piano</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMask">Maschera CPU per la scorciatoia</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Usata dalla scorciatoia «Applica la maschera CPU al gioco in primo piano». Se non ne scegli una, quella scorciatoia non applica nulla.</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutKey">Tasto della scorciatoia</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutTweaks">Apri Ottimizzazioni</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutApplyGameMask">Applica la maschera al gioco in uso</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutClearGameMask">Togli la maschera al gioco in uso</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMask">Maschera da applicare</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Usa la maschera scelta qui sotto. Resta spenta finché non ne scegli una.</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">Impossibile usare {0}. Scegli un tasto con un modificatore e una combinazione disponibile.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>
     <sys:String x:Key="SettingsView_ShortcutAlt">Alt</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShift">Maiusc</sys:String>
     <sys:String x:Key="SettingsView_ShortcutWin">Win</sys:String>
+    <sys:String x:Key="SettingsView_Theme">Tema</sys:String>
+    <sys:String x:Key="SettingsView_ReservedCpuSets">CPU Set riservati</sys:String>
+    <sys:String x:Key="SettingsView_On">Acceso</sys:String>
+    <sys:String x:Key="SettingsView_Off">Spento</sys:String>
+    <sys:String x:Key="SettingsView_None">Nessuna</sys:String>
+    <sys:String x:Key="SettingsView_OnlyDifferent">Solo le diverse</sys:String>
+    <sys:String x:Key="SettingsView_Search">Cerca (Ctrl+F)</sys:String>
+    <sys:String x:Key="SettingsView_SearchName">Cerca nelle impostazioni</sys:String>
+    <sys:String x:Key="SettingsView_DifferentCount">Diverse dal predefinito: {0} su {1}</sys:String>
+    <sys:String x:Key="SettingsView_FoundCount">Voci trovate: {0}</sys:String>
+    <sys:String x:Key="SettingsView_PendingCount">Modifiche da salvare: {0}</sys:String>
+    <sys:String x:Key="SettingsView_UndoAll">Annulla tutte</sys:String>
+    <sys:String x:Key="SettingsView_Undo">Annulla: {0}</sys:String>
+    <sys:String x:Key="SettingsView_Restore">Ripristina {0}: {1}</sys:String>
+    <sys:String x:Key="SettingsView_OtherChanges">Altre modifiche non elencate qui</sys:String>
+    <sys:String x:Key="SettingsView_RecordPrompt">Premi i tasti</sys:String>
+    <sys:String x:Key="SettingsView_RecordHint">Premi la nuova combinazione, con almeno Ctrl, Alt, Maiusc o Win. Esc annulla.</sys:String>
+    <sys:String x:Key="SettingsView_RecordNeedsModifier">Serve almeno Ctrl, Alt, Maiusc o Win insieme a una lettera, un numero o un tasto F.</sys:String>
+    <sys:String x:Key="SettingsView_RecordConflict">{0} è già usata: {1}.</sys:String>
+    <sys:String x:Key="SettingsView_LicenseLink">Licenza</sys:String>
+    <sys:String x:Key="SettingsView_Version">Versione {0}</sys:String>
+    <sys:String x:Key="SettingsView_VersionLatest">Versione {0}, la più recente</sys:String>
+    <sys:String x:Key="SettingsView_VersionAvailable">Disponibile la versione {0}</sys:String>
+    <sys:String x:Key="SettingsView_StartMinimizedHelp">All'avvio di Windows resta nell'area di notifica, senza aprire la finestra.</sys:String>
+    <sys:String x:Key="SettingsView_ShowTrayIconHelp">Mostra ThreadPilot accanto all'orologio.</sys:String>
+    <sys:String x:Key="SettingsView_MinimizeToTrayHelp">Riducendo a icona, la finestra sparisce dalla barra delle applicazioni.</sys:String>
+    <sys:String x:Key="SettingsView_CloseToTrayHelp">Chiudendo la finestra ThreadPilot resta nell'area di notifica e continua ad applicare le regole.</sys:String>
+    <sys:String x:Key="SettingsView_PollingIntervalHelp">Da 1 a 30 secondi. Un intervallo breve consuma un po' di più.</sys:String>
+    <sys:String x:Key="SettingsView_FallbackIntervalHelp">Intervallo del controllo di riserva, da 5 a 60 secondi.</sys:String>
+    <sys:String x:Key="SettingsView_EnableNotificationsHelp">Accende o spegne tutti gli avvisi di ThreadPilot.</sys:String>
+    <sys:String x:Key="SettingsView_NotificationLevelHelp">Quali avvisi mostrare.</sys:String>
+    <sys:String x:Key="SettingsView_EnableToastHelp">Usa le notifiche di Windows per gli eventi automatici.</sys:String>
+    <sys:String x:Key="SettingsView_QuietHelp">Durante Game Boost vanno nel Centro notifiche senza comparire sopra il gioco.</sys:String>
+    <sys:String x:Key="SettingsView_NotifyTypeHelp">Ti avvisa per questo tipo di evento.</sys:String>
+    <sys:String x:Key="SettingsView_NotificationHistoryHelp">Conserva gli avvisi passati nella pagina Attività.</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistoryHelp">Da 10 a 1000 avvisi conservati.</sys:String>
+    <sys:String x:Key="SettingsView_DebugLoggingHelp">Scrive più dettagli nel registro, utile quando segnali un problema.</sys:String>
+    <sys:String x:Key="SettingsView_PerformanceCountersHelp">Attiva i contatori delle prestazioni di Windows.</sys:String>
+    <sys:String x:Key="SettingsView_PrereleaseHelp">Include versioni non ancora definitive.</sys:String>
+    <sys:String x:Key="SettingsView_SearchClose">chiudi esci chiusura</sys:String>
+    <sys:String x:Key="SettingsView_SearchTheme">tema scuro chiaro</sys:String>
+    <sys:String x:Key="SettingsView_SearchCommandLine">cli riga di comando</sys:String>
+    <sys:String x:Key="SettingsView_SearchPolling">intervallo aggiornamento polling</sys:String>
+    <sys:String x:Key="SettingsView_SearchAssignment">affinità maschera core</sys:String>
+    <sys:String x:Key="SettingsView_SearchShortcutMask">scorciatoia core</sys:String>
+    <sys:String x:Key="SettingsView_GroupStartup">Avvio e finestra</sys:String>
+    <sys:String x:Key="SettingsView_GroupAppearance">Aspetto</sys:String>
+    <sys:String x:Key="SettingsView_GroupProcesses">Processi</sys:String>
+    <sys:String x:Key="SettingsView_GroupFile">Impostazioni e regole in un file</sys:String>
+    <sys:String x:Key="SettingsView_GroupUpdates">Aggiornamenti</sys:String>
+    <sys:String x:Key="SettingsView_GroupShortcuts">Scorciatoie, in qualsiasi programma</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_AffinityMaskSummary">Non può uscire dai core scelti</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_CpuSetsSummary">Li preferisce, Windows può usare gli altri</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_IdealProcessorSummary">Un core consigliato a ogni thread</sys:String>
+    <sys:String x:Key="CpuAssignmentMode_AutomaticSummary">CPU Sets, affinità solo se serve</sys:String>
     <sys:String x:Key="GameDiagnostics_Inspect">Diagnostica gioco</sys:String>
     <sys:String x:Key="GameDiagnostics_Compare">Confronta due catture</sys:String>
     <sys:String x:Key="PerformanceView_ShaderStutterHint">Scatti ancora quando compaiono nuovi effetti? Può essere la compilazione degli shader:</sys:String>
@@ -1230,33 +1386,17 @@
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Caricamento dati...</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorLoadingData">Errore durante il caricamento dei dati: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectAnExecutableAnd">Scegli un programma e un piano di alimentazione.</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_AddingAssociation">Aggiunta della regola...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleCreatedAndAppliedSuccessfully">Regola creata e applicata.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorAddingRule">Errore durante l'aggiunta della regola: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo">Seleziona una regola da modificare.</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableAndPowerPlanAre">Scegli un programma e un piano di alimentazione.</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_UpdatingRule">Aggiornamento della regola...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedAndAppliedSuccessfully">Regola aggiornata e applicata.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorUpdatingRule">Errore durante l'aggiornamento della regola: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleUpdatedSuccessfully">Regola aggiornata.</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo2">Seleziona una regola da rimuovere</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RemovingRule">Rimozione della regola...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_RuleRemovedSuccessfully">Regola rimossa</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorRemovingRule">Errore durante la rimozione della regola: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PleaseSelectADefaultPower">Seleziona un piano predefinito</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SettingDefaultPowerPlan">Impostazione del piano predefinito...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_DefaultPowerPlanSetSuccessfully">Piano predefinito impostato</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSettingDefaultPowerPlan">Errore nell'impostare il piano predefinito: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStartingAutomationMonitoring">Errore durante l'avvio del monitoraggio dell'automazione: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorStoppingAutomationMonitoring">Errore durante l'arresto del monitoraggio dell'automazione: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SavingConfiguration">Salvataggio della configurazione...</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ConfigurationSavedAndActive">Configurazione salvata e attiva.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSavingConfiguration">Errore durante il salvataggio della configurazione: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectExecutableFile">Seleziona il file del programma</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedFileIsNotA">Il file selezionato non è un programma valido</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_SelectedExecutable">Programma scelto: {0}</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ErrorSelectingExecutable">Errore durante la scelta del programma: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_ExecutableSelectionCleared">Scelta del programma annullata</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_PowerPlanChangedFor">Piano di alimentazione cambiato: {0} per {1}</sys:String>
     <sys:String x:Key="Msg_Process_InitializingCpuTopologyAndPower">Inizializzazione della topologia CPU e delle combinazioni di risparmio energia...</sys:String>
     <sys:String x:Key="Msg_Process_FailedToInitialize">Inizializzazione non riuscita: {0}</sys:String>
@@ -1474,7 +1614,6 @@
     <sys:String x:Key="Msg_PowerPlan_SwitchToAnotherPowerPlan">Passa a un altro piano di alimentazione prima di eliminare quello attivo.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CouldNotDeletePowerPlan">Impossibile eliminare il piano di alimentazione {0}. Windows potrebbe non consentire la rimozione di questo piano.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_ErrorDeletingPowerPlan">Errore nell'eliminazione del piano di alimentazione: {0}</sys:String>
-    <sys:String x:Key="Msg_ProcessPowerPlanAssociation_NoExecutableSelected">Nessun programma scelto</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToAddRuleIt">Impossibile aggiungere la regola: potrebbe esistere già</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToUpdateRule">Impossibile aggiornare la regola</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_FailedToRemoveRule">Impossibile rimuovere la regola</sys:String>
@@ -1726,8 +1865,6 @@
     <sys:String x:Key="Interrupts_PlacementRssFormat">RSS di rete, separato dall'affinità degli interrupt: {0}</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Core: {0} · Thread: {1} · SMT attivo</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Core: {0} · Thread: {1} · SMT disattivato</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Regole: {0} · Applicate: {1} · Non riuscite: {2}</sys:String>
-    <sys:String x:Key="PowerPlanView_SummaryFormat">Attivo: {0} · Piani: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Come consigliato: {0} su {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU tolta al gioco</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Sposta {0} in background</sys:String>
@@ -1743,12 +1880,10 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">Scatti</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} aggiunto alle app in background di Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} aggiunto alle app in background di Game Boost. Game Boost è spento: attivalo in Ottimizzazioni.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Crea piano Anti-stutter</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Copia del piano attivo con processore al 100%, core parking disattivato e risparmio energetico del piano disattivato. Non viene attivato: associalo a un gioco.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Crea piano senza C-States</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU sempre al 100% (C-States disattivati): più calore e più consumo.</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">Informazioni sul piano Anti-stutter</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">Cosa fa: crea una copia del piano di alimentazione attivo che tiene il processore al 100% con il core parking disattivato e gli chiede di privilegiare le prestazioni. Disattiva anche il risparmio energetico di quel piano: USB, PCI Express, dischi, scheda wireless, schermo, sospensione e ibernazione.&#10;&#10;Il pulsante separato “Disattiva risparmio energetico dei dispositivi” impedisce a Windows di spegnere USB, rete e altri dispositivi. Vale sempre, non solo durante il gioco, finché non lo ripristini.&#10;&#10;Cosa non aspettarsi: gli FPS medi non aumentano e possono essere leggermente più bassi. Aspettati più calore, più consumo e meno autonomia a batteria.&#10;&#10;Risolve un problema specifico in casi specifici, come lo stutter nella mappa lobby affollata di Fiesta Online. Provalo quando il normale piano di Windows lascia stutter visibile o frame time irregolari, poi confronta con e senza.</sys:String>
+    <sys:String x:Key="PowerPlanView_CStatesOffInfo" xml:space="preserve">Cosa fa: crea una copia del piano di alimentazione attivo senza C-States, così i core non riposano mai, e con il processore al 100%. Disattiva anche il risparmio energetico di quel piano.&#10;&#10;Il PC scalda molto di più e consuma di più, anche quando non fa nulla.&#10;&#10;Crearlo non lo attiva.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerOff" xml:space="preserve">Disattiva risparmio energetico dei dispositivi</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Impedisce a Windows di spegnere USB, rete e altri dispositivi per risparmiare energia. Vale sempre, finché non lo ripristini.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Ripristina risparmio energetico dei dispositivi</sys:String>
@@ -1774,11 +1909,12 @@
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} esisteva già: le impostazioni sono state riscritte. Associalo a un gioco nella pagina Regole.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Impossibile creare il piano {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">Modalità risparmio energia</sys:String>
-    <sys:String x:Key="PowerPlanView_PowerModeHelp">Vale per l’alimentazione in uso (rete o batteria). Questo PC usa Modern Standby, dove la modalità conta più del piano.</sys:String>
+    <sys:String x:Key="NumberValue_Range">Da {0} a {1}</sys:String>
+    <sys:String x:Key="NumberValue_Set">Imposta</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">Scrivi un numero intero da {0} a {1}.</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">Miglior efficienza energetica</sys:String>
     <sys:String x:Key="PowerMode_Balanced">Bilanciato</sys:String>
     <sys:String x:Key="PowerMode_Performance">Prestazioni ottimali</sys:String>
-    <sys:String x:Key="PowerMode_Unchanged">Lascia com’è</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Modalità risparmio energia: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows non ha cambiato la modalità risparmio energia.</sys:String>
     <sys:String x:Key="ProcessView_AttentionToggle">Evidenzia processi da controllare</sys:String>
