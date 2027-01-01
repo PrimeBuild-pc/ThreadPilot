@@ -8,11 +8,12 @@ namespace ThreadPilot.Services
 
     public interface IProcessIoSampler : IDisposable
     {
-        /// <summary>Turns measuring on or off. While both are off nothing runs and nothing is kept.</summary>
+        /// <summary>Turns measuring on or off. While both are off nothing runs; the last rates are kept to show on return.</summary>
         void SetActive(bool network, bool disk);
 
         /// <summary>Writes into each process its rates since the previous call.</summary>
-        void Apply(IReadOnlyCollection<ProcessModel> processes);
+        /// <returns>True when this call only took the starting point, so a rate needs another call.</returns>
+        bool Apply(IReadOnlyCollection<ProcessModel> processes);
     }
 
     /// <summary>
@@ -72,12 +73,11 @@ namespace ThreadPilot.Services
                 {
                     this.lastSample = 0;
                     this.disk.Clear();
-                    this.rates.Clear();
                 }
             }
         }
 
-        public void Apply(IReadOnlyCollection<ProcessModel> processes)
+        public bool Apply(IReadOnlyCollection<ProcessModel> processes)
         {
             ArgumentNullException.ThrowIfNull(processes);
 
@@ -86,7 +86,7 @@ namespace ThreadPilot.Services
                 this.RestartStoppedTrace();
                 if (this.network == null && !this.measureDisk)
                 {
-                    return;
+                    return false;
                 }
 
                 var now = Stopwatch.GetTimestamp();
@@ -103,6 +103,8 @@ namespace ThreadPilot.Services
                 {
                     process.Io = this.rates.GetValueOrDefault(process.ProcessId);
                 }
+
+                return elapsed == TimeSpan.Zero;
             }
         }
 
@@ -178,7 +180,7 @@ namespace ThreadPilot.Services
             this.StartNetwork();
         }
 
-        // With no interval yet (seconds is 0) it only takes the starting point.
+        // With no interval yet (seconds is 0) it only takes the starting point and leaves the last rates.
         private void Sample(IReadOnlyCollection<ProcessModel> processes, double seconds)
         {
             var traffic = this.network?.Take();
@@ -219,7 +221,10 @@ namespace ThreadPilot.Services
             }
 
             this.disk = counters ?? new();
-            this.rates = next;
+            if (seconds > 0)
+            {
+                this.rates = next;
+            }
         }
 
         [DllImport("ntdll.dll")]

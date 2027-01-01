@@ -96,6 +96,34 @@ namespace ThreadPilot.Core.Tests
             Assert.True(trace.Disposed);
         }
 
+        [Fact]
+        public async Task Apply_AfterAPause_KeepsTheLastRatesUntilTheNextMeasurement()
+        {
+            var received = 10_000L;
+            var process = new ProcessModel { ProcessId = 42 };
+            using var sampler = new ProcessIoSampler(NullLogger<ProcessIoSampler>.Instance) { StartTrace = () => new FakeTrace { Received = received } };
+            sampler.SetActive(network: true, disk: false);
+            Assert.True(sampler.Apply([process]));
+            Assert.Null(process.Io);
+            await Task.Delay(1100);
+            Assert.False(sampler.Apply([process]));
+            var last = process.Io;
+            Assert.True(last?.NetReceive > 0);
+            received = 0;
+
+            // The list is read again on return, so its processes start with no rates.
+            sampler.SetActive(network: false, disk: false);
+            sampler.SetActive(network: true, disk: false);
+            var returned = new ProcessModel { ProcessId = 42 };
+
+            Assert.True(sampler.Apply([returned]));
+            Assert.Same(last, returned.Io);
+
+            await Task.Delay(1100);
+            Assert.False(sampler.Apply([returned]));
+            Assert.Equal(0, returned.Io?.NetReceive);
+        }
+
         // The two below read the real kernel sources, which answer only to an administrator.
         [Fact]
         public async Task DiskRate_SeesBytesThisProcessWritesToDisk()
@@ -169,7 +197,9 @@ namespace ThreadPilot.Core.Tests
 
             public bool Disposed { get; private set; }
 
-            public Dictionary<int, (long Received, long Sent)> Take() => new();
+            public long Received { get; init; }
+
+            public Dictionary<int, (long Received, long Sent)> Take() => new() { [42] = (this.Received, 0) };
 
             public void Dispose() => this.Disposed = true;
         }
