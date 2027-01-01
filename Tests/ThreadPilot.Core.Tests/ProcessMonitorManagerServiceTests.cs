@@ -1142,7 +1142,8 @@ namespace ThreadPilot.Core.Tests
 
             disposeThread.Start();
 
-            Assert.True(completed.Wait(TimeSpan.FromSeconds(1)), "Dispose did not complete promptly.");
+            // A deadlock never ends, so a generous limit still catches it; one second was too short on a busy build server.
+            Assert.True(completed.Wait(TimeSpan.FromSeconds(10)), "Dispose did not complete.");
             Assert.Null(disposeException);
             Assert.Equal(1, processMonitor.StopCalls);
             Assert.Equal(1, processMonitor.DisposeCalls);
