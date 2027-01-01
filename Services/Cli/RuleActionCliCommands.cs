@@ -29,6 +29,7 @@ namespace ThreadPilot.Services.Cli
             ICoreMaskService masks,
             ICpuTopologyService topology,
             IApplicationSettingsService settings,
+            IPowerModeService powerModes,
             Func<Func<Task>, Task>? onUi = null)
         {
             dispatcher.RegisterWrite("rule.add", async (args, dryRun, ct) =>
@@ -382,6 +383,7 @@ namespace ThreadPilot.Services.Cli
 
                 var priority = CliArgs.Enum<ProcessPriorityClass>(args, "priority");
                 EnsureAllowed(priority);
+                var powerMode = ResolvePowerMode(CliArgs.String(args, "powerMode"), powerModes);
                 var plan = await PowerPlanCliCommands.FindAsync(powerPlans, CliArgs.Required(args, "plan")).ConfigureAwait(false);
                 var mask = await FindMaskAsync(masks, CliArgs.String(args, "mask"), onUi).ConfigureAwait(false);
                 var association = new ProcessPowerPlanAssociation
@@ -390,6 +392,7 @@ namespace ThreadPilot.Services.Cli
                     ExecutablePath = path,
                     PowerPlanGuid = plan.Guid,
                     PowerPlanName = plan.Name,
+                    PowerModeGuid = powerMode,
                     CoreMaskId = mask?.Id,
                     CoreMaskName = mask?.Name,
                     ProcessPriority = priority?.ToString(),
@@ -442,6 +445,12 @@ namespace ThreadPilot.Services.Cli
                     Set("power plan", before.PowerPlanName, plan.Name);
                 }
 
+                if (CliArgs.String(args, "powerMode") is { } modeName)
+                {
+                    association.PowerModeGuid = ResolvePowerMode(modeName, powerModes);
+                    Set("power mode", RuleCliCommands.PowerModeName(before.PowerModeGuid) ?? None, RuleCliCommands.PowerModeName(association.PowerModeGuid) ?? None);
+                }
+
                 if (CliArgs.String(args, "path") is { } path)
                 {
                     association.ExecutablePath = path.Trim();
@@ -490,7 +499,7 @@ namespace ThreadPilot.Services.Cli
 
                 if (changes.Count == 0)
                 {
-                    throw new ArgumentException("Nothing to change: give --exe, --plan, --path, --match-path, --mask, --priority, --order, --description or --enabled.");
+                    throw new ArgumentException("Nothing to change: give --exe, --plan, --power-mode, --path, --match-path, --mask, --priority, --order, --description or --enabled.");
                 }
 
                 if (association.MatchByPath && string.IsNullOrWhiteSpace(association.ExecutablePath))
@@ -569,6 +578,25 @@ namespace ThreadPilot.Services.Cli
         }
 
         /// <summary>"none" (any case) means no mask; null means not given.</summary>
+        // "none" works on every PC, so a mode imported from another one can be removed.
+        private static string? ResolvePowerMode(string? name, IPowerModeService powerModes)
+        {
+            if (name is null || string.Equals(name, None, StringComparison.OrdinalIgnoreCase))
+            {
+                return null;
+            }
+
+            var match = RuleCliCommands.PowerModes.FirstOrDefault(m => string.Equals(m.Name, name, StringComparison.OrdinalIgnoreCase));
+            if (match.Name is null)
+            {
+                throw new ArgumentException($"Unknown power mode '{name}': use {string.Join(", ", RuleCliCommands.PowerModes.Select(m => m.Name))} or {None}.");
+            }
+
+            return powerModes.IsSupported
+                ? match.Mode.ToString("D")
+                : throw new ArgumentException("This PC has no Windows power mode for rules: it exists only on Modern Standby PCs.");
+        }
+
         private static async Task<CoreMask?> FindMaskAsync(ICoreMaskService masks, string? key, Func<Func<Task>, Task>? onUi) =>
             key is null || string.Equals(key, None, StringComparison.OrdinalIgnoreCase)
                 ? null

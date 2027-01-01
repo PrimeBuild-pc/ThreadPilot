@@ -10,13 +10,25 @@ namespace ThreadPilot.Services.Cli
 
     public sealed record RuleRowDto(string Id, string Name, bool Enabled, string Process, string? Cpu, string? Priority, string? Io, string? Memory, string? Efficiency, bool WindowsPriority, string? CpuLoad);
 
-    public sealed record AssocRowDto(string Id, string Executable, string? Path, string PowerPlan, string? Mask, string? Priority, bool Enabled, int Order);
+    public sealed record AssocRowDto(string Id, string Executable, string? Path, string PowerPlan, string? PowerMode, string? Mask, string? Priority, bool Enabled, int Order);
 
     /// <summary>The "rule" (persistent process rules) and "assoc" (process → power plan) groups, read side.</summary>
     public static class RuleCliCommands
     {
         internal static string? Describe(CpuLoadCondition? load) =>
             load is null ? null : $"above {load.AbovePercent}% for {load.Seconds}s{(load.PreviewOnly ? " (preview)" : string.Empty)}";
+
+        /// <summary>The wire names of the Windows power modes (the --power-mode values of assoc add and edit).</summary>
+        internal static readonly (string Name, Guid Mode)[] PowerModes =
+        {
+            ("best-efficiency", PowerModeService.BestEfficiency),
+            ("balanced", PowerModeService.Balanced),
+            ("best-performance", PowerModeService.BestPerformance),
+        };
+
+        // A stored value that is none of the three modes is shown as it is.
+        internal static string? PowerModeName(string? stored) =>
+            stored is null ? null : PowerModes.FirstOrDefault(m => Guid.TryParse(stored, out var mode) && mode == m.Mode).Name ?? stored;
 
         public static void Register(CliCommandDispatcher dispatcher, IPersistentProcessRuleStore rules, IProcessPowerPlanAssociationService associations)
         {
@@ -48,6 +60,7 @@ namespace ThreadPilot.Services.Cli
                         a.ExecutableName,
                         a.MatchByPath ? a.ExecutablePath : null,
                         a.PowerPlanName,
+                        PowerModeName(a.PowerModeGuid),
                         a.CoreMaskName,
                         a.ProcessPriority,
                         a.IsEnabled,

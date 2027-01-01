@@ -558,6 +558,31 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task AssocPowerMode_NeedsModernStandbyToSet_AndNoneAlwaysRemovesIt()
+        {
+            var fx = new RuleFixture();
+            ProcessPowerPlanAssociation? saved = null;
+            fx.Associations.Setup(a => a.GetAssociationsAsync()).ReturnsAsync(() => new[]
+            {
+                new ProcessPowerPlanAssociation { Id = "a1", ExecutableName = "game.exe", PowerPlanGuid = "g", PowerPlanName = "Balanced", PowerModeGuid = PowerModeService.BestEfficiency.ToString("D") },
+            });
+            fx.Associations.Setup(a => a.UpdateAssociationAsync(It.IsAny<ProcessPowerPlanAssociation>()))
+                .Callback<ProcessPowerPlanAssociation>(a => saved = a)
+                .ReturnsAsync(true);
+
+            var refused = await DispatchAsync(fx.Dispatcher, "assoc.edit", """{"assoc":"a1","powerMode":"best-performance"}""");
+            Assert.Equal(CliErrorCodes.InvalidArguments, refused.Error!.Code);
+
+            await OkAsync(fx.Dispatcher, "assoc.edit", """{"assoc":"a1","powerMode":"none"}""");
+            Assert.Null(saved!.PowerModeGuid);
+
+            fx.PowerModes.SetupGet(p => p.IsSupported).Returns(true);
+            var change = await OkAsync(fx.Dispatcher, "assoc.edit", """{"assoc":"a1","powerMode":"best-performance"}""");
+            Assert.Equal(("best-efficiency", "best-performance"), (Str(change[0], "before"), Str(change[0], "after")));
+            Assert.Equal(PowerModeService.BestPerformance.ToString("D"), saved.PowerModeGuid);
+        }
+
+        [Fact]
         public async Task AssocAddEditRemove_DryRunChangesNothing_ConflictsAndAmbiguityAreRefused()
         {
             var fx = new RuleFixture();
@@ -670,8 +695,11 @@ namespace ThreadPilot.Core.Tests
                     plans.Object,
                     this.Masks.Object,
                     new Mock<ICpuTopologyService>().Object,
-                    settings.Object);
+                    settings.Object,
+                    this.PowerModes.Object);
             }
+
+            public Mock<IPowerModeService> PowerModes { get; } = new();
 
             public List<PersistentProcessRule> Rules { get; } = new();
 

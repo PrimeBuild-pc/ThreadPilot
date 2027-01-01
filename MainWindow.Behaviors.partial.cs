@@ -745,6 +745,7 @@ namespace ThreadPilot
                 this.serviceProvider.GetRequiredService<ICoreMaskService>(),
                 this.serviceProvider.GetRequiredService<ICpuTopologyService>(),
                 this.serviceProvider.GetRequiredService<IApplicationSettingsService>(),
+                this.serviceProvider.GetRequiredService<IPowerModeService>(),
                 onUi);
             Services.Cli.RuleCliCommands.RegisterActions(dispatcher, this.serviceProvider.GetRequiredService<IPersistentProcessRuleStore>(), this.serviceProvider.GetRequiredService<IPersistentRuleAutoApplyService>(), this.serviceProvider.GetRequiredService<IProcessService>());
             Services.Cli.PowerPlanCliCommands.Register(dispatcher, this.serviceProvider.GetRequiredService<IPowerPlanService>(), this.serviceProvider.GetRequiredService<IProcessPowerPlanAssociationService>(), this.serviceProvider.GetRequiredService<IProcessMonitorManagerService>(), this.serviceProvider.GetRequiredService<ICpuTopologyProvider>());
