@@ -1115,6 +1115,7 @@
     <sys:String x:Key="CaptureComparison_ChooseStream">请选择一个进程和交换链。</sys:String>
     <sys:String x:Key="CaptureComparison_ImportCancelled">已取消导入。</sys:String>
     <sys:String x:Key="CaptureComparison_Scale">帧时间峰值 · 0–{0:F1} ms</sys:String>
+    <sys:String x:Key="CaptureComparison_FrameGenNote">帧生成会改变这些数值的含义：生成的帧可能也计为帧。请比较帧生成设置相同的测试。</sys:String>
     <sys:String x:Key="CaptureComparison_Metric">指标</sys:String>
     <sys:String x:Key="CaptureComparison_Difference">B 对比 A</sys:String>
     <sys:String x:Key="CaptureComparison_MetricScore">流畅度 (0–100)</sys:String>

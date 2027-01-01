@@ -997,6 +997,7 @@
     <sys:String x:Key="CaptureComparison_ChooseStream">Pilih satu proses dan swap chain.</sys:String>
     <sys:String x:Key="CaptureComparison_ImportCancelled">Impor dibatalkan.</sys:String>
     <sys:String x:Key="CaptureComparison_Scale">Waktu frame puncak · 0–{0:F1} md</sys:String>
+    <sys:String x:Key="CaptureComparison_FrameGenNote">Pembuatan frame mengubah arti angka-angka ini: frame buatan dapat dihitung sebagai frame. Bandingkan pengujian dengan pengaturan pembuatan frame yang sama.</sys:String>
     <sys:String x:Key="CaptureComparison_Metric">Metrik</sys:String>
     <sys:String x:Key="CaptureComparison_Difference">B vs A</sys:String>
     <sys:String x:Key="CaptureComparison_MetricScore">Kelancaran (0–100)</sys:String>

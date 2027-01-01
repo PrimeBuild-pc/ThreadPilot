@@ -997,6 +997,7 @@
     <sys:String x:Key="CaptureComparison_ChooseStream">Válasszon folyamatot és swap chaint.</sys:String>
     <sys:String x:Key="CaptureComparison_ImportCancelled">Importálás megszakítva.</sys:String>
     <sys:String x:Key="CaptureComparison_Scale">Képkockaidő-csúcsok · 0–{0:F1} ms</sys:String>
+    <sys:String x:Key="CaptureComparison_FrameGenNote">A képkockagenerálás megváltoztatja e számok jelentését: a generált képkockák is beleszámíthatnak. Azonos képkockagenerálási beállítású méréseket hasonlítson össze.</sys:String>
     <sys:String x:Key="CaptureComparison_Metric">Mérőszám</sys:String>
     <sys:String x:Key="CaptureComparison_Difference">B az A-hoz képest</sys:String>
     <sys:String x:Key="CaptureComparison_MetricScore">Simaság (0–100)</sys:String>

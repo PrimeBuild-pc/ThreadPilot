@@ -1115,6 +1115,7 @@
     <sys:String x:Key="CaptureComparison_ChooseStream">Wähle einen Prozess und eine Swapchain.</sys:String>
     <sys:String x:Key="CaptureComparison_ImportCancelled">Import abgebrochen.</sys:String>
     <sys:String x:Key="CaptureComparison_Scale">Frametime-Spitzen · 0–{0:F1} ms</sys:String>
+    <sys:String x:Key="CaptureComparison_FrameGenNote">Frame-Generierung ändert die Bedeutung dieser Werte: Erzeugte Bilder können als Bilder mitzählen. Vergleichen Sie Durchläufe mit derselben Einstellung zur Frame-Generierung.</sys:String>
     <sys:String x:Key="CaptureComparison_Metric">Messwert</sys:String>
     <sys:String x:Key="CaptureComparison_Difference">B vs. A</sys:String>
     <sys:String x:Key="CaptureComparison_MetricScore">Flüssigkeit (0–100)</sys:String>

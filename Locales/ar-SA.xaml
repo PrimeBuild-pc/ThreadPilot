@@ -997,6 +997,7 @@
     <sys:String x:Key="CaptureComparison_ChooseStream">اختر عملية وسلسلة تبديل.</sys:String>
     <sys:String x:Key="CaptureComparison_ImportCancelled">أُلغي الاستيراد.</sys:String>
     <sys:String x:Key="CaptureComparison_Scale">ذروة أزمنة الإطارات · 0–{0:F1} ms</sys:String>
+    <sys:String x:Key="CaptureComparison_FrameGenNote">يغيّر توليد الإطارات معنى هذه الأرقام: فقد تُحتسب الإطارات المولّدة ضمن الإطارات. قارن بين قياسات لها إعداد توليد الإطارات نفسه.</sys:String>
     <sys:String x:Key="CaptureComparison_Metric">المقياس</sys:String>
     <sys:String x:Key="CaptureComparison_Difference">B مقابل A</sys:String>
     <sys:String x:Key="CaptureComparison_MetricScore">السلاسة (0–100)</sys:String>

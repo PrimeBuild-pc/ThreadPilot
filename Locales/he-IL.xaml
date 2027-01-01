@@ -997,6 +997,7 @@
     <sys:String x:Key="CaptureComparison_ChooseStream">בחר תהליך ו-swap chain.</sys:String>
     <sys:String x:Key="CaptureComparison_ImportCancelled">הייבוא בוטל.</sys:String>
     <sys:String x:Key="CaptureComparison_Scale">שיאי זמן פריים · 0–{0:F1} ms</sys:String>
+    <sys:String x:Key="CaptureComparison_FrameGenNote">יצירת פריימים משנה את משמעות המספרים האלה: פריימים שנוצרו עשויים להיספר כפריימים. השוו הרצות עם אותה הגדרת יצירת פריימים.</sys:String>
     <sys:String x:Key="CaptureComparison_Metric">מדד</sys:String>
     <sys:String x:Key="CaptureComparison_Difference">B לעומת A</sys:String>
     <sys:String x:Key="CaptureComparison_MetricScore">חלקות (0–100)</sys:String>

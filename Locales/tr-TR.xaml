@@ -997,6 +997,7 @@
     <sys:String x:Key="CaptureComparison_ChooseStream">Bir işlem ve takas zinciri seçin.</sys:String>
     <sys:String x:Key="CaptureComparison_ImportCancelled">İçe aktarma iptal edildi.</sys:String>
     <sys:String x:Key="CaptureComparison_Scale">En yüksek kare süreleri · 0–{0:F1} ms</sys:String>
+    <sys:String x:Key="CaptureComparison_FrameGenNote">Kare üretimi bu sayıların anlamını değiştirir: üretilen kareler de kare olarak sayılabilir. Aynı kare üretimi ayarıyla yapılan ölçümleri karşılaştırın.</sys:String>
     <sys:String x:Key="CaptureComparison_Metric">Ölçüt</sys:String>
     <sys:String x:Key="CaptureComparison_Difference">B ve A</sys:String>
     <sys:String x:Key="CaptureComparison_MetricScore">Akıcılık (0–100)</sys:String>

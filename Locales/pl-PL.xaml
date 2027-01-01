@@ -997,6 +997,7 @@
     <sys:String x:Key="CaptureComparison_ChooseStream">Wybierz proces i łańcuch wymiany.</sys:String>
     <sys:String x:Key="CaptureComparison_ImportCancelled">Anulowano import.</sys:String>
     <sys:String x:Key="CaptureComparison_Scale">Szczytowe czasy klatek · 0–{0:F1} ms</sys:String>
+    <sys:String x:Key="CaptureComparison_FrameGenNote">Generowanie klatek zmienia znaczenie tych liczb: wygenerowane klatki mogą być liczone jako klatki. Porównuj przebiegi z tym samym ustawieniem generowania klatek.</sys:String>
     <sys:String x:Key="CaptureComparison_Metric">Wskaźnik</sys:String>
     <sys:String x:Key="CaptureComparison_Difference">B względem A</sys:String>
     <sys:String x:Key="CaptureComparison_MetricScore">Płynność (0–100)</sys:String>

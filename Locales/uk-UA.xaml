@@ -997,6 +997,7 @@
     <sys:String x:Key="CaptureComparison_ChooseStream">Виберіть процес і ланцюжок обміну.</sys:String>
     <sys:String x:Key="CaptureComparison_ImportCancelled">Імпорт скасовано.</sys:String>
     <sys:String x:Key="CaptureComparison_Scale">Піки часу кадру · 0–{0:F1} ms</sys:String>
+    <sys:String x:Key="CaptureComparison_FrameGenNote">Генерація кадрів змінює зміст цих чисел: згенеровані кадри можуть рахуватися як звичайні. Порівнюйте прогони з однаковим налаштуванням генерації кадрів.</sys:String>
     <sys:String x:Key="CaptureComparison_Metric">Метрика</sys:String>
     <sys:String x:Key="CaptureComparison_Difference">B відносно A</sys:String>
     <sys:String x:Key="CaptureComparison_MetricScore">Плавність (0–100)</sys:String>

@@ -1115,6 +1115,7 @@
     <sys:String x:Key="CaptureComparison_ChooseStream">Выберите процесс и цепочку подкачки.</sys:String>
     <sys:String x:Key="CaptureComparison_ImportCancelled">Импорт отменён.</sys:String>
     <sys:String x:Key="CaptureComparison_Scale">Пики времени кадра · 0–{0:F1} мс</sys:String>
+    <sys:String x:Key="CaptureComparison_FrameGenNote">Генерация кадров меняет смысл этих чисел: сгенерированные кадры могут считаться обычными. Сравнивайте прогоны с одинаковой настройкой генерации кадров.</sys:String>
     <sys:String x:Key="CaptureComparison_Metric">Показатель</sys:String>
     <sys:String x:Key="CaptureComparison_Difference">B против A</sys:String>
     <sys:String x:Key="CaptureComparison_MetricScore">Плавность (0–100)</sys:String>
