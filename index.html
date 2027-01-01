@@ -31,7 +31,7 @@
 <script>(function(d,c){c='js';if(/[?&]motion\b/.test(location.search))c+=' fm';else if(matchMedia('(prefers-reduced-motion: reduce)').matches)c+=' rm';d.className=c})(document.documentElement)</script>
 <script src="main.js?v=9" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ThreadPilot","description":"Free, open-source process manager for Windows 11: CPU affinity and CPU Sets, CPU, memory and I/O priority, efficiency mode, automatic power plans, Game Boost and per-process rules.","operatingSystem":"Windows 11","applicationCategory":"UtilitiesApplication","softwareVersion":"1.9.4","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/agpl-3.0.html","isAccessibleForFree":true,"url":"https://primebuild-pc.github.io/ThreadPilot/","downloadUrl":"https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest","installUrl":"https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest","image":"https://primebuild-pc.github.io/ThreadPilot/assets/icon.png","screenshot":"https://primebuild-pc.github.io/ThreadPilot/assets/img/processes-dark-1600.webp","codeRepository":"https://github.com/PrimeBuild-pc/ThreadPilot","author":{"@type":"Organization","name":"PrimeBuild","url":"https://github.com/PrimeBuild-pc"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ThreadPilot","description":"Free, open-source process manager for Windows 11: CPU affinity and CPU Sets, CPU, memory and I/O priority, efficiency mode, automatic power plans, Game Boost and per-process rules.","operatingSystem":"Windows 11","applicationCategory":"UtilitiesApplication","softwareVersion":"1.13.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/agpl-3.0.html","isAccessibleForFree":true,"url":"https://primebuild-pc.github.io/ThreadPilot/","downloadUrl":"https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest","installUrl":"https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest","image":"https://primebuild-pc.github.io/ThreadPilot/assets/icon.png","screenshot":"https://primebuild-pc.github.io/ThreadPilot/assets/img/processes-dark-1600.webp","codeRepository":"https://github.com/PrimeBuild-pc/ThreadPilot","author":{"@type":"Organization","name":"PrimeBuild","url":"https://github.com/PrimeBuild-pc"}}
 </script>
 </head>
 <body>
@@ -70,7 +70,7 @@
         <h1 id="hero-title" class="ld" style="--d:0">Put every process on the <em>right cores.</em></h1>
         <p class="lede ld" style="--d:1">Free, open-source process control for Windows 11: CPU affinity, priority, power plans and rules that apply on launch.</p>
         <div class="cta ld" style="--d:2">
-          <a class="btn btn-p" data-setup href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest/download/ThreadPilot_v1.9.4_Setup.exe"><svg><use href="#i-download"/></svg>Download Setup.exe</a>
+          <a class="btn btn-p" data-setup href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest/download/ThreadPilot_v1.13.0_Setup.exe"><svg><use href="#i-download"/></svg>Download Setup.exe</a>
           <button class="btn btn-code" type="button" data-copy="winget install --id PrimeBuild.ThreadPilot -e"><span>winget install PrimeBuild.ThreadPilot</span><span class="sr">, copy to clipboard</span><svg><use href="#i-copy"/></svg></button>
         </div>
       </div>
@@ -108,7 +108,7 @@
             <div class="screen">
               <img src="assets/img/processes-dark-1600.webp" srcset="assets/img/processes-dark-800.webp 800w, assets/img/processes-dark-1600.webp 1600w" sizes="(min-width: 1200px) 1100px, 92vw" width="1600" height="960" alt="ThreadPilot Processes page: priority, memory and I/O priority, efficiency mode and per-core selection for Notepad" fetchpriority="low">
               <img src="assets/img/rules-dark-1600.webp" srcset="assets/img/rules-dark-800.webp 800w, assets/img/rules-dark-1600.webp 1600w" sizes="(min-width: 1200px) 1100px, 92vw" width="1600" height="960" alt="ThreadPilot Rules page: saved per-process rules applied on launch" loading="lazy">
-              <img src="assets/img/game-boost-dark-1600.webp" srcset="assets/img/game-boost-dark-800.webp 800w, assets/img/game-boost-dark-1600.webp 1600w" sizes="(min-width: 1200px) 1100px, 92vw" width="1600" height="960" alt="ThreadPilot Game Boost page: settings applied while a game runs" loading="lazy">
+              <img src="assets/img/game-boost-dark-1600.webp" srcset="assets/img/game-boost-dark-800.webp 800w, assets/img/game-boost-dark-1600.webp 1600w" sizes="(min-width: 1200px) 1100px, 92vw" width="1600" height="960" alt="ThreadPilot Tweaks page with the Game Boost card" loading="lazy">
             </div>
             <p class="fchip f1" aria-hidden="true"><svg><use href="#i-check"/></svg>Per-core affinity</p>
             <p class="fchip f2" aria-hidden="true"><svg><use href="#i-check"/></svg>Rules apply on launch</p>
@@ -135,7 +135,7 @@
             <h3>Automatic power plans</h3>
             <p>Switch to a power plan when chosen apps start, and back when they close. Import custom .pow plans.</p>
           </div>
-          <img loading="lazy" src="assets/img/power-plans-light-800.webp" width="800" height="480" alt="Power plans page with Windows plans and custom plan import">
+          <img loading="lazy" src="assets/img/power-plans-light-800.webp" width="800" height="480" alt="Power plans page with the Windows plans and their history, and custom plan import">
         </article>
         <article class="tile t-tall reveal">
           <div class="tile-txt">
@@ -154,11 +154,11 @@
             <h3>Rules per process</h3>
             <p>Save a process setup once. It applies every time that process starts.</p>
           </div>
-          <img loading="lazy" src="assets/img/rules-dark-800.webp" width="800" height="480" alt="Rules page with a saved rule in the editor">
+          <img loading="lazy" src="assets/img/rules-dark-800.webp" width="800" height="480" alt="Rules page showing the cores a saved rule uses">
         </article>
         <article id="cli" class="tile t-cli reveal">
           <div class="tile-txt">
-            <h3>The <code>tp</code> command line <span class="tag">Coming in 1.10</span></h3>
+            <h3>The <code>tp</code> command line</h3>
             <p>Everything the window does, from any terminal. <code>--json</code> for scripts, a live <code>tp top</code> and a full-screen <code>tp dashboard</code>.</p>
           </div>
 <pre class="term" aria-label="Example tp commands"><code><span class="pr">&gt;</span> tp process list --sort cpu --top 10
@@ -181,7 +181,7 @@
         <div class="reveal"><dt>No paid tier</dt><dd>AGPL-3.0, no limits and no nag screens. No telemetry.</dd></div>
         <div class="reveal"><dt>Real topology</dt><dd>CPU Sets for Intel hybrid CPUs, AMD CCDs and L3 groups, processor groups and more than 64 CPUs.</dd></div>
         <div class="reveal"><dt>Only what you choose</dt><dd>No automatic balancing of every busy process. Each change shows up in the Activity log and can be undone.</dd></div>
-        <div class="reveal"><dt>No system service</dt><dd>Runs in the tray, roughly 35 MB and near 0% CPU when minimized. Closing or uninstalling leaves nothing behind.</dd></div>
+        <div class="reveal"><dt>No system service</dt><dd>Runs in the tray, about 22 MB of working set and 0.01% of one core or less when minimized. Closing or uninstalling leaves nothing behind.</dd></div>
         <div class="reveal"><dt>Measure, then keep</dt><dd>Record two runs with Intel PresentMon and compare FPS, 1% low and P99 before you keep a change.</dd></div>
       </dl>
     </div>
@@ -205,15 +205,15 @@
   <section id="install" class="sec" aria-labelledby="i-title">
     <div class="wrap">
       <h2 id="i-title" class="h2 reveal">Install it your way.</h2>
-      <p class="body reveal">Windows 11 (build 22000 or later) and administrator rights. <span data-version>Latest release: v1.9.4</span>.</p>
+      <p class="body reveal">Windows 11 (build 22000 or later) and administrator rights. <span data-version>Latest release: v1.13.0</span>.</p>
       <div class="install">
         <div class="inst inst-main reveal">
           <svg class="inst-ico"><use href="#i-windows"/></svg>
           <h3>Direct download</h3>
           <p>The installer goes to Program Files. The portable zip runs from any folder.</p>
           <div class="inst-btns">
-            <a class="btn btn-p" data-setup href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest/download/ThreadPilot_v1.9.4_Setup.exe"><svg><use href="#i-download"/></svg>Setup.exe</a>
-            <a class="btn btn-g" data-zip href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest/download/ThreadPilot_v1.9.4_Portable.zip">Portable.zip</a>
+            <a class="btn btn-p" data-setup href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest/download/ThreadPilot_v1.13.0_Setup.exe"><svg><use href="#i-download"/></svg>Setup.exe</a>
+            <a class="btn btn-g" data-zip href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest/download/ThreadPilot_v1.13.0_Portable.zip">Portable.zip</a>
           </div>
           <p class="fine">Releases are not code-signed yet. Check the file against <code>SHA256SUMS.txt</code> on the <a href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest">release page</a>.</p>
         </div>
@@ -254,7 +254,7 @@
     <div class="wrap end-in reveal">
       <h2 id="e-title" class="h2">Your CPU, your call.</h2>
       <div class="cta">
-        <a class="btn btn-p" data-setup href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest/download/ThreadPilot_v1.9.4_Setup.exe"><svg><use href="#i-download"/></svg>Download Setup.exe</a>
+        <a class="btn btn-p" data-setup href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest/download/ThreadPilot_v1.13.0_Setup.exe"><svg><use href="#i-download"/></svg>Download Setup.exe</a>
         <a class="btn btn-g" href="https://discord.gg/FCKQz3yXA4"><svg><use href="#i-discord"/></svg>Join the Discord</a>
       </div>
     </div>
