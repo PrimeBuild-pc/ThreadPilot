@@ -22,6 +22,9 @@ namespace ThreadPilot.ViewModels
         private string name = name;
 
         public IReadOnlyList<int> Cores { get; } = cores;
+
+        // Screen readers name the list item after it.
+        public override string ToString() => this.Name;
     }
 
     public sealed class RuleRowViewModel : ObservableObject

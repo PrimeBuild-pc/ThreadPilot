@@ -252,9 +252,11 @@ namespace ThreadPilot.Views
 
             this.drag = null;
             // The page may have taken the cores away in the meantime (its row closed): nothing to report then.
-            if (this.Cores is { } cores && !Same(done.Before, cores))
+            // A refresh may have written the old ones again: what was painted counts.
+            if (this.Cores != null && !Same(done.Before, done.Painted))
             {
-                this.CoresEdited?.Invoke(this, cores.Order().ToArray());
+                this.SetCurrentValue(CoresProperty, done.Painted);
+                this.CoresEdited?.Invoke(this, done.Painted!.ToArray());
             }
         }
 
@@ -717,7 +719,8 @@ namespace ThreadPilot.Views
             var a = Array.IndexOf(order, this.drag!.From);
             var b = Array.IndexOf(order, to);
             var range = order.Skip(Math.Min(a, b)).Take(Math.Abs(a - b) + 1);
-            this.SetCurrentValue(CoresProperty, With(this.drag.Before, range, this.drag.On));
+            this.drag.Painted = With(this.drag.Before, range, this.drag.On);
+            this.SetCurrentValue(CoresProperty, this.drag.Painted);
         }
 
         private void Commit(IReadOnlyCollection<int> cores)
@@ -762,7 +765,10 @@ namespace ThreadPilot.Views
 
         private readonly record struct Cell(int Core, Rect Bounds, bool First, bool Last);
 
-        private sealed record Drag(int From, bool On, IReadOnlyCollection<int>? Before);
+        private sealed record Drag(int From, bool On, IReadOnlyCollection<int>? Before)
+        {
+            public IReadOnlyCollection<int>? Painted { get; set; }
+        }
 
         private sealed class Peer : FrameworkElementAutomationPeer, IValueProvider
         {

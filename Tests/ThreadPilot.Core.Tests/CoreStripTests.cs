@@ -273,6 +273,21 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal([4, 10], edits[1]);
         });
 
+        // The page writes its own cores again whenever it refreshes, even with the button held down.
+        [Fact]
+        public void Drag_KeepsWhatWasPainted_WhenThePageRefreshesMeanwhile() => Sta(() =>
+        {
+            var strip = Strip(CoreStripMode.Edit, cores: [3]);
+            var edits = Edits(strip);
+
+            strip.Press(Center(strip, 1));
+            strip.Cores = [3];
+            strip.Release();
+
+            Assert.Equal([1, 3], Assert.Single(edits));
+            Assert.Equal([1, 3], strip.Cores!);
+        });
+
         [Fact]
         public void Drag_EndsQuietly_WhenThePageTakesTheCoresAway() => Sta(() =>
         {

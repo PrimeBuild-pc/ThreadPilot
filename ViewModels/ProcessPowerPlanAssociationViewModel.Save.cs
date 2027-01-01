@@ -126,6 +126,8 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
+            // Undo puts back the order of before the deletion, and this move with it.
+            this.ForgetDeleted();
             this.ownWrites++;
             try
             {
@@ -236,7 +238,7 @@ namespace ThreadPilot.ViewModels
                 {
                     await this.persistentRuleStore.EditAsync(rules =>
                     {
-                        if (!rules.Any(other => other.Id == rule.Id))
+                        if (!rules.Any(other => other.Id == rule.Id || (rule.AppliesToAllGames && other.AppliesToAllGames)))
                         {
                             rules.Add(rule);
                         }
@@ -312,6 +314,7 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
+            this.ForgetDeleted();
             this.ownWrites++;
             PersistentProcessRule rule;
             try
@@ -553,7 +556,8 @@ namespace ThreadPilot.ViewModels
                 return UiText.Text("Rules_NoCoreChosen", "Choose at least one core, or \"Leave the cores alone\".");
             }
 
-            return row.IsNew && change.Association == null && change.Rule == null
+            // A row left with nothing to do would vanish as if deleted, without an undo.
+            return (row.IsNew || (change.RemoveAssociation && row.Data.Rule == null)) && change.Association == null && change.Rule == null
                 ? UiText.Text("Rules_NothingChosen", "Choose cores, a priority or a plan before saving.")
                 : null;
         }

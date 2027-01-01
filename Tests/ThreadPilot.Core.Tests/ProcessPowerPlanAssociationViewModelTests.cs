@@ -340,6 +340,54 @@ namespace ThreadPilot.Core.Tests
             Assert.Empty(page.ViewModel.UndoText);
         }
 
+        // Undo puts back the order of before the deletion: after a move that would throw the move away.
+        [Fact]
+        public async Task AMove_EndsTheUndoOfADeletion()
+        {
+            var page = new Page([Plan("one", "a.exe", 3), Plan("two", "b.exe", 2), Plan("three", "c.exe", 1)], []);
+            await page.ViewModel.InitializeAsync();
+            await page.ViewModel.DeleteRowCommand.ExecuteAsync(page.ViewModel.PlanRows.Single(row => row.Name == "a"));
+
+            await page.ViewModel.MoveToTopCommand.ExecuteAsync(page.ViewModel.PlanRows[0]);
+            Assert.NotEmpty(page.ViewModel.UndoText);
+
+            await page.ViewModel.MoveToTopCommand.ExecuteAsync(page.ViewModel.PlanRows[1]);
+            Assert.Empty(page.ViewModel.UndoText);
+        }
+
+        [Fact]
+        public async Task Undo_DoesNotMakeASecondAllGamesRule()
+        {
+            var page = new Page([], []);
+            await page.ViewModel.InitializeAsync();
+            await page.ViewModel.AddAllGamesRuleCommand.ExecuteAsync(null);
+            await page.ViewModel.DeleteRowCommand.ExecuteAsync(page.ViewModel.OtherRows[0]);
+            Assert.Empty(page.Store.Rules);
+
+            await page.ViewModel.AddAllGamesRuleCommand.ExecuteAsync(null);
+            Assert.Empty(page.ViewModel.UndoText);
+
+            await page.ViewModel.DeleteRowCommand.ExecuteAsync(page.ViewModel.OtherRows[0]);
+            page.Store.Rules = [new PersistentProcessRule { Id = "elsewhere", Name = "All games", AppliesToAllGames = true }];
+            await page.ViewModel.UndoDeleteCommand.ExecuteAsync(null);
+
+            Assert.Equal("elsewhere", Assert.Single(page.Store.Rules).Id);
+        }
+
+        [Fact]
+        public async Task TakingAwayTheOnlyThingARuleDoes_IsNotSaved()
+        {
+            var page = new Page([Plan("one", "a.exe", 2)], []);
+            await page.ViewModel.InitializeAsync();
+            var row = page.ViewModel.PlanRows[0];
+
+            row.Edit(values => values with { PlanGuid = null });
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(row);
+
+            Assert.True(page.ViewModel.HasError);
+            Assert.Single(page.Plans.Rules);
+        }
+
         [Fact]
         public async Task ANewProgram_IsADraftUntilSaved()
         {

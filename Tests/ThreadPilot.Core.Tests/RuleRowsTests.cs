@@ -188,6 +188,20 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal("mine", change.Rule.Description);
         }
 
+        // The row shows the note of either rule: cleared in one only, the other one would come back.
+        [Fact]
+        public void ClearingTheNote_ClearsItInBothRules()
+        {
+            var plan = Plan("game.exe", 1);
+            plan.Description = "plan note";
+            var change = Change(new RuleRowData(plan, Rule("game") with { Description = "rule note" }), values => values with { Note = string.Empty });
+
+            var saved = new RuleRowData(change.Association, change.Rule);
+            Assert.NotNull(saved.Plan);
+            Assert.NotNull(saved.Rule);
+            Assert.Empty(RuleValues.From(saved, []).Note);
+        }
+
         [Fact]
         public void ChoosingAPlan_ForAProcessRule_AddsAnAssociationWithTheSameRecognition()
         {

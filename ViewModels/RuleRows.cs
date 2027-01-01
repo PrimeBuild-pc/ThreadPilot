@@ -407,7 +407,7 @@ namespace ThreadPilot.ViewModels
                 {
                     PreventSystemSleepWhileRunning = after.KeepAwake,
                     Color = after.Color,
-                    Description = noteChanged && (association == null) ? after.Note : rule.Description,
+                    Description = noteChanged ? after.Note : rule.Description,
                 };
             }
 
