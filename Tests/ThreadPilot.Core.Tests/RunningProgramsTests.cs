@@ -28,6 +28,29 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public void MonitoringTurnedBackOn_ReadsTheListAgain_OnceItIsReady()
+        {
+            var monitor = new Mock<IProcessMonitorService>();
+            monitor.Setup(x => x.GetRunningProcessesAsync()).ReturnsAsync(new[] { Process(1).Process });
+            var programs = new RunningPrograms(monitor.Object, new ManualTimeProvider());
+            void Status(bool on, string? message = null) => monitor.Raise(
+                x => x.MonitoringStatusChanged += null, monitor.Object, new MonitoringStatusEventArgs(on, on, false, message));
+
+            // While starting, the monitor reports how it watches before it has listed the programs.
+            Status(true, "WMI monitoring started successfully");
+            monitor.Verify(x => x.GetRunningProcessesAsync(), Times.Never);
+
+            Status(true);
+            Status(true);
+            monitor.Verify(x => x.GetRunningProcessesAsync(), Times.Once);
+            Assert.Single(programs.Running);
+
+            Status(false);
+            Status(true);
+            monitor.Verify(x => x.GetRunningProcessesAsync(), Times.Exactly(2));
+        }
+
+        [Fact]
         public void StartsAndStops_UpdateTheList_InOneGroupedNotice()
         {
             var monitor = new Mock<IProcessMonitorService>();

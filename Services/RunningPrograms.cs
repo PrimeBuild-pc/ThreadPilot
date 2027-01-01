@@ -30,12 +30,14 @@ namespace ThreadPilot.Services
         private readonly object gate = new();
         private readonly Dictionary<int, ProcessModel> running = new();
         private bool noticePending;
+        private bool monitoring;
         private int events;
 
         public RunningPrograms(IProcessMonitorService monitor, TimeProvider timeProvider, ILogger<RunningPrograms>? logger = null)
         {
             this.monitor = monitor;
             this.logger = logger;
+            this.monitoring = monitor.IsMonitoring;
             this.noticeTimer = timeProvider.CreateTimer(_ => this.Notify(), null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
             monitor.ProcessStarted += this.OnProcessStarted;
             monitor.ProcessStopped += this.OnProcessStopped;
@@ -113,10 +115,13 @@ namespace ThreadPilot.Services
             }
         }
 
-        // After a recovery or a resume the monitor reports a new list, not one event per program.
+        // After a recovery or a resume the monitor reports a new list, not one event per program; nor is there one for what
+        // opened while it was off. Starting, it reports with a message how it watches before its list is ready.
         private void OnMonitoringStatusChanged(object? sender, MonitoringStatusEventArgs e)
         {
-            if (e.SnapshotRefreshed)
+            var turnedOn = e.IsMonitoring && e.StatusMessage == null && !this.monitoring;
+            this.monitoring = e.IsMonitoring && (this.monitoring || turnedOn);
+            if (e.SnapshotRefreshed || turnedOn)
             {
                 TaskSafety.FireAndForget(this.RefreshAsync(), ex => this.logger?.LogWarning(ex, "Could not list the running programs"));
             }
