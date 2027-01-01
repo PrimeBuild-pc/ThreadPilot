@@ -631,8 +631,17 @@ namespace ThreadPilot.Services
 
         // Windows keeps a power mode for AC and one for battery: the rule in charge has to be applied to the new one too.
         // The plan is the same for both, so one chosen by hand stays.
-        internal Task OnPowerSourceChangedAsync() =>
-            this.isRunning ? this.ReevaluatePowerPlanAsync(this.automationLifetime.Token, modeOnly: true) : Task.CompletedTask;
+        internal async Task OnPowerSourceChangedAsync()
+        {
+            await this.WaitForPowerSourceToSettle();
+            if (this.isRunning)
+            {
+                await this.ReevaluatePowerPlanAsync(this.automationLifetime.Token, modeOnly: true);
+            }
+        }
+
+        // Windows announces the change about half a second before it switches mode (measured on a Core Ultra 7 258V).
+        internal Func<Task> WaitForPowerSourceToSettle { get; set; } = () => Task.Delay(TimeSpan.FromSeconds(2));
 
         // Windows sends the same event when the battery charge changes, which must not undo a mode chosen by hand.
         internal bool PowerLineChanged(System.Windows.Forms.PowerLineStatus now)

@@ -77,6 +77,20 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal("Balanced", new PowerModeOption(Balanced.ToString("D"), "Balanced").ToString());
         }
 
+        // For about half a second after the charger is plugged in, the mode in effect is still the one of the battery.
+        [Fact]
+        public void TheChosenMode_WinsOverTheOneStillInEffect()
+        {
+            Assert.Equal(Balanced, WindowsPowerSettings.ChosenOr(() => (0, Balanced), () => Efficiency));
+        }
+
+        [Fact]
+        public void TheModeInEffect_IsReadWhenWindowsCannotTellTheChosenOne()
+        {
+            Assert.Equal(Efficiency, WindowsPowerSettings.ChosenOr(() => (1, Performance), () => Efficiency));
+            Assert.Equal(Efficiency, WindowsPowerSettings.ChosenOr(() => throw new EntryPointNotFoundException(), () => Efficiency));
+        }
+
         private PowerModeService Create(bool supported = true) => new(NullLogger<PowerModeService>.Instance)
         {
             ReadIsSupported = () => supported,

@@ -70,7 +70,7 @@ namespace ThreadPilot.Services
         internal Func<PowerSource> ReadSource { get; init; } = () =>
             NativeMethods.GetSystemPowerStatus(out var status) && status.AcLineStatus == 0 ? PowerSource.OnBattery : PowerSource.PluggedIn;
 
-        internal Func<PowerSource, Guid> ReadMode { get; init; } = source => WindowsPowerSettings.Instance.GetPowerMode(source);
+        internal Func<PowerSource, Guid> ReadMode { get; init; } = WindowsPowerSettings.GetChosenPowerMode;
 
         internal Func<Guid, uint> WriteMode { get; init; } = NativeMethods.PowerSetActiveOverlayScheme;
 

@@ -1444,7 +1444,12 @@ namespace ThreadPilot.Core.Tests
             await manager.StartAsync();
             Assert.Equal(efficiency, modes[PowerSource.PluggedIn]);
 
-            source = PowerSource.OnBattery;
+            // Windows still works on the old source when it announces the change: a mode written then would go to that one.
+            manager.WaitForPowerSourceToSettle = () =>
+            {
+                source = PowerSource.OnBattery;
+                return Task.CompletedTask;
+            };
             await manager.OnPowerSourceChangedAsync();
 
             Assert.Equal(efficiency, modes[PowerSource.OnBattery]);
@@ -1457,6 +1462,7 @@ namespace ThreadPilot.Core.Tests
             using var manager = CreatePowerPlanManager(new FakeProcessMonitorService(), plans, CreateProcessService());
             await manager.StartAsync();
             plans.SetActive("chosen-by-hand");
+            manager.WaitForPowerSourceToSettle = () => Task.CompletedTask;
 
             await manager.OnPowerSourceChangedAsync();
 
