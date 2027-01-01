@@ -66,6 +66,10 @@ namespace ThreadPilot.Services
         private ITimer? noticeTimer;
         private bool started;
 
+        // Decisions in the order they came, and the last one logged: one still waiting must not follow a newer one.
+        private long decisions;
+        private long logged;
+
         public PowerPlanTimeline(
             IPowerPlanService powerPlanService,
             IProcessMonitorManagerService monitor,
@@ -111,20 +115,7 @@ namespace ThreadPilot.Services
                 this.monitor.DecisionChanged += this.OnDecisionChanged;
             }
 
-            var active = await this.powerPlanService.GetActivePowerPlan().ConfigureAwait(false);
-            lock (this.gate)
-            {
-                // A change reported while reading is newer than what was read.
-                if (active == null || this.segments.Count > 0)
-                {
-                    return;
-                }
-
-                this.segments.Add(new PowerPlanSegment(
-                    active.Guid, active.Name, this.StartedAt, null, PowerPlanChangeCause.Opened, null, null));
-            }
-
-            this.OnChanged();
+            await this.OpenAsync(this.StartedAt).ConfigureAwait(false);
         }
 
         public void NotifyActivePlan(Guid plan)
@@ -132,13 +123,7 @@ namespace ThreadPilot.Services
             var guid = plan.ToString("D");
             lock (this.gate)
             {
-                // Before the first segment there is nothing a plan could differ from.
-                if (this.segments.Count == 0)
-                {
-                    return;
-                }
-
-                if (Same(guid, this.segments[^1].PlanGuid) || Same(guid, this.ruleWrite?.Guid))
+                if (this.IsCurrent(guid) || Same(guid, this.ruleWrite?.Guid))
                 {
                     this.DropNotice();
                     return;
@@ -199,71 +184,115 @@ namespace ThreadPilot.Services
         private void OnDecisionChanged(object? sender, EventArgs e)
         {
             var decision = this.monitor.LastDecision;
-            if (decision == null)
-            {
-                lock (this.gate)
-                {
-                    this.ruleWrite = null;
-                }
-
-                return;
-            }
-
-            // A notice still waiting was not our write: it came before this decision.
-            if (this.ruleWrite == null)
-            {
-                TaskSafety.FireAndForget(
-                    this.CommitNoticeThenAsync(decision), ex => this.logger?.LogWarning(ex, "Power plan change not logged"));
-                return;
-            }
-
-            this.Record(decision);
-        }
-
-        private async Task CommitNoticeThenAsync(PowerPlanDecision decision)
-        {
-            await this.CommitNoticeAsync().ConfigureAwait(false);
-            this.Record(decision);
-        }
-
-        private void Record(PowerPlanDecision decision)
-        {
-            var cause = decision.AssociationId == null ? PowerPlanChangeCause.NoRule : PowerPlanChangeCause.Rule;
-            var program = decision.AssociationId == null ? null : decision.ProgramName;
-            bool changed;
+            long order;
+            bool unwritten;
+            var changed = false;
             lock (this.gate)
             {
+                // Read and cleared together: a write belongs to the decision that follows it, not to a later one.
                 var written = this.ruleWrite;
                 this.ruleWrite = null;
-                if (written is { } plan)
-                {
-                    changed = this.TakeBackExternal(plan.Guid, cause, program, decision.AssociationId)
-                        || this.Append(plan.Guid, plan.Name, cause, program, decision.AssociationId);
-                }
-                else if (this.segments.Count == 0)
+                if (decision == null)
                 {
                     return;
                 }
-                else
+
+                order = ++this.decisions;
+                unwritten = written == null;
+                if (!unwritten)
                 {
-                    var last = this.segments[^1];
-
-                    // With no rule and no default plan there is nothing to decide: a plan chosen by hand stays the user's.
-                    if (last.Cause is PowerPlanChangeCause.User or PowerPlanChangeCause.External
-                        && decision.AssociationId == null
-                        && string.IsNullOrEmpty(this.associationService.Configuration.DefaultPowerPlanGuid))
-                    {
-                        return;
-                    }
-
-                    changed = this.Append(last.PlanGuid, last.PlanName, cause, program, decision.AssociationId);
+                    this.logged = order;
+                    changed = this.Record(decision, written);
                 }
+            }
+
+            if (unwritten)
+            {
+                TaskSafety.FireAndForget(
+                    this.RecordUnwrittenAsync(decision, order), ex => this.logger?.LogWarning(ex, "Power plan change not logged"));
+            }
+            else if (changed)
+            {
+                this.OnChanged();
+            }
+        }
+
+        // A notice still waiting was not our write: it came before this decision.
+        private async Task RecordUnwrittenAsync(PowerPlanDecision decision, long order)
+        {
+            await this.CommitNoticeAsync().ConfigureAwait(false);
+            await this.OpenAsync(this.timeProvider.GetUtcNow()).ConfigureAwait(false);
+            bool changed;
+            lock (this.gate)
+            {
+                if (order < this.logged)
+                {
+                    return;
+                }
+
+                this.logged = order;
+                changed = this.Record(decision, null);
             }
 
             if (changed)
             {
                 this.OnChanged();
             }
+        }
+
+        /// <summary>Starts the log with the plan in use; does nothing once it has started, or if Windows does not say.</summary>
+        private async Task OpenAsync(DateTimeOffset at)
+        {
+            lock (this.gate)
+            {
+                if (this.segments.Count > 0)
+                {
+                    return;
+                }
+            }
+
+            var active = await this.powerPlanService.GetActivePowerPlan().ConfigureAwait(false);
+            lock (this.gate)
+            {
+                // A change reported while reading is newer than what was read.
+                if (active == null || this.segments.Count > 0)
+                {
+                    return;
+                }
+
+                this.Append(active.Guid, active.Name, PowerPlanChangeCause.Opened, null, null, at);
+            }
+
+            this.OnChanged();
+        }
+
+        // Call with the gate held.
+        private bool Record(PowerPlanDecision decision, (string Guid, string Name)? written)
+        {
+            var cause = decision.AssociationId == null ? PowerPlanChangeCause.NoRule : PowerPlanChangeCause.Rule;
+            var program = decision.AssociationId == null ? null : decision.ProgramName;
+            if (written is { } plan)
+            {
+                return this.TakeBackExternal(plan.Guid, cause, program, decision.AssociationId)
+                    || this.Append(plan.Guid, plan.Name, cause, program, decision.AssociationId);
+            }
+
+            if (this.segments.Count == 0)
+            {
+                return false;
+            }
+
+            var last = this.segments[^1];
+
+            // With no rule and no default plan there is nothing to decide: a plan chosen by hand stays the user's.
+            if (last.Cause is PowerPlanChangeCause.User or PowerPlanChangeCause.External
+                && decision.AssociationId == null
+                && string.IsNullOrEmpty(this.associationService.Configuration.DefaultPowerPlanGuid))
+            {
+                return false;
+            }
+
+            return this.Append(last.PlanGuid, last.PlanName, cause, program, decision.AssociationId);
         }
 
         private async Task CommitNoticeAsync()
@@ -290,7 +319,16 @@ namespace ThreadPilot.Services
                 }
 
                 this.DropNotice();
-                changed = this.Append(pending.Guid, plan?.Name ?? pending.Guid, PowerPlanChangeCause.External, null, null, pending.At);
+
+                // Windows also announces the plan already in use, as when the app starts watching.
+                changed = !this.IsCurrent(pending.Guid)
+                    && this.Append(
+                        pending.Guid,
+                        plan?.Name ?? pending.Guid,
+                        this.segments.Count == 0 ? PowerPlanChangeCause.Opened : PowerPlanChangeCause.External,
+                        null,
+                        null,
+                        pending.At);
             }
 
             if (changed)
@@ -298,6 +336,8 @@ namespace ThreadPilot.Services
                 this.OnChanged();
             }
         }
+
+        private bool IsCurrent(string planGuid) => this.segments.Count > 0 && Same(planGuid, this.segments[^1].PlanGuid);
 
         private void DropNotice()
         {

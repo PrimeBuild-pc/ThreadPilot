@@ -289,6 +289,53 @@ namespace ThreadPilot.Core.Tests
             Assert.Null(log.Timeline.Segments[^1].End);
         }
 
+        [Fact]
+        public async Task Timeline_AnOlderDecisionStillWaiting_IsNotRecordedAfterANewerOne()
+        {
+            using var log = new TimelineHarness(Rule("a", Fast, 2), Rule("b", Fast, 1)) { DefaultPlan = Fast };
+            await log.StartAsync();
+            log.Notify(Quiet);
+            var name = new TaskCompletionSource<PowerPlanModel?>();
+            log.NameOfQuiet = name.Task;
+
+            // The first decision waits for the name of the plan Windows announced; the second does not.
+            await log.OpenAsync("b");
+            log.NameOfQuiet = null;
+            await log.OpenAsync("a");
+            name.SetResult(new PowerPlanModel { Guid = Quiet, Name = "Quiet" });
+            await Task.Yield();
+
+            Assert.Equal("a", log.Timeline.Segments[^1].AssociationId);
+            Assert.DoesNotContain(log.Timeline.Segments, segment => segment.AssociationId == "b");
+        }
+
+        [Fact]
+        public async Task Timeline_WithoutAPlanAtStartup_StartsAtTheFirstNotice()
+        {
+            using var log = new TimelineHarness() { Unreadable = true };
+            await log.Timeline.StartAsync();
+            Assert.Empty(log.Timeline.Segments);
+
+            log.Notify(Quiet);
+            log.Clock.Advance(TimeSpan.FromSeconds(2));
+
+            var segment = Assert.Single(log.Timeline.Segments);
+            Assert.Equal((Quiet, PowerPlanChangeCause.Opened), (segment.PlanGuid, segment.Cause));
+        }
+
+        [Fact]
+        public async Task Timeline_WithoutAPlanAtStartup_StartsAtTheFirstReadThatWorks()
+        {
+            using var log = new TimelineHarness() { Unreadable = true };
+            await log.Timeline.StartAsync();
+
+            log.Unreadable = false;
+            await log.Manager.StartAsync();
+
+            var segment = Assert.Single(log.Timeline.Segments);
+            Assert.Equal((Balanced, PowerPlanChangeCause.Opened), (segment.PlanGuid, segment.Cause));
+        }
+
         private static ProcessPowerPlanAssociation Rule(string program, string plan, int priority = 0) =>
             new(program, plan, program) { Id = program, Priority = priority };
 
@@ -309,8 +356,10 @@ namespace ThreadPilot.Core.Tests
                     Associations = rules.ToList(),
                 };
                 var associations = CreateAssociationService(this.configuration);
-                this.plans.Setup(x => x.GetActivePowerPlan()).ReturnsAsync(() => this.Plan(this.Active));
-                this.plans.Setup(x => x.GetPowerPlanByGuidAsync(It.IsAny<string>())).ReturnsAsync((string guid) => this.Plan(guid));
+                this.plans.Setup(x => x.GetActivePowerPlan()).ReturnsAsync(() => this.Unreadable ? null : this.Plan(this.Active));
+                this.plans.Setup(x => x.GetPowerPlanByGuidAsync(It.IsAny<string>())).Returns((string guid) => guid == Quiet && this.NameOfQuiet is { } waiting
+                    ? waiting
+                    : Task.FromResult<PowerPlanModel?>(this.Plan(guid)));
                 this.plans.Setup(x => x.SetActivePowerPlanByGuidAsync(It.IsAny<string>(), It.IsAny<bool>()))
                     .ReturnsAsync((string guid, bool _) => !this.Refuse && this.Write(guid));
                 var processes = CreateProcessService();
@@ -329,6 +378,10 @@ namespace ThreadPilot.Core.Tests
             public string Active { get; set; } = Balanced;
 
             public bool Refuse { get; set; }
+
+            public bool Unreadable { get; set; }
+
+            public Task<PowerPlanModel?>? NameOfQuiet { get; set; }
 
             public bool NoticeWhileWriting { get; init; }
 
