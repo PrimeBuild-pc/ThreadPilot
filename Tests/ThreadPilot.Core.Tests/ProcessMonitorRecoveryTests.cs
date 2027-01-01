@@ -9,6 +9,36 @@ namespace ThreadPilot.Core.Tests
     public sealed class ProcessMonitorRecoveryTests
     {
         [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void HandleEvent_ReleasesTheWindowsObject_EvenWhenTheHandlerFails(bool fails)
+        {
+            using var type = new System.Management.ManagementClass("Win32_ProcessStartTrace");
+            System.Management.ManagementBaseObject processEvent = type.CreateInstance();
+            processEvent["ProcessName"] = "game.exe";
+            var seen = string.Empty;
+            var failures = new List<string>();
+
+            WmiProcessWatchers.HandleEvent(
+                processEvent,
+                e =>
+                {
+                    seen = (string)e["ProcessName"];
+                    if (fails)
+                    {
+                        throw new InvalidOperationException("boom");
+                    }
+                },
+                failures.Add);
+
+            Assert.Equal("game.exe", seen);
+            Assert.Equal(fails ? 1 : 0, failures.Count);
+            Assert.Null(typeof(System.Management.ManagementBaseObject)
+                .GetField("_wbemObject", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+                .GetValue(processEvent));
+        }
+
+        [Theory]
         [InlineData(true)]
         [InlineData(false)]
         public async Task LostMonitoring_RecreatesWatchersAndRefreshesExistingProcesses(bool resume)
