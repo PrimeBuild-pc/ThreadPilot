@@ -27,10 +27,6 @@ namespace ThreadPilot.Services
         private readonly TimeSpan totalPhysicalMemoryCacheDuration = TimeSpan.FromMinutes(5);
         private long cachedTotalPhysicalMemory;
         private DateTime totalPhysicalMemoryCacheUtc = DateTime.MinValue;
-        private readonly object processCountCacheLock = new();
-        private readonly TimeSpan processCountCacheDuration = TimeSpan.FromSeconds(5);
-        private int cachedProcessCount;
-        private DateTime processCountCacheUtc = DateTime.MinValue;
         private readonly object runtimeTelemetryLock = new();
         private readonly object historicalDataLock = new();
         private int isMonitoringTickInProgress;
@@ -102,7 +98,7 @@ namespace ThreadPilot.Services
                 if (!lightweight)
                 {
                     metrics.CpuCoreUsages = await this.GetCpuCoreUsageAsync().ConfigureAwait(false);
-                    metrics.ActiveProcessCount = await this.GetActiveProcessCountAsync().ConfigureAwait(false);
+                    metrics.ActiveProcessCount = CountProcesses();
 
                     // Get top processes
                     var topCpuProcesses = await this.GetTopCpuProcessesAsync(1).ConfigureAwait(false);
@@ -524,39 +520,15 @@ namespace ThreadPilot.Services
             }
         }
 
-        private async Task<int> GetActiveProcessCountAsync()
+        private static int CountProcesses()
         {
-            var now = DateTime.UtcNow;
-            lock (this.processCountCacheLock)
+            var processes = Process.GetProcesses();
+            foreach (var process in processes)
             {
-                if ((now - this.processCountCacheUtc) < this.processCountCacheDuration)
-                {
-                    return this.cachedProcessCount;
-                }
+                process.Dispose();
             }
 
-            try
-            {
-                var scope = CreateCimv2ScopeWithTimeout();
-                using var searcher = new ManagementObjectSearcher(scope, new ObjectQuery("SELECT Count(*) AS Count FROM Win32_Process"));
-                using var results = searcher.Get();
-                using var result = results.Cast<ManagementBaseObject>().FirstOrDefault();
-                var countValue = result?["Count"];
-                var count = countValue != null ? Convert.ToInt32(countValue) : 0;
-
-                lock (this.processCountCacheLock)
-                {
-                    this.cachedProcessCount = count;
-                    this.processCountCacheUtc = now;
-                }
-
-                return count;
-            }
-            catch (Exception ex)
-            {
-                this.logger.LogWarning(ex, "Failed to read process count via WMI, falling back to Process.GetProcesses");
-                return Process.GetProcesses().Length;
-            }
+            return processes.Length;
         }
 
         private static ManagementScope CreateCimv2ScopeWithTimeout()
