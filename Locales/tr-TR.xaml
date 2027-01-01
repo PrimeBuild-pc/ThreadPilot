@@ -466,6 +466,7 @@
     <sys:String x:Key="SettingsView_EnableFallback">Yedek denetim</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">WMI işlem olayları başarısız olursa yedek olarak yoklama kullan</sys:String>
     <sys:String x:Key="SettingsView_PollingInterval">Listeyi yenileme aralığı</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshInterval">Ağ ve disk yenileme aralığı</sys:String>
     <sys:String x:Key="SettingsView_FallbackPollingInterval">Denetim aralığı</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">Gelişmiş</sys:String>
@@ -887,6 +888,7 @@
     <sys:String x:Key="SettingsView_MinimizeToTrayHelp">Küçültünce pencere görev çubuğundan kaybolur.</sys:String>
     <sys:String x:Key="SettingsView_CloseToTrayHelp">Pencere kapatılınca ThreadPilot bildirim alanında kalır ve kuralları uygulamayı sürdürür.</sys:String>
     <sys:String x:Key="SettingsView_PollingIntervalHelp">1 ile 30 saniye arası. Kısa aralık biraz daha fazla kaynak kullanır.</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshIntervalHelp">1 ile 10 saniye arası, yalnızca bu sütunlar görünürken.</sys:String>
     <sys:String x:Key="SettingsView_FallbackIntervalHelp">Yedek denetimin aralığı, 5 ile 60 saniye arası.</sys:String>
     <sys:String x:Key="SettingsView_EnableNotificationsHelp">ThreadPilot'un tüm uyarılarını açar veya kapatır.</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelHelp">Hangi uyarıların gösterileceği.</sys:String>

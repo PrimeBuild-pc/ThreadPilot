@@ -466,6 +466,7 @@
     <sys:String x:Key="SettingsView_EnableFallback">בדיקת גיבוי</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">שימוש בתשאול מחזורי כגיבוי כשאירועי WMI נכשלים</sys:String>
     <sys:String x:Key="SettingsView_PollingInterval">רענון הרשימה כל</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshInterval">רשת ודיסק כל</sys:String>
     <sys:String x:Key="SettingsView_FallbackPollingInterval">בדיקה כל</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">מתקדם</sys:String>
@@ -887,6 +888,7 @@
     <sys:String x:Key="SettingsView_MinimizeToTrayHelp">מזעור מסיר את החלון משורת המשימות.</sys:String>
     <sys:String x:Key="SettingsView_CloseToTrayHelp">סגירת החלון משאירה את ThreadPilot באזור ההודעות והוא ממשיך להחיל את הכללים.</sys:String>
     <sys:String x:Key="SettingsView_PollingIntervalHelp">בין 1 ל-30 שניות. מרווח קצר צורך מעט יותר.</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshIntervalHelp">בין 1 ל-10 שניות, רק כשהעמודות האלה מוצגות.</sys:String>
     <sys:String x:Key="SettingsView_FallbackIntervalHelp">המרווח של בדיקת הגיבוי, בין 5 ל-60 שניות.</sys:String>
     <sys:String x:Key="SettingsView_EnableNotificationsHelp">מפעיל או מכבה את כל ההודעות של ThreadPilot.</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelHelp">אילו הודעות להציג.</sys:String>

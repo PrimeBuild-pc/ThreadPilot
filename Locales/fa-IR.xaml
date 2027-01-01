@@ -466,6 +466,7 @@
     <sys:String x:Key="SettingsView_EnableFallback">بررسی پشتیبان</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">استفاده از نظرسنجی به عنوان جایگزین وقتی رویدادهای WMI ناموفق باشند</sys:String>
     <sys:String x:Key="SettingsView_PollingInterval">تازه‌سازی فهرست هر</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshInterval">شبکه و دیسک هر</sys:String>
     <sys:String x:Key="SettingsView_FallbackPollingInterval">بررسی هر</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">پیشرفته</sys:String>
@@ -887,6 +888,7 @@
     <sys:String x:Key="SettingsView_MinimizeToTrayHelp">با کوچک کردن، پنجره از نوار وظیفه برداشته می‌شود.</sys:String>
     <sys:String x:Key="SettingsView_CloseToTrayHelp">با بستن پنجره، ThreadPilot در ناحیه اعلان می‌ماند و قواعد را همچنان اعمال می‌کند.</sys:String>
     <sys:String x:Key="SettingsView_PollingIntervalHelp">از ۱ تا ۳۰ ثانیه. فاصله کوتاه کمی بیشتر مصرف می‌کند.</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshIntervalHelp">از ۱ تا ۱۰ ثانیه، فقط وقتی این ستون‌ها دیده می‌شوند.</sys:String>
     <sys:String x:Key="SettingsView_FallbackIntervalHelp">فاصله بررسی پشتیبان، از ۵ تا ۶۰ ثانیه.</sys:String>
     <sys:String x:Key="SettingsView_EnableNotificationsHelp">همه پیام‌های ThreadPilot را روشن یا خاموش می‌کند.</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelHelp">کدام پیام‌ها نشان داده شوند.</sys:String>

@@ -9,6 +9,7 @@ namespace ThreadPilot.Services
     using System.Threading.Tasks;
     using Microsoft.Extensions.Logging;
     using ThreadPilot.Models;
+    using ThreadPilot.Platforms.Windows;
     using ThreadPilot.Helpers;
 
     public class ProcessMonitorService : IProcessMonitorService
@@ -437,6 +438,8 @@ namespace ThreadPilot.Services
                     {
                         ProcessId = processId,
                         Name = NormalizeProcessName(processName),
+                        // Rules matched by path need it at once, not only from the next full list.
+                        ExecutablePath = ProcessImagePath.TryGet(processId) ?? string.Empty,
                         StartTimeUtc = ProcessService.TryGetProcessStartTimeUtc(processId),
                         Classification = ProcessClassification.Unknown,
                     }

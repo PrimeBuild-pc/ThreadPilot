@@ -466,6 +466,7 @@
     <sys:String x:Key="SettingsView_EnableFallback">Tartalék ellenőrzés</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Lekérdezés használata tartalékként, ha a WMI-folyamatesemények nem működnek</sys:String>
     <sys:String x:Key="SettingsView_PollingInterval">Lista frissítése ennyi időnként</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshInterval">Hálózat és lemez frissítése</sys:String>
     <sys:String x:Key="SettingsView_FallbackPollingInterval">Ellenőrzés ennyi időnként</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">Speciális</sys:String>
@@ -887,6 +888,7 @@
     <sys:String x:Key="SettingsView_MinimizeToTrayHelp">Kis méretre zárva az ablak eltűnik a tálcáról.</sys:String>
     <sys:String x:Key="SettingsView_CloseToTrayHelp">Az ablak bezárása után a ThreadPilot az értesítési területen marad, és tovább alkalmazza a szabályokat.</sys:String>
     <sys:String x:Key="SettingsView_PollingIntervalHelp">1 és 30 másodperc között. A rövid időköz kicsit többet fogyaszt.</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshIntervalHelp">1 és 10 másodperc között, csak amíg ezek az oszlopok láthatók.</sys:String>
     <sys:String x:Key="SettingsView_FallbackIntervalHelp">A tartalék ellenőrzés időköze, 5 és 60 másodperc között.</sys:String>
     <sys:String x:Key="SettingsView_EnableNotificationsHelp">A ThreadPilot összes jelzését be- vagy kikapcsolja.</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelHelp">Mely jelzések jelenjenek meg.</sys:String>

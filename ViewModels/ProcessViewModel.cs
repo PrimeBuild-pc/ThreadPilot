@@ -28,6 +28,8 @@ namespace ThreadPilot.ViewModels
         private readonly IProcessService processService;
         private readonly ProcessFilterService processFilterService;
         private readonly IProcessIoSampler? processIoSampler;
+        private System.Timers.Timer? ioTimer;
+        private int isRefreshIoInProgress;
         private bool showNetworkColumn = UiStateStore.Current.ShowNetworkColumn;
         private bool showDiskColumn = UiStateStore.Current.ShowDiskColumn;
         private readonly IVirtualizedProcessService virtualizedProcessService;
@@ -317,6 +319,11 @@ namespace ThreadPilot.ViewModels
             if (this.refreshTimer != null)
             {
                 this.refreshTimer.Interval = Math.Clamp(e.NewSettings.PollingIntervalMs, 1000, 60000);
+            }
+
+            if (this.ioTimer != null)
+            {
+                this.ioTimer.Interval = Math.Clamp(e.NewSettings.IoRefreshIntervalMs, 1000, 10000);
             }
 
             if (!this.cpuAssignmentModeOverriddenByRule)

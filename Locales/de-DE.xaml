@@ -469,6 +469,7 @@
     <sys:String x:Key="SettingsView_EnableFallback">Ersatzprüfung</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Verwenden Sie die Abfrage als Backup, wenn WMI-Prozessereignisse fehlschlagen</sys:String>
     <sys:String x:Key="SettingsView_PollingInterval">Liste aktualisieren alle</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshInterval">Netzwerk und Datenträger alle</sys:String>
     <sys:String x:Key="SettingsView_FallbackPollingInterval">Prüfen alle</sys:String>
 
     <sys:String x:Key="SettingsView_Advanced">Erweitert</sys:String>
@@ -1005,6 +1006,7 @@
     <sys:String x:Key="SettingsView_MinimizeToTrayHelp">Beim Minimieren verschwindet das Fenster aus der Taskleiste.</sys:String>
     <sys:String x:Key="SettingsView_CloseToTrayHelp">Beim Schließen bleibt ThreadPilot im Infobereich und wendet die Regeln weiter an.</sys:String>
     <sys:String x:Key="SettingsView_PollingIntervalHelp">1 bis 30 Sekunden. Ein kurzes Intervall verbraucht etwas mehr.</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshIntervalHelp">1 bis 10 Sekunden, nur solange diese Spalten sichtbar sind.</sys:String>
     <sys:String x:Key="SettingsView_FallbackIntervalHelp">Intervall der Ersatzprüfung, 5 bis 60 Sekunden.</sys:String>
     <sys:String x:Key="SettingsView_EnableNotificationsHelp">Schaltet alle Hinweise von ThreadPilot ein oder aus.</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelHelp">Welche Hinweise angezeigt werden.</sys:String>

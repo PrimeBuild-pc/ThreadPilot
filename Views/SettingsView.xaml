@@ -504,6 +504,9 @@
 <views:SettingRow Entry="{Binding Entries[PollingIntervalMs]}" Query="{Binding SearchText}">
     <views:NumberValue Minimum="1" Maximum="30" Step="1" Format="{}{0} s" Value="{Binding Settings.PollingIntervalMs, Converter={StaticResource Seconds}}"/>
 </views:SettingRow>
+<views:SettingRow Entry="{Binding Entries[IoRefreshIntervalMs]}" Query="{Binding SearchText}">
+    <views:NumberValue Minimum="1" Maximum="10" Step="1" Format="{}{0} s" Value="{Binding Settings.IoRefreshIntervalMs, Converter={StaticResource Seconds}}"/>
+</views:SettingRow>
 <views:SettingRow Entry="{Binding Entries[ClearMasksOnClose]}" Query="{Binding SearchText}">
     <ui:ToggleSwitch Style="{StaticResource SheetSwitchStyle}" IsChecked="{Binding Settings.ClearMasksOnClose}"/>
 </views:SettingRow>

@@ -466,6 +466,7 @@
     <sys:String x:Key="SettingsView_EnableFallback">Pemeriksaan cadangan</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Pakai polling sebagai cadangan jika peristiwa proses WMI gagal</sys:String>
     <sys:String x:Key="SettingsView_PollingInterval">Segarkan daftar setiap</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshInterval">Jaringan dan disk setiap</sys:String>
     <sys:String x:Key="SettingsView_FallbackPollingInterval">Periksa setiap</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">Lanjutan</sys:String>
@@ -887,6 +888,7 @@
     <sys:String x:Key="SettingsView_MinimizeToTrayHelp">Meminimalkan akan menghilangkan jendela dari bilah tugas.</sys:String>
     <sys:String x:Key="SettingsView_CloseToTrayHelp">Menutup jendela membuat ThreadPilot tetap di area notifikasi dan terus menerapkan aturan.</sys:String>
     <sys:String x:Key="SettingsView_PollingIntervalHelp">Dari 1 sampai 30 detik. Interval pendek memakai sedikit lebih banyak.</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshIntervalHelp">Dari 1 sampai 10 detik, hanya saat kolom itu tampil.</sys:String>
     <sys:String x:Key="SettingsView_FallbackIntervalHelp">Interval pemeriksaan cadangan, dari 5 sampai 60 detik.</sys:String>
     <sys:String x:Key="SettingsView_EnableNotificationsHelp">Menghidupkan atau mematikan semua pemberitahuan ThreadPilot.</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelHelp">Pemberitahuan mana yang ditampilkan.</sys:String>

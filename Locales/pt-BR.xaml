@@ -466,6 +466,7 @@
     <sys:String x:Key="SettingsView_EnableFallback">Verificação reserva</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Usar sondagem como reserva quando os eventos de processo WMI falharem</sys:String>
     <sys:String x:Key="SettingsView_PollingInterval">Atualizar a lista a cada</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshInterval">Rede e disco a cada</sys:String>
     <sys:String x:Key="SettingsView_FallbackPollingInterval">Verificar a cada</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">Avançado</sys:String>
@@ -887,6 +888,7 @@
     <sys:String x:Key="SettingsView_MinimizeToTrayHelp">Ao minimizar, a janela sai da barra de tarefas.</sys:String>
     <sys:String x:Key="SettingsView_CloseToTrayHelp">Ao fechar a janela, o ThreadPilot fica na área de notificação e continua aplicando as regras.</sys:String>
     <sys:String x:Key="SettingsView_PollingIntervalHelp">De 1 a 30 segundos. Um intervalo curto consome um pouco mais.</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshIntervalHelp">De 1 a 10 segundos, só enquanto essas colunas estão visíveis.</sys:String>
     <sys:String x:Key="SettingsView_FallbackIntervalHelp">Intervalo da verificação reserva, de 5 a 60 segundos.</sys:String>
     <sys:String x:Key="SettingsView_EnableNotificationsHelp">Liga ou desliga todos os avisos do ThreadPilot.</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelHelp">Quais avisos mostrar.</sys:String>

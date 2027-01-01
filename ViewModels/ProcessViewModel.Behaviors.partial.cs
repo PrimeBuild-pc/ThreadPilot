@@ -827,6 +827,33 @@ namespace ThreadPilot.ViewModels
             }
         }
 
+        // Disk and network have their own clock: they cost one kernel snapshot, not a whole list refresh.
+        private async Task RefreshIoRatesAsync()
+        {
+            if (Interlocked.Exchange(ref this.isRefreshIoInProgress, 1) == 1)
+            {
+                return;
+            }
+
+            try
+            {
+                ProcessModel[] shown = [];
+                await InvokeOnUiAsync(() => shown = this.Processes.ToArray());
+                if (shown.Length > 0 && this.ShouldRunProcessUiRefresh())
+                {
+                    this.processIoSampler?.Apply(shown);
+                }
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogDebug(ex, "Disk and network rate refresh failed");
+            }
+            finally
+            {
+                Interlocked.Exchange(ref this.isRefreshIoInProgress, 0);
+            }
+        }
+
         // A rate needs two readings: the second one does not wait for the refresh interval, which can be a minute.
         private async Task RefreshForFirstRatesAsync()
         {
@@ -2140,6 +2167,13 @@ namespace ThreadPilot.ViewModels
                 }
             };
             // Don't start automatically - only start when needed
+
+            if (this.processIoSampler != null)
+            {
+                this.ioTimer = new System.Timers.Timer(
+                    Math.Clamp(this.settingsService?.Settings.IoRefreshIntervalMs ?? 1000, 1000, 10000));
+                this.ioTimer.Elapsed += async (s, e) => await this.RefreshIoRatesAsync();
+            }
         }
 
         public void PauseRefresh()
@@ -2263,6 +2297,10 @@ namespace ThreadPilot.ViewModels
         {
             var visible = this.ShouldRunProcessUiRefresh();
             this.processIoSampler?.SetActive(visible && this.showNetworkColumn, visible && this.showDiskColumn);
+            if (this.ioTimer != null)
+            {
+                this.ioTimer.Enabled = visible && (this.showNetworkColumn || this.showDiskColumn);
+            }
         }
 
         private bool ShouldRunProcessUiRefresh()
@@ -2682,6 +2720,7 @@ namespace ThreadPilot.ViewModels
             this.refreshTimer?.Stop();
             this.refreshTimer?.Dispose();
             this.refreshTimer = null;
+            this.ioTimer?.Dispose();
             this.processIoSampler?.Dispose();
 
             this.searchRefreshCoordinator.Dispose();

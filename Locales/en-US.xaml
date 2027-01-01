@@ -469,6 +469,7 @@
     <sys:String x:Key="SettingsView_EnableFallback">Backup check</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Use polling as backup when WMI process events fail</sys:String>
     <sys:String x:Key="SettingsView_PollingInterval">Refresh the list every</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshInterval">Network and disk every</sys:String>
     <sys:String x:Key="SettingsView_FallbackPollingInterval">Check every</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">Advanced</sys:String>
@@ -1005,6 +1006,7 @@
     <sys:String x:Key="SettingsView_MinimizeToTrayHelp">Minimizing takes the window off the taskbar.</sys:String>
     <sys:String x:Key="SettingsView_CloseToTrayHelp">Closing the window keeps ThreadPilot in the notification area, still applying the rules.</sys:String>
     <sys:String x:Key="SettingsView_PollingIntervalHelp">From 1 to 30 seconds. A short interval uses a little more.</sys:String>
+    <sys:String x:Key="SettingsView_IoRefreshIntervalHelp">From 1 to 10 seconds, only while those columns are on screen.</sys:String>
     <sys:String x:Key="SettingsView_FallbackIntervalHelp">Interval of the backup check, from 5 to 60 seconds.</sys:String>
     <sys:String x:Key="SettingsView_EnableNotificationsHelp">Turns every ThreadPilot notice on or off.</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevelHelp">Which notices to show.</sys:String>
