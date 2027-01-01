@@ -961,6 +961,201 @@ namespace ThreadPilot.Core.Tests
             Assert.DoesNotContain("b, ", details, StringComparison.Ordinal);
         }
 
+        [Fact]
+        public async Task ADeletionTheRuleServiceRefuses_SaysWhy_AndRemovesNothing()
+        {
+            var service = new Mock<IProcessRuleCreationService>();
+            service.Setup(rules => rules.DeleteRuleByIdAsync("r1", It.IsAny<CancellationToken>()))
+                .ReturnsAsync(ProcessRuleCreationResult.Failed("Refused", "Refused."));
+            var page = new Page([Plan("one", "a.exe", 2)], [Rule("r1", "a")], rules: service.Object);
+            await page.ViewModel.InitializeAsync();
+
+            await page.ViewModel.DeleteRowCommand.ExecuteAsync(page.ViewModel.PlanRows[0]);
+
+            Assert.Equal("Refused.", page.ViewModel.ErrorMessage);
+            Assert.Single(page.Plans.Rules);
+            Assert.Empty(page.ViewModel.UndoText);
+        }
+
+        // A drop-down writes null, or -1, when its entries change: that is not a choice of the user.
+        [Fact]
+        public async Task ALanguageChange_KeepsTheChoicesOfTheOpenRow()
+        {
+            var texts = new Mock<ILocalizationService>(MockBehavior.Loose);
+            var page = new Page(
+                [Plan("one", "a.exe", 2)],
+                [Rule("r1", "a", priority: ProcessPriorityClass.High) with { MemoryPriority = ProcessMemoryPriority.Low }],
+                texts.Object);
+            await page.ViewModel.InitializeAsync();
+            var row = page.ViewModel.PlanRows[0];
+            page.ViewModel.ToggleOpenCommand.Execute(row);
+            page.ViewModel.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName?.EndsWith("Options", StringComparison.Ordinal) == true)
+                {
+                    row.PriorityChoice = null;
+                    row.MemoryChoice = null!;
+                    row.PlanChoice = null!;
+                    row.TimingIndex = -1;
+                    row.ScopeIndex = -1;
+                }
+            };
+
+            texts.Raise(service => service.LanguageChanged += null, texts.Object, "it-IT");
+            await page.ViewModel.ReloadAsync();
+
+            Assert.Equal("High", row.PriorityChoice);
+            Assert.Equal("Low", row.MemoryChoice);
+            Assert.Equal("plan-1", row.PlanChoice);
+            Assert.False(row.IsDirty);
+            Assert.True(row.IsOpen);
+        }
+
+        [Fact]
+        public async Task AFailedStart_IsForgottenWhenTheServiceStarts_ButOtherErrorsStayWhileItRuns()
+        {
+            var page = new Page([], []);
+            page.Monitor.SetupGet(monitor => monitor.IsRunning).Returns(false);
+            page.Monitor.Setup(monitor => monitor.SetAutomationMonitoringEnabledAsync(true)).ThrowsAsync(new InvalidOperationException("no"));
+            await page.ViewModel.InitializeAsync();
+            void Running() => page.Monitor.Raise(monitor => monitor.ServiceStatusChanged += null, new ServiceStatusEventArgs(true, "Running"));
+            await page.ViewModel.StartMonitoringCommand.ExecuteAsync(null);
+            Assert.True(page.ViewModel.HasError);
+            Running();
+            Assert.False(page.ViewModel.HasError);
+
+            await page.ViewModel.StartMonitoringCommand.ExecuteAsync(null);
+            Running();
+            Assert.True(page.ViewModel.HasError);
+        }
+
+        [Fact]
+        public async Task AnError_LeavesWithTheRowItIsAbout()
+        {
+            var page = new Page([], [Rule("r1", "a", cores: [0, 1]), Rule("r2", "b")]);
+            await page.ViewModel.InitializeAsync();
+            var first = page.ViewModel.OtherRows[0];
+            page.ViewModel.ToggleOpenCommand.Execute(first);
+            first.Edit(values => values with { Cores = [] });
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(first);
+            await page.ViewModel.ReloadAsync();
+            Assert.True(page.ViewModel.HasError);
+
+            page.ViewModel.ToggleOpenCommand.Execute(page.ViewModel.OtherRows[1]);
+
+            Assert.False(page.ViewModel.HasError);
+            Assert.Empty(page.ViewModel.StatusMessage);
+
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(first);
+            page.ViewModel.AddProgram("new", string.Empty);
+            Assert.False(page.ViewModel.HasError);
+        }
+
+        [Fact]
+        public async Task ThePriorityOfAPlanRule_CanGoBackToNoChange_AndOneTheListLacksSurvives()
+        {
+            var realtime = Plan("one", "a.exe", 2);
+            realtime.ProcessPriority = "RealTime";
+            var page = new Page([realtime], []);
+            await page.ViewModel.InitializeAsync();
+            var row = page.ViewModel.PlanRows[0];
+            Assert.Null(row.PriorityChoice);
+            Assert.DoesNotContain("RealTime", page.ViewModel.PriorityOptions.Select(option => option.Value));
+
+            row.PriorityChoice = null; // what the drop-down writes with no entry to show
+            row.Note = "typed";
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(row);
+            Assert.Equal("RealTime", page.Plans.Rules[0].ProcessPriority);
+
+            row.PriorityChoice = "High";
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(row);
+            Assert.Equal("High", page.Plans.Rules[0].ProcessPriority);
+
+            row.PriorityChoice = RuleRowViewModel.NoneChoice;
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(row);
+            Assert.True(string.IsNullOrEmpty(page.Plans.Rules[0].ProcessPriority));
+        }
+
+        [Fact]
+        public async Task TheResultOfARule_IsSaidOnce_AndDatedInTheLanguageOfTheApp()
+        {
+            var texts = new Mock<ILocalizationService>();
+            texts.Setup(service => service.GetString(It.IsAny<string>())).Returns((string key) => key);
+            texts.SetupGet(service => service.CurrentLanguage).Returns("de-DE");
+            var page = new Page([], [Rule("r1", "b", priority: ProcessPriorityClass.High)], texts.Object);
+            page.Open("b");
+            await page.ViewModel.InitializeAsync();
+
+            page.Result("r1", success: false, "Never changed.", new DateTime(2026, 12, 23, 11, 15, 0));
+
+            var row = page.ViewModel.OtherRows[0];
+            Assert.Equal("Failed: access denied", row.StateText);
+            Assert.Equal("Never changed." + Environment.NewLine + "Last attempt: 23.12.2026 11:15", row.StateDetails);
+            Assert.Equal("Rules: 1 · Open programs: 1 · Applied: 0 · Failed: 1", page.ViewModel.Summary);
+        }
+
+        [Fact]
+        public async Task WhatIsTypedWhileASavedRuleIsApplied_Stays()
+        {
+            var page = new Page([], [new PersistentProcessRule { Id = "r1", Name = "All games", AppliesToAllGames = true, IsEnabled = true }]);
+            await page.ViewModel.InitializeAsync();
+            var row = page.ViewModel.OtherRows[0];
+            page.Monitor.Setup(monitor => monitor.EvaluateCurrentProcessesAsync())
+                .Callback(() => row.MemoryChoice = "Low")
+                .Returns(Task.CompletedTask);
+
+            row.PriorityChoice = "High";
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(row);
+
+            Assert.Equal("Low", row.MemoryChoice);
+            Assert.True(row.IsDirty);
+        }
+
+        [Fact]
+        public async Task TheServiceStatus_SaysOnOrOff_AndNeverShowsInternalMessages()
+        {
+            var page = new Page([], []);
+            await page.ViewModel.InitializeAsync();
+            void Raise(bool running, string status, Exception? error = null) => page.Monitor.Raise(
+                monitor => monitor.ServiceStatusChanged += null, new ServiceStatusEventArgs(running, status, null, error));
+
+            Raise(true, "Monitor: Adaptive polling interval changed to 20000ms");
+            Assert.Equal("Running", page.ViewModel.ServiceStatus);
+            Assert.Empty(page.ViewModel.ServiceError);
+
+            Raise(true, "Error evaluating processes", new InvalidOperationException());
+            Assert.Equal("Error evaluating processes", page.ViewModel.ServiceStatus);
+            Assert.True(page.ViewModel.IsServiceRunning);
+
+            Raise(false, "Stopped");
+            Assert.Equal("Stopped", page.ViewModel.ServiceStatus);
+            Assert.False(page.ViewModel.IsServiceRunning);
+            Assert.Empty(page.ViewModel.ServiceError);
+        }
+
+        [Fact]
+        public async Task TheCheckOfTheCores_KeepsWhatWasTyped_AcrossModesAndOutsideChanges()
+        {
+            var page = new Page([], [Rule("r1", "cs2", cores: [0, 1]) with { CpuAssignmentMode = CpuAssignmentMode.AffinityMask }]);
+            await page.ViewModel.InitializeAsync();
+            var row = page.ViewModel.OtherRows[0];
+            Assert.True(row.CanRecheck);
+            row.AssignmentChoice = nameof(CpuAssignmentMode.CpuSets);
+            Assert.False(row.CanRecheck);
+            row.AssignmentChoice = nameof(CpuAssignmentMode.AffinityMask);
+            row.RecheckSeconds = 125;
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(row);
+            Assert.Equal(125, Assert.Single(page.Store.Rules).AffinityVerificationDelaySeconds);
+            Assert.False(row.IsDirty);
+
+            row.RecheckSeconds = 0; // never
+            page.Store.Rules = [page.Store.Rules[0] with { AffinityVerificationDelaySeconds = 30 }];
+            await page.ViewModel.ReloadAsync();
+            Assert.Equal(0, row.RecheckSeconds);
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(row);
+            Assert.False(Assert.Single(page.Store.Rules).VerifyAffinityAfterStart);
+        }
+
         private static ProcessPowerPlanAssociation Plan(string id, string name, int priority) => new()
         {
             Id = id,
@@ -989,10 +1184,10 @@ namespace ThreadPilot.Core.Tests
             private readonly Dictionary<string, PersistentRuleLastResult> results = [];
             private readonly Mock<IPersistentRuleAutoApplyService> autoApply = new();
 
-            public Page(ProcessPowerPlanAssociation[] plans, PersistentProcessRule[] rules, ILocalizationService? texts = null)
+            public Page(ProcessPowerPlanAssociation[] plans, PersistentProcessRule[] stored, ILocalizationService? texts = null, IProcessRuleCreationService? rules = null)
             {
                 this.Plans = new FakeAssociations(plans);
-                this.Store = new FakeRuleStore(rules);
+                this.Store = new FakeRuleStore(stored);
                 var powerPlans = new Mock<IPowerPlanService>();
                 powerPlans.Setup(service => service.GetPowerPlansAsync()).Returns(async () =>
                 {
@@ -1025,7 +1220,7 @@ namespace ThreadPilot.Core.Tests
                     timeline.Object,
                     topology.Object,
                     persistentRuleStore: this.Store,
-                    ruleCreationService: new ProcessRuleCreationService(
+                    ruleCreationService: rules ?? new ProcessRuleCreationService(
                         this.Store, topology.Object, new CpuSelectionMigrationService(), NullLogger<ProcessRuleCreationService>.Instance),
                     ruleAutoApplyService: this.autoApply.Object,
                     powerModes: powerModes.Object,
@@ -1061,10 +1256,10 @@ namespace ThreadPilot.Core.Tests
             public void Segment(PowerPlanChangeCause cause, string? associationId) =>
                 this.segments.Add(new PowerPlanSegment("plan-1", "One", DateTimeOffset.Now, null, cause, null, associationId));
 
-            public void Result(string ruleId, bool success)
+            public void Result(string ruleId, bool success, string message = "", DateTime? time = null)
             {
-                var result = new PersistentRuleAutoApplyResult { RuleId = ruleId, Success = success, IsAccessDenied = !success, ProcessName = "b" };
-                this.results[ruleId] = new PersistentRuleLastResult(result, DateTime.Now, string.Empty);
+                var result = new PersistentRuleAutoApplyResult { RuleId = ruleId, Success = success, IsAccessDenied = !success, ProcessName = "b", UserMessage = message };
+                this.results[ruleId] = new PersistentRuleLastResult(result, time ?? DateTime.Now, string.Empty);
                 this.autoApply.Raise(service => service.LastResultChanged += null, EventArgs.Empty);
             }
         }

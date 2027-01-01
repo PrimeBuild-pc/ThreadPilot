@@ -156,6 +156,39 @@ namespace ThreadPilot.Core.Tests
                 levels.Select(level => texts.GetValueOrDefault("Rules_Level_" + level)));
         }
 
+        // The seconds of the core check are typed: nothing but a whole number from 0 (never) to one hour goes in.
+        [Fact]
+        public void TheSecondsOfTheCoreCheck_TakeOnlyWholeNumbersInRange()
+        {
+            var field = View.Descendants().Single(element => ((string?)element.Attribute("Value"))?.Contains("RecheckSeconds", StringComparison.Ordinal) == true);
+            Assert.Equal(("0", "3600"), ((string)field.Attribute("Minimum")!, (string)field.Attribute("Maximum")!));
+
+            Exception? failure = null;
+            var thread = new Thread(() =>
+            {
+                try
+                {
+                    var number = new NumberValue { Maximum = 3600, Value = 90 };
+                    foreach (var refused in new[] { string.Empty, "abc", "1.5", "-1", "3601" })
+                    {
+                        Assert.False(number.TryCommit(refused), refused);
+                    }
+
+                    Assert.Equal(90, number.Value);
+                    Assert.True(number.TryCommit("125"));
+                    Assert.Equal(125, number.Value);
+                }
+                catch (Exception ex)
+                {
+                    failure = ex;
+                }
+            });
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            thread.Join();
+            Assert.Null(failure);
+        }
+
         [Theory]
         [InlineData("en-US")]
         [InlineData("it-IT")]

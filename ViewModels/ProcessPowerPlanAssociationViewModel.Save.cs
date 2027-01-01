@@ -39,7 +39,7 @@ namespace ThreadPilot.ViewModels
         [RelayCommand]
         private void CancelRow(RuleRowViewModel row)
         {
-            this.ForgetSaveError();
+            this.ForgetError();
             if (row.IsNew)
             {
                 this.OtherRows.Remove(row);
@@ -215,7 +215,7 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
-            this.ForgetSaveError();
+            this.ForgetError();
             this.ownWrites++;
             try
             {
@@ -481,19 +481,10 @@ namespace ThreadPilot.ViewModels
             this.UndoText = string.Empty;
         }
 
-        private void ForgetSaveError()
-        {
-            if (this.HasError)
-            {
-                this.ClearError();
-                this.ClearStatus();
-            }
-        }
-
         // The process rule goes first: it is the one that can be refused, and then nothing is written.
         private async Task<bool> WriteAsync(RuleRowViewModel row, RuleValues before, RuleValues after, Action? restore = null)
         {
-            this.ForgetSaveError();
+            this.ForgetError();
             this.ForgetDeleted();
 
             // A reload may replace what the row holds while the files are being written.

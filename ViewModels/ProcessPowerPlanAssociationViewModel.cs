@@ -479,10 +479,9 @@ namespace ThreadPilot.ViewModels
             }
 
             // An error is about the row that was open.
-            if (row != null && this.HasError)
+            if (row != null)
             {
-                this.ClearError();
-                this.ClearStatus();
+                this.ForgetError();
             }
 
             this.OpenedRow = row;
@@ -928,10 +927,9 @@ namespace ThreadPilot.ViewModels
         {
             // The other texts are diagnostics in English, already kept in the Activity page.
             this.serviceError = e.Error == null ? null : e.Status;
-            if (e.IsRunning && !this.IsServiceRunning && this.HasError)
+            if (e.IsRunning && !this.IsServiceRunning)
             {
-                this.ClearError(); // a failed start, solved since
-                this.ClearStatus();
+                this.ForgetError(); // a failed start, solved since
             }
 
             this.IsServiceRunning = e.IsRunning;
@@ -949,6 +947,15 @@ namespace ThreadPilot.ViewModels
             if (!this.HasError)
             {
                 this.SetStatus(message, false);
+            }
+        }
+
+        // The text of an error also stands in the status line, which is only emptied by saying nothing.
+        private void ForgetError()
+        {
+            if (this.HasError)
+            {
+                this.SetStatus(string.Empty, false);
             }
         }
 
