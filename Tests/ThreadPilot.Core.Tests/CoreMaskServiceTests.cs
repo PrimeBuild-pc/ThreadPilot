@@ -253,6 +253,37 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal(new[] { "My Game Mask" }, service.MasksNeedingTopologyReview);
         }
 
+        [Theory]
+        [InlineData("Unknown", "Intel(R) Core(TM) Ultra 7 258V")]
+        [InlineData("Intel(R) Core(TM) Ultra 7 258V", "Unknown")]
+        public async Task InitializeAsync_DoesNotFlagAMaskWhenEitherCpuBrandIsUnknown(string savedBrand, string currentBrand)
+        {
+            var masksFilePath = CreateTempMasksPath();
+            await WriteMasksAsync(
+                masksFilePath,
+                CreateStoredMask("all-cores", "All Cores", [true, true, true, true], isDefault: true),
+                CreateStoredMask(
+                    "custom-mask",
+                    "My Game Mask",
+                    [false, false, true, true],
+                    cpuSelection: new CpuSelection
+                    {
+                        LogicalProcessors = [new ProcessorRef(0, 2, 2), new ProcessorRef(0, 3, 3)],
+                        GlobalLogicalProcessorIndexes = [2, 3],
+                        Metadata = new CpuSelectionMetadata
+                        {
+                            TopologySignature = new CpuTopologySignature { CpuBrand = savedBrand },
+                        },
+                    }));
+            var topology = CreateTopology(logicalCoreCount: 4);
+            topology.CpuBrand = currentBrand;
+            var service = CreateService(topology, masksFilePath);
+
+            await service.InitializeAsync();
+
+            Assert.Empty(service.MasksNeedingTopologyReview);
+        }
+
         // Core Ultra 7 258V as detected on the real CPU: 4 P-cores (CPUs 0-3) and 4 LP E-cores (CPUs 4-7), no SMT.
         [Fact]
         public async Task InitializeAsync_OnIntelHybrid_PCoresMaskSelectsThePCores()
