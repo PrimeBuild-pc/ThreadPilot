@@ -1,7 +1,9 @@
 namespace ThreadPilot.Core.Tests
 {
     using System.Windows.Input;
+    using CommunityToolkit.Mvvm.Input;
     using Moq;
+    using ThreadPilot.Helpers;
     using ThreadPilot.Models;
     using ThreadPilot.Services;
     using ThreadPilot.ViewModels;
@@ -218,6 +220,130 @@ namespace ThreadPilot.Core.Tests
             viewModel.ChooseShortcutMask(string.Empty);
             apply = viewModel.ShortcutRows.Single(row => row.ActionName == ShortcutActions.ApplyGameMask);
             Assert.False(apply.IsEnabled);
+        }
+
+        [Fact]
+        public async Task MaskChoices_CarryTheProcessorMap_ForTheirStrip()
+        {
+            var topology = new Mock<ICpuTopologyProvider>();
+            topology.Setup(provider => provider.GetTopologySnapshotAsync(It.IsAny<CancellationToken>()))
+                .ReturnsAsync(TopologyFixtures.Amd([4], null));
+            var mask = new CoreMask { Id = "half", Name = "Half", BoolMask = [true, true, false, false] };
+            var masks = new Mock<ICoreMaskService>();
+            masks.SetupGet(service => service.AvailableMasks).Returns([mask]);
+            var viewModel = new Harness().CreateViewModel(topology: topology.Object, masks: masks.Object);
+
+            await viewModel.InitializeAsync();
+
+            var (none, half) = (viewModel.ShortcutMaskChoices[0], viewModel.ShortcutMaskChoices[1]);
+            Assert.False(none.HasStrip);
+            Assert.True(half.HasStrip);
+            Assert.Equal(8, half.Map!.LogicalCount);
+            Assert.Equal([0, 1], half.Cores);
+        }
+
+        [Fact]
+        public void Language_ShowsItsOwnName_AndIsStillFoundByTheOther()
+        {
+            var harness = new Harness();
+            harness.Localization.Setup(service => service.GetString("SettingsView_LanguageItIt")).Returns("Italiano (Italian)");
+            harness.Localization.Setup(service => service.GetString("SettingsView_LanguagePtBr"))
+                .Returns("Português (Brasil) (Brazilian Portuguese)");
+            var viewModel = harness.CreateViewModel();
+            var language = viewModel.Entries["Language"];
+
+            viewModel.Settings.Language = "it-IT";
+            Assert.Equal("Italiano", language.ValueText);
+
+            viewModel.SearchText = "Italian)";
+            Assert.False(language.IsDimmed);
+
+            viewModel.Settings.Language = "pt-BR";
+            Assert.Equal("Português (Brasil)", language.ValueText);
+        }
+
+        [Fact]
+        public async Task SavingTheSheet_WritesEveryKindOfChange()
+        {
+            var harness = Harness.WithShortcuts(out var shortcuts);
+            ApplicationSettingsModel? saved = null;
+            harness.SettingsService
+                .Setup(service => service.EditSettingsAsync(It.IsAny<Action<ApplicationSettingsModel>>()))
+                .Callback<Action<ApplicationSettingsModel>>(edit =>
+                {
+                    saved = harness.PersistedSettings.Clone();
+                    edit(saved);
+                })
+                .Returns(Task.CompletedTask);
+            Mock.Get(shortcuts)
+                .Setup(service => service.ApplyAndSaveAsync(It.IsAny<IReadOnlyList<KeyboardShortcut>>(), It.IsAny<Func<Task>>()))
+                .Returns<IReadOnlyList<KeyboardShortcut>, Func<Task>>(async (chosen, persist) =>
+                {
+                    await persist();
+                    return null;
+                });
+            var viewModel = harness.CreateViewModel(shortcuts);
+
+            viewModel.Settings.PollingIntervalMs = 3000;
+            viewModel.ChooseShortcutMask("mask-1");
+            viewModel.StartRecording(viewModel.ShortcutRows[0]);
+            viewModel.RecordKey(Key.K, ModifierKeys.Control | ModifierKeys.Alt);
+            await ((IAsyncRelayCommand)viewModel.SaveSettingsCommand).ExecuteAsync(null);
+
+            Assert.Equal(3000, saved!.PollingIntervalMs);
+            Assert.Equal("mask-1", saved.ShortcutCpuMaskId);
+            var action = viewModel.ShortcutRows[0].ActionName;
+            Assert.Equal(Key.K, saved.KeyboardShortcuts.Single(shortcut => shortcut.ActionName == action).Key);
+            Assert.False(viewModel.HasUnsavedChanges);
+            Assert.Equal(0, viewModel.PendingCount);
+        }
+
+        [Theory]
+        [InlineData(System.Windows.MessageBoxResult.No, true, 0)]
+        [InlineData(System.Windows.MessageBoxResult.Cancel, false, 1)]
+        public async Task LeavingThePage_WithAChangeOnTheSheet_Asks(System.Windows.MessageBoxResult answer, bool leaves, int pending)
+        {
+            var viewModel = new Harness().CreateViewModel();
+            viewModel.Settings.EnableDebugLogging = true;
+            var asked = 0;
+
+            var canNavigate = await NavigationBehavior.EnsureCanNavigateAsync("Process", viewModel, () =>
+            {
+                asked++;
+                return Task.FromResult(answer);
+            });
+
+            Assert.Equal(1, asked);
+            Assert.Equal(leaves, canNavigate);
+            Assert.Equal(pending, viewModel.PendingCount);
+        }
+
+        // The window closes through the same three answers as the page; only its wiring is its own.
+        [Fact]
+        public void SettingsWindow_HostsTheSheet_AndAsksBeforeClosingOverAChange()
+        {
+            var root = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Views");
+            var window = File.ReadAllText(Path.Combine(root, "SettingsWindow.xaml"));
+            var code = File.ReadAllText(Path.Combine(root, "SettingsWindow.xaml.cs"));
+            var viewModel = new Harness().CreateViewModel();
+
+            Assert.Contains("<local:SettingsView x:Name=\"SettingsViewControl\"", window, StringComparison.Ordinal);
+            Assert.Contains("this.viewModel.CanClose()", code, StringComparison.Ordinal);
+            Assert.Contains("SaveIfDirtyAsync()", code, StringComparison.Ordinal);
+            Assert.Contains("DiscardPendingChangesAsync()", code, StringComparison.Ordinal);
+            Assert.True(viewModel.CanClose());
+            viewModel.Settings.EnableDebugLogging = true;
+            Assert.False(viewModel.CanClose());
+        }
+
+        // A popup placed by hand and given no callback opens in the corner of the screen.
+        [Fact]
+        public void PendingPanel_IsGivenItsPlacement()
+        {
+            var code = File.ReadAllText(
+                Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Views", "SettingsView.xaml.cs"));
+
+            Assert.Contains("this.PendingPopup.CustomPopupPlacementCallback = this.PlacePending;", code, StringComparison.Ordinal);
         }
 
         private static ApplicationSettingsModel OtherValues() => new()

@@ -623,7 +623,8 @@ namespace ThreadPilot.Core.Tests
                 return harness;
             }
 
-            public SettingsViewModel CreateViewModel(IKeyboardShortcutService? shortcuts = null) =>
+            public SettingsViewModel CreateViewModel(
+                IKeyboardShortcutService? shortcuts = null, ICpuTopologyProvider? topology = null, ICoreMaskService? masks = null) =>
                 new(
                     NullLogger<SettingsViewModel>.Instance,
                     this.SettingsService.Object,
@@ -639,7 +640,9 @@ namespace ThreadPilot.Core.Tests
                     this.Localization.Object,
                     this.Logging.Object,
                     this.Audit,
+                    cpuTopologyProvider: topology,
                     keyboardShortcutService: shortcuts,
+                    coreMaskService: masks,
                     backupService: new ConfigurationBackupService(this.SettingsService.Object, this.Associations.Object, new Mock<IPersistentProcessRuleStore>().Object));
         }
     }

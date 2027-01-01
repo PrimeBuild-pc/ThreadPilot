@@ -24,6 +24,7 @@ namespace ThreadPilot.Views
             this.InitializeComponent();
             this.StoreCleanupRow.Visibility = StoreDistribution.IsStoreBuild ? Visibility.Visible : Visibility.Collapsed;
             this.Arrange(wide: true);
+            this.PendingPopup.CustomPopupPlacementCallback = this.PlacePending;
             this.Loaded += this.SettingsView_Loaded;
             this.Unloaded += this.SettingsView_Unloaded;
             this.DataContextChanged += this.SettingsView_DataContextChanged;
@@ -57,8 +58,25 @@ namespace ThreadPilot.Views
             });
         }
 
+        // The list reads "Italiano (Italian)", the closed box "Italiano". The box reads the text when a choice is made,
+        // so the one already made is written again.
+        private void NameLanguagesInTheirOwnWords()
+        {
+            foreach (var item in this.LanguageCombo.Items.OfType<ComboBoxItem>())
+            {
+                System.Windows.Controls.TextSearch.SetText(item, SettingsViewModel.OwnName(item.Content as string ?? string.Empty));
+            }
+
+            if (this.LanguageCombo.SelectedItem is ComboBoxItem selected)
+            {
+                this.LanguageCombo.SetCurrentValue(
+                    System.Windows.Controls.ComboBox.TextProperty, System.Windows.Controls.TextSearch.GetText(selected));
+            }
+        }
+
         private void SettingsView_Loaded(object sender, RoutedEventArgs e)
         {
+            this.NameLanguagesInTheirOwnWords();
             this.hostWindow = Window.GetWindow(this);
             if (this.hostWindow != null)
             {
@@ -118,7 +136,7 @@ namespace ThreadPilot.Views
                         combo.GetBindingExpression(Selector.SelectedValueProperty)?.UpdateTarget();
                     }
 
-                    foreach (var combo in new[] { this.LanguageCombo, this.ThemeCombo, this.LevelCombo })
+                    foreach (var combo in new[] { this.ThemeCombo, this.LevelCombo })
                     {
                         if (combo.SelectedItem is ComboBoxItem { Content: string text })
                         {

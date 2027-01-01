@@ -38,6 +38,7 @@ namespace ThreadPilot.ViewModels
         private readonly ICpuTopologyProvider? cpuTopologyProvider;
         private readonly ConfigurationBackupService? backupService;
         private readonly ICoreMaskService? coreMaskService;
+        private CoreMap? coreMap;
         private ApplicationSettingsModel savedSettingsSnapshot;
         private bool isSyncingFromService = false;
         private bool? appliedThemePreference;
@@ -230,6 +231,9 @@ namespace ThreadPilot.ViewModels
             try
             {
                 var topology = await this.cpuTopologyProvider.GetTopologySnapshotAsync();
+                this.coreMap = CoreMap.From(topology);
+                this.RefreshShortcutMasks();
+                this.RefreshEntries();
                 this.ReservedCpuSetsStatus = topology.ReservedLogicalProcessorIndexes.Count == 0
                     ? this.GetLocalizedString("SettingsView_ReservedCpuSetsNone", "None")
                     : this.GetLocalizedString(

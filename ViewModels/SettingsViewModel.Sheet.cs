@@ -363,11 +363,12 @@ namespace ThreadPilot.ViewModels
 
         private void RefreshShortcutMasks()
         {
-            var none = new ShortcutMaskChoice(string.Empty, this.GetLocalizedString("SettingsView_None", "None"), []);
+            var none = new ShortcutMaskChoice(string.Empty, this.GetLocalizedString("SettingsView_None", "None"), [], this.coreMap);
             var masks = this.coreMaskService?.AvailableMasks.Select(mask => new ShortcutMaskChoice(
                 mask.Id,
                 mask.Name,
-                mask.BoolMask.Select((selected, index) => (selected, index)).Where(core => core.selected).Select(core => core.index).ToArray()));
+                mask.BoolMask.Select((selected, index) => (selected, index)).Where(core => core.selected).Select(core => core.index).ToArray(),
+                this.coreMap));
             this.ShortcutMaskChoices = [none, .. masks ?? []];
         }
 
@@ -455,7 +456,8 @@ namespace ThreadPilot.ViewModels
             Value("Language", "Appearance", Text("SettingsView_Language", "Language"),
                 Text("SettingsView_LanguageDescription", "Changes the whole interface, previewed at once."),
                 s => s.Language, v => this.Settings.Language = v,
-                value => this.GetLocalizedString(LanguageNameKey((string)value!), (string)value!), counts: false);
+                value => OwnName(this.LanguageFullName((string)value!)),
+                words: () => this.LanguageFullName(this.Settings.Language), counts: false);
             Value("UseDarkTheme", "Appearance", Text("SettingsView_Theme", "Theme"),
                 Text("SettingsView_ThemeDescription", "Applies to the whole app, previewed at once."),
                 s => s.UseDarkTheme, this.TakeTheme,
@@ -655,6 +657,14 @@ namespace ThreadPilot.ViewModels
                 this.Settings.HasUserThemePreference = this.savedSettingsSnapshot.HasUserThemePreference;
             }
         }
+
+        // "Italiano (Italian)" lists the language; as a value the name in its own words is enough.
+        internal static string OwnName(string fullName) =>
+            fullName.EndsWith(')') && fullName.LastIndexOf(" (", StringComparison.Ordinal) is var end and > 0
+                ? fullName[..end]
+                : fullName;
+
+        private string LanguageFullName(string language) => this.GetLocalizedString(LanguageNameKey(language), language);
 
         private static string LanguageNameKey(string language) => language.Length == 5
             ? "SettingsView_Language" + char.ToUpperInvariant(language[0]) + language[1] + language[3] + char.ToLowerInvariant(language[4])

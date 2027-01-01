@@ -129,6 +129,15 @@
             </Style.Triggers>
         </Style>
 
+        <!-- The footer is outside any row: its controls must not look for one. Declared before the override below. -->
+        <Style x:Key="SheetFooterLinkStyle" TargetType="Button" BasedOn="{StaticResource LinkButtonStyle}">
+            <Setter Property="Margin" Value="0,0,18,0"/>
+        </Style>
+
+        <Style x:Key="SheetPendingStyle" TargetType="ToggleButton" BasedOn="{StaticResource ValueToggleStyle}">
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+
         <!-- NumberValue asks for this key: on the sheet its number follows the row like the other values. -->
         <Style x:Key="ValueToggleStyle" TargetType="ToggleButton" BasedOn="{StaticResource ValueToggleStyle}">
             <Setter Property="Margin" Value="0"/>
@@ -519,7 +528,7 @@
 <ComboBox.ItemTemplate>
     <DataTemplate>
         <StackPanel Orientation="Horizontal" ToolTip="{Binding Tooltip}">
-            <!-- F1: views:AssignmentGlyph Mode="{Binding Mode}" goes here. -->
+            <views:AssignmentGlyph Mode="{Binding Mode}" Margin="0,0,12,0" VerticalAlignment="Center"/>
             <StackPanel>
                 <TextBlock Text="{Binding Name}"/>
                 <TextBlock Style="{StaticResource RowCaptionStyle}" Text="{Binding Summary}" MaxWidth="260"/>
@@ -630,12 +639,36 @@
 <ItemsControl x:Name="LastShortcutList" ItemsSource="{Binding LastShortcutRows}" ItemTemplate="{StaticResource ShortcutRowTemplate}" Focusable="False" IsEnabled="{Binding IsLoading, Converter={StaticResource NotConverter}}"/>
 <views:SettingRow Entry="{Binding Entries[ShortcutCpuMaskId]}" Query="{Binding SearchText}" IsChild="True">
     <StackPanel Orientation="Horizontal">
-        <!-- F1: views:CoreStrip, read only, of the chosen mask goes here. -->
+        <!-- The cores of the chosen mask; "none" has nothing to draw. -->
+        <views:CoreStrip CompactSize="True" Margin="0,0,10,0" VerticalAlignment="Center" Map="{Binding SelectedItem.Map, ElementName=MaskCombo}"
+                         Cores="{Binding SelectedItem.Cores, ElementName=MaskCombo}"
+                         IsDimmed="{Binding IsDimmed, RelativeSource={RelativeSource AncestorType=views:SettingRow}}"
+                         AutomationProperties.Name="{Binding Entries[ShortcutCpuMaskId].Title}"
+                         Visibility="{Binding SelectedItem.HasStrip, ElementName=MaskCombo, Converter={StaticResource BoolToVisibilityConverter}, FallbackValue=Collapsed}"/>
         <ComboBox x:Name="MaskCombo" Style="{StaticResource SheetValueStyle}" ItemsSource="{Binding ShortcutMaskChoices}" SelectedValuePath="Id"
                   SelectedValue="{Binding Settings.ShortcutCpuMaskId, Mode=OneWay}" SelectionChanged="MaskCombo_SelectionChanged"
                   AutomationProperties.AutomationId="ShortcutCpuMask"
                   AutomationProperties.Name="{Binding Entries[ShortcutCpuMaskId].Title}"
-                  AutomationProperties.HelpText="{Binding Entries[ShortcutCpuMaskId].Help}"/>
+                  AutomationProperties.HelpText="{Binding Entries[ShortcutCpuMaskId].Help}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <views:CoreStrip CompactSize="True" Margin="0,0,12,0" VerticalAlignment="Center" Map="{Binding Map}" Cores="{Binding Cores}">
+                            <views:CoreStrip.Style>
+                                <Style TargetType="views:CoreStrip">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding HasStrip}" Value="False">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </views:CoreStrip.Style>
+                        </views:CoreStrip>
+                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
     </StackPanel>
 </views:SettingRow>
                         </StackPanel>
@@ -651,12 +684,12 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <WrapPanel VerticalAlignment="Center">
-                    <Button Style="{StaticResource SheetLinkStyle}" Content="{DynamicResource SettingsView_OpenDiscord}" Command="{Binding OpenDiscordCommand}"/>
-                    <Button Style="{StaticResource SheetLinkStyle}" Content="{DynamicResource SettingsView_ReportIssue}" Command="{Binding ReportIssueCommand}"/>
-                    <Button x:Name="StoreCleanupRow" Style="{StaticResource SheetLinkStyle}" Visibility="Collapsed" Click="StoreCleanup_Click"
+                    <Button Style="{StaticResource SheetFooterLinkStyle}" Content="{DynamicResource SettingsView_OpenDiscord}" Command="{Binding OpenDiscordCommand}"/>
+                    <Button Style="{StaticResource SheetFooterLinkStyle}" Content="{DynamicResource SettingsView_ReportIssue}" Command="{Binding ReportIssueCommand}"/>
+                    <Button x:Name="StoreCleanupRow" Style="{StaticResource SheetFooterLinkStyle}" Visibility="Collapsed" Click="StoreCleanup_Click"
                             Content="{DynamicResource SettingsView_CleanupBeforeUninstall}"
                             ToolTip="{DynamicResource SettingsView_CleanupBeforeUninstallDescription}"/>
-                    <Button x:Name="LicenseButton" Style="{StaticResource SheetLinkStyle}" Click="License_Click"
+                    <Button x:Name="LicenseButton" Style="{StaticResource SheetFooterLinkStyle}" Click="License_Click"
                             Content="{DynamicResource SettingsView_LicenseLink}"/>
                     <Popup x:Name="LicensePopup" PlacementTarget="{Binding ElementName=LicenseButton}" Placement="Top" StaysOpen="False"
                            AllowsTransparency="True">
@@ -672,8 +705,7 @@
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"
                             Visibility="{Binding HasUnsavedChanges, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <ToggleButton x:Name="PendingToggle" Style="{StaticResource ValueToggleStyle}" Margin="0,0,8,0"
-                                  Foreground="{DynamicResource TextPrimaryBrush}" Content="{Binding PendingCountText}"
+                    <ToggleButton x:Name="PendingToggle" Style="{StaticResource SheetPendingStyle}" Content="{Binding PendingCountText}"
                                   AutomationProperties.Name="{Binding PendingCountText}"
                                   helpers:LiveRegion.Announce="{Binding PendingCountText}"/>
                     <Button Style="{StaticResource SheetPrimaryButtonStyle}" Content="{DynamicResource SettingsView_SaveSettings}"

@@ -89,8 +89,11 @@ namespace ThreadPilot.ViewModels
     }
 
     /// <summary>A CPU mask the foreground-game shortcut can apply; an empty id means none.</summary>
-    public sealed record ShortcutMaskChoice(string Id, string Name, IReadOnlyCollection<int> Cores)
+    public sealed record ShortcutMaskChoice(string Id, string Name, IReadOnlyCollection<int> Cores, CoreMap? Map)
     {
+        /// <summary>Gets a value indicating whether the choice can be drawn: "none" has no cores to show.</summary>
+        public bool HasStrip => this.Id.Length > 0 && this.Map != null;
+
         public override string ToString() => this.Name;
     }
 }
