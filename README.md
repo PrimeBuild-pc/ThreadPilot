@@ -31,9 +31,9 @@
 
 </div>
 
-<p align="center"><a href="assets/screenshots/overview-themes.png"><img src="assets/screenshots/overview-themes.png" alt="ThreadPilot v1.11.0: the Processes page in dark and light themes" width="900"></a></p>
+<p align="center"><a href="assets/screenshots/overview-themes.png"><img src="assets/screenshots/overview-themes.png" alt="ThreadPilot v1.13.0: the Processes page in dark and light themes" width="900"></a></p>
 
-<p align="center"><sub>ThreadPilot v1.11.0, real screenshot in dark and light themes. More in the <a href="#-screenshots">gallery</a>.</sub></p>
+<p align="center"><sub>ThreadPilot v1.13.0, real screenshot in dark and light themes. More in the <a href="#-screenshots">gallery</a>.</sub></p>
 
 ## What is ThreadPilot?
 
@@ -131,7 +131,7 @@ tp dashboard                                # full-screen view with keys
 
 ## 🖼️ Screenshots
 
-Real captures of ThreadPilot v1.11.0 ([details](assets/screenshots/README.md)). Click a thumbnail for the full-size image.
+Real captures of ThreadPilot v1.13.0 ([details](assets/screenshots/README.md)). Click a thumbnail for the full-size image.
 
 <table>
   <tr>
@@ -141,8 +141,8 @@ Real captures of ThreadPilot v1.11.0 ([details](assets/screenshots/README.md)). 
   </tr>
   <tr>
     <td align="center" width="33%"><a href="assets/screenshots/cpu-masks-light.png"><img src="assets/screenshots/cpu-masks-light.png" alt="CPU masks: reusable core selections and the per-core editor" width="260"></a><br><sub>CPU masks</sub></td>
-    <td align="center" width="33%"><a href="assets/screenshots/rules-dark.png"><img src="assets/screenshots/rules-dark.png" alt="Rules: a saved Notepad rule in the editor" width="260"></a><br><sub>Rules</sub></td>
-    <td align="center" width="33%"><a href="assets/screenshots/power-plans-light.png"><img src="assets/screenshots/power-plans-light.png" alt="Power plans: Windows plans and custom .pow import" width="260"></a><br><sub>Power plans</sub></td>
+    <td align="center" width="33%"><a href="assets/screenshots/rules-dark.png"><img src="assets/screenshots/rules-dark.png" alt="Rules: the cores each saved rule uses, with the Notepad rule applied" width="260"></a><br><sub>Rules</sub></td>
+    <td align="center" width="33%"><a href="assets/screenshots/power-plans-light.png"><img src="assets/screenshots/power-plans-light.png" alt="Power plans: the Windows plans, which one is in use and custom .pow import" width="260"></a><br><sub>Power plans</sub></td>
   </tr>
   <tr>
     <td align="center" width="33%"><a href="assets/screenshots/activity-light.png"><img src="assets/screenshots/activity-light.png" alt="Activity: changes and results with filters and export" width="260"></a><br><sub>Activity</sub></td>
