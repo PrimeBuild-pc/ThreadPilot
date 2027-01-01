@@ -29,6 +29,7 @@ All notable changes to this project are documented in this file.
 - When the anti-stutter power plan cannot be created, the message now includes the reason Windows gave (the rejected setting), in the app and in `tp`.
 - Keyboard focus now stays inside the startup notices and the unsaved-settings dialog: Tab used to move to the controls behind them (#222).
 - When Windows denies WMI events (usual without administrator rights), ThreadPilot tries them again after 10 seconds, then 30 seconds, 1 minute and 5 minutes. Before, it tried every 10 seconds and applied every saved rule again each time, filling Activity.
+- Without WMI events, programs are looked for at the interval chosen in Settings. Before, the wait could grow to a minute while no program opened or closed.
 - Turning off only the WMI events while polling is allowed now starts polling at once. Before, programs could go unnoticed until a restart.
 - Settings, core masks and rules that cannot be read are copied aside before anything is written over them, and only once for each version of the file. A file held by another program is left alone. Uninstall removes those copies too.
 - Saving settings, rules and the Game Boost journal now waits out a file held for a moment by another program, such as an antivirus scan, instead of failing at once.

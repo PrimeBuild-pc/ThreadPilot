@@ -37,9 +37,6 @@ namespace ThreadPilot.Services
 
         // Configuration - will be updated from settings
         private int fallbackPollingIntervalMs = 5000; // Default 5 seconds
-        private int currentFallbackPollingIntervalMs = 5000;
-        private int idlePollingMultiplier = 1;
-        private const int MaxIdlePollingMultiplier = 6;
         private bool enableWmiMonitoring = true;
         private bool enableFallbackPolling = true;
         private int isFallbackPollingInProgress;
@@ -375,15 +372,12 @@ namespace ThreadPilot.Services
 
             if (this.isFallbackPollingActive)
             {
-                this.currentFallbackPollingIntervalMs = this.fallbackPollingIntervalMs;
-                this.fallbackTimer?.Change(0, this.currentFallbackPollingIntervalMs);
+                this.fallbackTimer?.Change(0, this.fallbackPollingIntervalMs);
                 return;
             }
 
             this.isFallbackPollingActive = true;
-            this.idlePollingMultiplier = 1;
-            this.currentFallbackPollingIntervalMs = this.fallbackPollingIntervalMs;
-            this.fallbackTimer = new System.Threading.Timer(this.FallbackPollingCallback, null, 0, this.currentFallbackPollingIntervalMs);
+            this.fallbackTimer = new System.Threading.Timer(this.FallbackPollingCallback, null, 0, this.fallbackPollingIntervalMs);
             this.OnMonitoringStatusChanged($"Fallback polling started (interval: {this.fallbackPollingIntervalMs}ms)");
         }
 
@@ -517,7 +511,6 @@ namespace ThreadPilot.Services
                 }
 
                 var currentProcesses = await this.processService.GetProcessesAsync().ConfigureAwait(false);
-                var detectedChanges = 0;
 
                 this.pollBuffer.Clear();
                 foreach (var process in currentProcesses)
@@ -536,7 +529,6 @@ namespace ThreadPilot.Services
                     if (this.UpdateRunningProcess(process))
                     {
                         this.ProcessStarted?.Invoke(this, new ProcessEventArgs(process));
-                        detectedChanges++;
                     }
                 }
 
@@ -555,11 +547,8 @@ namespace ThreadPilot.Services
                     if (this.runningProcesses.TryRemove(pid, out var stoppedProcess))
                     {
                         this.ProcessStopped?.Invoke(this, new ProcessEventArgs(stoppedProcess));
-                        detectedChanges++;
                     }
                 }
-
-                this.UpdateAdaptivePollingInterval(detectedChanges);
             }
             catch (Exception ex)
             {
@@ -591,37 +580,6 @@ namespace ThreadPilot.Services
             }
 
             return false;
-        }
-
-        private void UpdateAdaptivePollingInterval(int detectedChanges)
-        {
-            if (!this.isFallbackPollingActive || this.fallbackTimer == null)
-            {
-                return;
-            }
-
-            var previousMultiplier = this.idlePollingMultiplier;
-            this.idlePollingMultiplier = detectedChanges > 0
-                ? 1
-                : Math.Min(MaxIdlePollingMultiplier, this.idlePollingMultiplier + 1);
-
-            var nextInterval = Math.Clamp(
-                this.fallbackPollingIntervalMs * this.idlePollingMultiplier,
-                this.fallbackPollingIntervalMs,
-                60000);
-
-            if (nextInterval == this.currentFallbackPollingIntervalMs)
-            {
-                return;
-            }
-
-            this.currentFallbackPollingIntervalMs = nextInterval;
-            this.fallbackTimer.Change(this.currentFallbackPollingIntervalMs, this.currentFallbackPollingIntervalMs);
-
-            if (previousMultiplier != this.idlePollingMultiplier)
-            {
-                this.OnMonitoringStatusChanged($"Adaptive polling interval changed to {this.currentFallbackPollingIntervalMs}ms");
-            }
         }
 
         private void OnWake(object? sender, EventArgs e)
@@ -787,9 +745,7 @@ namespace ThreadPilot.Services
                 // If fallback polling is active, restart it with new interval
                 if (this.isFallbackPollingActive && this.fallbackTimer != null && previousInterval != this.fallbackPollingIntervalMs)
                 {
-                    this.idlePollingMultiplier = 1;
-                    this.currentFallbackPollingIntervalMs = this.fallbackPollingIntervalMs;
-                    this.fallbackTimer.Change(0, this.currentFallbackPollingIntervalMs);
+                    this.fallbackTimer.Change(0, this.fallbackPollingIntervalMs);
                     this.OnMonitoringStatusChanged($"Polling interval updated to {this.fallbackPollingIntervalMs}ms");
                 }
             }
