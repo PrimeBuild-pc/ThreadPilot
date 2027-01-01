@@ -392,8 +392,7 @@
                 </ui:TextBox.Icon>
             </ui:TextBox>
             <!-- One fixed place for messages, the explanation of the row pointed at, and the count. -->
-            <TextBlock Grid.Row="1" Grid.ColumnSpan="3" MinHeight="26" TextWrapping="Wrap" Text="{Binding Subtitle}"
-                       helpers:LiveRegion.Announce="{Binding StatusMessage}">
+            <TextBlock Grid.Row="1" Grid.ColumnSpan="3" MinHeight="26" TextWrapping="Wrap" Text="{Binding Subtitle}">
                 <TextBlock.Style>
                     <Style TargetType="TextBlock">
                         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
@@ -405,6 +404,9 @@
                     </Style>
                 </TextBlock.Style>
             </TextBlock>
+            <!-- Not seen: the line above also explains the row under the pointer, which must not be read out. -->
+            <TextBlock Grid.Row="1" Width="1" Height="1" Opacity="0" HorizontalAlignment="Left" IsHitTestVisible="False"
+                       Text="{Binding Announcement}" helpers:LiveRegion.Announce="{Binding Announcement}"/>
         </Grid>
 
         <ScrollViewer x:Name="SheetScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"

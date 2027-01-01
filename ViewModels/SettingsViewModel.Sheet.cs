@@ -73,8 +73,7 @@ namespace ThreadPilot.ViewModels
                 }
 
                 return this.SearchText.Trim().Length > 0
-                    ? this.GetLocalizedString(
-                        "SettingsView_FoundCount", "Found: {0}", this.Entries.Values.Count(entry => this.Matches(entry)))
+                    ? this.FoundText
                     : this.GetLocalizedString(
                         "SettingsView_DifferentCount",
                         "Different from default: {0} of {1}",
@@ -82,6 +81,31 @@ namespace ThreadPilot.ViewModels
                         this.Entries.Values.Count(entry => entry.CountsAsDifferent));
             }
         }
+
+        /// <summary>
+        /// Gets what a screen reader is told: the recording, the last message, the search results. Not the explanation
+        /// of the row pointed at, which the control itself already says.
+        /// </summary>
+        public string Announcement
+        {
+            get
+            {
+                if (this.RecordingRow != null)
+                {
+                    return this.Subtitle;
+                }
+
+                if (!string.IsNullOrEmpty(this.StatusMessage))
+                {
+                    return this.StatusMessage;
+                }
+
+                return this.SearchText.Trim().Length > 0 ? this.FoundText : string.Empty;
+            }
+        }
+
+        private string FoundText => this.GetLocalizedString(
+            "SettingsView_FoundCount", "Found: {0}", this.Entries.Values.Count(entry => this.Matches(entry)));
 
         public bool SubtitleIsError => this.RecordingRow != null ? this.recordingError.Length > 0 : this.HasError;
 
@@ -241,6 +265,7 @@ namespace ThreadPilot.ViewModels
             {
                 this.OnPropertyChanged(nameof(this.Subtitle));
                 this.OnPropertyChanged(nameof(this.SubtitleIsError));
+                this.OnPropertyChanged(nameof(this.Announcement));
             }
         }
 
@@ -261,6 +286,7 @@ namespace ThreadPilot.ViewModels
         {
             this.OnPropertyChanged(nameof(this.Subtitle));
             this.OnPropertyChanged(nameof(this.SubtitleIsError));
+            this.OnPropertyChanged(nameof(this.Announcement));
         }
 
         private bool Matches(SettingEntry entry)

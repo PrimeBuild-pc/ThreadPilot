@@ -346,6 +346,41 @@ namespace ThreadPilot.Core.Tests
             Assert.Contains("this.PendingPopup.CustomPopupPlacementCallback = this.PlacePending;", code, StringComparison.Ordinal);
         }
 
+        [Fact]
+        public void ScreenReader_HearsRecordingAndFoundCount_NotTheRowUnderThePointer()
+        {
+            var harness = Harness.WithShortcuts(out var shortcuts);
+            var viewModel = harness.CreateViewModel(shortcuts);
+            var heard = new List<string>();
+            viewModel.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(SettingsViewModel.Announcement))
+                {
+                    heard.Add(viewModel.Announcement);
+                }
+            };
+
+            viewModel.StartRecording(viewModel.ShortcutRows[0]);
+            Assert.Equal(viewModel.Subtitle, heard[^1]);
+            viewModel.RecordKey(Key.K, ModifierKeys.None);
+            Assert.True(viewModel.SubtitleIsError);
+            Assert.Equal(viewModel.Subtitle, heard[^1]);
+            viewModel.StopRecording();
+
+            viewModel.Describe(viewModel.Entries["Language"]);
+            Assert.Equal(string.Empty, viewModel.Announcement);
+
+            viewModel.SearchText = "Lang";
+            Assert.StartsWith("Found: ", heard[^1], StringComparison.Ordinal);
+            var found = heard[^1];
+            viewModel.Describe(viewModel.Entries["Language"]);
+            Assert.Equal(found, viewModel.Announcement);
+        }
+
+        [Fact]
+        public void ScreenReader_IsGivenTheAnnouncement_ByThePage() =>
+            Assert.Contains("helpers:LiveRegion.Announce=\"{Binding Announcement}\"", ReadView(), StringComparison.Ordinal);
+
         private static ApplicationSettingsModel OtherValues() => new()
         {
             AutostartWithWindows = true,
