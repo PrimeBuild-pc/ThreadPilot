@@ -484,6 +484,16 @@ namespace ThreadPilot
             this.InitializeNotifications();
             this.LogDebug("Notifications initialized successfully");
 
+            // The log of plan changes runs also with monitoring off, and must see the first rule applied.
+            try
+            {
+                await this.serviceProvider.GetRequiredService<IPowerPlanTimeline>().StartAsync();
+            }
+            catch (Exception ex)
+            {
+                this.LogDebug($"Power plan log startup failed: {ex.Message}");
+            }
+
             this.LogDebug("About to initialize monitoring...");
             await this.InitializeMonitoringAsync();
             this.LogDebug("Monitoring initialized successfully");
@@ -1679,6 +1689,11 @@ namespace ThreadPilot
                 this.ApplyAppRefreshPolicy(this.requestedRefreshState);
             }
 
+            if (ActivePowerPlanNotification.TryRead(message, wParam, lParam, out var plan))
+            {
+                this.serviceProvider.GetRequiredService<IPowerPlanTimeline>().NotifyActivePlan(plan);
+            }
+
             return 0;
         }
 
@@ -1772,6 +1787,7 @@ namespace ThreadPilot
             var handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
             System.Windows.Interop.HwndSource.FromHwnd(handle)?.AddHook(this.OnPowerMessage);
             DisplayStateNotification.Register(handle); // Windows drops it with the window.
+            ActivePowerPlanNotification.Register(handle);
         }
 
         [System.Diagnostics.Conditional("DEBUG")]

@@ -12,7 +12,7 @@ namespace ThreadPilot.Core.Tests
     using ThreadPilot.Models;
     using ThreadPilot.Services;
 
-    public sealed class ProcessMonitorManagerServiceTests
+    public sealed partial class ProcessMonitorManagerServiceTests
     {
         [Theory]
         [InlineData(false)]
