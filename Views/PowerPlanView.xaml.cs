@@ -72,7 +72,7 @@ namespace ThreadPilot.Views
                 return;
             }
 
-            var menu = new ContextMenu { PlacementTarget = button };
+            var menu = new ContextMenu { PlacementTarget = button, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
             menu.Items.Add(new MenuItem
             {
                 Header = UiText.Text("PowerPlanView_LinkTitle", "Which program asks for it?"),
@@ -105,7 +105,7 @@ namespace ThreadPilot.Views
                 return;
             }
 
-            var menu = new ContextMenu { PlacementTarget = button };
+            var menu = new ContextMenu { PlacementTarget = button, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
             if (!off)
             {
                 menu.Items.Add(new MenuItem

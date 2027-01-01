@@ -189,10 +189,12 @@
                 </Grid>
 
                 <!-- Column headers and the sentence about the traces: they stay on top while the rows scroll. -->
-                <Border x:Name="ColumnHeader" Panel.ZIndex="2" Background="{DynamicResource AppBackgroundBrush}" Padding="8,0,8,6">
+                <Border x:Name="ColumnHeader" Panel.ZIndex="2" Background="{DynamicResource AppBackgroundBrush}">
                     <Border.RenderTransform>
                         <TranslateTransform x:Name="ColumnHeaderShift"/>
                     </Border.RenderTransform>
+                    <!-- The same two layers as the page behind it: opaque while rows scroll under, invisible otherwise. -->
+                    <Border Background="{DynamicResource NavigationViewContentBackground}" Padding="8,0,8,6">
                     <Grid MinHeight="40">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="{DynamicResource PlanColumnRadio}"/>
@@ -227,6 +229,7 @@
                             </WrapPanel>
                         </StackPanel>
                     </Grid>
+                    </Border>
                 </Border>
 
                 <!-- The plans Windows has, with the traces drawn over the fourth column. -->
@@ -286,36 +289,41 @@
                                             </AutomationProperties.ItemStatus>
                                         </Button>
 
-                                        <DockPanel x:Name="NameCell" Grid.Column="1" Margin="0,5,14,5" VerticalAlignment="Center">
-                                            <Button x:Name="PresetMenu" DockPanel.Dock="Right" Style="{StaticResource RowIconButtonStyle}"
-                                                    Click="Preset_Click" Visibility="Collapsed" VerticalAlignment="Center"
-                                                    AutomationProperties.Name="{DynamicResource PowerPlanView_WhatItDoes}">
-                                                <ui:SymbolIcon Symbol="Info16"/>
-                                            </Button>
-                                            <StackPanel VerticalAlignment="Center">
-                                                <TextBlock x:Name="PlanName" Text="{Binding Name}" Style="{StaticResource RowNameStyle}"
-                                                           ToolTip="{Binding Plan.Guid}" TextWrapping="Wrap"/>
-                                                <TextBlock x:Name="Note" Text="{Binding Note}" Style="{StaticResource RowCaptionStyle}"
-                                                           Visibility="{Binding Note, Converter={x:Static converters:StringToVisibilityConverter.Instance}}"/>
-                                            </StackPanel>
-                                        </DockPanel>
-
-                                        <Grid x:Name="ProgramsCell" Grid.Column="2" Margin="0,4,14,4" Background="Transparent">
+                                        <!-- The button sits beside the name, so the caption under both keeps the whole width. -->
+                                        <Grid x:Name="NameCell" Grid.Column="1" Margin="0,5,14,5" VerticalAlignment="Center">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            <TextBlock x:Name="PlanName" Text="{Binding Name}" Style="{StaticResource RowNameStyle}"
+                                                       ToolTip="{Binding Plan.Guid}" TextWrapping="Wrap" VerticalAlignment="Center"
+                                                       FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
+                                            <Button x:Name="PresetMenu" Grid.Column="1" Style="{StaticResource RowIconButtonStyle}"
+                                                    Width="24" Height="20" MinHeight="0" Click="Preset_Click" Visibility="Collapsed"
+                                                    AutomationProperties.Name="{DynamicResource PowerPlanView_WhatItDoes}">
+                                                <ui:SymbolIcon Symbol="Info16"/>
+                                            </Button>
+                                            <TextBlock x:Name="Note" Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Note}" Style="{StaticResource RowCaptionStyle}"
+                                                       Visibility="{Binding Note, Converter={x:Static converters:StringToVisibilityConverter.Instance}}"/>
+                                        </Grid>
+
+                                        <Grid x:Name="ProgramsCell" Grid.Column="2" Margin="0,4,14,4" Background="Transparent">
                                             <StackPanel VerticalAlignment="Center">
                                                 <ItemsControl ItemsSource="{Binding Programs}" Focusable="False">
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate>
                                                             <Button Style="{StaticResource PlanProgramStyle}"
+                                                                    ToolTip="{Binding Name}"
                                                                     Command="{Binding DataContext.OpenRuleCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                                     CommandParameter="{Binding}"
                                                                     MouseEnter="Program_Point" GotKeyboardFocus="Program_Point"
                                                                     MouseLeave="Program_Leave" LostKeyboardFocus="Program_Leave"
                                                                     AutomationProperties.Name="{Binding AccessibleName}">
-                                                                <StackPanel Orientation="Horizontal">
+                                                                <DockPanel>
                                                                     <Ellipse Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center" StrokeThickness="1">
                                                                         <Ellipse.Style>
                                                                             <Style TargetType="Ellipse">
@@ -332,7 +340,7 @@
                                                                             </Style>
                                                                         </Ellipse.Style>
                                                                     </Ellipse>
-                                                                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" MaxWidth="150">
+                                                                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis">
                                                                         <TextBlock.Style>
                                                                             <Style TargetType="TextBlock">
                                                                                 <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
@@ -344,7 +352,7 @@
                                                                             </Style>
                                                                         </TextBlock.Style>
                                                                     </TextBlock>
-                                                                </StackPanel>
+                                                                </DockPanel>
                                                             </Button>
                                                         </DataTemplate>
                                                     </ItemsControl.ItemTemplate>
@@ -352,8 +360,9 @@
                                                 <TextBlock Text="{Binding MoreText}" Style="{StaticResource RowCaptionStyle}"
                                                            Visibility="{Binding MoreText, Converter={x:Static converters:StringToVisibilityConverter.Instance}}"/>
                                             </StackPanel>
-                                            <Button x:Name="Link" Grid.Column="1" Style="{StaticResource RowIconButtonStyle}" Opacity="0"
-                                                    VerticalAlignment="Center" Click="Link_Click" Tag="{DynamicResource PowerPlanView_LinkShort}">
+                                            <Border x:Name="LinkFrame" HorizontalAlignment="Right" VerticalAlignment="Center" CornerRadius="4" Opacity="0"
+                                                    Background="{DynamicResource AppBackgroundBrush}">
+                                            <Button x:Name="Link" Style="{StaticResource RowIconButtonStyle}" Click="Link_Click" Tag="{DynamicResource PowerPlanView_LinkShort}">
                                                 <AutomationProperties.Name>
                                                     <MultiBinding StringFormat="{}{0}: {1}">
                                                         <Binding Path="Tag" RelativeSource="{RelativeSource Self}"/>
@@ -362,6 +371,7 @@
                                                 </AutomationProperties.Name>
                                                 <ui:SymbolIcon Symbol="Add16"/>
                                             </Button>
+                                            </Border>
                                         </Grid>
 
                                         <Button x:Name="Trash" Grid.Column="4" Style="{StaticResource RowIconButtonStyle}" HorizontalAlignment="Right"
@@ -420,10 +430,10 @@
                                         <Setter TargetName="PresetMenu" Property="Visibility" Value="Visible"/>
                                     </DataTrigger>
                                     <Trigger SourceName="Row" Property="IsMouseOver" Value="True">
-                                        <Setter TargetName="Link" Property="Opacity" Value="1"/>
+                                        <Setter TargetName="LinkFrame" Property="Opacity" Value="1"/>
                                     </Trigger>
                                     <Trigger SourceName="Link" Property="IsKeyboardFocused" Value="True">
-                                        <Setter TargetName="Link" Property="Opacity" Value="1"/>
+                                        <Setter TargetName="LinkFrame" Property="Opacity" Value="1"/>
                                     </Trigger>
                                     <DataTrigger Binding="{Binding IsAsking}" Value="True">
                                         <Setter TargetName="NameCell" Property="Visibility" Value="Collapsed"/>
@@ -471,7 +481,7 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Column="1" Margin="0,5,14,5" VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding Name}" Style="{StaticResource RowNameStyle}" HorizontalAlignment="Left"/>
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource RowNameStyle}" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
                                         <TextBlock x:Name="Description" Text="{Binding Description}" Style="{StaticResource RowCaptionStyle}" HorizontalAlignment="Left"/>
                                     </StackPanel>
                                     <Button x:Name="About" Grid.Column="2" Style="{StaticResource RowIconButtonStyle}" Margin="0,0,8,0"

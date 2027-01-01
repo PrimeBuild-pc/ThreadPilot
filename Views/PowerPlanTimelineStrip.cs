@@ -196,8 +196,7 @@ namespace ThreadPilot.Views
             }
 
             var scale = new TimelineScale(segments[0].Start, this.Now, past);
-            var bottom = this.rows.Count == 0 ? HeaderHeight : this.rows[^1].Top + this.rows[^1].Height;
-            this.DrawTimes(drawingContext, scale, segments[0].Start, past, bottom);
+            this.DrawTimes(drawingContext, scale, segments[0].Start, past);
             var focused = this.IsKeyboardFocused ? this.cursor : -1;
 
             for (var i = 0; i < segments.Count; i++)
@@ -372,7 +371,17 @@ namespace ThreadPilot.Views
             }
         }
 
-        private void DrawTimes(DrawingContext drawingContext, TimelineScale scale, DateTimeOffset start, double past, double bottom)
+        // Row by row: a row that asks for a confirmation has text where the lane was.
+        private void DrawLine(DrawingContext drawingContext, DependencyProperty brush, double x)
+        {
+            var pen = new Pen(this.Brush(brush), 1);
+            foreach (var row in this.rows.Where(r => r.Lane))
+            {
+                drawingContext.DrawLine(pen, new Point(x, row.Top), new Point(x, row.Top + row.Height));
+            }
+        }
+
+        private void DrawTimes(DrawingContext drawingContext, TimelineScale scale, DateTimeOffset start, double past)
         {
             var now = Math.Round(past) + 0.5;
             var opened = Math.Round(scale.X(start)) + 0.5;
@@ -387,16 +396,16 @@ namespace ThreadPilot.Views
             foreach (var tick in scale.Ticks())
             {
                 var x = Math.Round(scale.X(tick)) + 0.5;
-                drawingContext.DrawLine(new Pen(this.Brush(TickBrushProperty), 1), new Point(x, HeaderHeight), new Point(x, bottom));
+                this.DrawLine(drawingContext, TickBrushProperty, x);
                 this.DrawLabel(drawingContext, Clock(tick), x, MutedTextProperty, FontWeights.Normal, 0.5, taken);
             }
 
             if (scale.X(start) > 0)
             {
-                drawingContext.DrawLine(new Pen(this.Brush(StartBrushProperty), 1), new Point(opened, HeaderHeight), new Point(opened, bottom));
+                this.DrawLine(drawingContext, StartBrushProperty, opened);
             }
 
-            drawingContext.DrawLine(new Pen(this.Brush(MutedTextProperty), 1), new Point(now, HeaderHeight), new Point(now, bottom));
+            this.DrawLine(drawingContext, MutedTextProperty, now);
 
             static string Clock(DateTimeOffset at) => at.ToLocalTime().ToString("t", CultureInfo.CurrentCulture);
         }
