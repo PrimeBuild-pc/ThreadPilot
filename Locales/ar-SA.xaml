@@ -1781,4 +1781,17 @@
     <sys:String x:Key="PowerMode_Unchanged">تركه كما هو</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">وضع الطاقة: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">لم يغيّر Windows وضع الطاقة.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggle">تمييز العمليات التي تستحق الفحص</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggleTooltip">يضع علامة على العمليات التي تستحق نظرة أدق. يتم الفحص كله على هذا الكمبيوتر ولا يُرسل أي شيء.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWhy">لماذا وُضعت العلامة</sys:String>
+    <sys:String x:Key="ProcessView_AttentionTrust">الوثوق بهذا الملف</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWarning">تحذير</sys:String>
+    <sys:String x:Key="ProcessView_AttentionReview">للفحص</sys:String>
+    <sys:String x:Key="ProcessView_AttentionSystemName">يحمل اسم عملية من Windows لكنه يعمل من مجلد آخر.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionInvalidSignature">التوقيع الرقمي غير صالح: ربما تم تغيير الملف.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionRecycleBin">يعمل من سلة المحذوفات.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDoubleExtension">لاسم الملف امتدادان، لذا قد يبدو مستندًا.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedTemp">ليس له توقيع رقمي ويعمل من مجلد مؤقت.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedConnected">ليس له توقيع رقمي، ويعمل من مجلد يمكن للمستخدمين الكتابة فيه، ومتصل بالإنترنت.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDisclaimer">هذا ليس فحصًا للفيروسات: إنها مجرد أسباب لإلقاء نظرة أدق.</sys:String>
 </ResourceDictionary>

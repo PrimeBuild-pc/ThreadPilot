@@ -1781,4 +1781,17 @@
     <sys:String x:Key="PowerMode_Unchanged">Не змінювати</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Режим живлення: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows не змінила режим живлення.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggle">Виділяти процеси для перевірки</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggleTooltip">Позначає процеси, на які варто звернути увагу. Усе перевіряється на цьому комп'ютері; нічого не надсилається.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWhy">Чому позначено</sys:String>
+    <sys:String x:Key="ProcessView_AttentionTrust">Довіряти цьому файлу</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWarning">Попередження</sys:String>
+    <sys:String x:Key="ProcessView_AttentionReview">Перевірити</sys:String>
+    <sys:String x:Key="ProcessView_AttentionSystemName">Має ім'я процесу Windows, але запущений з іншої теки.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionInvalidSignature">Цифровий підпис недійсний: файл могли змінити.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionRecycleBin">Запущений із Кошика.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDoubleExtension">Назва файлу має два розширення, тому він може здаватися документом.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedTemp">Не має цифрового підпису й запущений із тимчасової теки.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedConnected">Не має цифрового підпису, запущений із теки, доступної користувачам для запису, і під'єднаний до Інтернету.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDisclaimer">Це не антивірусна перевірка: це лише причини придивитися уважніше.</sys:String>
 </ResourceDictionary>

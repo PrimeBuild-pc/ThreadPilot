@@ -125,6 +125,8 @@ namespace ThreadPilot.Core.Tests
                     .Replace("xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\"", string.Empty)
                     .Replace("clr-namespace:ThreadPilot.Helpers", "clr-namespace:ThreadPilot.Helpers;assembly=ThreadPilot") +
                 "</DataGrid>";
+            // The name cell uses a WPF-UI icon; its XML namespace resolves only once the assembly is loaded.
+            System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(Wpf.Ui.Controls.SymbolIcon).TypeHandle);
             return (DataGrid)XamlReader.Parse(xaml);
         }
 

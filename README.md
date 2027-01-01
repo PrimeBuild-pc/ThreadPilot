@@ -63,6 +63,7 @@ Releases are not code-signed yet: signing through SignPath Foundation is in prog
 ## ✨ Features
 
 - **Processes:** live list with filters; priority, memory and I/O priority, efficiency mode (EcoQoS) and core selection, with **Undo last change**. High priority warns, Realtime is blocked.
+- **Processes to check** (off by default): marks a process with an icon and its reasons, such as a system name outside its folder or an unsigned file running from Temp. Checked on your PC only; it is not an antivirus and does not block anything.
 - **CPU masks:** reusable core selections built from the real topology (Intel P/E-cores, AMD CCDs and L3 groups), also applied to the game in front with a global shortcut.
 - **Rules:** save a process setup and apply it automatically when the process starts; switch power plans when chosen apps start or stop.
 - **Anti-stutter power plans:** one click copies the active plan and keeps the processor at 100% with core parking off, for one game. See [docs/anti-stutter.md](docs/anti-stutter.md) for the trade-offs.

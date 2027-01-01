@@ -1781,4 +1781,17 @@
     <sys:String x:Key="PowerMode_Unchanged">Dejar como está</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Modo de energía: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows no cambió el modo de energía.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggle">Resaltar procesos que revisar</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggleTooltip">Marca los procesos que conviene revisar. Todo se comprueba en este equipo; no se envía nada.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWhy">Por qué está marcado</sys:String>
+    <sys:String x:Key="ProcessView_AttentionTrust">Confiar en este archivo</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWarning">Advertencia</sys:String>
+    <sys:String x:Key="ProcessView_AttentionReview">Para revisar</sys:String>
+    <sys:String x:Key="ProcessView_AttentionSystemName">Tiene el nombre de un proceso de Windows pero se ejecuta desde otra carpeta.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionInvalidSignature">La firma digital no es válida: puede que el archivo se haya modificado.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionRecycleBin">Se ejecuta desde la Papelera de reciclaje.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDoubleExtension">El nombre del archivo tiene dos extensiones, por lo que puede pasar por un documento.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedTemp">No tiene firma digital y se ejecuta desde una carpeta temporal.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedConnected">No tiene firma digital, se ejecuta desde una carpeta en la que los usuarios pueden escribir y está conectado a Internet.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDisclaimer">Esto no es un análisis antivirus: solo son motivos para mirarlo con más atención.</sys:String>
 </ResourceDictionary>

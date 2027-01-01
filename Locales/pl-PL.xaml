@@ -1781,4 +1781,17 @@
     <sys:String x:Key="PowerMode_Unchanged">Bez zmian</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Tryb zasilania: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">System Windows nie zmienił trybu zasilania.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggle">Wyróżniaj procesy do sprawdzenia</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggleTooltip">Oznacza procesy, którym warto się przyjrzeć. Wszystko jest sprawdzane na tym komputerze; nic nie jest wysyłane.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWhy">Dlaczego oznaczony</sys:String>
+    <sys:String x:Key="ProcessView_AttentionTrust">Zaufaj temu plikowi</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWarning">Ostrzeżenie</sys:String>
+    <sys:String x:Key="ProcessView_AttentionReview">Do sprawdzenia</sys:String>
+    <sys:String x:Key="ProcessView_AttentionSystemName">Ma nazwę procesu systemu Windows, ale działa z innego folderu.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionInvalidSignature">Podpis cyfrowy jest nieprawidłowy: plik mógł zostać zmieniony.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionRecycleBin">Działa z Kosza.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDoubleExtension">Nazwa pliku ma dwa rozszerzenia, więc może udawać dokument.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedTemp">Nie ma podpisu cyfrowego i działa z folderu tymczasowego.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedConnected">Nie ma podpisu cyfrowego, działa z folderu, w którym użytkownicy mogą zapisywać, i jest połączony z Internetem.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDisclaimer">To nie jest skanowanie antywirusowe: to tylko powody, by przyjrzeć się bliżej.</sys:String>
 </ResourceDictionary>
