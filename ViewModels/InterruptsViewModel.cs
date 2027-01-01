@@ -389,7 +389,7 @@ namespace ThreadPilot.ViewModels
                 .Where(row => row.Skip == null && !row.AlreadySet)
                 .Select(row => new InterruptChange(row.Device, row.Mask, null))
                 .ToList();
-            if (await this.ApplyChangesAsync(changes, "Suggested layout") && restartDevices)
+            if (await this.ApplyChangesAsync(changes, this.Localize("InterruptsView_LayoutTitle", "Suggested layout")) && restartDevices)
             {
                 await this.RestartAndMeasureAsync(changes.Select(change => change.Device).ToList());
             }
@@ -414,7 +414,7 @@ namespace ThreadPilot.ViewModels
                     names),
                 this.Localize("InterruptsView_ApplyAgain", "Apply again")))
             {
-                await this.WriteAsync("Apply again", names, () => this.tweaks.ReapplyAsync(this.devices, this.adapters), reset.Keys);
+                await this.WriteAsync(this.Localize("InterruptsView_ApplyAgain", "Apply again"), names, () => this.tweaks.ReapplyAsync(this.devices, this.adapters), reset.Keys);
             }
         }
 
@@ -441,7 +441,7 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
-            await this.WriteAsync("Restore all", this.Localize("Interrupts_AllDevices", "All devices"), async () =>
+            await this.WriteAsync(this.Localize("Activity_InterruptRestoreAll", "Restore all"), this.Localize("Interrupts_AllDevices", "All devices"), async () =>
             {
                 var restored = await this.tweaks.RestoreAllAsync();
                 var enabled = await this.deviceControl.EnableAllDisabledByThreadPilotAsync();
@@ -1160,7 +1160,7 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
-            if (await this.WriteAsync("Interrupt affinity", row.Name, () => this.tweaks.ApplyAsync([new InterruptChange(row.Device, mask, null)]), [row.Device.InstanceId]))
+            if (await this.WriteAsync(this.Localize("Activity_InterruptAffinity", "Interrupt affinity"), row.Name, () => this.tweaks.ApplyAsync([new InterruptChange(row.Device, mask, null)]), [row.Device.InstanceId]))
             {
                 await this.OfferRestartAsync([row.Device]);
             }
@@ -1200,7 +1200,7 @@ namespace ThreadPilot.ViewModels
             {
                 this.SetStatus(this.Localize("Interrupts_StatusApplying", "Applying..."));
                 var result = await this.deviceControl.SetEnabledAsync(row.Device, enable);
-                await this.ReportDeviceControlAsync(enable ? "Enable device" : "Disable device", row.Name, result);
+                await this.ReportDeviceControlAsync(enable ? this.Localize("Activity_InterruptEnableDevice", "Enable device") : this.Localize("Activity_InterruptDisableDevice", "Disable device"), row.Name, result);
             }
             catch (Exception ex)
             {
@@ -1248,7 +1248,7 @@ namespace ThreadPilot.ViewModels
                 this.IsSampling = true;
                 this.SetStatus(this.Localize("Interrupts_StatusRestarting", "Restarting devices..."));
                 var result = await this.deviceControl.RestartAsync(restartable);
-                restarted = await this.ReportDeviceControlAsync("Restart devices", string.Join(", ", restartable.Select(device => device.Name)), result);
+                restarted = await this.ReportDeviceControlAsync(this.Localize("Interrupts_RestartTitle", "Restart devices"), string.Join(", ", restartable.Select(device => device.Name)), result);
                 if (restarted && !result.RestartRequired)
                 {
                     this.restartedSinceOpen.UnionWith(restartable.Select(device => device.InstanceId));
@@ -1312,7 +1312,7 @@ namespace ThreadPilot.ViewModels
             if (!result.Success)
             {
                 this.SetError(this.Localize("Interrupts_StatusFailedFormat", "{0}: not applied. {1}", target, result.Error ?? string.Empty));
-                await this.LogUserActionAsync("InterruptTweakFailed", $"{action}: {target}: {result.Error}", "Interrupts");
+                await this.LogUserActionAsync("InterruptTweakFailed", $"{action}: {target}: {result.Error}", this.Localize("MainWindow_NavInterrupts", "Interrupts"));
                 return false;
             }
 
@@ -1321,13 +1321,13 @@ namespace ThreadPilot.ViewModels
                     ? this.Localize("Interrupts_StatusDoneFormat", "{0}: done. Restart Windows for the change to take effect.", target)
                     : this.Localize("Interrupts_StatusDeviceDoneFormat", "{0}: done.", target),
                 false);
-            await this.LogUserActionAsync("InterruptTweakApplied", $"{action}: {target}", "Interrupts");
+            await this.LogUserActionAsync("InterruptTweakApplied", $"{action}: {target}", this.Localize("MainWindow_NavInterrupts", "Interrupts"));
             return true;
         }
 
         private async Task RestoreAsync(string instanceId, string name, InterruptDevice? device = null)
         {
-            if (await this.WriteAsync("Restore", name, () => this.tweaks.RestoreAsync([instanceId]), [instanceId]) && device != null)
+            if (await this.WriteAsync(this.Localize("InterruptsView_Restore", "Restore"), name, () => this.tweaks.RestoreAsync([instanceId]), [instanceId]) && device != null)
             {
                 await this.OfferRestartAsync([device]);
             }
@@ -1350,19 +1350,19 @@ namespace ThreadPilot.ViewModels
                     this.writtenSinceOpen.UnionWith(instanceIds ?? ["*"]);
                     // A device restarted earlier runs the old values again until its next restart.
                     this.restartedSinceOpen.ExceptWith(instanceIds ?? []);
-                    await this.LogUserActionAsync("InterruptTweakApplied", $"{action}: {target}", "Interrupts");
+                    await this.LogUserActionAsync("InterruptTweakApplied", $"{action}: {target}", this.Localize("MainWindow_NavInterrupts", "Interrupts"));
                 }
                 else
                 {
                     var failures = string.Join("; ", result.Failures);
                     this.SetError(this.Localize("Interrupts_StatusFailedFormat", "{0}: not applied. {1}", target, failures));
-                    await this.LogUserActionAsync("InterruptTweakFailed", $"{action}: {target}: {failures}", "Interrupts");
+                    await this.LogUserActionAsync("InterruptTweakFailed", $"{action}: {target}: {failures}", this.Localize("MainWindow_NavInterrupts", "Interrupts"));
                 }
             }
             catch (Exception ex)
             {
                 this.SetError(this.Localize("Interrupts_StatusFailedFormat", "{0}: not applied. {1}", target, ex.Message), ex);
-                await this.LogUserActionAsync("InterruptTweakFailed", $"{action}: {target}: {ex.Message}", "Interrupts");
+                await this.LogUserActionAsync("InterruptTweakFailed", $"{action}: {target}: {ex.Message}", this.Localize("MainWindow_NavInterrupts", "Interrupts"));
                 return false;
             }
 

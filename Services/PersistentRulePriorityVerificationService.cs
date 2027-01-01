@@ -3,6 +3,7 @@ namespace ThreadPilot.Services
     using System.Collections.Concurrent;
     using System.Diagnostics;
     using Microsoft.Extensions.Logging;
+    using ThreadPilot.Helpers;
     using ThreadPilot.Models;
 
     public interface IPersistentRulePriorityVerificationService
@@ -158,7 +159,7 @@ namespace ThreadPilot.Services
                         process.ExecutablePath);
                     await this.LogActivityAsync(
                         "PersistentRulePriorityVerificationUnavailable",
-                        $"Could not verify saved priority for {result.ProcessName}: {ex.Message}",
+                        UiText.Text("Msg_PriorityCheck_Unavailable", "Could not verify saved priority for {0}: {1}", result.ProcessName, ex.Message),
                         result,
                         process,
                         source,
@@ -243,7 +244,7 @@ namespace ThreadPilot.Services
             TaskSafety.FireAndForget(
                 this.LogActivityAsync(
                     "PersistentRulePriorityRetryScheduled",
-                    $"Scheduled one priority retry for {result.ProcessName}: requested {requested}, observed {observed}.",
+                    UiText.Text("Msg_PriorityCheck_RetryScheduled", "Scheduled one priority retry for {0}: requested {1}, observed {2}.", result.ProcessName, LocalizedTexts.Priority(requested), LocalizedTexts.Priority(observed)),
                     result,
                     process,
                     source,
@@ -300,7 +301,7 @@ namespace ThreadPilot.Services
                 {
                     await this.LogActivityAsync(
                         "PersistentRulePriorityRetryNotObserved",
-                        $"Priority retry for {result.ProcessName} was not observed: requested {requested}, observed {process.Priority}.",
+                        UiText.Text("Msg_PriorityCheck_RetryNotObserved", "Priority retry for {0} was not observed: requested {1}, observed {2}.", result.ProcessName, LocalizedTexts.Priority(requested), LocalizedTexts.Priority(process.Priority)),
                         result,
                         process,
                         source,
@@ -323,7 +324,7 @@ namespace ThreadPilot.Services
                 this.PriorityChecked?.Invoke(result, false);
                 await this.LogActivityAsync(
                     "PersistentRulePriorityRetryReverted",
-                    $"Priority retry for {result.ProcessName} reverted again: requested {requested}, observed {process.Priority}.",
+                    UiText.Text("Msg_PriorityCheck_RetryReverted", "Priority retry for {0} reverted again: requested {1}, observed {2}.", result.ProcessName, LocalizedTexts.Priority(requested), LocalizedTexts.Priority(process.Priority)),
                     result,
                     process,
                     source,
@@ -336,10 +337,13 @@ namespace ThreadPilot.Services
             {
                 var reason = AffinityApplyExceptionClassifier.IsProcessExited(ex) ? "process-exited" :
                     AffinityApplyExceptionClassifier.IsAccessDenied(ex) || AffinityApplyExceptionClassifier.IsAntiCheatLikely(ex) ? "access-denied-or-protected" : ex.Message;
-                var action = reason is "process-exited" or "access-denied-or-protected"
-                    ? "PersistentRulePriorityRetrySkipped"
-                    : "PersistentRulePriorityRetryFailed";
-                await this.LogActivityAsync(action, $"Priority retry for {result.ProcessName} did not run: {reason}.", result, process, source, "retry-immediate", requested, null, 1, reason).ConfigureAwait(false);
+                var action = reason switch
+                {
+                    "process-exited" => "PersistentRulePriorityRetrySkipped",
+                    "access-denied-or-protected" => "PersistentRulePriorityRetrySkippedDenied",
+                    _ => "PersistentRulePriorityRetryFailed",
+                };
+                await this.LogActivityAsync(action, UiText.Text("Msg_PriorityCheck_RetryDidNotRun", "Priority retry for {0} did not run: {1}.", result.ProcessName, DescribeReason(reason)), result, process, source, "retry-immediate", requested, null, 1, reason).ConfigureAwait(false);
             }
             finally
             {
@@ -379,7 +383,7 @@ namespace ThreadPilot.Services
             this.logger.LogInformation(
                 "Persistent rule priority verified for rule {RuleId} on process {ProcessName} (PID: {ProcessId}). Source: {Source}; requested: {RequestedPriority}; observed: {ObservedPriority}; phase: {Phase}; path: {ExecutablePath}; attempt: {Attempt}",
                 result.RuleId, result.ProcessName, result.ProcessId, source, requested, observed, phase, process.ExecutablePath, attempt);
-            return this.LogActivityAsync("PersistentRulePriorityVerified", $"Verified saved priority for {result.ProcessName}: {observed}.", result, process, source, phase, requested, observed, attempt);
+            return this.LogActivityAsync("PersistentRulePriorityVerified", UiText.Text("Msg_PriorityCheck_Verified", "Verified saved priority for {0}: {1}.", result.ProcessName, LocalizedTexts.Priority(observed)), result, process, source, phase, requested, observed, attempt);
         }
 
         private Task LogRevertedAsync(PersistentRuleAutoApplyResult result, ProcessModel process, string source, string phase, ProcessPriorityClass requested, ProcessPriorityClass observed)
@@ -388,17 +392,30 @@ namespace ThreadPilot.Services
                 "Persistent rule priority reverted after apply for rule {RuleId} on process {ProcessName} (PID: {ProcessId}). Source: {Source}; requested: {RequestedPriority}; observed: {ObservedPriority}; phase: {Phase}; path: {ExecutablePath}",
                 result.RuleId, result.ProcessName, result.ProcessId, source, requested, observed, phase, process.ExecutablePath);
             this.PriorityChecked?.Invoke(result, false);
-            return this.LogActivityAsync("PersistentRulePriorityRevertedAfterApply", $"Saved priority for {result.ProcessName} was reverted: requested {requested}, observed {observed}.", result, process, source, phase, requested, observed, attempt: 0);
+            return this.LogActivityAsync("PersistentRulePriorityRevertedAfterApply", UiText.Text("Msg_PriorityCheck_Reverted", "Saved priority for {0} was reverted: requested {1}, observed {2}.", result.ProcessName, LocalizedTexts.Priority(requested), LocalizedTexts.Priority(observed)), result, process, source, phase, requested, observed, attempt: 0);
         }
 
         private Task LogRetryVerifiedAsync(PersistentRuleAutoApplyResult result, ProcessModel process, string source, string phase, ProcessPriorityClass requested, ProcessPriorityClass observed)
         {
             this.PriorityChecked?.Invoke(result, true);
-            return this.LogActivityAsync("PersistentRulePriorityRetryVerified", $"Priority retry for {result.ProcessName} verified as {observed}.", result, process, source, phase, requested, observed, attempt: 1);
+            return this.LogActivityAsync("PersistentRulePriorityRetryVerified", UiText.Text("Msg_PriorityCheck_RetryVerified", "Priority retry for {0} verified as {1}.", result.ProcessName, LocalizedTexts.Priority(observed)), result, process, source, phase, requested, observed, attempt: 1);
         }
 
         private Task LogRetrySkippedAsync(PersistentRuleAutoApplyResult result, ProcessModel process, string source, string reason, ProcessPriorityClass requested, ProcessPriorityClass? observed, string phase) =>
-            this.LogActivityAsync("PersistentRulePriorityRetrySkipped", $"Priority retry for {result.ProcessName} skipped: {reason}.", result, process, source, phase, requested, observed, attempt: 1, reason: reason);
+            this.LogActivityAsync(
+                // The action carries the severity: the translated message no longer says "protected".
+                reason == "protected-or-access-denied" ? "PersistentRulePriorityRetrySkippedDenied" : "PersistentRulePriorityRetrySkipped",
+                UiText.Text("Msg_PriorityCheck_RetrySkipped", "Priority retry for {0} skipped: {1}.", result.ProcessName, DescribeReason(reason)),
+                result, process, source, phase, requested, observed, attempt: 1, reason: reason);
+
+        // The codes stay in the entry details; the sentence shown to the user is translated.
+        private static string DescribeReason(string reason) => reason switch
+        {
+            "rule-disabled-or-not-matching" => UiText.Text("Msg_PriorityCheck_RuleNoLongerMatches", "the rule is off or no longer matches"),
+            "protected-or-access-denied" or "access-denied-or-protected" => UiText.Text("Msg_PriorityCheck_ProtectedProcess", "the process is protected or access is denied"),
+            "process-exited" => UiText.Text("Msg_GameSession_ProcessExited", "process exited"),
+            _ => reason,
+        };
 
         private async Task LogActivityAsync(
             string action,

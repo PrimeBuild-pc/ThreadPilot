@@ -322,7 +322,9 @@ namespace ThreadPilot.ViewModels
             this.loadedGameBoostLists = [this.GameBoostManualGamesText, this.GameBoostExcludedGamesText, this.GameBoostApoGamesText, this.GameBoostBackgroundText];
             await this.LogUserActionAsync(
                 "GameBoostSettingsChanged",
-                $"Game Boost {(enabled ? "on" : "off")}, {mode}",
+                enabled
+                    ? UiText.Text("Activity_GameBoostOn", "Game Boost on, {0}", UiText.Text("GameBoost_Mode_" + mode, mode.ToString()))
+                    : UiText.Text("Activity_GameBoostOff", "Game Boost off, {0}", UiText.Text("GameBoost_Mode_" + mode, mode.ToString())),
                 "GameBoost");
             await this.RefreshGameBoostDecisionTextAsync();
         }

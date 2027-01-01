@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- Activity lists the power plan changes made by rules: the plan set for a program, the plan put back when no rule asks for another one, and a change Windows refused.
+- Activity and the Diagnostics timeline are now in your language, including the Severity column. Entries written before the language was changed keep their text. Technical details (process ID, rule ID, path) stay in English.
 - Power plans: the power mode replaced by a rule comes back also after ThreadPilot or the PC restarts. When the charger was plugged in or unplugged during a rule, the mode of the other power source could stay changed.
 - A screen reader reads the name of each row in the lists of Interrupts, Tweaks, CPU masks, Power plans, Diagnostics, Activity and the shortcuts in Settings. Before, it could read the name of a class in the code.
 - Rules: a screen reader no longer says to choose a plan first when the rule already has one.

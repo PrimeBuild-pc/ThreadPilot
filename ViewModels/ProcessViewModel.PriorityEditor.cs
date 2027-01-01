@@ -99,7 +99,7 @@ namespace ThreadPilot.ViewModels
             this.SetStatus(Helpers.UiText.Text("Msg_Process_EfficiencyModeAppliedTo", "Efficiency mode applied to {0}: {1}.", process.Name, mode), false);
             await this.LogUserActionAsync(
                 "ProcessEfficiencyModeChanged",
-                $"Efficiency mode changed for {process.Name}: {mode}",
+                Helpers.UiText.Text("Activity_EfficiencyModeChanged", "Efficiency mode changed for {0}: {1}", process.Name, Helpers.UiText.Text("EfficiencyMode_" + mode, mode.ToString())),
                 $"PID: {process.ProcessId}");
             await this.UpdateSelectedProcessSummaryAsync(process);
             return true;
@@ -143,7 +143,7 @@ namespace ThreadPilot.ViewModels
                 }
 
                 this.SetStatus(this.UiText("ProcessView_PriorityRestored", Helpers.UiText.Text("Msg_Process_PreviousPriorityRestored", "Previous settings restored.")), false);
-                await this.LogUserActionAsync("ProcessPriorityRestored", $"Previous priority restored for {undo.Name}", $"PID: {undo.ProcessId}");
+                await this.LogUserActionAsync("ProcessPriorityRestored", Helpers.UiText.Text("Activity_PriorityRestored", "Previous priority restored for {0}", undo.Name), $"PID: {undo.ProcessId}");
                 if (this.SelectedProcess?.ProcessId == undo.ProcessId)
                 {
                     await this.TryRefreshContextProcessSummaryAsync(this.SelectedProcess);

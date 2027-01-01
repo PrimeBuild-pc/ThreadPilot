@@ -44,6 +44,8 @@ namespace ThreadPilot.Services
         private static readonly AsyncLocal<bool> WritingPlan = new();
         private ReplacedPowerPlan? replacedPlan;
         private readonly IPowerModeService? powerModeService;
+        private readonly IActivityAuditService? activityAuditService;
+        private string? refusedPlanGuid;
 
         public event EventHandler<ProcessPowerPlanChangeEventArgs>? ProcessPowerPlanChanged;
 
@@ -80,8 +82,10 @@ namespace ThreadPilot.Services
             ILogger<ProcessMonitorManagerService> logger,
             IEnhancedLoggingService enhancedLogger,
             ICpuLoadRuleService? cpuLoadRuleService = null,
-            IPowerModeService? powerModeService = null)
+            IPowerModeService? powerModeService = null,
+            IActivityAuditService? activityAuditService = null)
         {
+            this.activityAuditService = activityAuditService;
             this.powerModeService = powerModeService;
             this.cpuLoadRuleService = cpuLoadRuleService;
             this.processMonitorService = processMonitorService ?? throw new ArgumentNullException(nameof(processMonitorService));
@@ -742,6 +746,7 @@ namespace ThreadPilot.Services
                 {
                     this.logger.LogWarning("Failed to change power plan to {PowerPlanGuid}", planGuid);
                     this.Decide(null);
+                    await this.AuditRefusedPlanAsync(planGuid);
                     return;
                 }
 
@@ -749,6 +754,7 @@ namespace ThreadPilot.Services
                 this.Decide(decided);
 
                 var newPowerPlan = await this.powerPlanService.GetPowerPlanByGuidAsync(planGuid);
+                await this.AuditPlanChangeAsync(newPowerPlan?.Name ?? association?.PowerPlanName ?? planGuid, association == null ? null : process?.Name);
                 this.ProcessPowerPlanChanged?.Invoke(this, new ProcessPowerPlanChangeEventArgs(
                     process ?? new ProcessModel { Name = "System", ProcessId = -1 },
                     association ?? new ProcessPowerPlanAssociation("System", planGuid, configuration.DefaultPowerPlanName),
@@ -769,6 +775,37 @@ namespace ThreadPilot.Services
             {
                 this.powerPlanChangeSemaphore.Release();
             }
+        }
+
+        // The Activity page reads only the audit log: without this a plan changed by a rule is nowhere on it.
+        private async Task AuditPlanChangeAsync(string planName, string? programName)
+        {
+            this.refusedPlanGuid = null;
+            if (this.activityAuditService == null)
+            {
+                return;
+            }
+
+            await this.activityAuditService.LogSuccessAsync(
+                ActivityAuditCategories.PowerPlans,
+                programName == null
+                    ? UiText.Text("Msg_ProcessMonitorManager_PlanPutBack", "Power plan put back to {0}: no rule asks for another one", planName)
+                    : UiText.Text("Msg_ProcessMonitorManager_PlanChangedFor", "Power plan changed to {0} for {1}", planName, programName));
+        }
+
+        // A refused plan is tried again at later evaluations: Activity lists it once, until another plan goes through.
+        private async Task AuditRefusedPlanAsync(string planGuid)
+        {
+            if (this.activityAuditService == null || this.refusedPlanGuid == planGuid)
+            {
+                return;
+            }
+
+            this.refusedPlanGuid = planGuid;
+            var plan = await this.powerPlanService.GetPowerPlanByGuidAsync(planGuid);
+            await this.activityAuditService.LogErrorAsync(
+                ActivityAuditCategories.PowerPlans,
+                UiText.Text("Msg_ProcessMonitorManager_PlanRefused", "Could not change the power plan to {0}", plan?.Name ?? planGuid));
         }
 
         // Null when the plan the rules want could not be put in use.

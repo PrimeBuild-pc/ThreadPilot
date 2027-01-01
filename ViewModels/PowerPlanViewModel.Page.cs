@@ -447,7 +447,7 @@ namespace ThreadPilot.ViewModels
             if (await this.associations!.UpdateAssociationAsync(changed))
             {
                 this.SetStatus(UiText.Text("PowerPlanView_Linked", "{0} now asks for {1}.", link.Program, link.PlanName), false);
-                await this.LogUserActionAsync("PowerPlanLinked", $"{link.Program} now asks for {link.PlanName}");
+                await this.LogUserActionAsync("PowerPlanLinked", UiText.Text("PowerPlanView_Linked", "{0} now asks for {1}.", link.Program, link.PlanName));
                 this.UpdatePage();
             }
             else

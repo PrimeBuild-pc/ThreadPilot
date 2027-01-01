@@ -158,7 +158,7 @@ namespace ThreadPilot
                 this.UpdateElevationStatus();
                 await this.LoadCpuAsync();
 
-                await this.LogUserActionAsync("MainWindow", "Initialized main window", "Application startup");
+                await this.LogUserActionAsync("MainWindow", UiText.Text("Activity_WindowReady", "Initialized main window"), UiText.Text("Activity_Startup", "Application startup"));
             }, UiText.Text("Msg_MainWindow_InitializingMainWindow", "Initializing main window..."));
         }
 
@@ -176,12 +176,12 @@ namespace ThreadPilot
                 if (this.IsProcessMonitoringActive)
                 {
                     await this.processMonitorManagerService.SetAutomationMonitoringEnabledAsync(false);
-                    await this.LogUserActionAsync("ProcessMonitoring", "Stopped automation monitoring", "User action");
+                    await this.LogUserActionAsync("ProcessMonitoring", UiText.Text("Activity_MonitoringStopped", "Stopped automation monitoring"), UiText.Text("Activity_UserAction", "User action"));
                 }
                 else
                 {
                     await this.processMonitorManagerService.SetAutomationMonitoringEnabledAsync(true);
-                    await this.LogUserActionAsync("ProcessMonitoring", "Started automation monitoring", "User action");
+                    await this.LogUserActionAsync("ProcessMonitoring", UiText.Text("Activity_MonitoringStarted", "Started automation monitoring"), UiText.Text("Activity_UserAction", "User action"));
                 }
             }, this.IsProcessMonitoringActive ? UiText.Text("Msg_MainWindow_StoppingAutomationMonitoring", "Stopping automation monitoring...") : UiText.Text("Msg_MainWindow_StartingAutomationMonitoring", "Starting automation monitoring..."));
         }
@@ -200,11 +200,11 @@ namespace ThreadPilot
                 var success = await this.elevationService.RequestElevationIfNeeded();
                 if (success)
                 {
-                    await this.LogUserActionAsync("Elevation", "Requested elevation", "User action");
+                    await this.LogUserActionAsync("Elevation", UiText.Text("Activity_ElevationRequested", "Requested elevation"), UiText.Text("Activity_UserAction", "User action"));
                 }
                 else
                 {
-                    await this.LogUserActionAsync("Elevation", "Elevation request failed or cancelled", "User action");
+                    await this.LogUserActionAsync("ElevationFailed", UiText.Text("Activity_ElevationFailed", "Elevation request failed or cancelled"), UiText.Text("Activity_UserAction", "User action"));
                 }
             }, "Requesting elevation...");
         }

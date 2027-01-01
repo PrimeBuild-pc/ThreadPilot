@@ -4,6 +4,7 @@
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              xmlns:converters="clr-namespace:ThreadPilot.Converters"
              xmlns:helpers="clr-namespace:ThreadPilot.Helpers"
+             xmlns:views="clr-namespace:ThreadPilot.Views"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d"
@@ -384,7 +385,7 @@
                                             <DataGrid.Columns>
                                                 <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Time}" Binding="{Binding Timestamp, StringFormat={}{0:HH:mm:ss}}" Width="80"/>
                                                 <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Category}" Binding="{Binding Category}" Width="110"/>
-                                                <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Severity}" Binding="{Binding Severity}" Width="90"/>
+                                                <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Severity}" Binding="{views:ActivityText Severity}" SortMemberPath="Severity" Width="90"/>
                                                 <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Detail}" Binding="{Binding Detail}" Width="*"/>
                                             </DataGrid.Columns>
                                         </DataGrid>

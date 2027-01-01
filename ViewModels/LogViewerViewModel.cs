@@ -246,7 +246,7 @@ namespace ThreadPilot.ViewModels
 
                 await this.activityAuditService.LogInfoAsync(
                     "Diagnostics",
-                    $"Activity exported to {Path.GetFileName(exportPath)}",
+                    UiText.Text("Activity_Exported", "Activity exported to {0}", Path.GetFileName(exportPath)),
                     $"DateRange: {this.FromDate:yyyy-MM-dd} to {this.ToDate:yyyy-MM-dd}");
             }
             catch (Exception ex)
@@ -292,7 +292,7 @@ namespace ThreadPilot.ViewModels
                 this.StatusMessage = UiText.Text("Msg_LogViewer_DiagnosticLoggingSettingsSavedSuccessfully", "Diagnostic logging settings saved successfully");
                 await this.activityAuditService.LogInfoAsync(
                     "Diagnostics",
-                    "Diagnostic logging settings saved",
+                    UiText.Text("Activity_LoggingSettingsSaved", "Diagnostic logging settings saved"),
                     $"Debug: {this.EnableDebugLogging}, MaxSize: {this.MaxLogFileSizeMb}MB, Retention: {this.LogRetentionDays} days");
             }
             catch (Exception ex)

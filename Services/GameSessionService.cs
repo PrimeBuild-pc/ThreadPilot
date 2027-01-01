@@ -495,7 +495,7 @@ namespace ThreadPilot.Services
                 // A held game reports its exit through OnGameExitedAsync; only a game that denied the handle is polled.
                 if (this.gameHandle == null && !this.IsSameProcessAlive(this.session.Game.ProcessId, this.session.GameStartTimeUtcTicks))
                 {
-                    await this.EndSessionAsync("the game exited").ConfigureAwait(false);
+                    await this.EndSessionAsync(UiText.Text("Msg_GameSession_GameExited", "the game exited")).ConfigureAwait(false);
                     return;
                 }
 
@@ -591,8 +591,8 @@ namespace ThreadPilot.Services
                     // Without a path the library check cannot match: say so once, or a protected game looks ignored for no reason.
                     await this.AuditAsync(
                         ActivityAuditSeverity.Info,
-                        $"{game.Name}: not recognized as a game, its executable path cannot be read",
-                        "Protected or anti-cheat processes can hide it; add the name to Game Boost's manual game list").ConfigureAwait(false);
+                        UiText.Text("Msg_GameSession_NotRecognized", "{0}: not recognized as a game, its executable path cannot be read", game.Name),
+                        UiText.Text("Msg_GameSession_AddToManualList", "Protected or anti-cheat processes can hide it; add the name to Game Boost's manual game list")).ConfigureAwait(false);
                 }
 
                 return;
@@ -626,7 +626,7 @@ namespace ThreadPilot.Services
             if (ex.Message != this.lastTickFailure)
             {
                 this.lastTickFailure = ex.Message;
-                _ = this.AuditAsync(ActivityAuditSeverity.Warning, "Game Boost check failed", ex.Message);
+                _ = this.AuditAsync(ActivityAuditSeverity.Warning, UiText.Text("Msg_GameSession_CheckFailed", "Game Boost check failed"), ex.Message);
             }
         }
 
@@ -654,7 +654,7 @@ namespace ThreadPilot.Services
                 policy += UiText.Text("Msg_GameSession_ListedBackgroundInEfficiencyMode", "; listed background in efficiency mode (EcoQoS)");
             }
 
-            await this.AuditAsync(ActivityAuditSeverity.Info, $"Session started: {game.Name} ({mode})", policy).ConfigureAwait(false);
+            await this.AuditAsync(ActivityAuditSeverity.Info, UiText.Text("Msg_GameSession_Started", "Session started: {0} ({1})", game.Name, UiText.Text("GameBoost_Mode_" + mode, mode)), policy).ConfigureAwait(false);
         }
 
         private async Task ApplyToSessionAsync(bool includeGame)
@@ -686,8 +686,8 @@ namespace ThreadPilot.Services
                 {
                     await this.AuditAsync(
                         ActivityAuditSeverity.Info,
-                        $"{game.Name}: cores left to Intel APO",
-                        "Game Boost and your rules do not change its CPU Sets or affinity, and background apps stay where they are. Affinity set before the game was listed stays until it restarts").ConfigureAwait(false);
+                        UiText.Text("Msg_GameSession_LeftToApo", "{0}: cores left to Intel APO", game.Name),
+                        UiText.Text("Msg_GameSession_ApoExplanation", "Game Boost and your rules do not change its CPU Sets or affinity, and background apps stay where they are. Affinity set before the game was listed stays until it restarts")).ConfigureAwait(false);
                 }
 
                 if (decision.GameSelection != null)
@@ -749,7 +749,7 @@ namespace ThreadPilot.Services
                     // Browsers set their own QoS on new processes all the time: expected, so not logged on every rescan.
                     if (outcome != ApplyOutcome.ExistingSelection)
                     {
-                        Collect(outcome, reason, "efficiency mode", process.Name, eco, notMoved);
+                        Collect(outcome, reason, UiText.Text("Msg_GameSession_EfficiencyModeName", "efficiency mode"), process.Name, eco, notMoved);
                     }
                 }
             }
@@ -759,17 +759,17 @@ namespace ThreadPilot.Services
             {
                 await this.AuditAsync(
                     ActivityAuditSeverity.Success,
-                    $"Background moved to {decision.BackgroundSelection!.GlobalLogicalProcessorIndexes.Count} CPUs: {Summarize(moved)}").ConfigureAwait(false);
+                    UiText.Text("Msg_GameSession_BackgroundMoved", "Background moved to {0} CPUs: {1}", decision.BackgroundSelection!.GlobalLogicalProcessorIndexes.Count, Summarize(moved))).ConfigureAwait(false);
             }
 
             if (eco.Count > 0)
             {
-                await this.AuditAsync(ActivityAuditSeverity.Success, $"Background in efficiency mode: {Summarize(eco)}").ConfigureAwait(false);
+                await this.AuditAsync(ActivityAuditSeverity.Success, UiText.Text("Msg_GameSession_BackgroundEco", "Background in efficiency mode: {0}", Summarize(eco))).ConfigureAwait(false);
             }
 
             if (notMoved.Count > 0)
             {
-                await this.AuditAsync(ActivityAuditSeverity.Info, "Background left unchanged", Summarize(notMoved)).ConfigureAwait(false);
+                await this.AuditAsync(ActivityAuditSeverity.Info, UiText.Text("Msg_GameSession_BackgroundUnchanged", "Background left unchanged"), Summarize(notMoved)).ConfigureAwait(false);
             }
         }
 
@@ -781,7 +781,7 @@ namespace ThreadPilot.Services
                     applied.Add(name);
                     break;
                 case ApplyOutcome.UserRule:
-                    notApplied.Add($"{name} (your rule)");
+                    notApplied.Add(UiText.Text("Msg_GameSession_YourRule", "{0} (your rule)", name));
                     break;
                 case ApplyOutcome.ExistingSelection:
                     notApplied.Add(UiText.Text("Msg_GameSession_AlreadySet", "{0} ({1} already set)", name, what));
@@ -822,7 +822,7 @@ namespace ThreadPilot.Services
             {
                 if (this.session == exited && !this.disposed)
                 {
-                    await this.EndSessionAsync("the game exited").ConfigureAwait(false);
+                    await this.EndSessionAsync(UiText.Text("Msg_GameSession_GameExited", "the game exited")).ConfigureAwait(false);
                 }
             }
             catch (Exception ex)
@@ -902,8 +902,10 @@ namespace ThreadPilot.Services
                 var final = this.loadTracker.Releases >= GameLoadTracker.MaxReleases;
                 await this.AuditAsync(
                     ActivityAuditSeverity.Info,
-                    $"{game.Name}: kept its {cpuCount} CPUs busy, CPU Sets released so Windows can use every core",
-                    final ? "It stays on all cores for the rest of the session" : "They are set again once its load stays low for about a minute").ConfigureAwait(false);
+                    UiText.Text("Msg_GameSession_KeptBusy", "{0}: kept its {1} CPUs busy, CPU Sets released so Windows can use every core", game.Name, cpuCount),
+                    final
+                        ? UiText.Text("Msg_GameSession_StaysOnAllCores", "It stays on all cores for the rest of the session")
+                        : UiText.Text("Msg_GameSession_SetAgainLater", "They are set again once its load stays low for about a minute")).ConfigureAwait(false);
                 return;
             }
 
@@ -922,24 +924,24 @@ namespace ThreadPilot.Services
                 return;
             }
 
-            await this.AuditAsync(ActivityAuditSeverity.Info, $"{game.Name}: load is low again, CPU Sets set back to {cpuCount} CPUs").ConfigureAwait(false);
+            await this.AuditAsync(ActivityAuditSeverity.Info, UiText.Text("Msg_GameSession_SetAgain", "{0}: load is low again, CPU Sets set back to {1} CPUs", game.Name, cpuCount)).ConfigureAwait(false);
         }
 
         private Task AuditGameCpuSetsAsync(string game, ApplyOutcome outcome, string reason, int cpuCount) => outcome switch
         {
-            ApplyOutcome.Applied => this.AuditAsync(ActivityAuditSeverity.Success, $"{game}: CPU Sets set to {cpuCount} CPUs"),
-            ApplyOutcome.UserRule => this.AuditAsync(ActivityAuditSeverity.Info, $"{game}: cores left to your rule"),
-            ApplyOutcome.ExistingSelection => this.AuditAsync(ActivityAuditSeverity.Info, $"{game}: already has CPU Sets, left unchanged"),
-            ApplyOutcome.Unreadable or ApplyOutcome.Failed => this.AuditAsync(ActivityAuditSeverity.Warning, $"{game}: CPU Sets not changed", reason),
+            ApplyOutcome.Applied => this.AuditAsync(ActivityAuditSeverity.Success, UiText.Text("Msg_GameSession_CpuSetsSet", "{0}: CPU Sets set to {1} CPUs", game, cpuCount)),
+            ApplyOutcome.UserRule => this.AuditAsync(ActivityAuditSeverity.Info, UiText.Text("Msg_GameSession_CoresToRule", "{0}: cores left to your rule", game)),
+            ApplyOutcome.ExistingSelection => this.AuditAsync(ActivityAuditSeverity.Info, UiText.Text("Msg_GameSession_ExistingCpuSets", "{0}: already has CPU Sets, left unchanged", game)),
+            ApplyOutcome.Unreadable or ApplyOutcome.Failed => this.AuditAsync(ActivityAuditSeverity.Warning, UiText.Text("Msg_GameSession_CpuSetsNotChanged", "{0}: CPU Sets not changed", game), reason),
             _ => Task.CompletedTask,
         };
 
         private Task AuditGameQosAsync(string game, ApplyOutcome outcome, string reason) => outcome switch
         {
-            ApplyOutcome.Applied => this.AuditAsync(ActivityAuditSeverity.Success, $"{game}: high QoS, Windows will not power-throttle it"),
-            ApplyOutcome.UserRule => this.AuditAsync(ActivityAuditSeverity.Info, $"{game}: efficiency mode left to your rule"),
-            ApplyOutcome.ExistingSelection => this.AuditAsync(ActivityAuditSeverity.Info, $"{game}: efficiency mode already set by the game or you, left unchanged"),
-            ApplyOutcome.Unreadable or ApplyOutcome.Failed => this.AuditAsync(ActivityAuditSeverity.Warning, $"{game}: QoS not changed", reason),
+            ApplyOutcome.Applied => this.AuditAsync(ActivityAuditSeverity.Success, UiText.Text("Msg_GameSession_HighQos", "{0}: high QoS, Windows will not power-throttle it", game)),
+            ApplyOutcome.UserRule => this.AuditAsync(ActivityAuditSeverity.Info, UiText.Text("Msg_GameSession_EfficiencyToRule", "{0}: efficiency mode left to your rule", game)),
+            ApplyOutcome.ExistingSelection => this.AuditAsync(ActivityAuditSeverity.Info, UiText.Text("Msg_GameSession_EfficiencyAlreadySet", "{0}: efficiency mode already set by the game or you, left unchanged", game)),
+            ApplyOutcome.Unreadable or ApplyOutcome.Failed => this.AuditAsync(ActivityAuditSeverity.Warning, UiText.Text("Msg_GameSession_QosNotChanged", "{0}: QoS not changed", game), reason),
             _ => Task.CompletedTask,
         };
 
@@ -967,13 +969,13 @@ namespace ThreadPilot.Services
             {
                 if (await Task.Run(() => this.qosPolicy.Targets(executable)).ConfigureAwait(false))
                 {
-                    await this.AuditAsync(ActivityAuditSeverity.Info, $"{game.Name}: network priority left to the existing QoS policy").ConfigureAwait(false);
+                    await this.AuditAsync(ActivityAuditSeverity.Info, UiText.Text("Msg_GameSession_NetworkExistingPolicy", "{0}: network priority left to the existing QoS policy", game.Name)).ConfigureAwait(false);
                     return;
                 }
 
                 if (!await this.TryAddJournalEntryAsync(entry).ConfigureAwait(false))
                 {
-                    await this.AuditAsync(ActivityAuditSeverity.Warning, $"{game.Name}: network priority not set", "Could not save recovery data").ConfigureAwait(false);
+                    await this.AuditAsync(ActivityAuditSeverity.Warning, UiText.Text("Msg_GameSession_NetworkNotSet", "{0}: network priority not set", game.Name), UiText.Text("Msg_GameSession_NoRecoveryData", "Could not save recovery data")).ConfigureAwait(false);
                     return;
                 }
 
@@ -981,14 +983,14 @@ namespace ThreadPilot.Services
                 await this.ConfirmJournalEntryAsync(entry).ConfigureAwait(false);
                 await this.AuditAsync(
                     ActivityAuditSeverity.Success,
-                    $"{game.Name}: network priority policy added (DSCP {GameQosPolicy.Dscp})",
-                    "Connections the game opens from now on are tagged. It matters only if your router or network honours DSCP").ConfigureAwait(false);
+                    UiText.Text("Msg_GameSession_NetworkPolicyAdded", "{0}: network priority policy added (DSCP {1})", game.Name, GameQosPolicy.Dscp),
+                    UiText.Text("Msg_GameSession_NetworkExplanation", "Connections the game opens from now on are tagged. It matters only if your router or network honours DSCP")).ConfigureAwait(false);
             }
             catch (Exception ex)
             {
                 // The entry, if written, stays: the add may have half succeeded, and the restore removes it by name.
                 this.logger.LogWarning(ex, "Game Boost could not add the network priority policy for {Game}", game.Name);
-                await this.AuditAsync(ActivityAuditSeverity.Warning, $"{game.Name}: network priority not set", ex.Message).ConfigureAwait(false);
+                await this.AuditAsync(ActivityAuditSeverity.Warning, UiText.Text("Msg_GameSession_NetworkNotSet", "{0}: network priority not set", game.Name), ex.Message).ConfigureAwait(false);
             }
         }
 
@@ -1043,13 +1045,13 @@ namespace ThreadPilot.Services
             };
             if (!await this.TryAddJournalEntryAsync(entry).ConfigureAwait(false))
             {
-                return (ApplyOutcome.Failed, "could not save recovery data");
+                return (ApplyOutcome.Failed, UiText.Text("Msg_GameSession_ReasonNoRecoveryData", "could not save recovery data"));
             }
 
             // The journal write awaited: the PID may have been reused since the identity was read.
             if (!this.IsSameProcessAlive(process.ProcessId, startTicks))
             {
-                return (ApplyOutcome.Failed, "process exited");
+                return (ApplyOutcome.Failed, UiText.Text("Msg_GameSession_ProcessExited", "process exited"));
             }
 
             var result = await this.affinityApplyService.ApplyAsync(process, selection, CpuAssignmentMode.CpuSets).ConfigureAwait(false);
@@ -1071,7 +1073,7 @@ namespace ThreadPilot.Services
                     process.Name,
                     process.ProcessId,
                     result.TechnicalMessage);
-                return (ApplyOutcome.Failed, string.IsNullOrWhiteSpace(result.UserMessage) ? "not applied" : result.UserMessage.TrimEnd('.'));
+                return (ApplyOutcome.Failed, string.IsNullOrWhiteSpace(result.UserMessage) ? UiText.Text("Msg_GameSession_NotApplied", "not applied") : result.UserMessage.TrimEnd('.'));
             }
         }
 
@@ -1096,7 +1098,7 @@ namespace ThreadPilot.Services
             var current = await this.efficiencyService.GetEfficiencyModeAsync(process).ConfigureAwait(false);
             if (current == null)
             {
-                return (ApplyOutcome.Unreadable, "efficiency mode unreadable: access denied or protected process");
+                return (ApplyOutcome.Unreadable, UiText.Text("Msg_GameSession_EfficiencyUnreadable", "efficiency mode unreadable: access denied or protected process"));
             }
 
             if (current != ProcessEfficiencyMode.SystemManaged)
@@ -1114,19 +1116,19 @@ namespace ThreadPilot.Services
             };
             if (!await this.TryAddJournalEntryAsync(entry).ConfigureAwait(false))
             {
-                return (ApplyOutcome.Failed, "could not save recovery data");
+                return (ApplyOutcome.Failed, UiText.Text("Msg_GameSession_ReasonNoRecoveryData", "could not save recovery data"));
             }
 
             if (!this.IsSameProcessAlive(process.ProcessId, startTicks))
             {
-                return (ApplyOutcome.Failed, "process exited");
+                return (ApplyOutcome.Failed, UiText.Text("Msg_GameSession_ProcessExited", "process exited"));
             }
 
             var result = await this.efficiencyService.SetEfficiencyModeAsync(process, mode).ConfigureAwait(false);
             if (!result.Success)
             {
                 this.logger.LogInformation("Game Boost could not set efficiency mode {Mode} on {ProcessName} (PID {ProcessId})", mode, process.Name, process.ProcessId);
-                return (ApplyOutcome.Failed, string.IsNullOrWhiteSpace(result.UserMessage) ? "efficiency mode not applied" : result.UserMessage.TrimEnd('.'));
+                return (ApplyOutcome.Failed, string.IsNullOrWhiteSpace(result.UserMessage) ? UiText.Text("Msg_GameSession_EfficiencyNotApplied", "efficiency mode not applied") : result.UserMessage.TrimEnd('.'));
             }
 
             await this.ConfirmJournalEntryAsync(entry).ConfigureAwait(false);
@@ -1142,13 +1144,13 @@ namespace ThreadPilot.Services
 
             if (this.HasUserRule(rules, game, GameBoostSetting.Priority))
             {
-                await this.AuditAsync(ActivityAuditSeverity.Info, $"{game.Name}: priority left to your rule").ConfigureAwait(false);
+                await this.AuditAsync(ActivityAuditSeverity.Info, UiText.Text("Msg_GameSession_PriorityToRule", "{0}: priority left to your rule", game.Name)).ConfigureAwait(false);
                 return;
             }
 
             if (game.Priority != ProcessPriorityClass.Normal)
             {
-                await this.AuditAsync(ActivityAuditSeverity.Info, $"{game.Name}: priority left at {game.Priority}", "Game Boost only raises Normal to Above Normal").ConfigureAwait(false);
+                await this.AuditAsync(ActivityAuditSeverity.Info, UiText.Text("Msg_GameSession_PriorityLeftAt", "{0}: priority left at {1}", game.Name, LocalizedTexts.Priority(game.Priority)), UiText.Text("Msg_GameSession_OnlyRaisesNormal", "Game Boost only raises Normal to Above Normal")).ConfigureAwait(false);
                 return;
             }
 
@@ -1163,7 +1165,7 @@ namespace ThreadPilot.Services
             };
             if (!await this.TryAddJournalEntryAsync(entry).ConfigureAwait(false))
             {
-                await this.AuditAsync(ActivityAuditSeverity.Warning, $"{game.Name}: priority not changed", "Could not save recovery data").ConfigureAwait(false);
+                await this.AuditAsync(ActivityAuditSeverity.Warning, UiText.Text("Msg_GameSession_PriorityNotChanged", "{0}: priority not changed", game.Name), UiText.Text("Msg_GameSession_NoRecoveryData", "Could not save recovery data")).ConfigureAwait(false);
                 return;
             }
 
@@ -1176,12 +1178,12 @@ namespace ThreadPilot.Services
             {
                 await this.processService.SetProcessPriority(game, ProcessPriorityClass.AboveNormal, ProcessPriorityWriteSource.GameBoost).ConfigureAwait(false);
                 await this.ConfirmJournalEntryAsync(entry).ConfigureAwait(false);
-                await this.AuditAsync(ActivityAuditSeverity.Success, $"{game.Name}: priority set to Above Normal").ConfigureAwait(false);
+                await this.AuditAsync(ActivityAuditSeverity.Success, UiText.Text("Msg_GameSession_PriorityRaised", "{0}: priority set to Above Normal", game.Name)).ConfigureAwait(false);
             }
             catch (Exception ex)
             {
                 this.logger.LogInformation(ex, "Game Boost could not raise the priority of {Game}", game.Name);
-                await this.AuditAsync(ActivityAuditSeverity.Warning, $"{game.Name}: priority not changed", ex.Message).ConfigureAwait(false);
+                await this.AuditAsync(ActivityAuditSeverity.Warning, UiText.Text("Msg_GameSession_PriorityNotChanged", "{0}: priority not changed", game.Name), ex.Message).ConfigureAwait(false);
             }
         }
 
@@ -1205,7 +1207,9 @@ namespace ThreadPilot.Services
             this.SetGameHandle(null);
             await this.AuditAsync(
                 failed.Count > 0 ? ActivityAuditSeverity.Warning : ActivityAuditSeverity.Info,
-                gameName == null ? $"Changes restored: {reason}" : $"Session ended for {gameName}: {reason}",
+                gameName == null
+                    ? UiText.Text("Msg_GameSession_ChangesRestored", "Changes restored: {0}", reason)
+                    : UiText.Text("Msg_GameSession_Ended", "Session ended for {0}: {1}", gameName, reason),
                 DescribeRestore(restored, left, failed)).ConfigureAwait(false);
 
             if (!notify)
@@ -1536,7 +1540,7 @@ namespace ThreadPilot.Services
                 {
                     await this.AuditAsync(
                         failed.Count > 0 ? ActivityAuditSeverity.Warning : ActivityAuditSeverity.Success,
-                        $"Restored {restored} change(s) left by an unexpected close",
+                        UiText.Text("Msg_GameSession_RestoredLeftover", "Restored {0} change(s) left by an unexpected close", restored),
                         DescribeRestore(restored, left, failed)).ConfigureAwait(false);
                 }
             }

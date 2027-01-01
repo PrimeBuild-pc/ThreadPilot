@@ -226,7 +226,9 @@ namespace ThreadPilot.ViewModels
                             item.Name));
                     await this.LogUserActionAsync(
                         "SystemTweakApplied",
-                        $"{item.Name} {(newState ? "enabled" : "disabled")}",
+                        newState
+                            ? UiText.Text("Activity_Enabled", "{0} enabled", item.Name)
+                            : UiText.Text("Activity_Disabled", "{0} disabled", item.Name),
                         item.TweakType.ToString());
                 }
                 else
@@ -244,7 +246,9 @@ namespace ThreadPilot.ViewModels
                             item.Name));
                     await this.LogUserActionAsync(
                         "SystemTweakFailed",
-                        $"Failed to {(newState ? "enable" : "disable")} {item.Name}",
+                        newState
+                            ? UiText.Text("SystemTweaks_StatusEnableFailedFormat", "Failed to enable {0}", item.Name)
+                            : UiText.Text("SystemTweaks_StatusDisableFailedFormat", "Failed to disable {0}", item.Name),
                         item.TweakType.ToString());
                 }
             }
@@ -257,7 +261,7 @@ namespace ThreadPilot.ViewModels
                 this.Logger.LogError(ex, "Error toggling tweak {TweakName}", item.Name);
                 await this.LogUserActionAsync(
                     "SystemTweakFailed",
-                    $"Error toggling {item.Name}: {ex.Message}",
+                    UiText.Text("Activity_TweakToggleError", "Error toggling {0}: {1}", item.Name, ex.Message),
                     item.TweakType.ToString());
             }
             finally
@@ -275,7 +279,7 @@ namespace ThreadPilot.ViewModels
             }
 
             this.SetStatus(this.Localize("SystemTweaks_StatusSettingsOpenedFormat", "Opened settings for {0}", item.Name));
-            await this.LogUserActionAsync("SystemTweakSettingsOpened", $"Opened settings for {item.Name}", item.TweakType.ToString());
+            await this.LogUserActionAsync("SystemTweakSettingsOpened", UiText.Text("SystemTweaks_StatusSettingsOpenedFormat", "Opened settings for {0}", item.Name), item.TweakType.ToString());
         }
 
         private static Task InvokeOnUiAsync(Action action)

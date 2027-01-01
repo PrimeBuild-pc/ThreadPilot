@@ -524,8 +524,8 @@ namespace ThreadPilot.Services
                     {
                         await this.activityAuditService.LogInfoAsync(
                             "GameBoost",
-                            $"{process.Name}: affinity of {string.Join(", ", skipped)} left to Intel APO",
-                            "The rest of the rule still applies").ConfigureAwait(false);
+                            UiText.Text("Msg_PersistentRuleAutoApply_LeftToApo", "{0}: affinity of {1} left to Intel APO", process.Name, string.Join(", ", skipped)),
+                            UiText.Text("Msg_PersistentRuleAutoApply_RestStillApplies", "The rest of the rule still applies")).ConfigureAwait(false);
                     }
                 }
 

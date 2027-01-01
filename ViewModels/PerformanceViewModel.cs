@@ -297,12 +297,12 @@ namespace ThreadPilot.ViewModels
                 this.AddTimelineEvent(UiText.Text("Msg_Performance_LiveMetrics", "Live Metrics"), UiText.Text("Msg_Performance_LiveMetricsStarted", "Live metrics started."), "Info");
 
                 this.SetStatus(UiText.Text("Msg_Performance_PerformanceMonitoringStarted", "Performance monitoring started"), false);
-                await this.LogUserActionAsync("OptimizationMonitoringStarted", "Performance monitoring started");
+                await this.LogUserActionAsync("OptimizationMonitoringStarted", UiText.Text("Msg_Performance_PerformanceMonitoringStarted", "Performance monitoring started"));
             }
             catch (Exception ex)
             {
                 this.SetError(UiText.Text("Msg_Performance_FailedToStartPerformanceMonitoring", "Failed to start performance monitoring"), ex);
-                await this.LogUserActionAsync("OptimizationActionFailed", $"Failed to start performance monitoring: {ex.Message}");
+                await this.LogUserActionAsync("OptimizationActionFailed", UiText.Text("Activity_PerfStartFailed", "Failed to start performance monitoring: {0}", ex.Message));
             }
         }
 
@@ -320,12 +320,12 @@ namespace ThreadPilot.ViewModels
                 this.AddTimelineEvent(UiText.Text("Msg_Performance_LiveMetrics", "Live Metrics"), UiText.Text("Msg_Performance_LiveMetricsStopped2", "Live metrics stopped."), "Warning");
 
                 this.SetStatus(UiText.Text("Msg_Performance_PerformanceMonitoringStopped", "Performance monitoring stopped"), false);
-                await this.LogUserActionAsync("OptimizationMonitoringStopped", "Performance monitoring stopped");
+                await this.LogUserActionAsync("OptimizationMonitoringStopped", UiText.Text("Msg_Performance_PerformanceMonitoringStopped", "Performance monitoring stopped"));
             }
             catch (Exception ex)
             {
                 this.SetError(UiText.Text("Msg_Performance_FailedToStopPerformanceMonitoring", "Failed to stop performance monitoring"), ex);
-                await this.LogUserActionAsync("OptimizationActionFailed", $"Failed to stop performance monitoring: {ex.Message}");
+                await this.LogUserActionAsync("OptimizationActionFailed", UiText.Text("Activity_PerfStopFailed", "Failed to stop performance monitoring: {0}", ex.Message));
             }
         }
 
@@ -369,11 +369,11 @@ namespace ThreadPilot.ViewModels
                 await this.LoadTopProcessesAsync();
                 this.UpdateMetrics(metrics);
 
-                this.LastManualRefreshText = $"Refreshed at {DateTime.Now:HH:mm:ss}";
+                this.LastManualRefreshText = UiText.Text("Activity_RefreshedAt", "Refreshed at {0:HH:mm:ss}", DateTime.Now);
                 this.SetStatus(UiText.Text("Msg_Performance_PerformanceSnapshotRefreshed", "Performance snapshot refreshed"), false);
                 if (auditActivity)
                 {
-                    await this.LogUserActionAsync("OptimizationSnapshotRefreshed", "Performance snapshot refreshed");
+                    await this.LogUserActionAsync("OptimizationSnapshotRefreshed", UiText.Text("Msg_Performance_PerformanceSnapshotRefreshed", "Performance snapshot refreshed"));
                 }
                 return true;
             }
@@ -382,7 +382,7 @@ namespace ThreadPilot.ViewModels
                 this.SetError(UiText.Text("Msg_Performance_FailedToRefreshPerformanceSnapshot", "Failed to refresh performance snapshot"), ex);
                 if (auditActivity)
                 {
-                    await this.LogUserActionAsync("OptimizationActionFailed", $"Failed to refresh performance snapshot: {ex.Message}");
+                    await this.LogUserActionAsync("OptimizationActionFailed", UiText.Text("Activity_SnapshotFailed", "Failed to refresh performance snapshot: {0}", ex.Message));
                 }
                 return false;
             }
@@ -396,14 +396,14 @@ namespace ThreadPilot.ViewModels
                 await this.performanceService.ClearHistoricalDataAsync();
                 this.HistoricalData.Clear();
                 this.UpdateTimelineSummary();
-                this.AddTimelineEvent("History", UiText.Text("Msg_Performance_HistoricalMetricsCleared", "Historical metrics cleared."), "Info");
+                this.AddTimelineEvent(UiText.Text("SettingsView_NotificationHistory", "History"), UiText.Text("Msg_Performance_HistoricalMetricsCleared", "Historical metrics cleared."), "Info");
                 this.SetStatus(UiText.Text("Msg_Performance_HistoricalDataCleared", "Historical data cleared"), false);
-                await this.LogUserActionAsync("OptimizationHistoryCleared", "Historical metrics cleared");
+                await this.LogUserActionAsync("OptimizationHistoryCleared", UiText.Text("Activity_HistoryCleared", "Historical metrics cleared"));
             }
             catch (Exception ex)
             {
                 this.SetError(UiText.Text("Msg_Performance_FailedToClearHistoricalData", "Failed to clear historical data"), ex);
-                await this.LogUserActionAsync("OptimizationActionFailed", $"Failed to clear historical data: {ex.Message}");
+                await this.LogUserActionAsync("OptimizationActionFailed", UiText.Text("Activity_HistoryClearFailed", "Failed to clear historical data: {0}", ex.Message));
             }
         }
 
@@ -478,9 +478,9 @@ namespace ThreadPilot.ViewModels
                         return;
                     }
 
-                    this.AddTimelineEvent("Rule", UiText.Text("Msg_Performance_RuleCreatedForFromHotspot", "Rule created for {0} from hotspot panel.", executableName), "Success");
+                    this.AddTimelineEvent(UiText.Text("Activity_CategoryRule", "Rule"), UiText.Text("Msg_Performance_RuleCreatedForFromHotspot", "Rule created for {0} from hotspot panel.", executableName), "Success");
                     this.SetStatus(UiText.Text("Msg_Performance_RuleCreatedForAndReady", "Rule created for {0} and ready for automation.", executableName), false);
-                    await this.LogUserActionAsync("PersistentRuleSaved", $"Rule created for {executableName} from hotspot panel");
+                    await this.LogUserActionAsync("PersistentRuleSaved", UiText.Text("Msg_Performance_RuleCreatedForFromHotspot", "Rule created for {0} from hotspot panel.", executableName));
                 }
                 else
                 {
@@ -500,9 +500,9 @@ namespace ThreadPilot.ViewModels
                         return;
                     }
 
-                    this.AddTimelineEvent("Rule", UiText.Text("Msg_Performance_RuleUpdatedForFromHotspot", "Rule updated for {0} from hotspot panel.", executableName), "Success");
+                    this.AddTimelineEvent(UiText.Text("Activity_CategoryRule", "Rule"), UiText.Text("Msg_Performance_RuleUpdatedForFromHotspot", "Rule updated for {0} from hotspot panel.", executableName), "Success");
                     this.SetStatus(UiText.Text("Msg_Performance_RuleUpdatedForFromHotspot", "Rule updated for {0} from hotspot panel.", executableName), false);
-                    await this.LogUserActionAsync("PersistentRuleUpdated", $"Rule updated for {executableName} from hotspot panel");
+                    await this.LogUserActionAsync("PersistentRuleUpdated", UiText.Text("Msg_Performance_RuleUpdatedForFromHotspot", "Rule updated for {0} from hotspot panel.", executableName));
                 }
 
                 await this.RefreshSelectedProcessRuleImpactAsync();
@@ -512,7 +512,7 @@ namespace ThreadPilot.ViewModels
             {
                 this.logger.LogError(ex, "Failed to create or update rule from performance hotspot");
                 this.SetError(UiText.Text("Msg_Performance_FailedToCreateRuleFrom", "Failed to create rule from selected hotspot"), ex);
-                await this.LogUserActionAsync("PersistentRuleSaveFailed", $"Failed to create rule from selected hotspot: {ex.Message}");
+                await this.LogUserActionAsync("PersistentRuleSaveFailed", UiText.Text("Activity_HotspotRuleFailed", "Failed to create rule from selected hotspot: {0}", ex.Message));
             }
             finally
             {
@@ -614,7 +614,7 @@ namespace ThreadPilot.ViewModels
                     : this.SelectedHotspotProcess.ExecutablePath;
                 this.SelectedProcessCpuText = this.SelectedHotspotProcess.CpuUsage.HasValue
                     ? $"{ThreadPilot.Converters.CpuUsageDisplayConverter.FormatValue(this.SelectedHotspotProcess.CpuUsage, System.Globalization.CultureInfo.CurrentCulture)}% CPU"
-                    : "n/a CPU";
+                    : UiText.Text("Activity_CpuNotAvailable", "n/a CPU");
                 this.SelectedProcessMemoryText = FormatBytes(this.SelectedHotspotProcess.MemoryUsage);
 
                 if (association == null)
@@ -624,7 +624,7 @@ namespace ThreadPilot.ViewModels
                 }
                 else
                 {
-                    this.SelectedProcessRuleStatus = association.IsEnabled ? UiText.Text("Msg_Performance_LinkedRuleIsActive", "Linked rule is active") : "Linked rule is disabled";
+                    this.SelectedProcessRuleStatus = association.IsEnabled ? UiText.Text("Msg_Performance_LinkedRuleIsActive", "Linked rule is active") : UiText.Text("Activity_LinkedRuleDisabled", "Linked rule is disabled");
                     this.SelectedProcessRuleSummary = BuildRuleSummary(association);
                 }
 
@@ -816,8 +816,11 @@ namespace ThreadPilot.ViewModels
                 var executable = NormalizeExecutableName(e.Process.Name);
                 this.lastRuleApplyByExecutable[executable] = e.Timestamp;
 
-                var detail = $"{e.Action}: {e.Process.Name} -> {e.NewPowerPlan?.Name ?? UiText.Text("Msg_ProcessMonitorManager_Unknown", "Unknown")}";
-                this.AddTimelineEvent("Rule Applied", detail, "Success");
+                var planName = e.NewPowerPlan?.Name ?? UiText.Text("Msg_ProcessMonitorManager_Unknown", "Unknown");
+                var detail = e.Action == "DefaultRestored"
+                    ? UiText.Text("Msg_ProcessMonitorManager_PlanPutBack", "Power plan put back to {0}: no rule asks for another one", planName)
+                    : UiText.Text("Msg_ProcessMonitorManager_PlanChangedFor", "Power plan changed to {0} for {1}", planName, e.Process.Name);
+                this.AddTimelineEvent(UiText.Text("Activity_CategoryRuleApplied", "Rule Applied"), detail, "Success");
 
                 _ = this.RefreshSelectedProcessRuleImpactAsync();
             }
@@ -830,14 +833,17 @@ namespace ThreadPilot.ViewModels
         private void OnPowerPlanChanged(object? sender, PowerPlanChangedEventArgs e)
         {
             var detail = UiText.Text("Msg_Performance_GlobalPlanChangedTo", "Global plan changed to {0}", e.NewPowerPlan?.Name ?? UiText.Text("Msg_ProcessMonitorManager_Unknown", "Unknown"));
-            this.AddTimelineEvent("Power Plan", detail, "Info");
+            this.AddTimelineEvent(UiText.Text("Activity_CategoryPowerPlan", "Power Plan"), detail, "Info");
             this.CurrentGlobalPowerPlanText = e.NewPowerPlan?.Name ?? UiText.Text("Msg_ProcessMonitorManager_Unknown", "Unknown");
         }
 
         private void OnTweakStatusChanged(object? sender, TweakStatusChangedEventArgs e)
         {
-            var state = e.Status.IsEnabled ? "enabled" : "disabled";
-            this.AddTimelineEvent("Tweak", $"{e.TweakName} {state}", "Warning");
+            var name = UiText.Text($"SystemTweak_{e.TweakName}_Name", e.TweakName);
+            var detail = e.Status.IsEnabled
+                ? UiText.Text("Activity_Enabled", "{0} enabled", name)
+                : UiText.Text("Activity_Disabled", "{0} disabled", name);
+            this.AddTimelineEvent(UiText.Text("Activity_CategoryTweak", "Tweak"), detail, "Warning");
         }
 
         private void AddTimelineEvent(string category, string detail, string severity)
@@ -890,17 +896,17 @@ namespace ThreadPilot.ViewModels
             var parts = new List<string>();
             if (!string.IsNullOrWhiteSpace(association.PowerPlanName))
             {
-                parts.Add($"Plan: {association.PowerPlanName}");
+                parts.Add(UiText.Text("Activity_RulePlan", "Plan: {0}", association.PowerPlanName));
             }
 
             if (!string.IsNullOrWhiteSpace(association.CoreMaskName))
             {
-                parts.Add($"Mask: {association.CoreMaskName}");
+                parts.Add(UiText.Text("Activity_RuleMask", "Mask: {0}", association.CoreMaskName));
             }
 
             if (!string.IsNullOrWhiteSpace(association.ProcessPriority))
             {
-                parts.Add($"Priority: {association.ProcessPriority}");
+                parts.Add(UiText.Text("Activity_RulePriority", "Priority: {0}", LocalizedTexts.Priority(association.ProcessPriority)));
             }
 
             return parts.Count == 0

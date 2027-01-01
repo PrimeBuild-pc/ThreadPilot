@@ -184,7 +184,7 @@ namespace ThreadPilot.ViewModels
                 same.IsTrustedFile = true;
             }
 
-            await this.LogUserActionAsync("ProcessTrusted", $"Trusted {path} (SHA-256 {assessment.Sha256}).");
+            await this.LogUserActionAsync("ProcessTrusted", Helpers.UiText.Text("Activity_Trusted", "Trusted {0} (SHA-256 {1}).", path, assessment.Sha256));
         }
 
         [RelayCommand]
@@ -215,7 +215,7 @@ namespace ThreadPilot.ViewModels
                 }
             }
 
-            await this.LogUserActionAsync("ProcessUntrusted", $"Stopped trusting {path}.");
+            await this.LogUserActionAsync("ProcessUntrusted", Helpers.UiText.Text("Activity_Untrusted", "Stopped trusting {0}.", path));
         }
     }
 }

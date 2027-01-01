@@ -1576,7 +1576,7 @@ namespace ThreadPilot.ViewModels
                 });
                 await this.LogUserActionAsync(
                     "ProcessPriorityChanged",
-                    $"CPU priority changed for {selectedProcess.Name}: {priority}",
+                    Helpers.UiText.Text("Activity_CpuPriorityChanged", "CPU priority changed for {0}: {1}", selectedProcess.Name, Helpers.LocalizedTexts.Priority(priority)),
                     $"PID: {selectedProcess.ProcessId}");
             }
             catch (Exception ex)
@@ -1713,7 +1713,7 @@ namespace ThreadPilot.ViewModels
                 this.SetStatus(Helpers.UiText.Text("Msg_Process_CpuSetsClearedFor", "CPU Sets cleared for {0}.", process.Name), false);
                 await this.LogUserActionAsync(
                     "CpuSetsCleared",
-                    $"CPU Sets cleared for {process.Name}",
+                    Helpers.UiText.Text("Activity_CpuSetsCleared", "CPU Sets cleared for {0}", process.Name),
                     $"PID: {process.ProcessId}");
                 await this.UpdateSelectedProcessSummaryAsync(process);
             }
@@ -1743,7 +1743,7 @@ namespace ThreadPilot.ViewModels
                 this.SetStatus(Helpers.UiText.Text("Msg_Process_ProcessInfoRefreshedFor", "Process info refreshed for {0}.", process.Name), false);
                 await this.LogUserActionAsync(
                     "ProcessInfoRefreshed",
-                    $"Process info refreshed for {process.Name}.",
+                    Helpers.UiText.Text("Msg_Process_ProcessInfoRefreshedFor", "Process info refreshed for {0}.", process.Name),
                     $"PID: {process.ProcessId}");
                 await this.UpdateSelectedProcessSummaryAsync(process);
             }
@@ -1786,7 +1786,7 @@ namespace ThreadPilot.ViewModels
                 this.SetStatus(Helpers.UiText.Text("Msg_Process_OpenedExecutableLocationFor", "Opened executable location for {0}.", process.Name), false);
                 await this.LogUserActionAsync(
                     "ProcessExecutableLocationOpened",
-                    $"Opened executable location for {process.Name}.",
+                    Helpers.UiText.Text("Msg_Process_OpenedExecutableLocationFor", "Opened executable location for {0}.", process.Name),
                     path);
                 await this.UpdateSelectedProcessSummaryAsync(process);
             }
@@ -1832,7 +1832,7 @@ namespace ThreadPilot.ViewModels
                 this.SetStatus(Helpers.UiText.Text("Msg_Process_CopiedProcessInfoFor", "Copied process info for {0}.", process.Name), false);
                 await this.LogUserActionAsync(
                     "ProcessInfoCopied",
-                    $"Copied process info for {process.Name}.",
+                    Helpers.UiText.Text("Msg_Process_CopiedProcessInfoFor", "Copied process info for {0}.", process.Name),
                     $"PID: {process.ProcessId}");
                 await this.UpdateSelectedProcessSummaryAsync(process);
             }
@@ -1887,7 +1887,7 @@ namespace ThreadPilot.ViewModels
 
                 await this.LogUserActionAsync(
                     "ProcessPriorityChanged",
-                    $"CPU priority changed for {process.Name}: {priority}",
+                    Helpers.UiText.Text("Activity_CpuPriorityChanged", "CPU priority changed for {0}: {1}", process.Name, Helpers.LocalizedTexts.Priority(priority)),
                     $"PID: {process.ProcessId}");
                 await this.UpdateSelectedProcessSummaryAsync(process);
                 return true;
@@ -1943,7 +1943,7 @@ namespace ThreadPilot.ViewModels
                 this.SetStatus(Helpers.UiText.Text("Msg_Process_MemoryPriorityAppliedSuccessfullyTo", "Memory priority applied successfully to {0}: {1}.", process.Name, priority), false);
                 await this.LogUserActionAsync(
                     "ProcessMemoryPriorityChanged",
-                    $"Memory priority changed for {process.Name}: {priority}",
+                    Helpers.UiText.Text("Activity_MemoryPriorityChanged", "Memory priority changed for {0}: {1}", process.Name, Helpers.UiText.Text("ProcessView_Priority" + priority, priority.ToString())),
                     $"PID: {process.ProcessId}");
                 await this.UpdateSelectedProcessSummaryAsync(process);
                 return true;
@@ -1986,7 +1986,7 @@ namespace ThreadPilot.ViewModels
             this.SetStatus(Helpers.UiText.Text("Msg_Process_IOPriorityAppliedSuccessfully", "I/O priority applied successfully to {0}: {1}.", process.Name, priority), false);
             await this.LogUserActionAsync(
                 "ProcessIoPriorityChanged",
-                $"I/O priority changed for {process.Name}: {priority}",
+                Helpers.UiText.Text("Activity_IoPriorityChanged", "I/O priority changed for {0}: {1}", process.Name, Helpers.UiText.Text("ProcessView_Priority" + priority, priority.ToString())),
                 $"PID: {process.ProcessId}");
             await this.UpdateSelectedProcessSummaryAsync(process);
             return true;
@@ -2247,7 +2247,7 @@ namespace ThreadPilot.ViewModels
 
             _ = this.LogUserActionAsync(
                 "ProcessListLockChanged",
-                value ? "Lock process list enabled." : "Lock process list disabled.");
+                value ? Helpers.UiText.Text("Activity_ListLockOn", "Lock process list enabled.") : Helpers.UiText.Text("Activity_ListLockOff", "Lock process list disabled."));
         }
 
         /// <summary>Follows the Columns menu: a hidden column is not measured.</summary>
@@ -2480,7 +2480,9 @@ namespace ThreadPilot.ViewModels
 
                     await this.LogUserActionAsync(
                         "ProcessSleepPrevention",
-                        $"Sleep prevention {(disable ? "enabled" : "disabled")} for process {this.SelectedProcess.Name}",
+                        disable
+                            ? Helpers.UiText.Text("Msg_Process_SleepEnabled", "Sleep prevention enabled for {0}", this.SelectedProcess.Name)
+                            : Helpers.UiText.Text("Msg_Process_SleepDisabled", "Sleep prevention disabled for {0}", this.SelectedProcess.Name),
                         $"PID: {this.SelectedProcess.ProcessId}");
                 }
                 else
@@ -2545,7 +2547,9 @@ namespace ThreadPilot.ViewModels
 
                     await this.LogUserActionAsync(
                         "RegistryPriority",
-                        $"Registry priority enforcement {(enable ? "enabled" : "disabled")} for process {this.SelectedProcess.Name}",
+                        enable
+                            ? Helpers.UiText.Text("Activity_RegistryPriorityOn", "Registry priority enforcement enabled for {0}", this.SelectedProcess.Name)
+                            : Helpers.UiText.Text("Msg_Process_RegistryPriorityEnforcementDisabledFor", "Registry priority enforcement disabled for {0}", this.SelectedProcess.Name),
                         $"PID: {this.SelectedProcess.ProcessId}, Priority: {this.SelectedProcess.Priority}");
                 }
                 else
@@ -2618,7 +2622,7 @@ namespace ThreadPilot.ViewModels
 
                     await this.LogUserActionAsync(
                         "SaveAssociation",
-                        $"Saved association for process {this.SelectedProcess.Name}",
+                        Helpers.UiText.Text("Activity_AssociationSaved", "Saved association for process {0}", this.SelectedProcess.Name),
                         $"PID: {this.SelectedProcess.ProcessId}, PowerPlan: {currentPowerPlan?.Name}, " +
                         $"CoreMask: {this.SelectedCoreMask?.Name ?? "None"}, Priority: {this.SelectedProcess.Priority}");
                 }
