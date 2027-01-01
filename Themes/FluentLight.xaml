@@ -18,9 +18,9 @@
     <Color x:Key="TextFillColorPrimary">#FF1A1A1A</Color>
     <Color x:Key="TextFillColorSecondary">#FF5F5F5F</Color>
     <Color x:Key="TextFillColorDisabled">#FF9A9A9A</Color>
-    <Color x:Key="SystemAccentColorPrimary">#FF0067C0</Color>
-    <Color x:Key="SystemAccentColorSecondary">#FF005A9E</Color>
-    <Color x:Key="AccentFillColorDefault">#FF0067C0</Color>
+    <Color x:Key="SystemAccentColorPrimary">#FF1A1A1A</Color>
+    <Color x:Key="SystemAccentColorSecondary">#FF333333</Color>
+    <Color x:Key="AccentFillColorDefault">#FF636363</Color>
     <Color x:Key="TextOnAccentFillColorPrimary">#FFFFFFFF</Color>
 
     <SolidColorBrush x:Key="ApplicationBackgroundBrush" Color="{StaticResource ApplicationBackgroundColor}"/>
@@ -96,6 +96,8 @@
 
     <!-- Table pages (Rules, Power plans, Settings). Dimmed text is still read: it keeps 4.5:1, unlike disabled text. -->
     <SolidColorBrush x:Key="CoreFillBrush" Color="#FF686868"/>
+    <!-- A core strip that is not in force: the accent, far brighter or darker, marks the one that is. -->
+    <SolidColorBrush x:Key="CoreIdleFillBrush" Color="#FF707070"/>
     <SolidColorBrush x:Key="CoreOnFillBrush" Color="#FFFFFFFF"/>
     <SolidColorBrush x:Key="CoreOnAccentBrush" Color="#FFFFFFFF"/>
     <SolidColorBrush x:Key="CoreCellBorderBrush" Color="#FF858585"/>
@@ -128,7 +130,7 @@
     <SolidColorBrush x:Key="{x:Static SystemColors.ControlDarkBrushKey}" Color="{StaticResource ControlStrokeColorDefault}"/>
     <SolidColorBrush x:Key="{x:Static SystemColors.ControlDarkDarkBrushKey}" Color="{StaticResource ControlStrokeColorSecondary}"/>
     <SolidColorBrush x:Key="{x:Static SystemColors.GrayTextBrushKey}" Color="{StaticResource TextFillColorDisabled}"/>
-    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="{StaticResource SystemAccentColorPrimary}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#FFD6D6D6"/>
     <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="{StaticResource TextFillColorPrimary}"/>
 
     <Style TargetType="Window">

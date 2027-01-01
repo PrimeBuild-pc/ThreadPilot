@@ -34,6 +34,10 @@ namespace ThreadPilot.Core.Tests
             Assert.True(Contrast(ColorOf(brushes, "CoreCellBorderBrush"), background) >= 3);
             Assert.True(Contrast(ColorOf(brushes, "CoreOnFillBrush"), ColorOf(brushes, "CoreFillBrush")) >= 4.5);
             Assert.True(Contrast(ColorOf(brushes, "CoreOnAccentBrush"), ColorOf(brushes, "AccentBrush")) >= 4.5);
+            Assert.True(Contrast(ColorOf(brushes, "CoreOnFillBrush"), ColorOf(brushes, "CoreIdleFillBrush")) >= 4.5);
+
+            // A core strip in force must stand apart from one that is not, by lightness alone.
+            Assert.True(Contrast(ColorOf(brushes, "AccentBrush"), ColorOf(brushes, "CoreIdleFillBrush")) >= 3);
         });
 
         [Theory]

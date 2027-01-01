@@ -26,7 +26,20 @@ namespace ThreadPilot.Core.Tests
                 try
                 {
                     AssertTheme(app, ApplicationTheme.Dark);
+
+                    // A button already on screen must take the new grey when the theme changes.
+                    var open = new Wpf.Ui.Controls.Button { Appearance = ControlAppearance.Primary, Content = "Measure" };
+                    var window = new Window { Style = new Style(typeof(Window)), Content = open, Width = 200, Height = 100, Left = -3000, ShowInTaskbar = false };
+                    window.Show();
+                    window.UpdateLayout();
+
                     AssertTheme(app, ApplicationTheme.Light);
+
+                    window.UpdateLayout();
+                    Assert.Equal(
+                        ((SolidColorBrush)app.FindResource("AccentFillColorDefaultBrush")).Color,
+                        ((SolidColorBrush)open.Background).Color);
+                    window.Close();
                 }
                 catch (Exception ex)
                 {
@@ -47,11 +60,23 @@ namespace ThreadPilot.Core.Tests
         private static void AssertTheme(Application app, ApplicationTheme theme)
         {
             var merged = app.Resources.MergedDictionaries;
-            merged.Clear();
-            merged.Add(new Wpf.Ui.Markup.ThemesDictionary { Theme = theme });
-            merged.Add(new Wpf.Ui.Markup.ControlsDictionary());
-            merged.Add((ResourceDictionary)XamlReader.Parse(File.ReadAllText(GetThemePath(theme))));
-            ApplicationThemeManager.Apply(theme, WindowBackdropType.None, updateAccent: true);
+            var ours = (ResourceDictionary)XamlReader.Parse(File.ReadAllText(GetThemePath(theme)));
+
+            // The second theme is a live switch: wpfui swaps its own dictionary, as in the running app.
+            if (merged.Count == 0)
+            {
+                merged.Add(new Wpf.Ui.Markup.ThemesDictionary { Theme = theme });
+                merged.Add(new Wpf.Ui.Markup.ControlsDictionary());
+            }
+            else
+            {
+                merged.RemoveAt(merged.Count - 1);
+            }
+
+            merged.Add(ours);
+            ThreadPilot.Services.ThemeService.ApplyControlsTheme(theme, WindowBackdropType.None);
+            var accent = ((SolidColorBrush)app.FindResource("AccentFillColorDefaultBrush")).Color;
+            Assert.True(accent.R == accent.G && accent.G == accent.B, $"{theme} accent is not grey: {accent}");
 
             var button = new Wpf.Ui.Controls.Button { Appearance = ControlAppearance.Primary, Content = "Apply" };
             var disabled = new Wpf.Ui.Controls.Button { Appearance = ControlAppearance.Primary, Content = "Apply", IsEnabled = false };
@@ -76,6 +101,8 @@ namespace ThreadPilot.Core.Tests
             try
             {
                 var page = theme == ApplicationTheme.Dark ? Color.FromRgb(0x2B, 0x2B, 0x2B) : Colors.White;
+
+                Assert.Equal(accent, ((SolidColorBrush)button.Background).Color);
 
                 // The reported defect: the button was readable, but its label took the page text colour.
                 AssertContrast($"{theme} rest", FindText(button).Foreground, button.Background, page);

@@ -77,7 +77,7 @@ namespace ThreadPilot.Views
             // Core 0 is on the left in every language.
             this.FlowDirection = FlowDirection.LeftToRight;
             this.UseLayoutRounding = true;
-            this.SetResourceReference(FillProperty, "CoreFillBrush");
+            this.SetResourceReference(FillProperty, "CoreIdleFillBrush");
             this.SetResourceReference(OnFillProperty, "CoreOnFillBrush");
             this.SetResourceReference(CellBorderProperty, "CoreCellBorderBrush");
             this.SetResourceReference(AccentProperty, "AccentBrush");

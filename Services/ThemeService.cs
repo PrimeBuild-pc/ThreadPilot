@@ -2,6 +2,7 @@ namespace ThreadPilot.Services
 {
     using System;
     using System.Windows;
+    using System.Windows.Media;
     using Microsoft.Extensions.Logging;
     using Microsoft.Win32;
     using Wpf.Ui.Appearance;
@@ -47,7 +48,7 @@ namespace ThreadPilot.Services
             {
                 // Keep Wpf.Ui controls aligned with app theme (NavigationView, TitleBar, etc.).
                 var applicationTheme = useDarkTheme ? ApplicationTheme.Dark : ApplicationTheme.Light;
-                ApplicationThemeManager.Apply(applicationTheme, WindowBackdropType.Mica, updateAccent: true);
+                ApplyControlsTheme(applicationTheme, WindowBackdropType.Mica);
 
                 // ThreadPilot overrides depend on the active Wpf.Ui theme and must remain last
                 // because later merged dictionaries have precedence in WPF resource lookup.
@@ -61,6 +62,36 @@ namespace ThreadPilot.Services
             {
                 this.logger.LogError(ex, "Failed to apply theme {ThemeUri}", targetUri);
             }
+        }
+
+        internal static void ApplyControlsTheme(ApplicationTheme theme, WindowBackdropType backdrop)
+        {
+            if (SystemParameters.HighContrast)
+            {
+                ApplicationThemeManager.Apply(theme, backdrop, updateAccent: true);
+                return;
+            }
+
+            // Before the swap, because wpfui builds the button brushes of the new theme from the accent it
+            // finds; after it, because the new theme brings its own text colour for the accent.
+            ApplyNeutralAccent(theme);
+            ApplicationThemeManager.Apply(theme, backdrop, updateAccent: false);
+            ApplyNeutralAccent(theme);
+        }
+
+        // ThreadPilot is monochrome: the accent is the grey of the Settings switches, not the Windows colour,
+        // so that the colour left on screen always means something.
+        internal static void ApplyNeutralAccent(ApplicationTheme theme)
+        {
+            var dark = theme == ApplicationTheme.Dark;
+            var accent = dark ? Color.FromRgb(0xB4, 0xB4, 0xB4) : Color.FromRgb(0x63, 0x63, 0x63);
+            ApplicationAccentColorManager.Apply(accent, accent, accent, accent);
+
+            // wpfui picks white on a light grey too; in the dark theme the text on the accent has to be black.
+            var onAccent = dark ? Colors.Black : Colors.White;
+            var resources = System.Windows.Application.Current.Resources;
+            resources["TextOnAccentFillColorPrimary"] = onAccent;
+            resources["TextOnAccentFillColorSelectedText"] = onAccent;
         }
 
         public bool GetSystemUsesDarkTheme()
