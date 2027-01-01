@@ -964,5 +964,7 @@ namespace ThreadPilot.ViewModels
         public string Detail { get; set; } = string.Empty;
 
         public string Severity { get; set; } = "Info";
+
+        public override string ToString() => this.Detail;
     }
 }

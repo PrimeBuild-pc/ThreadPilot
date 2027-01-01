@@ -4,6 +4,9 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- A screen reader reads the name of each row in the lists of Interrupts, Tweaks, CPU masks, Power plans, Diagnostics, Activity and the shortcuts in Settings. Before, it could read the name of a class in the code.
+- Rules: a screen reader no longer says to choose a plan first when the rule already has one.
+- Diagnostics: the filter, the sort order and the tables now have a name for screen readers.
 - Diagnostics: counting processes no longer logs a failed WMI query each time.
 - Processes: coming back to the page keeps the last disk and network values on screen and refreshes them after about a second. Before, both columns stayed empty until the next refresh.
 - Rules: the processor is now the header of one table. Each row shows its cores, CPU priority and plan at a glance, blue marks only what is in force right now, and a row opens in place to be changed. Programs that change the power plan are listed in order of precedence, with the one that decides now and the next one; move them by dragging or with Alt+Up and Alt+Down. A program with both a plan rule and a process rule has one row. Changes wait for **Save**, except the switch and the order; a deleted rule can be put back.
@@ -29,6 +32,7 @@ All notable changes to this project are documented in this file.
 - When the anti-stutter power plan cannot be created, the message now includes the reason Windows gave (the rejected setting), in the app and in `tp`.
 - Keyboard focus now stays inside the startup notices and the unsaved-settings dialog: Tab used to move to the controls behind them (#222).
 - When Windows denies WMI events (usual without administrator rights), ThreadPilot tries them again after 10 seconds, then 30 seconds, 1 minute and 5 minutes. Before, it tried every 10 seconds and applied every saved rule again each time, filling Activity.
+- Without WMI events, programs are looked for at the interval chosen in Settings. Before, the wait could grow to a minute while no program opened or closed.
 - Turning off only the WMI events while polling is allowed now starts polling at once. Before, programs could go unnoticed until a restart.
 - Settings, core masks and rules that cannot be read are copied aside before anything is written over them, and only once for each version of the file. A file held by another program is left alone. Uninstall removes those copies too.
 - Saving settings, rules and the Game Boost journal now waits out a file held for a moment by another program, such as an antivirus scan, instead of failing at once.

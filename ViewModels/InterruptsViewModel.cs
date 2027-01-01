@@ -1450,22 +1450,36 @@ namespace ThreadPilot.ViewModels
         public string ConfiguredText { get; init; } = string.Empty;
 
         public string DriversText { get; init; } = string.Empty;
+
+        public override string ToString() => $"{this.CpuText}, {this.DetailText}";
     }
 
     /// <summary>A device whose explicit affinity includes a CPU; the id links to its card.</summary>
-    public sealed record PlacementDevice(string InstanceId, string Name, string LinkName);
+    public sealed record PlacementDevice(string InstanceId, string Name, string LinkName)
+    {
+        public override string ToString() => this.Name;
+    }
 
-    public sealed record DriverLoadRow(string Driver, string DevicesText, string TimeText, string DetailText, double ShareWidth, string WarningText);
+    public sealed record DriverLoadRow(string Driver, string DevicesText, string TimeText, string DetailText, double ShareWidth, string WarningText)
+    {
+        public override string ToString() => $"{this.Driver}, {this.TimeText}";
+    }
 
     public sealed record CpuChoice(int Cpu, string Label)
     {
         public override string ToString() => this.Label;
     }
 
-    public sealed record InterruptLayoutPreviewRow(string DeviceName, string FromText, string CpuText, string StatusText, bool WillChange, bool HasWarning = false);
+    public sealed record InterruptLayoutPreviewRow(string DeviceName, string FromText, string CpuText, string StatusText, bool WillChange, bool HasWarning = false)
+    {
+        public override string ToString() => $"{this.DeviceName}, {this.CpuText}, {this.StatusText}";
+    }
 
     /// <summary>Measured numbers of one core, one value per round.</summary>
-    public sealed record CoreMeasurementRow(string CpuText, string FixedText, string WakeText);
+    public sealed record CoreMeasurementRow(string CpuText, string FixedText, string WakeText)
+    {
+        public override string ToString() => this.CpuText;
+    }
 
     public partial class InterruptDeviceRow : ObservableObject
     {
@@ -1524,6 +1538,8 @@ namespace ThreadPilot.ViewModels
         public IAsyncRelayCommand? ToggleEnabledCommand { get; set; }
 
         public IAsyncRelayCommand? RestoreCommand { get; set; }
+
+        public override string ToString() => this.Name;
     }
 
     public sealed class NetworkRssRow
@@ -1548,5 +1564,7 @@ namespace ThreadPilot.ViewModels
         public IAsyncRelayCommand? ApplyCommand { get; set; }
 
         public IAsyncRelayCommand? RestoreCommand { get; set; }
+
+        public override string ToString() => this.Name;
     }
 }

@@ -29,6 +29,15 @@ namespace ThreadPilot.Core.Tests
             Assert.DoesNotContain(fields, field => string.IsNullOrEmpty((string?)field.Attribute("AutomationProperties.Name")));
         }
 
+        // As help text on the field, a screen reader read it even when the rule already had a plan.
+        [Fact]
+        public void ChooseAPlanFirst_IsOnlyInTheTextThatHidesWhenThereIsAPlan()
+        {
+            var uses = View.Descendants().Attributes().Where(attribute => attribute.Value == "{DynamicResource Rules_ModeNeedsPlan}");
+
+            Assert.Equal("{StaticResource ModeNeedsPlan}", (string?)Assert.Single(uses).Parent!.Attribute("Style"));
+        }
+
         [Theory]
         [InlineData("ToggleOpenCommand")]
         [InlineData("ToggleRowCommand")]

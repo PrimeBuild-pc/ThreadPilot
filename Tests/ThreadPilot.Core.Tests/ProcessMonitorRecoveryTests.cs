@@ -156,6 +156,29 @@ namespace ThreadPilot.Core.Tests
             Assert.False(fixture.Monitor.IsWmiAvailable);
         }
 
+        // The setting says "Check every": with nothing new it must not become longer and longer.
+        [Fact]
+        public async Task Polling_KeepsTheChosenInterval_WhenNothingChanges()
+        {
+            using var fixture = new MonitorFixture(failWmi: true, fallback: true);
+            var reads = 0;
+            var sixth = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            fixture.Source.Setup(x => x.GetProcessesAsync()).ReturnsAsync(() =>
+            {
+                if (Interlocked.Increment(ref reads) == 6)
+                {
+                    sixth.TrySetResult();
+                }
+
+                return new ObservableCollection<ProcessModel>();
+            });
+
+            await fixture.Monitor.StartMonitoringAsync();
+
+            // Every second: about 4 seconds. Slowing down took 14.
+            await sixth.Task.WaitAsync(TimeSpan.FromSeconds(9));
+        }
+
         [Fact]
         public async Task StopDuringRecovery_LeavesMonitoringStoppedAndWakeUnsubscribed()
         {

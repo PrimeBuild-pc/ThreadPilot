@@ -468,6 +468,8 @@ namespace ThreadPilot.ViewModels
 
         public IAsyncRelayCommand<SystemTweakItem>? ToggleCommand { get; set; }
 
+        public override string ToString() => this.Name;
+
         public IAsyncRelayCommand<SystemTweakItem>? ActionCommand { get; set; }
 
         public void RefreshIsEnabled() => this.OnPropertyChanged(nameof(this.IsEnabled));

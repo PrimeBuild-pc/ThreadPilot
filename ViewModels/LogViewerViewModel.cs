@@ -513,6 +513,8 @@ namespace ThreadPilot.ViewModels
         public bool HasDetails => !string.IsNullOrEmpty(this.Details);
 
         public bool HasProperties => this.Properties.Any();
+
+        public override string ToString() => this.Message;
     }
 }
 
