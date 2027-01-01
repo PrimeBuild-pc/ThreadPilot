@@ -31,7 +31,7 @@ Run `tp --help` or `tp <command> --help` for every option.
 | `topology` | `show` |
 | `mask` | `list`, `show`, `create`, `edit`, `duplicate`, `delete` |
 | `rule` | `list`, `show`, `add [--from-pid N \| --process name]`, `edit` (both accept `--windows-priority true\|false` and `--color #RRGGBB\|none`, as do `mask create` and `mask edit`; `--cpu-above`, `--cpu-seconds`, `--cpu-preview`: [CPU load condition](#cpu-load-condition)), `remove`, `apply-now` |
-| `assoc` | `list`, `add <exe> --plan`, `edit`, `remove` (process → power plan) |
+| `assoc` | `list`, `add <exe> --plan`, `edit`, `remove` (process → power plan; `--power-mode` also sets the Windows power mode, Modern Standby PCs only) |
 | `powerplan` | `list`, `active`, `set`, `default`, `import <file.pow>`, `delete`, `anti-stutter [--cstates-off]` |
 | `monitor` | `status`, `start`, `stop` |
 | `tweak` | `list`, `get <name>`, `set <name> on\|off` |

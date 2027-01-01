@@ -42,6 +42,8 @@ namespace ThreadPilot.Cli
 
         private static readonly string[] Efficiencies = ["on", "off", "system-managed"];
 
+        private static readonly string[] PowerModes = ["best-efficiency", "balanced", "best-performance"];
+
         private static string[] WithNone(string[] values) => [.. values, "none"];
 
         private static Command Add()
@@ -163,7 +165,8 @@ namespace ThreadPilot.Cli
             var priority = ProcessCommands.Choice("--priority", "CPU priority applied with the plan.", Priorities);
             var order = new Option<int?>("--order") { Description = "Match order, lowest first (default 0)." };
             var description = new Option<string?>("--description") { Description = "Free text." };
-            var command = new Command("add", "Switch to a power plan while a process runs.") { exe, fromPid, plan, path, matchPath, mask, priority, order, description, CliOutput.DryRunOption };
+            var powerMode = ProcessCommands.Choice("--power-mode", "Windows power mode while it runs (Modern Standby PCs only).", PowerModes);
+            var command = new Command("add", "Switch to a power plan while a process runs.") { exe, fromPid, plan, powerMode, path, matchPath, mask, priority, order, description, CliOutput.DryRunOption };
             command.SetAction((parsed, ct) => CliOutput.RunWriteAsync(
                 parsed,
                 "assoc.add",
@@ -171,6 +174,7 @@ namespace ThreadPilot.Cli
                 ("exe", parsed.GetValue(exe)),
                 ("fromPid", parsed.GetValue(fromPid)),
                 ("plan", parsed.GetValue(plan)),
+                ("powerMode", parsed.GetValue(powerMode)),
                 ("path", parsed.GetValue(path)),
                 ("matchPath", parsed.GetValue(matchPath)),
                 ("mask", parsed.GetValue(mask)),
@@ -192,7 +196,8 @@ namespace ThreadPilot.Cli
             var order = new Option<int?>("--order") { Description = "Match order, lowest first." };
             var description = new Option<string?>("--description") { Description = "Free text." };
             var enabled = new Option<bool?>("--enabled") { Description = "true or false." };
-            var command = new Command("edit", "Change an association.") { assoc, exe, plan, path, matchPath, mask, priority, order, description, enabled, CliOutput.DryRunOption };
+            var powerMode = ProcessCommands.Choice("--power-mode", "Windows power mode while it runs ('none' removes it).", WithNone(PowerModes));
+            var command = new Command("edit", "Change an association.") { assoc, exe, plan, powerMode, path, matchPath, mask, priority, order, description, enabled, CliOutput.DryRunOption };
             command.SetAction((parsed, ct) => CliOutput.RunWriteAsync(
                 parsed,
                 "assoc.edit",
@@ -200,6 +205,7 @@ namespace ThreadPilot.Cli
                 ("assoc", parsed.GetValue(assoc)),
                 ("exe", parsed.GetValue(exe)),
                 ("plan", parsed.GetValue(plan)),
+                ("powerMode", parsed.GetValue(powerMode)),
                 ("path", parsed.GetValue(path)),
                 ("matchPath", parsed.GetValue(matchPath)),
                 ("mask", parsed.GetValue(mask)),

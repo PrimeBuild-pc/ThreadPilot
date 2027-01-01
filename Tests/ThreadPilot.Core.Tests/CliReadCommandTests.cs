@@ -150,7 +150,7 @@ namespace ThreadPilot.Core.Tests
             associations.Setup(a => a.GetAssociationsAsync()).ReturnsAsync(new[]
             {
                 new ProcessPowerPlanAssociation { ExecutableName = "b.exe", Priority = 2, PowerPlanName = "Balanced" },
-                new ProcessPowerPlanAssociation { ExecutableName = "a.exe", Priority = 1, PowerPlanName = "Ultimate" },
+                new ProcessPowerPlanAssociation { ExecutableName = "a.exe", Priority = 1, PowerPlanName = "Ultimate", PowerModeGuid = "DED574B5-45A0-4F42-8737-46345C09C238" },
             });
             var dispatcher = Dispatcher(d => RuleCliCommands.Register(d, rules.Object, associations.Object));
 
@@ -164,6 +164,7 @@ namespace ThreadPilot.Core.Tests
 
             var assoc = await OkAsync(dispatcher, "assoc.list", "{}");
             Assert.Equal("a.exe", assoc[0].GetProperty("executable").GetString());
+            Assert.Equal("best-performance", assoc[0].GetProperty("powerMode").GetString());
         }
 
         [Fact]
