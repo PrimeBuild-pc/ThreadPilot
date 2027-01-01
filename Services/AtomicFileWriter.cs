@@ -81,10 +81,17 @@ namespace ThreadPilot.Services
             }
         }
 
+        internal static async Task<string> ReadAllTextAsync(string path)
+        {
+            var content = string.Empty;
+            await RetryAsync(() => content = File.ReadAllText(path)).ConfigureAwait(false);
+            return content;
+        }
+
         internal static Task DeleteAsync(string path) => RetryAsync(() => File.Delete(path));
 
         // Antivirus and indexers open a file just written and deny deletion for a moment,
-        // which fails Replace, Move and Delete. Waits about 0.6 s in total, then gives up.
+        // which fails Replace, Move, Delete and sometimes a read. Waits about 0.6 s in total, then gives up.
         private static async Task RetryAsync(Action operation)
         {
             for (var delay = 10; ; delay *= 2)

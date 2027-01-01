@@ -22,6 +22,7 @@ namespace ThreadPilot.Services
         private volatile IReadOnlyList<PersistentProcessRule>? cachedRules;
         private bool loadFailed;
         private bool preservationRequired;
+        private DateTime? preservedVersion;
 
         public PersistentProcessRuleJsonStore(ILogger<PersistentProcessRuleJsonStore>? logger = null)
             : this(() => StoragePaths.PersistentRulesFilePath, logger)
@@ -81,7 +82,15 @@ namespace ThreadPilot.Services
                 catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
                 {
                     this.loadFailed = true;
-                    this.preservationRequired = !this.TryPreserveUnreadableFile(filePath, ex);
+
+                    // The file is read again on every access: one copy of each version is enough.
+                    var version = File.GetLastWriteTimeUtc(filePath);
+                    this.preservationRequired = version != this.preservedVersion && !this.TryPreserveUnreadableFile(filePath, ex);
+                    if (!this.preservationRequired)
+                    {
+                        this.preservedVersion = version;
+                    }
+
                     this.logger?.LogWarning(ex, "Could not load persistent process rules from {FilePath}. The rule set will be re-read on the next access.", filePath);
                     if (failOnUnreadable)
                     {

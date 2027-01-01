@@ -536,6 +536,12 @@ internal static partial class UninstallCleanup
             return matchesDataFile(name[..^4]);
         }
 
+        var copy = UnreadableCopyName().Match(name);
+        if (copy.Success)
+        {
+            return matchesDataFile(copy.Groups[1].Value);
+        }
+
         var temp = AtomicDataName().Match(name);
         return temp.Success && matchesDataFile(temp.Groups[1].Value);
     }
@@ -633,6 +639,9 @@ internal static partial class UninstallCleanup
 
     [GeneratedRegex(@"^[.](.+)[.][0-9a-f]{32}[.]tmp$", RegexOptions.IgnoreCase)]
     private static partial Regex AtomicDataName();
+
+    [GeneratedRegex(@"^(.+)[.](?:corrupt-[0-9]{14}|unreadable[.][0-9]{17}[.][0-9a-f]{32})$", RegexOptions.IgnoreCase)]
+    private static partial Regex UnreadableCopyName();
 
     [GeneratedRegex(@"^LorenzoMassafra[.]ThreadPilot_[0-9.]+_x64__2j208vxf88tt6$", RegexOptions.IgnoreCase)]
     private static partial Regex StoreTaskPackage();

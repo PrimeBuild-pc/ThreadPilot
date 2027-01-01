@@ -350,6 +350,54 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal("#30A46C", reloaded.AvailableMasks.Single(m => m.Name == "No Core 0").Color);
         }
 
+        [Theory]
+        [InlineData("[{ not json but the user's only copy")]
+        [InlineData("""[{"id":"mine","name":"Mine"}]""")]
+        public async Task InitializeAsync_WhenSavedMasksCannotBeRead_KeepsACopyBeforeWritingDefaults(string saved)
+        {
+            var folder = Directory.CreateTempSubdirectory("ThreadPilotMasks").FullName;
+            var path = Path.Combine(folder, "core_masks.json");
+            try
+            {
+                await File.WriteAllTextAsync(path, saved);
+
+                var service = CreateService(CreateTopology(logicalCoreCount: 8), path);
+                await service.InitializeAsync();
+                await service.SaveMasksAsync();
+
+                Assert.NotEmpty(service.AvailableMasks);
+                var copy = Assert.Single(Directory.GetFiles(folder, "core_masks.json.unreadable.*"));
+                Assert.Equal(saved, await File.ReadAllTextAsync(copy));
+            }
+            finally
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+        }
+
+        [Fact]
+        public async Task InitializeAsync_WhenTheMasksFileStaysLocked_LeavesItAlone()
+        {
+            var folder = Directory.CreateTempSubdirectory("ThreadPilotMasks").FullName;
+            var path = Path.Combine(folder, "core_masks.json");
+            try
+            {
+                await File.WriteAllTextAsync(path, "[]");
+                var service = CreateService(CreateTopology(logicalCoreCount: 8), path);
+                using (File.Open(path, FileMode.Open, FileAccess.Read, FileShare.None))
+                {
+                    await service.InitializeAsync();
+                }
+
+                Assert.NotEmpty(service.AvailableMasks);
+                Assert.Equal("[]", await File.ReadAllTextAsync(path));
+            }
+            finally
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+        }
+
         private static CoreMaskService CreateService(CpuTopologyModel topology, string masksFilePath)
         {
             var topologyService = new Mock<ICpuTopologyService>(MockBehavior.Strict);
