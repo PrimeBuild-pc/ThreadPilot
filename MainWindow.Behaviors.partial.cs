@@ -1693,6 +1693,26 @@ namespace ThreadPilot
             GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
         }
 
+        private System.Windows.Threading.DispatcherTimer? trayTrimTimer;
+
+        // One trim on hiding is not enough: start-up work and code that runs for the first time in the following
+        // minutes bring their pages back (about 70 MB after a start in the tray). Trim again while hidden.
+        private void StartTrayTrim()
+        {
+            if (this.trayTrimTimer == null)
+            {
+                this.trayTrimTimer = new System.Windows.Threading.DispatcherTimer(System.Windows.Threading.DispatcherPriority.ContextIdle);
+                this.trayTrimTimer.Tick += (_, _) =>
+                {
+                    this.trayTrimTimer.Interval = TimeSpan.FromMinutes(5);
+                    SetProcessWorkingSetSize(-1, -1, -1);
+                };
+            }
+
+            this.trayTrimTimer.Interval = TimeSpan.FromSeconds(30);
+            this.trayTrimTimer.Start();
+        }
+
         private AppActivityState requestedRefreshState;
         private bool isDisplayOff;
 
@@ -1735,6 +1755,11 @@ namespace ThreadPilot
 
                     // Give the window's pages back to Windows while it sits in the tray; they reload on demand when shown.
                     SetProcessWorkingSetSize(-1, -1, -1);
+                    this.StartTrayTrim();
+                }
+                else
+                {
+                    this.trayTrimTimer?.Stop();
                 }
 
                 this.isSystemTrayUpdatesSuspended = true;
@@ -1743,6 +1768,7 @@ namespace ThreadPilot
             }
             else
             {
+                this.trayTrimTimer?.Stop();
                 this.ResumeForegroundRefreshes();
             }
 
