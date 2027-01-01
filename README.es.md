@@ -18,7 +18,7 @@ Un centro de control de procesos para Windows 11: CPU Sets y afinidad, prioridad
 - Hecho para CPU modernas: CPU Sets a partir de la topología real (núcleos P/E de Intel, CCD y grupos L3 de AMD), grupos de procesadores y más de 64 CPU.
 - Mide en lugar de adivinar: graba dos pruebas con Intel PresentMon y compara FPS, 1% low y P99 antes de conservar un cambio.
 - Cada cambio es visible y reversible: registro de Actividad, **Deshacer el último cambio**, y Game Boost lo restaura todo al cerrar el juego.
-- Ligero y sin telemetría ([privacidad](docs/PRIVACY.md)), 20 idiomas, actualizaciones con WinGet y Chocolatey.
+- Ligero (en la bandeja: como máximo 0,01% de un núcleo y unos 22 MB de working set) y sin telemetría ([privacidad](docs/PRIVACY.md)), 20 idiomas, actualizaciones con WinGet y Chocolatey.
 
 ThreadPilot nació como alternativa de código abierto a [Process Lasso](https://bitsum.com/), una herramienta madura con una trayectoria mucho más larga.
 
