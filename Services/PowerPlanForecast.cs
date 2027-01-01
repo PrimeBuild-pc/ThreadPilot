@@ -27,6 +27,8 @@ namespace ThreadPilot.Services
         SameCloseNoRule,
         SameOpen,
         SameOpenNoRule,
+        CloseMissing,
+        OpenMissing,
     }
 
     /// <summary>
@@ -46,7 +48,8 @@ namespace ThreadPilot.Services
             string? currentPlanGuid,
             bool monitoring,
             bool chosenByHand,
-            string? ruleId)
+            string? ruleId,
+            IReadOnlyCollection<string> plans)
         {
             if (!monitoring)
             {
@@ -83,6 +86,12 @@ namespace ThreadPilot.Services
             var plan = PowerPlanRuleSelection.Resolve(after, configuration.DefaultPowerPlanGuid, replaced, currentPlanGuid).PlanGuid
                 ?? currentPlanGuid;
             var same = string.Equals(plan, currentPlanGuid, StringComparison.OrdinalIgnoreCase);
+
+            // Windows refuses a plan that was deleted: the one in use stays. An empty list means the plans could not be read.
+            if (!same && plan != null && plans.Count > 0 && !plans.Contains(plan, StringComparer.OrdinalIgnoreCase))
+            {
+                return new(isOpen ? PowerPlanForecastKind.CloseMissing : PowerPlanForecastKind.OpenMissing, Program: program);
+            }
 
             if (pointed == null)
             {

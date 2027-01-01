@@ -214,6 +214,8 @@
     <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">{0} を終了してもプランは変わりません</sys:String>
     <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">{0} を起動してもプランは変わりません（{1} を適用）</sys:String>
     <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">{0} を起動してもプランは変わりません</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseMissing" xml:space="preserve">{0} を閉じてもプランは変わりません。使うはずのプランはもう存在しません</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenMissing" xml:space="preserve">{0} を開いてもプランは変わりません。使うはずのプランはもう存在しません</sys:String>
     <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">{0} から、{1} のため</sys:String>
     <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">{0} から、手動で選択</sys:String>
     <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">{0} から、ThreadPilot の外で変更</sys:String>

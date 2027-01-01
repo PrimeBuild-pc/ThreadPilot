@@ -214,6 +214,8 @@
     <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">Jika menutup {0} rencana tidak berubah</sys:String>
     <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">Jika membuka {0} rencana tidak berubah, {1} yang menentukan</sys:String>
     <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">Jika membuka {0} rencana tidak berubah</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseMissing" xml:space="preserve">Jika Anda menutup {0}, paket daya tidak berubah: paket yang diperlukan sudah tidak ada</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenMissing" xml:space="preserve">Jika Anda membuka {0}, paket daya tidak berubah: paket yang diperlukan sudah tidak ada</sys:String>
     <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">Sejak {0}, untuk {1}</sys:String>
     <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">Sejak {0}, dipilih oleh Anda</sys:String>
     <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">Sejak {0}, diubah di luar ThreadPilot</sys:String>

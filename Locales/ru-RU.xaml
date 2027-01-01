@@ -217,6 +217,8 @@
     <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">Если закрыть {0}, схема не изменится</sys:String>
     <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">Если запустить {0}, схема не изменится, действует {1}</sys:String>
     <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">Если запустить {0}, схема не изменится</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseMissing" xml:space="preserve">Если закрыть {0}, план не изменится: нужного плана больше не существует</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenMissing" xml:space="preserve">Если открыть {0}, план не изменится: нужного плана больше не существует</sys:String>
     <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">С {0}, для {1}</sys:String>
     <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">С {0}, выбрана вами</sys:String>
     <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">С {0}, изменена вне ThreadPilot</sys:String>

@@ -214,6 +214,8 @@
     <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">אם תסגור את {0} התוכנית לא תשתנה</sys:String>
     <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">אם תפתח את {0} התוכנית לא תשתנה, {1} קובע</sys:String>
     <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">אם תפתח את {0} התוכנית לא תשתנה</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseMissing" xml:space="preserve">אם תסגור את {0} תוכנית צריכת החשמל לא תשתנה: התוכנית הדרושה כבר לא קיימת</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenMissing" xml:space="preserve">אם תפתח את {0} תוכנית צריכת החשמל לא תשתנה: התוכנית הדרושה כבר לא קיימת</sys:String>
     <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">מאז {0}, עבור {1}</sys:String>
     <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">מאז {0}, לפי בחירתך</sys:String>
     <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">מאז {0}, שונתה מחוץ ל-ThreadPilot</sys:String>

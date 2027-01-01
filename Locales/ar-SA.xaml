@@ -214,6 +214,8 @@
     <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">إذا أغلقت {0} فلن تتغير الخطة</sys:String>
     <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">إذا فتحت {0} فلن تتغير الخطة، ويقرر {1}</sys:String>
     <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">إذا فتحت {0} فلن تتغير الخطة</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseMissing" xml:space="preserve">إذا أغلقت {0} فلن تتغير الخطة: الخطة المطلوبة لم تعد موجودة</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenMissing" xml:space="preserve">إذا فتحت {0} فلن تتغير الخطة: الخطة المطلوبة لم تعد موجودة</sys:String>
     <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">منذ {0}، من أجل {1}</sys:String>
     <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">منذ {0}، باختيارك</sys:String>
     <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">منذ {0}، تغيّرت من خارج ThreadPilot</sys:String>

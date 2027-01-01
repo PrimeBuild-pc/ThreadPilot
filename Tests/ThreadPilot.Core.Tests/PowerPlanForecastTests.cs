@@ -28,11 +28,35 @@ namespace ThreadPilot.Core.Tests
             string current = "turbo",
             ReplacedPowerPlan? replaced = null,
             bool monitoring = true,
-            bool chosenByHand = false) =>
-            PowerPlanForecast.Predict(configuration, running, replaced, current, monitoring, chosenByHand, ruleId);
+            bool chosenByHand = false,
+            string[]? plans = null) =>
+            PowerPlanForecast.Predict(
+                configuration, running, replaced, current, monitoring, chosenByHand, ruleId,
+                plans ?? ["turbo", "high", "night", "balanced", "mine"]);
 
         private static (PowerPlanForecastKind, string?, string?, string?) Facts(PowerPlanForecast forecast) =>
             (forecast.Kind, forecast.PlanGuid, forecast.Program?.Id, forecast.By?.Id);
+
+        // The plan a rule asks for, or the one to go back to, can have been deleted: Windows refuses it and keeps the one in use.
+        [Theory]
+        [InlineData("game editor", null, "", null, PowerPlanForecastKind.CloseMissing)]
+        [InlineData("game editor", "game", "", null, PowerPlanForecastKind.CloseMissing)]
+        [InlineData("game", null, "gone", null, PowerPlanForecastKind.CloseMissing)]
+        [InlineData("game", null, "", "gone", PowerPlanForecastKind.CloseMissing)]
+        [InlineData("", "game", "", null, PowerPlanForecastKind.OpenMissing)]
+        public void APlanThatNoLongerExists_IsNotForecast(
+            string open, string? ruleId, string defaultPlan, string? back, PowerPlanForecastKind expected)
+        {
+            var forecast = Predict(
+                Rules(defaultPlan),
+                Running(open.Split(' ', StringSplitOptions.RemoveEmptyEntries)),
+                ruleId,
+                current: open.Length == 0 ? "balanced" : "turbo",
+                replaced: back == null ? null : new ReplacedPowerPlan(back, "turbo"),
+                plans: open.Length == 0 ? ["balanced"] : ["turbo", "balanced"]);
+
+            Assert.Equal((expected, null), (forecast.Kind, forecast.PlanGuid));
+        }
 
         [Fact]
         public void MonitoringOff_NothingWillChange_WhateverIsPointedAt()

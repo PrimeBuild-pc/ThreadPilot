@@ -257,7 +257,8 @@ namespace ThreadPilot.ViewModels
                     this.ActivePowerPlan?.Guid ?? last.PlanGuid,
                     this.monitor?.IsRunning == true,
                     last.Cause is PowerPlanChangeCause.User or PowerPlanChangeCause.External,
-                    this.PointedRuleId);
+                    this.PointedRuleId,
+                    this.PowerPlans.Select(plan => plan.Guid).ToList());
             this.IsShowingPast = false;
             this.Headline = Since(last);
             this.Detail = forecast == null ? string.Empty : this.Sentence(forecast);
@@ -267,7 +268,10 @@ namespace ThreadPilot.ViewModels
 
         private string Sentence(PowerPlanForecast forecast)
         {
-            var plan = this.PowerPlans.FirstOrDefault(p => Same(p.Guid, forecast.PlanGuid))?.Name ?? string.Empty;
+            // The list can be a step behind a plan just added: the log knows its name.
+            var plan = this.PowerPlans.FirstOrDefault(p => Same(p.Guid, forecast.PlanGuid))?.Name
+                ?? this.timeline?.Segments.LastOrDefault(segment => Same(segment.PlanGuid, forecast.PlanGuid))?.PlanName
+                ?? string.Empty;
             var program = forecast.Program == null ? string.Empty : ProgramName(forecast.Program);
             var by = forecast.By == null ? string.Empty : ProgramName(forecast.By);
             return forecast.Kind switch
@@ -287,6 +291,8 @@ namespace ThreadPilot.ViewModels
                 PowerPlanForecastKind.SameClose => UiText.Text("PowerPlanView_SameClose", "If you close {0} the plan does not change, {1} decides", program, by),
                 PowerPlanForecastKind.SameCloseNoRule => UiText.Text("PowerPlanView_SameCloseNoRule", "If you close {0} the plan does not change", program),
                 PowerPlanForecastKind.SameOpen => UiText.Text("PowerPlanView_SameOpen", "If you open {0} the plan does not change, {1} decides", program, by),
+                PowerPlanForecastKind.CloseMissing => UiText.Text("PowerPlanView_IfCloseMissing", "If you close {0}, the plan does not change: the one it would use no longer exists", program),
+                PowerPlanForecastKind.OpenMissing => UiText.Text("PowerPlanView_IfOpenMissing", "If you open {0}, the plan does not change: the one it would use no longer exists", program),
                 _ => UiText.Text("PowerPlanView_SameOpenNoRule", "If you open {0} the plan does not change", program),
             };
         }

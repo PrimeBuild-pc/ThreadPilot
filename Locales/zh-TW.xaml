@@ -214,6 +214,8 @@
     <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">關閉 {0} 後計劃不變</sys:String>
     <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">開啟 {0} 後計劃不變，由 {1} 決定</sys:String>
     <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">開啟 {0} 後計劃不變</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseMissing" xml:space="preserve">關閉 {0} 後電源計畫不會改變：原本要使用的計畫已不存在</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenMissing" xml:space="preserve">開啟 {0} 後電源計畫不會改變：原本要使用的計畫已不存在</sys:String>
     <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">自 {0} 起，因為 {1}</sys:String>
     <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">自 {0} 起，由你選擇</sys:String>
     <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">自 {0} 起，在 ThreadPilot 之外變更</sys:String>

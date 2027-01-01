@@ -217,6 +217,8 @@
     <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">Si vous fermez {0}, le mode ne change pas</sys:String>
     <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">Si vous ouvrez {0}, le mode ne change pas, {1} décide</sys:String>
     <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">Si vous ouvrez {0}, le mode ne change pas</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseMissing" xml:space="preserve">Si vous fermez {0}, le mode ne change pas : celui qu’il faudrait n’existe plus</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenMissing" xml:space="preserve">Si vous ouvrez {0}, le mode ne change pas : celui qu’il faudrait n’existe plus</sys:String>
     <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">Depuis {0}, pour {1}</sys:String>
     <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">Depuis {0}, choisi par vous</sys:String>
     <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">Depuis {0}, modifié hors de ThreadPilot</sys:String>

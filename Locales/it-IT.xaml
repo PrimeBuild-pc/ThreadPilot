@@ -217,6 +217,8 @@
     <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">Se chiudi {0} il piano non cambia</sys:String>
     <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">Se apri {0} il piano non cambia, decide {1}</sys:String>
     <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">Se apri {0} il piano non cambia</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseMissing" xml:space="preserve">Se chiudi {0} il piano non cambia: quello che servirebbe non esiste più</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenMissing" xml:space="preserve">Se apri {0} il piano non cambia: quello che servirebbe non esiste più</sys:String>
     <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">Dalle {0}, per {1}</sys:String>
     <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">Dalle {0}, scelto da te</sys:String>
     <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">Dalle {0}, cambiato fuori da ThreadPilot</sys:String>
