@@ -18,23 +18,29 @@ namespace ThreadPilot.Services
         public void Start(Action<int, string> started, Action<int> stopped, Action<string> failed)
         {
             this.start.EventArrived += (_, e) => HandleEvent(
-                () => started(Convert.ToInt32(e.NewEvent["ProcessID"]), e.NewEvent["ProcessName"]?.ToString() ?? string.Empty), failed);
-            this.stop.EventArrived += (_, e) => HandleEvent(() => stopped(Convert.ToInt32(e.NewEvent["ProcessID"])), failed);
+                e.NewEvent, p => started(Convert.ToInt32(p["ProcessID"]), p["ProcessName"]?.ToString() ?? string.Empty), failed);
+            this.stop.EventArrived += (_, e) => HandleEvent(e.NewEvent, p => stopped(Convert.ToInt32(p["ProcessID"])), failed);
             this.start.Stopped += (_, e) => failed($"start watcher stopped ({e.Status})");
             this.stop.Stopped += (_, e) => failed($"stop watcher stopped ({e.Status})");
             this.start.Start();
             this.stop.Start();
         }
 
-        private static void HandleEvent(Action handle, Action<string> failed)
+        internal static void HandleEvent(ManagementBaseObject processEvent, Action<ManagementBaseObject> handle, Action<string> failed)
         {
             try
             {
-                handle();
+                handle(processEvent);
             }
             catch (Exception ex)
             {
                 failed($"WMI event could not be handled: {ex.Message}");
+            }
+            finally
+            {
+                // Each event holds about 40 KB outside the .NET heap, so the garbage collector does not hurry to free it.
+                // Not a using: that calls Component.Dispose, which leaves the Windows object alive.
+                processEvent.Dispose();
             }
         }
 

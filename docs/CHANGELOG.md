@@ -10,6 +10,7 @@ All notable changes to this project are documented in this file.
 - A screen reader reads the name of each row in the lists of Interrupts, Tweaks, CPU masks, Power plans, Diagnostics, Activity and the shortcuts in Settings. Before, it could read the name of a class in the code.
 - Rules: a screen reader no longer says to choose a plan first when the rule already has one.
 - Diagnostics: the filter, the sort order and the tables now have a name for screen readers.
+- Fixed memory that kept growing while ThreadPilot was open, also in the tray. Each program started or closed on the PC left about 40 KB behind, so it grew fastest when many short-lived programs ran, such as scripts and builds.
 - Diagnostics: counting processes no longer logs a failed WMI query each time.
 - Processes: coming back to the page keeps the last disk and network values on screen and refreshes them after about a second. Before, both columns stayed empty until the next refresh.
 - Rules: the processor is now the header of one table. Each row shows its cores, CPU priority and plan at a glance, blue marks only what is in force right now, and a row opens in place to be changed. Programs that change the power plan are listed in order of precedence, with the one that decides now and the next one; move them by dragging or with Alt+Up and Alt+Down. A program with both a plan rule and a process rule has one row. Changes wait for **Save**, except the switch and the order; a deleted rule can be put back.
