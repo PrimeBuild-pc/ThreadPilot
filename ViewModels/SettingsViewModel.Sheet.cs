@@ -15,6 +15,7 @@ namespace ThreadPilot.ViewModels
         private readonly ApplicationSettingsModel defaultSettings;
         private SettingEntry? described;
         private string recordingError = string.Empty;
+        private bool shortcutsAwaitRelease;
 
         /// <summary>Gets every line of the sheet, by setting name.</summary>
         public IReadOnlyDictionary<string, SettingEntry> Entries { get; }
@@ -225,16 +226,25 @@ namespace ThreadPilot.ViewModels
 
         public void StopRecording()
         {
-            if (this.RecordingRow is not { } row)
+            if (this.RecordingRow != null)
+            {
+                this.EndRecording();
+                this.shortcutsAwaitRelease = true;
+            }
+
+            this.ResumeShortcuts();
+        }
+
+        /// <summary>Turns the global shortcuts back on after a recording, once its keys are up.</summary>
+        public void ResumeShortcuts()
+        {
+            if (!this.shortcutsAwaitRelease)
             {
                 return;
             }
 
-            row.IsRecording = false;
-            this.RecordingRow = null;
-            this.recordingError = string.Empty;
+            this.shortcutsAwaitRelease = false;
             _ = this.keyboardShortcutService?.LoadShortcutsFromSettingsAsync();
-            this.RaiseSubtitle();
         }
 
         /// <summary>A key pressed while a row is recording. Escape keeps the old combination.</summary>
@@ -272,8 +282,21 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
-            this.StopRecording();
+            // Registered while the keys are still down, the saved combination would fire on its own auto-repeat.
+            this.EndRecording();
+            this.shortcutsAwaitRelease = true;
             row.SetGesture(modifiers, key);
+        }
+
+        private void EndRecording()
+        {
+            if (this.RecordingRow is { } row)
+            {
+                row.IsRecording = false;
+                this.RecordingRow = null;
+                this.recordingError = string.Empty;
+                this.RaiseSubtitle();
+            }
         }
 
         private string? ConflictMessage(ShortcutSettingsRow row, ModifierKeys modifiers, Key key)

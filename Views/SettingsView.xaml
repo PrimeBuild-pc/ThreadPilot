@@ -344,6 +344,7 @@
                               Query="{Binding DataContext.SearchText, RelativeSource={RelativeSource AncestorType=views:SettingsView}}">
                 <StackPanel Orientation="Horizontal">
                     <Button Style="{StaticResource SheetKeysStyle}" Click="KeysButton_Click" PreviewKeyDown="KeysButton_PreviewKeyDown"
+                            PreviewKeyUp="KeysButton_PreviewKeyUp"
                             LostKeyboardFocus="KeysButton_LostKeyboardFocus"
                             AutomationProperties.HelpText="{Binding KeysEntry.Help}">
                         <AutomationProperties.Name>

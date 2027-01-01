@@ -18,6 +18,7 @@ namespace ThreadPilot.Views
 
         private Window? hostWindow;
         private bool? isWide;
+        private Key recordedKey;
 
         public SettingsView()
         {
@@ -273,15 +274,24 @@ namespace ThreadPilot.Views
                 modifiers |= ModifierKeys.Windows;
             }
 
-            this.ViewModel?.RecordKey(e.Key == Key.System ? e.SystemKey : e.Key, modifiers);
+            this.recordedKey = e.Key == Key.System ? e.SystemKey : e.Key;
+            this.ViewModel?.RecordKey(this.recordedKey, modifiers);
+        }
+
+        // Does nothing unless a combination was just recorded and all of its keys are up.
+        private void KeysButton_PreviewKeyUp(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (Keyboard.Modifiers == ModifierKeys.None && !Keyboard.IsKeyDown(Key.LWin) && !Keyboard.IsKeyDown(Key.RWin) &&
+                (this.recordedKey == Key.None || Keyboard.IsKeyUp(this.recordedKey)))
+            {
+                this.ViewModel?.ResumeShortcuts();
+            }
         }
 
         private void KeysButton_LostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
         {
-            if (sender is FrameworkElement { DataContext: ShortcutSettingsRow { IsRecording: true } })
-            {
-                this.ViewModel?.StopRecording();
-            }
+            // Also after a recording: the release of the keys may never reach the page.
+            this.ViewModel?.StopRecording();
         }
 
         private void License_Click(object sender, RoutedEventArgs e) => this.LicensePopup.IsOpen = true;

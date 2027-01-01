@@ -187,8 +187,32 @@ namespace ThreadPilot.Core.Tests
             Assert.False(viewModel.SubtitleIsError);
             Assert.Equal("Ctrl + Alt + K", row.GestureText);
             Assert.True(viewModel.HasUnsavedChanges);
+
+            // The keys are still down: registered now, the combination would fire on its own repeat.
+            Mock.Get(shortcuts).Verify(service => service.LoadShortcutsFromSettingsAsync(), Times.Never);
+
+            viewModel.ResumeShortcuts();
+            viewModel.ResumeShortcuts();
             Mock.Get(shortcuts).Verify(service => service.LoadShortcutsFromSettingsAsync(), Times.Once);
         }
+
+        // The focus can leave before the keys are released: the shortcuts must not stay off.
+        [Fact]
+        public void Recording_LeftBeforeTheRelease_StillTurnsTheShortcutsBackOn()
+        {
+            var harness = Harness.WithShortcuts(out var shortcuts);
+            var viewModel = harness.CreateViewModel(shortcuts);
+
+            viewModel.StartRecording(viewModel.ShortcutRows[0]);
+            viewModel.RecordKey(Key.K, ModifierKeys.Control | ModifierKeys.Alt);
+            viewModel.StopRecording();
+
+            Mock.Get(shortcuts).Verify(service => service.LoadShortcutsFromSettingsAsync(), Times.Once);
+        }
+
+        [Fact]
+        public void Recording_IsToldByThePage_WhenTheKeysAreReleased() =>
+            Assert.Contains("PreviewKeyUp=\"KeysButton_PreviewKeyUp\"", ReadView(), StringComparison.Ordinal);
 
         [Fact]
         public void Recording_EscapeKeepsTheCombination()
