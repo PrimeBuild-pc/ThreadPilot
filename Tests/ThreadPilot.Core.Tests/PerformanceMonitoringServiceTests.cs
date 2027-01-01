@@ -1,6 +1,7 @@
 namespace ThreadPilot.Core.Tests
 {
     using System.Reflection;
+    using Microsoft.Extensions.Logging;
     using Microsoft.Extensions.Logging.Abstractions;
     using Moq;
     using ThreadPilot.Models;
@@ -118,9 +119,24 @@ namespace ThreadPilot.Core.Tests
             }
         }
 
-        private static PerformanceMonitoringService CreateService() =>
+        [Fact]
+        public async Task GetSystemMetrics_CountsTheProcessesWithoutWarnings()
+        {
+            var logger = new Mock<ILogger<PerformanceMonitoringService>>();
+            using var service = CreateService(logger.Object);
+
+            var metrics = await service.GetSystemMetricsAsync();
+
+            Assert.True(metrics.ActiveProcessCount > 0);
+            var messages = logger.Invocations
+                .Where(call => call.Method.Name == nameof(ILogger.Log) && (LogLevel)call.Arguments[0] >= LogLevel.Warning)
+                .Select(call => call.Arguments[2].ToString());
+            Assert.DoesNotContain(messages, message => message!.Contains("process count", StringComparison.OrdinalIgnoreCase));
+        }
+
+        private static PerformanceMonitoringService CreateService(ILogger<PerformanceMonitoringService>? logger = null) =>
             new(
-                NullLogger<PerformanceMonitoringService>.Instance,
+                logger ?? NullLogger<PerformanceMonitoringService>.Instance,
                 new Mock<IProcessService>().Object,
                 new Mock<ICpuTopologyService>().Object,
                 new Mock<IApplicationSettingsService>().Object,

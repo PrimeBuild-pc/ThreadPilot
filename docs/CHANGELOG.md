@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- Diagnostics: counting processes no longer logs a failed WMI query each time.
 - Processes: coming back to the page keeps the last disk and network values on screen and refreshes them after about a second. Before, both columns stayed empty until the next refresh.
 - Settings is split into six tabs, with one compact row for each shortcut (select the combination to change it) and refresh intervals in seconds. A reminder next to **Save settings** shows when there are changes to save, and a failed save stays on screen until the next change. **Command line control**, export, import and reset are now under **Advanced**; no setting was removed or changed.
 - Rules: one table and one editor on each tab. An open rule stays open, with its unsaved changes, when it is saved, turned on or off, or when the list reloads, and the reason a change was refused stays on screen until it no longer applies.
