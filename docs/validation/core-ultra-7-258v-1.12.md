@@ -270,6 +270,21 @@ processor values were the user's, so it does not delete it.
 
 Not checked: the effective value on battery, because the laptop stayed plugged in. The stored battery values were read back from Windows.
 
+## Who rewrites the values
+
+Same laptop, on mains, read only: nothing was changed and nothing was stopped.
+
+- The last-write times of the settings under `HKLM\SYSTEM\CurrentControlSet\Control\Power\User\PowerSchemes` show them being written every few seconds,
+  each time in the plan in use **and** in Windows Balanced. Seen changing: `PROCFREQMAX` / `PROCFREQMAX1` (0 and 4400 MHz, back and forth), the
+  heterogeneous increase and decrease times and thresholds; written in the same way: `CPMINCORES`, `SOFTPARKLATENCY`, `PERFEPP`, `HETEROPOLICY`.
+- Windows, the driver store, both Program Files folders, the HP and Intel data folders and the running programs and services were searched for a
+  binary that holds the identifiers of seven of these settings and imports `PowerWriteACValueIndex` / `PowerWriteDCValueIndex`. Two match: Windows' own
+  `powercfg.exe`, a command line tool that only writes when something runs it, and `ipf_uf.exe`, the **Intel Innovation Platform Framework Service**
+  (`ipfsvc`, 2.4.10400.27), which is running all the time. It is the service of Intel Dynamic Tuning that the PC maker configures.
+- So the rewrite is very likely this platform tuning, not a leftover or an unknown program. **Not proven by a trace**: naming the writing process
+  needs an elevated ETW or Process Monitor capture.
+- ThreadPilot should not fight it or stop the service: it also manages power and temperature of the laptop.
+
 ## Still open
 
 | Point | Needs |
