@@ -1436,6 +1436,8 @@ namespace ThreadPilot.Core.Tests
                     return 0;
                 },
                 Record = (_, _, _) => { },
+                LoadReplaced = _ => null,
+                SaveReplaced = (_, _) => { },
             };
             var monitor = new FakeProcessMonitorService { RunningProcesses = { new ProcessModel { ProcessId = 21, Name = "game" } } };
             using var manager = CreateService(

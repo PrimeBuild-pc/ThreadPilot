@@ -44,6 +44,8 @@ namespace ThreadPilot.Services
         void ApplyRule(Guid? mode);
     }
 
+    internal sealed record PowerModeChange(Guid Original, Guid Written);
+
     public sealed class PowerModeService : IPowerModeService
     {
         /// <summary>The empty GUID is "Balanced".</summary>
@@ -62,7 +64,7 @@ namespace ThreadPilot.Services
         };
 
         private readonly object gate = new();
-        private readonly Dictionary<PowerSource, (Guid Original, Guid Written)> replaced = new();
+        private readonly Lazy<Dictionary<PowerSource, PowerModeChange>> replaced;
         private readonly ILogger<PowerModeService> logger;
         private readonly IEnhancedLoggingService? enhancedLogger;
         private readonly Lazy<bool> isSupported;
@@ -72,6 +74,7 @@ namespace ThreadPilot.Services
             this.logger = logger;
             this.enhancedLogger = enhancedLogger;
             this.isSupported = new Lazy<bool>(() => this.ReadIsSupported());
+            this.replaced = new Lazy<Dictionary<PowerSource, PowerModeChange>>(this.LoadAllReplaced);
         }
 
         internal Func<bool> ReadIsSupported { get; init; } = IsModernStandby;
@@ -87,6 +90,10 @@ namespace ThreadPilot.Services
 
         internal Action<PowerSource, Guid, Guid> Record { get; init; } = WindowsTweakHistory.RecordPowerMode;
 
+        internal Func<PowerSource, PowerModeChange?> LoadReplaced { get; init; } = WindowsTweakHistory.ReadRulePowerMode;
+
+        internal Action<PowerSource, PowerModeChange?> SaveReplaced { get; init; } = WindowsTweakHistory.StoreRulePowerMode;
+
         public bool IsSupported => this.isSupported.Value;
 
         public Guid GetCurrent() => this.ReadMode(this.ReadSource());
@@ -99,7 +106,7 @@ namespace ThreadPilot.Services
                 var pluggedIn = this.ReadMode(PowerSource.PluggedIn);
                 var battery = this.ReadMode(PowerSource.OnBattery);
                 var current = source == PowerSource.PluggedIn ? pluggedIn : battery;
-                Guid? own = this.replaced.TryGetValue(source, out var entry) && entry.Written == current ? entry.Original : null;
+                Guid? own = this.replaced.Value.TryGetValue(source, out var entry) && entry.Written == current ? entry.Original : null;
                 return new PowerModeStatus(this.ReadHasBattery(), source == PowerSource.OnBattery, pluggedIn, battery, own);
             }
         }
@@ -115,7 +122,7 @@ namespace ThreadPilot.Services
                     return false;
                 }
 
-                this.replaced.Remove(source);
+                this.Remember(source, null);
                 return true;
             }
         }
@@ -124,29 +131,73 @@ namespace ThreadPilot.Services
         {
             lock (this.gate)
             {
-                if ((mode == null && this.replaced.Count == 0) || !this.IsSupported)
+                if (!this.IsSupported || (mode == null && this.replaced.Value.Count == 0))
                 {
                     return;
                 }
 
                 var source = this.ReadSource();
                 var current = this.ReadMode(source);
-                var held = this.replaced.TryGetValue(source, out var entry);
+                var held = this.replaced.Value.TryGetValue(source, out var entry);
 
                 // A mode that is no longer the one a rule wrote was chosen by someone else: it stays.
-                var ours = held && entry.Written == current;
+                var ours = entry?.Written == current;
                 if (mode is { } desired)
                 {
                     if (current != desired && this.TryWrite(source, current, desired))
                     {
-                        this.replaced[source] = (ours ? entry.Original : current, desired);
+                        this.Remember(source, new PowerModeChange(ours ? entry!.Original : current, desired));
                     }
                 }
-                else if (held && (!ours || this.TryWrite(source, current, entry.Original)))
+                else if (held && (!ours || this.TryWrite(source, current, entry!.Original)))
                 {
-                    this.replaced.Remove(source);
+                    this.Remember(source, null);
                 }
             }
+        }
+
+        // Saved as well: Windows changes only the mode of the power source in use, so the other one can outlive the app.
+        private void Remember(PowerSource source, PowerModeChange? change)
+        {
+            if (change == null ? !this.replaced.Value.Remove(source) : this.replaced.Value.GetValueOrDefault(source) == change)
+            {
+                return;
+            }
+
+            if (change != null)
+            {
+                this.replaced.Value[source] = change;
+            }
+
+            try
+            {
+                this.SaveReplaced(source, change);
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogWarning(ex, "The power mode to put back on {Source} was not saved", source);
+            }
+        }
+
+        private Dictionary<PowerSource, PowerModeChange> LoadAllReplaced()
+        {
+            var loaded = new Dictionary<PowerSource, PowerModeChange>();
+            foreach (var source in Enum.GetValues<PowerSource>())
+            {
+                try
+                {
+                    if (this.LoadReplaced(source) is { } change)
+                    {
+                        loaded[source] = change;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    this.logger.LogWarning(ex, "The power mode to put back on {Source} could not be read", source);
+                }
+            }
+
+            return loaded;
         }
 
         private bool TryWrite(PowerSource source, Guid current, Guid desired)

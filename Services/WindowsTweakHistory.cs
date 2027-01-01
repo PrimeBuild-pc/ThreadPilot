@@ -35,6 +35,26 @@ internal static class WindowsTweakHistory
         Store(history, id, new PowerModeChange(original, desired));
     }
 
+    /// <summary>The mode a rule still has to put back on a power source; <see cref="RecordPowerMode"/> also covers the user's own choices.</summary>
+    internal static PowerModeChange? ReadRulePowerMode(PowerSource source)
+    {
+        using var history = Registry.LocalMachine.OpenSubKey($@"SOFTWARE\ThreadPilot\PowerModeRules\{RegistryTweakHistory.CurrentUserSid}");
+        return history == null ? null : Read<PowerModeChange>(history, source.ToString());
+    }
+
+    internal static void StoreRulePowerMode(PowerSource source, PowerModeChange? change)
+    {
+        using var history = Open("PowerModeRules");
+        if (change == null)
+        {
+            history.DeleteValue(source.ToString(), throwOnMissingValue: false);
+        }
+        else
+        {
+            Store(history, source.ToString(), change);
+        }
+    }
+
     internal static void RecordPowerSetting(PowerSettingId setting, uint current, uint desired)
     {
         if (current == desired)
@@ -310,6 +330,7 @@ internal static class WindowsTweakHistory
             var result = modes.WriteMode(entry.Original);
             return result == 0 ? true : throw new InvalidOperationException($"Windows refused the power mode (error {result})");
         });
+        RestoreSection("PowerModeRules", (_, _) => false);
         RestoreSection("ServiceSettings", (history, id) =>
         {
             if (id != "SysMain")
@@ -550,8 +571,6 @@ internal static class WindowsTweakHistory
     }
 
     private sealed record PowerSettingChange(uint Original, uint Written, uint? PreviousWritten);
-
-    private sealed record PowerModeChange(Guid Original, Guid Written);
 
     private sealed record ImportedPlan(string? Fingerprint, string? OwnFingerprint = null, IReadOnlyList<Guid>? Written = null);
 
