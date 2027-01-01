@@ -41,13 +41,22 @@ namespace ThreadPilot.Services
         private ProcessMonitorConfiguration? configuration;
         private int pendingPowerPlanReevaluation;
 
-        // The plan active before the rules took over and the one they set: only used without a default plan.
-        private (string Original, string Written)? replacedPlan;
+        private static readonly AsyncLocal<bool> WritingPlan = new();
+        private ReplacedPowerPlan? replacedPlan;
         private readonly IPowerModeService? powerModeService;
 
         public event EventHandler<ProcessPowerPlanChangeEventArgs>? ProcessPowerPlanChanged;
 
         public event EventHandler<ServiceStatusEventArgs>? ServiceStatusChanged;
+
+        public event EventHandler? DecisionChanged;
+
+        /// <summary>Gets a value indicating whether the plan being written is the rules' own, not the user's.</summary>
+        internal static bool IsWritingPlan => WritingPlan.Value;
+
+        public ReplacedPowerPlan? ReplacedPlan => this.replacedPlan;
+
+        public PowerPlanDecision? LastDecision { get; private set; }
 
         public bool IsRunning => this.isRunning;
 
@@ -672,14 +681,10 @@ namespace ThreadPilot.Services
                 }
 
                 var currentPowerPlan = await this.powerPlanService.GetActivePowerPlan();
-                (ProcessModel? Process, ProcessPowerPlanAssociation? Association) selected = default;
+                PowerPlanRuleMatch? selected = null;
                 if (!forceDefault)
                 {
-                    var candidates = this.RunningAssociatedProcesses
-                        .Select(process => (Process: process, Association: configuration.FindMatchingAssociation(process)))
-                        .Where(match => match.Association != null)
-                        .OrderByDescending(match => match.Association!.Priority);
-                    foreach (var candidate in candidates)
+                    foreach (var candidate in PowerPlanRuleSelection.Candidates(configuration, this.RunningAssociatedProcesses))
                     {
                         if (await this.processService.IsProcessStillRunning(candidate.Process)
                             && this.runningAssociatedProcesses.TryGetValue(candidate.Process.ProcessId, out var tracked)
@@ -691,8 +696,8 @@ namespace ThreadPilot.Services
                     }
                 }
 
-                var process = selected.Process;
-                var association = selected.Association;
+                var process = selected?.Process;
+                var association = selected?.Association;
 
                 // Before the plan checks: a rule can change the mode while its plan is already the active one.
                 this.powerModeService?.ApplyRule(Guid.TryParse(association?.PowerModeGuid, out var mode) ? mode : null);
@@ -702,42 +707,46 @@ namespace ThreadPilot.Services
                 }
 
                 var currentGuid = currentPowerPlan?.Guid;
-                if (this.replacedPlan is { } replaced && !string.IsNullOrEmpty(currentGuid)
-                    && !string.Equals(replaced.Written, currentGuid, StringComparison.OrdinalIgnoreCase))
+                this.replacedPlan = PowerPlanRuleSelection.StillReplaced(this.replacedPlan, currentGuid);
+                var outcome = PowerPlanRuleSelection.Resolve(association, configuration.DefaultPowerPlanGuid, this.replacedPlan, currentGuid);
+                var decided = new PowerPlanDecision(association?.Id, process?.Name);
+                var planGuid = outcome.PlanGuid;
+                if (planGuid == null)
                 {
-                    // Someone chose another plan since: that one stays.
-                    this.replacedPlan = null;
-                }
-
-                var planGuid = association?.PowerPlanGuid ?? configuration.DefaultPowerPlanGuid;
-                if (association == null && string.IsNullOrEmpty(planGuid))
-                {
-                    planGuid = this.replacedPlan?.Original;
-                }
-
-                if (string.IsNullOrEmpty(planGuid))
-                {
+                    this.Decide(decided);
                     return;
                 }
 
-                var decision = this.powerPlanTransitionGate.ShouldApply(planGuid, currentPowerPlan?.Guid);
+                var decision = this.powerPlanTransitionGate.ShouldApply(planGuid, currentGuid);
                 if (!decision.ShouldApply || lifetime.IsCancellationRequested)
                 {
                     this.logger.LogDebug(
                         "Power plan change suppressed for {PowerPlanGuid}: {Reason}", planGuid, decision.SuppressionReason);
+                    this.Decide(decision.SuppressionReason == PowerPlanTransitionSuppressionReason.AlreadyActive ? decided : null);
                     return;
                 }
 
                 this.powerPlanTransitionGate.RecordAttempt(planGuid);
-                if (!await this.powerPlanService.SetActivePowerPlanByGuidAsync(planGuid))
+                bool written;
+                WritingPlan.Value = true;
+                try
+                {
+                    written = await this.powerPlanService.SetActivePowerPlanByGuidAsync(planGuid);
+                }
+                finally
+                {
+                    WritingPlan.Value = false;
+                }
+
+                if (!written)
                 {
                     this.logger.LogWarning("Failed to change power plan to {PowerPlanGuid}", planGuid);
+                    this.Decide(null);
                     return;
                 }
 
-                this.replacedPlan = association == null || string.IsNullOrEmpty(currentGuid)
-                    ? null
-                    : (this.replacedPlan?.Original ?? currentGuid, planGuid);
+                this.replacedPlan = outcome.Replaced;
+                this.Decide(decided);
 
                 var newPowerPlan = await this.powerPlanService.GetPowerPlanByGuidAsync(planGuid);
                 this.ProcessPowerPlanChanged?.Invoke(this, new ProcessPowerPlanChangeEventArgs(
@@ -760,6 +769,13 @@ namespace ThreadPilot.Services
             {
                 this.powerPlanChangeSemaphore.Release();
             }
+        }
+
+        // Null when the plan the rules want could not be put in use.
+        private void Decide(PowerPlanDecision? decision)
+        {
+            this.LastDecision = decision;
+            this.DecisionChanged?.Invoke(this, EventArgs.Empty);
         }
 
         private void SetStatus(bool isRunning, string status, string? details = null, Exception? error = null)
