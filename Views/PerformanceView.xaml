@@ -209,11 +209,13 @@
                                            VerticalAlignment="Center"/>
 
                                 <TextBox Text="{Binding ProcessSearchText, UpdateSourceTrigger=PropertyChanged}"
+                                         AutomationProperties.Name="{DynamicResource PerformanceView_Filter}"
                                          Width="220"
                                          Margin="0,0,8,8"
                                          VerticalContentAlignment="Center"/>
 
                                 <ComboBox SelectedValue="{Binding SortMode}"
+                                          AutomationProperties.Name="{DynamicResource InterruptsView_SortBy}"
                                           SelectedValuePath="Tag"
                                           Width="110"
                                           Margin="0,0,8,8">
@@ -240,6 +242,7 @@
 
                             <DataGrid Grid.Row="2"
                                        ItemsSource="{Binding TopCpuProcesses}"
+                                       AutomationProperties.Name="{DynamicResource PerformanceView_ProcessHotspots}"
                                        SelectedItem="{Binding SelectedHotspotProcess}"
                                        Visibility="{Binding ShowProcessDetails, Converter={StaticResource BoolToVisibilityConverter}}"
                                        AutoGenerateColumns="False"
@@ -369,6 +372,7 @@
                                 <TabControl Grid.Row="2" MinHeight="260">
                                     <TabItem Header="{DynamicResource PerformanceView_Events}">
                                         <DataGrid ItemsSource="{Binding TimelineEvents}"
+                                                  AutomationProperties.Name="{DynamicResource PerformanceView_Events}"
                                                   AutoGenerateColumns="False"
                                                   IsReadOnly="True"
                                                   CanUserAddRows="False"
@@ -387,6 +391,7 @@
                                     </TabItem>
                                     <TabItem Header="{DynamicResource PerformanceView_Metrics}">
                                         <DataGrid ItemsSource="{Binding HistoricalData}"
+                                                  AutomationProperties.Name="{DynamicResource PerformanceView_Metrics}"
                                                   AutoGenerateColumns="False"
                                                   IsReadOnly="True"
                                                   CanUserAddRows="False"
