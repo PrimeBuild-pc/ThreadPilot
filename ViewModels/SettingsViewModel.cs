@@ -37,6 +37,7 @@ namespace ThreadPilot.ViewModels
         private readonly ILocalizationService localizationService;
         private readonly ICpuTopologyProvider? cpuTopologyProvider;
         private readonly ConfigurationBackupService? backupService;
+        private readonly ICoreMaskService? coreMaskService;
         private ApplicationSettingsModel savedSettingsSnapshot;
         private bool isSyncingFromService = false;
         private bool? appliedThemePreference;
@@ -133,11 +134,7 @@ namespace ThreadPilot.ViewModels
             this.cpuTopologyProvider = cpuTopologyProvider;
             this.backupService = backupService;
             this.keyboardShortcutService = keyboardShortcutService;
-            if (coreMaskService != null)
-            {
-                this.ShortcutMasks = coreMaskService.AvailableMasks;
-                TaskSafety.FireAndForget(coreMaskService.InitializeAsync(), ex => logger.LogWarning(ex, "Could not load CPU masks for the shortcut"));
-            }
+            this.coreMaskService = coreMaskService;
 
             this.ApplicationVersion = this.versionProvider.DisplayVersion;
 
@@ -146,8 +143,19 @@ namespace ThreadPilot.ViewModels
             this.savedSettingsSnapshot = this.settings.Clone();
             this.appliedThemePreference = this.settings.UseDarkTheme;
             this.ShowLatestUpdateVersion(null, isChecked: false);
-            this.ReservedCpuSetsStatus = this.GetLocalizedString("SettingsView_ReservedCpuSetsUnknown", "Reserved CPU Sets: status unavailable.");
+            this.ReservedCpuSetsStatus = this.GetLocalizedString("SettingsView_ReservedCpuSetsUnknown", "Unavailable");
             this.UpdateLastCheckedText();
+
+            // The values of a new installation, the same ones "Reset everything" goes back to.
+            this.defaultSettings = this.settingsService.GetDefaultSettings();
+            this.Entries = this.CreateEntries();
+            this.RefreshShortcutMasks();
+            this.RefreshAssignmentChoices();
+            if (coreMaskService != null)
+            {
+                coreMaskService.AvailableMasks.CollectionChanged += this.OnShortcutMasksChanged;
+                TaskSafety.FireAndForget(coreMaskService.InitializeAsync(), ex => logger.LogWarning(ex, "Could not load CPU masks for the shortcut"));
+            }
 
             // Initialize commands
             this.SaveSettingsCommand = new AsyncRelayCommand(this.SaveSettingsAsync);
@@ -165,6 +173,7 @@ namespace ThreadPilot.ViewModels
             // Subscribe to property changes to track unsaved changes
             this.Settings.PropertyChanged += this.OnSettingsPropertyChanged;
             this.RefreshShortcutRows();
+            this.RefreshEntries();
 
             this.localizationService.LanguageChanged += this.OnLanguageChanged;
 
@@ -222,17 +231,19 @@ namespace ThreadPilot.ViewModels
             {
                 var topology = await this.cpuTopologyProvider.GetTopologySnapshotAsync();
                 this.ReservedCpuSetsStatus = topology.ReservedLogicalProcessorIndexes.Count == 0
-                    ? this.GetLocalizedString("SettingsView_ReservedCpuSetsNone", "Reserved CPU Sets: none detected.")
+                    ? this.GetLocalizedString("SettingsView_ReservedCpuSetsNone", "None")
                     : this.GetLocalizedString(
                         "SettingsView_ReservedCpuSetsDetectedFormat",
-                        "Reserved CPU Sets detected on logical processors: {0}.",
+                        "CPU {0}",
                         string.Join(", ", topology.ReservedLogicalProcessorIndexes));
             }
             catch (Exception ex)
             {
                 this.Logger.LogDebug(ex, "Could not read reserved CPU Set state");
-                this.ReservedCpuSetsStatus = this.GetLocalizedString("SettingsView_ReservedCpuSetsUnknown", "Reserved CPU Sets: status unavailable.");
+                this.ReservedCpuSetsStatus = this.GetLocalizedString("SettingsView_ReservedCpuSetsUnknown", "Unavailable");
             }
+
+            this.RefreshEntries();
         }
 
         private void OnSettingsPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -246,6 +257,9 @@ namespace ThreadPilot.ViewModels
             {
                 return;
             }
+
+            // Shown at once, even when the edit leaves nothing to save.
+            this.RefreshEntries();
 
             // An edit makes the last message old. Saving also edits the settings, and must keep its own.
             if (!this.IsLoading)
@@ -834,14 +848,23 @@ namespace ThreadPilot.ViewModels
             this.Settings.PropertyChanged -= this.OnSettingsPropertyChanged;
             this.settingsService.SettingsChanged -= this.OnSettingsServiceSettingsChanged;
             this.localizationService.LanguageChanged -= this.OnLanguageChanged;
+            if (this.coreMaskService != null)
+            {
+                this.coreMaskService.AvailableMasks.CollectionChanged -= this.OnShortcutMasksChanged;
+            }
+
+            this.StopRecording();
             base.OnDispose();
         }
 
         private void OnLanguageChanged(object? sender, string language)
         {
-            this.RefreshShortcutRows();
+            this.RefreshShortcutMasks();
+            this.RefreshAssignmentChoices();
             this.UpdateLastCheckedText();
             this.ShowLatestUpdateVersion(this.latestUpdateVersionNumber, this.latestUpdateVersionChecked);
+            this.RefreshShortcutRows();
+            this.RefreshEntries();
             TaskSafety.FireAndForget(this.RefreshReservedCpuSetsStatusAsync(), ex => this.Logger.LogDebug(ex, "Could not translate the reserved CPU Set state"));
         }
 
@@ -914,6 +937,7 @@ namespace ThreadPilot.ViewModels
             }
 
             this.UpdateLastCheckedText();
+            this.RefreshEntries();
         }
 
         private async Task CheckUpdatesAsync()
@@ -968,6 +992,7 @@ namespace ThreadPilot.ViewModels
             finally
             {
                 this.IsLoading = false;
+                this.RefreshEntries();
             }
         }
 
@@ -1083,12 +1108,14 @@ namespace ThreadPilot.ViewModels
         private void UpdatePendingChangesState()
         {
             this.HasUnsavedChanges = !this.Settings.HasSameUserSettingsAs(this.savedSettingsSnapshot);
+            this.RefreshEntries();
         }
 
         private void SetSavedSettingsSnapshot(ApplicationSettingsModel settingsSnapshot)
         {
             this.savedSettingsSnapshot = settingsSnapshot.Clone();
             this.HasUnsavedChanges = false;
+            this.RefreshEntries();
         }
     }
 }

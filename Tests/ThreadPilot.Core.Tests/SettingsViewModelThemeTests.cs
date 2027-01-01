@@ -478,120 +478,41 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
-        public void SettingsView_ExposesPersistentRuleAutoApplyToggle()
-        {
-            var settingsViewPath = Path.Combine(
-                AppContext.BaseDirectory,
-                "..",
-                "..",
-                "..",
-                "..",
-                "..",
-                "Views",
-                "SettingsView.xaml");
-            var serialized = File.ReadAllText(settingsViewPath);
-
-            Assert.Contains("Text=\"{DynamicResource SettingsView_RulesAutomation}\" Style=\"{StaticResource SectionHeaderStyle}\"", serialized, StringComparison.Ordinal);
-            Assert.Contains("Text=\"{DynamicResource SettingsView_ApplyOnStart}\"", serialized, StringComparison.Ordinal);
-            Assert.Contains("TextWrapping=\"Wrap\"", serialized, StringComparison.Ordinal);
-            Assert.Contains("IsChecked=\"{Binding Settings.ApplyPersistentRulesOnProcessStart}\"", serialized, StringComparison.Ordinal);
-            Assert.Contains("AutomationProperties.HelpText=\"{DynamicResource SettingsView_ApplyOnStartDescription}\"", serialized, StringComparison.Ordinal);
-        }
-
-        [Fact]
-        public void SettingsView_ExposesResetProcessChangesOnExitToggle()
-        {
-            var settingsViewPath = Path.Combine(
-                AppContext.BaseDirectory,
-                "..",
-                "..",
-                "..",
-                "..",
-                "..",
-                "Views",
-                "SettingsView.xaml");
-            var serialized = File.ReadAllText(settingsViewPath);
-
-            Assert.Contains("IsChecked=\"{Binding Settings.ClearMasksOnClose}\"", serialized, StringComparison.Ordinal);
-            Assert.Contains("SettingsView_ResetProcessChangesOnExitDescription", serialized, StringComparison.Ordinal);
-        }
-
-        [Fact]
-        public void SettingsView_ExposesDefaultCpuAssignmentAndReadOnlyReservedState()
-        {
-            var settingsViewPath = Path.Combine(
-                AppContext.BaseDirectory,
-                "..",
-                "..",
-                "..",
-                "..",
-                "..",
-                "Views",
-                "SettingsView.xaml");
-            var serialized = File.ReadAllText(settingsViewPath);
-
-            Assert.Contains("SelectedValue=\"{Binding Settings.DefaultCpuAssignmentMode}\"", serialized, StringComparison.Ordinal);
-            Assert.Contains("Text=\"{Binding ReservedCpuSetsStatus}\"", serialized, StringComparison.Ordinal);
-            Assert.Contains("AutomationProperties.HelpText=\"{DynamicResource SettingsView_ReservedCpuSetsTooltip}\"", serialized, StringComparison.Ordinal);
-            Assert.DoesNotContain("ReservedCpuSetsStatus, Mode=TwoWay", serialized, StringComparison.Ordinal);
-        }
-
-        [Fact]
         public void SettingsView_ExposesAllSupportedLanguageSelections()
         {
-            var settingsViewPath = Path.Combine(
-                AppContext.BaseDirectory,
-                "..",
-                "..",
-                "..",
-                "..",
-                "..",
-                "Views",
-                "SettingsView.xaml");
-            var serialized = File.ReadAllText(settingsViewPath);
+            var view = ReadView();
 
-            Assert.Contains("SelectedValue=\"{Binding Settings.Language}\"", serialized, StringComparison.Ordinal);
-            foreach (var language in new[] { "en-US", "zh-CN", "it-IT", "fr-FR", "de-DE", "es-ES", "ru-RU", "vi-VN", "zh-TW", "he-IL", "ko-KR", "ja-JP", "pl-PL", "pt-BR", "tr-TR", "ar-SA", "id-ID", "fa-IR", "hu-HU", "uk-UA" })
+            Assert.Contains("SelectedValue=\"{Binding Settings.Language}\"", view, StringComparison.Ordinal);
+            foreach (var language in LocalizationService.SupportedLanguages)
             {
-                Assert.Contains($"Tag=\"{language}\"", serialized, StringComparison.Ordinal);
+                Assert.Contains($"Tag=\"{language}\"", view, StringComparison.Ordinal);
             }
-        }
-
-        [Fact]
-        public void SettingsView_ExposesLocalizedDiscordAndIssueActions()
-        {
-            var settingsViewPath = Path.Combine(
-                AppContext.BaseDirectory,
-                "..",
-                "..",
-                "..",
-                "..",
-                "..",
-                "Views",
-                "SettingsView.xaml");
-            var serialized = File.ReadAllText(settingsViewPath);
-
-            Assert.Contains("SettingsView_SomethingWrong", serialized, StringComparison.Ordinal);
-            Assert.Contains("OpenDiscordCommand", serialized, StringComparison.Ordinal);
-            Assert.Contains("ReportIssueCommand", serialized, StringComparison.Ordinal);
-            Assert.Contains("SettingsView_ReportIssue", serialized, StringComparison.Ordinal);
         }
 
         [Fact]
         public void SettingsView_HasOnePrimaryActionAndNamesItsControls()
         {
-            var view = XDocument.Load(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Views", "SettingsView.xaml"));
+            var view = XDocument.Parse(ReadView());
 
             Assert.Equal(
                 "{Binding SaveSettingsCommand}",
-                Assert.Single(view.Descendants(), element => (string?)element.Attribute("Appearance") == "Primary").Attribute("Command")?.Value);
-            var controls = view.Descendants().Where(element => element.Name.LocalName is "ToggleSwitch" or "ToggleButton" or "Slider" or "ComboBox").ToArray();
+                Assert.Single(view.Descendants(), element => ((string?)element.Attribute("Style"))?.Contains("SheetPrimaryButtonStyle", StringComparison.Ordinal) == true)
+                    .Attribute("Command")?.Value);
+
+            // A SettingRow names the control it holds; anywhere else the control says its name itself.
+            var controls = view.Descendants()
+                .Where(element => element.Name.LocalName is "ToggleSwitch" or "ToggleButton" or "ComboBox" or "NumberValue" or "TextBox")
+                .ToArray();
             Assert.NotEmpty(controls);
             Assert.All(controls, control => Assert.True(
+                control.Parent?.Name.LocalName == "SettingRow" ||
                 control.Attribute("AutomationProperties.Name") != null ||
                 control.Elements().Any(child => child.Name.LocalName == "AutomationProperties.Name"),
                 $"No accessible name: {control}"));
         }
+
+        private static string ReadView() => File.ReadAllText(
+            Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Views", "SettingsView.xaml"));
 
         private static KeyboardShortcut Shortcut(string action, Key key) =>
             new() { ActionName = action, Key = key, Modifiers = ModifierKeys.Control | ModifierKeys.Shift };
@@ -610,7 +531,7 @@ namespace ThreadPilot.Core.Tests
             return service.Object;
         }
 
-        private sealed class Harness
+        internal sealed class Harness
         {
             private readonly ApplicationSettingsModel settings;
 
@@ -652,6 +573,7 @@ namespace ThreadPilot.Core.Tests
                     AutostartWithWindows = true,
                 };
                 this.SettingsService.SetupGet(service => service.Settings).Returns(this.settings);
+                this.SettingsService.Setup(service => service.GetDefaultSettings()).Returns(() => new ApplicationSettingsModel());
                 this.Autostart
                     .Setup(service => service.CheckAutostartStatusAsync())
                     .ReturnsAsync(true);
@@ -669,6 +591,36 @@ namespace ThreadPilot.Core.Tests
                     .ReturnsAsync((string.Empty, string.Empty));
                 this.VersionProvider.SetupGet(service => service.DisplayVersion).Returns("v1.3.1");
                 this.VersionProvider.SetupGet(service => service.CurrentVersion).Returns(new SemanticVersion(1, 3, 1));
+            }
+
+            private static readonly string[] OffByDefault = [ShortcutActions.ApplyGameMask, ShortcutActions.ClearGameMask];
+
+            public static bool DefaultShortcutEnabled(string action) => !OffByDefault.Contains(action);
+
+            /// <summary>The seven actions as KeyboardShortcutService ships them, in its order.</summary>
+            public static Harness WithShortcuts(out IKeyboardShortcutService shortcuts)
+            {
+                var service = new Mock<IKeyboardShortcutService>();
+                service.Setup(mock => mock.GetDefaultShortcuts()).Returns(() => new (string Action, Key Key)[]
+                {
+                    (ShortcutActions.ApplyGameMask, Key.F9),
+                    (ShortcutActions.ClearGameMask, Key.F10),
+                    (ShortcutActions.ShowMainWindow, Key.T),
+                    (ShortcutActions.ToggleMonitoring, Key.M),
+                    (ShortcutActions.PowerPlanHighPerformance, Key.H),
+                    (ShortcutActions.OpenTrayMenu, Key.F11),
+                    (ShortcutActions.OpenTweaks, Key.W),
+                }.ToDictionary(item => item.Action, item => new KeyboardShortcut
+                {
+                    ActionName = item.Action,
+                    Key = item.Key,
+                    Modifiers = ModifierKeys.Control | ModifierKeys.Shift,
+                    IsEnabled = DefaultShortcutEnabled(item.Action),
+                }));
+                shortcuts = service.Object;
+                var harness = new Harness(initialStartMinimized: true);
+                harness.PersistedSettings.AutostartWithWindows = false;
+                return harness;
             }
 
             public SettingsViewModel CreateViewModel(IKeyboardShortcutService? shortcuts = null) =>
