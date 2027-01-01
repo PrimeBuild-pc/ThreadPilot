@@ -1785,6 +1785,7 @@
     <sys:String x:Key="ProcessView_AttentionToggleTooltip">Menandai proses yang perlu dilihat lebih teliti. Semua diperiksa di PC ini; tidak ada yang dikirim.</sys:String>
     <sys:String x:Key="ProcessView_AttentionWhy">Mengapa ditandai</sys:String>
     <sys:String x:Key="ProcessView_AttentionTrust">Percayai berkas ini</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUntrust">Berhenti memercayai file ini</sys:String>
     <sys:String x:Key="ProcessView_AttentionWarning">Peringatan</sys:String>
     <sys:String x:Key="ProcessView_AttentionReview">Perlu diperiksa</sys:String>
     <sys:String x:Key="ProcessView_AttentionSystemName">Memakai nama proses Windows tetapi berjalan dari folder lain.</sys:String>

@@ -100,6 +100,10 @@ namespace ThreadPilot.Models
         [ObservableProperty]
         private string? attentionText;
 
+        /// <summary>Gets or sets a value indicating whether the marker is hidden because the user trusted the file.</summary>
+        [ObservableProperty]
+        private bool isTrustedFile;
+
         public bool NeedsAttention => this.AttentionLevel != ProcessAttentionLevel.None;
 
         [ObservableProperty]

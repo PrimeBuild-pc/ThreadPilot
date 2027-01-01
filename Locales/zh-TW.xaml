@@ -1785,6 +1785,7 @@
     <sys:String x:Key="ProcessView_AttentionToggleTooltip">標記值得仔細查看的處理程序。所有檢查都在本機完成，不會傳送任何內容。</sys:String>
     <sys:String x:Key="ProcessView_AttentionWhy">為何被標記</sys:String>
     <sys:String x:Key="ProcessView_AttentionTrust">信任此檔案</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUntrust">不再信任此檔案</sys:String>
     <sys:String x:Key="ProcessView_AttentionWarning">警告</sys:String>
     <sys:String x:Key="ProcessView_AttentionReview">待檢查</sys:String>
     <sys:String x:Key="ProcessView_AttentionSystemName">使用了 Windows 處理程序的名稱，但從其他資料夾執行。</sys:String>

@@ -1785,6 +1785,7 @@
     <sys:String x:Key="ProcessView_AttentionToggleTooltip">Marks processes that deserve a closer look. Everything is checked on this PC; nothing is sent anywhere.</sys:String>
     <sys:String x:Key="ProcessView_AttentionWhy">Why is it flagged</sys:String>
     <sys:String x:Key="ProcessView_AttentionTrust">Trust this file</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUntrust">Stop trusting this file</sys:String>
     <sys:String x:Key="ProcessView_AttentionWarning">Warning</sys:String>
     <sys:String x:Key="ProcessView_AttentionReview">To check</sys:String>
     <sys:String x:Key="ProcessView_AttentionSystemName">Has the name of a Windows process but runs from another folder.</sys:String>

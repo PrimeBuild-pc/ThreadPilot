@@ -1785,6 +1785,7 @@
     <sys:String x:Key="ProcessView_AttentionToggleTooltip">يضع علامة على العمليات التي تستحق نظرة أدق. يتم الفحص كله على هذا الكمبيوتر ولا يُرسل أي شيء.</sys:String>
     <sys:String x:Key="ProcessView_AttentionWhy">لماذا وُضعت العلامة</sys:String>
     <sys:String x:Key="ProcessView_AttentionTrust">الوثوق بهذا الملف</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUntrust">إلغاء الوثوق بهذا الملف</sys:String>
     <sys:String x:Key="ProcessView_AttentionWarning">تحذير</sys:String>
     <sys:String x:Key="ProcessView_AttentionReview">للفحص</sys:String>
     <sys:String x:Key="ProcessView_AttentionSystemName">يحمل اسم عملية من Windows لكنه يعمل من مجلد آخر.</sys:String>

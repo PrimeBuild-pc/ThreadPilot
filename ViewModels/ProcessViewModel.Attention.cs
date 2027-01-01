@@ -86,11 +86,15 @@ namespace ThreadPilot.ViewModels
 
         private void ApplyAttention(ProcessModel process, ProcessAttentionAssessment assessment)
         {
-            if (assessment.Reasons == ProcessAttentionReasons.None || IsTrusted(process.ExecutablePath, assessment.Sha256))
+            var trusted = IsTrusted(process.ExecutablePath, assessment.Sha256);
+            if (trusted || assessment.Reasons == ProcessAttentionReasons.None)
             {
                 ClearAttention(process);
+                process.IsTrustedFile = trusted;
                 return;
             }
+
+            process.IsTrustedFile = false;
 
             var level = ProcessAttentionRules.LevelOf(assessment.Reasons);
             var heading = level == ProcessAttentionLevel.Warning
@@ -125,6 +129,7 @@ namespace ThreadPilot.ViewModels
         {
             process.AttentionLevel = ProcessAttentionLevel.None;
             process.AttentionText = null;
+            process.IsTrustedFile = false;
         }
 
         private static string TrustKey(string path) => ProcessAttentionRules.NormalizePath(path).ToUpperInvariant();
@@ -176,9 +181,41 @@ namespace ThreadPilot.ViewModels
             foreach (var same in this.Processes.Where(p => string.Equals(p.ExecutablePath, path, StringComparison.OrdinalIgnoreCase)))
             {
                 ClearAttention(same);
+                same.IsTrustedFile = true;
             }
 
             await this.LogUserActionAsync("ProcessTrusted", $"Trusted {path} (SHA-256 {assessment.Sha256}).");
+        }
+
+        [RelayCommand]
+        private async Task UntrustContextProcess(ProcessModel? process)
+        {
+            if (process == null || this.processAttentionService is not { } service)
+            {
+                return;
+            }
+
+            var path = process.ExecutablePath;
+            UiStateStore.Update(s =>
+            {
+                var trusted = new Dictionary<string, string>(s.TrustedProcesses ?? new Dictionary<string, string>());
+                trusted.Remove(TrustKey(path));
+                return s with { TrustedProcesses = trusted };
+            });
+
+            // Mark it again at once, without waiting for the next refresh.
+            var connected = await Task.Run(service.GetProcessIdsWithPublicConnections);
+            foreach (var same in this.Processes.Where(p => string.Equals(p.ExecutablePath, path, StringComparison.OrdinalIgnoreCase)).ToList())
+            {
+                var isConnected = connected.Contains(same.ProcessId);
+                var assessment = await Task.Run(() => service.Evaluate(path, isConnected));
+                if (this.HighlightProcessesToCheck)
+                {
+                    this.ApplyAttention(same, assessment);
+                }
+            }
+
+            await this.LogUserActionAsync("ProcessUntrusted", $"Stopped trusting {path}.");
         }
     }
 }

@@ -1785,6 +1785,7 @@
     <sys:String x:Key="ProcessView_AttentionToggleTooltip">Отмечает процессы, на которые стоит взглянуть внимательнее. Всё проверяется на этом компьютере; ничего не отправляется.</sys:String>
     <sys:String x:Key="ProcessView_AttentionWhy">Почему отмечен</sys:String>
     <sys:String x:Key="ProcessView_AttentionTrust">Доверять этому файлу</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUntrust">Больше не доверять этому файлу</sys:String>
     <sys:String x:Key="ProcessView_AttentionWarning">Предупреждение</sys:String>
     <sys:String x:Key="ProcessView_AttentionReview">Проверить</sys:String>
     <sys:String x:Key="ProcessView_AttentionSystemName">Имеет имя процесса Windows, но запущен из другой папки.</sys:String>
