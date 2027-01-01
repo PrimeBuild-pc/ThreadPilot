@@ -1781,4 +1781,17 @@
     <sys:String x:Key="PowerMode_Unchanged">Не менять</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Режим питания: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows не изменила режим питания.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggle">Выделять процессы для проверки</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggleTooltip">Отмечает процессы, на которые стоит взглянуть внимательнее. Всё проверяется на этом компьютере; ничего не отправляется.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWhy">Почему отмечен</sys:String>
+    <sys:String x:Key="ProcessView_AttentionTrust">Доверять этому файлу</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWarning">Предупреждение</sys:String>
+    <sys:String x:Key="ProcessView_AttentionReview">Проверить</sys:String>
+    <sys:String x:Key="ProcessView_AttentionSystemName">Имеет имя процесса Windows, но запущен из другой папки.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionInvalidSignature">Цифровая подпись недействительна: файл мог быть изменён.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionRecycleBin">Запущен из Корзины.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDoubleExtension">У имени файла два расширения, поэтому он может выглядеть как документ.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedTemp">Не имеет цифровой подписи и запущен из временной папки.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedConnected">Не имеет цифровой подписи, запущен из папки, доступной пользователям для записи, и подключён к Интернету.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDisclaimer">Это не антивирусная проверка: это лишь поводы присмотреться.</sys:String>
 </ResourceDictionary>

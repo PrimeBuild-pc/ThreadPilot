@@ -1781,4 +1781,17 @@
     <sys:String x:Key="PowerMode_Unchanged">Giữ nguyên</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Chế độ nguồn: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows không thay đổi chế độ nguồn.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggle">Làm nổi bật tiến trình cần kiểm tra</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggleTooltip">Đánh dấu các tiến trình nên xem kỹ hơn. Mọi kiểm tra diễn ra trên máy này; không gửi gì đi.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWhy">Vì sao bị đánh dấu</sys:String>
+    <sys:String x:Key="ProcessView_AttentionTrust">Tin cậy tệp này</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWarning">Cảnh báo</sys:String>
+    <sys:String x:Key="ProcessView_AttentionReview">Cần kiểm tra</sys:String>
+    <sys:String x:Key="ProcessView_AttentionSystemName">Mang tên tiến trình Windows nhưng chạy từ thư mục khác.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionInvalidSignature">Chữ ký số không hợp lệ: tệp có thể đã bị thay đổi.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionRecycleBin">Chạy từ Thùng rác.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDoubleExtension">Tên tệp có hai phần mở rộng nên có thể giả làm tài liệu.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedTemp">Không có chữ ký số và chạy từ thư mục tạm.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedConnected">Không có chữ ký số, chạy từ thư mục người dùng ghi được và đang kết nối Internet.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDisclaimer">Đây không phải quét virus: chỉ là lý do để xem kỹ hơn.</sys:String>
 </ResourceDictionary>

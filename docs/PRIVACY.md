@@ -4,6 +4,8 @@ ThreadPilot runs locally and does not include advertising, analytics, telemetry,
 
 The application reads local process, CPU, power, device, and Windows configuration information to provide its features. Settings, rules, tweak backups, activity history, and diagnostic logs are stored locally under the current Windows user profile. Users can inspect or remove those files locally.
 
+**Highlight processes to check** (off by default) is a local check. While it is on and the process list is visible, ThreadPilot reads the path and digital signature of running executables and, from the Windows TCP table, which processes have a connection to a public address. Signatures are verified without revocation lookups or downloads, and nothing is sent anywhere. Trusting a file stores its path and SHA-256 hash in the local settings.
+
 When update checks are enabled, ThreadPilot contacts the GitHub API for the official repository's release metadata. If the user chooses to download an update, the release artifact is downloaded from GitHub. GitHub receives ordinary connection information such as the user's IP address and user agent under GitHub's own privacy terms.
 
 ThreadPilot does not transmit the local process list, executable paths, hardware inventory, settings, rules, or logs to the project maintainers. Information is shared only when a user chooses to include it in a GitHub issue or another support request.

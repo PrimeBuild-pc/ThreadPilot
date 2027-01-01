@@ -215,12 +215,15 @@ namespace ThreadPilot.ViewModels
             IApplicationSettingsService? settingsService = null,
             ProcessPowerRequestService? powerRequestService = null,
             IGameSessionService? gameSessionService = null,
-            IProcessIoSampler? processIoSampler = null)
+            IProcessIoSampler? processIoSampler = null,
+            IProcessAttentionService? processAttentionService = null)
             : base(logger, enhancedLoggingService, activityAuditService)
         {
             this.processService = processService ?? throw new ArgumentNullException(nameof(processService));
             this.processFilterService = processFilterService ?? throw new ArgumentNullException(nameof(processFilterService));
             this.processIoSampler = processIoSampler;
+            this.processAttentionService = processAttentionService;
+            this.attentionLog = enhancedLoggingService;
             this.virtualizedProcessService = virtualizedProcessService ?? throw new ArgumentNullException(nameof(virtualizedProcessService));
             this.cpuTopologyService = cpuTopologyService ?? throw new ArgumentNullException(nameof(cpuTopologyService));
             this.powerPlanService = powerPlanService ?? throw new ArgumentNullException(nameof(powerPlanService));
@@ -252,6 +255,7 @@ namespace ThreadPilot.ViewModels
             this.showActiveApplicationsOnly = uiState.ShowActiveApplicationsOnly;
             this.hideSystemProcesses = uiState.HideSystemProcesses;
             this.hideIdleProcesses = uiState.HideIdleProcesses;
+            this.highlightProcessesToCheck = uiState.HighlightProcessesToCheck;
             this.sortMode = string.IsNullOrWhiteSpace(uiState.SortMode) ? this.sortMode : uiState.SortMode;
             this.IsAutomationMonitoringEnabled = settingsService?.Settings.EnableAutomationMonitoring ?? true;
             if (settingsService != null)

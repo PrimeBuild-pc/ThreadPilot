@@ -1781,4 +1781,17 @@
     <sys:String x:Key="PowerMode_Unchanged">Deixar como está</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Modo de energia: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">O Windows não mudou o modo de energia.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggle">Destacar processos a verificar</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggleTooltip">Marca os processos que merecem atenção. Tudo é verificado neste PC; nada é enviado.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWhy">Por que está marcado</sys:String>
+    <sys:String x:Key="ProcessView_AttentionTrust">Confiar neste arquivo</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWarning">Aviso</sys:String>
+    <sys:String x:Key="ProcessView_AttentionReview">Verificar</sys:String>
+    <sys:String x:Key="ProcessView_AttentionSystemName">Tem o nome de um processo do Windows, mas é executado de outra pasta.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionInvalidSignature">A assinatura digital não é válida: o arquivo pode ter sido alterado.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionRecycleBin">É executado da Lixeira.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDoubleExtension">O nome do arquivo tem duas extensões e pode passar por um documento.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedTemp">Não tem assinatura digital e é executado de uma pasta temporária.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedConnected">Não tem assinatura digital, é executado de uma pasta em que os usuários podem gravar e está conectado à Internet.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDisclaimer">Isto não é uma verificação antivírus: são apenas motivos para olhar com mais atenção.</sys:String>
 </ResourceDictionary>

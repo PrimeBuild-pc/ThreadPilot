@@ -6,6 +6,7 @@ namespace ThreadPilot.Services
     using System;
     using System.IO;
     using System.Runtime.InteropServices;
+    using Microsoft.Win32.SafeHandles;
     using System.Security.Cryptography;
     using System.Security.Cryptography.X509Certificates;
 
@@ -57,6 +58,13 @@ namespace ThreadPilot.Services
         private const int TrustNoSignature = unchecked((int)0x800B0100);
         private const int CertERevocationFailure = unchecked((int)0x800B010E);
         private const int CryptERevocationOffline = unchecked((int)0x80092013);
+        private const uint RevokeNone = 0;
+        private const uint RevocationCheckNone = 0x10;
+        private const uint CacheOnlyUrlRetrieval = 0x1000;
+        private const int TrustBadDigest = unchecked((int)0x80096010);
+        private const int TrustExplicitDistrust = unchecked((int)0x800B0111);
+        private const int CertERevoked = unchecked((int)0x800B010C);
+        private const int CryptERevoked = unchecked((int)0x80092010);
 
         public AuthenticodeTrustResult VerifyImage(string installerPath)
         {
@@ -72,7 +80,7 @@ namespace ThreadPilot.Services
 
             try
             {
-                var trustStatus = VerifyAuthenticodeImage(installerPath);
+                var trustStatus = VerifyAuthenticodeImage(installerPath, RevokeWholeChain, RevocationCheckChainExcludeRoot);
                 if (trustStatus == TrustNoSignature ||
                     trustStatus == CertERevocationFailure ||
                     trustStatus == CryptERevocationOffline)
@@ -110,7 +118,66 @@ namespace ThreadPilot.Services
             }
         }
 
-        private static int VerifyAuthenticodeImage(string installerPath)
+        /// <summary>
+        /// Judges the signature of a program without touching the network, counting Windows catalog signatures
+        /// too: most system files have no signature of their own. Used only by the "processes to check" marker.
+        /// </summary>
+        public static ProcessSignatureState InspectOffline(string path)
+        {
+            try
+            {
+                using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+                var status = VerifyAuthenticodeImage(path, RevokeNone, RevocationCheckNone | CacheOnlyUrlRetrieval);
+                return status switch
+                {
+                    TrustSuccess => ProcessSignatureState.Valid,
+                    TrustBadDigest or TrustExplicitDistrust or CertERevoked or CryptERevoked => ProcessSignatureState.Invalid,
+                    TrustNoSignature => InspectCatalogs(file.SafeFileHandle),
+                    _ => ProcessSignatureState.Unknown,
+                };
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or DllNotFoundException or EntryPointNotFoundException)
+            {
+                return ProcessSignatureState.Unknown;
+            }
+        }
+
+        // Only administrators can add a catalog, so a file whose hash one of them lists is signed and unchanged.
+        private static ProcessSignatureState InspectCatalogs(SafeFileHandle file)
+        {
+            foreach (var algorithm in new[] { "SHA256", "SHA1" })
+            {
+                if (!CryptCATAdminAcquireContext2(out var admin, nint.Zero, algorithm, nint.Zero, 0))
+                {
+                    return ProcessSignatureState.Unknown;
+                }
+
+                try
+                {
+                    var hash = new byte[64];
+                    var length = (uint)hash.Length;
+                    if (!CryptCATAdminCalcHashFromFileHandle2(admin, file, ref length, hash, 0))
+                    {
+                        return ProcessSignatureState.Unknown;
+                    }
+
+                    var catalog = CryptCATAdminEnumCatalogFromHash(admin, hash, length, 0, nint.Zero);
+                    if (catalog != nint.Zero)
+                    {
+                        _ = CryptCATAdminReleaseCatalogContext(admin, catalog, 0);
+                        return ProcessSignatureState.Valid;
+                    }
+                }
+                finally
+                {
+                    _ = CryptCATAdminReleaseContext(admin, 0);
+                }
+            }
+
+            return ProcessSignatureState.Unsigned;
+        }
+
+        private static int VerifyAuthenticodeImage(string installerPath, uint revocationChecks, uint providerFlags)
         {
             var filePath = Marshal.StringToHGlobalUni(Path.GetFullPath(installerPath));
             nint fileInfo = nint.Zero;
@@ -119,10 +186,10 @@ namespace ThreadPilot.Services
             {
                 StructSize = (uint)Marshal.SizeOf<WinTrustData>(),
                 UiChoice = UiChoiceNone,
-                RevocationChecks = RevokeWholeChain,
+                RevocationChecks = revocationChecks,
                 UnionChoice = ChoiceFile,
                 StateAction = StateActionVerify,
-                ProviderFlags = RevocationCheckChainExcludeRoot,
+                ProviderFlags = providerFlags,
             };
 
             try
@@ -174,6 +241,40 @@ namespace ThreadPilot.Services
             nint windowHandle,
             [MarshalAs(UnmanagedType.LPStruct)] Guid actionId,
             nint trustData);
+
+        [DllImport("wintrust.dll", CharSet = CharSet.Unicode, ExactSpelling = true, SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool CryptCATAdminAcquireContext2(
+            out nint catAdmin,
+            nint subsystem,
+            string hashAlgorithm,
+            nint strongHashPolicy,
+            uint flags);
+
+        [DllImport("wintrust.dll", ExactSpelling = true, SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool CryptCATAdminCalcHashFromFileHandle2(
+            nint catAdmin,
+            SafeFileHandle file,
+            ref uint hashLength,
+            byte[] hash,
+            uint flags);
+
+        [DllImport("wintrust.dll", ExactSpelling = true, SetLastError = true)]
+        private static extern nint CryptCATAdminEnumCatalogFromHash(
+            nint catAdmin,
+            byte[] hash,
+            uint hashLength,
+            uint flags,
+            nint previousCatalog);
+
+        [DllImport("wintrust.dll", ExactSpelling = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool CryptCATAdminReleaseCatalogContext(nint catAdmin, nint catalog, uint flags);
+
+        [DllImport("wintrust.dll", ExactSpelling = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool CryptCATAdminReleaseContext(nint catAdmin, uint flags);
 
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
         private struct WinTrustFileInfo

@@ -1781,4 +1781,17 @@
     <sys:String x:Key="PowerMode_Unchanged">Nicht ändern</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Energiemodus: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows hat den Energiemodus nicht geändert.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggle">Zu prüfende Prozesse hervorheben</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggleTooltip">Markiert Prozesse, die einen genaueren Blick verdienen. Alles wird auf diesem PC geprüft; nichts wird gesendet.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWhy">Warum markiert?</sys:String>
+    <sys:String x:Key="ProcessView_AttentionTrust">Dieser Datei vertrauen</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWarning">Warnung</sys:String>
+    <sys:String x:Key="ProcessView_AttentionReview">Zu prüfen</sys:String>
+    <sys:String x:Key="ProcessView_AttentionSystemName">Trägt den Namen eines Windows-Prozesses, wird aber aus einem anderen Ordner ausgeführt.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionInvalidSignature">Die digitale Signatur ist ungültig: Die Datei wurde möglicherweise verändert.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionRecycleBin">Wird aus dem Papierkorb ausgeführt.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDoubleExtension">Der Dateiname hat zwei Endungen und kann deshalb wie ein Dokument wirken.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedTemp">Hat keine digitale Signatur und wird aus einem temporären Ordner ausgeführt.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedConnected">Hat keine digitale Signatur, wird aus einem für Benutzer beschreibbaren Ordner ausgeführt und ist mit dem Internet verbunden.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDisclaimer">Dies ist kein Virenscan: Es sind nur Gründe für eine genauere Prüfung.</sys:String>
 </ResourceDictionary>

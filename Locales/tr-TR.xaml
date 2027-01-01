@@ -1781,4 +1781,17 @@
     <sys:String x:Key="PowerMode_Unchanged">Olduğu gibi bırak</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Güç modu: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows güç modunu değiştirmedi.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggle">Kontrol edilecek işlemleri vurgula</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggleTooltip">Daha yakından bakılması gereken işlemleri işaretler. Her şey bu bilgisayarda denetlenir; hiçbir şey gönderilmez.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWhy">Neden işaretlendi</sys:String>
+    <sys:String x:Key="ProcessView_AttentionTrust">Bu dosyaya güven</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWarning">Uyarı</sys:String>
+    <sys:String x:Key="ProcessView_AttentionReview">Kontrol edilmeli</sys:String>
+    <sys:String x:Key="ProcessView_AttentionSystemName">Bir Windows işleminin adını taşıyor ama başka bir klasörden çalışıyor.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionInvalidSignature">Dijital imza geçerli değil: dosya değiştirilmiş olabilir.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionRecycleBin">Geri Dönüşüm Kutusu'ndan çalışıyor.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDoubleExtension">Dosya adında iki uzantı var; belge gibi görünebilir.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedTemp">Dijital imzası yok ve geçici bir klasörden çalışıyor.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedConnected">Dijital imzası yok, kullanıcıların yazabildiği bir klasörden çalışıyor ve internete bağlı.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDisclaimer">Bu bir virüs taraması değildir: yalnızca daha yakından bakmak için nedenlerdir.</sys:String>
 </ResourceDictionary>

@@ -1781,4 +1781,17 @@
     <sys:String x:Key="PowerMode_Unchanged">変更しない</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">電源モード: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows は電源モードを変更しませんでした。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggle">確認が必要なプロセスを強調表示</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggleTooltip">詳しく確認したほうがよいプロセスに印を付けます。確認はすべてこの PC 上で行われ、何も送信されません。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWhy">印が付いた理由</sys:String>
+    <sys:String x:Key="ProcessView_AttentionTrust">このファイルを信頼する</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWarning">警告</sys:String>
+    <sys:String x:Key="ProcessView_AttentionReview">要確認</sys:String>
+    <sys:String x:Key="ProcessView_AttentionSystemName">Windows のプロセスと同じ名前ですが、別のフォルダーから実行されています。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionInvalidSignature">デジタル署名が無効です。ファイルが変更された可能性があります。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionRecycleBin">ごみ箱から実行されています。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDoubleExtension">ファイル名に拡張子が 2 つあり、文書に見せかけることができます。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedTemp">デジタル署名がなく、一時フォルダーから実行されています。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedConnected">デジタル署名がなく、ユーザーが書き込めるフォルダーから実行され、インターネットに接続しています。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDisclaimer">これはウイルス検査ではありません。詳しく調べるきっかけを示すだけです。</sys:String>
 </ResourceDictionary>

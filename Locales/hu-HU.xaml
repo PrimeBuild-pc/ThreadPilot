@@ -1781,4 +1781,17 @@
     <sys:String x:Key="PowerMode_Unchanged">Maradjon így</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Energiagazdálkodási mód: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">A Windows nem módosította az energiagazdálkodási módot.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggle">Ellenőrzendő folyamatok kiemelése</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggleTooltip">Megjelöli a figyelmet érdemlő folyamatokat. Minden ellenőrzés ezen a gépen történik; semmit sem küld el.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWhy">Miért van megjelölve</sys:String>
+    <sys:String x:Key="ProcessView_AttentionTrust">Megbízom ebben a fájlban</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWarning">Figyelmeztetés</sys:String>
+    <sys:String x:Key="ProcessView_AttentionReview">Ellenőrzendő</sys:String>
+    <sys:String x:Key="ProcessView_AttentionSystemName">Egy Windows-folyamat nevét viseli, de másik mappából fut.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionInvalidSignature">A digitális aláírás érvénytelen: lehet, hogy a fájlt módosították.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionRecycleBin">A Lomtárból fut.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDoubleExtension">A fájlnévnek két kiterjesztése van, ezért dokumentumnak tűnhet.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedTemp">Nincs digitális aláírása, és ideiglenes mappából fut.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedConnected">Nincs digitális aláírása, a felhasználók által írható mappából fut, és csatlakozik az internethez.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDisclaimer">Ez nem víruskeresés: csak okok arra, hogy alaposabban megnézze.</sys:String>
 </ResourceDictionary>

@@ -1781,4 +1781,17 @@
     <sys:String x:Key="PowerMode_Unchanged">Leave as it is</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Power mode: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows did not change the power mode.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggle">Highlight processes to check</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggleTooltip">Marks processes that deserve a closer look. Everything is checked on this PC; nothing is sent anywhere.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWhy">Why is it flagged</sys:String>
+    <sys:String x:Key="ProcessView_AttentionTrust">Trust this file</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWarning">Warning</sys:String>
+    <sys:String x:Key="ProcessView_AttentionReview">To check</sys:String>
+    <sys:String x:Key="ProcessView_AttentionSystemName">Has the name of a Windows process but runs from another folder.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionInvalidSignature">The digital signature is not valid: the file may have been changed.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionRecycleBin">Runs from the Recycle Bin.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDoubleExtension">The file name has two extensions, so it can pass for a document.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedTemp">Has no digital signature and runs from a temporary folder.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedConnected">Has no digital signature, runs from a folder any user can write to, and is connected to the internet.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDisclaimer">This is not a virus scan: these are only reasons to take a closer look.</sys:String>
 </ResourceDictionary>

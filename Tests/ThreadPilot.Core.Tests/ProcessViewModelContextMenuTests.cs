@@ -848,6 +848,47 @@ namespace ThreadPilot.Core.Tests
             return coordinator;
         }
 
+        [Fact]
+        public async Task ProcessesToCheck_AreMarkedOnlyWhenAskedAndStayTrustedUntilTheFileChanges()
+        {
+            var assessment = new ProcessAttentionAssessment(ProcessAttentionReasons.UnsignedInTemp, "AAAA");
+            var attention = new Mock<IProcessAttentionService>();
+            attention.Setup(service => service.GetProcessIdsWithPublicConnections()).Returns(new HashSet<int>());
+            attention.Setup(service => service.Evaluate(It.IsAny<string>(), It.IsAny<bool>())).Returns(() => assessment);
+            var viewModel = CreateViewModel(CreateProcessService().Object, processAttentionService: attention.Object);
+            var process = CreateProcess(path: @"C:\Temp\trust-me.exe");
+            viewModel.Processes = new ObservableCollection<ProcessModel> { process };
+
+            try
+            {
+                await viewModel.ScheduleAttentionScan();
+                Assert.False(viewModel.HighlightProcessesToCheck);
+                Assert.False(process.NeedsAttention);
+                attention.Verify(service => service.Evaluate(It.IsAny<string>(), It.IsAny<bool>()), Times.Never);
+
+                viewModel.HighlightProcessesToCheck = true;
+                await viewModel.ScheduleAttentionScan();
+                Assert.Equal(ProcessAttentionLevel.Review, process.AttentionLevel);
+                Assert.Contains("temporary folder", process.AttentionText);
+
+                await viewModel.TrustContextProcessCommand.ExecuteAsync(process);
+                await viewModel.ScheduleAttentionScan();
+                Assert.False(process.NeedsAttention);
+
+                assessment = assessment with { Sha256 = "BBBB" };
+                await viewModel.ScheduleAttentionScan();
+                Assert.True(process.NeedsAttention);
+
+                viewModel.HighlightProcessesToCheck = false;
+                Assert.False(process.NeedsAttention);
+                Assert.Null(process.AttentionText);
+            }
+            finally
+            {
+                UiStateStore.Update(s => s with { HighlightProcessesToCheck = false, TrustedProcesses = null });
+            }
+        }
+
         private static ProcessViewModel CreateViewModel(
             IProcessService processService,
             IProcessAffinityApplyCoordinator? processAffinityApplyCoordinator = null,
@@ -859,7 +900,8 @@ namespace ThreadPilot.Core.Tests
             IEnhancedLoggingService? enhancedLoggingService = null,
             IActivityAuditService? activityAuditService = null,
             IVirtualizedProcessService? virtualizedProcessService = null,
-            IProcessIoSampler? processIoSampler = null)
+            IProcessIoSampler? processIoSampler = null,
+            IProcessAttentionService? processAttentionService = null)
         {
             if (virtualizedProcessService == null)
             {
@@ -899,7 +941,8 @@ namespace ThreadPilot.Core.Tests
                 processRuleCreationService: processRuleCreationService,
                 clipboardSetter: clipboardSetter,
                 executableLocationOpener: executableLocationOpener,
-                processIoSampler: processIoSampler);
+                processIoSampler: processIoSampler,
+                processAttentionService: processAttentionService);
         }
 
         private static ProcessModel CreateProcess(

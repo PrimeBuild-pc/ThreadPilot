@@ -1781,4 +1781,17 @@
     <sys:String x:Key="PowerMode_Unchanged">保持不變</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">電源模式：{0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows 未變更電源模式。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggle">醒目提示需要檢查的處理程序</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggleTooltip">標記值得仔細查看的處理程序。所有檢查都在本機完成，不會傳送任何內容。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWhy">為何被標記</sys:String>
+    <sys:String x:Key="ProcessView_AttentionTrust">信任此檔案</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWarning">警告</sys:String>
+    <sys:String x:Key="ProcessView_AttentionReview">待檢查</sys:String>
+    <sys:String x:Key="ProcessView_AttentionSystemName">使用了 Windows 處理程序的名稱，但從其他資料夾執行。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionInvalidSignature">數位簽章無效：檔案可能已遭變更。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionRecycleBin">從資源回收筒執行。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDoubleExtension">檔案名稱有兩個副檔名，可能偽裝成文件。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedTemp">沒有數位簽章，且從暫存資料夾執行。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedConnected">沒有數位簽章，從使用者可寫入的資料夾執行，並已連線到網際網路。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDisclaimer">這不是病毒掃描，只是提醒您值得進一步查看的原因。</sys:String>
 </ResourceDictionary>
