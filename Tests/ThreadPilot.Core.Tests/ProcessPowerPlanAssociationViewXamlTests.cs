@@ -189,6 +189,15 @@ namespace ThreadPilot.Core.Tests
             Assert.Null(failure);
         }
 
+        // Escape closes the popup only if the keyboard is in it: left on the button outside, it would close the row.
+        [Fact]
+        public void TheColourPopup_TakesTheKeyboardWhenItOpens()
+        {
+            var popup = View.Descendants().Single(element => element.Name.LocalName == "Popup"
+                && element.Descendants().Any(child => child.Name.LocalName == "ColorTagPicker"));
+            Assert.Equal("ColorPopup_Opened", (string?)popup.Attribute("Opened"));
+        }
+
         [Theory]
         [InlineData("en-US")]
         [InlineData("it-IT")]

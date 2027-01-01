@@ -404,6 +404,15 @@ namespace ThreadPilot.Views
         private void FocusName(RuleRowViewModel row) =>
             this.Dispatcher.BeginInvoke(DispatcherPriority.Background, () => this.NameButton(row)?.Focus());
 
+        // A popup does not take the keyboard by itself: without this, Escape would close the row instead.
+        private void ColorPopup_Opened(object? sender, EventArgs e)
+        {
+            if (sender is System.Windows.Controls.Primitives.Popup { Child: UIElement content })
+            {
+                this.Dispatcher.BeginInvoke(DispatcherPriority.Input, () => content.MoveFocus(new TraversalRequest(FocusNavigationDirection.First)));
+            }
+        }
+
         // A popup does not close on Escape by itself.
         private void ColorPopup_PreviewKeyDown(object sender, KeyEventArgs e)
         {

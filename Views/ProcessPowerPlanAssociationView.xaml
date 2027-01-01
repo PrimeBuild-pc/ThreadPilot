@@ -281,7 +281,7 @@
                                     </TextBlock>
                                 </ToggleButton>
                                 <Popup IsOpen="{Binding IsChecked, ElementName=ColorButton, Mode=TwoWay}" PlacementTarget="{Binding ElementName=ColorButton}"
-                                       StaysOpen="False" AllowsTransparency="True">
+                                       StaysOpen="False" AllowsTransparency="True" Opened="ColorPopup_Opened">
                                     <Border PreviewKeyDown="ColorPopup_PreviewKeyDown" Padding="12" Margin="0,2,8,8" MaxWidth="320" Background="{DynamicResource PopupBackgroundBrush}"
                                             BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6">
                                         <views:ColorTagPicker Color="{Binding Color, Mode=TwoWay}"/>
