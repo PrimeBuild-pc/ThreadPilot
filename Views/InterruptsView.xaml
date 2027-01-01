@@ -99,7 +99,7 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel>
-                <TextBlock Text="{DynamicResource InterruptsView_Title}" Style="{StaticResource PageTitleTextStyle}" Margin="0,0,0,4"/>
+                <TextBlock Text="{DynamicResource InterruptsView_Title}" Style="{StaticResource PageTitleTextStyle}" TextWrapping="Wrap" Margin="0,0,0,4"/>
                 <TextBlock Text="{DynamicResource InterruptsView_Subtitle}" Style="{StaticResource PageSubtitleTextStyle}"/>
                 <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource HintTextStyle}" Margin="0,6,0,0"
                            Visibility="{Binding StatusMessage, Converter={StaticResource StringToVisibilityConverter}}"/>
@@ -121,7 +121,7 @@
         </Grid>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-            <StackPanel Margin="0,0,12,12">
+            <StackPanel Margin="0,0,12,12" SizeChanged="Content_SizeChanged">
 
                 <!-- Banners -->
                 <Border Style="{StaticResource InterruptBannerStyle}"
@@ -150,7 +150,7 @@
                 </Border>
 
                 <!-- Summary tiles -->
-                <UniformGrid Columns="4" Margin="0,0,-12,0">
+                <UniformGrid x:Name="SummaryTiles" Columns="4" Margin="0,0,-12,0">
                     <Border>
                         <Border.Style>
                             <Style TargetType="Border" BasedOn="{StaticResource TileStyle}">
@@ -213,7 +213,7 @@
                 <!-- Verdict and actions that need a measurement -->
                 <Border Style="{StaticResource InterruptCardStyle}">
                     <DockPanel>
-                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
+                        <StackPanel x:Name="VerdictActions" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
                                     Visibility="{Binding HasMeasurement, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <Button Content="{DynamicResource InterruptsView_ResetBaseline}" Command="{Binding ResetBaselineCommand}" Margin="12,0,8,0"/>
                             <ui:Button Appearance="Primary" Icon="{ui:SymbolIcon ArrowSplit24}" Content="{DynamicResource InterruptsView_ShowLayout}"
@@ -235,14 +235,18 @@
                         <ColumnDefinition Width="12"/>
                         <ColumnDefinition Width="2*"/>
                     </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-                    <Border Style="{StaticResource InterruptCardStyle}">
+                    <Border x:Name="CpuLoadCard" Style="{StaticResource InterruptCardStyle}">
                         <StackPanel>
                             <DockPanel>
                                 <ComboBox DockPanel.Dock="Right" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}" DisplayMemberPath="Label"
                                           MinWidth="170" AutomationProperties.Name="{DynamicResource InterruptsView_SortBy}"/>
                                 <TextBlock DockPanel.Dock="Right" Text="{DynamicResource InterruptsView_SortBy}" Style="{StaticResource HintTextStyle}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <TextBlock Text="{DynamicResource InterruptsView_LoadTitle}" Style="{StaticResource SectionTitleStyle}" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource InterruptsView_LoadTitle}" Style="{StaticResource SectionTitleStyle}" TextWrapping="Wrap" VerticalAlignment="Center"/>
                             </DockPanel>
                             <TextBlock Text="{DynamicResource InterruptsView_LoadDescription}" Style="{StaticResource HintTextStyle}" Margin="0,4,0,0"/>
                             <StackPanel Orientation="Horizontal" Margin="0,8,0,6">
@@ -259,7 +263,7 @@
                                 <Button Content="{DynamicResource InterruptsView_ShowLayout}" Command="{Binding ShowLayoutCommand}" HorizontalAlignment="Left" Margin="0,6,0,0"
                                         IsEnabled="{Binding IsSampling, Converter={StaticResource InverseBooleanConverter}}"/>
                             </StackPanel>
-                            <ItemsControl ItemsSource="{Binding CpuLoads}">
+                            <ItemsControl Grid.IsSharedSizeScope="True" ItemsSource="{Binding CpuLoads}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <Border CornerRadius="4" Padding="4,2">
@@ -276,9 +280,9 @@
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="56"/>
-                                                    <ColumnDefinition Width="300"/>
+                                                    <ColumnDefinition Width="*" MaxWidth="300"/>
                                                     <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto" SharedSizeGroup="CpuLoadDelta"/>
                                                 </Grid.ColumnDefinitions>
                                                 <TextBlock Text="{Binding CpuText}" VerticalAlignment="Center">
                                                     <TextBlock.Style>
@@ -296,13 +300,16 @@
                                                         </Style>
                                                     </TextBlock.Style>
                                                 </TextBlock>
-                                                <Border Grid.Column="1" Height="12" CornerRadius="2" Background="{DynamicResource BorderSubtleBrush}" VerticalAlignment="Center" Margin="0,0,8,0" ClipToBounds="True">
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <Rectangle Width="{Binding ProgramsWidth}" Fill="{DynamicResource AccentFillColorDefaultBrush}"/>
-                                                        <Rectangle Width="{Binding DriverWidth}" Fill="{DynamicResource WarningTextBrush}"/>
-                                                    </StackPanel>
-                                                </Border>
-                                                <TextBlock Grid.Column="2" Text="{Binding DetailText}" Style="{StaticResource HintTextStyle}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                                <!-- The bar is drawn 292 wide and shrinks with the window, so the figures keep their room. -->
+                                                <Viewbox Grid.Column="1" Stretch="Fill" Height="12" VerticalAlignment="Center" Margin="0,0,8,0">
+                                                    <Border Width="292" Height="12" CornerRadius="2" Background="{DynamicResource BorderSubtleBrush}" ClipToBounds="True">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Rectangle Width="{Binding ProgramsWidth}" Fill="{DynamicResource AccentFillColorDefaultBrush}"/>
+                                                            <Rectangle Width="{Binding DriverWidth}" Fill="{DynamicResource WarningTextBrush}"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </Viewbox>
+                                                <TextBlock Grid.Column="2" Text="{Binding DetailText}" Style="{StaticResource HintTextStyle}" VerticalAlignment="Center"/>
                                                 <TextBlock Grid.Column="3" DataContext="{Binding Delta}" Style="{StaticResource DeltaTextStyle}"/>
                                             </Grid>
                                             <StackPanel Margin="56,2,0,6" Visibility="{Binding DataContext.ShowPlacement, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource BooleanToVisibilityConverter}}">
@@ -329,7 +336,7 @@
                         </StackPanel>
                     </Border>
 
-                    <Border Grid.Column="2" Style="{StaticResource InterruptCardStyle}">
+                    <Border x:Name="DriversCard" Grid.Column="2" Style="{StaticResource InterruptCardStyle}">
                         <StackPanel>
                             <TextBlock Text="{DynamicResource InterruptsView_DriversTitle}" Style="{StaticResource SectionTitleStyle}"/>
                             <TextBlock Text="{DynamicResource InterruptsView_DriversDescription}" Style="{StaticResource HintTextStyle}" Margin="0,4,0,8"/>
@@ -397,13 +404,13 @@
                                 <DataTemplate>
                                     <Border BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="4" Padding="10,8" Margin="0,0,8,8">
                                         <StackPanel>
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                            <WrapPanel>
+                                                <TextBlock Text="{Binding Name}" TextWrapping="Wrap" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                                 <Border Style="{StaticResource ChipStyle}" Background="{DynamicResource SoftSelectionBackgroundBrush}" BorderBrush="Transparent"
                                                         Visibility="{Binding IsManaged, Converter={StaticResource BooleanToVisibilityConverter}}">
                                                     <TextBlock Text="{DynamicResource InterruptsView_ManagedBadge}" FontSize="11" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                                 </Border>
-                                            </StackPanel>
+                                            </WrapPanel>
                                             <TextBlock Text="{Binding StateText}" Style="{StaticResource HintTextStyle}" Margin="0,2,0,0"/>
                                             <TextBlock Text="{Binding SuggestedText}" Style="{StaticResource HintTextStyle}" Foreground="{DynamicResource SuccessTextBrush}"
                                                        Visibility="{Binding SuggestedText, Converter={StaticResource StringToVisibilityConverter}}"/>
