@@ -147,19 +147,19 @@
 
         <DataTemplate x:Key="PriorityEditorTemplate">
             <ComboBox Style="{StaticResource ValueComboBoxStyle}" ItemsSource="{Binding DataContext.PriorityOptions, ElementName=Page}"
-                      SelectedValuePath="Value" SelectedValue="{Binding PriorityChoice}"
+                      SelectedValuePath="Value" SelectedValue="{Binding PriorityChoice}" ToolTip="{Binding SelectedItem.Label, RelativeSource={RelativeSource Self}}"
                       AutomationProperties.Name="{DynamicResource Rules_ColPriority}"/>
         </DataTemplate>
 
         <DataTemplate x:Key="PlanEditorTemplate">
             <StackPanel>
                 <ComboBox Style="{StaticResource ValueComboBoxStyle}" ItemsSource="{Binding DataContext.PlanOptions, ElementName=Page}"
-                          SelectedValuePath="Value" SelectedValue="{Binding PlanChoice}" AutomationProperties.Name="{DynamicResource Rules_ColPlan}"/>
+                          SelectedValuePath="Value" SelectedValue="{Binding PlanChoice}" ToolTip="{Binding SelectedItem.Label, RelativeSource={RelativeSource Self}}" AutomationProperties.Name="{DynamicResource Rules_ColPlan}"/>
                 <TextBlock Style="{StaticResource PlanStateStyle}" Text="{Binding PlanCaption}"/>
                 <StackPanel Visibility="{Binding DataContext.IsPowerModeSupported, ElementName=Page, Converter={StaticResource BoolToVisibilityConverter}}">
                     <TextBlock Style="{StaticResource RowCaptionStyle}" Margin="0,6,0,0" Text="{DynamicResource Rules_EnergyMode}"/>
                     <ComboBox Style="{StaticResource ValueComboBoxStyle}" ItemsSource="{Binding DataContext.PowerModeOptions, ElementName=Page}"
-                              SelectedValuePath="Value" SelectedValue="{Binding ModeChoice}" AutomationProperties.Name="{DynamicResource Rules_EnergyMode}"/>
+                              SelectedValuePath="Value" SelectedValue="{Binding ModeChoice}" ToolTip="{Binding SelectedItem.Label, RelativeSource={RelativeSource Self}}" AutomationProperties.Name="{DynamicResource Rules_EnergyMode}"/>
                 </StackPanel>
             </StackPanel>
         </DataTemplate>
