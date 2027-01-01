@@ -108,7 +108,7 @@ namespace ThreadPilot.ViewModels
                     draft.GameBoostBackgroundProcesses = [.. draft.GameBoostBackgroundProcesses, name];
                 }
             });
-            await this.LogUserActionAsync("GameBoostSettingsChanged", $"Game Boost background list: added {name}", "GameBoost");
+            await this.LogUserActionAsync("GameBoostSettingsChanged", UiText.Text("Activity_BackgroundAdded", "Game Boost background list: added {0}", name), "GameBoost");
             return UiText.Text(
                 settings.Settings.GameBoostEnabled ? "Msg_Performance_AddedToBackground" : "Msg_Performance_AddedToBackgroundOff",
                 settings.Settings.GameBoostEnabled

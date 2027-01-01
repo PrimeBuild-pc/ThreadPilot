@@ -1,6 +1,7 @@
 namespace ThreadPilot.Services
 {
     using System.Diagnostics;
+    using ThreadPilot.Helpers;
     using ThreadPilot.Models;
 
     /// <summary>One delayed hard-affinity check per process, independent of priority verification.</summary>
@@ -114,7 +115,7 @@ namespace ThreadPilot.Services
                 var label = $"{live.Name} (PID {id}) +{rule.AffinityVerificationDelaySeconds}s";
                 if (before == target)
                 {
-                    await audit.LogInfoAsync("Rules", $"{label} affinity verified: 0x{target:X}.").ConfigureAwait(false);
+                    await audit.LogInfoAsync("Rules", UiText.Text("Msg_Affinity_Verified", "{0} affinity verified: {1}.", label, $"0x{target:X}")).ConfigureAwait(false);
                     return null;
                 }
 
@@ -128,11 +129,11 @@ namespace ThreadPilot.Services
                 var result = await affinity.ApplyAsync(live, target, CpuAssignmentMode.AffinityMask).ConfigureAwait(false);
                 if (result.Success && result.VerifiedMask == target)
                 {
-                    await audit.LogSuccessAsync("Rules", $"{label} affinity restored: 0x{before:X} -> 0x{target:X}.").ConfigureAwait(false);
+                    await audit.LogSuccessAsync("Rules", UiText.Text("Msg_Affinity_Restored", "{0} affinity restored: {1} -> {2}.", label, $"0x{before:X}", $"0x{target:X}")).ConfigureAwait(false);
                     return null;
                 }
 
-                await audit.LogWarningAsync("Rules", $"{label} affinity restore failed: 0x{before:X} -> 0x{target:X}.", result.Message).ConfigureAwait(false);
+                await audit.LogWarningAsync("Rules", UiText.Text("Msg_Affinity_RestoreFailed", "{0} affinity restore failed: {1} -> {2}.", label, $"0x{before:X}", $"0x{target:X}"), result.Message).ConfigureAwait(false);
                 return result.Message;
             }
             finally

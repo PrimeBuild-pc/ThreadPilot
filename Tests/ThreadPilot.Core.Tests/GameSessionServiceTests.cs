@@ -757,7 +757,7 @@ namespace ThreadPilot.Core.Tests
             await service.StopAsync();
 
             var messages = (await this.audit.GetEntriesAsync()).Select(entry => entry.Message).ToList();
-            Assert.Contains("Game: priority left at BelowNormal", messages);
+            Assert.Contains("Game: priority left at Below Normal", messages);
             Assert.Contains("Restored 3 change(s) left by an unexpected close", messages);
         }
 

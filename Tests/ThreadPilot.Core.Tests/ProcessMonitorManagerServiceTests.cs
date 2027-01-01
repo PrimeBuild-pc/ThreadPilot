@@ -1485,13 +1485,110 @@ namespace ThreadPilot.Core.Tests
             Assert.True(manager.PowerLineChanged(now));
         }
 
+        [Fact]
+
+        public async Task RulePlanChanges_AreListedInActivity()
+
+        {
+
+            var processMonitor = new FakeProcessMonitorService();
+
+            var plans = new PowerPlanState();
+
+            var activity = new ActivityAuditService(NullLogger<ActivityAuditService>.Instance);
+
+            using var manager = CreatePowerPlanManager(processMonitor, plans, CreateProcessService(), activity: activity);
+
+            var game = new ProcessModel { ProcessId = 10, Name = "game" };
+
+
+
+            await manager.StartAsync();
+
+            processMonitor.RaiseProcessStarted(game);
+
+            await plans.GameApplied.Task.WaitAsync(TimeSpan.FromSeconds(10));
+
+            processMonitor.RaiseProcessStopped(game);
+
+            await plans.DefaultRestored.Task.WaitAsync(TimeSpan.FromSeconds(10));
+
+            await WaitForEntriesAsync(activity, 2);
+
+
+
+            var entries = (await activity.GetEntriesAsync()).Reverse().ToList();
+
+            Assert.All(entries, entry => Assert.Equal("Power Plans", entry.Category));
+
+            Assert.All(entries, entry => Assert.Equal(ActivityAuditSeverity.Success, entry.Severity));
+
+            Assert.Equal("Power plan changed to plan-game-name for game", entries[0].Message);
+
+            Assert.Equal("Power plan put back to balanced-name: no rule asks for another one", entries[1].Message);
+
+        }
+
+
+
+        [Fact]
+
+        public async Task RefusedRulePlanChange_IsListedInActivityOnce()
+
+        {
+
+            var plans = new PowerPlanState();
+
+            plans.Service.Setup(x => x.SetActivePowerPlanByGuidAsync("plan-game", true)).ReturnsAsync(false);
+
+            var processMonitor = new FakeProcessMonitorService { RunningProcesses = { new ProcessModel { ProcessId = 10, Name = "game" } } };
+
+            var activity = new ActivityAuditService(NullLogger<ActivityAuditService>.Instance);
+
+            using var manager = CreatePowerPlanManager(processMonitor, plans, CreateProcessService(), activity: activity);
+
+
+
+            await manager.StartAsync();
+
+            await manager.EvaluateCurrentProcessesAsync();
+
+
+
+            var entry = Assert.Single(await activity.GetEntriesAsync());
+
+            Assert.Equal(ActivityAuditSeverity.Error, entry.Severity);
+
+            Assert.Equal("Could not change the power plan to plan-game-name", entry.Message);
+
+        }
+
+
+
+        private static async Task WaitForEntriesAsync(ActivityAuditService activity, int count)
+
+        {
+
+            for (var attempt = 0; attempt < 200 && (await activity.GetEntriesAsync()).Count < count; attempt++)
+
+            {
+
+                await Task.Delay(10);
+
+            }
+
+        }
+
+
+
         private static ProcessMonitorManagerService CreatePowerPlanManager(
             FakeProcessMonitorService processMonitor,
             PowerPlanState powerPlans,
             Mock<IProcessService> processService,
             int delayMs = 0,
             ProcessPowerPlanAssociation? additionalAssociation = null,
-            string defaultPlanGuid = "balanced")
+            string defaultPlanGuid = "balanced",
+            IActivityAuditService? activity = null)
         {
             var configuration = new ProcessMonitorConfiguration
             {
@@ -1508,7 +1605,7 @@ namespace ThreadPilot.Core.Tests
             processService.Setup(x => x.RefreshProcessInfo(It.IsAny<ProcessModel>())).Returns(Task.CompletedTask);
             return CreateService(
                 processMonitor, CreateAssociationService(configuration), powerPlans.Service,
-                CreateNotificationService(), processService, CreateCoreMaskService(), CreateAffinityApplyService());
+                CreateNotificationService(), processService, CreateCoreMaskService(), CreateAffinityApplyService(), activity: activity);
         }
 
         private static ProcessMonitorManagerService CreateService(
@@ -1523,7 +1620,8 @@ namespace ThreadPilot.Core.Tests
             ILogger<ProcessMonitorManagerService>? logger = null,
             Mock<IEnhancedLoggingService>? enhancedLogger = null,
             ApplicationSettingsModel? settings = null,
-            IPowerModeService? powerModeService = null)
+            IPowerModeService? powerModeService = null,
+            IActivityAuditService? activity = null)
         {
             var resolvedEnhancedLogger = enhancedLogger ?? CreateEnhancedLogger();
 
@@ -1548,7 +1646,8 @@ namespace ThreadPilot.Core.Tests
                 new PowerPlanTransitionGate(TimeSpan.FromSeconds(2), () => DateTimeOffset.UtcNow),
                 logger ?? NullLogger<ProcessMonitorManagerService>.Instance,
                 resolvedEnhancedLogger.Object,
-                powerModeService: powerModeService);
+                powerModeService: powerModeService,
+                activityAuditService: activity);
         }
 
         private static Mock<IEnhancedLoggingService> CreateEnhancedLogger()

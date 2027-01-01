@@ -278,7 +278,7 @@ namespace ThreadPilot.Services
             }
             else if (state.Active && now - state.BelowSince >= window)
             {
-                await this.DeactivateAsync(state, string.Create(CultureInfo.InvariantCulture, $"CPU load stayed below {condition.AbovePercent}% for {condition.Seconds} s")).ConfigureAwait(false);
+                await this.DeactivateAsync(state, UiText.Text("Msg_CpuLoadRule_Below", "CPU load stayed below {0}% for {1} s", condition.AbovePercent, condition.Seconds)).ConfigureAwait(false);
             }
 
             return true;
@@ -288,13 +288,11 @@ namespace ThreadPilot.Services
         {
             var process = state.Process!;
             var target = state.Target!;
-            var observed = string.Create(
-                CultureInfo.InvariantCulture,
-                $"CPU load at or above {target.Condition.AbovePercent}% of all processors for {target.Condition.Seconds} s (last sample {load:0.0}%)");
+            var observed = UiText.Text("Msg_CpuLoadRule_Above", "CPU load at or above {0}% of all processors for {1} s (last sample {2}%)", target.Condition.AbovePercent, target.Condition.Seconds, load.ToString("0.0", CultureInfo.CurrentCulture));
             if (target.Condition.PreviewOnly)
             {
                 state.Active = true;
-                await this.RecordAsync(state, $"Preview: would set {process.Name} to {target.Priority}", observed).ConfigureAwait(false);
+                await this.RecordAsync(state, UiText.Text("Msg_CpuLoadRule_PreviewSet", "Preview: would set {0} to {1}", process.Name, LocalizedTexts.Priority(target.Priority)), observed).ConfigureAwait(false);
                 return;
             }
 
@@ -312,12 +310,12 @@ namespace ThreadPilot.Services
                 state.Previous = previous;
                 state.Written = process.Priority;
                 state.Active = true;
-                await this.RecordAsync(state, $"Set {process.Name} to {process.Priority} (was {previous})", observed).ConfigureAwait(false);
+                await this.RecordAsync(state, UiText.Text("Msg_CpuLoadRule_Set", "Set {0} to {1} (was {2})", process.Name, LocalizedTexts.Priority(process.Priority), LocalizedTexts.Priority(previous)), observed).ConfigureAwait(false);
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
                 state.Done = true; // Refused (protected process, access denied): do not try again every tick.
-                await this.RecordAsync(state, $"Could not set {process.Name} to {target.Priority}: {ex.Message}", observed).ConfigureAwait(false);
+                await this.RecordAsync(state, UiText.Text("Msg_CpuLoadRule_SetFailed", "Could not set {0} to {1}: {2}", process.Name, LocalizedTexts.Priority(target.Priority), ex.Message), observed).ConfigureAwait(false);
             }
         }
 
@@ -333,7 +331,7 @@ namespace ThreadPilot.Services
             var process = state.Process!;
             if (state.Written is not { } written)
             {
-                await this.RecordAsync(state, $"Preview: would restore the priority of {process.Name}", reason).ConfigureAwait(false);
+                await this.RecordAsync(state, UiText.Text("Msg_CpuLoadRule_PreviewRestore", "Preview: would restore the priority of {0}", process.Name), reason).ConfigureAwait(false);
                 return;
             }
 
@@ -348,23 +346,23 @@ namespace ThreadPilot.Services
                 await this.processService.RefreshProcessInfo(process).ConfigureAwait(false);
                 if (process.Priority != written)
                 {
-                    await this.RecordAsync(state, $"Left {process.Name} at {process.Priority}: it was changed after the rule set it", reason).ConfigureAwait(false);
+                    await this.RecordAsync(state, UiText.Text("Msg_CpuLoadRule_Left", "Left {0} at {1}: it was changed after the rule set it", process.Name, LocalizedTexts.Priority(process.Priority)), reason).ConfigureAwait(false);
                     return;
                 }
 
                 await this.processService.SetProcessPriority(process, state.Previous, ProcessPriorityWriteSource.CleanupOrRestore).ConfigureAwait(false);
-                await this.RecordAsync(state, $"Restored {process.Name} to {state.Previous}", reason).ConfigureAwait(false);
+                await this.RecordAsync(state, UiText.Text("Msg_CpuLoadRule_Restored", "Restored {0} to {1}", process.Name, LocalizedTexts.Priority(state.Previous)), reason).ConfigureAwait(false);
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                await this.RecordAsync(state, $"Could not restore the priority of {process.Name}: {ex.Message}", reason).ConfigureAwait(false);
+                await this.RecordAsync(state, UiText.Text("Msg_CpuLoadRule_RestoreFailed", "Could not restore the priority of {0}: {1}", process.Name, ex.Message), reason).ConfigureAwait(false);
             }
         }
 
         private async Task RecordAsync(State state, string outcome, string details)
         {
             var process = state.Process!;
-            var message = $"{outcome} (rule {state.Name}, PID {process.ProcessId})";
+            var message = UiText.Text("Msg_CpuLoadRule_Outcome", "{0} (rule {1}, PID {2})", outcome, state.Name, process.ProcessId);
             try
             {
                 if (this.activityAuditService != null)

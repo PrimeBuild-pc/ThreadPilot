@@ -289,10 +289,12 @@ namespace ThreadPilot.ViewModels
             if (string.Equals(e.PropertyName, nameof(ApplicationSettingsModel.ApplyPersistentRulesOnProcessStart), StringComparison.Ordinal))
             {
                 this.UpdatePendingChangesState();
-                var state = this.Settings.ApplyPersistentRulesOnProcessStart ? "enabled" : "disabled";
+                var message = this.Settings.ApplyPersistentRulesOnProcessStart
+                    ? UiText.Text("Activity_ApplyRulesOn", "[Settings] Apply saved rules at process start enabled.")
+                    : UiText.Text("Activity_ApplyRulesOff", "[Settings] Apply saved rules at process start disabled.");
                 _ = this.LogUserActionAsync(
                     "SettingsChanged",
-                    $"[Settings] Apply saved rules at process start {state}.");
+                    message);
                 return;
             }
 
@@ -318,14 +320,14 @@ namespace ThreadPilot.ViewModels
                 if (logUserAction)
                 {
                     this.SetStatus(this.GetLocalizedString("Settings_StatusThemeChangedFormat", "Theme changed to {0}.", themeName), false);
-                    _ = this.LogUserActionAsync("ThemeChanged", $"Theme changed to {themeName}");
+                    _ = this.LogUserActionAsync("ThemeChanged", UiText.Text("Activity_ThemeChanged", "Theme changed to {0}", themeName));
                 }
             }
             catch (Exception ex)
             {
                 this.ShowLastingStatus(this.GetLocalizedString("Settings_StatusThemeChangeFailedFormat", "Failed to change theme to {0}.", themeName), isError: true);
                 this.Logger.LogError(ex, "Failed to apply theme preference {ThemeName}", themeName);
-                _ = this.LogUserActionAsync("ThemeChangeFailed", $"Failed to change theme to {themeName}: {ex.Message}");
+                _ = this.LogUserActionAsync("ThemeChangeFailed", UiText.Text("Activity_ThemeChangeFailed", "Failed to change theme to {0}: {1}", themeName, ex.Message));
             }
         }
 
@@ -353,14 +355,14 @@ namespace ThreadPilot.ViewModels
                 if (logUserAction)
                 {
                     this.SetStatus(this.GetLocalizedString("Settings_StatusLanguageChangedFormat", "Language changed to {0}.", languageName), false);
-                    _ = this.LogUserActionAsync("LanguageChanged", $"Language changed to {languageName}");
+                    _ = this.LogUserActionAsync("LanguageChanged", UiText.Text("Activity_LanguageChanged", "Language changed to {0}", languageName));
                 }
             }
             catch (Exception ex)
             {
                 this.ShowLastingStatus(this.GetLocalizedString("Settings_StatusLanguageChangeFailed", "Failed to change language."), isError: true);
                 this.Logger.LogError(ex, "Failed to apply language preference {Language}", normalizedLanguage);
-                _ = this.LogUserActionAsync("LanguageChangeFailed", $"Failed to change language to {normalizedLanguage}: {ex.Message}");
+                _ = this.LogUserActionAsync("LanguageChangeFailed", UiText.Text("Activity_LanguageChangeFailed", "Failed to change language to {0}: {1}", normalizedLanguage, ex.Message));
             }
         }
 
@@ -508,7 +510,7 @@ namespace ThreadPilot.ViewModels
                         UiText.Text("Msg_Settings_ApplicationSettingsHaveBeenSaved", "Application settings have been saved successfully"));
                 }
 
-                await this.LogUserActionAsync("SettingsChanged", "Settings saved and applied");
+                await this.LogUserActionAsync("SettingsChanged", UiText.Text("Activity_SettingsSaved", "Settings saved and applied"));
                 this.Logger.LogInformation("Settings saved successfully");
             }
             catch (Exception ex)
@@ -523,7 +525,7 @@ namespace ThreadPilot.ViewModels
                     UiText.Text("Msg_Settings_SettingsError", "Settings Error"),
                     UiText.Text("Msg_Settings_FailedToSaveSettings", "Failed to save settings"),
                     ex);
-                await this.LogUserActionAsync("SettingsChangeFailed", $"Failed to save settings: {ex.Message}");
+                await this.LogUserActionAsync("SettingsChangeFailed", UiText.Text("Activity_SettingsSaveFailed", "Failed to save settings: {0}", ex.Message));
             }
             finally
             {
@@ -549,14 +551,14 @@ namespace ThreadPilot.ViewModels
                 this.UpdatePendingChangesState();
                 this.SetStatus(this.GetLocalizedString("Settings_StatusResetPending", "Settings reset to defaults (not saved yet)"), false);
 
-                await this.LogUserActionAsync("SettingsChanged", "Settings reset to defaults pending save");
+                await this.LogUserActionAsync("SettingsChanged", UiText.Text("Activity_SettingsReset", "Settings reset to defaults pending save"));
                 this.Logger.LogInformation("Settings reset to defaults");
             }
             catch (Exception ex)
             {
                 this.ShowLastingStatus(this.GetLocalizedString("Settings_StatusErrorResettingFormat", "Error resetting settings: {0}", ex.Message), isError: true);
                 this.Logger.LogError(ex, "Error resetting settings");
-                await this.LogUserActionAsync("SettingsChangeFailed", $"Failed to reset settings: {ex.Message}");
+                await this.LogUserActionAsync("SettingsChangeFailed", UiText.Text("Activity_SettingsResetFailed", "Failed to reset settings: {0}", ex.Message));
             }
             finally
             {
@@ -599,7 +601,7 @@ namespace ThreadPilot.ViewModels
                     UiText.Text("Msg_Settings_SettingsAndRulesExportedTo", "Settings and rules exported to {0}", Path.GetFileName(saveDialog.FileName)));
 
                 this.Logger.LogInformation("Configuration bundle exported to {Path}", saveDialog.FileName);
-                await this.LogUserActionAsync("SettingsChanged", "Configuration exported", Path.GetFileName(saveDialog.FileName));
+                await this.LogUserActionAsync("SettingsChanged", UiText.Text("Activity_ConfigurationExported", "Configuration exported"), Path.GetFileName(saveDialog.FileName));
             }
             catch (Exception ex)
             {
@@ -610,7 +612,7 @@ namespace ThreadPilot.ViewModels
                     UiText.Text("Msg_Settings_ExportError", "Export Error"),
                     UiText.Text("Msg_Settings_FailedToExportSettings", "Failed to export settings"),
                     ex);
-                await this.LogUserActionAsync("SettingsChangeFailed", $"Failed to export settings: {ex.Message}");
+                await this.LogUserActionAsync("SettingsChangeFailed", UiText.Text("Activity_ExportSettingsFailed", "Failed to export settings: {0}", ex.Message));
             }
             finally
             {
@@ -677,7 +679,7 @@ namespace ThreadPilot.ViewModels
                         UiText.Text("Msg_Settings_SettingsAndRulesImportedFrom", "Settings and rules imported from {0}", Path.GetFileName(importPath)));
 
                     this.Logger.LogInformation("Configuration bundle imported from {Path}", importPath);
-                    await this.LogUserActionAsync("SettingsChanged", "Configuration bundle imported", Path.GetFileName(importPath));
+                    await this.LogUserActionAsync("SettingsChanged", UiText.Text("Activity_BundleImported", "Configuration bundle imported"), Path.GetFileName(importPath));
                     return;
                 }
 
@@ -690,7 +692,7 @@ namespace ThreadPilot.ViewModels
                     NotificationType.Information);
 
                 this.Logger.LogInformation("Legacy settings imported from {Path}", importPath);
-                await this.LogUserActionAsync("SettingsChanged", "Legacy settings imported", Path.GetFileName(importPath));
+                await this.LogUserActionAsync("SettingsChanged", UiText.Text("Activity_LegacyImported", "Legacy settings imported"), Path.GetFileName(importPath));
             }
             catch (Exception ex)
             {
@@ -701,7 +703,7 @@ namespace ThreadPilot.ViewModels
                     UiText.Text("Msg_Settings_ImportError", "Import Error"),
                     UiText.Text("Msg_Settings_FailedToImportConfiguration", "Failed to import configuration"),
                     ex);
-                await this.LogUserActionAsync("SettingsChangeFailed", $"Failed to import settings: {ex.Message}");
+                await this.LogUserActionAsync("SettingsChangeFailed", UiText.Text("Activity_ImportSettingsFailed", "Failed to import settings: {0}", ex.Message));
             }
             finally
             {

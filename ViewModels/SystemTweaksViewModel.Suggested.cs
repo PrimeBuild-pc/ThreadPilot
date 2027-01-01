@@ -8,6 +8,7 @@
     using System.Windows;
     using CommunityToolkit.Mvvm.Input;
     using Microsoft.Extensions.Logging;
+    using ThreadPilot.Helpers;
     using ThreadPilot.Services;
 
     /// <summary>"Apply suggested" on the Tweaks page: preview, apply, and undo of the last apply.</summary>
@@ -172,7 +173,13 @@
             item.RefreshIsEnabled();
             await this.LogUserActionAsync(
                 success ? "SystemTweakApplied" : "SystemTweakFailed",
-                success ? $"{item.Name} {(enabled ? "enabled" : "disabled")}" : $"Failed to {(enabled ? "enable" : "disable")} {item.Name}",
+                (success, enabled) switch
+                {
+                    (true, true) => UiText.Text("Activity_Enabled", "{0} enabled", item.Name),
+                    (true, false) => UiText.Text("Activity_Disabled", "{0} disabled", item.Name),
+                    (false, true) => UiText.Text("SystemTweaks_StatusEnableFailedFormat", "Failed to enable {0}", item.Name),
+                    (false, false) => UiText.Text("SystemTweaks_StatusDisableFailedFormat", "Failed to disable {0}", item.Name),
+                },
                 item.TweakType.ToString());
             return success;
         }

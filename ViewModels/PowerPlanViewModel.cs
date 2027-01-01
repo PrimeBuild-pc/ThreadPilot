@@ -525,7 +525,7 @@ namespace ThreadPilot.ViewModels
                     this.ActivePowerPlan = targetPlan;
                     await this.RefreshPowerPlansCoreAsync(reportStatus: false);
                     this.SetStatus(UiText.Text("Msg_PowerPlan_PowerPlanApplied", "Power plan applied: {0}.", targetPlan.Name), false);
-                    await this.LogUserActionAsync("PowerPlanApplied", $"Applied power plan {targetPlan.Name}", $"Guid: {targetPlan.Guid}");
+                    await this.LogUserActionAsync("PowerPlanApplied", UiText.Text("Activity_PlanApplied", "Applied power plan {0}", targetPlan.Name), $"Guid: {targetPlan.Guid}");
                 }
                 else
                 {
@@ -555,7 +555,7 @@ namespace ThreadPilot.ViewModels
                 {
                     await this.RefreshPowerPlansCoreAsync(reportStatus: false);
                     this.SetStatus(UiText.Text("Msg_PowerPlan_PowerPlanImported", "Power plan imported: {0}.", customPlan.Name), false);
-                    await this.LogUserActionAsync("PowerPlanImported", $"Imported power plan {customPlan.Name}", customPlan.FilePath);
+                    await this.LogUserActionAsync("PowerPlanImported", UiText.Text("Activity_PlanImported", "Imported power plan {0}", customPlan.Name), customPlan.FilePath);
                 }
                 else
                 {
@@ -595,7 +595,7 @@ namespace ThreadPilot.ViewModels
                 {
                     await this.RefreshPowerPlansCoreAsync(reportStatus: false);
                     this.SetStatus(UiText.Text("Msg_PowerPlan_CustomPowerPlanAddedTo", "Custom power plan added to library."), false);
-                    await this.LogUserActionAsync("PowerPlanAdded", "Added custom power plan file", dialog.FileName);
+                    await this.LogUserActionAsync("PowerPlanAdded", UiText.Text("Activity_PlanFileAdded", "Added custom power plan file"), dialog.FileName);
                 }
                 else
                 {
@@ -637,7 +637,7 @@ namespace ThreadPilot.ViewModels
 
                 await this.RefreshPowerPlansCoreAsync(reportStatus: false);
                 this.SetStatus(UiText.Text("Msg_PowerPlan_PowerPlanDeleted", "Power plan deleted: {0}.", targetPlan.Name), false);
-                await this.LogUserActionAsync("PowerPlanDeleted", $"Deleted power plan {targetPlan.Name}", $"Guid: {targetPlan.Guid}");
+                await this.LogUserActionAsync("PowerPlanDeleted", UiText.Text("Activity_PlanDeleted", "Deleted power plan {0}", targetPlan.Name), $"Guid: {targetPlan.Guid}");
             }
             catch (Exception ex)
             {
@@ -658,7 +658,7 @@ namespace ThreadPilot.ViewModels
             if (reportStatus)
             {
                 this.SetStatus(UiText.Text("Msg_PowerPlan_PowerPlansRefreshed", "Power plans refreshed."), false);
-                await this.LogUserActionAsync("PowerPlansRefreshed", "Refreshed power plan list");
+                await this.LogUserActionAsync("PowerPlansRefreshed", UiText.Text("Activity_PlanListRefreshed", "Refreshed power plan list"));
             }
         }
 
