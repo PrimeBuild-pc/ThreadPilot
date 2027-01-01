@@ -438,6 +438,16 @@ namespace ThreadPilot.Core.Tests
             Assert.False(viewModel.HasUnsavedChanges);
         }
 
+        // In Arabic "1.12.0" is taken for a decimal number and written with other digits and separators.
+        [Fact]
+        public void VersionNumbers_KeepTheirDigits_InEveryLanguage()
+        {
+            var view = ReadView();
+
+            Assert.Contains("<TextBlock x:Name=\"PART_Name\" NumberSubstitution.Substitution=\"European\"", view, StringComparison.Ordinal);
+            Assert.Contains("NumberSubstitution.Substitution=\"European\" Text=\"{Binding Subtitle}\"", view, StringComparison.Ordinal);
+        }
+
         private static ApplicationSettingsModel OtherValues() => new()
         {
             AutostartWithWindows = true,

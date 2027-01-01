@@ -68,7 +68,7 @@
                                 <Border x:Name="Mark" Width="3" HorizontalAlignment="Left" Margin="-10,8,0,8" Visibility="Collapsed"
                                         Background="{DynamicResource TextPrimaryBrush}"/>
                                 <views:SettingRowPanel>
-                                    <TextBlock x:Name="PART_Name" TextWrapping="Wrap" LineHeight="18" Padding="0,5" VerticalAlignment="Center"
+                                    <TextBlock x:Name="PART_Name" NumberSubstitution.Substitution="European" TextWrapping="Wrap" LineHeight="18" Padding="0,5" VerticalAlignment="Center"
                                                Foreground="{TemplateBinding Foreground}"/>
                                     <!-- The last child gets what width is left, so that links wrap instead of being cut. -->
                                     <DockPanel x:Name="Controls" HorizontalAlignment="Right">
@@ -392,7 +392,8 @@
                 </ui:TextBox.Icon>
             </ui:TextBox>
             <!-- One fixed place for messages, the explanation of the row pointed at, and the count. -->
-            <TextBlock Grid.Row="1" Grid.ColumnSpan="3" MinHeight="26" TextWrapping="Wrap" Text="{Binding Subtitle}">
+            <TextBlock Grid.Row="1" Grid.ColumnSpan="3" MinHeight="26" TextWrapping="Wrap"
+                       NumberSubstitution.Substitution="European" Text="{Binding Subtitle}">
                 <TextBlock.Style>
                     <Style TargetType="TextBlock">
                         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
