@@ -43,6 +43,8 @@ namespace ThreadPilot.ViewModels
             this.index = index;
             this.Label = string.IsNullOrEmpty(label) ? $"CPU {index}" : label;
         }
+
+        public override string ToString() => this.Label;
     }
 
     public partial class MasksViewModel : ObservableObject

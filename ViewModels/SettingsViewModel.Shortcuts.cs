@@ -105,6 +105,8 @@ namespace ThreadPilot.ViewModels
 
         public string Description => this.shortcut.Description;
 
+        public override string ToString() => this.Description;
+
         /// <summary>The combination as people read it, with the key names of the current language.</summary>
         public string GestureText => string.Join(" + ", this.KeyCaps);
 

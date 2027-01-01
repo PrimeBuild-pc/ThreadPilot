@@ -86,6 +86,8 @@ namespace ThreadPilot.Services
         public double DiskUsage { get; set; }
 
         public double NetworkUsage { get; set; }
+
+        public override string ToString() => this.LocalTimestamp.ToString("T");
     }
 
     public class CpuCoreUsage
@@ -105,6 +107,8 @@ namespace ThreadPilot.Services
         public double Frequency { get; set; }
 
         public double Temperature { get; set; }
+
+        public override string ToString() => $"Core {this.CoreId}";
     }
 
     public class MemoryUsageInfo

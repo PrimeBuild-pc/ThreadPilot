@@ -89,6 +89,8 @@ namespace ThreadPilot.ViewModels
 
         [ObservableProperty]
         private string accessibleName = string.Empty;
+
+        public override string ToString() => this.Name;
     }
 
     /// <summary>A rule that could ask for <see cref="PlanGuid"/> instead of <see cref="CurrentPlan"/>.</summary>
