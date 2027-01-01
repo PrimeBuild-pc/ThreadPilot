@@ -1775,6 +1775,9 @@
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Nem sikerült létrehozni a(z) {0} energiasémát</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">Energiagazdálkodási mód</sys:String>
     <sys:String x:Key="PowerPlanView_PowerModeHelp">A használt áramforrásra (hálózat vagy akkumulátor) vonatkozik. Ez a gép Modern Standbyt használ, ahol a mód többet számít, mint a séma.</sys:String>
+    <sys:String x:Key="NumberValue_Range">{0} és {1} között</sys:String>
+    <sys:String x:Key="NumberValue_Set">Beállítás</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">Adj meg egy egész számot {0} és {1} között.</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">Legjobb energiahatékonyság</sys:String>
     <sys:String x:Key="PowerMode_Balanced">Kiegyensúlyozott</sys:String>
     <sys:String x:Key="PowerMode_Performance">Legjobb teljesítmény</sys:String>

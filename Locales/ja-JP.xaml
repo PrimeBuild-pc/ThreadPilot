@@ -1775,6 +1775,9 @@
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">電源プラン {0} を作成できませんでした</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">電源モード</sys:String>
     <sys:String x:Key="PowerPlanView_PowerModeHelp">使用中の電源（AC またはバッテリー）に適用されます。この PC はモダン スタンバイを使用しているため、電源プランよりモードが重要です。</sys:String>
+    <sys:String x:Key="NumberValue_Range">{0}～{1}</sys:String>
+    <sys:String x:Key="NumberValue_Set">設定</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">{0}～{1} の整数を入力してください。</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">トップクラスの電力効率</sys:String>
     <sys:String x:Key="PowerMode_Balanced">バランス</sys:String>
     <sys:String x:Key="PowerMode_Performance">最適なパフォーマンス</sys:String>

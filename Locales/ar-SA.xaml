@@ -1775,6 +1775,9 @@
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">تعذر إنشاء خطة الطاقة {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">وضع الطاقة</sys:String>
     <sys:String x:Key="PowerPlanView_PowerModeHelp">يسري على مصدر الطاقة المستخدم (الكهرباء أو البطارية). يستخدم هذا الكمبيوتر وضع الاستعداد الحديث، حيث يكون الوضع أهم من خطة الطاقة.</sys:String>
+    <sys:String x:Key="NumberValue_Range">من {0} إلى {1}</sys:String>
+    <sys:String x:Key="NumberValue_Set">تعيين</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">أدخل عددًا صحيحًا من {0} إلى {1}.</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">أفضل كفاءة للطاقة</sys:String>
     <sys:String x:Key="PowerMode_Balanced">متوازن</sys:String>
     <sys:String x:Key="PowerMode_Performance">أفضل أداء</sys:String>

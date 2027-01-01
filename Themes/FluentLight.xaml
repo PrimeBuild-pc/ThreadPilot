@@ -94,6 +94,20 @@
     <SolidColorBrush x:Key="IoUploadBrush" Color="#FFB45309"/>
     <SolidColorBrush x:Key="IoDiskBrush" Color="#FF7C4DCC"/>
 
+    <!-- Table pages (Rules, Power plans, Settings). Dimmed text is still read: it keeps 4.5:1, unlike disabled text. -->
+    <SolidColorBrush x:Key="CoreFillBrush" Color="#FF686868"/>
+    <SolidColorBrush x:Key="CoreOnFillBrush" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="CoreOnAccentBrush" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="CoreCellBorderBrush" Color="#FF858585"/>
+    <SolidColorBrush x:Key="TimelinePastBrush" Color="#FF8A8A8A"/>
+    <SolidColorBrush x:Key="TextTertiaryBrush" Color="#FF5C5C5C"/>
+    <SolidColorBrush x:Key="TextDimmedBrush" Color="#FF6A6A6A"/>
+    <SolidColorBrush x:Key="RowSeparatorBrush" Color="#FFE2E2E2"/>
+    <SolidColorBrush x:Key="RowHoverBrush" Color="#0F000000"/>
+    <SolidColorBrush x:Key="RowOpenBrush" Color="#FFF1F1F1"/>
+    <SolidColorBrush x:Key="GroupHeaderBrush" Color="#FFF0F0F0"/>
+    <SolidColorBrush x:Key="PopupBackgroundBrush" Color="#FFFFFFFF"/>
+
     <SolidColorBrush x:Key="ErrorBackgroundBrush" Color="#FFF3F3F3"/>
     <SolidColorBrush x:Key="ErrorBorderBrush" Color="#FFDADADA"/>
     <SolidColorBrush x:Key="ErrorTextBrush" Color="#FFC42B1C"/>

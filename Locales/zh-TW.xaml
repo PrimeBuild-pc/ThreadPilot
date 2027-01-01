@@ -1775,6 +1775,9 @@
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">無法建立電源計劃 {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">電源模式</sys:String>
     <sys:String x:Key="PowerPlanView_PowerModeHelp">套用於目前使用的電源（插電或電池）。此電腦使用新式待命，模式比電源計畫更重要。</sys:String>
+    <sys:String x:Key="NumberValue_Range">{0} 到 {1}</sys:String>
+    <sys:String x:Key="NumberValue_Set">設定</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">請輸入 {0} 到 {1} 之間的整數。</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">最佳電源效率</sys:String>
     <sys:String x:Key="PowerMode_Balanced">平衡</sys:String>
     <sys:String x:Key="PowerMode_Performance">最佳效能</sys:String>

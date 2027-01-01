@@ -1775,6 +1775,9 @@
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Không thể tạo gói nguồn {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">Chế độ nguồn</sys:String>
     <sys:String x:Key="PowerPlanView_PowerModeHelp">Áp dụng cho nguồn điện đang dùng (cắm điện hoặc pin). PC này dùng Modern Standby, nơi chế độ quan trọng hơn gói nguồn.</sys:String>
+    <sys:String x:Key="NumberValue_Range">Từ {0} đến {1}</sys:String>
+    <sys:String x:Key="NumberValue_Set">Đặt</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">Nhập một số nguyên từ {0} đến {1}.</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">Tiết kiệm năng lượng tối đa</sys:String>
     <sys:String x:Key="PowerMode_Balanced">Cân bằng</sys:String>
     <sys:String x:Key="PowerMode_Performance">Hiệu suất tốt nhất</sys:String>

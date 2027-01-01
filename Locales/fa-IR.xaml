@@ -1775,6 +1775,9 @@
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">ساخت طرح توان {0} ناموفق بود</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">حالت توان</sys:String>
     <sys:String x:Key="PowerPlanView_PowerModeHelp">برای منبع برق در حال استفاده (برق شهر یا باتری) اعمال می‌شود. این رایانه از Modern Standby استفاده می‌کند و حالت توان از طرح توان مهم‌تر است.</sys:String>
+    <sys:String x:Key="NumberValue_Range">از {0} تا {1}</sys:String>
+    <sys:String x:Key="NumberValue_Set">تنظیم</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">یک عدد صحیح از {0} تا {1} وارد کنید.</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">بهترین بازدهی توان</sys:String>
     <sys:String x:Key="PowerMode_Balanced">متعادل</sys:String>
     <sys:String x:Key="PowerMode_Performance">بهترین کارایی</sys:String>

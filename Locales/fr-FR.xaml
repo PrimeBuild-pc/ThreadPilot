@@ -1775,6 +1775,9 @@
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Impossible de créer le plan {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">Mode d’alimentation</sys:String>
     <sys:String x:Key="PowerPlanView_PowerModeHelp">S’applique à la source d’alimentation utilisée (secteur ou batterie). Ce PC utilise la veille moderne, où le mode compte plus que le plan.</sys:String>
+    <sys:String x:Key="NumberValue_Range">De {0} à {1}</sys:String>
+    <sys:String x:Key="NumberValue_Set">Définir</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">Saisissez un nombre entier de {0} à {1}.</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">Meilleure efficacité énergétique</sys:String>
     <sys:String x:Key="PowerMode_Balanced">Équilibré</sys:String>
     <sys:String x:Key="PowerMode_Performance">Meilleures performances</sys:String>

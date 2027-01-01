@@ -1775,6 +1775,9 @@
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Failed to create power plan {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">Power mode</sys:String>
     <sys:String x:Key="PowerPlanView_PowerModeHelp">For the power source in use (plugged in or battery). This PC uses Modern Standby, where the mode counts more than the plan.</sys:String>
+    <sys:String x:Key="NumberValue_Range">From {0} to {1}</sys:String>
+    <sys:String x:Key="NumberValue_Set">Set</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">Enter a whole number from {0} to {1}.</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">Best power efficiency</sys:String>
     <sys:String x:Key="PowerMode_Balanced">Balanced</sys:String>
     <sys:String x:Key="PowerMode_Performance">Best performance</sys:String>

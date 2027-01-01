@@ -1775,6 +1775,9 @@
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Gagal membuat rencana daya {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">Mode daya</sys:String>
     <sys:String x:Key="PowerPlanView_PowerModeHelp">Berlaku untuk sumber daya yang sedang dipakai (listrik atau baterai). PC ini memakai Modern Standby, sehingga mode lebih berpengaruh daripada rencana daya.</sys:String>
+    <sys:String x:Key="NumberValue_Range">Dari {0} hingga {1}</sys:String>
+    <sys:String x:Key="NumberValue_Set">Terapkan</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">Masukkan bilangan bulat dari {0} hingga {1}.</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">Efisiensi daya terbaik</sys:String>
     <sys:String x:Key="PowerMode_Balanced">Seimbang</sys:String>
     <sys:String x:Key="PowerMode_Performance">Performa terbaik</sys:String>

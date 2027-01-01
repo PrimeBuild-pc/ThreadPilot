@@ -1775,6 +1775,9 @@
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Falha ao criar o plano de energia {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">Modo de energia</sys:String>
     <sys:String x:Key="PowerPlanView_PowerModeHelp">Vale para a fonte de energia em uso (tomada ou bateria). Este PC usa o Modern Standby, onde o modo pesa mais que o plano.</sys:String>
+    <sys:String x:Key="NumberValue_Range">De {0} a {1}</sys:String>
+    <sys:String x:Key="NumberValue_Set">Definir</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">Digite um número inteiro de {0} a {1}.</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">Melhor eficiência energética</sys:String>
     <sys:String x:Key="PowerMode_Balanced">Equilibrado</sys:String>
     <sys:String x:Key="PowerMode_Performance">Melhor desempenho</sys:String>

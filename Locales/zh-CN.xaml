@@ -1775,6 +1775,9 @@
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">无法创建电源计划 {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">电源模式</sys:String>
     <sys:String x:Key="PowerPlanView_PowerModeHelp">应用于当前使用的电源（接通电源或电池）。此电脑使用新式待机，模式比电源计划更重要。</sys:String>
+    <sys:String x:Key="NumberValue_Range">{0} 到 {1}</sys:String>
+    <sys:String x:Key="NumberValue_Set">设置</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">请输入 {0} 到 {1} 之间的整数。</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">最佳能效</sys:String>
     <sys:String x:Key="PowerMode_Balanced">平衡</sys:String>
     <sys:String x:Key="PowerMode_Performance">最佳性能</sys:String>

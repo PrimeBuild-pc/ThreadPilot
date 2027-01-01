@@ -1775,6 +1775,9 @@
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">יצירת תוכנית החשמל {0} נכשלה</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">מצב צריכת חשמל</sys:String>
     <sys:String x:Key="PowerPlanView_PowerModeHelp">חל על מקור החשמל שבשימוש (חשמל או סוללה). המחשב משתמש ב-Modern Standby, שבו המצב חשוב יותר מתוכנית צריכת החשמל.</sys:String>
+    <sys:String x:Key="NumberValue_Range">מ-{0} עד {1}</sys:String>
+    <sys:String x:Key="NumberValue_Set">הגדרה</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">יש להזין מספר שלם מ-{0} עד {1}.</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">יעילות צריכת החשמל הטובה ביותר</sys:String>
     <sys:String x:Key="PowerMode_Balanced">מאוזן</sys:String>
     <sys:String x:Key="PowerMode_Performance">הביצועים הטובים ביותר</sys:String>

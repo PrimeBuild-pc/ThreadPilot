@@ -1,0 +1,29 @@
+<UserControl x:Class="ThreadPilot.Views.NumberValue"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:ThreadPilot.Converters"
+             x:Name="Root" Focusable="False" HorizontalAlignment="Left">
+    <UserControl.Resources>
+        <converters:InverseBooleanConverter x:Key="InverseBooleanConverter"/>
+    </UserControl.Resources>
+    <Grid>
+        <ToggleButton x:Name="ValueButton" Style="{DynamicResource ValueToggleStyle}" Content="{Binding DisplayText, ElementName=Root}"
+                      IsChecked="{Binding IsOpen, ElementName=Editor, Mode=TwoWay}"
+                      IsHitTestVisible="{Binding IsOpen, ElementName=Editor, Converter={StaticResource InverseBooleanConverter}}"/>
+        <Popup x:Name="Editor" PlacementTarget="{Binding ElementName=ValueButton}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True"
+               Opened="Editor_Opened" Closed="Editor_Closed" PreviewKeyDown="Editor_PreviewKeyDown">
+            <Border Margin="0,2,8,8" Padding="12,10" MaxWidth="340" Background="{DynamicResource PopupBackgroundBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox x:Name="Entry" Width="84" MinHeight="32" VerticalAlignment="Center"/>
+                        <Button x:Name="NoneButton" Margin="6,0,0,0" MinHeight="32" Content="{Binding NoneText, ElementName=Root}" Click="NoneButton_Click"/>
+                        <Button x:Name="SetButton" Margin="6,0,0,0" MinHeight="32" Content="{DynamicResource NumberValue_Set}" Click="SetButton_Click"/>
+                    </StackPanel>
+                    <Slider x:Name="Slider" Margin="0,8,0,0" MinWidth="170" IsSnapToTickEnabled="True" ValueChanged="Slider_ValueChanged"/>
+                    <TextBlock x:Name="Hint" Style="{DynamicResource RowCaptionStyle}" Margin="0,6,0,0" AutomationProperties.LiveSetting="Polite"/>
+                </StackPanel>
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>

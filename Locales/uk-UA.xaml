@@ -1775,6 +1775,9 @@
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Не вдалося створити схему живлення {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">Режим живлення</sys:String>
     <sys:String x:Key="PowerPlanView_PowerModeHelp">Діє для поточного джерела живлення (мережа або акумулятор). Цей ПК використовує Modern Standby, де режим важливіший за схему.</sys:String>
+    <sys:String x:Key="NumberValue_Range">Від {0} до {1}</sys:String>
+    <sys:String x:Key="NumberValue_Set">Задати</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">Введіть ціле число від {0} до {1}.</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">Найкраща енергоефективність</sys:String>
     <sys:String x:Key="PowerMode_Balanced">Збалансований</sys:String>
     <sys:String x:Key="PowerMode_Performance">Найкраща продуктивність</sys:String>

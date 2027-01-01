@@ -1775,6 +1775,9 @@
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Nie udało się utworzyć planu zasilania {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">Tryb zasilania</sys:String>
     <sys:String x:Key="PowerPlanView_PowerModeHelp">Dotyczy używanego źródła zasilania (sieć lub bateria). Ten komputer używa Modern Standby, gdzie tryb liczy się bardziej niż plan.</sys:String>
+    <sys:String x:Key="NumberValue_Range">Od {0} do {1}</sys:String>
+    <sys:String x:Key="NumberValue_Set">Ustaw</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">Wpisz liczbę całkowitą od {0} do {1}.</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">Najlepsza efektywność energetyczna</sys:String>
     <sys:String x:Key="PowerMode_Balanced">Zrównoważony</sys:String>
     <sys:String x:Key="PowerMode_Performance">Najlepsza wydajność</sys:String>

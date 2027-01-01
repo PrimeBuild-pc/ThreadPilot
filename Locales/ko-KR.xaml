@@ -1775,6 +1775,9 @@
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">전원 계획 {0}을(를) 만들지 못했습니다</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">전원 모드</sys:String>
     <sys:String x:Key="PowerPlanView_PowerModeHelp">현재 사용 중인 전원(어댑터 또는 배터리)에 적용됩니다. 이 PC는 최신 대기 모드를 사용하므로 전원 관리 옵션보다 모드가 더 중요합니다.</sys:String>
+    <sys:String x:Key="NumberValue_Range">{0}~{1}</sys:String>
+    <sys:String x:Key="NumberValue_Set">설정</sys:String>
+    <sys:String x:Key="NumberValue_Invalid">{0}에서 {1} 사이의 정수를 입력하세요.</sys:String>
     <sys:String x:Key="PowerMode_Efficiency">최고의 전원 효율성</sys:String>
     <sys:String x:Key="PowerMode_Balanced">균형 조정</sys:String>
     <sys:String x:Key="PowerMode_Performance">최고 성능</sys:String>
