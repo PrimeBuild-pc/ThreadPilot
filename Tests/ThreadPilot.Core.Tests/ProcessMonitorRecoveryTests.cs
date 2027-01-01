@@ -121,6 +121,42 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task WmiRefused_WhenTheWatcherAlsoReportsStopped_KeepsTheBackoff()
+        {
+            using var fixture = new MonitorFixture(failWmi: true, fallback: true) { StopsOnStart = true };
+            await fixture.Monitor.StartMonitoringAsync();
+            var now = DateTime.UtcNow;
+
+            await fixture.Monitor.CheckHealthAsync(now.AddSeconds(11));
+            await fixture.Monitor.CheckHealthAsync(now.AddSeconds(22));
+
+            // First retry after 10 s, the next one only 30 s later.
+            Assert.Equal(2, fixture.Created.Count);
+        }
+
+        [Fact]
+        public async Task TurningWmiOffWhileItRuns_StartsPollingWhenItWasAlreadyAllowed()
+        {
+            using var fixture = new MonitorFixture(fallback: true);
+            await fixture.Monitor.StartMonitoringAsync();
+            Assert.False(fixture.Monitor.IsFallbackPollingActive);
+
+            var polling = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            fixture.Monitor.MonitoringStatusChanged += (_, _) =>
+            {
+                if (fixture.Monitor.IsFallbackPollingActive)
+                {
+                    polling.TrySetResult();
+                }
+            };
+            fixture.Settings.EnableWmiMonitoring = false;
+            fixture.Monitor.UpdateSettings();
+
+            await polling.Task.WaitAsync(TimeSpan.FromSeconds(3));
+            Assert.False(fixture.Monitor.IsWmiAvailable);
+        }
+
+        [Fact]
         public async Task StopDuringRecovery_LeavesMonitoringStoppedAndWakeUnsubscribed()
         {
             using var fixture = new MonitorFixture();
@@ -153,16 +189,17 @@ namespace ThreadPilot.Core.Tests
                 this.FailWmi = failWmi;
                 this.Source.Setup(x => x.GetProcessesAsync()).ReturnsAsync(() => new ObservableCollection<ProcessModel>(this.Processes));
                 var settings = new Mock<IApplicationSettingsService>();
-                settings.SetupGet(x => x.Settings).Returns(new ApplicationSettingsModel
+                this.Settings = new ApplicationSettingsModel
                 {
                     EnableWmiMonitoring = true,
                     EnableFallbackPolling = fallback,
                     FallbackPollingIntervalMs = 1000,
-                });
+                };
+                settings.SetupGet(x => x.Settings).Returns(this.Settings);
                 this.Monitor = new ProcessMonitorService(this.Source.Object, settings.Object,
                     NullLogger<ProcessMonitorService>.Instance, () =>
                     {
-                        var watchers = new FakeWatchers { ThrowOnStart = this.FailWmi };
+                        var watchers = new FakeWatchers { ThrowOnStart = this.FailWmi, StopsOnStart = this.StopsOnStart };
                         this.Created.Add(watchers);
                         return watchers;
                     }, this.Wake);
@@ -179,6 +216,10 @@ namespace ThreadPilot.Core.Tests
 
             public bool FailWmi { get; set; }
 
+            public bool StopsOnStart { get; init; }
+
+            public ApplicationSettingsModel Settings { get; }
+
             public void Dispose() => this.Monitor.Dispose();
         }
 
@@ -192,10 +233,17 @@ namespace ThreadPilot.Core.Tests
 
             public bool ThrowOnStart { get; init; }
 
+            public bool StopsOnStart { get; init; }
+
             public void Start(Action<int, string> started, Action<int> stopped, Action<string> failed)
             {
                 this.Started = started;
                 this.Fail = failed;
+                if (this.StopsOnStart)
+                {
+                    failed("CallCanceled");
+                }
+
                 if (this.ThrowOnStart)
                 {
                     throw new InvalidOperationException("WMI unavailable");

@@ -298,6 +298,7 @@ namespace ThreadPilot.Services
                     return true;
                 }
 
+                var stoppedEarly = false;
                 await Task.Run(() =>
                 {
                     // Ensure any previous watchers are fully cleaned up before re-creating them
@@ -305,6 +306,7 @@ namespace ThreadPilot.Services
 
                     var current = this.watcherFactory();
                     this.watchers = current;
+                    stoppedEarly = false;
                     current.Start(
                         (pid, name) =>
                         {
@@ -324,14 +326,15 @@ namespace ThreadPilot.Services
                         {
                             if (ReferenceEquals(this.watchers, current))
                             {
+                                Volatile.Write(ref stoppedEarly, true);
                                 this.OnWmiWatcherStopped(reason);
                             }
                         });
                 }).ConfigureAwait(false);
 
-                this.isWmiAvailable = Volatile.Read(ref this.recoveryRequested) == 0;
+                this.isWmiAvailable = true;
                 Interlocked.Exchange(ref this.lastWmiEventTicks, DateTime.UtcNow.Ticks);
-                if (!this.isWmiAvailable)
+                if (Volatile.Read(ref stoppedEarly))
                 {
                     throw new InvalidOperationException("WMI subscription stopped during startup");
                 }
@@ -387,6 +390,12 @@ namespace ThreadPilot.Services
         private void OnWmiWatcherStopped(string reason)
         {
             if (!this.isMonitoring || this.IsDisposed)
+            {
+                return;
+            }
+
+            // A subscription that never started is retried by the watchdog with its growing delay, not at once.
+            if (!this.isWmiAvailable)
             {
                 return;
             }
@@ -742,7 +751,6 @@ namespace ThreadPilot.Services
 
                 var previousInterval = this.fallbackPollingIntervalMs;
                 var previousWmiEnabled = this.enableWmiMonitoring;
-                var previousFallbackEnabled = this.enableFallbackPolling;
 
                 this.UpdateMonitoringSettings();
                 this.wmiRecoveryFailureCount = 0;
@@ -771,7 +779,7 @@ namespace ThreadPilot.Services
                     this.StopFallbackPolling();
                     this.OnMonitoringStatusChanged("Fallback polling disabled by settings");
                 }
-                else if (this.enableFallbackPolling && !previousFallbackEnabled && (!this.isWmiAvailable || !this.enableWmiMonitoring))
+                else if (this.enableFallbackPolling && !this.isFallbackPollingActive && !this.isWmiAvailable)
                 {
                     this.StartFallbackPolling();
                 }

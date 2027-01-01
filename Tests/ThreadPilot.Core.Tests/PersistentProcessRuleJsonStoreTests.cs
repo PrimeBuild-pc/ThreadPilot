@@ -303,6 +303,32 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task LoadAsync_RepeatedOnTheSameUnreadableFile_KeepsOneCopy()
+        {
+            var filePath = CreateTemporaryFilePath();
+            Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
+            await File.WriteAllTextAsync(filePath, "{ first typo");
+            var store = new PersistentProcessRuleJsonStore(() => filePath);
+            string[] Copies() => Directory.GetFiles(Path.GetDirectoryName(filePath)!, "rules.json.unreadable*");
+
+            try
+            {
+                await store.LoadAsync();
+                await store.LoadAsync();
+                Assert.Single(Copies());
+
+                await File.WriteAllTextAsync(filePath, "{ second typo");
+                File.SetLastWriteTimeUtc(filePath, DateTime.UtcNow.AddMinutes(1));
+                await store.LoadAsync();
+                Assert.Equal(2, Copies().Length);
+            }
+            finally
+            {
+                DeleteFile(filePath);
+            }
+        }
+
+        [Fact]
         public async Task SaveAsync_WhenUnreadableFileCannotBePreserved_DoesNotOverwriteOriginal()
         {
             var filePath = CreateTemporaryFilePath();

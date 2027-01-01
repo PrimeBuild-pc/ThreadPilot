@@ -395,6 +395,23 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task SaveSettingsAsync_AfterAReadAndACopyThatFailed_KeepsTheFileUntilItIsCopied()
+        {
+            var storage = new FakeSettingsStorage { Locked = true };
+            storage.Files[TestPaths.SettingsFilePath] = "the user's settings";
+            var service = CreateService(storage);
+            await service.LoadSettingsAsync();
+
+            await Assert.ThrowsAsync<IOException>(service.SaveSettingsAsync);
+            Assert.Equal("the user's settings", storage.Files[TestPaths.SettingsFilePath]);
+
+            storage.Locked = false;
+            await service.SaveSettingsAsync();
+            var backup = Assert.Single(storage.Files, f => f.Key.Contains(".corrupt-", StringComparison.Ordinal));
+            Assert.Equal("the user's settings", backup.Value);
+        }
+
+        [Fact]
         public async Task LoadSettingsAsync_EnablesSafeSelfLowImpactDefault_ForOlderSettingsJson()
         {
             var storage = new FakeSettingsStorage();
@@ -681,6 +698,7 @@ namespace ThreadPilot.Core.Tests
 
             public void Copy(string sourcePath, string destinationPath, bool overwrite)
             {
+                this.ThrowIfLocked();
                 if (!this.Files.TryGetValue(sourcePath, out var content))
                 {
                     throw new FileNotFoundException("Source file not found.", sourcePath);
@@ -703,8 +721,20 @@ namespace ThreadPilot.Core.Tests
                 return this.Files.ContainsKey(path);
             }
 
+            /// <summary>Another program holds the file: it can be seen, not read.</summary>
+            public bool Locked { get; set; }
+
+            private void ThrowIfLocked()
+            {
+                if (this.Locked)
+                {
+                    throw new IOException("Simulated lock.");
+                }
+            }
+
             public Task<string?> ReadAsync(string path)
             {
+                this.ThrowIfLocked();
                 this.Files.TryGetValue(path, out var content);
                 return Task.FromResult<string?>(content);
             }

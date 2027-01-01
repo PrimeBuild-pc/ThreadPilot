@@ -31,6 +31,7 @@ namespace ThreadPilot.Services
         private readonly CpuSelectionMigrationService cpuSelectionMigrationService;
         private readonly string masksFilePath;
         private bool initialized = false;
+        private bool preservationRequired;
         private int topologyBackfillInProgress;
 
         // Tracks which masks are actively applied to processes
@@ -91,7 +92,14 @@ namespace ThreadPilot.Services
 
             if (await this.BackfillBuiltInDefaultMasksAsync())
             {
-                await this.SaveMasksAsync();
+                try
+                {
+                    await this.SaveMasksAsync();
+                }
+                catch (Exception ex) when (this.preservationRequired && ex is IOException or UnauthorizedAccessException)
+                {
+                    // Logged by the save: the masks of this session are in memory, the user's file stays as it is.
+                }
             }
 
             this.initialized = true;
@@ -244,6 +252,13 @@ namespace ThreadPilot.Services
 
                 var json = JsonSerializer.Serialize(data, JsonOptions);
 
+                // What could not be read is the user's only copy: it is kept aside before it is replaced.
+                if (this.preservationRequired && File.Exists(this.masksFilePath))
+                {
+                    File.Copy(this.masksFilePath, $"{this.masksFilePath}.unreadable.{DateTime.UtcNow:yyyyMMddHHmmssfff}.{Guid.NewGuid():N}");
+                }
+
+                this.preservationRequired = false;
                 await AtomicFileWriter.WriteAllTextAsync(this.masksFilePath, json, Encoding.UTF8);
                 this.logger.LogDebug("Saved {Count} masks to {Path}", this.AvailableMasks.Count, this.masksFilePath);
             }
@@ -264,7 +279,8 @@ namespace ThreadPilot.Services
                     return;
                 }
 
-                var json = await File.ReadAllTextAsync(this.masksFilePath);
+                this.preservationRequired = true;
+                var json = await AtomicFileWriter.ReadAllTextAsync(this.masksFilePath);
                 var data = JsonSerializer.Deserialize<List<JsonElement>>(json, JsonOptions);
 
                 if (data == null)
@@ -274,6 +290,7 @@ namespace ThreadPilot.Services
                 }
 
                 this.AvailableMasks.Clear();
+                this.preservationRequired = false;
 
                 foreach (var item in data)
                 {
@@ -321,6 +338,7 @@ namespace ThreadPilot.Services
                     catch (Exception ex)
                     {
                         this.logger.LogWarning(ex, "Failed to load individual mask, skipping");
+                        this.preservationRequired = true;
                     }
                 }
 
