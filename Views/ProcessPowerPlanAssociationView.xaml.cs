@@ -39,6 +39,24 @@ namespace ThreadPilot.Views
             this.SizeChanged += (_, e) => this.FitColumns(e.NewSize.Width);
         }
 
+        internal static int MoveStep(bool onName, ModifierKeys modifiers, Key key, int position) =>
+            onName && modifiers == ModifierKeys.Alt && key is Key.Up or Key.Down && position > 0 ? key == Key.Up ? -1 : 1 : 0;
+
+        /// <summary>Whether this is inside a popup or an open list, which Escape closes before the row.</summary>
+        internal static bool IsInSomethingOpen(DependencyObject source)
+        {
+            for (DependencyObject? node = source; node != null;
+                node = LogicalTreeHelper.GetParent(node) ?? (node is Visual ? VisualTreeHelper.GetParent(node) : null))
+            {
+                if (node is System.Windows.Controls.Primitives.Popup or ComboBox { IsDropDownOpen: true })
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         private static T? Find<T>(DependencyObject root, Func<T, bool> wanted)
             where T : DependencyObject
         {
@@ -82,6 +100,11 @@ namespace ThreadPilot.Views
             if (e.PropertyName == nameof(ProcessPowerPlanAssociationViewModel.Map))
             {
                 this.FitColumns(this.ActualWidth);
+            }
+            else if (e.PropertyName == nameof(ProcessPowerPlanAssociationViewModel.UndoText) && this.viewModel?.UndoText.Length > 0)
+            {
+                // A deletion ends after its reads: "Undo" takes the focus once it is on screen.
+                this.Dispatcher.BeginInvoke(DispatcherPriority.Background, () => this.UndoButton.Focus());
             }
         }
 
@@ -343,9 +366,10 @@ namespace ThreadPilot.Views
 
             var onName = e.OriginalSource is WpfButton button && Equals(button.Tag, "name");
             var key = e.Key == Key.System ? e.SystemKey : e.Key;
-            if (Keyboard.Modifiers == ModifierKeys.Alt && key is Key.Up or Key.Down && row.Position > 0)
+            var step = MoveStep(onName, Keyboard.Modifiers, key, row.Position);
+            if (step != 0)
             {
-                (key == Key.Up ? page.MoveUpCommand : page.MoveDownCommand).Execute(row);
+                (step < 0 ? page.MoveUpCommand : page.MoveDownCommand).Execute(row);
                 this.FocusName(row);
             }
             else if (onName && key is Key.Up or Key.Down)
@@ -360,9 +384,8 @@ namespace ThreadPilot.Views
             else if (onName && key == Key.Delete)
             {
                 page.DeleteRowCommand.Execute(row);
-                this.UndoButton.Focus();
             }
-            else if (key == Key.Escape && row.IsOpen && !(e.OriginalSource is ComboBox { IsDropDownOpen: true }))
+            else if (key == Key.Escape && row.IsOpen && !(e.OriginalSource is DependencyObject source && IsInSomethingOpen(source)))
             {
                 page.ToggleOpenCommand.Execute(row);
                 this.FocusName(row);
@@ -379,8 +402,25 @@ namespace ThreadPilot.Views
         private void FocusName(RuleRowViewModel row) =>
             this.Dispatcher.BeginInvoke(DispatcherPriority.Background, () => this.NameButton(row)?.Focus());
 
-        private void Delete_Click(object sender, RoutedEventArgs e) =>
-            this.Dispatcher.BeginInvoke(DispatcherPriority.Background, () => this.UndoButton.Focus());
+        // A popup does not close on Escape by itself.
+        private void ColorPopup_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.Escape)
+            {
+                return;
+            }
+
+            for (DependencyObject? node = (DependencyObject)sender; node != null; node = LogicalTreeHelper.GetParent(node))
+            {
+                if (node is System.Windows.Controls.Primitives.Popup popup)
+                {
+                    popup.IsOpen = false;
+                    (popup.PlacementTarget as IInputElement)?.Focus();
+                    e.Handled = true;
+                    return;
+                }
+            }
+        }
 
         private void Grip_MouseDown(object sender, MouseButtonEventArgs e)
         {

@@ -1881,6 +1881,7 @@
     <sys:String x:Key="Rules_NothingChosen">Перед збереженням виберіть ядра, пріоритет або план.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Попередній план</sys:String>
     <sys:String x:Key="Rules_ClearPath">Прибрати шлях</sys:String>
+    <sys:String x:Key="Rules_DecidingNowWith">Вирішує зараз: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">Правило для всіх ігор не може змінювати план живлення.</sys:String>
     <sys:String x:Key="Rules_NameTaken">{0} уже має правило з планом: змініть його.</sys:String>
     <sys:String x:Key="Rules_ModeNeedsPlan">Спочатку виберіть план живлення: режим живлення задається разом із ним.</sys:String>

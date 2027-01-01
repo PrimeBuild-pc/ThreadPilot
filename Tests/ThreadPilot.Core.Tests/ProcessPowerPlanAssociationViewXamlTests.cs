@@ -6,6 +6,9 @@ namespace ThreadPilot.Core.Tests
 {
     using System.Text.RegularExpressions;
     using System.Xml.Linq;
+    using ThreadPilot.Views;
+    using Key = System.Windows.Input.Key;
+    using ModifierKeys = System.Windows.Input.ModifierKeys;
 
     public sealed class ProcessPowerPlanAssociationViewXamlTests
     {
@@ -60,6 +63,66 @@ namespace ThreadPilot.Core.Tests
         public void TheFooterSettings_AreOnThePage(string binding)
         {
             Assert.Single(View.Descendants().SelectMany(element => element.Attributes()), attribute => attribute.Value == binding);
+        }
+
+        // The plan to go back to and the delay are used by the service even with no rule at all.
+        [Fact]
+        public void TheRowForNoOpenProgram_IsNeverHidden()
+        {
+            var footer = View.Descendants().Single(element => (string?)element.Attribute("Text") == "{DynamicResource Rules_NoneOpen}");
+
+            Assert.DoesNotContain(
+                footer.AncestorsAndSelf(),
+                element => ((string?)element.Attribute("Visibility"))?.Contains("HasRows", StringComparison.Ordinal) == true
+                    || ((string?)element.Attribute("Visibility"))?.Contains("PlanGroup", StringComparison.Ordinal) == true);
+        }
+
+        [Fact]
+        public void TheStatusAndTheMonitoringError_AreShownAndAnnounced()
+        {
+            foreach (var binding in new[] { "{Binding StatusMessage}", "{Binding ServiceError}" })
+            {
+                var text = View.Descendants().Single(element => (string?)element.Attribute("Text") == binding);
+                Assert.Contains(text.Attributes(), attribute => attribute.Name.LocalName == "LiveRegion.Announce" && attribute.Value == binding);
+            }
+        }
+
+        [Theory]
+        [InlineData(true, ModifierKeys.Alt, Key.Up, 2, -1)]
+        [InlineData(true, ModifierKeys.Alt, Key.Down, 2, 1)]
+        [InlineData(false, ModifierKeys.Alt, Key.Down, 2, 0)]
+        [InlineData(true, ModifierKeys.None, Key.Down, 2, 0)]
+        [InlineData(true, ModifierKeys.Alt, Key.Down, 0, 0)]
+        public void AltAndAnArrow_MoveARuleOnlyFromItsName(bool onName, ModifierKeys modifiers, Key key, int position, int step)
+        {
+            Assert.Equal(step, ProcessPowerPlanAssociationView.MoveStep(onName, modifiers, key, position));
+        }
+
+        [Fact]
+        public void Escape_BelongsToAnOpenPopupBeforeTheRow()
+        {
+            Exception? failure = null;
+            var thread = new Thread(() =>
+            {
+                try
+                {
+                    var inside = new System.Windows.Controls.TextBox();
+                    _ = new System.Windows.Controls.Primitives.Popup { Child = new System.Windows.Controls.Border { Child = inside } };
+                    var outside = new System.Windows.Controls.TextBox();
+                    _ = new System.Windows.Controls.Border { Child = outside };
+
+                    Assert.True(ProcessPowerPlanAssociationView.IsInSomethingOpen(inside));
+                    Assert.False(ProcessPowerPlanAssociationView.IsInSomethingOpen(outside));
+                }
+                catch (Exception ex)
+                {
+                    failure = ex;
+                }
+            });
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            thread.Join();
+            Assert.Null(failure);
         }
 
         [Theory]

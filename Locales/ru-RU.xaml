@@ -1010,6 +1010,7 @@
     <sys:String x:Key="Rules_NothingChosen">Перед сохранением выберите ядра, приоритет или план.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Прежний план</sys:String>
     <sys:String x:Key="Rules_ClearPath">Убрать путь</sys:String>
+    <sys:String x:Key="Rules_DecidingNowWith">Решает сейчас: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">Правило для всех игр не может менять план электропитания.</sys:String>
     <sys:String x:Key="Rules_NameTaken">У {0} уже есть правило с планом: измените его.</sys:String>
     <sys:String x:Key="Rules_ModeNeedsPlan">Сначала выберите план электропитания: режим питания задаётся вместе с ним.</sys:String>

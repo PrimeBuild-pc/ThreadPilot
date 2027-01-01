@@ -1010,6 +1010,7 @@
     <sys:String x:Key="Rules_NothingChosen">保存前请选择核心、优先级或计划。</sys:String>
     <sys:String x:Key="Rules_PlanBefore">之前的计划</sys:String>
     <sys:String x:Key="Rules_ClearPath">移除路径</sys:String>
+    <sys:String x:Key="Rules_DecidingNowWith">当前决定：{0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">适用于所有游戏的规则无法更改电源计划。</sys:String>
     <sys:String x:Key="Rules_NameTaken">{0} 已有电源计划规则：请修改该规则。</sys:String>
     <sys:String x:Key="Rules_ModeNeedsPlan">请先选择电源计划：电源模式随计划一起设置。</sys:String>

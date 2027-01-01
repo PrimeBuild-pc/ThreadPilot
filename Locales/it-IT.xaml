@@ -1010,6 +1010,7 @@
     <sys:String x:Key="Rules_NothingChosen">Scegli i core, una priorità o un piano prima di salvare.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Il piano di prima</sys:String>
     <sys:String x:Key="Rules_ClearPath">Togli il percorso</sys:String>
+    <sys:String x:Key="Rules_DecidingNowWith">Decide adesso: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">La regola per tutti i giochi non può cambiare il piano.</sys:String>
     <sys:String x:Key="Rules_NameTaken">{0} ha già una regola di piano: modifica quella.</sys:String>
     <sys:String x:Key="Rules_ModeNeedsPlan">Scegli prima un piano: la modalità energia va insieme al piano.</sys:String>

@@ -1881,6 +1881,7 @@
     <sys:String x:Key="Rules_NothingChosen">Kaydetmeden önce çekirdek, öncelik veya plan seçin.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Önceki plan</sys:String>
     <sys:String x:Key="Rules_ClearPath">Yolu kaldır</sys:String>
+    <sys:String x:Key="Rules_DecidingNowWith">Şu an karar veriyor: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">Tüm oyunlar kuralı güç planını değiştiremez.</sys:String>
     <sys:String x:Key="Rules_NameTaken">{0} için zaten bir plan kuralı var: onu değiştirin.</sys:String>
     <sys:String x:Key="Rules_ModeNeedsPlan">Önce bir güç planı seçin: güç modu onunla birlikte ayarlanır.</sys:String>

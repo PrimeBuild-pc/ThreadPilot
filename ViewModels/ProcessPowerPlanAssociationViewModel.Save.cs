@@ -386,7 +386,7 @@ namespace ThreadPilot.ViewModels
 
         partial void OnDefaultPlanChanged(PowerPlanModel? value)
         {
-            if (!this.isLoading && value != null)
+            if (!this.isShowingStored && value != null)
             {
                 this.SetDefaultPowerPlanCommand.Execute(null);
             }
@@ -394,7 +394,7 @@ namespace ThreadPilot.ViewModels
 
         partial void OnPowerPlanChangeDelayMsChanged(int value)
         {
-            if (!this.isLoading)
+            if (!this.isShowingStored)
             {
                 this.SaveConfigurationCommand.Execute(null);
             }
@@ -504,6 +504,7 @@ namespace ThreadPilot.ViewModels
             try
             {
                 var problem = this.Problem(row, after, change) ?? await this.NameTakenAsync(data, change).ConfigureAwait(true)
+                    ?? await this.WindowsRefusalAsync(data, change).ConfigureAwait(true)
                     ?? await this.WriteBothAsync(data, change).ConfigureAwait(true);
                 if (problem != null)
                 {
@@ -580,6 +581,18 @@ namespace ThreadPilot.ViewModels
             return all.Any(other => other.Id != wanted.Id && ProcessPowerPlanAssociationService.AreAssociationsConflicting(other, wanted))
                 ? UiText.Text("Rules_NameTaken", "{0} already has a plan rule: change that one.", RuleRowData.WithoutExe(wanted.ExecutableName))
                 : null;
+        }
+
+        // The rule editor checks the name the rule had: a renamed one is asked again with the new name.
+        private async Task<string?> WindowsRefusalAsync(RuleRowData data, RuleChange change)
+        {
+            if (this.persistentRuleStore == null || change.Rule is not { ApplyPriorityViaWindows: true } wanted || data.Rule is not { } old
+                || (wanted.ProcessName == old.ProcessName && wanted.ExecutablePath == old.ExecutablePath))
+            {
+                return null;
+            }
+
+            return WindowsPriorityRulePolicy.Refusal(wanted, await this.persistentRuleStore.LoadAsync().ConfigureAwait(true));
         }
 
         // The process rule goes first: it is the one that can be refused. If the plan file then fails, it is put back.
@@ -729,6 +742,10 @@ namespace ThreadPilot.ViewModels
             association.UpdatedAt = DateTime.UtcNow;
             if (change.IsNewAssociation)
             {
+                // A new rule goes to the bottom of the order, whatever its name: the page said so while it was typed.
+                var others = await this.associationService.GetAssociationsAsync().ConfigureAwait(true) ?? [];
+                association.Priority = others.Select(other => other.Priority - 1).DefaultIfEmpty(association.Priority).Min();
+
                 return await this.associationService.AddAssociationAsync(association).ConfigureAwait(true)
                     ? null
                     : UiText.Text("Msg_ProcessPowerPlanAssociation_FailedToAddRuleIt", "Failed to add rule - it may already exist");

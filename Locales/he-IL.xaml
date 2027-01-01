@@ -1881,6 +1881,7 @@
     <sys:String x:Key="Rules_NothingChosen">בחר ליבות, עדיפות או תוכנית לפני השמירה.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">התוכנית הקודמת</sys:String>
     <sys:String x:Key="Rules_ClearPath">הסר את הנתיב</sys:String>
+    <sys:String x:Key="Rules_DecidingNowWith">מחליטה כעת: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">הכלל לכל המשחקים לא יכול לשנות את תוכנית צריכת החשמל.</sys:String>
     <sys:String x:Key="Rules_NameTaken">ל-{0} כבר יש כלל תוכנית: שנו אותו.</sys:String>
     <sys:String x:Key="Rules_ModeNeedsPlan">בחרו תחילה תוכנית צריכת חשמל: מצב החשמל נקבע יחד איתה.</sys:String>

@@ -8,6 +8,7 @@ namespace ThreadPilot.ViewModels
     using System.Collections.Generic;
     using System.Collections.ObjectModel;
     using System.Diagnostics;
+    using System.Linq;
     using CommunityToolkit.Mvvm.ComponentModel;
     using ThreadPilot.Models;
 
@@ -17,7 +18,8 @@ namespace ThreadPilot.ViewModels
         [ObservableProperty]
         private bool isCurrent;
 
-        public string Name { get; } = name;
+        [ObservableProperty]
+        private string name = name;
 
         public IReadOnlyList<int> Cores { get; } = cores;
     }
@@ -82,6 +84,8 @@ namespace ThreadPilot.ViewModels
 
         public bool IsError { get; internal set; }
 
+        public bool IsCoresLive { get; internal set; }
+
         public bool IsDeciding { get; internal set; }
 
         public string StateText { get; internal set; } = string.Empty;
@@ -118,11 +122,16 @@ namespace ThreadPilot.ViewModels
 
         public bool CanApplyNow => this.Data.Rule != null && this.IsOn && this.IsRunning && !this.IsDirty;
 
-        public IReadOnlyList<int>? Cores => this.Draft.Cores;
+        /// <summary>Gets what the row shows: closed, what is saved; open or new, what is being typed.</summary>
+        public RuleValues Shown => this.IsOpen || this.IsNew ? this.Draft : this.Saved;
+
+        public IReadOnlyList<int>? Cores => this.Shown.Cores;
 
         public IReadOnlyList<int>? SavedCores => this.IsDirty && !this.IsNew ? this.Saved.Cores : null;
 
         public bool HasPlan => this.Draft.PlanGuid != null;
+
+        public bool ShowsPlan => this.Shown.PlanGuid != null;
 
         public bool HasWindowsPriorityWarning => this.Draft.Priority != null && this.Draft.Timing == PriorityTiming.ByWindows;
 
@@ -288,6 +297,22 @@ namespace ThreadPilot.ViewModels
 
             this.Data = data;
             this.Saved = values;
+            this.Draft = draft;
+        }
+
+        /// <summary>Takes over what was typed in a row that is now part of this one.</summary>
+        internal void Take(RuleRowViewModel other)
+        {
+            var draft = this.Draft with { };
+            foreach (var property in typeof(RuleValues).GetProperties().Where(p => p.Name != nameof(RuleValues.IsEnabled)))
+            {
+                var typed = property.GetValue(other.Draft);
+                if (!Equals(property.GetValue(other.Saved), typed) && Equals(property.GetValue(this.Draft), property.GetValue(this.Saved)))
+                {
+                    property.SetValue(draft, typed);
+                }
+            }
+
             this.Draft = draft;
         }
 

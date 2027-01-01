@@ -1010,6 +1010,7 @@
     <sys:String x:Key="Rules_NothingChosen">Elige núcleos, una prioridad o un plan antes de guardar.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">El plan de antes</sys:String>
     <sys:String x:Key="Rules_ClearPath">Quitar la ruta</sys:String>
+    <sys:String x:Key="Rules_DecidingNowWith">Decide ahora: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">La regla para todos los juegos no puede cambiar el plan de energía.</sys:String>
     <sys:String x:Key="Rules_NameTaken">{0} ya tiene una regla de plan: cambia esa.</sys:String>
     <sys:String x:Key="Rules_ModeNeedsPlan">Elige primero un plan de energía: el modo de energía va con él.</sys:String>

@@ -1010,6 +1010,7 @@
     <sys:String x:Key="Rules_NothingChosen">Wähle vor dem Speichern Kerne, eine Priorität oder einen Plan.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Der Plan von vorher</sys:String>
     <sys:String x:Key="Rules_ClearPath">Pfad entfernen</sys:String>
+    <sys:String x:Key="Rules_DecidingNowWith">Entscheidet jetzt: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">Die Regel für alle Spiele kann den Energiesparplan nicht ändern.</sys:String>
     <sys:String x:Key="Rules_NameTaken">{0} hat bereits eine Planregel: Ändern Sie diese.</sys:String>
     <sys:String x:Key="Rules_ModeNeedsPlan">Wählen Sie zuerst einen Energiesparplan: Der Energiemodus gehört dazu.</sys:String>

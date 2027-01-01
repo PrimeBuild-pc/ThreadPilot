@@ -1881,6 +1881,7 @@
     <sys:String x:Key="Rules_NothingChosen">اختر الأنوية أو أولوية أو خطة قبل الحفظ.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">الخطة السابقة</sys:String>
     <sys:String x:Key="Rules_ClearPath">إزالة المسار</sys:String>
+    <sys:String x:Key="Rules_DecidingNowWith">يقرر الآن: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">لا يمكن لقاعدة كل الألعاب تغيير خطة الطاقة.</sys:String>
     <sys:String x:Key="Rules_NameTaken">لدى {0} قاعدة خطة بالفعل: عدّلها.</sys:String>
     <sys:String x:Key="Rules_ModeNeedsPlan">اختر خطة طاقة أولاً: وضع الطاقة يأتي معها.</sys:String>

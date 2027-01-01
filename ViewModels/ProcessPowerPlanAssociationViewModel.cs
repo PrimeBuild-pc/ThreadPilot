@@ -36,7 +36,7 @@ namespace ThreadPilot.ViewModels
         private readonly CpuSelectionMigrationService coreReview = new();
         private CpuTopologySnapshot? topology;
         private bool isInitialized;
-        private bool isLoading;
+        private bool isShowingStored; // while true the footer is being filled, not changed by the user
         private int ownWrites;
         private Task reloading = Task.CompletedTask;
         private string? ruleToOpen;
@@ -162,6 +162,9 @@ namespace ThreadPilot.ViewModels
 
         [ObservableProperty]
         private List<RuleOption> powerModeOptions = new();
+
+        /// <summary>Gets why monitoring is not working; empty when it is.</summary>
+        public string ServiceError => this.serviceError ?? string.Empty;
 
         public bool IsPowerModeSupported { get; }
 
@@ -328,7 +331,6 @@ namespace ThreadPilot.ViewModels
         private async Task ReloadAfterAsync(Task previous)
         {
             await previous.ConfigureAwait(true);
-            this.isLoading = true;
             try
             {
                 var powerPlans = await this.powerPlanService.GetPowerPlansAsync().ConfigureAwait(true);
@@ -345,9 +347,11 @@ namespace ThreadPilot.ViewModels
                     ? []
                     : await this.persistentRuleStore.LoadAsync().ConfigureAwait(true);
 
-                this.PowerPlanChangeDelayMs = this.associationService.Configuration?.PowerPlanChangeDelayMs ?? this.PowerPlanChangeDelayMs;
                 var (defaultGuid, _) = await this.associationService.GetDefaultPowerPlanAsync().ConfigureAwait(true);
+                this.isShowingStored = true;
+                this.PowerPlanChangeDelayMs = this.associationService.Configuration?.PowerPlanChangeDelayMs ?? this.PowerPlanChangeDelayMs;
                 this.LoadDefaultPlanOptions(defaultGuid ?? string.Empty);
+                this.isShowingStored = false;
 
                 // A rule that is only a plan and a mask leaves no result behind: the mask tells whether it is on.
                 this.activeMaskRules.Clear();
@@ -378,7 +382,7 @@ namespace ThreadPilot.ViewModels
             }
             finally
             {
-                this.isLoading = false;
+                this.isShowingStored = false;
             }
 
             this.OpenRequestedRule();
@@ -409,6 +413,25 @@ namespace ThreadPilot.ViewModels
                 (data.Plan != null ? planRows : otherRows).Add(row);
             }
 
+            // Two halves that became one row: what was typed in the one that goes moves to the one that stays.
+            RuleRowViewModel? reopen = null;
+            foreach (var row in free.Where(row => row.IsDirty && row.Data.IsStored).ToList())
+            {
+                var stays = planRows.Concat(otherRows).FirstOrDefault(other => (row.Data.Rule != null && other.Data.Rule?.Id == row.Data.Rule.Id)
+                    || (row.Data.Plan != null && other.Data.Plan?.Id == row.Data.Plan.Id));
+                if (stays == null)
+                {
+                    continue;
+                }
+
+                stays.Take(row);
+                free.Remove(row);
+                if (ReferenceEquals(row, this.OpenedRow))
+                {
+                    reopen = stays;
+                }
+            }
+
             // What is still being typed does not go away with its rule: it can be saved as a new one.
             foreach (var row in free.Where(row => row.IsDirty))
             {
@@ -428,6 +451,12 @@ namespace ThreadPilot.ViewModels
             if (this.OpenedRow is { } opened && !this.Rows.Contains(opened))
             {
                 this.OpenedRow = null;
+            }
+
+            if (reopen != null)
+            {
+                this.OpenedRow = reopen;
+                reopen.IsOpen = true;
             }
 
             this.Update();
@@ -507,7 +536,7 @@ namespace ThreadPilot.ViewModels
 
             if (values.MatchByPath && values.Path.Length > 0)
             {
-                return running.Any(process => string.Equals(process.ExecutablePath, values.Path, StringComparison.OrdinalIgnoreCase));
+                return running.Any(process => PathPatternMatcher.IsPathMatch(values.Path, process.ExecutablePath));
             }
 
             var name = RuleRowData.WithoutExe(values.Name);
@@ -609,16 +638,25 @@ namespace ThreadPilot.ViewModels
         private void ShowState(RuleRowViewModel row, PersistentRuleLastResult? last, bool monitoring, PowerPlanSegment? segment, CultureInfo culture)
         {
             var failed = row.IsOn && last is { Result.Success: false };
-            var applied = row.Data.Rule != null
-                ? last is { Result.Success: true } || row.IsDeciding
-                : row.Data.Plan is { } plan
-                    && (row.IsDeciding || this.activeMaskRules.Contains(plan.Id) || !string.IsNullOrEmpty(plan.ProcessPriority));
+
+            // "Applied" only of what can be seen: a result of the process rule, a mask that is on, or a plan that decides.
+            var plan = row.Data.Plan;
+            var rule = row.Data.Rule;
+            var ran = last is { Result.Success: true };
+            var mask = !string.IsNullOrEmpty(plan?.CoreMaskId);
+            var maskOn = mask && this.activeMaskRules.Contains(plan!.Id);
+            var ruleActs = rule != null && (rule.ApplyAffinityOnStart || rule.Priority != null || rule.MemoryPriority != null
+                || rule.IoPriority != null || rule.EfficiencyMode != null);
+            var unseen = !string.IsNullOrEmpty(plan?.ProcessPriority) || ruleActs;
+            var applied = ran || (!unseen && (mask ? maskOn : row.IsDeciding));
+            var inPlace = !row.IsNew && row.IsOn && monitoring && row.IsRunning && !failed;
 
             row.IsError = failed;
-            row.IsLive = !row.IsNew && row.IsOn && monitoring && row.IsRunning && !failed && applied;
+            row.IsLive = inPlace && applied;
+            row.IsCoresLive = inPlace && (ran || maskOn);
             row.StateNote = row.IsDirty && !row.IsNew
                 ? row.IsOpen ? this.Localize("Rules_DraftOpen", "Draft: applies when you save") : this.Localize("Rules_DraftClosed", "Draft to save")
-                : monitoring && row.IsOn && row.IsRunning && row.Data.Rule?.CpuLoad is { PreviewOnly: false }
+                : monitoring && row.IsOn && row.IsRunning && rule?.CpuLoad is { PreviewOnly: false }
                     ? this.Localize("Rules_PriorityWaiting", "Priority waiting")
                     : string.Empty;
             row.StateDetails = last == null ? null
@@ -666,7 +704,8 @@ namespace ThreadPilot.ViewModels
 
         private void ShowValues(RuleRowViewModel row, string? next, CultureInfo culture)
         {
-            var draft = row.Draft;
+            // A closed row says what is saved: a draft is only typed, it is not in force.
+            var draft = row.Shown;
             row.NeedsCoreReview = this.topology != null
                 && row.Data.Rule is { ApplyAffinityOnStart: true, CpuSelection: { GlobalLogicalProcessorIndexes.Count: > 0 } selection }
                 && this.coreReview.ShouldRequireReview(selection, selection.Metadata.TopologySignature, this.topology);
@@ -679,13 +718,21 @@ namespace ThreadPilot.ViewModels
                 }
             }
 
+            var current = this.Map?.Presets;
+            for (var index = 0; current != null && index < Math.Min(current.Count, row.Presets.Count); index++)
+            {
+                row.Presets[index].Name = current[index].Name; // the language may have changed
+            }
+
             foreach (var preset in row.Presets)
             {
                 preset.IsCurrent = draft.Cores != null && RuleValues.SameCores(draft.Cores, preset.Cores);
             }
 
             row.PlanText = draft.PlanGuid == null ? string.Empty : draft.PlanName;
-            row.PlanCaption = draft.PlanGuid == null ? string.Empty
+            row.PlanCaption = row.IsDeciding && draft.PlanGuid != row.Saved.PlanGuid
+                ? UiText.Text("Rules_DecidingNowWith", "Deciding now: {0}", row.Saved.PlanName)
+                : draft.PlanGuid == null ? string.Empty
                 : row.IsDeciding ? this.Localize("Rules_DecidingNow", "Deciding now")
                 : row.Data.Plan?.Id == next && next != null ? this.Localize("Rules_NextInLine", "Open, next in line")
                 : row.IsOn && row.IsRunning ? this.Localize("Rules_Open", "Open")
@@ -865,6 +912,7 @@ namespace ThreadPilot.ViewModels
 
             this.IsServiceRunning = e.IsRunning;
             this.OnPropertyChanged(nameof(this.ServiceStatus));
+            this.OnPropertyChanged(nameof(this.ServiceError));
             this.Update();
         });
 

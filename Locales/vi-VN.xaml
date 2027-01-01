@@ -1881,6 +1881,7 @@
     <sys:String x:Key="Rules_NothingChosen">Hãy chọn lõi, mức ưu tiên hoặc sơ đồ trước khi lưu.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Sơ đồ trước đó</sys:String>
     <sys:String x:Key="Rules_ClearPath">Bỏ đường dẫn</sys:String>
+    <sys:String x:Key="Rules_DecidingNowWith">Đang quyết định: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">Quy tắc cho mọi trò chơi không thể đổi chế độ nguồn.</sys:String>
     <sys:String x:Key="Rules_NameTaken">{0} đã có quy tắc chế độ nguồn: hãy sửa quy tắc đó.</sys:String>
     <sys:String x:Key="Rules_ModeNeedsPlan">Hãy chọn chế độ nguồn trước: chế độ năng lượng đi kèm với nó.</sys:String>

@@ -1881,6 +1881,7 @@
     <sys:String x:Key="Rules_NothingChosen">Mentés előtt válasszon magokat, prioritást vagy sémát.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">A korábbi séma</sys:String>
     <sys:String x:Key="Rules_ClearPath">Útvonal eltávolítása</sys:String>
+    <sys:String x:Key="Rules_DecidingNowWith">Most dönt: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">Az összes játékra vonatkozó szabály nem válthat energiasémát.</sys:String>
     <sys:String x:Key="Rules_NameTaken">A(z) {0} programnak már van sémaszabálya: azt módosítsa.</sys:String>
     <sys:String x:Key="Rules_ModeNeedsPlan">Előbb válasszon energiasémát: az energiaüzemmód azzal együtt jár.</sys:String>

@@ -1881,6 +1881,7 @@
     <sys:String x:Key="Rules_NothingChosen">Przed zapisaniem wybierz rdzenie, priorytet lub plan.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Poprzedni plan</sys:String>
     <sys:String x:Key="Rules_ClearPath">Usuń ścieżkę</sys:String>
+    <sys:String x:Key="Rules_DecidingNowWith">Decyduje teraz: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">Reguła dla wszystkich gier nie może zmieniać planu zasilania.</sys:String>
     <sys:String x:Key="Rules_NameTaken">{0} ma już regułę planu: zmień tamtą.</sys:String>
     <sys:String x:Key="Rules_ModeNeedsPlan">Najpierw wybierz plan zasilania: tryb zasilania idzie razem z nim.</sys:String>

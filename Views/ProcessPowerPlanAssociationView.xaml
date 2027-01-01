@@ -7,6 +7,7 @@
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              xmlns:views="clr-namespace:ThreadPilot.Views"
              xmlns:converters="clr-namespace:ThreadPilot.Converters"
+             xmlns:helpers="clr-namespace:ThreadPilot.Helpers"
              xmlns:sys="clr-namespace:System;assembly=mscorlib"
              mc:Ignorable="d"
              d:DesignHeight="800" d:DesignWidth="1100">
@@ -118,7 +119,7 @@
         <DataTemplate x:Key="CoreEditorTemplate">
             <StackPanel Margin="0,8,0,4">
                 <views:CoreStrip Mode="Edit" Map="{Binding DataContext.Map, ElementName=Page}" Cores="{Binding Cores}" SavedCores="{Binding SavedCores}"
-                                 IsLive="{Binding IsLive}" IsDimmed="{Binding IsOn, Converter={StaticResource InverseBooleanConverter}}"
+                                 IsLive="{Binding IsCoresLive}" IsDimmed="{Binding IsOn, Converter={StaticResource InverseBooleanConverter}}"
                                  Loaded="EditorStrip_Loaded" CoresEdited="EditorStrip_CoresEdited"
                                  AutomationProperties.Name="{Binding AccessibleName}"/>
                 <WrapPanel Margin="0,6,0,0">
@@ -281,7 +282,7 @@
                                 </ToggleButton>
                                 <Popup IsOpen="{Binding IsChecked, ElementName=ColorButton, Mode=TwoWay}" PlacementTarget="{Binding ElementName=ColorButton}"
                                        StaysOpen="False" AllowsTransparency="True">
-                                    <Border Padding="12" Margin="0,2,8,8" MaxWidth="320" Background="{DynamicResource PopupBackgroundBrush}"
+                                    <Border PreviewKeyDown="ColorPopup_PreviewKeyDown" Padding="12" Margin="0,2,8,8" MaxWidth="320" Background="{DynamicResource PopupBackgroundBrush}"
                                             BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6">
                                         <views:ColorTagPicker Color="{Binding Color, Mode=TwoWay}"/>
                                     </Border>
@@ -330,7 +331,7 @@
                                   IsChecked="{Binding IsMoreOpen}" Content="{DynamicResource Rules_MoreOptions}"/>
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
                         <Button Style="{StaticResource FlatButtonStyle}" Content="{DynamicResource Rules_Delete}" CommandParameter="{Binding}"
-                                Command="{Binding DataContext.DeleteRowCommand, ElementName=Page}" Click="Delete_Click"
+                                Command="{Binding DataContext.DeleteRowCommand, ElementName=Page}"
                                 Visibility="{Binding IsNew, Converter={StaticResource NotVisible}}"/>
                         <Button Margin="6,0,0,0" MinHeight="32" Content="{DynamicResource Rules_Cancel}" CommandParameter="{Binding}"
                                 Command="{Binding DataContext.CancelRowCommand, ElementName=Page}" IsEnabled="{Binding IsDirty}"/>
@@ -462,7 +463,7 @@
                         </StackPanel>
                     </Button>
 
-                    <views:CoreStrip Grid.Column="2" Mode="Read" Map="{Binding DataContext.Map, ElementName=Page}" Cores="{Binding Cores}" IsLive="{Binding IsLive}"
+                    <views:CoreStrip Grid.Column="2" Mode="Read" Map="{Binding DataContext.Map, ElementName=Page}" Cores="{Binding Cores}" IsLive="{Binding IsCoresLive}"
                                      IsDimmed="{Binding IsOn, Converter={StaticResource InverseBooleanConverter}}" AutomationProperties.Name="{Binding AccessibleName}">
                         <views:CoreStrip.Style>
                             <Style TargetType="views:CoreStrip">
@@ -537,9 +538,9 @@
                                         <DataTemplate>
                                             <StackPanel>
                                                 <TextBlock Style="{StaticResource ValueTextStyle}" Text="{Binding PlanText}"
-                                                           Visibility="{Binding HasPlan, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                           Visibility="{Binding ShowsPlan, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                                 <TextBlock Style="{StaticResource RowCaptionStyle}" Text="{DynamicResource Rules_Unchanged}"
-                                                           Visibility="{Binding HasPlan, Converter={StaticResource NotVisible}}"/>
+                                                           Visibility="{Binding ShowsPlan, Converter={StaticResource NotVisible}}"/>
                                                 <TextBlock Style="{StaticResource PlanStateStyle}" Text="{Binding PlanCaption}"/>
                                                 <TextBlock Style="{StaticResource CaptionStyle}" Text="{Binding ModeCaption}"/>
                                             </StackPanel>
@@ -620,6 +621,19 @@
                 <TextBlock Style="{StaticResource CaptionStyle}" Text="{Binding ErrorMessage, TargetNullValue=''}" Foreground="{DynamicResource WarningTextBrush}"
                            AutomationProperties.LiveSetting="Assertive"
                            Visibility="{Binding HasError, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                <TextBlock Text="{Binding StatusMessage}" helpers:LiveRegion.Announce="{Binding StatusMessage}" TextWrapping="Wrap">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource CaptionStyle}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding HasError}" Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <TextBlock Style="{StaticResource CaptionStyle}" Text="{Binding ServiceError}" helpers:LiveRegion.Announce="{Binding ServiceError}"
+                           Foreground="{DynamicResource WarningTextBrush}" TextWrapping="Wrap"/>
                 <TextBlock Style="{StaticResource CaptionStyle}" Text="{Binding SavedRulesReviewMessage}" Foreground="{DynamicResource WarningTextBrush}"/>
             </StackPanel>
         </DockPanel>
@@ -650,56 +664,55 @@
         <ScrollViewer x:Name="Scroller" Grid.Row="2" VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,0,-12,0">
             <Grid x:Name="TableArea" Margin="0,0,12,0">
                 <StackPanel Margin="0,0,0,24">
-                    <StackPanel Visibility="{Binding HasRows, Converter={StaticResource BoolToVisibilityConverter}}">
-                        <Grid Background="{DynamicResource GroupHeaderBrush}">
+                    <Grid Background="{DynamicResource GroupHeaderBrush}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <ToggleButton x:Name="PlanGroup" Style="{StaticResource GroupHeaderToggleStyle}" Content="{DynamicResource Rules_GroupPlan}"
+                                      Tag="{Binding PlanRows.Count}"/>
+                        <TextBlock Grid.Column="1" Style="{StaticResource RowCaptionStyle}" Text="{DynamicResource Rules_GroupPlanNote}"
+                                   TextAlignment="Right" VerticalAlignment="Center" Margin="8,0"/>
+                    </Grid>
+                    <ItemsControl x:Name="PlanList" ItemsSource="{Binding PlanRows}" ItemTemplate="{StaticResource RowTemplate}" Focusable="False"
+                                  Visibility="{Binding IsChecked, ElementName=PlanGroup, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+                    <!-- What happens when none of these is open: saved as soon as it is chosen. -->
+                    <Border BorderThickness="0,0,0,1" BorderBrush="{DynamicResource RowSeparatorBrush}" Padding="8,4">
+                        <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="{DynamicResource ColPosition}"/>
+                                <ColumnDefinition Width="{DynamicResource ColName}"/>
                                 <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="{DynamicResource ColPriority}"/>
+                                <ColumnDefinition Width="{DynamicResource ColPlan}"/>
+                                <ColumnDefinition Width="{DynamicResource ColSwitch}"/>
                             </Grid.ColumnDefinitions>
-                            <ToggleButton x:Name="PlanGroup" Style="{StaticResource GroupHeaderToggleStyle}" Content="{DynamicResource Rules_GroupPlan}"
-                                          Tag="{Binding PlanRows.Count}"/>
-                            <TextBlock Grid.Column="1" Style="{StaticResource RowCaptionStyle}" Text="{DynamicResource Rules_GroupPlanNote}"
-                                       TextAlignment="Right" VerticalAlignment="Center" Margin="8,0"/>
+                            <TextBlock Grid.Column="1" Style="{StaticResource RowNameStyle}" TextWrapping="Wrap" VerticalAlignment="Center"
+                                       Margin="0,0,12,0" Text="{DynamicResource Rules_NoneOpen}"/>
+                            <views:NumberValue Grid.Column="2" VerticalAlignment="Center" Value="{Binding PowerPlanChangeDelayMs, Mode=TwoWay}"
+                                               Minimum="0" Maximum="2000" Step="50" Format="{DynamicResource Rules_DelayFormat}"
+                                               AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_ChangeDelay}"/>
+                            <StackPanel Grid.Column="4" Margin="0,0,14,0" VerticalAlignment="Center">
+                                <ComboBox Style="{StaticResource ValueComboBoxStyle}" ItemsSource="{Binding DefaultPlanOptions}"
+                                          SelectedItem="{Binding DefaultPlan}" DisplayMemberPath="Name" TextSearch.TextPath="Name"
+                                          AutomationProperties.Name="{DynamicResource Rules_ReturnPlan}"/>
+                                <TextBlock Text="{Binding ReturnPlanCaption}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource CaptionStyle}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsReturnPlanInUse}" Value="True">
+                                                    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
                         </Grid>
-                        <StackPanel Visibility="{Binding IsChecked, ElementName=PlanGroup, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <ItemsControl x:Name="PlanList" ItemsSource="{Binding PlanRows}" ItemTemplate="{StaticResource RowTemplate}" Focusable="False"/>
+                    </Border>
 
-                            <!-- What happens when none of these is open: saved as soon as it is chosen. -->
-                            <Border BorderThickness="0,0,0,1" BorderBrush="{DynamicResource RowSeparatorBrush}" Padding="8,4">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="{DynamicResource ColPosition}"/>
-                                        <ColumnDefinition Width="{DynamicResource ColName}"/>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="{DynamicResource ColPriority}"/>
-                                        <ColumnDefinition Width="{DynamicResource ColPlan}"/>
-                                        <ColumnDefinition Width="{DynamicResource ColSwitch}"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="1" Style="{StaticResource RowNameStyle}" TextWrapping="Wrap" VerticalAlignment="Center"
-                                               Margin="0,0,12,0" Text="{DynamicResource Rules_NoneOpen}"/>
-                                    <views:NumberValue Grid.Column="2" VerticalAlignment="Center" Value="{Binding PowerPlanChangeDelayMs, Mode=TwoWay}"
-                                                       Minimum="0" Maximum="2000" Step="50" Format="{DynamicResource Rules_DelayFormat}"
-                                                       AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_ChangeDelay}"/>
-                                    <StackPanel Grid.Column="4" Margin="0,0,14,0" VerticalAlignment="Center">
-                                        <ComboBox Style="{StaticResource ValueComboBoxStyle}" ItemsSource="{Binding DefaultPlanOptions}"
-                                                  SelectedItem="{Binding DefaultPlan}" DisplayMemberPath="Name" TextSearch.TextPath="Name"
-                                                  AutomationProperties.Name="{DynamicResource Rules_ReturnPlan}"/>
-                                        <TextBlock Text="{Binding ReturnPlanCaption}">
-                                            <TextBlock.Style>
-                                                <Style TargetType="TextBlock" BasedOn="{StaticResource CaptionStyle}">
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsReturnPlanInUse}" Value="True">
-                                                            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBlock.Style>
-                                        </TextBlock>
-                                    </StackPanel>
-                                </Grid>
-                            </Border>
-                        </StackPanel>
-
+                    <StackPanel Visibility="{Binding HasRows, Converter={StaticResource BoolToVisibilityConverter}}">
                         <ToggleButton x:Name="OwnGroup" Style="{StaticResource GroupHeaderToggleStyle}" Content="{DynamicResource Rules_GroupOwn}"
                                       Tag="{Binding OtherRows.Count}" Margin="0,10,0,0"/>
                         <ItemsControl x:Name="OtherList" ItemsSource="{Binding OtherRows}" ItemTemplate="{StaticResource RowTemplate}" Focusable="False"

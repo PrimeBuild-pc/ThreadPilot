@@ -705,6 +705,207 @@ namespace ThreadPilot.Core.Tests
             Assert.False(row.IsDirty);
         }
 
+        // Blue is only for what is in effect: a closed row with a draft shows what is saved, not what was typed.
+        [Fact]
+        public async Task AClosedRowWithADraft_ShowsWhatIsSaved()
+        {
+            var page = new Page([Plan("one", "a.exe", 2)], [Rule("r1", "a", cores: [0, 1])]);
+            await page.ViewModel.InitializeAsync();
+            var row = page.ViewModel.PlanRows[0];
+            page.ViewModel.ToggleOpenCommand.Execute(row);
+            row.Edit(values => values with { PlanGuid = "plan-2", Cores = [2, 3], Priority = ProcessPriorityClass.Idle });
+            Assert.Equal([2, 3], row.Cores!);
+            Assert.Equal("Two", row.PlanText);
+
+            page.ViewModel.ToggleOpenCommand.Execute(row);
+
+            Assert.Equal([0, 1], row.Cores!);
+            Assert.Equal("One", row.PlanText);
+            Assert.Empty(row.PriorityText);
+            Assert.True(row.IsDirty);
+        }
+
+        [Fact]
+        public async Task AnOpenRowWithAnotherPlanTyped_SaysWhichPlanIsDeciding()
+        {
+            var page = new Page([Plan("one", "a.exe", 2)], []);
+            page.Open("a");
+            page.Segment(PowerPlanChangeCause.Rule, "one");
+            await page.ViewModel.InitializeAsync();
+            var row = page.ViewModel.PlanRows[0];
+            page.ViewModel.ToggleOpenCommand.Execute(row);
+
+            row.Edit(values => values with { PlanGuid = "plan-2" });
+
+            Assert.Equal("Deciding now: One", row.PlanCaption);
+        }
+
+        // A plan rule leaves no record of its cores or priority: "Applied" is said only of what can be seen.
+        [Theory]
+        [InlineData("High", null, false, false, false)]
+        [InlineData(null, "set", false, false, false)]
+        [InlineData(null, "set", true, true, true)]
+        [InlineData("High", "set", true, false, true)]
+        [InlineData(null, null, false, true, false)]
+        public async Task APlanRule_SaysAppliedOnlyWhenItShows(string? priority, string? mask, bool maskOn, bool applied, bool coresLive)
+        {
+            var rule = Plan("one", "a.exe", 2);
+            rule.ProcessPriority = priority;
+            rule.CoreMaskId = mask;
+            var page = new Page([rule], []);
+            page.MaskIsOn = maskOn;
+            page.Open("a");
+            page.Segment(PowerPlanChangeCause.Rule, "one");
+
+            await page.ViewModel.InitializeAsync();
+
+            var row = page.ViewModel.PlanRows[0];
+            Assert.Equal(applied, row.IsLive);
+            Assert.Equal(coresLive, row.IsCoresLive);
+            Assert.Equal(applied, row.StateText.StartsWith("Applied", StringComparison.Ordinal));
+        }
+
+        [Fact]
+        public async Task ARowWithAProcessRule_IsNotAppliedJustBecauseItsPlanDecides()
+        {
+            var page = new Page([Plan("one", "a.exe", 2)], [Rule("r1", "a", cores: [0, 1])]);
+            page.Open("a");
+            page.Segment(PowerPlanChangeCause.Rule, "one");
+
+            await page.ViewModel.InitializeAsync();
+
+            Assert.False(page.ViewModel.PlanRows[0].IsLive);
+            Assert.False(page.ViewModel.PlanRows[0].IsCoresLive);
+            Assert.Equal("Open", page.ViewModel.PlanRows[0].StateText);
+        }
+
+        [Fact]
+        public async Task APathWithWildcards_IsMatchedAsTheServiceDoes()
+        {
+            var rule = Plan("one", "a.exe", 2);
+            rule.ExecutablePath = @"C:\Games\*\a?.exe";
+            rule.MatchByPath = true;
+            var page = new Page([rule], []);
+            page.OpenAt(@"C:\Games\x\a1.exe");
+
+            await page.ViewModel.InitializeAsync();
+
+            Assert.True(page.ViewModel.PlanRows[0].IsRunning);
+        }
+
+        [Fact]
+        public async Task AMonitoringError_IsSaidOnThePage()
+        {
+            var page = new Page([], []);
+            await page.ViewModel.InitializeAsync();
+
+            page.Monitor.Raise(
+                monitor => monitor.ServiceStatusChanged += null,
+                new ServiceStatusEventArgs(false, "The watcher stopped", error: new InvalidOperationException()));
+
+            Assert.Equal("The watcher stopped", page.ViewModel.ServiceError);
+        }
+
+        // The two halves of a pair become one row when both are on: what was typed in either stays, once.
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task TurningOnTheOtherHalfOfAPair_MakesNoSecondRow(bool draftInTheRuleRow)
+        {
+            var page = new Page([Plan("one", "a.exe", 2)], [Rule("r1", "a", priority: ProcessPriorityClass.High) with { IsEnabled = false }]);
+            await page.ViewModel.InitializeAsync();
+            var plan = page.ViewModel.PlanRows[0];
+            var other = page.ViewModel.OtherRows[0];
+            var typed = draftInTheRuleRow ? other : plan;
+            page.ViewModel.ToggleOpenCommand.Execute(typed);
+            typed.Edit(values => values with { Note = "typed" });
+
+            await page.ViewModel.ToggleRowCommand.ExecuteAsync(other);
+
+            var row = Assert.Single(page.ViewModel.Rows);
+            Assert.Equal("typed", row.Draft.Note);
+            Assert.True(row.IsDirty);
+            Assert.True(row.IsOpen);
+            Assert.Same(row, page.ViewModel.OpenedRow);
+        }
+
+        [Fact]
+        public async Task ANewPlanRule_GoesToTheBottom()
+        {
+            var page = new Page([Plan("one", "b.exe", 0)], []);
+            await page.ViewModel.InitializeAsync();
+
+            page.ViewModel.AddProgram("a", string.Empty);
+            var row = page.ViewModel.OtherRows[0];
+            row.Edit(values => values with { PlanGuid = "plan-1" });
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(row);
+
+            Assert.Equal(["b", "a"], page.ViewModel.PlanRows.Select(other => other.Name));
+        }
+
+        [Fact]
+        public async Task TheReturnPlanAndDelay_ChosenWhileTheRulesAreRead_AreSaved()
+        {
+            var page = new Page([], []);
+            await page.ViewModel.InitializeAsync();
+            var gate = new TaskCompletionSource();
+            page.PlansGate = gate.Task;
+            var reading = page.ViewModel.ReloadAsync();
+
+            page.ViewModel.DefaultPlan = page.ViewModel.DefaultPlanOptions[2];
+            page.ViewModel.PowerPlanChangeDelayMs = 900;
+            gate.SetResult();
+            await reading;
+
+            Assert.Equal("plan-2", page.Plans.DefaultPlan.Guid);
+            Assert.Equal("plan-2", page.ViewModel.DefaultPlan?.Guid);
+            page.Plans.Mock.Verify(service => service.SaveMonitoringSettingsAsync(900), Times.Once);
+        }
+
+        [Fact]
+        public async Task TheNamesOfTheReadyChoices_AreReadAgain()
+        {
+            var page = new Page([Plan("one", "a.exe", 2)], []);
+            await page.ViewModel.InitializeAsync();
+            var preset = page.ViewModel.PlanRows[0].Presets[^1];
+            var name = preset.Name;
+            preset.Name = "in another language";
+
+            await page.ViewModel.ReloadAsync();
+
+            Assert.Same(preset, page.ViewModel.PlanRows[0].Presets[^1]);
+            Assert.Equal(name, preset.Name);
+        }
+
+        [Fact]
+        public async Task RenamingARuleWindowsAppliesTo_ChecksTheNewName()
+        {
+            var page = new Page([], [Rule("r1", "game", priority: ProcessPriorityClass.High) with { ApplyPriorityViaWindows = true }]);
+            await page.ViewModel.InitializeAsync();
+            var row = page.ViewModel.OtherRows[0];
+
+            row.Edit(values => values with { Name = "svchost" });
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(row);
+
+            Assert.True(page.ViewModel.HasError);
+            Assert.Equal("game", page.Store.Rules[0].ProcessName);
+        }
+
+        [Fact]
+        public async Task ARowReadAgainWhileItIsSaved_DoesNotBreakTheSave()
+        {
+            var page = new Page([Plan("one", "a.exe", 2)], [Rule("r1", "a", cores: [0, 1])]);
+            await page.ViewModel.InitializeAsync();
+            var row = page.ViewModel.PlanRows[0];
+            page.Store.Saving = () => row.Data = new RuleRowData(null, null);
+
+            row.Edit(values => values with { PlanGuid = null, Cores = [2, 3] });
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(row);
+
+            Assert.False(page.ViewModel.HasError, page.ViewModel.ErrorMessage);
+            Assert.Empty(page.Plans.Rules);
+        }
+
         private static ProcessPowerPlanAssociation Plan(string id, string name, int priority) => new()
         {
             Id = id,
@@ -738,10 +939,14 @@ namespace ThreadPilot.Core.Tests
                 this.Plans = new FakeAssociations(plans);
                 this.Store = new FakeRuleStore(rules);
                 var powerPlans = new Mock<IPowerPlanService>();
-                powerPlans.Setup(service => service.GetPowerPlansAsync()).ReturnsAsync(
-                    () => [new PowerPlanModel { Guid = "plan-1", Name = "One" }, new PowerPlanModel { Guid = "plan-2", Name = "Two" }]);
+                powerPlans.Setup(service => service.GetPowerPlansAsync()).Returns(async () =>
+                {
+                    await this.PlansGate;
+                    return [new PowerPlanModel { Guid = "plan-1", Name = "One" }, new PowerPlanModel { Guid = "plan-2", Name = "Two" }];
+                });
                 var masks = new Mock<ICoreMaskService>();
                 masks.SetupGet(service => service.AvailableMasks).Returns([Games]);
+                masks.Setup(service => service.IsMaskActivelyAppliedAsync(It.IsAny<string>())).ReturnsAsync(() => this.MaskIsOn);
                 var topology = new Mock<ICpuTopologyProvider>();
                 topology.Setup(provider => provider.GetTopologySnapshotAsync(It.IsAny<CancellationToken>()))
                     .ReturnsAsync(TopologyFixtures.Amd([2], null));
@@ -771,6 +976,10 @@ namespace ThreadPilot.Core.Tests
                     powerModes: powerModes.Object);
             }
 
+            public bool MaskIsOn { get; set; }
+
+            public Task PlansGate { get; set; } = Task.CompletedTask;
+
             public FakeAssociations Plans { get; }
 
             public FakeRuleStore Store { get; }
@@ -785,6 +994,12 @@ namespace ThreadPilot.Core.Tests
             {
                 this.open.Clear();
                 this.open.AddRange(names.Select((name, index) => new ProcessModel { Name = name, ProcessId = index + 1 }));
+            }
+
+            public void OpenAt(string path)
+            {
+                this.open.Clear();
+                this.open.Add(new ProcessModel { Name = System.IO.Path.GetFileNameWithoutExtension(path), ProcessId = 1, ExecutablePath = path });
             }
 
             public void Segment(PowerPlanChangeCause cause, string? associationId) =>
@@ -851,6 +1066,8 @@ namespace ThreadPilot.Core.Tests
 
             public int FailingSaves { get; set; }
 
+            public Action? Saving { get; set; }
+
             public void RaiseChanged() => this.Changed?.Invoke(this, EventArgs.Empty);
 
             public Task<IReadOnlyList<PersistentProcessRule>> LoadAsync() => Task.FromResult(this.Rules);
@@ -863,6 +1080,7 @@ namespace ThreadPilot.Core.Tests
                     throw new IOException("disk full");
                 }
 
+                this.Saving?.Invoke();
                 this.Rules = rules.ToList();
                 return Task.CompletedTask;
             }

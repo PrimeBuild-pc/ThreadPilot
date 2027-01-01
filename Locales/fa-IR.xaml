@@ -1881,6 +1881,7 @@
     <sys:String x:Key="Rules_NothingChosen">پیش از ذخیره هسته، اولویت یا طرح انتخاب کنید.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">طرح قبلی</sys:String>
     <sys:String x:Key="Rules_ClearPath">حذف مسیر</sys:String>
+    <sys:String x:Key="Rules_DecidingNowWith">اکنون تصمیم می‌گیرد: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">قانون همهٔ بازی‌ها نمی‌تواند طرح برق را تغییر دهد.</sys:String>
     <sys:String x:Key="Rules_NameTaken">{0} از قبل قانون طرح دارد: همان را تغییر دهید.</sys:String>
     <sys:String x:Key="Rules_ModeNeedsPlan">ابتدا یک طرح برق انتخاب کنید: حالت انرژی همراه آن تنظیم می‌شود.</sys:String>
