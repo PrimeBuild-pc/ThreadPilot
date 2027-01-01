@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- CPU masks: the page no longer asks to review masks that fit this CPU only because the CPU brand was saved as unknown.
 - Diagnostics: in a narrow window the search box of Process Hotspots no longer disappears and the process column stays readable; the table scrolls sideways instead.
 - Interrupts: the USB controller with the mouse now has the USB core of the suggested layout to itself. Other USB controllers go to another core when enough cores are left; otherwise they share it as before. When the mouse and the default USB audio device are on the same controller, the layout says so and suggests another port.
 - Interrupts: the driver list now points out drivers with a DPC longer than 100 µs or an ISR longer than 25 µs, the limits Microsoft recommends. Moving those to another core may not help.
