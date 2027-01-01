@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">Активность</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">Что изменил ThreadPilot и что не удалось.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">Поиск:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">Категория:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">Уровень:</sys:String>
-    <sys:String x:Key="LogViewerView_From">От:</sys:String>
-    <sys:String x:Key="LogViewerView_To">Кому:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">Поиск</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">Уровень</sys:String>
+    <sys:String x:Key="LogViewerView_From">С</sys:String>
+    <sys:String x:Key="LogViewerView_To">По</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">Обновить</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">Очистить список</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">Экспортировать журнал</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Очистка диагностических файлов</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Удалить старые файлы диагностики</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">Открыть папку диагностики</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">Файлы диагностики</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">Поиск записей журнала</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">Фильтр по категории</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">Фильтр по уровню журнала</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">Категория</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">Сообщение</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">Подробности</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">идентификатор</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">Сведения</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">Успешно</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">Предупреждение</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">Критический</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">Производительность</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">Безопасность</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">Копировать запись</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">Обновить</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">Нет записей журнала для отображения</sys:String>
@@ -82,29 +87,25 @@
 
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">Детали деятельности</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">Временная метка:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">Статус:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">Сообщение:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">Подробности:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">Идентификатор корреляции:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">Запись журнала не выбрана</sys:String>
     <sys:String x:Key="LogViewerView_Files">Файлы:</sys:String>
     <sys:String x:Key="LogViewerView_Size">Размер:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">Отладочная диагностика</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">Максимальный размер (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">Срок хранения (дней):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">Максимальный размер (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">Срок хранения (дней)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">Сохранить настройки</sys:String>
 
     <!-- MasksView -->
     <sys:String x:Key="MasksView_Title">Маски CPU</sys:String>
     <sys:String x:Key="MasksView_Subtitle">Наборы ядер для процессов и правил.</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Выбор маски здесь изменяет только предустановку. Привязка к ЦП не меняется, пока вы не примените маску к процессу или не сохраните её в правиле процесса.</sys:String>
-    <sys:String x:Key="MasksView_New">Новый</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">Маски для проверки</sys:String>
+    <sys:String x:Key="MasksView_New">Новая</sys:String>
     <sys:String x:Key="MasksView_Delete">Удалить</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Дублировать маску</sys:String>
     <sys:String x:Key="MasksView_Info">Информация о маске</sys:String>
-    <sys:String x:Key="MasksView_Name">Имя:</sys:String>
-    <sys:String x:Key="MasksView_Description">Описание:</sys:String>
+    <sys:String x:Key="MasksView_Name">Имя</sys:String>
+    <sys:String x:Key="MasksView_Description">Описание</sys:String>
     <sys:String x:Key="MasksView_Enabled">Включено</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">Предустановка по умолчанию</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">Выбирается заранее, когда ThreadPilot требуется резервная маска или при создании правил для каждого процесса. Привязка CPU не применяется автоматически.</sys:String>
@@ -114,7 +115,7 @@
     <sys:String x:Key="MasksView_SavedAutomatically">Имена масок, описания, выбор CPU и параметры сохраняются автоматически.</sys:String>
     <sys:String x:Key="MasksView_CreateNewTooltip">Создайте новую маску CPU.</sys:String>
     <sys:String x:Key="MasksView_DeleteTooltip">Удалить выбранную маску</sys:String>
-    <sys:String x:Key="MasksView_CpusHeader">CPUs</sys:String>
+    <sys:String x:Key="MasksView_CpusHeader">CPU</sys:String>
     <sys:String x:Key="MasksView_Cpu">CPU</sys:String>
     <sys:String x:Key="MasksView_Options">Параметры маски</sys:String>
     <sys:String x:Key="MasksView_CreateMaskAutomationName">Создать маску CPU</sys:String>
@@ -182,16 +183,14 @@
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">Планы электропитания</sys:String>
     <sys:String x:Key="PowerPlanView_Subtitle">Смена активной схемы Windows или импорт файлов .pow.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows Планы электропитания</sys:String>
+    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Планы электропитания Windows</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">Выберите план Windows, чтобы активировать его.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">Установить как активный план Windows</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">Измените активный план электропитания Windows на выбранный план.</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">Активировать</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Обновить планы</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Обновить список доступных планов электропитания.</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">Пользовательские планы электропитания</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">Локальные файлы .pow, готовые к импорту в Windows.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">Импортировать выбранный .pow</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">Импортируйте выбранный пользовательский файл .pow в Windows.</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">Импортировать</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">Добавить файл .pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Добавьте новый файл пользовательского плана электропитания в пользовательскую библиотеку.</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Нужны другие планы?</sys:String>
@@ -202,54 +201,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Правила</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">Мониторинг автоматизации отслеживает события запуска и остановки процесса и применяет настроенный план электропитания, маску CPU и правила приоритета.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">Редактор правил</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">Создайте правило из исполняемого или запущенного процесса для автоматизации плана электропитания, маски CPU и приоритетного поведения.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">Исполняемое совпадение:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">Сопоставление по пути</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">Сопоставление процессов по полному пути, а не только по имени исполняемого файла.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">Найдите исполняемый файл</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">Нажмите, чтобы выбрать исполняемый файл (.exe) на вашем компьютере.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">Выберите исполняемый файл. Сопоставление по пути является более точным; сопоставление по имени применяется к любому процессу с этим именем исполняемого файла.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Использовать запущенный процесс:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">Выберите текущий запущенный процесс, чтобы использовать его исполняемый файл.</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Использовать запущенный процесс</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">Использовать выбранный процесс</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">Использовать исполняемый файл выбранного запущенного процесса.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">План электропитания правил (глобальный коммутатор):</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">Если это правило соответствует, Windows переключает глобальный план активной мощности.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">Правило CPU Маска:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">Необязательно: выберите маску CPU, которая будет применяться при запуске этого процесса.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">Приоритет правила</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">Обновить</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">Необязательно: выберите приоритет процесса, который будет применяться при запуске этого процесса.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">Приоритет Ассоциации:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">Ассоциации с более высоким приоритетом имеют приоритет при множественном совпадении.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">Добавить правило</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">Обновить выбранное правило</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">Обновить выбранную ассоциацию</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">Очистить выбор</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">Новое правило</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">Добавить как новое</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">Очистить выбранный исполняемый файл</sys:String>
 
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">Текущие правила</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">Что ThreadPilot применяет автоматически при запуске процесса.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">Удалить</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">Удалить выбранную ассоциацию</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">План электропитания по умолчанию (резервный вариант, если ни одно правило не соответствует)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">План электропитания, который будет использоваться, когда никакие связанные процессы не запущены:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">Установить план электропитания по умолчанию</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">План электропитания, который будет использоваться, когда никакие связанные процессы не запущены</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">План, активный до правила</sys:String>
 
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">Настройки мониторинга автоматизации</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Задержка изменения плана электропитания (мс):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">Сохранить конфигурацию</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Задержка изменения плана электропитания (мс)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Правил автоматизации пока нет</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">Статус:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">Мониторинг</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">Начать мониторинг автоматизации</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">Остановить мониторинг автоматизации</sys:String>
 
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">Применяется к каждому процессу сопоставления при выполнении правила автоматизации.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">Применяется только к соответствующим процессам; это не меняет глобальный план электропитания Windows.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">Выбранный исполняемый файл:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">Описание:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">Служба автоматизации</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Смена схемы питания</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">Правила процессов</sys:String>
@@ -278,12 +257,10 @@
     <sys:String x:Key="Rules_TopologyReviewWarning">Эти правила закрепляют ядра другого процессора, поэтому их выбор может значить не то, что при сохранении: {0}. Задайте их ядра заново с помощью сохранённой маски ниже.</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRuleSave">Сохранить изменения</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoSavedRules">Сохранённых правил процессов пока нет. Щёлкните процесс правой кнопкой на вкладке «Процессы» и выберите «Правила».</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">Исполняемый файл</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">Программа</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">План электропитания</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">CPU Маска</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">Приоритет</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">Маска ЦП</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">Описание</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">Приоритет процесса:</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">Процессы</sys:String>
@@ -417,7 +394,7 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">Настройки приложения</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">Уведомления, трей, автозапуск и язык.</sys:String>
+    <sys:String x:Key="SettingsView_Subtitle">Изменения вступают в силу после сохранения. Язык и тема сразу видны в предпросмотре.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">Уведомления</sys:String>
     <sys:String x:Key="SettingsView_EnableNotifications">Включить уведомления</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevel">Уровень уведомления</sys:String>
@@ -426,6 +403,7 @@
     <sys:String x:Key="SettingsView_NotificationLevelSilent">Тихий</sys:String>
     <sys:String x:Key="SettingsView_QuietDuringGameBoost">Во время Game Boost отправлять уведомления без всплывающего окна в центр уведомлений</sys:String>
     <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Открыть параметры уведомлений Windows</sys:String>
+    <sys:String x:Key="SettingsView_WindowsNotificationsHint">Звук, длительность и приоритет настраиваются в Windows.</sys:String>
     <sys:String x:Key="SettingsView_EnableToast">Уведомления Windows об автоматических событиях</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">Типы уведомлений</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">Изменения в схеме электропитания</sys:String>
@@ -437,12 +415,12 @@
     <sys:String x:Key="SettingsView_SystemTray">Системный трей</sys:String>
     <sys:String x:Key="SettingsView_ShowTrayIcon">Показать значок в трее</sys:String>
     <sys:String x:Key="SettingsView_MinimizeToTray">Свернуть в трей</sys:String>
-    <sys:String x:Key="SettingsView_CloseToTray">Рядом с лотком (вместо выхода)</sys:String>
+    <sys:String x:Key="SettingsView_CloseToTray">При закрытии сворачивать в трей вместо выхода</sys:String>
     <sys:String x:Key="SettingsView_StartMinimized">При запуске Windows запускать свёрнутым в трей</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Сбрасывать изменения процессов при выходе</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Восстанавливает назначения ЦП и приоритеты, изменённые ThreadPilot, при закрытии приложения.</sys:String>
 
-    <sys:String x:Key="SettingsView_BasicPreferences">Основные настройки</sys:String>
+    <sys:String x:Key="SettingsView_BasicPreferences">Общие</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">Запускать вместе с Windows</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">Автоматически запускать ThreadPilot при запуске Windows.</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">Режим низкого воздействия в фоновом режиме</sys:String>
@@ -475,7 +453,7 @@
     <sys:String x:Key="SettingsView_LanguageDescription">Применяет глобальный язык отображения ко всему интерфейсу приложения.</sys:String>
 
     <sys:String x:Key="SettingsView_RulesAutomation">Правила и автоматизация</sys:String>
-    <sys:String x:Key="SettingsView_RuleAutoApply">Сохраненное правило применяется автоматически</sys:String>
+    <sys:String x:Key="SettingsView_TabRules">Правила и ЦП</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">Применять сохраненные правила при запуске соответствующих процессов</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">Применяет включенные сохраненные правила во время работы ThreadPilot. При этом служба Windows не устанавливается и не используется сохранение реестра/IFEO.</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControl">Управление из командной строки (tp)</sys:String>
@@ -484,12 +462,12 @@
     <sys:String x:Key="SettingsView_WmiDescription">Используйте Windows Инструментарий управления для событий запуска/остановки процесса.</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">Включить резервный опрос</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">Используйте опрос в качестве резервной копии в случае сбоя событий процесса WMI.</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">Интервал опроса (мс):</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">Резервный опрос (мс):</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">Интервал обновления списка процессов</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">Интервал резервного опроса</sys:String>
 
-    <sys:String x:Key="SettingsView_Advanced">Расширенный</sys:String>
+    <sys:String x:Key="SettingsView_Advanced">Дополнительно</sys:String>
     <sys:String x:Key="SettingsView_NotificationHistory">Включить историю уведомлений</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">Максимальное количество элементов истории:</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">Максимальное количество элементов истории</sys:String>
     <sys:String x:Key="SettingsView_DebugLogging">Включить ведение журнала отладки</sys:String>
     <sys:String x:Key="SettingsView_PerformanceCounters">Включить счетчики производительности</sys:String>
 
@@ -500,7 +478,7 @@
     <sys:String x:Key="SettingsView_ReportIssue">Сообщить о проблеме</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">Очистить перед удалением</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">Удалите внешние данные и восстановите настройки Windows перед удалением пакета Microsoft Store.</sys:String>
-    <sys:String x:Key="SettingsView_About">Обновления и сведения</sys:String>
+    <sys:String x:Key="SettingsView_About">О программе</sys:String>
     <sys:String x:Key="SettingsView_Copyright">© 2026 PrimeBuild.</sys:String>
     <sys:String x:Key="SettingsView_License">Лицензия: AGPLv3</sys:String>
     <sys:String x:Key="SettingsView_CheckUpdates">Проверьте наличие обновлений</sys:String>
@@ -509,11 +487,13 @@
     <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Включить предварительные обновления</sys:String>
     <sys:String x:Key="SettingsView_LatestVersion">Последняя версия:</sys:String>
     <sys:String x:Key="SettingsView_LastUpdateCheck">Последняя проверка:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">Проверяется по требованию с использованием официальных выпусков GitHub.</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">Используются официальные выпуски на GitHub.</sys:String>
 
     <sys:String x:Key="SettingsView_ResetDefaults">Сброс к настройкам по умолчанию</sys:String>
+    <sys:String x:Key="SettingsView_ResetDescription">Возвращает всем настройкам исходные значения, включая язык, сочетания клавиш и списки Game Boost. Правила и маски сохраняются. Становится окончательным только после сохранения.</sys:String>
     <sys:String x:Key="SettingsView_ExportConfig">Экспортировать конфигурацию</sys:String>
     <sys:String x:Key="SettingsView_ImportConfig">Импортировать конфигурацию</sys:String>
+    <sys:String x:Key="SettingsView_BackupDescription">Сохраните настройки и правила в файл или загрузите их из файла.</sys:String>
     <sys:String x:Key="SettingsView_SaveSettings">Сохранить настройки</sys:String>
     <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">Тема изменена на {0}.</sys:String>
@@ -539,9 +519,7 @@
     <sys:String x:Key="Settings_StatusTestSent">Уведомление о тестировании отправлено</sys:String>
     <sys:String x:Key="Settings_StatusErrorTestFormat">Ошибка отправки тестового уведомления: {0}.</sys:String>
     <sys:String x:Key="Settings_StatusLoading">Загрузка настроек...</sys:String>
-    <sys:String x:Key="Settings_StatusLoaded">Настройки загружены</sys:String>
     <sys:String x:Key="Settings_StatusErrorLoadingFormat">Ошибка загрузки настроек: {0}.</sys:String>
-    <sys:String x:Key="Settings_StatusSynchronized">Настройки синхронизированы</sys:String>
     <sys:String x:Key="Settings_StatusCheckingUpdates">Проверяем наличие обновлений...</sys:String>
     <sys:String x:Key="Settings_StatusLatestUnknown">Не удалось определить последнюю версию.</sys:String>
     <sys:String x:Key="Settings_StatusNewVersionFormat">Доступна новая версия: {0}.</sys:String>
@@ -556,8 +534,6 @@
     <sys:String x:Key="Settings_StatusDownloadingUpdate">Загрузка и проверка обновления...</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallerStarted">Установщик обновлений запустился.</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallFailedFormat">Не удалось установить обновление: {0}.</sys:String>
-    <sys:String x:Key="Settings_StatusModified">Настройки были изменены</sys:String>
-    <sys:String x:Key="Settings_StatusMatchSaved">Настройки соответствуют сохраненной конфигурации</sys:String>
     <sys:String x:Key="Settings_LanguageSimplifiedChinese">Китайский (упрощённый)</sys:String>
     <sys:String x:Key="Settings_LanguageEnglish">Английский</sys:String>
     <sys:String x:Key="Settings_LanguageItalian">Итальянский</sys:String>
@@ -598,7 +574,6 @@
     <sys:String x:Key="SystemTweaksView_RefreshAll">Обновить все</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">Обновить все состояния настройки</sys:String>
     <sys:String x:Key="SystemTweaksView_TweakTooltip">Переключить эту настройку Windows</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">Статус</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">Отключить парковку ядер</sys:String>
@@ -610,7 +585,7 @@
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Desc">Windows Prefetch функция для более быстрой загрузки приложений</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">Power Throttling</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Windows Power Throttling для энергоэффективности</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Отключает Windows Power Throttling ради стабильной производительности</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">Категория высокого планирования</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">Высокий приоритет планирования для игровых приложений</sys:String>
     <sys:String x:Key="SystemTweak_MenuShowDelay_Name">Задержка показа меню</sys:String>
@@ -880,10 +855,12 @@
     <sys:String x:Key="Rules_AllGames">Все игры</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">Ещё не применялось</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Применено</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">Отключено</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">Ошибка: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">доступ запрещён</sys:String>
     <sys:String x:Key="Rules_StatusProtected">заблокировано защитой процесса</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">Глобальные сочетания клавиш</sys:String>
+    <sys:String x:Key="SettingsView_Shortcuts">Сочетания клавиш</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutsDescription">Работают в любой программе. Выберите сочетание, чтобы изменить его.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">Показать или скрыть ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Включить или выключить автоматический мониторинг</sys:String>
     <sys:String x:Key="SettingsView_ShortcutPerformance">Включить схему «Высокая производительность»</sys:String>
@@ -892,7 +869,7 @@
     <sys:String x:Key="SettingsView_ShortcutApplyGameMask">Применить маску ЦП к активной игре</sys:String>
     <sys:String x:Key="SettingsView_ShortcutClearGameMask">Снять маску ЦП с активной игры</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCpuMask">Маска ЦП для сочетания клавиш</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Используется сочетанием клавиш, которое применяет маску к активной игре, не выходя из неё.</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Используется сочетанием клавиш «Применить маску ЦП к активной игре». Если маска не выбрана, оно ничего не применяет.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutKey">Клавиша сочетания</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">Не удаётся использовать {0}. Выберите клавишу с модификатором и доступное сочетание.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>
@@ -1247,6 +1224,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">Добавление файла пользовательской схемы электропитания...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">Пользовательская схема электропитания добавлена в библиотеку.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">Удаление схемы электропитания {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">Удалить план «{0}» из Windows? Это действие нельзя отменить.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">Удалена схема электропитания: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">Схемы электропитания обновлены.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Загрузка данных...</sys:String>
@@ -1775,6 +1753,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Запрещает Windows отключать USB, сетевые и другие устройства для экономии энергии. Действует всегда, пока не восстановите.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Восстановить энергосбережение устройств</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">Снова включает энергосбережение только на устройствах, изменённых ThreadPilot.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">Энергосбережение устройств</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">Держит процессор на 100 % без парковки ядер и выключает энергосбережение этой схемы (USB, PCI Express, диски, Wi-Fi, экран, сон).&#10;&#10;Это не общий прирост FPS: привяжите к одной игре и сравните. Средний FPS может быть чуть ниже; оценивайте по 1% low и времени кадра. Ожидайте больше тепла и расхода энергии.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">То же, что Anti-stutter, и ещё не даёт ядрам засыпать (C-States выключены).&#10;&#10;Температура и потребление в простое выше, а некоторые процессоры хуже разгоняются в бусте. Не используйте на ноутбуке от батареи. Проверяйте в каждой игре.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">Сейчас Windows может отключать устройства для экономии энергии: {0} (USB, сеть и другие).&#10;&#10;Запретить это? Это не часть схемы питания: действует всегда, даже без игр, пока вы не восстановите настройку здесь.</sys:String>

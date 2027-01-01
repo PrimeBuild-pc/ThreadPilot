@@ -24,6 +24,9 @@ namespace ThreadPilot.Services
 
         Task ResetToDefaultsAsync();
 
+        /// <returns>The settings of a new profile on this PC: Windows language, and autostart for an installed copy.</returns>
+        ApplicationSettingsModel GetDefaultSettings();
+
         string GetSettingsFilePath();
 
         Task ExportSettingsAsync(string filePath);

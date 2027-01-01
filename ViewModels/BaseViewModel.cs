@@ -64,7 +64,7 @@ namespace ThreadPilot.ViewModels
             this.IsBusy = isBusyState;
             this.ClearError();
 
-            if (!string.IsNullOrWhiteSpace(message) && !isBusyState)
+            if (!string.IsNullOrWhiteSpace(message) && !isBusyState && !preserveUntilReplaced)
             {
                 _ = this.StartStatusLifetimeAsync(message);
             }

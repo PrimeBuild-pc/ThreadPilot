@@ -18,6 +18,25 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task CriticalStatus_OutlivesTheTimeACompletionMessageStays()
+        {
+            var critical = new TestViewModel();
+            var completion = new TestViewModel();
+
+            critical.SetCritical("Realtime priority is blocked.");
+            completion.SetCompletion("Applied.");
+            for (var waited = 0; completion.StatusMessage.Length > 0 && waited < 10_000; waited += 50)
+            {
+                await Task.Delay(50);
+            }
+
+            await Task.Delay(200);
+            Assert.Equal(string.Empty, completion.StatusMessage);
+            Assert.Equal("Realtime priority is blocked.", critical.StatusMessage);
+            Assert.Equal(1.0, critical.StatusOpacity);
+        }
+
+        [Fact]
         public void ClearStatus_KeepsACompletionMessage()
         {
             // The regression this covers: an apply succeeded, set its status, and the operation's

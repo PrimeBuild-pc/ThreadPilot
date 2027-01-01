@@ -22,6 +22,9 @@ namespace ThreadPilot.ViewModels
 
         public event EventHandler? OpenMasksRequested;
 
+        // Just over the shortest interval the sampler measures.
+        private static readonly TimeSpan FirstRatesDelay = TimeSpan.FromMilliseconds(1100);
+
         private readonly IProcessService processService;
         private readonly ProcessFilterService processFilterService;
         private readonly IProcessIoSampler? processIoSampler;

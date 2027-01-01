@@ -420,6 +420,23 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task RefreshProcessesCommand_WhenTheSamplerOnlyTookAStartingPoint_RefreshesAgainSoon()
+        {
+            var processService = CreateProcessService();
+            var sampler = new Mock<IProcessIoSampler>();
+            sampler
+                .SetupSequence(service => service.Apply(It.IsAny<IReadOnlyCollection<ProcessModel>>()))
+                .Returns(true)
+                .Returns(false);
+            using var viewModel = CreateViewModel(processService.Object, processIoSampler: sampler.Object);
+
+            await viewModel.RefreshProcessesCommand.ExecuteAsync(null);
+            await Task.Delay(2000);
+
+            sampler.Verify(service => service.Apply(It.IsAny<IReadOnlyCollection<ProcessModel>>()), Times.Exactly(2));
+        }
+
+        [Fact]
         public async Task RefreshProcessesCommand_WhenProcessViewInactive_SkipsProcessRead()
         {
             var processService = CreateProcessService();
@@ -841,7 +858,8 @@ namespace ThreadPilot.Core.Tests
             Action<string>? executableLocationOpener = null,
             IEnhancedLoggingService? enhancedLoggingService = null,
             IActivityAuditService? activityAuditService = null,
-            IVirtualizedProcessService? virtualizedProcessService = null)
+            IVirtualizedProcessService? virtualizedProcessService = null,
+            IProcessIoSampler? processIoSampler = null)
         {
             if (virtualizedProcessService == null)
             {
@@ -880,7 +898,8 @@ namespace ThreadPilot.Core.Tests
                 persistentRuleMatcher: new PersistentProcessRuleMatcher(),
                 processRuleCreationService: processRuleCreationService,
                 clipboardSetter: clipboardSetter,
-                executableLocationOpener: executableLocationOpener);
+                executableLocationOpener: executableLocationOpener,
+                processIoSampler: processIoSampler);
         }
 
         private static ProcessModel CreateProcess(

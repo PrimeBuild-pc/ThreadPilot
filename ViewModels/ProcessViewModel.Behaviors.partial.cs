@@ -773,11 +773,17 @@ namespace ThreadPilot.ViewModels
 
                 if (this.processIoSampler != null)
                 {
-                    await Task.Run(() =>
+                    var onlyStarted = await Task.Run(() =>
                     {
                         this.UpdateIoSampling();
-                        this.processIoSampler.Apply(currentProcesses);
+                        return this.processIoSampler.Apply(currentProcesses);
                     });
+                    if (onlyStarted)
+                    {
+                        TaskSafety.FireAndForget(
+                            this.RefreshForFirstRatesAsync(),
+                            ex => this.Logger.LogDebug(ex, "Early refresh for the first disk and network rates failed"));
+                    }
                 }
 
                 await InvokeOnUiAsync(() =>
@@ -819,6 +825,13 @@ namespace ThreadPilot.ViewModels
             {
                 Interlocked.Exchange(ref this.isRefreshProcessesInProgress, 0);
             }
+        }
+
+        // A rate needs two readings: the second one does not wait for the refresh interval, which can be a minute.
+        private async Task RefreshForFirstRatesAsync()
+        {
+            await Task.Delay(FirstRatesDelay);
+            await InvokeOnUiAsync(() => this.RefreshProcessesCommand.ExecuteAsync(null));
         }
 
         [RelayCommand]

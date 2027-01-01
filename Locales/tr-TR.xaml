@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">Etkinlik</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">ThreadPilot'un neyi değiştirdiği ve neyin başarısız olduğu.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">Ara:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">Kategori:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">Düzey:</sys:String>
-    <sys:String x:Key="LogViewerView_From">Başlangıç:</sys:String>
-    <sys:String x:Key="LogViewerView_To">Bitiş:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">Ara</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">Düzey</sys:String>
+    <sys:String x:Key="LogViewerView_From">Başlangıç</sys:String>
+    <sys:String x:Key="LogViewerView_To">Bitiş</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">Yenile</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">Görünümü temizle</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">Etkinliği dışa aktar</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Tanılama dosyalarını temizle</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">Eski tanılama dosyalarını sil</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">Tanılama klasörünü aç</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">Tanılama dosyaları</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">Günlük kayıtlarında ara</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">Kategoriye göre filtrele</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">Günlük düzeyine göre filtrele</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">Kategori</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">İleti</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">Ayrıntılar</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">Bilgi</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">Başarılı</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">Uyarı</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">Kritik</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">Performans</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">Güvenlik</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">Kaydı kopyala</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">Yenile</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">Görüntülenecek günlük kaydı yok</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">Etkinlik ayrıntıları</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">Zaman damgası:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">Durum:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">İleti:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">Ayrıntılar:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">İlişkilendirme kimliği:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">Günlük kaydı seçilmedi</sys:String>
     <sys:String x:Key="LogViewerView_Files">Dosyalar:</sys:String>
     <sys:String x:Key="LogViewerView_Size">Boyut:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">Hata ayıklama tanılaması</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">En büyük boyut (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">Saklama (gün):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">En büyük boyut (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">Saklama (gün)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">Ayarları kaydet</sys:String>
     
     <!-- MasksView -->
@@ -102,8 +102,8 @@
     <sys:String x:Key="MasksView_Delete">Sil</sys:String>
     <sys:String x:Key="MasksView_Duplicate">Maskeyi çoğalt</sys:String>
     <sys:String x:Key="MasksView_Info">Maske bilgileri</sys:String>
-    <sys:String x:Key="MasksView_Name">Ad:</sys:String>
-    <sys:String x:Key="MasksView_Description">Açıklama:</sys:String>
+    <sys:String x:Key="MasksView_Name">Ad</sys:String>
+    <sys:String x:Key="MasksView_Description">Açıklama</sys:String>
     <sys:String x:Key="MasksView_Enabled">Etkin</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">Varsayılan ön ayar</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">ThreadPilot yedek bir maskeye ihtiyaç duyduğunda veya işlem başına kural oluşturulurken önceden seçilir. CPU benzeşimini otomatik olarak uygulamaz.</sys:String>
@@ -182,14 +182,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">Etkin Windows planını değiştirin veya .pow dosyaları içe aktarın.</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows güç planları</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">Etkinleştirilecek Windows planını seçin.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">Etkin Windows planı olarak ayarla</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">Etkin Windows güç planını seçili plana değiştir</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">Etkinleştir</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Planları yenile</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Kullanılabilir güç planları listesini yenile</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">Özel güç planları</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">Windows'a içe aktarılmaya hazır yerel .pow dosyaları.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">Seçili .pow dosyasını içe aktar</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">Seçili özel .pow dosyasını Windows'a aktar</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">İçe aktar</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">.pow dosyası ekle</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Özel kitaplığa yeni bir güç planı dosyası ekle</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Daha fazla plan?</sys:String>
@@ -200,54 +198,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Kurallar</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">Otomasyon izleme, işlem başlama/bitme olaylarını izler ve yapılandırılan güç planı, CPU maskesi ve öncelik kurallarını uygular.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">Kural düzenleyici</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">Güç planı, CPU maskesi ve öncelik davranışını otomatikleştirmek için bir yürütülebilir dosyadan veya çalışan bir işlemden kural oluşturun.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">Yürütülebilir dosya eşleşmesi:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">Yola göre eşleştir</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">İşlemleri yalnızca dosya adıyla değil tam yolla eşleştir</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">Yürütülebilir dosyaya göz at</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">Bilgisayarınızdan bir yürütülebilir dosya (.exe) seçmek için tıklayın</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">Bir yürütülebilir dosya seçin. Yola göre eşleştirme daha kesindir; ada göre eşleştirme o dosya adına sahip tüm işlemlere uygulanır.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Çalışan işlemi kullan:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">Yürütülebilir dosyasını kullanmak için çalışan bir işlem seçin</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">Çalışan işlemi kullan</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">Seçili işlemi kullan</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">Seçili çalışan işlemin yürütülebilir dosyasını kullan</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">Kural güç planı (genel geçiş):</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">Bu kural eşleştiğinde Windows genel etkin güç planını değiştirir.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">Kural CPU maskesi:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">İsteğe bağlı: bu işlem başladığında uygulanacak bir CPU maskesi seçin</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">Kural önceliği</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">Güncelle</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">İsteğe bağlı: bu işlem başladığında uygulanacak işlem önceliğini seçin</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">İlişkilendirme önceliği:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">Birden fazlası eşleştiğinde yüksek öncelikli ilişkilendirmeler önceliklidir</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">Kural ekle</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">Seçili kuralı güncelle</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">Seçili ilişkilendirmeyi güncelle</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">Seçimi temizle</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">Yeni kural</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">Yeni kural olarak ekle</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">Seçili yürütülebilir dosyayı temizle</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">Geçerli kurallar</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">Bir işlem başladığında ThreadPilot'un otomatik olarak uyguladıkları.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">Kaldır</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">Seçili ilişkilendirmeyi kaldır</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">Varsayılan güç planı (hiçbir kural eşleşmediğinde)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">İlişkili hiçbir işlem çalışmadığında kullanılacak güç planı:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">Varsayılan güç planını ayarla</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">İlişkili hiçbir işlem çalışmadığında kullanılacak güç planı</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">Kuraldan önce etkin olan plan</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">Otomasyon izleme ayarları</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Güç planı değiştirme gecikmesi (ms):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">Yapılandırmayı kaydet</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">Güç planı değiştirme gecikmesi (ms)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">Henüz otomasyon kuralı yok</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">Durum:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">İzleniyor</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">İzleme</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">Otomasyon izlemeyi başlat</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">Otomasyon izlemeyi durdur</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">Otomasyon kuralı çalıştığında eşleşen her işleme uygulanır.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">Yalnızca eşleşen işlemlere uygulanır; genel Windows güç planını değiştirmez.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">Seçili yürütülebilir dosya:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">Açıklama:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">Otomasyon hizmeti</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">Güç planı değiştirme</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">İşlem kuralları</sys:String>
@@ -277,9 +255,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">Yürütülebilir dosya</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">Güç planı</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">CPU maskesi</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">Öncelik</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">Açıklama</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">İşlem önceliği:</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">İşlemler</sys:String>
@@ -413,7 +389,7 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">Uygulama ayarları</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">Bildirimler, bildirim alanı, başlatma ve dil.</sys:String>
+    <sys:String x:Key="SettingsView_Subtitle">Değişiklikler kaydettikten sonra geçerli olur. Dil ve tema hemen önizlenir.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">Bildirimler</sys:String>
     <sys:String x:Key="SettingsView_EnableNotifications">Bildirimleri etkinleştir</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevel">Bildirim düzeyi</sys:String>
@@ -422,6 +398,7 @@
     <sys:String x:Key="SettingsView_NotificationLevelSilent">Sessiz</sys:String>
     <sys:String x:Key="SettingsView_QuietDuringGameBoost">Game Boost sırasında bildirimleri Bildirim Merkezi'ne sessizce gönder</sys:String>
     <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Windows bildirim ayarlarını aç</sys:String>
+    <sys:String x:Key="SettingsView_WindowsNotificationsHint">Ses, süre ve öncelik Windows'ta ayarlanır.</sys:String>
     <sys:String x:Key="SettingsView_EnableToast">Otomatik olaylar için Windows bildirimleri</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">Bildirim türleri</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">Güç planı değişiklikleri</sys:String>
@@ -438,7 +415,7 @@
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">Çıkışta işlem değişikliklerini sıfırla</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">Uygulama kapanırken ThreadPilot'un değiştirdiği CPU atamalarını ve öncelikleri geri yükler.</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">Temel tercihler</sys:String>
+    <sys:String x:Key="SettingsView_BasicPreferences">Genel</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">Windows ile başlat</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">Windows başladığında ThreadPilot'u otomatik başlat</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">Arka planda düşük etki modu</sys:String>
@@ -471,7 +448,7 @@
     <sys:String x:Key="SettingsView_LanguageDescription">Uygulama arayüzünün tamamına genel bir görüntüleme dili uygular.</sys:String>
     
     <sys:String x:Key="SettingsView_RulesAutomation">Kurallar ve otomasyon</sys:String>
-    <sys:String x:Key="SettingsView_RuleAutoApply">Kayıtlı kuralları otomatik uygula</sys:String>
+    <sys:String x:Key="SettingsView_TabRules">Kurallar ve CPU</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">Eşleşen işlemler başladığında kayıtlı kuralları uygula</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">ThreadPilot çalışırken etkin kayıtlı kuralları uygular. Bir Windows hizmeti kurmaz ve kayıt defteri/IFEO kalıcılığı kullanmaz.</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControl">Komut satırı denetimi (tp)</sys:String>
@@ -480,12 +457,12 @@
     <sys:String x:Key="SettingsView_WmiDescription">İşlem başlama/bitme olayları için Windows Yönetim Araçları'nı kullan</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">Yedek yoklamayı etkinleştir</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">WMI işlem olayları başarısız olursa yedek olarak yoklama kullan</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">Yoklama aralığı (ms):</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">Yedek yoklama (ms):</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">İşlem listesi yenileme aralığı</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">Yedek yoklama aralığı</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">Gelişmiş</sys:String>
     <sys:String x:Key="SettingsView_NotificationHistory">Bildirim geçmişini etkinleştir</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">En fazla geçmiş öğesi:</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">En fazla geçmiş öğesi</sys:String>
     <sys:String x:Key="SettingsView_DebugLogging">Hata ayıklama günlüğünü etkinleştir</sys:String>
     <sys:String x:Key="SettingsView_PerformanceCounters">Performans sayaçlarını etkinleştir</sys:String>
     
@@ -496,7 +473,7 @@
     <sys:String x:Key="SettingsView_ReportIssue">Sorun bildir</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">Kaldırmadan önce temizle</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">Store paketini kaldırmadan önce harici verileri siler ve Windows'u eski haline getirir.</sys:String>
-    <sys:String x:Key="SettingsView_About">Güncellemeler ve hakkında</sys:String>
+    <sys:String x:Key="SettingsView_About">Hakkında</sys:String>
     <sys:String x:Key="SettingsView_Copyright">Copyright © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">License: AGPLv3</sys:String>
     <sys:String x:Key="SettingsView_CheckUpdates">Güncellemeleri denetle</sys:String>
@@ -505,11 +482,13 @@
     <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">Ön sürüm güncellemelerini dahil et</sys:String>
     <sys:String x:Key="SettingsView_LatestVersion">En son sürüm:</sys:String>
     <sys:String x:Key="SettingsView_LastUpdateCheck">Son denetim:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">Resmi GitHub sürümleri üzerinden isteğe bağlı denetler.</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">GitHub'daki resmi sürümleri kullanır.</sys:String>
     
     <sys:String x:Key="SettingsView_ResetDefaults">Varsayılanlara sıfırla</sys:String>
+    <sys:String x:Key="SettingsView_ResetDescription">Dil, kısayollar ve Game Boost listeleri dahil tüm ayarları ilk değerlerine döndürür. Kurallar ve maskeler korunur. Yalnızca kaydettikten sonra kesinleşir.</sys:String>
     <sys:String x:Key="SettingsView_ExportConfig">Yapılandırmayı dışa aktar</sys:String>
     <sys:String x:Key="SettingsView_ImportConfig">Yapılandırmayı içe aktar</sys:String>
+    <sys:String x:Key="SettingsView_BackupDescription">Ayarları ve kuralları bir dosyaya kaydedin veya bir dosyadan yükleyin.</sys:String>
     <sys:String x:Key="SettingsView_SaveSettings">Ayarları kaydet</sys:String>
     <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">Tema {0} olarak değiştirildi.</sys:String>
@@ -535,9 +514,7 @@
     <sys:String x:Key="Settings_StatusTestSent">Sınama bildirimi gönderildi</sys:String>
     <sys:String x:Key="Settings_StatusErrorTestFormat">Sınama bildirimi gönderilirken hata: {0}</sys:String>
     <sys:String x:Key="Settings_StatusLoading">Ayarlar yükleniyor...</sys:String>
-    <sys:String x:Key="Settings_StatusLoaded">Ayarlar yüklendi</sys:String>
     <sys:String x:Key="Settings_StatusErrorLoadingFormat">Ayarlar yüklenirken hata: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusSynchronized">Ayarlar eşitlendi</sys:String>
     <sys:String x:Key="Settings_StatusCheckingUpdates">Güncellemeler denetleniyor...</sys:String>
     <sys:String x:Key="Settings_StatusLatestUnknown">En son sürüm belirlenemedi.</sys:String>
     <sys:String x:Key="Settings_StatusNewVersionFormat">Yeni sürüm var: {0}</sys:String>
@@ -552,8 +529,6 @@
     <sys:String x:Key="Settings_StatusDownloadingUpdate">Güncelleme indiriliyor ve doğrulanıyor...</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallerStarted">Güncelleme yükleyicisi başlatıldı.</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallFailedFormat">Güncelleme kurulamadı: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusModified">Ayarlar değiştirildi</sys:String>
-    <sys:String x:Key="Settings_StatusMatchSaved">Ayarlar kayıtlı yapılandırmayla aynı</sys:String>
     <sys:String x:Key="Settings_LanguageSimplifiedChinese">Basitleştirilmiş Çince</sys:String>
     <sys:String x:Key="Settings_LanguageEnglish">İngilizce</sys:String>
     <sys:String x:Key="Settings_LanguageItalian">İtalyanca</sys:String>
@@ -594,7 +569,6 @@
     <sys:String x:Key="SystemTweaksView_RefreshAll">Tümünü yenile</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">Tüm ince ayar durumlarını yenile</sys:String>
     <sys:String x:Key="SystemTweaksView_TweakTooltip">Bu Windows ince ayarını aç/kapat</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">Durum</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">Çekirdek park etmeyi önle</sys:String>
@@ -606,7 +580,7 @@
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Desc">Uygulamaların daha hızlı yüklenmesi için Windows Prefetch özelliği</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">Güç kısıtlama (Power Throttling)</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Enerji verimliliği için Windows Power Throttling</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Sürekli performans için Windows Power Throttling'i kapatır</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">High zamanlama kategorisi</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">Oyun uygulamaları için yüksek zamanlama önceliği</sys:String>
     <sys:String x:Key="SystemTweak_MenuShowDelay_Name">Menü gösterme gecikmesi</sys:String>
@@ -873,7 +847,8 @@
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (önizleme)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">hiçbiri</sys:String>
     <sys:String x:Key="Rules_Unnamed">(adsız)</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">Genel kısayollar</sys:String>
+    <sys:String x:Key="SettingsView_Shortcuts">Kısayollar</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutsDescription">Her programda çalışır. Değiştirmek için bir tuş birleşimi seçin.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">ThreadPilot'u göster veya gizle</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">Otomasyon izlemeyi aç veya kapat</sys:String>
     <sys:String x:Key="SettingsView_ShortcutPerformance">Yüksek performans güç planına geç</sys:String>
@@ -882,7 +857,7 @@
     <sys:String x:Key="SettingsView_ShortcutApplyGameMask">Öndeki oyuna CPU maskesi uygula</sys:String>
     <sys:String x:Key="SettingsView_ShortcutClearGameMask">Öndeki oyundan CPU maskesini kaldır</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCpuMask">Kısayol için CPU maskesi</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">Oyundan çıkmadan öndeki oyuna maske uygulayan kısayol bunu kullanır.</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">“Öndeki oyuna CPU maskesi uygula” kısayolu bunu kullanır. Maske seçilmezse bu kısayol hiçbir şey uygulamaz.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutKey">Kısayol tuşu</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">{0} kullanılamıyor. Değiştirici tuş içeren ve kullanılabilir bir kombinasyon seçin.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>
@@ -1237,6 +1212,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">Özel güç planı dosyası ekleniyor...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">Özel güç planı kitaplığa eklendi.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">{0} güç planı siliniyor...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">“{0}” planı Windows'tan silinsin mi? Bu işlem geri alınamaz.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">Güç planı silindi: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">Güç planları yenilendi.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">Veriler yükleniyor...</sys:String>
@@ -1684,6 +1660,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">Fiziksel çekirdekler ({0}) - {1} çekirdek</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">Kaldırmadan önce ThreadPilot'ı temizle</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">Burada bir maske seçmek yalnızca ön ayarı düzenler. Maskeyi bir işleme uygulamadıkça veya bir işlem kuralına kaydetmedikçe CPU benzeşimi değişmez.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">Denetlenecek maskeler</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">kullanılıyor</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">Canlı ölçümler:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">Son ölçüm güncellemesi:</sys:String>
@@ -1696,6 +1673,7 @@
     <sys:String x:Key="Rules_AllGames">Tüm oyunlar</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">Henüz uygulanmadı</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Uygulandı</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">Devre dışı</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">Başarısız: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">erişim engellendi</sys:String>
     <sys:String x:Key="Rules_StatusProtected">işlem koruması engelledi</sys:String>
@@ -1775,6 +1753,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Windows'un güç tasarrufu için USB, ağ ve diğer aygıtları kapatmasını engeller. Geri yükleyene kadar her zaman geçerlidir.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">Aygıt güç tasarrufunu geri yükle</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">Güç tasarrufunu yalnızca ThreadPilot'un değiştirdiği aygıtlarda yeniden açar.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">Aygıt güç tasarrufu</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">İşlemciyi core parking kapalıyken %100'de tutar ve bu planın güç tasarrufunu kapatır (USB, PCI Express, diskler, Wi-Fi, ekran, uyku).&#10;&#10;Bu genel bir FPS artışı değildir: tek bir oyuna bağlayıp karşılaştırın. Ortalama FPS biraz düşük olabilir; %1 low ve kare süresine göre değerlendirin. Daha fazla ısı ve güç tüketimi bekleyin.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Anti-stutter ile aynıdır, ayrıca tüm çekirdekleri uyanık tutar (C-States kapalı).&#10;&#10;Boştaki sıcaklık ve güç tüketimi artar, bazı işlemciler daha düşük boost yapar. Pille çalışan dizüstünde kullanmayın. Her oyunda ayrı deneyin.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">Windows şu anda güç tasarrufu için {0} aygıtı kapatabiliyor (USB, ağ ve diğerleri).&#10;&#10;Bu kapatılsın mı? Güç planının parçası değildir: oyun yokken de, buradan geri yükleyene kadar her zaman geçerlidir.</sys:String>

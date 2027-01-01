@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">활동</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">ThreadPilot이 변경한 항목과 실패한 항목입니다.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">검색:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">범주:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">수준:</sys:String>
-    <sys:String x:Key="LogViewerView_From">시작:</sys:String>
-    <sys:String x:Key="LogViewerView_To">종료:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">검색</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">수준</sys:String>
+    <sys:String x:Key="LogViewerView_From">시작</sys:String>
+    <sys:String x:Key="LogViewerView_To">종료</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">새로 고침</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">화면 지우기</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">활동 내보내기</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">진단 파일 지우기</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">오래된 진단 파일 삭제</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">진단 폴더 열기</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">진단 파일</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">로그 항목 검색</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">범주별 필터</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">로그 수준별 필터</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">범주</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">메시지</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">세부 정보</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">정보</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">성공</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">경고</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">위험</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">성능</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">안전</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">항목 복사</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">새로 고침</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">표시할 로그 항목이 없습니다</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">활동 세부 정보</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">타임스탬프:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">상태:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">메시지:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">세부 정보:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">상관 관계 ID:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">선택한 로그 항목 없음</sys:String>
     <sys:String x:Key="LogViewerView_Files">파일:</sys:String>
     <sys:String x:Key="LogViewerView_Size">크기:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">디버그 진단</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">최대 크기(MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">보존 기간(일):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">최대 크기(MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">보존 기간(일)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">설정 저장</sys:String>
     
     <!-- MasksView -->
@@ -102,8 +102,8 @@
     <sys:String x:Key="MasksView_Delete">삭제</sys:String>
     <sys:String x:Key="MasksView_Duplicate">마스크 복제</sys:String>
     <sys:String x:Key="MasksView_Info">마스크 정보</sys:String>
-    <sys:String x:Key="MasksView_Name">이름:</sys:String>
-    <sys:String x:Key="MasksView_Description">설명:</sys:String>
+    <sys:String x:Key="MasksView_Name">이름</sys:String>
+    <sys:String x:Key="MasksView_Description">설명</sys:String>
     <sys:String x:Key="MasksView_Enabled">사용</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">기본 프리셋</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">ThreadPilot에 대체 마스크가 필요하거나 프로세스별 규칙을 만들 때 미리 선택됩니다. CPU 선호도를 자동으로 적용하지는 않습니다.</sys:String>
@@ -182,14 +182,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">활성 Windows 전원 관리 옵션을 전환하거나 .pow 파일을 가져옵니다.</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows 전원 관리 옵션</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">활성화할 Windows 전원 관리 옵션을 선택하세요.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">활성 Windows 옵션으로 설정</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">활성 Windows 전원 관리 옵션을 선택한 옵션으로 변경합니다</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">활성화</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">옵션 새로 고침</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">사용 가능한 전원 관리 옵션 목록을 새로 고칩니다</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">사용자 지정 전원 관리 옵션</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">Windows로 가져올 수 있는 로컬 .pow 파일입니다.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">선택한 .pow 가져오기</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">선택한 사용자 지정 .pow 파일을 Windows로 가져옵니다</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">가져오기</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">.pow 파일 추가</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">새 사용자 지정 전원 관리 옵션 파일을 라이브러리에 추가합니다</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">더 많은 옵션이 필요하신가요?</sys:String>
@@ -200,54 +198,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">규칙</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">자동화 모니터링은 프로세스 시작/종료 이벤트를 감시하고 구성된 전원 관리 옵션, CPU 마스크, 우선 순위 규칙을 적용합니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">규칙 편집기</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">실행 파일이나 실행 중인 프로세스로 규칙을 만들어 전원 관리 옵션, CPU 마스크, 우선 순위 동작을 자동화합니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">일치시킬 실행 파일:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">경로로 일치</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">실행 파일 이름만이 아니라 전체 경로로 프로세스를 일치시킵니다</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">실행 파일 찾아보기</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">컴퓨터에서 실행 파일(.exe)을 선택하려면 클릭하세요</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">실행 파일을 선택하세요. 경로 일치는 더 정확하고, 이름 일치는 같은 실행 파일 이름의 모든 프로세스에 적용됩니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">실행 중인 프로세스 사용:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">실행 파일을 사용할 현재 실행 중인 프로세스를 선택하세요</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">실행 중인 프로세스 사용</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">선택한 프로세스 사용</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">선택한 실행 중 프로세스의 실행 파일을 사용합니다</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">규칙 전원 관리 옵션(전역 전환):</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">이 규칙이 일치하면 Windows는 전역 활성 전원 관리 옵션을 전환합니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">규칙 CPU 마스크:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">선택 사항: 이 프로세스가 시작될 때 적용할 CPU 마스크를 선택하세요</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">규칙 우선 순위</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">업데이트</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">선택 사항: 이 프로세스가 시작될 때 적용할 프로세스 우선 순위를 선택하세요</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">연결 우선 순위:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">여러 연결이 일치하면 우선 순위가 높은 항목이 우선합니다</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">규칙 추가</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">선택한 규칙 업데이트</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">선택한 연결 업데이트</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">선택 해제</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">새 규칙</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">새 규칙으로 추가</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">선택한 실행 파일 지우기</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">현재 규칙</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">프로세스가 시작될 때 ThreadPilot이 자동으로 적용하는 내용입니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">제거</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">선택한 연결 제거</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">기본 전원 관리 옵션(일치하는 규칙이 없을 때)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">연결된 프로세스가 실행 중이 아닐 때 사용할 전원 관리 옵션:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">기본 옵션 설정</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">연결된 프로세스가 실행 중이 아닐 때 사용할 전원 관리 옵션</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">규칙 적용 전의 전원 관리 옵션</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">자동화 모니터링 설정</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">옵션 변경 지연(ms):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">구성 저장</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">옵션 변경 지연(ms)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">아직 자동화 규칙이 없습니다</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">상태:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">모니터링 중</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">모니터링</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">자동화 모니터링 시작</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">자동화 모니터링 중지</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">자동화 규칙이 실행될 때 일치하는 각 프로세스에 적용됩니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">일치하는 프로세스에만 적용되며, Windows 전역 전원 관리 옵션은 바꾸지 않습니다.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">선택한 실행 파일:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">설명:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">자동화 서비스</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">전원 관리 옵션 전환</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">프로세스 규칙</sys:String>
@@ -277,9 +255,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">실행 파일</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">전원 관리 옵션</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">CPU 마스크</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">우선 순위</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">설명</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">프로세스 우선 순위:</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">프로세스</sys:String>
@@ -413,7 +389,7 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">애플리케이션 설정</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">알림, 알림 영역, 시작 및 언어.</sys:String>
+    <sys:String x:Key="SettingsView_Subtitle">변경 내용은 저장한 뒤 적용됩니다. 언어와 테마는 바로 미리 볼 수 있습니다.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">알림</sys:String>
     <sys:String x:Key="SettingsView_EnableNotifications">알림 사용</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevel">알림 수준</sys:String>
@@ -422,6 +398,7 @@
     <sys:String x:Key="SettingsView_NotificationLevelSilent">무음</sys:String>
     <sys:String x:Key="SettingsView_QuietDuringGameBoost">Game Boost 중에는 알림을 알림 센터로 조용히 보내기</sys:String>
     <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">Windows 알림 설정 열기</sys:String>
+    <sys:String x:Key="SettingsView_WindowsNotificationsHint">소리, 표시 시간, 우선 순위는 Windows에서 설정합니다.</sys:String>
     <sys:String x:Key="SettingsView_EnableToast">자동 이벤트에 대한 Windows 알림</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">알림 종류</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">전원 관리 옵션 변경</sys:String>
@@ -438,7 +415,7 @@
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">종료 시 프로세스 변경 내용 초기화</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">애플리케이션을 종료할 때 ThreadPilot이 바꾼 CPU 할당과 우선 순위를 복원합니다.</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">기본 환경 설정</sys:String>
+    <sys:String x:Key="SettingsView_BasicPreferences">일반</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">Windows 시작 시 실행</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">Windows가 시작될 때 ThreadPilot 자동 실행</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">백그라운드 저영향 모드</sys:String>
@@ -471,7 +448,7 @@
     <sys:String x:Key="SettingsView_LanguageDescription">표시 언어를 애플리케이션 인터페이스 전체에 적용합니다.</sys:String>
     
     <sys:String x:Key="SettingsView_RulesAutomation">규칙 및 자동화</sys:String>
-    <sys:String x:Key="SettingsView_RuleAutoApply">저장된 규칙 자동 적용</sys:String>
+    <sys:String x:Key="SettingsView_TabRules">규칙 및 CPU</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">일치하는 프로세스가 시작되면 저장된 규칙 적용</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">ThreadPilot이 실행되는 동안 사용 설정된 저장 규칙을 적용합니다. Windows Service를 설치하거나 레지스트리/IFEO 지속성을 사용하지 않습니다.</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControl">명령줄 제어(tp)</sys:String>
@@ -480,12 +457,12 @@
     <sys:String x:Key="SettingsView_WmiDescription">프로세스 시작/종료 이벤트에 Windows Management Instrumentation 사용</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">대체 폴링 사용</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">WMI 프로세스 이벤트가 실패하면 폴링으로 대체</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">폴링 간격(ms):</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">대체 폴링(ms):</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">프로세스 목록 새로 고침 간격</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">대체 폴링 간격</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">고급</sys:String>
     <sys:String x:Key="SettingsView_NotificationHistory">알림 기록 사용</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">최대 기록 항목 수:</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">최대 기록 항목 수</sys:String>
     <sys:String x:Key="SettingsView_DebugLogging">디버그 로깅 사용</sys:String>
     <sys:String x:Key="SettingsView_PerformanceCounters">성능 카운터 사용</sys:String>
     
@@ -496,7 +473,7 @@
     <sys:String x:Key="SettingsView_ReportIssue">문제 신고</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">제거 전 정리</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">Store 패키지를 제거하기 전에 외부 데이터를 삭제하고 Windows를 복원합니다.</sys:String>
-    <sys:String x:Key="SettingsView_About">업데이트 및 정보</sys:String>
+    <sys:String x:Key="SettingsView_About">정보</sys:String>
     <sys:String x:Key="SettingsView_Copyright">Copyright © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">License: AGPLv3</sys:String>
     <sys:String x:Key="SettingsView_CheckUpdates">업데이트 확인</sys:String>
@@ -505,11 +482,13 @@
     <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">시험판 업데이트 포함</sys:String>
     <sys:String x:Key="SettingsView_LatestVersion">최신 버전:</sys:String>
     <sys:String x:Key="SettingsView_LastUpdateCheck">마지막 확인:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">공식 GitHub Releases를 통해 필요할 때 확인합니다.</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">GitHub의 공식 릴리스를 사용합니다.</sys:String>
     
     <sys:String x:Key="SettingsView_ResetDefaults">기본값으로 초기화</sys:String>
+    <sys:String x:Key="SettingsView_ResetDescription">언어, 바로 가기 키, Game Boost 목록을 포함한 모든 설정을 처음 값으로 되돌립니다. 규칙과 마스크는 유지됩니다. 저장해야 확정됩니다.</sys:String>
     <sys:String x:Key="SettingsView_ExportConfig">구성 내보내기</sys:String>
     <sys:String x:Key="SettingsView_ImportConfig">구성 가져오기</sys:String>
+    <sys:String x:Key="SettingsView_BackupDescription">설정과 규칙을 파일에 저장하거나 파일에서 불러옵니다.</sys:String>
     <sys:String x:Key="SettingsView_SaveSettings">설정 저장</sys:String>
     <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">테마가 {0}(으)로 변경되었습니다.</sys:String>
@@ -535,9 +514,7 @@
     <sys:String x:Key="Settings_StatusTestSent">테스트 알림을 보냈습니다</sys:String>
     <sys:String x:Key="Settings_StatusErrorTestFormat">테스트 알림 전송 오류: {0}</sys:String>
     <sys:String x:Key="Settings_StatusLoading">설정 불러오는 중...</sys:String>
-    <sys:String x:Key="Settings_StatusLoaded">설정을 불러왔습니다</sys:String>
     <sys:String x:Key="Settings_StatusErrorLoadingFormat">설정 불러오기 오류: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusSynchronized">설정이 동기화되었습니다</sys:String>
     <sys:String x:Key="Settings_StatusCheckingUpdates">업데이트 확인 중...</sys:String>
     <sys:String x:Key="Settings_StatusLatestUnknown">최신 버전을 확인할 수 없습니다.</sys:String>
     <sys:String x:Key="Settings_StatusNewVersionFormat">새 버전이 있습니다: {0}</sys:String>
@@ -552,8 +529,6 @@
     <sys:String x:Key="Settings_StatusDownloadingUpdate">업데이트 다운로드 및 확인 중...</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallerStarted">업데이트 설치 프로그램을 시작했습니다.</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallFailedFormat">업데이트 설치 실패: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusModified">설정이 수정됨</sys:String>
-    <sys:String x:Key="Settings_StatusMatchSaved">설정이 저장된 구성과 일치함</sys:String>
     <sys:String x:Key="Settings_LanguageSimplifiedChinese">중국어 간체</sys:String>
     <sys:String x:Key="Settings_LanguageEnglish">영어</sys:String>
     <sys:String x:Key="Settings_LanguageItalian">이탈리아어</sys:String>
@@ -594,7 +569,6 @@
     <sys:String x:Key="SystemTweaksView_RefreshAll">모두 새로 고침</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">모든 조정 항목의 상태 새로 고침</sys:String>
     <sys:String x:Key="SystemTweaksView_TweakTooltip">이 Windows 조정 항목 전환</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">상태</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">코어 파킹</sys:String>
@@ -606,7 +580,7 @@
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Desc">애플리케이션을 더 빨리 불러오는 Windows Prefetch 기능</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">전원 제한</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">에너지 절약을 위한 Windows 전원 제한</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">Windows 전원 제한을 꺼서 성능을 일정하게 유지합니다</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">높은 예약 범주</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">게임 애플리케이션의 높은 예약 우선 순위</sys:String>
     <sys:String x:Key="SystemTweak_MenuShowDelay_Name">메뉴 표시 지연</sys:String>
@@ -873,7 +847,8 @@
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0}(미리 보기)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">없음</sys:String>
     <sys:String x:Key="Rules_Unnamed">(이름 없음)</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">전역 바로 가기 키</sys:String>
+    <sys:String x:Key="SettingsView_Shortcuts">바로 가기 키</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutsDescription">모든 프로그램에서 작동합니다. 바꾸려면 키 조합을 선택하세요.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">ThreadPilot 표시 또는 숨기기</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">자동화 모니터링 켜기 또는 끄기</sys:String>
     <sys:String x:Key="SettingsView_ShortcutPerformance">고성능 전원 관리 옵션으로 전환</sys:String>
@@ -881,8 +856,8 @@
     <sys:String x:Key="SettingsView_ShortcutTweaks">시스템 조정 열기</sys:String>
     <sys:String x:Key="SettingsView_ShortcutApplyGameMask">전면 게임에 CPU 마스크 적용</sys:String>
     <sys:String x:Key="SettingsView_ShortcutClearGameMask">전면 게임에서 CPU 마스크 해제</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMask">단축키용 CPU 마스크</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">게임을 벗어나지 않고 전면 게임에 마스크를 적용하는 단축키에서 사용합니다.</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMask">바로 가기 키용 CPU 마스크</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">‘전면 게임에 CPU 마스크 적용’ 바로 가기 키에서 사용합니다. 마스크를 선택하지 않으면 이 키는 아무것도 적용하지 않습니다.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutKey">바로 가기 키</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">{0}을(를) 사용할 수 없습니다. 보조 키가 있고 사용 가능한 조합을 선택하세요.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>
@@ -1237,6 +1212,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">사용자 지정 전원 관리 옵션 파일을 추가하는 중...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">사용자 지정 전원 관리 옵션을 라이브러리에 추가했습니다.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">전원 관리 옵션 {0}을(를) 삭제하는 중...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">Windows에서 전원 관리 옵션 '{0}'을(를) 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">삭제한 전원 관리 옵션: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">전원 관리 옵션을 새로 고쳤습니다.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">데이터를 불러오는 중...</sys:String>
@@ -1684,6 +1660,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">물리 코어({0}) - 코어 {1}개</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">제거하기 전에 ThreadPilot 정리</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">여기에서 마스크를 선택하면 프리셋만 편집됩니다. 프로세스에 적용하거나 프로세스 규칙에 저장하기 전까지는 CPU 선호도가 바뀌지 않습니다.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">확인할 마스크</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">사용 중</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">실시간 메트릭:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">마지막 메트릭 업데이트:</sys:String>
@@ -1696,6 +1673,7 @@
     <sys:String x:Key="Rules_AllGames">모든 게임</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">아직 적용되지 않음</sys:String>
     <sys:String x:Key="Rules_StatusApplied">적용됨</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">사용 안 함</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">실패: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">액세스 거부</sys:String>
     <sys:String x:Key="Rules_StatusProtected">프로세스 보호에 의해 차단됨</sys:String>
@@ -1775,6 +1753,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Windows가 절전을 위해 USB, 네트워크 등의 장치를 끄지 못하게 합니다. 복원할 때까지 항상 적용됩니다.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">장치 절전 복원</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">ThreadPilot이 변경한 장치에만 절전 기능을 다시 켭니다.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">장치 절전</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">코어 파킹을 끄고 프로세서를 100%로 유지하며, 이 계획의 절전 기능(USB, PCI Express, 디스크, 무선, 화면, 절전 모드)을 끕니다.&#10;&#10;일반적인 FPS 향상 기능이 아닙니다. 게임 하나에 연결해 비교하세요. 평균 FPS는 약간 낮아질 수 있으니 1% low와 프레임 타임으로 판단하세요. 발열과 전력 소모가 늘어납니다.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">Anti-stutter와 같으며 모든 코어를 계속 깨워 둡니다(C-States 끔).&#10;&#10;유휴 온도와 전력 소모가 높아지고 일부 CPU는 부스트가 낮아집니다. 배터리로 쓰는 노트북에서는 피하세요. 게임별로 시험하세요.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">현재 Windows는 절전을 위해 장치 {0}개(USB, 네트워크 등)를 끌 수 있습니다.&#10;&#10;이 기능을 끌까요? 전원 계획의 일부가 아니므로 게임을 하지 않을 때도 여기에서 복원할 때까지 항상 적용됩니다.</sys:String>

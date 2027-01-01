@@ -6,45 +6,10 @@
              xmlns:local="clr-namespace:ThreadPilot.Views"
              xmlns:models="clr-namespace:ThreadPilot.Models"
              xmlns:converters="clr-namespace:ThreadPilot.Converters"
+             xmlns:helpers="clr-namespace:ThreadPilot.Helpers"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              mc:Ignorable="d"
              d:DesignHeight="600" d:DesignWidth="800">
-
-    <UserControl.Resources>
-        <Style x:Key="SectionHeaderStyle" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="{DynamicResource SectionTitleFontSize}"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Margin" Value="0,20,0,8"/>
-            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
-        </Style>
-
-        <Style x:Key="DescriptionStyle" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="{DynamicResource CaptionFontSize}"/>
-            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
-            <Setter Property="Margin" Value="0,2,0,0"/>
-            <Setter Property="TextWrapping" Value="Wrap"/>
-        </Style>
-
-        <!-- One setting = one row: what it is on the left, its control on the right (Windows 11 Settings). -->
-        <Style x:Key="SettingRowStyle" TargetType="Border">
-            <Setter Property="Background" Value="{DynamicResource CardSurfaceBrush}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="6"/>
-            <Setter Property="Padding" Value="16,12"/>
-            <Setter Property="Margin" Value="0,0,0,4"/>
-        </Style>
-
-        <Style x:Key="SubSettingRowStyle" TargetType="Border" BasedOn="{StaticResource SettingRowStyle}">
-            <Setter Property="Margin" Value="32,0,0,4"/>
-        </Style>
-
-        <Style x:Key="SettingTitleStyle" TargetType="TextBlock">
-            <Setter Property="TextWrapping" Value="Wrap"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-        </Style>
-
-    </UserControl.Resources>
 
     <Grid Margin="12">
         <Grid.RowDefinitions>
@@ -59,551 +24,652 @@
                        Style="{StaticResource PageSubtitleTextStyle}"/>
         </StackPanel>
 
-        <ScrollViewer x:Name="SettingsScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto">
-            <StackPanel MaxWidth="980" HorizontalAlignment="Stretch" Margin="0,0,12,12">
+        <TabControl x:Name="SettingsTabs" Grid.Row="1" Background="Transparent" BorderThickness="0" Padding="0">
+            <TabControl.Resources>
+                <Style TargetType="TabItem" BasedOn="{StaticResource PageTabItemStyle}"/>
+            </TabControl.Resources>
 
-                <!-- General -->
-                <TextBlock Text="{DynamicResource SettingsView_BasicPreferences}" Style="{StaticResource SectionHeaderStyle}" Margin="0,8,0,8"/>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                         IsChecked="{Binding Settings.AutostartWithWindows}"
-                                         AutomationProperties.Name="{DynamicResource SettingsView_StartWithWindows}"/>
+            <TabItem Header="{DynamicResource SettingsView_BasicPreferences}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="0,12,12,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition MaxWidth="980"/>
+                        </Grid.ColumnDefinitions>
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource SettingsView_StartWithWindows}" Style="{StaticResource SettingTitleStyle}"/>
-                            <TextBlock Text="{DynamicResource SettingsView_AutostartDescription}" Style="{StaticResource DescriptionStyle}"/>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                     IsChecked="{Binding Settings.AutostartWithWindows}"
+                                                     AutomationProperties.Name="{DynamicResource SettingsView_StartWithWindows}"/>
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource SettingsView_StartWithWindows}" Style="{StaticResource SettingTitleStyle}"/>
+                                        <TextBlock Text="{DynamicResource SettingsView_AutostartDescription}" Style="{StaticResource DescriptionStyle}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SubSettingRowStyle}" IsEnabled="{Binding Settings.AutostartWithWindows}">
+                                <DockPanel>
+                                    <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                     IsChecked="{Binding Settings.StartMinimized}"
+                                                     AutomationProperties.Name="{DynamicResource SettingsView_StartMinimized}"/>
+                                    <TextBlock Text="{DynamicResource SettingsView_StartMinimized}" Style="{StaticResource SettingTitleStyle}"/>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <ComboBox DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center" MinWidth="200"
+                                              SelectedValue="{Binding Settings.Language}" SelectedValuePath="Tag"
+                                              AutomationProperties.Name="{DynamicResource SettingsView_Language}">
+                                        <!-- By native name, Latin alphabet first. -->
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguageIdId}" Tag="id-ID"/>
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguageDeDe}" Tag="de-DE"/>
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguageEnUs}" Tag="en-US"/>
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguageEsEs}" Tag="es-ES"/>
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguageFrFr}" Tag="fr-FR"/>
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguageItIt}" Tag="it-IT"/>
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguageHuHu}" Tag="hu-HU"/>
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguagePlPl}" Tag="pl-PL"/>
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguagePtBr}" Tag="pt-BR"/>
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguageViVn}" Tag="vi-VN"/>
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguageTrTr}" Tag="tr-TR"/>
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguageRuRu}" Tag="ru-RU"/>
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguageUkUa}" Tag="uk-UA"/>
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguageHeIl}" Tag="he-IL"/>
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguageArSa}" Tag="ar-SA"/>
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguageFaIr}" Tag="fa-IR"/>
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguageKoKr}" Tag="ko-KR"/>
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguageJaJp}" Tag="ja-JP"/>
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguageZhCn}" Tag="zh-CN"/>
+                                        <ComboBoxItem Content="{DynamicResource SettingsView_LanguageZhTw}" Tag="zh-TW"/>
+                                    </ComboBox>
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource SettingsView_Language}" Style="{StaticResource SettingTitleStyle}"/>
+                                        <TextBlock Text="{DynamicResource SettingsView_LanguageDescription}" Style="{StaticResource DescriptionStyle}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                     IsChecked="{Binding Settings.UseDarkTheme}"
+                                                     AutomationProperties.Name="{DynamicResource SettingsView_UseDarkTheme}"/>
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource SettingsView_UseDarkTheme}" Style="{StaticResource SettingTitleStyle}"/>
+                                        <TextBlock Text="{DynamicResource SettingsView_ThemeDescription}" Style="{StaticResource DescriptionStyle}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                     IsChecked="{Binding Settings.ClearMasksOnClose}"
+                                                     AutomationProperties.Name="{DynamicResource SettingsView_ResetProcessChangesOnExit}"/>
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource SettingsView_ResetProcessChangesOnExit}" Style="{StaticResource SettingTitleStyle}"/>
+                                        <TextBlock Text="{DynamicResource SettingsView_ResetProcessChangesOnExitDescription}" Style="{StaticResource DescriptionStyle}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                     IsChecked="{Binding Settings.EnableSelfLowImpactMode}"
+                                                     AutomationProperties.Name="{DynamicResource SettingsView_LowImpactMode}"/>
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource SettingsView_LowImpactMode}" Style="{StaticResource SettingTitleStyle}"/>
+                                        <TextBlock Text="{DynamicResource SettingsView_LowImpactDescription}" Style="{StaticResource DescriptionStyle}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <!-- The comma before the point divides by a thousand: 5000 ms reads "5 s". -->
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
+                                        <Slider Width="200" VerticalAlignment="Center"
+                                                Value="{Binding Settings.PollingIntervalMs}"
+                                                Minimum="1000" Maximum="30000" TickFrequency="1000" IsSnapToTickEnabled="True"
+                                                AutomationProperties.Name="{DynamicResource SettingsView_PollingInterval}"
+                                                AutomationProperties.HelpText="{Binding Settings.PollingIntervalMs, StringFormat='{}{0:0,.#} s'}"/>
+                                        <Border MinWidth="52" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Settings.PollingIntervalMs, StringFormat='{}{0:0,.#} s'}" FlowDirection="LeftToRight" HorizontalAlignment="Right"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Text="{DynamicResource SettingsView_PollingInterval}" Style="{StaticResource SettingTitleStyle}"/>
+                                </DockPanel>
+                            </Border>
+                            <TextBlock Text="{DynamicResource SettingsView_SystemTray}" Style="{StaticResource SectionHeaderStyle}"/>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                     IsChecked="{Binding Settings.ShowTrayIcon}"
+                                                     AutomationProperties.Name="{DynamicResource SettingsView_ShowTrayIcon}"/>
+                                    <TextBlock Text="{DynamicResource SettingsView_ShowTrayIcon}" Style="{StaticResource SettingTitleStyle}"/>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SubSettingRowStyle}" IsEnabled="{Binding Settings.ShowTrayIcon}">
+                                <DockPanel>
+                                    <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                     IsChecked="{Binding Settings.MinimizeToTray}"
+                                                     AutomationProperties.Name="{DynamicResource SettingsView_MinimizeToTray}"/>
+                                    <TextBlock Text="{DynamicResource SettingsView_MinimizeToTray}" Style="{StaticResource SettingTitleStyle}"/>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SubSettingRowStyle}" IsEnabled="{Binding Settings.ShowTrayIcon}">
+                                <DockPanel>
+                                    <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                     IsChecked="{Binding Settings.CloseToTray}"
+                                                     AutomationProperties.Name="{DynamicResource SettingsView_CloseToTray}"/>
+                                    <TextBlock Text="{DynamicResource SettingsView_CloseToTray}" Style="{StaticResource SettingTitleStyle}"/>
+                                </DockPanel>
+                            </Border>
                         </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <ComboBox DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center" MinWidth="200"
-                                  SelectedValue="{Binding Settings.Language}" SelectedValuePath="Tag"
-                                  AutomationProperties.Name="{DynamicResource SettingsView_Language}">
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageEnUs}" Tag="en-US"/>
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageZhCn}" Tag="zh-CN"/>
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageItIt}" Tag="it-IT"/>
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageFrFr}" Tag="fr-FR"/>
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageDeDe}" Tag="de-DE"/>
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageEsEs}" Tag="es-ES"/>
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageRuRu}" Tag="ru-RU"/>
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageViVn}" Tag="vi-VN"/>
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageZhTw}" Tag="zh-TW"/>
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageHeIl}" Tag="he-IL"/>
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageKoKr}" Tag="ko-KR"/>
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageJaJp}" Tag="ja-JP"/>
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguagePlPl}" Tag="pl-PL"/>
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguagePtBr}" Tag="pt-BR"/>
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageTrTr}" Tag="tr-TR"/>
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageArSa}" Tag="ar-SA"/>
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageIdId}" Tag="id-ID"/>
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageFaIr}" Tag="fa-IR"/>
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageHuHu}" Tag="hu-HU"/>
-                            <ComboBoxItem Content="{DynamicResource SettingsView_LanguageUkUa}" Tag="uk-UA"/>
-                        </ComboBox>
-                        <StackPanel>
-                            <TextBlock Text="{DynamicResource SettingsView_Language}" Style="{StaticResource SettingTitleStyle}"/>
-                            <TextBlock Text="{DynamicResource SettingsView_LanguageDescription}" Style="{StaticResource DescriptionStyle}"/>
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                         IsChecked="{Binding Settings.UseDarkTheme}"
-                                         AutomationProperties.Name="{DynamicResource SettingsView_UseDarkTheme}"/>
-                        <StackPanel>
-                            <TextBlock Text="{DynamicResource SettingsView_UseDarkTheme}" Style="{StaticResource SettingTitleStyle}"/>
-                            <TextBlock Text="{DynamicResource SettingsView_ThemeDescription}" Style="{StaticResource DescriptionStyle}"/>
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                         IsChecked="{Binding Settings.ClearMasksOnClose}"
-                                         AutomationProperties.Name="{DynamicResource SettingsView_ResetProcessChangesOnExit}"/>
-                        <StackPanel>
-                            <TextBlock Text="{DynamicResource SettingsView_ResetProcessChangesOnExit}" Style="{StaticResource SettingTitleStyle}"/>
-                            <TextBlock Text="{DynamicResource SettingsView_ResetProcessChangesOnExitDescription}" Style="{StaticResource DescriptionStyle}"/>
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                         IsChecked="{Binding Settings.EnableSelfLowImpactMode}"
-                                         AutomationProperties.Name="{DynamicResource SettingsView_LowImpactMode}"/>
-                        <StackPanel>
-                            <TextBlock Text="{DynamicResource SettingsView_LowImpactMode}" Style="{StaticResource SettingTitleStyle}"/>
-                            <TextBlock Text="{DynamicResource SettingsView_LowImpactDescription}" Style="{StaticResource DescriptionStyle}"/>
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
 
-                <TextBlock Text="{DynamicResource SettingsView_Shortcuts}" Style="{StaticResource SectionHeaderStyle}"/>
-                <ItemsControl ItemsSource="{Binding ShortcutRows}">
-                    <ItemsControl.Style>
-                        <Style TargetType="ItemsControl">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsLoading}" Value="True">
-                                    <Setter Property="IsEnabled" Value="False"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </ItemsControl.Style>
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
+            <TabItem Header="{DynamicResource SettingsView_Shortcuts}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="0,12,12,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition MaxWidth="980"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource SettingsView_ShortcutsDescription}" Style="{StaticResource DescriptionStyle}" Margin="0,0,0,8"/>
+                            <ItemsControl ItemsSource="{Binding ShortcutRows}" Focusable="False">
+                                <ItemsControl.Style>
+                                    <Style TargetType="ItemsControl">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsLoading}" Value="True">
+                                                <Setter Property="IsEnabled" Value="False"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ItemsControl.Style>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource SettingRowStyle}">
+                                            <StackPanel>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock x:Name="ActionTitle">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource SettingTitleStyle}">
+                                                                <Setter Property="Text" Value="{Binding Description}"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding ActionName}" Value="ApplyGameMask">
+                                                                        <Setter Property="Text" Value="{DynamicResource SettingsView_ShortcutApplyGameMask}"/>
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding ActionName}" Value="ClearGameMask">
+                                                                        <Setter Property="Text" Value="{DynamicResource SettingsView_ShortcutClearGameMask}"/>
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding ActionName}" Value="ShowMainWindow">
+                                                                        <Setter Property="Text" Value="{DynamicResource SettingsView_ShortcutShowWindow}"/>
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding ActionName}" Value="ToggleMonitoring">
+                                                                        <Setter Property="Text" Value="{DynamicResource SettingsView_ShortcutMonitoring}"/>
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding ActionName}" Value="PowerPlanHighPerformance">
+                                                                        <Setter Property="Text" Value="{DynamicResource SettingsView_ShortcutPerformance}"/>
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding ActionName}" Value="OpenTrayMenu">
+                                                                        <Setter Property="Text" Value="{DynamicResource SettingsView_ShortcutOpenTrayMenu}"/>
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding ActionName}" Value="OpenTweaks">
+                                                                        <Setter Property="Text" Value="{DynamicResource SettingsView_ShortcutTweaks}"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                    <!-- Shows the combination and opens its editor. It stays enabled when the shortcut is off, or an open editor could not be closed. -->
+                                                    <ToggleButton x:Name="EditGesture" Grid.Column="1" Margin="16,0" VerticalAlignment="Center" FlowDirection="LeftToRight"
+                                                                  AutomationProperties.HelpText="{DynamicResource SettingsView_ShortcutsDescription}">
+                                                        <AutomationProperties.Name>
+                                                            <MultiBinding StringFormat="{}{0}: {1}">
+                                                                <Binding Path="Text" ElementName="ActionTitle"/>
+                                                                <Binding Path="GestureText"/>
+                                                            </MultiBinding>
+                                                        </AutomationProperties.Name>
+                                                        <!-- The themes give every TextBlock the page color, unreadable on the accent of a pressed button. -->
+                                                        <TextBlock Text="{Binding GestureText}"
+                                                                   Foreground="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType=ContentPresenter}}"/>
+                                                    </ToggleButton>
+                                                    <ui:ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsChecked="{Binding IsEnabled}"
+                                                                     AutomationProperties.Name="{Binding Text, ElementName=ActionTitle}"/>
+                                                </Grid>
+                                                <WrapPanel Margin="0,8,0,0" IsEnabled="{Binding IsEnabled}"
+                                                           Visibility="{Binding IsChecked, ElementName=EditGesture, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                    <CheckBox Content="{DynamicResource SettingsView_ShortcutCtrl}" IsChecked="{Binding Control}" MinWidth="0" Margin="0,0,24,0" VerticalAlignment="Center"
+                                                              AutomationProperties.HelpText="{Binding Text, ElementName=ActionTitle}"/>
+                                                    <CheckBox Content="{DynamicResource SettingsView_ShortcutAlt}" IsChecked="{Binding Alt}" MinWidth="0" Margin="0,0,24,0" VerticalAlignment="Center"
+                                                              AutomationProperties.HelpText="{Binding Text, ElementName=ActionTitle}"/>
+                                                    <CheckBox Content="{DynamicResource SettingsView_ShortcutShift}" IsChecked="{Binding Shift}" MinWidth="0" Margin="0,0,24,0" VerticalAlignment="Center"
+                                                              AutomationProperties.HelpText="{Binding Text, ElementName=ActionTitle}"/>
+                                                    <CheckBox Content="{DynamicResource SettingsView_ShortcutWin}" IsChecked="{Binding Windows}" MinWidth="0" Margin="0,0,24,0" VerticalAlignment="Center"
+                                                              AutomationProperties.HelpText="{Binding Text, ElementName=ActionTitle}"/>
+                                                    <ComboBox ItemsSource="{Binding Keys}" SelectedItem="{Binding Key}" MinWidth="80"
+                                                              AutomationProperties.AutomationId="{Binding ActionName}"
+                                                              AutomationProperties.Name="{DynamicResource SettingsView_ShortcutKey}"
+                                                              AutomationProperties.HelpText="{Binding Text, ElementName=ActionTitle}"/>
+                                                </WrapPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Border Style="{StaticResource SubSettingRowStyle}">
+                                <DockPanel>
+                                    <ComboBox DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center" MinWidth="220"
+                                              ItemsSource="{Binding ShortcutMasks}" DisplayMemberPath="Name" SelectedValuePath="Id"
+                                              SelectedValue="{Binding Settings.ShortcutCpuMaskId}"
+                                              AutomationProperties.AutomationId="ShortcutCpuMask"
+                                              AutomationProperties.Name="{DynamicResource SettingsView_ShortcutCpuMask}"
+                                              AutomationProperties.HelpText="{DynamicResource SettingsView_ShortcutCpuMaskHint}"/>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{DynamicResource SettingsView_ShortcutCpuMask}" Style="{StaticResource SettingTitleStyle}"/>
+                                        <TextBlock Text="{DynamicResource SettingsView_ShortcutCpuMaskHint}" Style="{StaticResource DescriptionStyle}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{DynamicResource SettingsView_TabRules}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="0,12,12,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition MaxWidth="980"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource SettingsView_RulesAutomation}" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,8"/>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                     IsChecked="{Binding Settings.ApplyPersistentRulesOnProcessStart}"
+                                                     AutomationProperties.Name="{DynamicResource SettingsView_ApplyOnStart}"
+                                                     AutomationProperties.HelpText="{DynamicResource SettingsView_ApplyOnStartDescription}"/>
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource SettingsView_ApplyOnStart}" Style="{StaticResource SettingTitleStyle}"/>
+                                        <TextBlock Text="{DynamicResource SettingsView_ApplyOnStartDescription}" Style="{StaticResource DescriptionStyle}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                     IsChecked="{Binding Settings.EnableWmiMonitoring}"
+                                                     AutomationProperties.Name="{DynamicResource SettingsView_EnableWmi}"/>
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource SettingsView_EnableWmi}" Style="{StaticResource SettingTitleStyle}"/>
+                                        <TextBlock Text="{DynamicResource SettingsView_WmiDescription}" Style="{StaticResource DescriptionStyle}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                     IsChecked="{Binding Settings.EnableFallbackPolling}"
+                                                     AutomationProperties.Name="{DynamicResource SettingsView_EnableFallback}"/>
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource SettingsView_EnableFallback}" Style="{StaticResource SettingTitleStyle}"/>
+                                        <TextBlock Text="{DynamicResource SettingsView_FallbackDescription}" Style="{StaticResource DescriptionStyle}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SubSettingRowStyle}" IsEnabled="{Binding Settings.EnableFallbackPolling}">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
+                                        <Slider Width="200" VerticalAlignment="Center"
+                                                Value="{Binding Settings.FallbackPollingIntervalMs}"
+                                                Minimum="5000" Maximum="60000" TickFrequency="5000" IsSnapToTickEnabled="True"
+                                                AutomationProperties.Name="{DynamicResource SettingsView_FallbackPollingInterval}"
+                                                AutomationProperties.HelpText="{Binding Settings.FallbackPollingIntervalMs, StringFormat='{}{0:0,.#} s'}"/>
+                                        <Border MinWidth="52" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Settings.FallbackPollingIntervalMs, StringFormat='{}{0:0,.#} s'}" FlowDirection="LeftToRight" HorizontalAlignment="Right"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Text="{DynamicResource SettingsView_FallbackPollingInterval}" Style="{StaticResource SettingTitleStyle}"/>
+                                </DockPanel>
+                            </Border>
+                            <TextBlock Text="{DynamicResource SettingsView_CpuAssignment}" Style="{StaticResource SectionHeaderStyle}"/>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <ComboBox DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center" MinWidth="200"
+                                              SelectedValue="{Binding Settings.DefaultCpuAssignmentMode}"
+                                              SelectedValuePath="Tag"
+                                              ToolTip="{DynamicResource SettingsView_CpuAssignmentTooltip}"
+                                              AutomationProperties.Name="{DynamicResource SettingsView_DefaultCpuAssignment}"
+                                              AutomationProperties.HelpText="{DynamicResource SettingsView_CpuAssignmentTooltip}">
+                                        <ComboBoxItem Content="{DynamicResource CpuAssignmentMode_AffinityMask}" Tag="{x:Static models:CpuAssignmentMode.AffinityMask}" ToolTip="{DynamicResource CpuAssignmentMode_AffinityMaskTooltip}"/>
+                                        <ComboBoxItem Content="{DynamicResource CpuAssignmentMode_IdealProcessor}" Tag="{x:Static models:CpuAssignmentMode.IdealProcessor}" ToolTip="{DynamicResource CpuAssignmentMode_IdealProcessorTooltip}"/>
+                                        <ComboBoxItem Content="{DynamicResource CpuAssignmentMode_CpuSets}" Tag="{x:Static models:CpuAssignmentMode.CpuSets}" ToolTip="{DynamicResource CpuAssignmentMode_CpuSetsTooltip}"/>
+                                        <ComboBoxItem Content="{DynamicResource CpuAssignmentMode_Automatic}" Tag="{x:Static models:CpuAssignmentMode.Automatic}" ToolTip="{DynamicResource CpuAssignmentMode_AutomaticTooltip}"/>
+                                    </ComboBox>
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource SettingsView_DefaultCpuAssignment}" Style="{StaticResource SettingTitleStyle}"/>
+                                        <TextBlock Text="{DynamicResource SettingsView_CpuAssignmentDescription}" Style="{StaticResource DescriptionStyle}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
                             <Border Style="{StaticResource SettingRowStyle}">
                                 <StackPanel>
-                                    <CheckBox IsChecked="{Binding IsEnabled}" FontWeight="SemiBold">
-                                        <CheckBox.Style>
-                                            <Style TargetType="CheckBox">
-                                                <Setter Property="Content" Value="{Binding Description}"/>
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding ActionName}" Value="ApplyGameMask">
-                                                        <Setter Property="Content" Value="{DynamicResource SettingsView_ShortcutApplyGameMask}"/>
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding ActionName}" Value="ClearGameMask">
-                                                        <Setter Property="Content" Value="{DynamicResource SettingsView_ShortcutClearGameMask}"/>
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding ActionName}" Value="ShowMainWindow">
-                                                        <Setter Property="Content" Value="{DynamicResource SettingsView_ShortcutShowWindow}"/>
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding ActionName}" Value="ToggleMonitoring">
-                                                        <Setter Property="Content" Value="{DynamicResource SettingsView_ShortcutMonitoring}"/>
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding ActionName}" Value="PowerPlanHighPerformance">
-                                                        <Setter Property="Content" Value="{DynamicResource SettingsView_ShortcutPerformance}"/>
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding ActionName}" Value="OpenTrayMenu">
-                                                        <Setter Property="Content" Value="{DynamicResource SettingsView_ShortcutOpenTrayMenu}"/>
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding ActionName}" Value="OpenTweaks">
-                                                        <Setter Property="Content" Value="{DynamicResource SettingsView_ShortcutTweaks}"/>
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </CheckBox.Style>
-                                    </CheckBox>
-                                    <WrapPanel Margin="0,6,0,0" IsEnabled="{Binding IsEnabled}">
-                                        <CheckBox Content="{DynamicResource SettingsView_ShortcutCtrl}" IsChecked="{Binding Control}" Margin="0,0,12,0" VerticalAlignment="Center"/>
-                                        <CheckBox Content="{DynamicResource SettingsView_ShortcutAlt}" IsChecked="{Binding Alt}" Margin="0,0,12,0" VerticalAlignment="Center"/>
-                                        <CheckBox Content="{DynamicResource SettingsView_ShortcutShift}" IsChecked="{Binding Shift}" Margin="0,0,12,0" VerticalAlignment="Center"/>
-                                        <CheckBox Content="{DynamicResource SettingsView_ShortcutWin}" IsChecked="{Binding Windows}" Margin="0,0,12,0" VerticalAlignment="Center"/>
-                                        <ComboBox ItemsSource="{Binding Keys}" SelectedItem="{Binding Key}" MinWidth="80"
-                                                  AutomationProperties.AutomationId="{Binding ActionName}"
-                                                  AutomationProperties.Name="{DynamicResource SettingsView_ShortcutKey}"/>
+                                    <WrapPanel>
+                                        <TextBlock Text="{Binding ReservedCpuSetsStatus}" Style="{StaticResource SettingTitleStyle}"/>
+                                        <Label Style="{StaticResource InfoIconStyle}"
+                                               AutomationProperties.Name="{Binding ReservedCpuSetsStatus}"
+                                               AutomationProperties.HelpText="{DynamicResource SettingsView_ReservedCpuSetsTooltip}"/>
                                     </WrapPanel>
+                                    <TextBlock Text="{DynamicResource SettingsView_ReservedCpuSetsWarning}" Style="{StaticResource DescriptionStyle}"/>
                                 </StackPanel>
                             </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
 
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <StackPanel>
-                        <TextBlock Text="{DynamicResource SettingsView_ShortcutCpuMask}" FontWeight="SemiBold"/>
-                        <TextBlock Text="{DynamicResource SettingsView_ShortcutCpuMaskHint}" TextWrapping="Wrap" Opacity="0.7" Margin="0,2,0,6"/>
-                        <ComboBox ItemsSource="{Binding ShortcutMasks}" DisplayMemberPath="Name" SelectedValuePath="Id"
-                                  SelectedValue="{Binding Settings.ShortcutCpuMaskId}" MinWidth="220" HorizontalAlignment="Left"
-                                  AutomationProperties.AutomationId="ShortcutCpuMask"
-                                  AutomationProperties.Name="{DynamicResource SettingsView_ShortcutCpuMask}"/>
-                    </StackPanel>
-                </Border>
-
-                <!-- Rules & automation -->
-                <TextBlock Text="{DynamicResource SettingsView_RulesAutomation}" Style="{StaticResource SectionHeaderStyle}"/>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                         IsChecked="{Binding Settings.ApplyPersistentRulesOnProcessStart}"
-                                         AutomationProperties.Name="{DynamicResource SettingsView_RuleAutoApply}"/>
+            <TabItem Header="{DynamicResource SettingsView_Notifications}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="0,12,12,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition MaxWidth="980"/>
+                        </Grid.ColumnDefinitions>
                         <StackPanel>
-                            <WrapPanel>
-                                <TextBlock Text="{DynamicResource SettingsView_ApplyOnStart}" TextWrapping="Wrap" VerticalAlignment="Center"/>
-                                <Label Style="{StaticResource InfoIconStyle}"
-                                       AutomationProperties.Name="{DynamicResource SettingsView_ApplyOnStart}"
-                                       AutomationProperties.HelpText="{DynamicResource SettingsView_ApplyOnStartDescription}"/>
-                            </WrapPanel>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                     IsChecked="{Binding Settings.EnableNotifications}"
+                                                     AutomationProperties.Name="{DynamicResource SettingsView_EnableNotifications}"/>
+                                    <TextBlock Text="{DynamicResource SettingsView_EnableNotifications}" Style="{StaticResource SettingTitleStyle}"/>
+                                </DockPanel>
+                            </Border>
+                            <StackPanel IsEnabled="{Binding Settings.EnableNotifications}">
+                                <Border Style="{StaticResource SubSettingRowStyle}">
+                                    <DockPanel>
+                                        <ComboBox DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center" MinWidth="200"
+                                                  SelectedValue="{Binding Settings.NotificationLevel}"
+                                                  SelectedValuePath="Tag"
+                                                  AutomationProperties.Name="{DynamicResource SettingsView_NotificationLevel}">
+                                            <ComboBoxItem Content="{DynamicResource SettingsView_NotificationLevelAll}" Tag="{x:Static models:NotificationLevelProfile.All}"/>
+                                            <ComboBoxItem Content="{DynamicResource SettingsView_NotificationLevelWarningsErrors}" Tag="{x:Static models:NotificationLevelProfile.WarningsAndErrorsOnly}"/>
+                                            <ComboBoxItem Content="{DynamicResource SettingsView_NotificationLevelSilent}" Tag="{x:Static models:NotificationLevelProfile.Silent}"/>
+                                        </ComboBox>
+                                        <TextBlock Text="{DynamicResource SettingsView_NotificationLevel}" Style="{StaticResource SettingTitleStyle}"/>
+                                    </DockPanel>
+                                </Border>
+                                <Border Style="{StaticResource SubSettingRowStyle}">
+                                    <DockPanel>
+                                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                         IsChecked="{Binding Settings.EnableToastNotifications}"
+                                                         AutomationProperties.Name="{DynamicResource SettingsView_EnableToast}"/>
+                                        <TextBlock Text="{DynamicResource SettingsView_EnableToast}" Style="{StaticResource SettingTitleStyle}"/>
+                                    </DockPanel>
+                                </Border>
+                                <Border Style="{StaticResource SubSettingRowStyle}">
+                                    <DockPanel>
+                                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                         IsChecked="{Binding Settings.QuietNotificationsDuringGameBoost}"
+                                                         IsEnabled="{Binding Settings.EnableToastNotifications}"
+                                                         AutomationProperties.Name="{DynamicResource SettingsView_QuietDuringGameBoost}"/>
+                                        <TextBlock Text="{DynamicResource SettingsView_QuietDuringGameBoost}" Style="{StaticResource SettingTitleStyle}"/>
+                                    </DockPanel>
+                                </Border>
+                                <Border Style="{StaticResource SubSettingRowStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource SettingsView_NotificationTypes}" Style="{StaticResource SettingTitleStyle}" Margin="0,0,0,6"/>
+                                        <WrapPanel>
+                                            <CheckBox Content="{DynamicResource SettingsView_NotifyPowerPlan}" IsChecked="{Binding Settings.EnablePowerPlanChangeNotifications}" Margin="0,0,24,4"/>
+                                            <CheckBox Content="{DynamicResource SettingsView_NotifyProcess}" IsChecked="{Binding Settings.EnableProcessMonitoringNotifications}" Margin="0,0,24,4"/>
+                                            <CheckBox Content="{DynamicResource SettingsView_NotifyError}" IsChecked="{Binding Settings.EnableErrorNotifications}" Margin="0,0,24,4"/>
+                                            <CheckBox Content="{DynamicResource SettingsView_NotifyGameBoost}" IsChecked="{Binding Settings.EnableGameBoostNotifications}" Margin="0,0,24,4"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource SubSettingRowStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource SettingsView_WindowsNotificationsHint}" Style="{StaticResource SettingTitleStyle}" Margin="0,0,0,8"/>
+                                        <WrapPanel>
+                                            <Button Margin="0,0,8,0" Content="{DynamicResource SettingsView_TestNotification}" Command="{Binding TestNotificationCommand}"/>
+                                            <Button Content="{DynamicResource SettingsView_OpenWindowsNotificationSettings}" Command="{Binding OpenWindowsNotificationSettingsCommand}"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                     IsChecked="{Binding Settings.EnableNotificationHistory}"
+                                                     AutomationProperties.Name="{DynamicResource SettingsView_NotificationHistory}"/>
+                                    <TextBlock Text="{DynamicResource SettingsView_NotificationHistory}" Style="{StaticResource SettingTitleStyle}"/>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SubSettingRowStyle}" IsEnabled="{Binding Settings.EnableNotificationHistory}">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
+                                        <Slider Width="200" VerticalAlignment="Center"
+                                                Value="{Binding Settings.MaxNotificationHistoryItems}"
+                                                Minimum="10" Maximum="1000" TickFrequency="10" IsSnapToTickEnabled="True"
+                                                AutomationProperties.Name="{DynamicResource SettingsView_MaxHistory}"/>
+                                        <TextBlock Text="{Binding Settings.MaxNotificationHistoryItems}" MinWidth="52" TextAlignment="Right" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{DynamicResource SettingsView_MaxHistory}" Style="{StaticResource SettingTitleStyle}"/>
+                                </DockPanel>
+                            </Border>
                         </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                         IsChecked="{Binding Settings.EnableWmiMonitoring}"
-                                         AutomationProperties.Name="{DynamicResource SettingsView_EnableWmi}"/>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{DynamicResource SettingsView_Advanced}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="0,12,12,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition MaxWidth="980"/>
+                        </Grid.ColumnDefinitions>
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource SettingsView_EnableWmi}" Style="{StaticResource SettingTitleStyle}"/>
-                            <TextBlock Text="{DynamicResource SettingsView_WmiDescription}" Style="{StaticResource DescriptionStyle}"/>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                     IsChecked="{Binding Settings.EnableCommandLineControl}"
+                                                     AutomationProperties.Name="{DynamicResource SettingsView_CommandLineControl}"/>
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource SettingsView_CommandLineControl}" Style="{StaticResource SettingTitleStyle}"/>
+                                        <TextBlock Text="{DynamicResource SettingsView_CommandLineControlDescription}" Style="{StaticResource DescriptionStyle}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                     IsChecked="{Binding Settings.EnableDebugLogging}"
+                                                     AutomationProperties.Name="{DynamicResource SettingsView_DebugLogging}"/>
+                                    <TextBlock Text="{DynamicResource SettingsView_DebugLogging}" Style="{StaticResource SettingTitleStyle}"/>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                     IsChecked="{Binding Settings.EnablePerformanceCounters}"
+                                                     AutomationProperties.Name="{DynamicResource SettingsView_PerformanceCounters}"/>
+                                    <TextBlock Text="{DynamicResource SettingsView_PerformanceCounters}" Style="{StaticResource SettingTitleStyle}"/>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
+                                        <Button Content="{DynamicResource SettingsView_ExportConfig}" Command="{Binding ExportSettingsCommand}"/>
+                                        <Button Margin="8,0,0,0" Content="{DynamicResource SettingsView_ImportConfig}" Command="{Binding ImportSettingsCommand}"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{DynamicResource SettingsView_BackupDescription}" Style="{StaticResource SettingTitleStyle}"/>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                            Content="{DynamicResource SettingsView_ResetDefaults}" Command="{Binding ResetToDefaultsCommand}"/>
+                                    <TextBlock Text="{DynamicResource SettingsView_ResetDescription}" Style="{StaticResource SettingTitleStyle}"/>
+                                </DockPanel>
+                            </Border>
+                            <Border x:Name="StoreCleanupRow" Style="{StaticResource SettingRowStyle}" Visibility="Collapsed">
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                            Content="{DynamicResource SettingsView_CleanupBeforeUninstall}" Click="StoreCleanup_Click"/>
+                                    <TextBlock Style="{StaticResource SettingTitleStyle}"
+                                               Text="{DynamicResource SettingsView_CleanupBeforeUninstallDescription}"/>
+                                </DockPanel>
+                            </Border>
                         </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                         IsChecked="{Binding Settings.EnableFallbackPolling}"
-                                         AutomationProperties.Name="{DynamicResource SettingsView_EnableFallback}"/>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem x:Name="AboutTab" Header="{DynamicResource SettingsView_About}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="0,12,12,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition MaxWidth="980"/>
+                        </Grid.ColumnDefinitions>
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource SettingsView_EnableFallback}" Style="{StaticResource SettingTitleStyle}"/>
-                            <TextBlock Text="{DynamicResource SettingsView_FallbackDescription}" Style="{StaticResource DescriptionStyle}"/>
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
-                            <Slider Width="200" VerticalAlignment="Center"
-                                    Value="{Binding Settings.PollingIntervalMs}"
-                                    Minimum="1000" Maximum="30000" TickFrequency="1000" IsSnapToTickEnabled="True"
-                                    AutomationProperties.Name="{DynamicResource SettingsView_PollingInterval}"/>
-                            <TextBlock Text="{Binding Settings.PollingIntervalMs}" MinWidth="52" TextAlignment="Right" VerticalAlignment="Center"/>
-                        </StackPanel>
-                        <TextBlock Text="{DynamicResource SettingsView_PollingInterval}" Style="{StaticResource SettingTitleStyle}"/>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource SettingRowStyle}" IsEnabled="{Binding Settings.EnableFallbackPolling}">
-                    <DockPanel>
-                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
-                            <Slider Width="200" VerticalAlignment="Center"
-                                    Value="{Binding Settings.FallbackPollingIntervalMs}"
-                                    Minimum="5000" Maximum="60000" TickFrequency="5000" IsSnapToTickEnabled="True"
-                                    AutomationProperties.Name="{DynamicResource SettingsView_FallbackPollingInterval}"/>
-                            <TextBlock Text="{Binding Settings.FallbackPollingIntervalMs}" MinWidth="52" TextAlignment="Right" VerticalAlignment="Center"/>
-                        </StackPanel>
-                        <TextBlock Text="{DynamicResource SettingsView_FallbackPollingInterval}" Style="{StaticResource SettingTitleStyle}"/>
-                    </DockPanel>
-                </Border>
-
-                <!-- CPU assignment -->
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                         IsChecked="{Binding Settings.EnableCommandLineControl}"
-                                         AutomationProperties.Name="{DynamicResource SettingsView_CommandLineControl}"/>
-                        <StackPanel>
-                            <TextBlock Text="{DynamicResource SettingsView_CommandLineControl}" TextWrapping="Wrap"/>
-                            <TextBlock Text="{DynamicResource SettingsView_CommandLineControlDescription}" Style="{StaticResource DescriptionStyle}"/>
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
-
-                <TextBlock Text="{DynamicResource SettingsView_CpuAssignment}" Style="{StaticResource SectionHeaderStyle}"/>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <ComboBox DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center" MinWidth="200"
-                                  SelectedValue="{Binding Settings.DefaultCpuAssignmentMode}"
-                                  SelectedValuePath="Tag"
-                                  ToolTip="{DynamicResource SettingsView_CpuAssignmentTooltip}"
-                                  AutomationProperties.Name="{DynamicResource SettingsView_DefaultCpuAssignment}"
-                                  AutomationProperties.HelpText="{DynamicResource SettingsView_CpuAssignmentTooltip}">
-                            <ComboBoxItem Content="{DynamicResource CpuAssignmentMode_AffinityMask}" Tag="{x:Static models:CpuAssignmentMode.AffinityMask}" ToolTip="{DynamicResource CpuAssignmentMode_AffinityMaskTooltip}"/>
-                            <ComboBoxItem Content="{DynamicResource CpuAssignmentMode_IdealProcessor}" Tag="{x:Static models:CpuAssignmentMode.IdealProcessor}" ToolTip="{DynamicResource CpuAssignmentMode_IdealProcessorTooltip}"/>
-                            <ComboBoxItem Content="{DynamicResource CpuAssignmentMode_CpuSets}" Tag="{x:Static models:CpuAssignmentMode.CpuSets}" ToolTip="{DynamicResource CpuAssignmentMode_CpuSetsTooltip}"/>
-                            <ComboBoxItem Content="{DynamicResource CpuAssignmentMode_Automatic}" Tag="{x:Static models:CpuAssignmentMode.Automatic}" ToolTip="{DynamicResource CpuAssignmentMode_AutomaticTooltip}"/>
-                        </ComboBox>
-                        <StackPanel>
-                            <TextBlock Text="{DynamicResource SettingsView_DefaultCpuAssignment}" Style="{StaticResource SettingTitleStyle}"/>
-                            <TextBlock Text="{DynamicResource SettingsView_CpuAssignmentDescription}" Style="{StaticResource DescriptionStyle}"/>
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <StackPanel>
-                        <TextBlock Text="{Binding ReservedCpuSetsStatus}" TextWrapping="Wrap"/>
-                        <TextBlock Text="{DynamicResource SettingsView_ReservedCpuSetsWarning}"
-                                   Style="{StaticResource DescriptionStyle}"
-                                   ToolTip="{DynamicResource SettingsView_ReservedCpuSetsTooltip}"
-                                   AutomationProperties.HelpText="{DynamicResource SettingsView_ReservedCpuSetsTooltip}"/>
-                    </StackPanel>
-                </Border>
-
-                <!-- System tray -->
-                <TextBlock Text="{DynamicResource SettingsView_SystemTray}" Style="{StaticResource SectionHeaderStyle}"/>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                         IsChecked="{Binding Settings.ShowTrayIcon}"
-                                         AutomationProperties.Name="{DynamicResource SettingsView_ShowTrayIcon}"/>
-                        <TextBlock Text="{DynamicResource SettingsView_ShowTrayIcon}" Style="{StaticResource SettingTitleStyle}"/>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource SubSettingRowStyle}" IsEnabled="{Binding Settings.ShowTrayIcon}">
-                    <DockPanel>
-                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                         IsChecked="{Binding Settings.MinimizeToTray}"
-                                         AutomationProperties.Name="{DynamicResource SettingsView_MinimizeToTray}"/>
-                        <TextBlock Text="{DynamicResource SettingsView_MinimizeToTray}" Style="{StaticResource SettingTitleStyle}"/>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource SubSettingRowStyle}" IsEnabled="{Binding Settings.ShowTrayIcon}">
-                    <DockPanel>
-                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                         IsChecked="{Binding Settings.CloseToTray}"
-                                         AutomationProperties.Name="{DynamicResource SettingsView_CloseToTray}"/>
-                        <TextBlock Text="{DynamicResource SettingsView_CloseToTray}" Style="{StaticResource SettingTitleStyle}"/>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                         IsChecked="{Binding Settings.StartMinimized}"
-                                         AutomationProperties.Name="{DynamicResource SettingsView_StartMinimized}"/>
-                        <TextBlock Text="{DynamicResource SettingsView_StartMinimized}" Style="{StaticResource SettingTitleStyle}"/>
-                    </DockPanel>
-                </Border>
-
-                <!-- Notifications -->
-                <TextBlock Text="{DynamicResource SettingsView_Notifications}" Style="{StaticResource SectionHeaderStyle}"/>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                         IsChecked="{Binding Settings.EnableNotifications}"
-                                         AutomationProperties.Name="{DynamicResource SettingsView_EnableNotifications}"/>
-                        <TextBlock Text="{DynamicResource SettingsView_EnableNotifications}" Style="{StaticResource SettingTitleStyle}"/>
-                    </DockPanel>
-                </Border>
-                <StackPanel IsEnabled="{Binding Settings.EnableNotifications}">
-                    <Border Style="{StaticResource SubSettingRowStyle}">
-                        <DockPanel>
-                            <ComboBox DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center" MinWidth="200"
-                                      SelectedValue="{Binding Settings.NotificationLevel}"
-                                      SelectedValuePath="Tag"
-                                      AutomationProperties.Name="{DynamicResource SettingsView_NotificationLevel}">
-                                <ComboBoxItem Content="{DynamicResource SettingsView_NotificationLevelAll}" Tag="{x:Static models:NotificationLevelProfile.All}"/>
-                                <ComboBoxItem Content="{DynamicResource SettingsView_NotificationLevelWarningsErrors}" Tag="{x:Static models:NotificationLevelProfile.WarningsAndErrorsOnly}"/>
-                                <ComboBoxItem Content="{DynamicResource SettingsView_NotificationLevelSilent}" Tag="{x:Static models:NotificationLevelProfile.Silent}"/>
-                            </ComboBox>
-                            <TextBlock Text="{DynamicResource SettingsView_NotificationLevel}" Style="{StaticResource SettingTitleStyle}"/>
-                        </DockPanel>
-                    </Border>
-                    <Border Style="{StaticResource SubSettingRowStyle}">
-                        <DockPanel>
-                            <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                             IsChecked="{Binding Settings.EnableToastNotifications}"
-                                             AutomationProperties.Name="{DynamicResource SettingsView_EnableToast}"/>
-                            <TextBlock Text="{DynamicResource SettingsView_EnableToast}" Style="{StaticResource SettingTitleStyle}"/>
-                        </DockPanel>
-                    </Border>
-                    <Border Style="{StaticResource SubSettingRowStyle}">
-                        <DockPanel>
-                            <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                             IsChecked="{Binding Settings.QuietNotificationsDuringGameBoost}"
-                                             IsEnabled="{Binding Settings.EnableToastNotifications}"
-                                             AutomationProperties.Name="{DynamicResource SettingsView_QuietDuringGameBoost}"/>
-                            <TextBlock Text="{DynamicResource SettingsView_QuietDuringGameBoost}" Style="{StaticResource SettingTitleStyle}"/>
-                        </DockPanel>
-                    </Border>
-                    <Border Style="{StaticResource SubSettingRowStyle}">
-                        <StackPanel>
-                            <TextBlock Text="{DynamicResource SettingsView_NotificationTypes}" Margin="0,0,0,6"/>
-                            <WrapPanel>
-                                <CheckBox Content="{DynamicResource SettingsView_NotifyPowerPlan}" IsChecked="{Binding Settings.EnablePowerPlanChangeNotifications}" Margin="0,0,24,4"/>
-                                <CheckBox Content="{DynamicResource SettingsView_NotifyProcess}" IsChecked="{Binding Settings.EnableProcessMonitoringNotifications}" Margin="0,0,24,4"/>
-                                <CheckBox Content="{DynamicResource SettingsView_NotifyError}" IsChecked="{Binding Settings.EnableErrorNotifications}" Margin="0,0,24,4"/>
-                                <CheckBox Content="{DynamicResource SettingsView_NotifyGameBoost}" IsChecked="{Binding Settings.EnableGameBoostNotifications}" Margin="0,0,24,4"/>
-                            </WrapPanel>
-                        </StackPanel>
-                    </Border>
-                    <Border Style="{StaticResource SubSettingRowStyle}">
-                        <DockPanel>
-                            <Button DockPanel.Dock="Right" Margin="8,0,0,0" VerticalAlignment="Center"
-                                    Content="{DynamicResource SettingsView_TestNotification}"
-                                    Command="{Binding TestNotificationCommand}"/>
-                            <Button DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                    Content="{DynamicResource SettingsView_OpenWindowsNotificationSettings}"
-                                    Command="{Binding OpenWindowsNotificationSettingsCommand}"/>
-                            <TextBlock/>
-                        </DockPanel>
-                    </Border>
-                </StackPanel>
-
-                <!-- Advanced -->
-                <TextBlock Text="{DynamicResource SettingsView_Advanced}" Style="{StaticResource SectionHeaderStyle}"/>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                         IsChecked="{Binding Settings.EnableNotificationHistory}"
-                                         AutomationProperties.Name="{DynamicResource SettingsView_NotificationHistory}"/>
-                        <TextBlock Text="{DynamicResource SettingsView_NotificationHistory}" Style="{StaticResource SettingTitleStyle}"/>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource SubSettingRowStyle}" IsEnabled="{Binding Settings.EnableNotificationHistory}">
-                    <DockPanel>
-                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
-                            <Slider Width="200" VerticalAlignment="Center"
-                                    Value="{Binding Settings.MaxNotificationHistoryItems}"
-                                    Minimum="10" Maximum="1000" TickFrequency="10" IsSnapToTickEnabled="True"
-                                    AutomationProperties.Name="{DynamicResource SettingsView_MaxHistory}"/>
-                            <TextBlock Text="{Binding Settings.MaxNotificationHistoryItems}" MinWidth="52" TextAlignment="Right" VerticalAlignment="Center"/>
-                        </StackPanel>
-                        <TextBlock Text="{DynamicResource SettingsView_MaxHistory}" Style="{StaticResource SettingTitleStyle}"/>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                         IsChecked="{Binding Settings.EnableDebugLogging}"
-                                         AutomationProperties.Name="{DynamicResource SettingsView_DebugLogging}"/>
-                        <TextBlock Text="{DynamicResource SettingsView_DebugLogging}" Style="{StaticResource SettingTitleStyle}"/>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                         IsChecked="{Binding Settings.EnablePerformanceCounters}"
-                                         AutomationProperties.Name="{DynamicResource SettingsView_PerformanceCounters}"/>
-                        <TextBlock Text="{DynamicResource SettingsView_PerformanceCounters}" Style="{StaticResource SettingTitleStyle}"/>
-                    </DockPanel>
-                </Border>
-
-                <Border x:Name="StoreCleanupRow" Style="{StaticResource SettingRowStyle}" Visibility="Collapsed">
-                    <DockPanel>
-                        <Button DockPanel.Dock="Right" Margin="16,0,0,0"
-                                Content="{DynamicResource SettingsView_CleanupBeforeUninstall}" Click="StoreCleanup_Click"/>
-                        <TextBlock Style="{StaticResource DescriptionStyle}"
-                                   Text="{DynamicResource SettingsView_CleanupBeforeUninstallDescription}"/>
-                    </DockPanel>
-                </Border>
-
-                <!-- Updates and about -->
-                <TextBlock x:Name="UpdatesHeading" Text="{DynamicResource SettingsView_About}" Style="{StaticResource SectionHeaderStyle}"/>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
-                            <Button Content="{DynamicResource SettingsView_CheckUpdates}" Command="{Binding CheckUpdatesCommand}"/>
-                            <ui:Button Appearance="Primary" Margin="8,0,0,0"
-                                       Content="{DynamicResource SettingsView_DownloadInstallUpdate}"
-                                       Command="{Binding DownloadAndInstallUpdateCommand}"
-                                       IsEnabled="{Binding CanDownloadAndInstallUpdate}"/>
-                        </StackPanel>
-                        <StackPanel>
-                            <TextBlock Style="{StaticResource SettingTitleStyle}">
-                                <Run Text="{DynamicResource SettingsView_ThreadPilot}" FontWeight="SemiBold"/>
-                                <Run Text="{Binding ApplicationVersion, Mode=OneWay}"/>
-                            </TextBlock>
-                            <TextBlock Style="{StaticResource DescriptionStyle}">
-                                <Run Text="{DynamicResource SettingsView_LatestVersion}"/>
-                                <Run Text="{Binding LatestUpdateVersion, Mode=OneWay}"/>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
+                                        <Button Content="{DynamicResource SettingsView_CheckUpdates}" Command="{Binding CheckUpdatesCommand}"/>
+                                        <Button Margin="8,0,0,0"
+                                                Content="{DynamicResource SettingsView_DownloadInstallUpdate}"
+                                                Command="{Binding DownloadAndInstallUpdateCommand}"
+                                                IsEnabled="{Binding CanDownloadAndInstallUpdate}"
+                                                Visibility="{Binding IsUpdateAvailable, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource SettingTitleStyle}">
+                                            <Run Text="{DynamicResource SettingsView_ThreadPilot}" FontWeight="SemiBold"/>
+                                            <Run Text="{Binding ApplicationVersion, Mode=OneWay}"/>
+                                        </TextBlock>
+                                        <TextBlock Style="{StaticResource DescriptionStyle}">
+                                            <Run Text="{DynamicResource SettingsView_LatestVersion}"/>
+                                            <Run Text="{Binding LatestUpdateVersion, Mode=OneWay}"/>
+                                            <Run Text="·"/>
+                                            <Run Text="{DynamicResource SettingsView_LastUpdateCheck}"/>
+                                            <Run Text="{Binding LastUpdateCheckText, Mode=OneWay}"/>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                     IsChecked="{Binding Settings.EnableAutomaticUpdateChecks}"
+                                                     AutomationProperties.Name="{DynamicResource SettingsView_EnableAutomaticUpdateChecks}"/>
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource SettingsView_EnableAutomaticUpdateChecks}" Style="{StaticResource SettingTitleStyle}"/>
+                                        <TextBlock Text="{DynamicResource SettingsView_UpdatesDescription}" Style="{StaticResource DescriptionStyle}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
+                                                     IsChecked="{Binding Settings.IncludePrereleaseUpdates}"
+                                                     AutomationProperties.Name="{DynamicResource SettingsView_IncludePrereleaseUpdates}"/>
+                                    <TextBlock Text="{DynamicResource SettingsView_IncludePrereleaseUpdates}" Style="{StaticResource SettingTitleStyle}"/>
+                                </DockPanel>
+                            </Border>
+                            <TextBlock Text="{DynamicResource SettingsView_SomethingWrong}" Style="{StaticResource SectionHeaderStyle}"/>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center" Command="{Binding OpenDiscordCommand}"
+                                            AutomationProperties.Name="{DynamicResource SettingsView_OpenDiscord}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Viewbox Width="17" Height="17" Margin="0,0,7,0">
+                                                <Path Fill="{DynamicResource TextFillColorPrimaryBrush}"
+                                                      Data="M20.317,4.37 C18.78,3.66 17.13,3.15 15.432,2.855 C15.26,2.83 15.18,2.91 15.08,3.09 C14.87,3.47 14.64,3.96 14.47,4.34 C12.63,4.06 10.79,4.06 8.99,4.34 C8.82,3.95 8.58,3.47 8.37,3.09 C8.27,2.91 8.19,2.83 8.02,2.855 C6.32,3.15 4.67,3.66 3.13,4.37 C0.53,8.02 -0.32,13.58 0.1,18.06 C1.94,19.54 4.04,20.54 6.12,21.14 C6.61,20.47 7.05,19.76 7.42,19.02 C6.76,18.77 6.14,18.47 5.54,18.13 C5.79,17.94 6.04,17.75 6.28,17.55 C10.14,19.34 14.39,19.34 18.25,17.55 C18.49,17.75 18.74,17.94 18.99,18.13 C18.39,18.47 17.77,18.77 17.11,19.02 C17.48,19.76 17.92,20.47 18.41,21.14 C20.49,20.54 22.59,19.54 24.43,18.06 C24.93,12.88 23.59,8.39 20.32,4.37 Z M8.02,15.33 C6.84,15.33 5.86,14.25 5.86,12.91 C5.86,11.58 6.82,10.49 8.02,10.49 C9.23,10.49 10.19,11.59 10.18,12.91 C10.18,14.25 9.22,15.33 8.02,15.33 Z M15.99,15.33 C14.81,15.33 13.84,14.25 13.84,12.91 C13.84,11.58 14.79,10.49 15.99,10.49 C17.2,10.49 18.17,11.59 18.15,12.91 C18.15,14.25 17.21,15.33 15.99,15.33 Z"/>
+                                            </Viewbox>
+                                            <TextBlock Text="{DynamicResource SettingsView_OpenDiscord}" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <TextBlock Text="{DynamicResource SettingsView_DiscordDescription}" Style="{StaticResource SettingTitleStyle}"/>
+                                </DockPanel>
+                            </Border>
+                            <Border Style="{StaticResource SettingRowStyle}">
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center" Command="{Binding ReportIssueCommand}"
+                                            AutomationProperties.Name="{DynamicResource SettingsView_ReportIssue}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <ui:SymbolIcon Symbol="Bug24" Margin="0,0,7,0"/>
+                                            <TextBlock Text="{DynamicResource SettingsView_ReportIssue}" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <TextBlock Text="{DynamicResource SettingsView_IssuesDescription}" Style="{StaticResource SettingTitleStyle}"/>
+                                </DockPanel>
+                            </Border>
+                            <TextBlock Margin="0,12,0,0" Style="{StaticResource DescriptionStyle}">
+                                <Run Text="{DynamicResource SettingsView_Copyright}"/>
                                 <Run Text="·"/>
-                                <Run Text="{DynamicResource SettingsView_LastUpdateCheck}"/>
-                                <Run Text="{Binding LastUpdateCheckText, Mode=OneWay}"/>
+                                <Run Text="{DynamicResource SettingsView_License}"/>
                             </TextBlock>
                         </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                         IsChecked="{Binding Settings.EnableAutomaticUpdateChecks}"
-                                         AutomationProperties.Name="{DynamicResource SettingsView_EnableAutomaticUpdateChecks}"/>
-                        <StackPanel>
-                            <TextBlock Text="{DynamicResource SettingsView_EnableAutomaticUpdateChecks}" Style="{StaticResource SettingTitleStyle}"/>
-                            <TextBlock Text="{DynamicResource SettingsView_UpdatesDescription}" Style="{StaticResource DescriptionStyle}"/>
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <ui:ToggleSwitch DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                         IsChecked="{Binding Settings.IncludePrereleaseUpdates}"
-                                         AutomationProperties.Name="{DynamicResource SettingsView_IncludePrereleaseUpdates}"/>
-                        <TextBlock Text="{DynamicResource SettingsView_IncludePrereleaseUpdates}" Style="{StaticResource SettingTitleStyle}"/>
-                    </DockPanel>
-                </Border>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
 
-                <!-- Help -->
-                <TextBlock Text="{DynamicResource SettingsView_SomethingWrong}" Style="{StaticResource SectionHeaderStyle}"/>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <Button DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center" Command="{Binding OpenDiscordCommand}">
-                            <StackPanel Orientation="Horizontal">
-                                <Viewbox Width="17" Height="17" Margin="0,0,7,0">
-                                    <Path Fill="{DynamicResource TextFillColorPrimaryBrush}"
-                                          Data="M20.317,4.37 C18.78,3.66 17.13,3.15 15.432,2.855 C15.26,2.83 15.18,2.91 15.08,3.09 C14.87,3.47 14.64,3.96 14.47,4.34 C12.63,4.06 10.79,4.06 8.99,4.34 C8.82,3.95 8.58,3.47 8.37,3.09 C8.27,2.91 8.19,2.83 8.02,2.855 C6.32,3.15 4.67,3.66 3.13,4.37 C0.53,8.02 -0.32,13.58 0.1,18.06 C1.94,19.54 4.04,20.54 6.12,21.14 C6.61,20.47 7.05,19.76 7.42,19.02 C6.76,18.77 6.14,18.47 5.54,18.13 C5.79,17.94 6.04,17.75 6.28,17.55 C10.14,19.34 14.39,19.34 18.25,17.55 C18.49,17.75 18.74,17.94 18.99,18.13 C18.39,18.47 17.77,18.77 17.11,19.02 C17.48,19.76 17.92,20.47 18.41,21.14 C20.49,20.54 22.59,19.54 24.43,18.06 C24.93,12.88 23.59,8.39 20.32,4.37 Z M8.02,15.33 C6.84,15.33 5.86,14.25 5.86,12.91 C5.86,11.58 6.82,10.49 8.02,10.49 C9.23,10.49 10.19,11.59 10.18,12.91 C10.18,14.25 9.22,15.33 8.02,15.33 Z M15.99,15.33 C14.81,15.33 13.84,14.25 13.84,12.91 C13.84,11.58 14.79,10.49 15.99,10.49 C17.2,10.49 18.17,11.59 18.15,12.91 C18.15,14.25 17.21,15.33 15.99,15.33 Z"/>
-                                </Viewbox>
-                                <TextBlock Text="{DynamicResource SettingsView_OpenDiscord}" VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </Button>
-                        <TextBlock Text="{DynamicResource SettingsView_DiscordDescription}" Style="{StaticResource SettingTitleStyle}"/>
-                    </DockPanel>
-                </Border>
-                <Border Style="{StaticResource SettingRowStyle}">
-                    <DockPanel>
-                        <Button DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center" Command="{Binding ReportIssueCommand}">
-                            <StackPanel Orientation="Horizontal">
-                                <ui:SymbolIcon Symbol="Bug24" Margin="0,0,7,0"/>
-                                <TextBlock Text="{DynamicResource SettingsView_ReportIssue}" VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </Button>
-                        <TextBlock Text="{DynamicResource SettingsView_IssuesDescription}" Style="{StaticResource SettingTitleStyle}"/>
-                    </DockPanel>
-                </Border>
-                <TextBlock Margin="0,12,0,0" Style="{StaticResource DescriptionStyle}">
-                    <Run Text="{DynamicResource SettingsView_Copyright}"/>
-                    <Run Text="·"/>
-                    <Run Text="{DynamicResource SettingsView_License}"/>
-                </TextBlock>
-            </StackPanel>
-        </ScrollViewer>
-
-        <!-- Footer: status on its own line so it is never cut, actions below on the right -->
-        <Grid Grid.Row="2" Margin="0,12,0,0">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
-
-            <Border Grid.Row="0"
-                    Margin="0,0,0,8"
-                    Padding="10,7"
-                    VerticalAlignment="Center"
-                    CornerRadius="{DynamicResource StandardCardCornerRadius}"
-                    BorderThickness="1"
-                    Opacity="{Binding StatusOpacity}"
-                    Visibility="{Binding StatusMessage, Converter={x:Static converters:StringToVisibilityConverter.Instance}}">
-                <Border.Style>
-                    <Style TargetType="Border">
-                        <Setter Property="Background" Value="{DynamicResource SuccessBackgroundBrush}"/>
-                        <Setter Property="BorderBrush" Value="{DynamicResource SuccessBorderBrush}"/>
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding HasError}" Value="True">
-                                <Setter Property="Background" Value="{DynamicResource ErrorBackgroundBrush}"/>
-                                <Setter Property="BorderBrush" Value="{DynamicResource ErrorBorderBrush}"/>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Border.Style>
-                <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap">
-                    <TextBlock.Style>
-                        <Style TargetType="TextBlock">
-                            <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}"/>
+        <!-- Same right edge as the rows above. Save is the only main action of the page. -->
+        <Grid Grid.Row="2" Margin="0,8,12,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition MaxWidth="980"/>
+            </Grid.ColumnDefinitions>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border HorizontalAlignment="Left"
+                        Padding="10,7"
+                        VerticalAlignment="Center"
+                        CornerRadius="{DynamicResource StandardCardCornerRadius}"
+                        BorderThickness="1"
+                        Opacity="{Binding StatusOpacity}"
+                        Visibility="{Binding StatusMessage, Converter={x:Static converters:StringToVisibilityConverter.Instance}}">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="{DynamicResource SuccessBackgroundBrush}"/>
+                            <Setter Property="BorderBrush" Value="{DynamicResource SuccessBorderBrush}"/>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding HasError}" Value="True">
-                                    <Setter Property="Foreground" Value="{DynamicResource ErrorTextBrush}"/>
+                                    <Setter Property="Background" Value="{DynamicResource ErrorBackgroundBrush}"/>
+                                    <Setter Property="BorderBrush" Value="{DynamicResource ErrorBorderBrush}"/>
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
-                    </TextBlock.Style>
-                </TextBlock>
-            </Border>
-
-            <WrapPanel Grid.Row="1" HorizontalAlignment="Right">
-                <Button Content="{DynamicResource SettingsView_ResetDefaults}"
-                        Command="{Binding ResetToDefaultsCommand}"
-                        Margin="0,0,8,0"/>
-                <Button Content="{DynamicResource SettingsView_ExportConfig}"
-                        Command="{Binding ExportSettingsCommand}"
-                        Margin="0,0,8,0"/>
-                <Button Content="{DynamicResource SettingsView_ImportConfig}"
-                        Command="{Binding ImportSettingsCommand}"
-                        Margin="0,0,16,0"/>
-                <ui:Button Appearance="Primary"
+                    </Border.Style>
+                    <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" helpers:LiveRegion.Announce="{Binding StatusMessage}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasError}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource ErrorTextBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Border>
+                <TextBlock Grid.Column="1" Margin="16,0" VerticalAlignment="Center" FontWeight="SemiBold"
+                           Text="{DynamicResource Rules_PendingChanges}"
+                           helpers:LiveRegion.Announce="{Binding HasUnsavedChanges}"
+                           Visibility="{Binding HasUnsavedChanges, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                <ui:Button Grid.Column="2" Appearance="Primary" VerticalAlignment="Center"
                            Content="{DynamicResource SettingsView_SaveSettings}"
                            Command="{Binding SaveSettingsCommand}"
                            IsEnabled="{Binding CanSaveSettings}"/>
-            </WrapPanel>
+            </Grid>
         </Grid>
     </Grid>
 </UserControl>

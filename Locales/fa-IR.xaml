@@ -47,16 +47,16 @@
     <!-- LogViewerView -->
     <sys:String x:Key="LogViewerView_Title">فعالیت</sys:String>
     <sys:String x:Key="LogViewerView_Subtitle">ThreadPilot چه چیزی را تغییر داد و چه چیزی ناموفق بود.</sys:String>
-    <sys:String x:Key="LogViewerView_Search">جستجو:</sys:String>
-    <sys:String x:Key="LogViewerView_CategoryLabel">دسته:</sys:String>
-    <sys:String x:Key="LogViewerView_LevelLabel">سطح:</sys:String>
-    <sys:String x:Key="LogViewerView_From">از:</sys:String>
-    <sys:String x:Key="LogViewerView_To">تا:</sys:String>
+    <sys:String x:Key="LogViewerView_Search">جستجو</sys:String>
+    <sys:String x:Key="LogViewerView_LevelLabel">سطح</sys:String>
+    <sys:String x:Key="LogViewerView_From">از</sys:String>
+    <sys:String x:Key="LogViewerView_To">تا</sys:String>
     <sys:String x:Key="LogViewerView_Refresh">تازه‌سازی</sys:String>
     <sys:String x:Key="LogViewerView_ClearDisplay">پاک کردن نما</sys:String>
     <sys:String x:Key="LogViewerView_ExportActivity">برون‌بری فعالیت</sys:String>
-    <sys:String x:Key="LogViewerView_CleanupDiagnostics">پاک‌سازی فایل‌های عیب‌یابی</sys:String>
+    <sys:String x:Key="LogViewerView_CleanupDiagnostics">حذف فایل‌های عیب‌یابی قدیمی</sys:String>
     <sys:String x:Key="LogViewerView_OpenFolder">باز کردن پوشه عیب‌یابی</sys:String>
+    <sys:String x:Key="LogViewerView_DiagnosticFiles">فایل‌های عیب‌یابی</sys:String>
     <sys:String x:Key="LogViewerView_SearchAutomationName">جستجو در رخدادهای گزارش</sys:String>
     <sys:String x:Key="LogViewerView_CategoryFilterAutomationName">پالایش بر اساس دسته</sys:String>
     <sys:String x:Key="LogViewerView_LevelFilterAutomationName">پالایش بر اساس سطح گزارش</sys:String>
@@ -74,7 +74,12 @@
     <sys:String x:Key="LogViewerView_HeaderCategory">دسته</sys:String>
     <sys:String x:Key="LogViewerView_HeaderMessage">پیام</sys:String>
     <sys:String x:Key="LogViewerView_HeaderDetails">جزئیات</sys:String>
-    <sys:String x:Key="LogViewerView_HeaderId">ID</sys:String>
+    <sys:String x:Key="LogViewerView_LevelInfo">اطلاعات</sys:String>
+    <sys:String x:Key="LogViewerView_LevelSuccess">موفق</sys:String>
+    <sys:String x:Key="LogViewerView_LevelWarning">هشدار</sys:String>
+    <sys:String x:Key="LogViewerView_LevelCritical">بحرانی</sys:String>
+    <sys:String x:Key="LogViewerView_CategoryOptimization">کارایی</sys:String>
+    <sys:String x:Key="LogViewerView_CategorySafety">ایمنی</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuCopy">رونوشت رخداد</sys:String>
     <sys:String x:Key="LogViewerView_ContextMenuRefresh">تازه‌سازی</sys:String>
     <sys:String x:Key="LogViewerView_NoEntries">رخدادی برای نمایش وجود ندارد</sys:String>
@@ -82,17 +87,12 @@
     
     <!-- LogViewerView Details -->
     <sys:String x:Key="LogViewerView_DetailsTitle">جزئیات فعالیت</sys:String>
-    <sys:String x:Key="LogViewerView_Timestamp">مهر زمان:</sys:String>
-    <sys:String x:Key="LogViewerView_Status">وضعیت:</sys:String>
-    <sys:String x:Key="LogViewerView_Message">پیام:</sys:String>
-    <sys:String x:Key="LogViewerView_Details">جزئیات:</sys:String>
-    <sys:String x:Key="LogViewerView_CorrelationId">شناسه همبستگی:</sys:String>
     <sys:String x:Key="LogViewerView_NoEntrySelected">هیچ رخدادی انتخاب نشده است</sys:String>
     <sys:String x:Key="LogViewerView_Files">فایل‌ها:</sys:String>
     <sys:String x:Key="LogViewerView_Size">اندازه:</sys:String>
     <sys:String x:Key="LogViewerView_DebugDiagnostics">عیب‌یابی اشکال‌زدایی</sys:String>
-    <sys:String x:Key="LogViewerView_MaxSize">حداکثر اندازه (MB):</sys:String>
-    <sys:String x:Key="LogViewerView_Retention">نگهداری (روز):</sys:String>
+    <sys:String x:Key="LogViewerView_MaxSize">حداکثر اندازه (MB)</sys:String>
+    <sys:String x:Key="LogViewerView_Retention">نگهداری (روز)</sys:String>
     <sys:String x:Key="LogViewerView_SaveSettings">ذخیره تنظیمات</sys:String>
     
     <!-- MasksView -->
@@ -102,8 +102,8 @@
     <sys:String x:Key="MasksView_Delete">حذف</sys:String>
     <sys:String x:Key="MasksView_Duplicate">تکثیر ماسک</sys:String>
     <sys:String x:Key="MasksView_Info">اطلاعات ماسک</sys:String>
-    <sys:String x:Key="MasksView_Name">نام:</sys:String>
-    <sys:String x:Key="MasksView_Description">توضیحات:</sys:String>
+    <sys:String x:Key="MasksView_Name">نام</sys:String>
+    <sys:String x:Key="MasksView_Description">توضیحات</sys:String>
     <sys:String x:Key="MasksView_Enabled">فعال</sys:String>
     <sys:String x:Key="MasksView_DefaultPreset">پیش‌تنظیم پیش‌فرض</sys:String>
     <sys:String x:Key="MasksView_DefaultPresetTip">وقتی ThreadPilot به ماسک جایگزین نیاز دارد یا هنگام ساخت قوانین هر پردازش از پیش انتخاب می‌شود. وابستگی پردازنده را خودکار اعمال نمی‌کند.</sys:String>
@@ -182,14 +182,12 @@
     <sys:String x:Key="PowerPlanView_Subtitle">طرح فعال ویندوز را تغییر دهید یا فایل‌های ‎.pow را درون‌برید.</sys:String>
     <sys:String x:Key="PowerPlanView_WindowsPowerPlans">طرح‌های توان ویندوز</sys:String>
     <sys:String x:Key="PowerPlanView_SelectActiveTip">یک طرح ویندوز را برای فعال کردن انتخاب کنید.</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActive">تنظیم به عنوان طرح فعال ویندوز</sys:String>
-    <sys:String x:Key="PowerPlanView_SetActiveTooltip">تغییر طرح توان فعال ویندوز به طرح انتخاب‌شده</sys:String>
+    <sys:String x:Key="PowerPlanView_SetActive">فعال‌سازی</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">تازه‌سازی طرح‌ها</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">تازه‌سازی فهرست طرح‌های توان موجود</sys:String>
     <sys:String x:Key="PowerPlanView_CustomPowerPlans">طرح‌های توان سفارشی</sys:String>
     <sys:String x:Key="PowerPlanView_LocalPlansTip">فایل‌های ‎.pow محلی آماده درون‌برد به ویندوز.</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelected">درون‌برد ‎.pow انتخاب‌شده</sys:String>
-    <sys:String x:Key="PowerPlanView_ImportSelectedTooltip">درون‌برد فایل ‎.pow سفارشی انتخاب‌شده به ویندوز</sys:String>
+    <sys:String x:Key="PowerPlanView_ImportSelected">درون‌برد</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">افزودن فایل ‎.pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">افزودن فایل طرح توان سفارشی جدید به کتابخانه سفارشی</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">طرح‌های بیشتر می‌خواهید؟</sys:String>
@@ -200,54 +198,34 @@
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">قوانین</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Subtitle">پایش خودکارسازی شروع و توقف پردازش‌ها را زیر نظر دارد و قوانین پیکربندی‌شده طرح توان، ماسک پردازنده و اولویت را اعمال می‌کند.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleEditor">ویرایشگر قانون</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_EditorSubtitle">از یک فایل اجرایی یا پردازش در حال اجرا قانون بسازید تا طرح توان، ماسک پردازنده و اولویت خودکار شود.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableMatch">تطبیق فایل اجرایی:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPath">تطبیق بر اساس مسیر</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_MatchByPathTooltip">تطبیق پردازش‌ها با مسیر کامل به‌جای فقط نام فایل اجرایی</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Browse">مرور فایل اجرایی</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_BrowseTooltip">برای انتخاب فایل اجرایی (‎.exe) از رایانه کلیک کنید</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ExecutableHelp">یک فایل اجرایی انتخاب کنید. تطبیق مسیر دقیق‌تر است؛ تطبیق نام بر هر پردازشی با همان نام فایل اعمال می‌شود.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">استفاده از پردازش در حال اجرا:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcessTooltip">برای استفاده از فایل اجرایی، یک پردازش در حال اجرا انتخاب کنید</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_UseRunningProcess">استفاده از پردازش در حال اجرا</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcess">استفاده از پردازش انتخاب‌شده</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UseSelectedProcessTooltip">استفاده از فایل اجرایی پردازش در حال اجرای انتخاب‌شده</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlan">طرح توان قانون (تغییر سراسری):</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePowerPlanHelp">با تطبیق این قانون، ویندوز طرح توان فعال سراسری را تغییر می‌دهد.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMask">ماسک پردازنده قانون:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RuleCpuMaskHelp">اختیاری: ماسک پردازنده‌ای برای اعمال هنگام شروع این پردازش انتخاب کنید</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriority">اولویت قانون</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Update">به‌روزرسانی</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulePriorityHelp">اختیاری: اولویت پردازش را برای اعمال هنگام شروع آن انتخاب کنید</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriority">اولویت ارتباط:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AssociationPriorityHelp">هنگام تطبیق چند ارتباط، اولویت بالاتر مقدم است</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AddRule">افزودن قانون</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRule">به‌روزرسانی قانون انتخاب‌شده</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_UpdateRuleTooltip">به‌روزرسانی ارتباط انتخاب‌شده</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelection">پاک کردن انتخاب</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_NewRule">قانون جدید</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_AddAsNew">افزودن به‌عنوان قانون جدید</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_ClearSelectionTooltip">پاک کردن فایل اجرایی انتخاب‌شده</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_CurrentRules">قوانین فعلی</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesDescription">آنچه ThreadPilot هنگام شروع یک پردازش خودکار اعمال می‌کند.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Remove">برداشتن</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_RemoveTooltip">برداشتن ارتباط انتخاب‌شده</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlan">طرح توان پیش‌فرض (جایگزین وقتی هیچ قانونی تطبیق ندارد)</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">طرح توان وقتی هیچ پردازش مرتبطی در حال اجرا نیست:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SetDefault">تنظیم طرح توان پیش‌فرض</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPowerPlanHelp">طرح توان وقتی هیچ پردازش مرتبطی در حال اجرا نیست</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_DefaultPreviousPlan">طرح فعال پیش از قانون</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SettingsTitle">تنظیمات پایش خودکارسازی</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">تأخیر تغییر طرح توان (میلی‌ثانیه):</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SaveConfig">ذخیره پیکربندی</sys:String>
+    <sys:String x:Key="ProcessPowerPlanAssociationView_ChangeDelay">تأخیر تغییر طرح توان (میلی‌ثانیه)</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_NoRules">هنوز قانون خودکارسازی وجود ندارد</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Status">وضعیت:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationMonitoring">پایش</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StartAutomation">شروع پایش خودکارسازی</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_StopAutomation">توقف پایش خودکارسازی</sys:String>
     
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedToMatching">هنگام اجرای قانون خودکارسازی، بر هر پردازش منطبق اعمال می‌شود.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_AppliedOnlyToMatching">فقط بر پردازش‌های منطبق اعمال می‌شود؛ طرح توان سراسری ویندوز را تغییر نمی‌دهد.</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_SelectedExecutable">فایل اجرایی انتخاب‌شده:</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_DescriptionLabel">توضیحات:</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_AutomationService">سرویس خودکارسازی</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_RulesHeader">تغییر طرح توان</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SavedRulesHeader">قوانین پردازش</sys:String>
@@ -277,9 +255,7 @@
     <sys:String x:Key="ProcessPowerPlanAssociationView_Executable">فایل اجرایی</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_PowerPlan">طرح توان</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_CpuMask">ماسک پردازنده</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_Priority">اولویت</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_Description">توضیحات</sys:String>
-    <sys:String x:Key="ProcessPowerPlanAssociationView_ProcessPriority">اولویت پردازش:</sys:String>
 
     <!-- ProcessView -->
     <sys:String x:Key="ProcessView_Title">پردازش‌ها</sys:String>
@@ -413,7 +389,7 @@
 
     <!-- SettingsView -->
     <sys:String x:Key="SettingsView_Title">تنظیمات برنامه</sys:String>
-    <sys:String x:Key="SettingsView_Subtitle">اعلان‌ها، ناحیه اعلان، اجرا هنگام شروع و زبان.</sys:String>
+    <sys:String x:Key="SettingsView_Subtitle">تغییرات پس از ذخیره اعمال می‌شوند. پیش‌نمایش زبان و پوسته بلافاصله دیده می‌شود.</sys:String>
     <sys:String x:Key="SettingsView_Notifications">اعلان‌ها</sys:String>
     <sys:String x:Key="SettingsView_EnableNotifications">فعال کردن اعلان‌ها</sys:String>
     <sys:String x:Key="SettingsView_NotificationLevel">سطح اعلان</sys:String>
@@ -422,6 +398,7 @@
     <sys:String x:Key="SettingsView_NotificationLevelSilent">بی‌صدا</sys:String>
     <sys:String x:Key="SettingsView_QuietDuringGameBoost">هنگام Game Boost اعلان‌ها بی‌صدا به مرکز اعلان فرستاده شوند</sys:String>
     <sys:String x:Key="SettingsView_OpenWindowsNotificationSettings">باز کردن تنظیمات اعلان ویندوز</sys:String>
+    <sys:String x:Key="SettingsView_WindowsNotificationsHint">صدا، مدت و اولویت در ویندوز تنظیم می‌شوند.</sys:String>
     <sys:String x:Key="SettingsView_EnableToast">اعلان‌های ویندوز برای رویدادهای خودکار</sys:String>
     <sys:String x:Key="SettingsView_NotificationTypes">انواع اعلان</sys:String>
     <sys:String x:Key="SettingsView_NotifyPowerPlan">تغییر طرح توان</sys:String>
@@ -438,7 +415,7 @@
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExit">برگرداندن تغییرات پردازش‌ها هنگام خروج</sys:String>
     <sys:String x:Key="SettingsView_ResetProcessChangesOnExitDescription">تخصیص پردازنده و اولویت‌هایی را که ThreadPilot تغییر داده هنگام بستن برنامه بازمی‌گرداند.</sys:String>
     
-    <sys:String x:Key="SettingsView_BasicPreferences">ترجیحات اصلی</sys:String>
+    <sys:String x:Key="SettingsView_BasicPreferences">عمومی</sys:String>
     <sys:String x:Key="SettingsView_StartWithWindows">اجرا همراه ویندوز</sys:String>
     <sys:String x:Key="SettingsView_AutostartDescription">اجرای خودکار ThreadPilot هنگام شروع ویندوز</sys:String>
     <sys:String x:Key="SettingsView_LowImpactMode">حالت کم‌اثر پس‌زمینه</sys:String>
@@ -471,7 +448,7 @@
     <sys:String x:Key="SettingsView_LanguageDescription">زبان نمایش سراسری را بر کل رابط برنامه اعمال می‌کند.</sys:String>
     
     <sys:String x:Key="SettingsView_RulesAutomation">قوانین و خودکارسازی</sys:String>
-    <sys:String x:Key="SettingsView_RuleAutoApply">اعمال خودکار قوانین ذخیره‌شده</sys:String>
+    <sys:String x:Key="SettingsView_TabRules">قوانین و CPU</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStart">اعمال قوانین ذخیره‌شده هنگام شروع پردازش‌های منطبق</sys:String>
     <sys:String x:Key="SettingsView_ApplyOnStartDescription">تا وقتی ThreadPilot اجراست قوانین ذخیره‌شده فعال را اعمال می‌کند. سرویس ویندوز نصب نمی‌کند و از ماندگاری رجیستری یا IFEO استفاده نمی‌کند.</sys:String>
     <sys:String x:Key="SettingsView_CommandLineControl">کنترل از خط فرمان (tp)</sys:String>
@@ -480,12 +457,12 @@
     <sys:String x:Key="SettingsView_WmiDescription">استفاده از Windows Management Instrumentation برای رویدادهای شروع/توقف پردازش</sys:String>
     <sys:String x:Key="SettingsView_EnableFallback">فعال کردن نظرسنجی جایگزین</sys:String>
     <sys:String x:Key="SettingsView_FallbackDescription">استفاده از نظرسنجی به عنوان جایگزین وقتی رویدادهای WMI ناموفق باشند</sys:String>
-    <sys:String x:Key="SettingsView_PollingInterval">فاصله نظرسنجی (میلی‌ثانیه):</sys:String>
-    <sys:String x:Key="SettingsView_FallbackPollingInterval">نظرسنجی جایگزین (میلی‌ثانیه):</sys:String>
+    <sys:String x:Key="SettingsView_PollingInterval">فاصله تازه‌سازی فهرست پردازش‌ها</sys:String>
+    <sys:String x:Key="SettingsView_FallbackPollingInterval">فاصله نظرسنجی جایگزین</sys:String>
     
     <sys:String x:Key="SettingsView_Advanced">پیشرفته</sys:String>
     <sys:String x:Key="SettingsView_NotificationHistory">فعال کردن تاریخچه اعلان</sys:String>
-    <sys:String x:Key="SettingsView_MaxHistory">حداکثر موارد تاریخچه:</sys:String>
+    <sys:String x:Key="SettingsView_MaxHistory">حداکثر موارد تاریخچه</sys:String>
     <sys:String x:Key="SettingsView_DebugLogging">فعال کردن ثبت اشکال‌زدایی</sys:String>
     <sys:String x:Key="SettingsView_PerformanceCounters">فعال کردن شمارنده‌های عملکرد</sys:String>
     
@@ -496,7 +473,7 @@
     <sys:String x:Key="SettingsView_ReportIssue">گزارش مشکل</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstall">پاک‌سازی پیش از حذف نصب</sys:String>
     <sys:String x:Key="SettingsView_CleanupBeforeUninstallDescription">پیش از حذف بسته فروشگاه، داده‌های بیرونی را حذف و ویندوز را بازیابی کنید.</sys:String>
-    <sys:String x:Key="SettingsView_About">به‌روزرسانی‌ها و درباره</sys:String>
+    <sys:String x:Key="SettingsView_About">درباره</sys:String>
     <sys:String x:Key="SettingsView_Copyright">Copyright © 2026 PrimeBuild</sys:String>
     <sys:String x:Key="SettingsView_License">مجوز: AGPLv3</sys:String>
     <sys:String x:Key="SettingsView_CheckUpdates">بررسی به‌روزرسانی</sys:String>
@@ -505,11 +482,13 @@
     <sys:String x:Key="SettingsView_IncludePrereleaseUpdates">شامل نسخه‌های آزمایشی</sys:String>
     <sys:String x:Key="SettingsView_LatestVersion">آخرین نسخه:</sys:String>
     <sys:String x:Key="SettingsView_LastUpdateCheck">آخرین بررسی:</sys:String>
-    <sys:String x:Key="SettingsView_UpdatesDescription">در صورت درخواست، با GitHub Releases رسمی بررسی می‌کند.</sys:String>
+    <sys:String x:Key="SettingsView_UpdatesDescription">از نسخه‌های رسمی در GitHub استفاده می‌کند.</sys:String>
     
     <sys:String x:Key="SettingsView_ResetDefaults">بازنشانی به پیش‌فرض</sys:String>
+    <sys:String x:Key="SettingsView_ResetDescription">همه تنظیمات، از جمله زبان، میان‌برها و فهرست‌های Game Boost، را به مقادیر اولیه برمی‌گرداند. قوانین و ماسک‌ها باقی می‌مانند. فقط پس از ذخیره نهایی می‌شود.</sys:String>
     <sys:String x:Key="SettingsView_ExportConfig">برون‌بری پیکربندی</sys:String>
     <sys:String x:Key="SettingsView_ImportConfig">درون‌برد پیکربندی</sys:String>
+    <sys:String x:Key="SettingsView_BackupDescription">تنظیمات و قوانین را در یک فایل ذخیره کنید یا از فایل بارگذاری کنید.</sys:String>
     <sys:String x:Key="SettingsView_SaveSettings">ذخیره تنظیمات</sys:String>
     <sys:String x:Key="SettingsView_ThreadPilot">ThreadPilot</sys:String>
     <sys:String x:Key="Settings_StatusThemeChangedFormat">پوسته به {0} تغییر کرد.</sys:String>
@@ -535,9 +514,7 @@
     <sys:String x:Key="Settings_StatusTestSent">اعلان آزمایشی فرستاده شد</sys:String>
     <sys:String x:Key="Settings_StatusErrorTestFormat">خطا در ارسال اعلان آزمایشی: {0}</sys:String>
     <sys:String x:Key="Settings_StatusLoading">در حال بارگذاری تنظیمات...</sys:String>
-    <sys:String x:Key="Settings_StatusLoaded">تنظیمات بارگذاری شد</sys:String>
     <sys:String x:Key="Settings_StatusErrorLoadingFormat">خطا در بارگذاری تنظیمات: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusSynchronized">تنظیمات همگام شد</sys:String>
     <sys:String x:Key="Settings_StatusCheckingUpdates">در حال بررسی به‌روزرسانی...</sys:String>
     <sys:String x:Key="Settings_StatusLatestUnknown">تعیین آخرین نسخه ممکن نشد.</sys:String>
     <sys:String x:Key="Settings_StatusNewVersionFormat">نسخه جدید موجود است: {0}</sys:String>
@@ -552,8 +529,6 @@
     <sys:String x:Key="Settings_StatusDownloadingUpdate">در حال دریافت و راستی‌آزمایی به‌روزرسانی...</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallerStarted">نصب‌کننده به‌روزرسانی اجرا شد.</sys:String>
     <sys:String x:Key="Settings_StatusUpdateInstallFailedFormat">نصب به‌روزرسانی ناموفق بود: {0}</sys:String>
-    <sys:String x:Key="Settings_StatusModified">تنظیمات تغییر کرده است</sys:String>
-    <sys:String x:Key="Settings_StatusMatchSaved">تنظیمات با پیکربندی ذخیره‌شده یکسان است</sys:String>
     <sys:String x:Key="Settings_LanguageSimplifiedChinese">چینی ساده‌شده</sys:String>
     <sys:String x:Key="Settings_LanguageEnglish">انگلیسی</sys:String>
     <sys:String x:Key="Settings_LanguageItalian">ایتالیایی</sys:String>
@@ -594,7 +569,6 @@
     <sys:String x:Key="SystemTweaksView_RefreshAll">تازه‌سازی همه</sys:String>
     <sys:String x:Key="SystemTweaksView_RefreshAllTooltip">تازه‌سازی وضعیت همه ترفندها</sys:String>
     <sys:String x:Key="SystemTweaksView_TweakTooltip">روشن یا خاموش کردن این ترفند ویندوز</sys:String>
-    <sys:String x:Key="SystemTweaksView_Status">وضعیت</sys:String>
 
     <!-- SystemTweaks Names and Descriptions -->
     <sys:String x:Key="SystemTweak_CoreParking_Name">توقف پارک هسته</sys:String>
@@ -606,7 +580,7 @@
     <sys:String x:Key="SystemTweak_Prefetch_Name">Prefetch</sys:String>
     <sys:String x:Key="SystemTweak_Prefetch_Desc">قابلیت Prefetch ویندوز برای بارگذاری سریع‌تر برنامه‌ها</sys:String>
     <sys:String x:Key="SystemTweak_PowerThrottling_Name">Power Throttling</sys:String>
-    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">محدودسازی توان ویندوز (Power Throttling) برای بهره‌وری انرژی</sys:String>
+    <sys:String x:Key="SystemTweak_PowerThrottling_Desc">محدودسازی توان ویندوز (Power Throttling) را برای کارایی پایدار خاموش می‌کند</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Name">دسته زمان‌بندی بالا</sys:String>
     <sys:String x:Key="SystemTweak_HighSchedulingCategory_Desc">اولویت زمان‌بندی بالا برای برنامه‌های بازی</sys:String>
     <sys:String x:Key="SystemTweak_MenuShowDelay_Name">تأخیر نمایش منو</sys:String>
@@ -873,7 +847,8 @@
     <sys:String x:Key="Rules_AppliesCpuLoadPreview">{0} (پیش‌نمایش)</sys:String>
     <sys:String x:Key="Rules_AppliesNothing">هیچ‌کدام</sys:String>
     <sys:String x:Key="Rules_Unnamed">(بی‌نام)</sys:String>
-    <sys:String x:Key="SettingsView_Shortcuts">میان‌برهای سراسری</sys:String>
+    <sys:String x:Key="SettingsView_Shortcuts">میان‌برها</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutsDescription">در هر برنامه‌ای کار می‌کنند. برای تغییر، یک ترکیب کلید را انتخاب کنید.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutShowWindow">نمایش یا پنهان کردن ThreadPilot</sys:String>
     <sys:String x:Key="SettingsView_ShortcutMonitoring">روشن یا خاموش کردن پایش خودکارسازی</sys:String>
     <sys:String x:Key="SettingsView_ShortcutPerformance">تغییر به طرح توان کارایی بالا</sys:String>
@@ -882,7 +857,7 @@
     <sys:String x:Key="SettingsView_ShortcutApplyGameMask">اعمال ماسک CPU روی بازی پیش‌زمینه</sys:String>
     <sys:String x:Key="SettingsView_ShortcutClearGameMask">حذف ماسک CPU از بازی پیش‌زمینه</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCpuMask">ماسک CPU برای میانبر</sys:String>
-    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">میانبری که بدون خروج از بازی، ماسک را روی بازی پیش‌زمینه اعمال می‌کند از آن استفاده می‌کند.</sys:String>
+    <sys:String x:Key="SettingsView_ShortcutCpuMaskHint">میان‌بر «اعمال ماسک CPU روی بازی پیش‌زمینه» از آن استفاده می‌کند. اگر ماسکی انتخاب نشود، این میان‌بر چیزی اعمال نمی‌کند.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutKey">کلید میان‌بر</sys:String>
     <sys:String x:Key="Settings_ShortcutUnavailable">نمی‌توان از {0} استفاده کرد. کلیدی همراه با کلید تغییردهنده و ترکیبی آزاد انتخاب کنید.</sys:String>
     <sys:String x:Key="SettingsView_ShortcutCtrl">Ctrl</sys:String>
@@ -1237,6 +1212,7 @@
     <sys:String x:Key="Msg_PowerPlan_AddingCustomPowerPlanFile">در حال افزودن فایل طرح توان سفارشی...</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CustomPowerPlanAddedTo">طرح توان سفارشی به کتابخانه افزوده شد.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DeletingPowerPlan">در حال حذف طرح توان {0}...</sys:String>
+    <sys:String x:Key="Msg_PowerPlan_DeleteConfirm">طرح «{0}» از ویندوز حذف شود؟ این کار قابل بازگشت نیست.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlanDeleted">طرح توان حذف شد: {0}.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerPlansRefreshed">طرح‌های توان تازه شد.</sys:String>
     <sys:String x:Key="Msg_ProcessPowerPlanAssociation_LoadingData">در حال بارگیری داده‌ها...</sys:String>
@@ -1684,6 +1660,7 @@
     <sys:String x:Key="Msg_Converters_PhysicalCoresCores">هسته‌های فیزیکی ({0}) - {1} هسته</sys:String>
     <sys:String x:Key="Msg_SettingsView_CleanUpThreadpilotBeforeUninstalling">پاک‌سازی ThreadPilot پیش از حذف نصب</sys:String>
     <sys:String x:Key="MasksView_PresetOnlyHelp">انتخاب ماسک در اینجا فقط پیش‌تنظیم را ویرایش می‌کند. تا وقتی آن را روی یک فرایند اعمال نکنید یا در قانون فرایند ذخیره نکنید، وابستگی CPU تغییر نمی‌کند.</sys:String>
+    <sys:String x:Key="MasksView_ReviewTitle">ماسک‌هایی که باید بررسی شوند</sys:String>
     <sys:String x:Key="PerformanceView_MemoryUtilized">استفاده‌شده</sys:String>
     <sys:String x:Key="PerformanceView_LiveMetrics">سنجه‌های زنده:</sys:String>
     <sys:String x:Key="PerformanceView_LastMetricUpdate">آخرین به‌روزرسانی سنجه‌ها:</sys:String>
@@ -1696,6 +1673,7 @@
     <sys:String x:Key="Rules_AllGames">همه بازی‌ها</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">هنوز اعمال نشده</sys:String>
     <sys:String x:Key="Rules_StatusApplied">اعمال شد</sys:String>
+    <sys:String x:Key="Rules_StatusDisabled">غیرفعال</sys:String>
     <sys:String x:Key="Rules_StatusFailedFormat">ناموفق: {0}</sys:String>
     <sys:String x:Key="Rules_StatusAccessDenied">دسترسی رد شد</sys:String>
     <sys:String x:Key="Rules_StatusProtected">محافظت فرایند آن را مسدود کرد</sys:String>
@@ -1775,6 +1753,7 @@
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">مانع خاموش‌شدن USB، شبکه و دیگر دستگاه‌ها برای صرفه‌جویی انرژی می‌شود. تا بازیابی همیشه برقرار است.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">بازیابی صرفه‌جویی انرژی دستگاه‌ها</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestoreTooltip" xml:space="preserve">صرفه‌جویی انرژی را فقط برای دستگاه‌هایی که ThreadPilot تغییر داده دوباره روشن می‌کند.</sys:String>
+    <sys:String x:Key="PowerPlanView_DevicePower">صرفه‌جویی انرژی دستگاه‌ها</sys:String>
     <sys:String x:Key="Msg_PowerPlan_AntiStutterWarning" xml:space="preserve">پردازنده را بدون core parking روی ۱۰۰٪ نگه می‌دارد و صرفه‌جویی انرژی این طرح (USB، PCI Express، دیسک، بی‌سیم، صفحه‌نمایش، خواب) را خاموش می‌کند.&#10;&#10;این افزایش کلی FPS نیست: آن را به یک بازی متصل و مقایسه کنید. FPS میانگین ممکن است کمی کمتر شود؛ با 1% low و زمان فریم قضاوت کنید. گرما و مصرف بیشتر خواهد بود.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CStatesOffWarning" xml:space="preserve">مانند Anti-stutter است و همه هسته‌ها را هم بیدار نگه می‌دارد (C-States خاموش).&#10;&#10;دما و مصرف در حالت بیکار بالاتر است و برخی پردازنده‌ها بوست کمتری دارند. روی لپ‌تاپ با باتری استفاده نکنید. برای هر بازی آزمایش کنید.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_DevicePowerConfirm" xml:space="preserve">اکنون Windows می‌تواند {0} دستگاه (USB، شبکه و دیگر) را برای صرفه‌جویی انرژی خاموش کند.&#10;&#10;این کار غیرفعال شود؟ بخشی از طرح انرژی نیست: همیشه، حتی بدون بازی، برقرار است تا اینجا بازیابی‌اش کنید.</sys:String>

@@ -1,6 +1,8 @@
 namespace ThreadPilot.Core.Tests
 {
     using System.Collections.ObjectModel;
+    using System.Windows.Input;
+    using System.Xml.Linq;
     using CommunityToolkit.Mvvm.Input;
     using Microsoft.Extensions.Logging.Abstractions;
     using Moq;
@@ -284,6 +286,177 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
+        public async Task SaveSettings_WhenItFails_ShowsAnErrorUntilTheNextEdit()
+        {
+            var harness = new Harness();
+            harness.SettingsService
+                .Setup(service => service.EditSettingsAsync(It.IsAny<Action<ApplicationSettingsModel>>()))
+                .ThrowsAsync(new IOException("disk full"));
+            var viewModel = harness.CreateViewModel();
+            viewModel.Settings.EnableDebugLogging = true;
+
+            await ((IAsyncRelayCommand)viewModel.SaveSettingsCommand).ExecuteAsync(null);
+
+            Assert.True(viewModel.HasError);
+            Assert.False(viewModel.IsBusy);
+            Assert.Contains("disk full", viewModel.StatusMessage, StringComparison.Ordinal);
+            Assert.True(viewModel.HasUnsavedChanges);
+
+            viewModel.Settings.EnablePerformanceCounters = true;
+
+            Assert.False(viewModel.HasError);
+            Assert.Equal(string.Empty, viewModel.StatusMessage);
+        }
+
+        [Fact]
+        public async Task Refreshing_LeavesNoStatusMessage()
+        {
+            var harness = new Harness(initialDarkTheme: true);
+            var viewModel = harness.CreateViewModel();
+
+            await viewModel.RefreshSettingsAsync();
+            Assert.Equal(string.Empty, viewModel.StatusMessage);
+
+            viewModel.ApplyPersistedSettings(new ApplicationSettingsModel { Language = "it-IT" });
+            Assert.Equal(string.Empty, viewModel.StatusMessage);
+        }
+
+        [Theory]
+        [InlineData(false)] // new profile: the list is empty and the defaults are shown
+        [InlineData(true)] // profile saved before the two mask actions existed: they are added to the list
+        public void ShortcutRows_PutTheGameMaskShortcutLast(bool savedBeforeTheMaskActions)
+        {
+            var harness = new Harness();
+            if (savedBeforeTheMaskActions)
+            {
+                harness.PersistedSettings.KeyboardShortcuts = [Shortcut(ShortcutActions.ShowMainWindow, Key.T), Shortcut(ShortcutActions.ToggleMonitoring, Key.M)];
+            }
+
+            var viewModel = harness.CreateViewModel(DefaultShortcuts());
+
+            Assert.Equal(
+                [ShortcutActions.ShowMainWindow, ShortcutActions.ToggleMonitoring, ShortcutActions.ClearGameMask, ShortcutActions.ApplyGameMask],
+                viewModel.ShortcutRows.Select(row => row.ActionName));
+        }
+
+        [Theory]
+        [InlineData(0)] // Never edited: the saved list is empty and stands for the defaults.
+        [InlineData(3)] // Saved before the last action existed.
+        [InlineData(4)] // Saved in the order of the defaults, which is not the order of the rows.
+        public void PuttingAShortcutBack_LeavesNothingToSave(int savedCount)
+        {
+            var harness = new Harness();
+            harness.PersistedSettings.KeyboardShortcuts = [.. DefaultShortcuts().GetDefaultShortcuts().Values.Take(savedCount)];
+            var viewModel = harness.CreateViewModel(DefaultShortcuts());
+            var row = viewModel.ShortcutRows[0];
+
+            row.IsEnabled = false;
+            Assert.True(viewModel.HasUnsavedChanges);
+
+            row.IsEnabled = true;
+            Assert.False(viewModel.HasUnsavedChanges);
+        }
+
+        [Fact]
+        public void LanguageChange_RewritesTheShortcutsAndKeepsPendingEdits()
+        {
+            var harness = new Harness();
+            var viewModel = harness.CreateViewModel(DefaultShortcuts());
+            viewModel.ShortcutRows[0].Key = Key.K;
+            var rows = viewModel.ShortcutRows;
+
+            harness.Localization.Raise(service => service.LanguageChanged += null, harness.Localization.Object, "it-IT");
+
+            Assert.NotSame(rows, viewModel.ShortcutRows);
+            Assert.Equal(Key.K, viewModel.ShortcutRows[0].Key);
+        }
+
+        [Fact]
+        public void GestureText_FollowsTheEditedKeys()
+        {
+            var row = new ShortcutSettingsRow(Shortcut(ShortcutActions.ShowMainWindow, Key.T), () => { });
+            var changed = new List<string?>();
+            row.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+            Assert.Equal("Ctrl + Shift + T", row.GestureText);
+
+            row.Key = Key.D1;
+            Assert.Equal("Ctrl + Shift + 1", row.GestureText);
+            Assert.Contains(nameof(ShortcutSettingsRow.GestureText), changed);
+
+            changed.Clear();
+            row.Alt = true;
+            row.Windows = true;
+            Assert.Equal("Ctrl + Alt + Shift + Win + 1", row.GestureText);
+            Assert.Contains(nameof(ShortcutSettingsRow.GestureText), changed);
+        }
+
+        [Fact]
+        public async Task Reset_GoesBackToTheSettingsOfANewProfile_WithoutRepeatingMigrationsOrNotices()
+        {
+            var harness = new Harness();
+            harness.PersistedSettings.HasMigratedPersistentRuleCpuAssignmentModes = true;
+            harness.PersistedSettings.HasMigratedCpuAssignmentModeDefault = true;
+            harness.PersistedSettings.HasSeenCpuAssignmentModeChangeNotice = true;
+            harness.PersistedSettings.HasSeenAutostartOffNotice = true;
+            harness.SettingsService.Setup(service => service.GetDefaultSettings())
+                .Returns(() => new ApplicationSettingsModel { Language = "it-IT", AutostartWithWindows = true, HasSeenAutostartOffNotice = false });
+            var viewModel = harness.CreateViewModel();
+
+            await ((IAsyncRelayCommand)viewModel.ResetToDefaultsCommand).ExecuteAsync(null);
+
+            Assert.Equal("it-IT", viewModel.Settings.Language);
+            Assert.True(viewModel.Settings.AutostartWithWindows);
+            Assert.True(viewModel.Settings.HasMigratedPersistentRuleCpuAssignmentModes);
+            Assert.True(viewModel.Settings.HasMigratedCpuAssignmentModeDefault);
+            Assert.True(viewModel.Settings.HasSeenCpuAssignmentModeChangeNotice);
+            Assert.True(viewModel.Settings.HasSeenAutostartOffNotice);
+        }
+
+        [Fact]
+        public async Task Import_RegistersTheImportedShortcuts()
+        {
+            var harness = new Harness();
+            var shortcuts = new Mock<IKeyboardShortcutService>();
+            shortcuts.Setup(service => service.GetDefaultShortcuts()).Returns([]);
+            var calls = new List<string>();
+            shortcuts.Setup(service => service.ClearAllShortcutsAsync()).Callback(() => calls.Add("clear")).Returns(Task.CompletedTask);
+            shortcuts.Setup(service => service.LoadShortcutsFromSettingsAsync()).Callback(() => calls.Add("load")).Returns(Task.CompletedTask);
+            var viewModel = harness.CreateViewModel(shortcuts.Object);
+
+            await viewModel.ImportAsync("{}");
+
+            Assert.Equal(["clear", "load"], calls);
+        }
+
+        [Fact]
+        public async Task OpeningThePageAgain_KeepsUnsavedChanges()
+        {
+            var harness = new Harness();
+            var viewModel = harness.CreateViewModel();
+            viewModel.Settings.Language = "it-IT";
+
+            await viewModel.InitializeAsync();
+
+            Assert.Equal("it-IT", viewModel.Settings.Language);
+            Assert.True(viewModel.HasUnsavedChanges);
+        }
+
+        [Fact]
+        public async Task RefusedShortcut_IsNamedAsItsRowShowsIt()
+        {
+            var harness = new Harness();
+            var shortcuts = Mock.Get(DefaultShortcuts());
+            shortcuts.Setup(service => service.ApplyAndSaveAsync(It.IsAny<IReadOnlyList<KeyboardShortcut>>(), It.IsAny<Func<Task>>()))
+                .ReturnsAsync(Shortcut(ShortcutActions.ShowMainWindow, Key.D5));
+            var viewModel = harness.CreateViewModel(shortcuts.Object);
+            viewModel.ShortcutRows[0].Key = Key.D5;
+
+            await ((IAsyncRelayCommand)viewModel.SaveSettingsCommand).ExecuteAsync(null);
+
+            Assert.Contains("Ctrl + Shift + 5", viewModel.StatusMessage, StringComparison.Ordinal);
+        }
+
+        [Fact]
         public async Task NavigationPrompt_SavePersistsPendingSettingsBeforeNavigating()
         {
             var harness = new Harness();
@@ -404,6 +577,39 @@ namespace ThreadPilot.Core.Tests
             Assert.Contains("SettingsView_ReportIssue", serialized, StringComparison.Ordinal);
         }
 
+        [Fact]
+        public void SettingsView_HasOnePrimaryActionAndNamesItsControls()
+        {
+            var view = XDocument.Load(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Views", "SettingsView.xaml"));
+
+            Assert.Equal(
+                "{Binding SaveSettingsCommand}",
+                Assert.Single(view.Descendants(), element => (string?)element.Attribute("Appearance") == "Primary").Attribute("Command")?.Value);
+            var controls = view.Descendants().Where(element => element.Name.LocalName is "ToggleSwitch" or "ToggleButton" or "Slider" or "ComboBox").ToArray();
+            Assert.NotEmpty(controls);
+            Assert.All(controls, control => Assert.True(
+                control.Attribute("AutomationProperties.Name") != null ||
+                control.Elements().Any(child => child.Name.LocalName == "AutomationProperties.Name"),
+                $"No accessible name: {control}"));
+        }
+
+        private static KeyboardShortcut Shortcut(string action, Key key) =>
+            new() { ActionName = action, Key = key, Modifiers = ModifierKeys.Control | ModifierKeys.Shift };
+
+        private static IKeyboardShortcutService DefaultShortcuts()
+        {
+            // The order of KeyboardShortcutService.GetDefaultShortcuts: the mask actions come first.
+            var service = new Mock<IKeyboardShortcutService>();
+            service.Setup(shortcuts => shortcuts.GetDefaultShortcuts()).Returns(() => new[]
+            {
+                Shortcut(ShortcutActions.ApplyGameMask, Key.F9),
+                Shortcut(ShortcutActions.ClearGameMask, Key.F10),
+                Shortcut(ShortcutActions.ShowMainWindow, Key.T),
+                Shortcut(ShortcutActions.ToggleMonitoring, Key.M),
+            }.ToDictionary(shortcut => shortcut.ActionName));
+            return service.Object;
+        }
+
         private sealed class Harness
         {
             private readonly ApplicationSettingsModel settings;
@@ -465,7 +671,7 @@ namespace ThreadPilot.Core.Tests
                 this.VersionProvider.SetupGet(service => service.CurrentVersion).Returns(new SemanticVersion(1, 3, 1));
             }
 
-            public SettingsViewModel CreateViewModel() =>
+            public SettingsViewModel CreateViewModel(IKeyboardShortcutService? shortcuts = null) =>
                 new(
                     NullLogger<SettingsViewModel>.Instance,
                     this.SettingsService.Object,
@@ -480,7 +686,9 @@ namespace ThreadPilot.Core.Tests
                     this.VersionProvider.Object,
                     this.Localization.Object,
                     this.Logging.Object,
-                    this.Audit);
+                    this.Audit,
+                    keyboardShortcutService: shortcuts,
+                    backupService: new ConfigurationBackupService(this.SettingsService.Object, this.Associations.Object, new Mock<IPersistentProcessRuleStore>().Object));
         }
     }
 }

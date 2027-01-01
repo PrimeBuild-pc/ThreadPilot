@@ -11,7 +11,11 @@ namespace ThreadPilot.Services
     using ThreadPilot.Models;
 
     /// <summary>A power mode as listed in a selector. A null <see cref="Guid"/> means "leave the mode as it is".</summary>
-    public sealed record PowerModeOption(string? Guid, string Name);
+    public sealed record PowerModeOption(string? Guid, string Name)
+    {
+        /// <summary>What screen readers announce for the entry.</summary>
+        public override string ToString() => this.Name;
+    }
 
     /// <summary>
     /// The Windows power mode. On Modern Standby PCs it replaces the choice between power plans, and Windows keeps one for
@@ -66,7 +70,7 @@ namespace ThreadPilot.Services
         internal Func<PowerSource> ReadSource { get; init; } = () =>
             NativeMethods.GetSystemPowerStatus(out var status) && status.AcLineStatus == 0 ? PowerSource.OnBattery : PowerSource.PluggedIn;
 
-        internal Func<PowerSource, Guid> ReadMode { get; init; } = source => WindowsPowerSettings.Instance.GetPowerMode(source);
+        internal Func<PowerSource, Guid> ReadMode { get; init; } = WindowsPowerSettings.GetChosenPowerMode;
 
         internal Func<Guid, uint> WriteMode { get; init; } = NativeMethods.PowerSetActiveOverlayScheme;
 

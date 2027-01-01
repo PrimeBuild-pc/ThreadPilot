@@ -778,13 +778,8 @@ namespace ThreadPilot.Services
             return changed;
         }
 
-        private static bool WasBuiltOnADifferentCpu(CoreMask mask, string? currentBrand)
-        {
-            var savedBrand = mask.CpuSelection?.Metadata.TopologySignature?.CpuBrand;
-            return !string.IsNullOrWhiteSpace(savedBrand)
-                && !string.IsNullOrWhiteSpace(currentBrand)
-                && !string.Equals(savedBrand, currentBrand, StringComparison.OrdinalIgnoreCase);
-        }
+        private static bool WasBuiltOnADifferentCpu(CoreMask mask, string? currentBrand) =>
+            CpuSelectionMigrationService.IsDifferentKnownBrand(mask.CpuSelection?.Metadata.TopologySignature?.CpuBrand, currentBrand);
 
         internal static List<bool> ResizeBoolMask(IReadOnlyList<bool> bits, int coreCount)
         {
