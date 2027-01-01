@@ -61,6 +61,7 @@ All notable changes to this project are documented in this file.
 - The sidebar now lists Tweaks and Interrupts after Rules, with Diagnostics and Activity last.
 - Diagnostics no longer shows a half-filled page on the first visit: only the loading indicator is visible until everything is ready.
 - Diagnostics links to [SCSKiller](https://github.com/BlueHeisenberg/SCSKiller), a separate app for shader compilation stutter.
+- Small windows and high display scaling: the Interrupts, Diagnostics and Activity pages rearrange their cards instead of cutting texts, and the menu shrinks to icons until the window is wide again.
 
 ## v1.12.0 - One rule for all games, contention ranking and 20 languages
 

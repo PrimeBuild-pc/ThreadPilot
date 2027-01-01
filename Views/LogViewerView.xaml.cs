@@ -19,6 +19,17 @@ namespace ThreadPilot.Views
             this.Loaded += this.OnLoaded;
         }
 
+        // Below ~620 px the dates go under the other filters, and the page scrolls a little earlier to make room for them.
+        private void Page_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            var narrow = e.NewSize.Width < 620;
+            this.Page.MinHeight = narrow ? 560 : 460;
+            Grid.SetRow(this.DateFilters, narrow ? 1 : 0);
+            Grid.SetColumn(this.DateFilters, narrow ? 0 : 1);
+            Grid.SetColumnSpan(this.DateFilters, narrow ? 2 : 1);
+            this.DateFilters.Margin = narrow ? new Thickness(0, 8, 0, 0) : new Thickness(12, 0, 0, 0);
+        }
+
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             TaskSafety.FireAndForget(this.OnLoadedAsync(), _ =>

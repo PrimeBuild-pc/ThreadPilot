@@ -742,8 +742,8 @@
                             <DataGridTextColumn Header="{helpers:ColumnText ProcessView_ID}" Binding="{Binding ProcessId}" Width="70" MinWidth="70" Visibility="{Binding IsChecked, Source={x:Reference ShowPidColumn}, Converter={StaticResource BoolToVisibilityConverter}}"/>
                             <DataGridTextColumn Header="{helpers:ColumnText ProcessView_ColWindowTitle}" Binding="{Binding MainWindowTitle}" Width="220" Visibility="{Binding IsChecked, Source={x:Reference ShowWindowColumn}, Converter={StaticResource BoolToVisibilityConverter}}"/>
                             <DataGridCheckBoxColumn Header="{helpers:ColumnText ProcessView_HasWindow}" Binding="{Binding HasVisibleWindow}" Width="90" Visibility="{Binding IsChecked, Source={x:Reference ShowHasWindowColumn}, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                            <DataGridTextColumn Header="{helpers:ColumnText ProcessView_ColCpuUsage}" Binding="{Binding CpuUsage, Converter={StaticResource CpuUsageDisplayConverter}}" Width="Auto" MinWidth="90"/>
-                            <DataGridTextColumn Header="{helpers:ColumnText ProcessView_MemoryMb}" Width="Auto" MinWidth="110"
+                            <DataGridTextColumn Header="{helpers:ColumnText ProcessView_ColCpuUsage}" Binding="{Binding CpuUsage, Converter={StaticResource CpuUsageDisplayConverter}}" Width="Auto" MinWidth="108"/>
+                            <DataGridTextColumn Header="{helpers:ColumnText ProcessView_MemoryMb}" Width="Auto" MinWidth="124"
                                                 Binding="{Binding MemoryUsage, Converter={StaticResource BytesToMbConverter}}"/>
                             <DataGridTemplateColumn Header="{helpers:ColumnText ProcessView_ColNetwork}" Width="176" MinWidth="176" SortMemberPath="Io.NetTotal"
                                                     CellTemplate="{StaticResource NetworkCellTemplate}" ClipboardContentBinding="{Binding Io.NetTotal}"
@@ -751,7 +751,7 @@
                             <DataGridTemplateColumn Header="{helpers:ColumnText ProcessView_ColDisk}" Width="150" MinWidth="150" SortMemberPath="Io.DiskTotal"
                                                     CellTemplate="{StaticResource DiskCellTemplate}" ClipboardContentBinding="{Binding Io.DiskTotal}"
                                                     Visibility="{Binding IsChecked, Source={x:Reference ShowDiskColumn}, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                            <DataGridTextColumn x:Name="PriorityColumn" Header="{helpers:ColumnText ProcessView_Priority}" Binding="{helpers:PriorityText Priority}" SortMemberPath="Priority" Width="120"/>
+                            <DataGridTextColumn x:Name="PriorityColumn" Header="{helpers:ColumnText ProcessView_Priority}" Binding="{helpers:PriorityText Priority}" SortMemberPath="Priority" Width="120" MinWidth="100"/>
                         </DataGrid.Columns>
                     </DataGrid>
 
