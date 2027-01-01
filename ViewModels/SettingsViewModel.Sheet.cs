@@ -178,6 +178,15 @@ namespace ThreadPilot.ViewModels
 
         private void PutBack(SettingEntry entry, ApplicationSettingsModel source)
         {
+            // Two actions cannot share a combination. "Undo all" does not pass here: the saved set has none twice.
+            if (this.ShortcutRows.FirstOrDefault(row => row.KeysEntry == entry) is { } keys &&
+                entry.Read(source) is (ModifierKeys modifiers, Key key) &&
+                this.ConflictMessage(keys, modifiers, key) is { } conflict)
+            {
+                this.ShowLastingStatus(conflict, isError: true);
+                return;
+            }
+
             entry.Take(source);
             if (entry.Key == "ShortcutCpuMaskId" || entry.Key == EnabledEntryKey(ShortcutActions.ApplyGameMask))
             {
@@ -256,21 +265,28 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
-            var taken = this.ShortcutRows.FirstOrDefault(other =>
-                other != row && other.Key == key && other.ToShortcut().Modifiers == modifiers);
-            if (taken != null)
+            if (this.ConflictMessage(row, modifiers, key) is { } conflict)
             {
-                this.recordingError = this.GetLocalizedString(
-                    "SettingsView_RecordConflict",
-                    "{0} is already used: {1}.",
-                    string.Join(" + ", ShortcutSettingsRow.GestureFor(modifiers, key)),
-                    taken.KeysEntry?.Title ?? taken.Description);
+                this.recordingError = conflict;
                 this.RaiseSubtitle();
                 return;
             }
 
             this.StopRecording();
             row.SetGesture(modifiers, key);
+        }
+
+        private string? ConflictMessage(ShortcutSettingsRow row, ModifierKeys modifiers, Key key)
+        {
+            var taken = this.ShortcutRows.FirstOrDefault(other =>
+                other != row && other.Key == key && other.ToShortcut().Modifiers == modifiers);
+            return taken == null
+                ? null
+                : this.GetLocalizedString(
+                    "SettingsView_RecordConflict",
+                    "{0} is already used: {1}.",
+                    string.Join(" + ", ShortcutSettingsRow.GestureFor(modifiers, key)),
+                    taken.KeysEntry?.Title ?? taken.Description);
         }
 
         protected override void OnPropertyChanged(System.ComponentModel.PropertyChangedEventArgs e)

@@ -406,6 +406,38 @@ namespace ThreadPilot.Core.Tests
             Assert.False(viewModel.ShortcutRows.Single(row => row.ActionName == ShortcutActions.ApplyGameMask).IsEnabled);
         }
 
+        [Fact]
+        public void PuttingACombinationBack_IsRefused_WhenAnotherActionHoldsIt_ButUndoAllStillWorks()
+        {
+            var harness = Harness.WithShortcuts(out var shortcuts);
+            var viewModel = harness.CreateViewModel(shortcuts);
+            var first = viewModel.ShortcutRows[0];
+            var second = viewModel.ShortcutRows[1];
+            var (firstSaved, secondSaved) = (first.GestureText, second.GestureText);
+            var freed = (first.Key, Modifiers: first.ToShortcut().Modifiers);
+
+            viewModel.StartRecording(first);
+            viewModel.RecordKey(Key.K, ModifierKeys.Control | ModifierKeys.Alt);
+            viewModel.StartRecording(second);
+            viewModel.RecordKey(freed.Key, freed.Modifiers);
+
+            foreach (var putBack in new Action<SettingEntry>[] { viewModel.Restore, viewModel.Undo })
+            {
+                putBack(first.KeysEntry!);
+
+                Assert.Equal("Ctrl + Alt + K", first.GestureText);
+                Assert.True(viewModel.SubtitleIsError);
+                Assert.Contains(second.KeysEntry!.Title, viewModel.Subtitle, StringComparison.Ordinal);
+                Assert.Equal(viewModel.Subtitle, viewModel.Announcement);
+            }
+
+            viewModel.UndoAll();
+
+            Assert.Equal(firstSaved, viewModel.ShortcutRows[0].GestureText);
+            Assert.Equal(secondSaved, viewModel.ShortcutRows[1].GestureText);
+            Assert.False(viewModel.HasUnsavedChanges);
+        }
+
         private static ApplicationSettingsModel OtherValues() => new()
         {
             AutostartWithWindows = true,
