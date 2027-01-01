@@ -144,8 +144,8 @@ namespace ThreadPilot.Views
             this.Resources["ColSwitch"] = new GridLength(columns.Item5);
             this.Resources["Gap"] = new Thickness(0, 0, columns.Item6, 0);
 
-            // Margins and padding around the table take 64.
-            var strip = width - 64 - columns.Item1 - columns.Item2 - columns.Item3 - columns.Item4 - columns.Item5 - columns.Item6;
+            // Margins and padding around the table take 52.
+            var strip = width - 52 - columns.Item1 - columns.Item2 - columns.Item3 - columns.Item4 - columns.Item5 - columns.Item6;
             var below = this.viewModel?.Map is { LogicalCount: > 0 } map && strip / map.LogicalCount < NumberCellWidth;
             this.Resources["EditorRow"] = below ? 1 : 0;
             this.Resources["EditorColumn"] = below ? 1 : 2;
@@ -269,6 +269,8 @@ namespace ThreadPilot.Views
                 return;
             }
 
+            // It opens a list: it never stays pressed.
+            ((System.Windows.Controls.Primitives.ToggleButton)sender).IsChecked = false;
             var menu = new ContextMenu();
             var header = new MenuItem { IsEnabled = false };
             header.SetResourceReference(HeaderedItemsControl.HeaderProperty, "Rules_CoresFromMasks");

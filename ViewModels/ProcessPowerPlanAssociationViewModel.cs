@@ -174,7 +174,7 @@ namespace ThreadPilot.ViewModels
 
         // Realtime is deliberately absent: the service refuses it, so offering it would only produce an error.
         public IReadOnlyList<RuleOption> PriorityOptions => this.Options(
-            "ProcessView_Priority",
+            "Rules_Level_",
             [
                 RuleRowViewModel.NoneChoice,
                 nameof(ProcessPriorityClass.Idle),
@@ -185,10 +185,10 @@ namespace ThreadPilot.ViewModels
             ]);
 
         public IReadOnlyList<RuleOption> MemoryPriorityOptions =>
-            this.Options("ProcessView_Priority", [RuleRowViewModel.NoneChoice, .. Enum.GetNames<ProcessMemoryPriority>()]);
+            this.Options("Rules_Level_", [RuleRowViewModel.NoneChoice, .. Enum.GetNames<ProcessMemoryPriority>()]);
 
         public IReadOnlyList<RuleOption> IoPriorityOptions =>
-            this.Options("ProcessView_Priority", [RuleRowViewModel.NoneChoice, .. Enum.GetNames<ProcessIoPriority>()]);
+            this.Options("Rules_Level_", [RuleRowViewModel.NoneChoice, .. Enum.GetNames<ProcessIoPriority>()]);
 
         public IReadOnlyList<RuleOption> EfficiencyOptions =>
             this.Options("EfficiencyMode_", [RuleRowViewModel.NoneChoice, .. Enum.GetNames<ProcessEfficiencyMode>()]);
@@ -607,7 +607,7 @@ namespace ThreadPilot.ViewModels
             var open = this.Rows.Count(row => row.IsRunning);
             this.HasRows = this.Rows.Any();
             this.NoneOpen = !this.PlanRows.Any(row => row.IsOn && row.IsRunning);
-            this.ShowReturnPlan(this.NoneOpen && monitoring && segment?.Cause == PowerPlanChangeCause.NoRule);
+            this.ShowReturnPlan(this.NoneOpen && monitoring && segment?.Cause == PowerPlanChangeCause.NoRule, segment?.PlanGuid);
 
             var count = this.Map?.LogicalCount ?? 0;
             var counts = new int[count];
@@ -659,8 +659,15 @@ namespace ThreadPilot.ViewModels
                 : monitoring && row.IsOn && row.IsRunning && rule?.CpuLoad is { PreviewOnly: false }
                     ? this.Localize("Rules_PriorityWaiting", "Priority waiting")
                     : string.Empty;
-            row.StateDetails = last == null ? null
-                : last.Result.UserMessage + Environment.NewLine + string.Create(culture, $"{last.Result.ProcessName}, {last.Time:g}");
+            row.StateDetails = last == null ? null : string.Join(
+                Environment.NewLine,
+                new[]
+                {
+                    last.Result.UserMessage,
+                    last.Result.Success
+                        ? UiText.Text("Rules_LastApplied", "Last applied: {0}", last.Time.ToString("g", culture))
+                        : UiText.Text("Rules_LastAttempt", "Last attempt: {0}", last.Time.ToString("g", culture)),
+                }.Where(line => !string.IsNullOrEmpty(line)));
 
             var time = last is { Result.Success: true } ? last.Time
                 : row.IsDeciding ? segment?.Start.LocalDateTime : null;
@@ -740,7 +747,7 @@ namespace ThreadPilot.ViewModels
             row.ModeCaption = this.PowerModeOptions.Find(option => option.Value.Length > 0 && string.Equals(option.Value, draft.PowerModeGuid, StringComparison.OrdinalIgnoreCase))?.Label
                 ?? string.Empty;
 
-            row.PriorityText = draft.Priority is { } priority ? this.Level("ProcessView_Priority", priority.ToString()) : string.Empty;
+            row.PriorityText = draft.Priority is { } priority ? this.Level("Rules_Level_", priority.ToString()) : string.Empty;
             var captions = new List<string>();
             if (draft.Priority != null && draft.Timing == PriorityTiming.UnderLoad)
             {
@@ -754,12 +761,12 @@ namespace ThreadPilot.ViewModels
 
             if (draft.MemoryPriority is { } memory)
             {
-                captions.Add($"{this.Localize("ProcessView_RowMemory", "Memory")} {this.Level("ProcessView_Priority", memory.ToString())}");
+                captions.Add(this.CaptionLevel(this.Localize("ProcessView_RowMemory", "Memory"), memory.ToString(), culture));
             }
 
             if (draft.IoPriority is { } io)
             {
-                captions.Add($"{this.Localize("ProcessView_RowIo", "I/O")} {this.Level("ProcessView_Priority", io.ToString())}");
+                captions.Add(this.CaptionLevel(this.Localize("ProcessView_RowIo", "I/O"), io.ToString(), culture));
             }
 
             if (draft.EfficiencyMode is { } efficiency)
@@ -790,7 +797,7 @@ namespace ThreadPilot.ViewModels
                 overridden.Add(UiText.Text(
                     "Rules_OverriddenPriority",
                     "The process rule asks for priority {0}: it has no effect while the plan rule sets another one.",
-                    this.Level("ProcessView_Priority", lost.ToString())));
+                    this.Level("Rules_Level_", lost.ToString())));
             }
 
             // What the process rule asks for on top of its level: kept, and said here because the row cannot show it.
@@ -819,18 +826,35 @@ namespace ThreadPilot.ViewModels
                 : string.Empty;
         }
 
-        private void ShowReturnPlan(bool inUse)
+        private void ShowReturnPlan(bool inUse, string? currentPlanGuid)
         {
             this.IsReturnPlanInUse = inUse;
-            this.ReturnPlanCaption = inUse
-                ? this.Localize("Rules_InUseNow", "In use now")
-                : string.IsNullOrEmpty(this.DefaultPlan?.Guid) ? string.Empty : this.DefaultPlan.Name;
+            if (inUse)
+            {
+                this.ReturnPlanCaption = this.Localize("Rules_InUseNow", "In use now");
+                return;
+            }
+
+            if (!string.IsNullOrEmpty(this.DefaultPlan?.Guid))
+            {
+                this.ReturnPlanCaption = this.DefaultPlan.Name;
+                return;
+            }
+
+            // "The plan from before": the one the service would go back to now, when a rule has replaced one.
+            var back = PowerPlanRuleSelection.Resolve(null, string.Empty, this.monitorManagerService.ReplacedPlan, currentPlanGuid).PlanGuid;
+            this.ReturnPlanCaption = this.AvailablePowerPlans
+                .FirstOrDefault(plan => string.Equals(plan.Guid, back, StringComparison.OrdinalIgnoreCase))?.Name ?? string.Empty;
         }
 
         // Windows calls the Idle class "Low", as Task Manager does.
         private string Level(string prefix, string value) => value == nameof(ProcessPriorityClass.Idle)
-            ? this.Localize("ProcessView_PriorityLow", "Low")
+            ? this.Localize("Rules_Level_Low", "Low")
             : this.Localize(prefix + value, value);
+
+        // "Memory low": the level follows the word it is said of.
+        private string CaptionLevel(string what, string level, CultureInfo culture) => string.Format(
+            culture, this.Localize("Rules_CaptionLevel", "{0} {1}"), what, this.Level("Rules_Level_", level).ToLower(culture));
 
         private RuleOption[] Options(string labelPrefix, IReadOnlyList<string> values) =>
             values.Select(value => new RuleOption(

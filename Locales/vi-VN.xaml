@@ -1881,6 +1881,16 @@
     <sys:String x:Key="Rules_NothingChosen">Hãy chọn lõi, mức ưu tiên hoặc sơ đồ trước khi lưu.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Sơ đồ trước đó</sys:String>
     <sys:String x:Key="Rules_ClearPath">Bỏ đường dẫn</sys:String>
+    <sys:String x:Key="Rules_LastApplied">Áp dụng lần cuối: {0}</sys:String>
+    <sys:String x:Key="Rules_LastAttempt">Lần thử cuối: {0}</sys:String>
+    <sys:String x:Key="Rules_CaptionLevel">{0} {1}</sys:String>
+    <sys:String x:Key="Rules_Level_VeryLow">Rất thấp</sys:String>
+    <sys:String x:Key="Rules_Level_Low">Thấp</sys:String>
+    <sys:String x:Key="Rules_Level_BelowNormal">Dưới bình thường</sys:String>
+    <sys:String x:Key="Rules_Level_Normal">Bình thường</sys:String>
+    <sys:String x:Key="Rules_Level_Medium">Trung bình</sys:String>
+    <sys:String x:Key="Rules_Level_AboveNormal">Trên bình thường</sys:String>
+    <sys:String x:Key="Rules_Level_High">Cao</sys:String>
     <sys:String x:Key="Rules_DecidingNowWith">Đang quyết định: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">Quy tắc cho mọi trò chơi không thể đổi chế độ nguồn.</sys:String>
     <sys:String x:Key="Rules_NameTaken">{0} đã có quy tắc chế độ nguồn: hãy sửa quy tắc đó.</sys:String>

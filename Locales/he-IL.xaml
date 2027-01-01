@@ -1881,6 +1881,16 @@
     <sys:String x:Key="Rules_NothingChosen">בחר ליבות, עדיפות או תוכנית לפני השמירה.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">התוכנית הקודמת</sys:String>
     <sys:String x:Key="Rules_ClearPath">הסר את הנתיב</sys:String>
+    <sys:String x:Key="Rules_LastApplied">הוחל לאחרונה: {0}</sys:String>
+    <sys:String x:Key="Rules_LastAttempt">ניסיון אחרון: {0}</sys:String>
+    <sys:String x:Key="Rules_CaptionLevel">{0} {1}</sys:String>
+    <sys:String x:Key="Rules_Level_VeryLow">נמוכה מאוד</sys:String>
+    <sys:String x:Key="Rules_Level_Low">נמוכה</sys:String>
+    <sys:String x:Key="Rules_Level_BelowNormal">מתחת לרגיל</sys:String>
+    <sys:String x:Key="Rules_Level_Normal">רגילה</sys:String>
+    <sys:String x:Key="Rules_Level_Medium">בינונית</sys:String>
+    <sys:String x:Key="Rules_Level_AboveNormal">מעל הרגיל</sys:String>
+    <sys:String x:Key="Rules_Level_High">גבוהה</sys:String>
     <sys:String x:Key="Rules_DecidingNowWith">מחליטה כעת: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">הכלל לכל המשחקים לא יכול לשנות את תוכנית צריכת החשמל.</sys:String>
     <sys:String x:Key="Rules_NameTaken">ל-{0} כבר יש כלל תוכנית: שנו אותו.</sys:String>

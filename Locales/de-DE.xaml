@@ -1010,6 +1010,16 @@
     <sys:String x:Key="Rules_NothingChosen">Wähle vor dem Speichern Kerne, eine Priorität oder einen Plan.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Der Plan von vorher</sys:String>
     <sys:String x:Key="Rules_ClearPath">Pfad entfernen</sys:String>
+    <sys:String x:Key="Rules_LastApplied">Zuletzt angewendet: {0}</sys:String>
+    <sys:String x:Key="Rules_LastAttempt">Letzter Versuch: {0}</sys:String>
+    <sys:String x:Key="Rules_CaptionLevel">{0} {1}</sys:String>
+    <sys:String x:Key="Rules_Level_VeryLow">Sehr niedrig</sys:String>
+    <sys:String x:Key="Rules_Level_Low">Niedrig</sys:String>
+    <sys:String x:Key="Rules_Level_BelowNormal">Unterhalb des Normalwerts</sys:String>
+    <sys:String x:Key="Rules_Level_Normal">Normal</sys:String>
+    <sys:String x:Key="Rules_Level_Medium">Mittel</sys:String>
+    <sys:String x:Key="Rules_Level_AboveNormal">Über dem Normalwert</sys:String>
+    <sys:String x:Key="Rules_Level_High">Hoch</sys:String>
     <sys:String x:Key="Rules_DecidingNowWith">Entscheidet jetzt: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">Die Regel für alle Spiele kann den Energiesparplan nicht ändern.</sys:String>
     <sys:String x:Key="Rules_NameTaken">{0} hat bereits eine Planregel: Ändern Sie diese.</sys:String>

@@ -1010,6 +1010,16 @@
     <sys:String x:Key="Rules_NothingChosen">Choose cores, a priority or a plan before saving.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">The plan from before</sys:String>
     <sys:String x:Key="Rules_ClearPath">Remove the path</sys:String>
+    <sys:String x:Key="Rules_LastApplied">Last applied: {0}</sys:String>
+    <sys:String x:Key="Rules_LastAttempt">Last attempt: {0}</sys:String>
+    <sys:String x:Key="Rules_CaptionLevel">{0} {1}</sys:String>
+    <sys:String x:Key="Rules_Level_VeryLow">Very Low</sys:String>
+    <sys:String x:Key="Rules_Level_Low">Low</sys:String>
+    <sys:String x:Key="Rules_Level_BelowNormal">Below Normal</sys:String>
+    <sys:String x:Key="Rules_Level_Normal">Normal</sys:String>
+    <sys:String x:Key="Rules_Level_Medium">Medium</sys:String>
+    <sys:String x:Key="Rules_Level_AboveNormal">Above Normal</sys:String>
+    <sys:String x:Key="Rules_Level_High">High</sys:String>
     <sys:String x:Key="Rules_DecidingNowWith">Deciding now: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">The rule for all games cannot change the power plan.</sys:String>
     <sys:String x:Key="Rules_NameTaken">{0} already has a plan rule: change that one.</sys:String>

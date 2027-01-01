@@ -1881,6 +1881,16 @@
     <sys:String x:Key="Rules_NothingChosen">保存する前に、コア、優先度、プランのいずれかを選んでください。</sys:String>
     <sys:String x:Key="Rules_PlanBefore">以前のプラン</sys:String>
     <sys:String x:Key="Rules_ClearPath">パスを削除</sys:String>
+    <sys:String x:Key="Rules_LastApplied">最後の適用：{0}</sys:String>
+    <sys:String x:Key="Rules_LastAttempt">最後の試行：{0}</sys:String>
+    <sys:String x:Key="Rules_CaptionLevel">{0} {1}</sys:String>
+    <sys:String x:Key="Rules_Level_VeryLow">非常に低い</sys:String>
+    <sys:String x:Key="Rules_Level_Low">低</sys:String>
+    <sys:String x:Key="Rules_Level_BelowNormal">通常以下</sys:String>
+    <sys:String x:Key="Rules_Level_Normal">通常</sys:String>
+    <sys:String x:Key="Rules_Level_Medium">中</sys:String>
+    <sys:String x:Key="Rules_Level_AboveNormal">通常以上</sys:String>
+    <sys:String x:Key="Rules_Level_High">高</sys:String>
     <sys:String x:Key="Rules_DecidingNowWith">現在優先：{0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">すべてのゲーム向けのルールでは電源プランを変更できません。</sys:String>
     <sys:String x:Key="Rules_NameTaken">{0} には既にプランのルールがあります。そちらを変更してください。</sys:String>

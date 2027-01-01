@@ -1881,6 +1881,16 @@
     <sys:String x:Key="Rules_NothingChosen">اختر الأنوية أو أولوية أو خطة قبل الحفظ.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">الخطة السابقة</sys:String>
     <sys:String x:Key="Rules_ClearPath">إزالة المسار</sys:String>
+    <sys:String x:Key="Rules_LastApplied">آخر تطبيق: {0}</sys:String>
+    <sys:String x:Key="Rules_LastAttempt">آخر محاولة: {0}</sys:String>
+    <sys:String x:Key="Rules_CaptionLevel">{0} {1}</sys:String>
+    <sys:String x:Key="Rules_Level_VeryLow">منخفضة جدًا</sys:String>
+    <sys:String x:Key="Rules_Level_Low">منخفضة</sys:String>
+    <sys:String x:Key="Rules_Level_BelowNormal">أقل من العادية</sys:String>
+    <sys:String x:Key="Rules_Level_Normal">عادية</sys:String>
+    <sys:String x:Key="Rules_Level_Medium">متوسطة</sys:String>
+    <sys:String x:Key="Rules_Level_AboveNormal">أعلى من العادية</sys:String>
+    <sys:String x:Key="Rules_Level_High">عالية</sys:String>
     <sys:String x:Key="Rules_DecidingNowWith">يقرر الآن: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">لا يمكن لقاعدة كل الألعاب تغيير خطة الطاقة.</sys:String>
     <sys:String x:Key="Rules_NameTaken">لدى {0} قاعدة خطة بالفعل: عدّلها.</sys:String>

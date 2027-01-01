@@ -125,6 +125,37 @@ namespace ThreadPilot.Core.Tests
             Assert.Null(failure);
         }
 
+        [Fact]
+        public void TheTitle_SitsWhereTheOneOfSettingsDoes()
+        {
+            var settings = XDocument.Load(Path.Combine(Root, "Views", "SettingsView.xaml"));
+            static string[] Corner(XDocument page, string name) => ((string)page.Descendants()
+                .Single(element => element.Attributes().Any(a => a.Name.LocalName == "Name" && a.Value == name))
+                .Attribute("Margin")!).Split(',')[..2];
+
+            Assert.Equal(Corner(settings, "SheetRoot"), Corner(View, "Root"));
+        }
+
+        [Fact]
+        public void SavedMasks_LooksLikeTheReadyChoices()
+        {
+            var button = View.Descendants().Single(element => (string?)element.Attribute("Click") == "SavedMasks_Click");
+
+            Assert.Equal("{StaticResource ChoiceStyle}", (string?)button.Attribute("Style"));
+        }
+
+        [Fact]
+        public void TheItalianPriorityWords_AgreeWithPriority()
+        {
+            var texts = XDocument.Load(Path.Combine(Root, "Locales", "it-IT.xaml")).Root!.Elements()
+                .ToDictionary(element => element.Attributes().First(a => a.Name.LocalName == "Key").Value, element => element.Value);
+            var levels = new[] { "VeryLow", "Low", "BelowNormal", "Normal", "Medium", "AboveNormal", "High" };
+
+            Assert.Equal(
+                ["Molto bassa", "Bassa", "Sotto la norma", "Normale", "Media", "Sopra la norma", "Alta"],
+                levels.Select(level => texts.GetValueOrDefault("Rules_Level_" + level)));
+        }
+
         [Theory]
         [InlineData("en-US")]
         [InlineData("it-IT")]
@@ -141,8 +172,9 @@ namespace ThreadPilot.Core.Tests
                 File.ReadAllText(Path.Combine(Root, "ViewModels", "ProcessPowerPlanAssociationViewModel.cs")),
                 File.ReadAllText(Path.Combine(Root, "ViewModels", "ProcessPowerPlanAssociationViewModel.Save.cs")),
             };
-            var used = sources.SelectMany(source => Regex.Matches(source, @"(?:DynamicResource |"")((?:Rules|ProcessPowerPlanAssociationView)_[A-Za-z0-9]+)"))
+            var used = sources.SelectMany(source => Regex.Matches(source, @"(?:DynamicResource |"")((?:Rules|ProcessPowerPlanAssociationView)_[A-Za-z0-9_]+)"))
                 .Select(match => match.Groups[1].Value)
+                .Where(key => !key.EndsWith('_')) // a prefix the page completes with a value
                 .Distinct();
 
             Assert.Empty(used.Where(key => !keys.Contains(key)));

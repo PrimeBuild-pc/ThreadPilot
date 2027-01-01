@@ -1881,6 +1881,16 @@
     <sys:String x:Key="Rules_NothingChosen">Pilih inti, prioritas, atau skema sebelum menyimpan.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Skema sebelumnya</sys:String>
     <sys:String x:Key="Rules_ClearPath">Hapus jalur</sys:String>
+    <sys:String x:Key="Rules_LastApplied">Terakhir diterapkan: {0}</sys:String>
+    <sys:String x:Key="Rules_LastAttempt">Percobaan terakhir: {0}</sys:String>
+    <sys:String x:Key="Rules_CaptionLevel">{0} {1}</sys:String>
+    <sys:String x:Key="Rules_Level_VeryLow">Sangat rendah</sys:String>
+    <sys:String x:Key="Rules_Level_Low">Rendah</sys:String>
+    <sys:String x:Key="Rules_Level_BelowNormal">Di bawah normal</sys:String>
+    <sys:String x:Key="Rules_Level_Normal">Normal</sys:String>
+    <sys:String x:Key="Rules_Level_Medium">Sedang</sys:String>
+    <sys:String x:Key="Rules_Level_AboveNormal">Di atas normal</sys:String>
+    <sys:String x:Key="Rules_Level_High">Tinggi</sys:String>
     <sys:String x:Key="Rules_DecidingNowWith">Menentukan sekarang: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">Aturan untuk semua game tidak dapat mengubah rencana daya.</sys:String>
     <sys:String x:Key="Rules_NameTaken">{0} sudah memiliki aturan rencana: ubah yang itu.</sys:String>

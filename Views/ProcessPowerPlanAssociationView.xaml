@@ -135,13 +135,13 @@
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
-                    <Button Style="{StaticResource FlatButtonStyle}" Click="SavedMasks_Click"
-                            AutomationProperties.Name="{DynamicResource Rules_SavedMasks}">
+                    <ToggleButton Style="{StaticResource ChoiceStyle}" Click="SavedMasks_Click"
+                                  AutomationProperties.Name="{DynamicResource Rules_SavedMasks}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{DynamicResource Rules_SavedMasks}"/>
                             <ui:SymbolIcon Symbol="ChevronDown12" Margin="6,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
-                    </Button>
+                    </ToggleButton>
                 </WrapPanel>
             </StackPanel>
         </DataTemplate>
@@ -327,7 +327,7 @@
         <DataTemplate x:Key="OpenRowTemplate">
             <StackPanel>
                 <DockPanel Margin="0,6,0,8">
-                    <ToggleButton DockPanel.Dock="Left" Style="{StaticResource ValueToggleStyle}" Margin="0,0,16,0" VerticalAlignment="Top"
+                    <ToggleButton DockPanel.Dock="Left" Style="{StaticResource ValueToggleStyle}" Margin="-6,0,16,0" VerticalAlignment="Top"
                                   IsChecked="{Binding IsMoreOpen}" Content="{DynamicResource Rules_MoreOptions}"/>
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
                         <Button Style="{StaticResource FlatButtonStyle}" Content="{DynamicResource Rules_Delete}" CommandParameter="{Binding}"
@@ -581,7 +581,7 @@
         </DataTemplate>
     </UserControl.Resources>
 
-    <Grid x:Name="Root" Margin="24,16,24,0">
+    <Grid x:Name="Root" Margin="12,12,24,0">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>

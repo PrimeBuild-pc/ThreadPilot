@@ -1010,6 +1010,16 @@
     <sys:String x:Key="Rules_NothingChosen">Перед сохранением выберите ядра, приоритет или план.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Прежний план</sys:String>
     <sys:String x:Key="Rules_ClearPath">Убрать путь</sys:String>
+    <sys:String x:Key="Rules_LastApplied">Последнее применение: {0}</sys:String>
+    <sys:String x:Key="Rules_LastAttempt">Последняя попытка: {0}</sys:String>
+    <sys:String x:Key="Rules_CaptionLevel">{0}: {1}</sys:String>
+    <sys:String x:Key="Rules_Level_VeryLow">Очень низкий</sys:String>
+    <sys:String x:Key="Rules_Level_Low">Низкий</sys:String>
+    <sys:String x:Key="Rules_Level_BelowNormal">Ниже нормы</sys:String>
+    <sys:String x:Key="Rules_Level_Normal">Нормальный</sys:String>
+    <sys:String x:Key="Rules_Level_Medium">Средний</sys:String>
+    <sys:String x:Key="Rules_Level_AboveNormal">Выше нормы</sys:String>
+    <sys:String x:Key="Rules_Level_High">Высокий</sys:String>
     <sys:String x:Key="Rules_DecidingNowWith">Решает сейчас: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">Правило для всех игр не может менять план электропитания.</sys:String>
     <sys:String x:Key="Rules_NameTaken">У {0} уже есть правило с планом: измените его.</sys:String>

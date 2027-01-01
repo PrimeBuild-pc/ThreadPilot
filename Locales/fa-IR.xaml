@@ -1881,6 +1881,16 @@
     <sys:String x:Key="Rules_NothingChosen">پیش از ذخیره هسته، اولویت یا طرح انتخاب کنید.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">طرح قبلی</sys:String>
     <sys:String x:Key="Rules_ClearPath">حذف مسیر</sys:String>
+    <sys:String x:Key="Rules_LastApplied">آخرین اعمال: {0}</sys:String>
+    <sys:String x:Key="Rules_LastAttempt">آخرین تلاش: {0}</sys:String>
+    <sys:String x:Key="Rules_CaptionLevel">{0} {1}</sys:String>
+    <sys:String x:Key="Rules_Level_VeryLow">بسیار کم</sys:String>
+    <sys:String x:Key="Rules_Level_Low">کم</sys:String>
+    <sys:String x:Key="Rules_Level_BelowNormal">پایین‌تر از عادی</sys:String>
+    <sys:String x:Key="Rules_Level_Normal">عادی</sys:String>
+    <sys:String x:Key="Rules_Level_Medium">متوسط</sys:String>
+    <sys:String x:Key="Rules_Level_AboveNormal">بالاتر از عادی</sys:String>
+    <sys:String x:Key="Rules_Level_High">بالا</sys:String>
     <sys:String x:Key="Rules_DecidingNowWith">اکنون تصمیم می‌گیرد: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">قانون همهٔ بازی‌ها نمی‌تواند طرح برق را تغییر دهد.</sys:String>
     <sys:String x:Key="Rules_NameTaken">{0} از قبل قانون طرح دارد: همان را تغییر دهید.</sys:String>

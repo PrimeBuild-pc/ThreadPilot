@@ -1881,6 +1881,16 @@
     <sys:String x:Key="Rules_NothingChosen">Escolha núcleos, uma prioridade ou um plano antes de salvar.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">O plano de antes</sys:String>
     <sys:String x:Key="Rules_ClearPath">Remover o caminho</sys:String>
+    <sys:String x:Key="Rules_LastApplied">Aplicada pela última vez: {0}</sys:String>
+    <sys:String x:Key="Rules_LastAttempt">Última tentativa: {0}</sys:String>
+    <sys:String x:Key="Rules_CaptionLevel">{0} {1}</sys:String>
+    <sys:String x:Key="Rules_Level_VeryLow">Muito baixa</sys:String>
+    <sys:String x:Key="Rules_Level_Low">Baixa</sys:String>
+    <sys:String x:Key="Rules_Level_BelowNormal">Abaixo do normal</sys:String>
+    <sys:String x:Key="Rules_Level_Normal">Normal</sys:String>
+    <sys:String x:Key="Rules_Level_Medium">Média</sys:String>
+    <sys:String x:Key="Rules_Level_AboveNormal">Acima do normal</sys:String>
+    <sys:String x:Key="Rules_Level_High">Alta</sys:String>
     <sys:String x:Key="Rules_DecidingNowWith">Decide agora: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">A regra para todos os jogos não pode mudar o plano de energia.</sys:String>
     <sys:String x:Key="Rules_NameTaken">{0} já tem uma regra de plano: altere essa.</sys:String>

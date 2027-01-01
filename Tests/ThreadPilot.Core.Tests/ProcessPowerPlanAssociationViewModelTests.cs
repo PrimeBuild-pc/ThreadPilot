@@ -906,6 +906,61 @@ namespace ThreadPilot.Core.Tests
             Assert.Empty(page.Plans.Rules);
         }
 
+        // "The plan from before" says which one that is; with nothing replaced there is nothing to say.
+        [Theory]
+        [InlineData(true, "Two")]
+        [InlineData(false, "")]
+        public async Task ThePlanFromBefore_IsNamed(bool replaced, string caption)
+        {
+            var page = new Page([Plan("one", "a.exe", 2)], []);
+            page.Open("a");
+            page.Segment(PowerPlanChangeCause.Rule, "one");
+            page.Monitor.SetupGet(monitor => monitor.ReplacedPlan)
+                .Returns(replaced ? new ReplacedPowerPlan("plan-2", "plan-1") : null);
+
+            await page.ViewModel.InitializeAsync();
+
+            Assert.Equal(caption, page.ViewModel.ReturnPlanCaption);
+        }
+
+        // The page has words of its own: on the Process page they are shared with other things and do not agree.
+        [Fact]
+        public async Task ThePriorityWords_AreThoseOfThisPage()
+        {
+            var texts = new Mock<ILocalizationService>();
+            texts.Setup(service => service.GetString(It.IsAny<string>()))
+                .Returns((string key) => key == "Rules_CaptionLevel" ? "{0} {1}" : "[" + key + "]");
+            texts.SetupGet(service => service.CurrentLanguage).Returns("en-US");
+            var page = new Page(
+                [Plan("one", "a.exe", 2)],
+                [Rule("r1", "a", priority: ProcessPriorityClass.Idle) with { MemoryPriority = ProcessMemoryPriority.Low }],
+                texts.Object);
+
+            await page.ViewModel.InitializeAsync();
+
+            var row = page.ViewModel.PlanRows[0];
+            Assert.Equal("[Rules_Level_Low]", row.PriorityText);
+            Assert.Equal("[ProcessView_RowMemory] [rules_level_low]", row.PriorityCaption);
+            Assert.Contains(page.ViewModel.PriorityOptions, option => option.Label == "[Rules_Level_AboveNormal]");
+            Assert.Contains(page.ViewModel.IoPriorityOptions, option => option.Label == "[Rules_Level_VeryLow]");
+        }
+
+        [Theory]
+        [InlineData(true, "Last applied:")]
+        [InlineData(false, "Last attempt:")]
+        public async Task TheLastResult_IsAWholeSentence(bool success, string start)
+        {
+            var page = new Page([], [Rule("r1", "b", priority: ProcessPriorityClass.High)]);
+            page.Open("b");
+            await page.ViewModel.InitializeAsync();
+
+            page.Result("r1", success);
+
+            var details = page.ViewModel.OtherRows[0].StateDetails!;
+            Assert.Contains(start, details, StringComparison.Ordinal);
+            Assert.DoesNotContain("b, ", details, StringComparison.Ordinal);
+        }
+
         private static ProcessPowerPlanAssociation Plan(string id, string name, int priority) => new()
         {
             Id = id,
@@ -934,7 +989,7 @@ namespace ThreadPilot.Core.Tests
             private readonly Dictionary<string, PersistentRuleLastResult> results = [];
             private readonly Mock<IPersistentRuleAutoApplyService> autoApply = new();
 
-            public Page(ProcessPowerPlanAssociation[] plans, PersistentProcessRule[] rules)
+            public Page(ProcessPowerPlanAssociation[] plans, PersistentProcessRule[] rules, ILocalizationService? texts = null)
             {
                 this.Plans = new FakeAssociations(plans);
                 this.Store = new FakeRuleStore(rules);
@@ -973,7 +1028,8 @@ namespace ThreadPilot.Core.Tests
                     ruleCreationService: new ProcessRuleCreationService(
                         this.Store, topology.Object, new CpuSelectionMigrationService(), NullLogger<ProcessRuleCreationService>.Instance),
                     ruleAutoApplyService: this.autoApply.Object,
-                    powerModes: powerModes.Object);
+                    powerModes: powerModes.Object,
+                    localizationService: texts);
             }
 
             public bool MaskIsOn { get; set; }

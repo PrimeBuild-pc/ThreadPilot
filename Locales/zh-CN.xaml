@@ -1010,6 +1010,16 @@
     <sys:String x:Key="Rules_NothingChosen">保存前请选择核心、优先级或计划。</sys:String>
     <sys:String x:Key="Rules_PlanBefore">之前的计划</sys:String>
     <sys:String x:Key="Rules_ClearPath">移除路径</sys:String>
+    <sys:String x:Key="Rules_LastApplied">上次应用：{0}</sys:String>
+    <sys:String x:Key="Rules_LastAttempt">上次尝试：{0}</sys:String>
+    <sys:String x:Key="Rules_CaptionLevel">{0} {1}</sys:String>
+    <sys:String x:Key="Rules_Level_VeryLow">极低</sys:String>
+    <sys:String x:Key="Rules_Level_Low">低</sys:String>
+    <sys:String x:Key="Rules_Level_BelowNormal">低于正常</sys:String>
+    <sys:String x:Key="Rules_Level_Normal">正常</sys:String>
+    <sys:String x:Key="Rules_Level_Medium">中</sys:String>
+    <sys:String x:Key="Rules_Level_AboveNormal">高于正常</sys:String>
+    <sys:String x:Key="Rules_Level_High">高</sys:String>
     <sys:String x:Key="Rules_DecidingNowWith">当前决定：{0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">适用于所有游戏的规则无法更改电源计划。</sys:String>
     <sys:String x:Key="Rules_NameTaken">{0} 已有电源计划规则：请修改该规则。</sys:String>

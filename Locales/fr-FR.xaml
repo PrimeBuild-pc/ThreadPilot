@@ -1010,6 +1010,16 @@
     <sys:String x:Key="Rules_NothingChosen">Choisissez des cœurs, une priorité ou un mode avant d'enregistrer.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Le mode d'avant</sys:String>
     <sys:String x:Key="Rules_ClearPath">Retirer le chemin</sys:String>
+    <sys:String x:Key="Rules_LastApplied">Dernière application : {0}</sys:String>
+    <sys:String x:Key="Rules_LastAttempt">Dernière tentative : {0}</sys:String>
+    <sys:String x:Key="Rules_CaptionLevel">{0} {1}</sys:String>
+    <sys:String x:Key="Rules_Level_VeryLow">Très faible</sys:String>
+    <sys:String x:Key="Rules_Level_Low">Faible</sys:String>
+    <sys:String x:Key="Rules_Level_BelowNormal">En dessous de la normale</sys:String>
+    <sys:String x:Key="Rules_Level_Normal">Normale</sys:String>
+    <sys:String x:Key="Rules_Level_Medium">Moyenne</sys:String>
+    <sys:String x:Key="Rules_Level_AboveNormal">Au-dessus de la normale</sys:String>
+    <sys:String x:Key="Rules_Level_High">Élevée</sys:String>
     <sys:String x:Key="Rules_DecidingNowWith">Décide en ce moment : {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">La règle pour tous les jeux ne peut pas changer le mode de gestion.</sys:String>
     <sys:String x:Key="Rules_NameTaken">{0} a déjà une règle de plan : modifiez celle-là.</sys:String>

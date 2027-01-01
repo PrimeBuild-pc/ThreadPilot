@@ -1881,6 +1881,16 @@
     <sys:String x:Key="Rules_NothingChosen">Mentés előtt válasszon magokat, prioritást vagy sémát.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">A korábbi séma</sys:String>
     <sys:String x:Key="Rules_ClearPath">Útvonal eltávolítása</sys:String>
+    <sys:String x:Key="Rules_LastApplied">Utoljára alkalmazva: {0}</sys:String>
+    <sys:String x:Key="Rules_LastAttempt">Utolsó próbálkozás: {0}</sys:String>
+    <sys:String x:Key="Rules_CaptionLevel">{0} {1}</sys:String>
+    <sys:String x:Key="Rules_Level_VeryLow">Nagyon alacsony</sys:String>
+    <sys:String x:Key="Rules_Level_Low">Alacsony</sys:String>
+    <sys:String x:Key="Rules_Level_BelowNormal">A normálnál alacsonyabb</sys:String>
+    <sys:String x:Key="Rules_Level_Normal">Normál</sys:String>
+    <sys:String x:Key="Rules_Level_Medium">Közepes</sys:String>
+    <sys:String x:Key="Rules_Level_AboveNormal">A normálnál magasabb</sys:String>
+    <sys:String x:Key="Rules_Level_High">Magas</sys:String>
     <sys:String x:Key="Rules_DecidingNowWith">Most dönt: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">Az összes játékra vonatkozó szabály nem válthat energiasémát.</sys:String>
     <sys:String x:Key="Rules_NameTaken">A(z) {0} programnak már van sémaszabálya: azt módosítsa.</sys:String>

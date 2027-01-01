@@ -1010,6 +1010,16 @@
     <sys:String x:Key="Rules_NothingChosen">Scegli i core, una priorità o un piano prima di salvare.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Il piano di prima</sys:String>
     <sys:String x:Key="Rules_ClearPath">Togli il percorso</sys:String>
+    <sys:String x:Key="Rules_LastApplied">Ultima applicazione: {0}</sys:String>
+    <sys:String x:Key="Rules_LastAttempt">Ultimo tentativo: {0}</sys:String>
+    <sys:String x:Key="Rules_CaptionLevel">{0} {1}</sys:String>
+    <sys:String x:Key="Rules_Level_VeryLow">Molto bassa</sys:String>
+    <sys:String x:Key="Rules_Level_Low">Bassa</sys:String>
+    <sys:String x:Key="Rules_Level_BelowNormal">Sotto la norma</sys:String>
+    <sys:String x:Key="Rules_Level_Normal">Normale</sys:String>
+    <sys:String x:Key="Rules_Level_Medium">Media</sys:String>
+    <sys:String x:Key="Rules_Level_AboveNormal">Sopra la norma</sys:String>
+    <sys:String x:Key="Rules_Level_High">Alta</sys:String>
     <sys:String x:Key="Rules_DecidingNowWith">Decide adesso: {0}</sys:String>
     <sys:String x:Key="Rules_NoPlanForAllGames">La regola per tutti i giochi non può cambiare il piano.</sys:String>
     <sys:String x:Key="Rules_NameTaken">{0} ha già una regola di piano: modifica quella.</sys:String>
