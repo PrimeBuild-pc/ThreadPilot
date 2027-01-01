@@ -381,6 +381,31 @@ namespace ThreadPilot.Core.Tests
         public void ScreenReader_IsGivenTheAnnouncement_ByThePage() =>
             Assert.Contains("helpers:LiveRegion.Announce=\"{Binding Announcement}\"", ReadView(), StringComparison.Ordinal);
 
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void MaskShortcut_IsTurnedOff_WhenTheMaskIsRestoredOrUndoneToNone(bool restore)
+        {
+            var harness = Harness.WithShortcuts(out var shortcuts);
+            var viewModel = harness.CreateViewModel(shortcuts);
+            var apply = viewModel.ShortcutRows.Single(row => row.ActionName == ShortcutActions.ApplyGameMask);
+            viewModel.ChooseShortcutMask("mask-1");
+            apply.IsEnabled = true;
+
+            var mask = viewModel.Entries["ShortcutCpuMaskId"];
+            if (restore)
+            {
+                viewModel.Restore(mask);
+            }
+            else
+            {
+                viewModel.Undo(mask);
+            }
+
+            Assert.Equal(string.Empty, viewModel.Settings.ShortcutCpuMaskId);
+            Assert.False(viewModel.ShortcutRows.Single(row => row.ActionName == ShortcutActions.ApplyGameMask).IsEnabled);
+        }
+
         private static ApplicationSettingsModel OtherValues() => new()
         {
             AutostartWithWindows = true,

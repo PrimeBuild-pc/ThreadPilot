@@ -128,10 +128,10 @@ namespace ThreadPilot.ViewModels
         }
 
         /// <summary>Puts one value back to that of a new installation.</summary>
-        public void Restore(SettingEntry entry) => entry.Take(this.defaultSettings);
+        public void Restore(SettingEntry entry) => this.PutBack(entry, this.defaultSettings);
 
         /// <summary>Drops the edit of one value.</summary>
-        public void Undo(SettingEntry entry) => entry.Take(this.savedSettingsSnapshot);
+        public void Undo(SettingEntry entry) => this.PutBack(entry, this.savedSettingsSnapshot);
 
         public void UndoAll() => this.Settings.CopyFrom(this.savedSettingsSnapshot);
 
@@ -172,13 +172,28 @@ namespace ThreadPilot.ViewModels
 
             this.Settings.ShortcutCpuMaskId = id;
 
-            // Without a mask the shortcut would do nothing.
-            if (id.Length == 0 && this.ShortcutRows.FirstOrDefault(row => row.ActionName == ShortcutActions.ApplyGameMask) is { } apply)
+            this.TurnOffMaskShortcutWithoutMask();
+            this.RefreshEntries();
+        }
+
+        private void PutBack(SettingEntry entry, ApplicationSettingsModel source)
+        {
+            entry.Take(source);
+            if (entry.Key == "ShortcutCpuMaskId" || entry.Key == EnabledEntryKey(ShortcutActions.ApplyGameMask))
+            {
+                this.TurnOffMaskShortcutWithoutMask();
+                this.RefreshEntries();
+            }
+        }
+
+        // Without a mask the shortcut would do nothing.
+        private void TurnOffMaskShortcutWithoutMask()
+        {
+            if (string.IsNullOrEmpty(this.Settings.ShortcutCpuMaskId) &&
+                this.ShortcutRows.FirstOrDefault(row => row.ActionName == ShortcutActions.ApplyGameMask) is { } apply)
             {
                 apply.IsEnabled = false;
             }
-
-            this.RefreshEntries();
         }
 
         public void StartRecording(ShortcutSettingsRow row)
