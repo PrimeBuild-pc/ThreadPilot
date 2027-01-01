@@ -30,7 +30,7 @@ namespace ThreadPilot.Services
         public async Task<string?> ReadAsync(string path)
         {
             return this.Exists(path)
-                ? await File.ReadAllTextAsync(path)
+                ? await AtomicFileWriter.ReadAllTextAsync(path)
                 : null;
         }
 

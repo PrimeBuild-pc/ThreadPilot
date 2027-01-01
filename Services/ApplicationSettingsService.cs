@@ -16,6 +16,7 @@ namespace ThreadPilot.Services
     {
         private readonly ILogger<ApplicationSettingsService> logger;
         private readonly ISettingsStorage settingsStorage;
+        private bool preservationRequired;
         private readonly string settingsFilePath;
         private readonly string? legacySettingsPath;
         private readonly Func<CultureInfo> systemUiCultureProvider;
@@ -262,6 +263,11 @@ namespace ThreadPilot.Services
 
         private Task PersistAsync(ApplicationSettingsModel draft)
         {
+            if (this.preservationRequired && !this.PreserveUnreadableSettings())
+            {
+                throw new IOException("The settings file could not be read or copied, so it is not replaced. Retry after the file becomes available.");
+            }
+
             var json = JsonSerializer.Serialize(draft, JsonOptions);
             return this.settingsStorage.WriteAsync(this.settingsFilePath, json);
         }
@@ -327,7 +333,7 @@ namespace ThreadPilot.Services
         }
 
         // Keeps the user's file before defaults can overwrite it on the next save.
-        private void PreserveUnreadableSettings()
+        private bool PreserveUnreadableSettings()
         {
             try
             {
@@ -335,10 +341,15 @@ namespace ThreadPilot.Services
                 {
                     this.settingsStorage.Copy(this.settingsFilePath, $"{this.settingsFilePath}.corrupt-{DateTime.Now:yyyyMMddHHmmss}", overwrite: true);
                 }
+
+                this.preservationRequired = false;
+                return true;
             }
             catch (Exception ex)
             {
                 this.logger.LogWarning(ex, "Could not back up the unreadable settings file");
+                this.preservationRequired = true;
+                return false;
             }
         }
 

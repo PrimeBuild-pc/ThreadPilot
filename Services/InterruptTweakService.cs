@@ -549,8 +549,7 @@ namespace ThreadPilot.Services
         {
             try
             {
-                Directory.CreateDirectory(Path.GetDirectoryName(this.statePath)!);
-                File.WriteAllText(this.statePath, JsonSerializer.Serialize(state));
+                Task.Run(() => AtomicFileWriter.WriteAllTextAsync(this.statePath, JsonSerializer.Serialize(state))).GetAwaiter().GetResult();
             }
             catch (Exception ex)
             {

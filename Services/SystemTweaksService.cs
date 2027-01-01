@@ -21,8 +21,6 @@ namespace ThreadPilot.Services
 
     public class SystemTweaksService : ISystemTweaksService
     {
-        private static readonly string ScExecutablePath = Path.Combine(Environment.SystemDirectory, "sc.exe");
-        private static readonly TimeSpan ExternalCommandTimeout = TimeSpan.FromSeconds(20);
         private static readonly Guid ProcessorSettingsSubgroupGuid = new("54533251-82be-4824-96c1-47b60b740d00");
         private static readonly Guid CoreParkingSettingGuid = new("0cc5b647-c1df-4637-891a-dec35c318583");
         private static readonly Guid ProcessorIdleDisableSettingGuid = new("5d76a2ca-e8c0-402f-a133-2158492d58ad");
@@ -1274,64 +1272,6 @@ namespace ThreadPilot.Services
             return true;
         }
 
-        private static async Task<ProcessResult> RunProcessAsync(string fileName, string arguments)
-        {
-            if (!IsAllowedExecutable(fileName))
-            {
-                return new ProcessResult(-1, string.Empty, $"Executable not allowed: {fileName}");
-            }
-
-            var processInfo = new ProcessStartInfo
-            {
-                FileName = Path.GetFullPath(fileName),
-                Arguments = arguments,
-                UseShellExecute = false,
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-                CreateNoWindow = true,
-            };
-
-            using var process = Process.Start(processInfo);
-            if (process == null)
-            {
-                return new ProcessResult(-1, string.Empty, "Could not start process");
-            }
-
-            var outputTask = process.StandardOutput.ReadToEndAsync();
-            var errorTask = process.StandardError.ReadToEndAsync();
-            var exitTask = process.WaitForExitAsync();
-            var completedTask = await Task.WhenAny(exitTask, Task.Delay(ExternalCommandTimeout));
-            if (completedTask != exitTask)
-            {
-                try
-                {
-                    process.Kill(entireProcessTree: true);
-                }
-                catch
-                {
-                    // Best-effort kill for stuck child processes.
-                }
-
-                return new ProcessResult(-1, await outputTask, $"Process timed out after {ExternalCommandTimeout.TotalSeconds} seconds");
-            }
-
-            await exitTask;
-
-            return new ProcessResult(process.ExitCode, await outputTask, await errorTask);
-        }
-
-        private static bool IsAllowedExecutable(string fileName)
-        {
-            if (string.IsNullOrWhiteSpace(fileName) || !Path.IsPathRooted(fileName))
-            {
-                return false;
-            }
-
-            var fullPath = Path.GetFullPath(fileName);
-            return string.Equals(fullPath, Path.GetFullPath(ScExecutablePath), StringComparison.OrdinalIgnoreCase)
-                && File.Exists(fullPath);
-        }
-
         private static int? ReadRegistryIntValue(RegistryKey key, string valueName)
         {
             var raw = key.GetValue(valueName);
@@ -1343,22 +1283,6 @@ namespace ThreadPilot.Services
                 string stringValue when int.TryParse(stringValue, out var parsed) => parsed,
                 _ => null,
             };
-        }
-
-        private readonly struct ProcessResult
-        {
-            public ProcessResult(int exitCode, string standardOutput, string standardError)
-            {
-                this.ExitCode = exitCode;
-                this.StandardOutput = standardOutput;
-                this.StandardError = standardError;
-            }
-
-            public int ExitCode { get; }
-
-            public string StandardOutput { get; }
-
-            public string StandardError { get; }
         }
 
         internal sealed record RegistryTarget(
