@@ -7,24 +7,24 @@
     <sub><a href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest">Portable ZIP, release notes and SHA-256 checksums</a></sub>
   </p>
   <p>
-    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/PrimeBuild-pc/ThreadPilot?logo=git&amp;style=flat-square&amp;labelColor=133a5e&amp;color=1f6fb2&amp;logoColor=white"></a>
-    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/PrimeBuild-pc/ThreadPilot?logo=github&amp;style=flat-square&amp;labelColor=133a5e&amp;color=1f6fb2&amp;logoColor=white"></a>
-    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/PrimeBuild-pc/ThreadPilot?logo=github&amp;style=flat-square&amp;labelColor=133a5e&amp;color=1f6fb2&amp;logoColor=white"></a>
-    <a href="https://discord.gg/FCKQz3yXA4"><img alt="Join the Prime Build Discord" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FFCKQz3yXA4%3Fwith_counts%3Dtrue&amp;query=%24.approximate_presence_count&amp;suffix=%20online&amp;label=Discord&amp;logo=discord&amp;style=flat-square&amp;labelColor=133a5e&amp;color=1f6fb2&amp;logoColor=white"></a>
+    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/PrimeBuild-pc/ThreadPilot?logo=git&amp;style=flat-square&amp;labelColor=24292f&amp;color=57606a&amp;logoColor=white"></a>
+    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/PrimeBuild-pc/ThreadPilot?logo=github&amp;style=flat-square&amp;labelColor=24292f&amp;color=57606a&amp;logoColor=white"></a>
+    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/PrimeBuild-pc/ThreadPilot?logo=github&amp;style=flat-square&amp;labelColor=24292f&amp;color=57606a&amp;logoColor=white"></a>
+    <a href="https://discord.gg/FCKQz3yXA4"><img alt="Join the Prime Build Discord" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FFCKQz3yXA4%3Fwith_counts%3Dtrue&amp;query=%24.approximate_presence_count&amp;suffix=%20online&amp;label=Discord&amp;logo=discord&amp;style=flat-square&amp;labelColor=24292f&amp;color=57606a&amp;logoColor=white"></a>
   </p>
   <p>
-    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/actions/workflows/ci-devsecops.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/PrimeBuild-pc/ThreadPilot/ci-devsecops.yml?branch=main&amp;logo=githubactions&amp;label=build&amp;style=flat-square&amp;labelColor=133a5e&amp;logoColor=white"></a>
-    <a href="https://app.codecov.io/gh/PrimeBuild-pc/ThreadPilot"><img alt="Coverage" src="https://img.shields.io/codecov/c/github/PrimeBuild-pc/ThreadPilot/main?logo=codecov&amp;style=flat-square&amp;labelColor=133a5e&amp;logoColor=white"></a>
-    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/PrimeBuild-pc/ThreadPilot?logo=github&amp;style=flat-square&amp;labelColor=133a5e&amp;color=1f6fb2&amp;logoColor=white"></a>
-    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/PrimeBuild-pc/ThreadPilot/total?logo=github&amp;label=downloads&amp;style=flat-square&amp;labelColor=133a5e&amp;color=1f6fb2&amp;logoColor=white"></a>
-    <a href="https://github.com/microsoft/winget-pkgs/tree/master/manifests/p/PrimeBuild/ThreadPilot"><img alt="WinGet version" src="https://img.shields.io/winget/v/PrimeBuild.ThreadPilot?label=winget&amp;style=flat-square&amp;labelColor=133a5e&amp;color=1f6fb2"></a>
-    <a href="https://community.chocolatey.org/packages/threadpilot"><img alt="Chocolatey version" src="https://img.shields.io/chocolatey/v/threadpilot?label=chocolatey&amp;style=flat-square&amp;labelColor=133a5e&amp;color=1f6fb2"></a>
+    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/actions/workflows/ci-devsecops.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/PrimeBuild-pc/ThreadPilot/ci-devsecops.yml?branch=main&amp;logo=githubactions&amp;label=build&amp;style=flat-square&amp;labelColor=24292f&amp;logoColor=white"></a>
+    <a href="https://app.codecov.io/gh/PrimeBuild-pc/ThreadPilot"><img alt="Coverage" src="https://img.shields.io/codecov/c/github/PrimeBuild-pc/ThreadPilot/main?logo=codecov&amp;style=flat-square&amp;labelColor=24292f&amp;logoColor=white"></a>
+    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/PrimeBuild-pc/ThreadPilot?logo=github&amp;style=flat-square&amp;labelColor=24292f&amp;color=57606a&amp;logoColor=white"></a>
+    <a href="https://github.com/PrimeBuild-pc/ThreadPilot/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/PrimeBuild-pc/ThreadPilot/total?logo=github&amp;label=downloads&amp;style=flat-square&amp;labelColor=24292f&amp;color=57606a&amp;logoColor=white"></a>
+    <a href="https://github.com/microsoft/winget-pkgs/tree/master/manifests/p/PrimeBuild/ThreadPilot"><img alt="WinGet version" src="https://img.shields.io/winget/v/PrimeBuild.ThreadPilot?label=winget&amp;style=flat-square&amp;labelColor=24292f&amp;color=57606a"></a>
+    <a href="https://community.chocolatey.org/packages/threadpilot"><img alt="Chocolatey version" src="https://img.shields.io/chocolatey/v/threadpilot?label=chocolatey&amp;style=flat-square&amp;labelColor=24292f&amp;color=57606a"></a>
   </p>
   <p>
-    <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D4?logo=windows&amp;style=flat-square&amp;labelColor=133a5e&amp;color=1f6fb2&amp;logoColor=white">
-    <img alt=".NET 8" src="https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&amp;style=flat-square&amp;labelColor=133a5e&amp;color=1f6fb2&amp;logoColor=white">
-    <a href="Locales/"><img alt="20 interface languages" src="https://img.shields.io/badge/UI%20languages-20-5B5FC7?logo=googletranslate&amp;style=flat-square&amp;labelColor=133a5e&amp;color=1f6fb2&amp;logoColor=white"></a>
-    <a href="LICENSE"><img alt="AGPL v3 license" src="https://img.shields.io/badge/license-AGPLv3-2ea44f?style=flat-square&labelColor=133a5e&color=1f6fb2"></a>
+    <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D4?logo=windows&amp;style=flat-square&amp;labelColor=24292f&amp;color=57606a&amp;logoColor=white">
+    <img alt=".NET 8" src="https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&amp;style=flat-square&amp;labelColor=24292f&amp;color=57606a&amp;logoColor=white">
+    <a href="Locales/"><img alt="20 interface languages" src="https://img.shields.io/badge/UI%20languages-20-5B5FC7?logo=googletranslate&amp;style=flat-square&amp;labelColor=24292f&amp;color=57606a&amp;logoColor=white"></a>
+    <a href="LICENSE"><img alt="AGPL v3 license" src="https://img.shields.io/badge/license-AGPLv3-2ea44f?style=flat-square&labelColor=24292f&color=57606a"></a>
   </p>
   <p><a href="#-install">Install</a> · <a href="#-features">Features</a> · <a href="#-how-it-compares">How it compares</a> · <a href="#-screenshots">Screenshots</a> · <a href="#-faq">FAQ</a> · <a href="#-build-from-source">Build</a> · <a href="#-support-the-project">Support</a></p>
   <p><strong>English</strong> · <a href="README.it.md">Italiano</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
@@ -304,7 +304,7 @@ Licensed under the **GNU Affero General Public License v3.0** ([`LICENSE`](LICEN
 
 [![GitHub Issues](https://img.shields.io/badge/Report%20a%20Bug-GitHub%20Issues-d73a49?logo=github)](https://github.com/PrimeBuild-pc/ThreadPilot/issues)
 [![Discord](https://img.shields.io/badge/Ask%20a%20Question-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/FCKQz3yXA4)
-[![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?logo=ko-fi&style=flat-square&labelColor=133a5e&color=1f6fb2&logoColor=white)](https://ko-fi.com/primebuild) [![PayPal](https://img.shields.io/badge/Support-PayPal-0070BA?logo=paypal&style=flat-square&labelColor=133a5e&color=1f6fb2&logoColor=white)](https://paypal.me/PrimeBuildOfficial?country.x=IT&locale.x=it_IT)
+[![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?logo=ko-fi&style=flat-square&labelColor=24292f&color=57606a&logoColor=white)](https://ko-fi.com/primebuild) [![PayPal](https://img.shields.io/badge/Support-PayPal-0070BA?logo=paypal&style=flat-square&labelColor=24292f&color=57606a&logoColor=white)](https://paypal.me/PrimeBuildOfficial?country.x=IT&locale.x=it_IT)
 
 If ThreadPilot is useful to you, a star, an issue or a small donation helps.
 
