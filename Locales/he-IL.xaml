@@ -1785,6 +1785,7 @@
     <sys:String x:Key="ProcessView_AttentionToggleTooltip">מסמן תהליכים ששווה לבחון מקרוב. הכול נבדק במחשב הזה; שום דבר לא נשלח.</sys:String>
     <sys:String x:Key="ProcessView_AttentionWhy">למה סומן</sys:String>
     <sys:String x:Key="ProcessView_AttentionTrust">סמוך על קובץ זה</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUntrust">ביטול האמון בקובץ זה</sys:String>
     <sys:String x:Key="ProcessView_AttentionWarning">אזהרה</sys:String>
     <sys:String x:Key="ProcessView_AttentionReview">לבדיקה</sys:String>
     <sys:String x:Key="ProcessView_AttentionSystemName">נושא שם של תהליך Windows אך פועל מתיקייה אחרת.</sys:String>

@@ -1785,6 +1785,7 @@
     <sys:String x:Key="ProcessView_AttentionToggleTooltip">فرایندهایی را که ارزش بررسی دقیق‌تر دارند علامت می‌زند. همه چیز روی همین رایانه بررسی می‌شود و چیزی ارسال نمی‌شود.</sys:String>
     <sys:String x:Key="ProcessView_AttentionWhy">چرا علامت خورده است</sys:String>
     <sys:String x:Key="ProcessView_AttentionTrust">به این فایل اعتماد کن</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUntrust">لغو اعتماد به این فایل</sys:String>
     <sys:String x:Key="ProcessView_AttentionWarning">هشدار</sys:String>
     <sys:String x:Key="ProcessView_AttentionReview">برای بررسی</sys:String>
     <sys:String x:Key="ProcessView_AttentionSystemName">نام یک فرایند Windows را دارد اما از پوشه دیگری اجرا می‌شود.</sys:String>

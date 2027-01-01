@@ -1785,6 +1785,7 @@
     <sys:String x:Key="ProcessView_AttentionToggleTooltip">Signale les processus qui méritent un examen. Tout est vérifié sur ce PC ; rien n'est envoyé.</sys:String>
     <sys:String x:Key="ProcessView_AttentionWhy">Pourquoi est-il signalé</sys:String>
     <sys:String x:Key="ProcessView_AttentionTrust">Approuver ce fichier</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUntrust">Ne plus faire confiance à ce fichier</sys:String>
     <sys:String x:Key="ProcessView_AttentionWarning">Avertissement</sys:String>
     <sys:String x:Key="ProcessView_AttentionReview">À vérifier</sys:String>
     <sys:String x:Key="ProcessView_AttentionSystemName">Porte le nom d'un processus Windows mais s'exécute depuis un autre dossier.</sys:String>

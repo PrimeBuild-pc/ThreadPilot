@@ -1785,6 +1785,7 @@
     <sys:String x:Key="ProcessView_AttentionToggleTooltip">자세히 살펴볼 만한 프로세스를 표시합니다. 모든 확인은 이 PC에서 이루어지며 아무것도 전송하지 않습니다.</sys:String>
     <sys:String x:Key="ProcessView_AttentionWhy">표시된 이유</sys:String>
     <sys:String x:Key="ProcessView_AttentionTrust">이 파일 신뢰</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUntrust">이 파일 신뢰 해제</sys:String>
     <sys:String x:Key="ProcessView_AttentionWarning">경고</sys:String>
     <sys:String x:Key="ProcessView_AttentionReview">확인 필요</sys:String>
     <sys:String x:Key="ProcessView_AttentionSystemName">Windows 프로세스와 이름이 같지만 다른 폴더에서 실행됩니다.</sys:String>

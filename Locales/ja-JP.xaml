@@ -1785,6 +1785,7 @@
     <sys:String x:Key="ProcessView_AttentionToggleTooltip">詳しく確認したほうがよいプロセスに印を付けます。確認はすべてこの PC 上で行われ、何も送信されません。</sys:String>
     <sys:String x:Key="ProcessView_AttentionWhy">印が付いた理由</sys:String>
     <sys:String x:Key="ProcessView_AttentionTrust">このファイルを信頼する</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUntrust">このファイルの信頼を解除</sys:String>
     <sys:String x:Key="ProcessView_AttentionWarning">警告</sys:String>
     <sys:String x:Key="ProcessView_AttentionReview">要確認</sys:String>
     <sys:String x:Key="ProcessView_AttentionSystemName">Windows のプロセスと同じ名前ですが、別のフォルダーから実行されています。</sys:String>

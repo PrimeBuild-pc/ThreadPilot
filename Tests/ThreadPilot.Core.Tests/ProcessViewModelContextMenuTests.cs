@@ -874,7 +874,13 @@ namespace ThreadPilot.Core.Tests
                 await viewModel.TrustContextProcessCommand.ExecuteAsync(process);
                 await viewModel.ScheduleAttentionScan();
                 Assert.False(process.NeedsAttention);
+                Assert.True(process.IsTrustedFile);
 
+                await viewModel.UntrustContextProcessCommand.ExecuteAsync(process);
+                Assert.True(process.NeedsAttention);
+                Assert.False(process.IsTrustedFile);
+
+                await viewModel.TrustContextProcessCommand.ExecuteAsync(process);
                 assessment = assessment with { Sha256 = "BBBB" };
                 await viewModel.ScheduleAttentionScan();
                 Assert.True(process.NeedsAttention);

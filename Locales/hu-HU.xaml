@@ -1785,6 +1785,7 @@
     <sys:String x:Key="ProcessView_AttentionToggleTooltip">Megjelöli a figyelmet érdemlő folyamatokat. Minden ellenőrzés ezen a gépen történik; semmit sem küld el.</sys:String>
     <sys:String x:Key="ProcessView_AttentionWhy">Miért van megjelölve</sys:String>
     <sys:String x:Key="ProcessView_AttentionTrust">Megbízom ebben a fájlban</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUntrust">A fájl megbízhatóságának visszavonása</sys:String>
     <sys:String x:Key="ProcessView_AttentionWarning">Figyelmeztetés</sys:String>
     <sys:String x:Key="ProcessView_AttentionReview">Ellenőrzendő</sys:String>
     <sys:String x:Key="ProcessView_AttentionSystemName">Egy Windows-folyamat nevét viseli, de másik mappából fut.</sys:String>
