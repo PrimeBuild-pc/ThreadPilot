@@ -93,7 +93,7 @@
                 <ControlTemplate TargetType="ComboBoxItem">
                     <Border x:Name="Frame" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="4" Padding="{TemplateBinding Padding}">
                         <DockPanel>
-                            <Path x:Name="Check" DockPanel.Dock="Left" Width="12" Height="10" Margin="0,0,10,0" VerticalAlignment="Center" Visibility="Hidden"
+                            <Path x:Name="Check" FlowDirection="LeftToRight" DockPanel.Dock="Left" Width="12" Height="10" Margin="0,0,10,0" VerticalAlignment="Center" Visibility="Hidden"
                                   Data="M1,5.5 L4.5,9 11,1.5" StrokeThickness="1.6" Stroke="{DynamicResource TextPrimaryBrush}"/>
                             <ContentPresenter VerticalAlignment="Center"/>
                         </DockPanel>

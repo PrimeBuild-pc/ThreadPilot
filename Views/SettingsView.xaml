@@ -203,7 +203,7 @@
                         <DockPanel Background="Transparent">
                             <Border x:Name="Box" Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Center" CornerRadius="3"
                                     BorderThickness="1" BorderBrush="{DynamicResource CoreCellBorderBrush}">
-                                <Path x:Name="Tick" Data="M1,4.5 L4,7.5 9.5,1.5" StrokeThickness="1.6" Margin="1.5,2,0,0" Visibility="Hidden"
+                                <Path x:Name="Tick" FlowDirection="LeftToRight" Data="M1,4.5 L4,7.5 9.5,1.5" StrokeThickness="1.6" Margin="1.5,2,0,0" Visibility="Hidden"
                                       Stroke="{DynamicResource CoreOnFillBrush}"/>
                             </Border>
                             <AccessText Text="{TemplateBinding Content}" TextWrapping="Wrap" VerticalAlignment="Center"
