@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file.
 
-## Unreleased
+## v1.13.0 - Rules, power plans and settings redesigned, slow frames explained
 
 - The app is black, white and grey in the dark and the light theme: switches, checkboxes, buttons, selections and marks no longer take the Windows accent colour or blue. Colour stays where it carries information: warnings and errors, mask colours, the network and disk graphs and the two captures of a comparison.
 - The capture comparison window says that frame generation changes what its numbers mean: compare runs with the same frame generation setting.
@@ -13,6 +13,7 @@ All notable changes to this project are documented in this file.
 - Rules: a screen reader no longer says to choose a plan first when the rule already has one.
 - Diagnostics: the filter, the sort order and the tables now have a name for screen readers.
 - Fixed memory that kept growing while ThreadPilot was open, also in the tray. Each program started or closed on the PC left about 40 KB behind, so it grew fastest when many short-lived programs ran, such as scripts and builds.
+- Processes: **Filters > Highlight processes to check** (off by default) marks processes worth a closer look, such as a Windows process name outside its folder or an invalid signature, and says why. It is not an antivirus and nothing is uploaded. A file can be trusted, and no longer trusted, from its menu (#328).
 - Diagnostics: counting processes no longer logs a failed WMI query each time.
 - Processes: coming back to the page keeps the last disk and network values on screen and refreshes them after about a second. Before, both columns stayed empty until the next refresh.
 - Rules: the processor is now the header of one table. Each row shows its cores, CPU priority and plan at a glance, only what is in force right now stands out, and a row opens in place to be changed. Programs that change the power plan are listed in order of precedence, with the one that decides now and the next one; move them by dragging or with Alt+Up and Alt+Down. A program with both a plan rule and a process rule has one row. Changes wait for **Save**, except the switch and the order; a deleted rule can be put back.
@@ -30,7 +31,7 @@ All notable changes to this project are documented in this file.
 - Interrupts: the USB controller with the mouse now has the USB core of the suggested layout to itself. Other USB controllers go to another core when enough cores are left; otherwise they share it as before. When the mouse and the default USB audio device are on the same controller, the layout says so and suggests another port.
 - Interrupts: the driver list now points out drivers with a DPC longer than 100 µs or an ISR longer than 25 µs, the limits Microsoft recommends. Moving those to another core may not help.
 - Interrupts: the suggested layout can now be ordered by a measurement. **Measure cores** in its window runs two rounds of about 12 seconds: the interrupt time of drivers that cannot be moved, and how late a timer wakes each core. The rules stay the same (never CPU 0 or the game's cores, P-cores on hybrids, the right cache group): the measurement only orders the cores they leave, and the numbers of each core are shown. If the rounds disagree, the order is the estimated one and says so. A device already on an equally good core is no longer moved.
-- Interrupts: the percentages against the reference now show how the value changed: less driver work is "−" in green, more is "+" in red. Before, the signs were the other way round, so a decrease looked like a red one.
+- Interrupts: the percentages against the reference now show how the value changed: less driver work is "−" in green, more is "+" in red. Before, the signs were the other way round: a decrease was a green "+".
 - Interrupts: a driver trace that lost events is now reported as failed instead of showing numbers that are too low.
 - Interrupts: **Apply again** now writes back the exact values you had chosen: interrupt core, MSI and RSS. Before, it applied the suggested layout to the interrupt cores only, so MSI and RSS stayed reset and a core picked by hand could change. It also notices values replaced by another program, says which settings no longer fit this PC, and keeps the first original values for Restore.
 - Modern Standby PCs: the Power Plans page now offers the Windows **power mode** (best power efficiency, balanced, best performance), and a rule can set one for its program. The mode is put back when no rule asks for it any more. Windows keeps one mode for AC and one for battery: only the one in use is changed (#198).
@@ -78,6 +79,7 @@ All notable changes to this project are documented in this file.
 - Diagnostics no longer shows a half-filled page on the first visit: only the loading indicator is visible until everything is ready.
 - Diagnostics links to [SCSKiller](https://github.com/BlueHeisenberg/SCSKiller), a separate app for shader compilation stutter.
 - Small windows and high display scaling: the Interrupts, Diagnostics and Activity pages rearrange their cards instead of cutting texts, and the menu shrinks to icons until the window is wide again.
+- Installer and portable executable are unsigned. [Full release notes](releases/v1.13.0.md).
 
 ## v1.12.0 - One rule for all games, contention ranking and 20 languages
 
