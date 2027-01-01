@@ -34,6 +34,10 @@ namespace ThreadPilot.Core.Tests
             Assert.True(Contrast(ColorOf(brushes, "CoreCellBorderBrush"), background) >= 3);
             Assert.True(Contrast(ColorOf(brushes, "CoreOnFillBrush"), ColorOf(brushes, "CoreFillBrush")) >= 4.5);
             Assert.True(Contrast(ColorOf(brushes, "CoreOnAccentBrush"), ColorOf(brushes, "AccentBrush")) >= 4.5);
+            Assert.True(Contrast(ColorOf(brushes, "CoreOnFillBrush"), ColorOf(brushes, "CoreIdleFillBrush")) >= 4.5);
+
+            // A core strip in force must stand apart from one that is not, by lightness alone.
+            Assert.True(Contrast(ColorOf(brushes, "AccentBrush"), ColorOf(brushes, "CoreIdleFillBrush")) >= 3);
         });
 
         [Theory]
@@ -49,6 +53,7 @@ namespace ThreadPilot.Core.Tests
             var panel = new StackPanel { Margin = new Thickness(20) };
             var window = new Window { Content = panel, Width = 420, Height = 420, Left = -3000, ShowInTaskbar = false, ShowActivated = false, WindowStyle = WindowStyle.None };
             window.Resources.MergedDictionaries.Add(LoadTheme(theme));
+            window.Resources.MergedDictionaries.Add(new Wpf.Ui.Markup.ControlsDictionary());
             window.Resources.MergedDictionaries.Add(new ThreadPilot.Themes.TablePages());
             window.SetResourceReference(Control.BackgroundProperty, "ApplicationBackgroundBrush");
             combo.SetResourceReference(FrameworkElement.StyleProperty, "ValueComboBoxStyle");
@@ -70,6 +75,9 @@ namespace ThreadPilot.Core.Tests
                 Save(window, theme);
 
                 Assert.Equal("High", combo.Text);
+
+                // The value opens with the mouse: WPF-UI's own toggle style must not shrink the button under it to nothing.
+                Assert.NotNull(combo.InputHitTest(new Point(combo.ActualWidth / 2, combo.ActualHeight / 2)));
                 Assert.Contains(Descendants(combo).OfType<TextBlock>(), text => text.Text == "High");
                 combo.SelectedIndex = 0;
                 window.UpdateLayout();

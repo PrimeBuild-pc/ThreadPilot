@@ -26,6 +26,7 @@ namespace ThreadPilot.Core.Tests
             var strip = new CoreStrip { Mode = mode, Map = Map(threads), Cores = cores };
             VisualTreeHelper.SetRootDpi(strip, new DpiScale(scale, scale));
             strip.Resources["CoreFillBrush"] = new SolidColorBrush(Fill);
+            strip.Resources["CoreIdleFillBrush"] = new SolidColorBrush(Fill);
             strip.Resources["CoreCellBorderBrush"] = new SolidColorBrush(Border);
             strip.Resources["AccentBrush"] = new SolidColorBrush(Accent);
             Layout(strip, width);

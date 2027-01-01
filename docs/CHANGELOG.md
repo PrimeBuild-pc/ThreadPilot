@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- The app is black, white and grey in the dark and the light theme: switches, checkboxes, buttons, selections and marks no longer take the Windows accent colour or blue. Colour stays where it carries information: warnings and errors, mask colours, the network and disk graphs and the two captures of a comparison.
 - The capture comparison window says that frame generation changes what its numbers mean: compare runs with the same frame generation setting.
 - Activity lists the power plan changes made by rules: the plan set for a program, the plan put back when no rule asks for another one, and a change Windows refused.
 - Activity and the Diagnostics timeline are now in your language, including the Severity column. Entries written before the language was changed keep their text. Technical details (process ID, rule ID, path) stay in English.
@@ -14,7 +15,7 @@ All notable changes to this project are documented in this file.
 - Fixed memory that kept growing while ThreadPilot was open, also in the tray. Each program started or closed on the PC left about 40 KB behind, so it grew fastest when many short-lived programs ran, such as scripts and builds.
 - Diagnostics: counting processes no longer logs a failed WMI query each time.
 - Processes: coming back to the page keeps the last disk and network values on screen and refreshes them after about a second. Before, both columns stayed empty until the next refresh.
-- Rules: the processor is now the header of one table. Each row shows its cores, CPU priority and plan at a glance, blue marks only what is in force right now, and a row opens in place to be changed. Programs that change the power plan are listed in order of precedence, with the one that decides now and the next one; move them by dragging or with Alt+Up and Alt+Down. A program with both a plan rule and a process rule has one row. Changes wait for **Save**, except the switch and the order; a deleted rule can be put back.
+- Rules: the processor is now the header of one table. Each row shows its cores, CPU priority and plan at a glance, only what is in force right now stands out, and a row opens in place to be changed. Programs that change the power plan are listed in order of precedence, with the one that decides now and the next one; move them by dragging or with Alt+Up and Alt+Down. A program with both a plan rule and a process rule has one row. Changes wait for **Save**, except the switch and the order; a deleted rule can be put back.
 - Power Plans: each plan has its own track of when it was in use since ThreadPilot was opened, and the page says what set the current plan and what happens next, for example which plan follows when a program closes. A plan changed outside ThreadPilot is shown as such. The track starts again each time the app is opened.
 - Settings is one sheet without tabs, with a search box (Ctrl+F). Only what differs from the default stands out, next to its default value, and **Only changed** hides the rest. Changes wait for **Save**, and each one can be undone. No setting was removed or changed.
 - When two plan rules have the same precedence, the one that applies is now always the same: the first by program name.

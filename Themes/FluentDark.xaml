@@ -18,10 +18,10 @@
     <Color x:Key="TextFillColorPrimary">#FFF3F3F3</Color>
     <Color x:Key="TextFillColorSecondary">#FFCFCFCF</Color>
     <Color x:Key="TextFillColorDisabled">#FF7A7A7A</Color>
-    <Color x:Key="SystemAccentColorPrimary">#FF60CDFF</Color>
-    <Color x:Key="SystemAccentColorSecondary">#FF4CC2FF</Color>
-    <Color x:Key="AccentFillColorDefault">#FF0078D4</Color>
-    <Color x:Key="TextOnAccentFillColorPrimary">#FFFFFFFF</Color>
+    <Color x:Key="SystemAccentColorPrimary">#FFF2F2F2</Color>
+    <Color x:Key="SystemAccentColorSecondary">#FFD6D6D6</Color>
+    <Color x:Key="AccentFillColorDefault">#FFB4B4B4</Color>
+    <Color x:Key="TextOnAccentFillColorPrimary">#FF000000</Color>
 
     <SolidColorBrush x:Key="ApplicationBackgroundBrush" Color="{StaticResource ApplicationBackgroundColor}"/>
     <SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrush" Color="{StaticResource SolidBackgroundFillColorBase}"/>
@@ -94,8 +94,10 @@
 
     <!-- Table pages (Rules, Power plans, Settings). Dimmed text is still read: it keeps 4.5:1, unlike disabled text. -->
     <SolidColorBrush x:Key="CoreFillBrush" Color="#FFB4B4B4"/>
+    <!-- A core strip that is not in force: the accent, far brighter or darker, marks the one that is. -->
+    <SolidColorBrush x:Key="CoreIdleFillBrush" Color="#FF808080"/>
     <SolidColorBrush x:Key="CoreOnFillBrush" Color="#FF161616"/>
-    <SolidColorBrush x:Key="CoreOnAccentBrush" Color="#FF00263A"/>
+    <SolidColorBrush x:Key="CoreOnAccentBrush" Color="#FF161616"/>
     <SolidColorBrush x:Key="CoreCellBorderBrush" Color="#FF808080"/>
     <SolidColorBrush x:Key="TimelinePastBrush" Color="#FF8A8A8A"/>
     <SolidColorBrush x:Key="TextTertiaryBrush" Color="#FFA8A8A8"/>
@@ -126,7 +128,7 @@
     <SolidColorBrush x:Key="{x:Static SystemColors.ControlDarkBrushKey}" Color="{StaticResource ControlStrokeColorDefault}"/>
     <SolidColorBrush x:Key="{x:Static SystemColors.ControlDarkDarkBrushKey}" Color="{StaticResource ControlStrokeColorSecondary}"/>
     <SolidColorBrush x:Key="{x:Static SystemColors.GrayTextBrushKey}" Color="{StaticResource TextFillColorDisabled}"/>
-    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="{StaticResource SystemAccentColorPrimary}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#FF4A4A4A"/>
     <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="{StaticResource TextFillColorPrimary}"/>
 
     <Style TargetType="Window">

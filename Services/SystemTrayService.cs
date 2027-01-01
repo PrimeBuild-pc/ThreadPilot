@@ -796,10 +796,6 @@ namespace ThreadPilot.Services
             this.contextMenu.ForeColor = foregroundColor;
 
             ApplyMenuItemTheme(this.contextMenu.Items, renderer, backgroundColor, foregroundColor, disabledColor);
-            if (!SystemInformation.HighContrast && this.updateMenuItem != null)
-            {
-                this.updateMenuItem.ForeColor = this.isDarkTheme ? Color.FromArgb(167, 206, 255) : Color.FromArgb(0, 75, 141);
-            }
         }
 
         private static void ApplyMenuItemTheme(ToolStripItemCollection items, ToolStripRenderer renderer, Color backColor, Color foreColor, Color disabledColor)
