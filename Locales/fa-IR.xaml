@@ -997,6 +997,7 @@
     <sys:String x:Key="CaptureComparison_ChooseStream">یک پردازش و زنجیره تعویض انتخاب کنید.</sys:String>
     <sys:String x:Key="CaptureComparison_ImportCancelled">درون‌برد لغو شد.</sys:String>
     <sys:String x:Key="CaptureComparison_Scale">قله‌های زمان فریم · 0–{0:F1} ms</sys:String>
+    <sys:String x:Key="CaptureComparison_FrameGenNote">تولید فریم معنای این اعداد را تغییر می‌دهد: فریم‌های تولیدشده ممکن است جزو فریم‌ها شمرده شوند. اجراهایی را مقایسه کنید که تنظیم تولید فریم یکسانی دارند.</sys:String>
     <sys:String x:Key="CaptureComparison_Metric">سنجه</sys:String>
     <sys:String x:Key="CaptureComparison_Difference">B در برابر A</sys:String>
     <sys:String x:Key="CaptureComparison_MetricScore">روانی (0–100)</sys:String>

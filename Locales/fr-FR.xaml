@@ -1115,6 +1115,7 @@
     <sys:String x:Key="CaptureComparison_ChooseStream">Choisissez un processus et une swap chain.</sys:String>
     <sys:String x:Key="CaptureComparison_ImportCancelled">Import annulé.</sys:String>
     <sys:String x:Key="CaptureComparison_Scale">Pics de temps d'image · 0–{0:F1} ms</sys:String>
+    <sys:String x:Key="CaptureComparison_FrameGenNote">La génération d’images change le sens de ces chiffres : les images générées peuvent compter comme des images. Comparez des essais avec le même réglage de génération d’images.</sys:String>
     <sys:String x:Key="CaptureComparison_Metric">Mesure</sys:String>
     <sys:String x:Key="CaptureComparison_Difference">B vs A</sys:String>
     <sys:String x:Key="CaptureComparison_MetricScore">Fluidité (0–100)</sys:String>

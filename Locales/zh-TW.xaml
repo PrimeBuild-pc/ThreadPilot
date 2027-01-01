@@ -997,6 +997,7 @@
     <sys:String x:Key="CaptureComparison_ChooseStream">選擇處理程序與交換鏈。</sys:String>
     <sys:String x:Key="CaptureComparison_ImportCancelled">已取消匯入。</sys:String>
     <sys:String x:Key="CaptureComparison_Scale">畫格時間峰值 · 0–{0:F1} ms</sys:String>
+    <sys:String x:Key="CaptureComparison_FrameGenNote">畫格生成會改變這些數值的意義：生成的畫格可能也會計為畫格。請比較畫格生成設定相同的測試。</sys:String>
     <sys:String x:Key="CaptureComparison_Metric">指標</sys:String>
     <sys:String x:Key="CaptureComparison_Difference">B 對 A</sys:String>
     <sys:String x:Key="CaptureComparison_MetricScore">流暢度 (0–100)</sys:String>

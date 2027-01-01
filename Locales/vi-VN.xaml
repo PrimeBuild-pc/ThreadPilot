@@ -997,6 +997,7 @@
     <sys:String x:Key="CaptureComparison_ChooseStream">Chọn tiến trình và swap chain.</sys:String>
     <sys:String x:Key="CaptureComparison_ImportCancelled">Đã hủy nhập.</sys:String>
     <sys:String x:Key="CaptureComparison_Scale">Thời gian khung hình đỉnh · 0–{0:F1} ms</sys:String>
+    <sys:String x:Key="CaptureComparison_FrameGenNote">Tạo khung hình làm thay đổi ý nghĩa của các con số này: khung hình được tạo thêm có thể được tính là khung hình. Hãy so sánh các lần đo có cùng thiết lập tạo khung hình.</sys:String>
     <sys:String x:Key="CaptureComparison_Metric">Chỉ số</sys:String>
     <sys:String x:Key="CaptureComparison_Difference">B so với A</sys:String>
     <sys:String x:Key="CaptureComparison_MetricScore">Độ mượt (0–100)</sys:String>

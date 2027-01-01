@@ -90,6 +90,7 @@
       </Canvas></Viewbox>
      </Border>
      <TextBlock x:Name="Scale" Style="{StaticResource Hint}" Margin="0,4,0,0"/>
+     <TextBlock Text="{DynamicResource CaptureComparison_FrameGenNote}" Style="{StaticResource Hint}" Margin="0,4,0,0"/>
      <TextBlock x:Name="Assessment" Style="{StaticResource Status}" FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" Margin="0,8,0,0"/>
     </StackPanel>
    </Border>

@@ -1115,6 +1115,7 @@
     <sys:String x:Key="CaptureComparison_ChooseStream">Scegli un processo e una swap chain.</sys:String>
     <sys:String x:Key="CaptureComparison_ImportCancelled">Importazione annullata.</sys:String>
     <sys:String x:Key="CaptureComparison_Scale">Picchi dei tempi frame · 0–{0:F1} ms</sys:String>
+    <sys:String x:Key="CaptureComparison_FrameGenNote">La generazione di frame cambia il significato di questi numeri: i frame generati possono contare come frame. Confronta prove con la stessa impostazione di generazione di frame.</sys:String>
     <sys:String x:Key="CaptureComparison_Metric">Metrica</sys:String>
     <sys:String x:Key="CaptureComparison_Difference">B vs A</sys:String>
     <sys:String x:Key="CaptureComparison_MetricScore">Fluidità (0–100)</sys:String>

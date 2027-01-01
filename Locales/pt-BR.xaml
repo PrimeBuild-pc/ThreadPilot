@@ -997,6 +997,7 @@
     <sys:String x:Key="CaptureComparison_ChooseStream">Escolha um processo e uma cadeia de troca.</sys:String>
     <sys:String x:Key="CaptureComparison_ImportCancelled">Importação cancelada.</sys:String>
     <sys:String x:Key="CaptureComparison_Scale">Tempos de quadro de pico · 0–{0:F1} ms</sys:String>
+    <sys:String x:Key="CaptureComparison_FrameGenNote">A geração de quadros muda o significado destes números: quadros gerados podem contar como quadros. Compare execuções com a mesma configuração de geração de quadros.</sys:String>
     <sys:String x:Key="CaptureComparison_Metric">Métrica</sys:String>
     <sys:String x:Key="CaptureComparison_Difference">B vs A</sys:String>
     <sys:String x:Key="CaptureComparison_MetricScore">Fluidez (0–100)</sys:String>

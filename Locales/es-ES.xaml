@@ -1115,6 +1115,7 @@
     <sys:String x:Key="CaptureComparison_ChooseStream">Elige un proceso y una swap chain.</sys:String>
     <sys:String x:Key="CaptureComparison_ImportCancelled">Importación cancelada.</sys:String>
     <sys:String x:Key="CaptureComparison_Scale">Picos de tiempo de fotograma · 0–{0:F1} ms</sys:String>
+    <sys:String x:Key="CaptureComparison_FrameGenNote">La generación de fotogramas cambia el significado de estas cifras: los fotogramas generados pueden contar como fotogramas. Compare pruebas con el mismo ajuste de generación de fotogramas.</sys:String>
     <sys:String x:Key="CaptureComparison_Metric">Métrica</sys:String>
     <sys:String x:Key="CaptureComparison_Difference">B frente a A</sys:String>
     <sys:String x:Key="CaptureComparison_MetricScore">Fluidez (0–100)</sys:String>

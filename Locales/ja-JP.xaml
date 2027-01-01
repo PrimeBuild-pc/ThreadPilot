@@ -997,6 +997,7 @@
     <sys:String x:Key="CaptureComparison_ChooseStream">プロセスとスワップ チェーンを選択してください。</sys:String>
     <sys:String x:Key="CaptureComparison_ImportCancelled">インポートをキャンセルしました。</sys:String>
     <sys:String x:Key="CaptureComparison_Scale">フレーム時間のピーク · 0–{0:F1} ms</sys:String>
+    <sys:String x:Key="CaptureComparison_FrameGenNote">フレーム生成を使うと、これらの数値の意味が変わります。生成されたフレームもフレームとして数えられることがあります。フレーム生成の設定が同じ計測同士を比較してください。</sys:String>
     <sys:String x:Key="CaptureComparison_Metric">指標</sys:String>
     <sys:String x:Key="CaptureComparison_Difference">B と A の比較</sys:String>
     <sys:String x:Key="CaptureComparison_MetricScore">滑らかさ (0–100)</sys:String>
