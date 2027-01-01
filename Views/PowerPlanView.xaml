@@ -86,13 +86,13 @@
         </Style>
     </UserControl.Resources>
 
-    <Grid Margin="24,10,12,0">
+    <Grid Margin="12,12,0,0">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0" Margin="0,0,0,16">
+        <Grid Grid.Row="0" Margin="0,0,12,16">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
@@ -136,7 +136,7 @@
         </Grid>
 
         <ScrollViewer x:Name="PageScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" Focusable="False">
-            <StackPanel x:Name="Sheet" Margin="0,0,8,16">
+            <StackPanel x:Name="Sheet" Margin="0,0,20,16">
 
                 <!-- Windows power mode: on many laptops it counts more than the plan. -->
                 <Grid Margin="8,0,8,18" Visibility="{Binding IsPowerModeSupported, Converter={StaticResource BooleanToVisibilityConverter}}">
@@ -273,7 +273,7 @@
                                             <ColumnDefinition Width="{DynamicResource PlanColumnEnd}"/>
                                         </Grid.ColumnDefinitions>
 
-                                        <Button Style="{StaticResource PlanRadioStyle}"
+                                        <Button x:Name="Radio" Style="{StaticResource PlanRadioStyle}"
                                                 Content="{DynamicResource PowerPlanView_SetActive}"
                                                 Command="{Binding DataContext.SetActivePlanCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                 CommandParameter="{Binding Plan}"
@@ -313,7 +313,7 @@
 
                                         <Grid x:Name="ProgramsCell" Grid.Column="2" Margin="0,4,14,4" Background="Transparent">
                                             <StackPanel VerticalAlignment="Center">
-                                                <ItemsControl ItemsSource="{Binding Programs}" Focusable="False">
+                                                <ItemsControl ItemsSource="{Binding Programs}" Margin="0,0,32,0" Focusable="False">
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate>
                                                             <Button Style="{StaticResource PlanProgramStyle}"
@@ -340,7 +340,7 @@
                                                                             </Style>
                                                                         </Ellipse.Style>
                                                                     </Ellipse>
-                                                                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis">
+                                                                    <TextBlock Text="{Binding Name}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis">
                                                                         <TextBlock.Style>
                                                                             <Style TargetType="TextBlock">
                                                                                 <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
@@ -357,8 +357,16 @@
                                                         </DataTemplate>
                                                     </ItemsControl.ItemTemplate>
                                                 </ItemsControl>
-                                                <TextBlock Text="{Binding MoreText}" Style="{StaticResource RowCaptionStyle}"
-                                                           Visibility="{Binding MoreText, Converter={x:Static converters:StringToVisibilityConverter.Instance}}"/>
+                                                <Button Style="{StaticResource PlanProgramStyle}" Click="More_Click"
+                                                        Visibility="{Binding MoreText, Converter={x:Static converters:StringToVisibilityConverter.Instance}}">
+                                                    <AutomationProperties.Name>
+                                                        <MultiBinding StringFormat="{}{0}: {1}">
+                                                            <Binding Path="MoreText"/>
+                                                            <Binding Path="Name"/>
+                                                        </MultiBinding>
+                                                    </AutomationProperties.Name>
+                                                    <TextBlock Text="{Binding MoreText}" Style="{StaticResource RowCaptionStyle}"/>
+                                                </Button>
                                             </StackPanel>
                                             <Border x:Name="LinkFrame" HorizontalAlignment="Right" VerticalAlignment="Center" CornerRadius="4" Opacity="0"
                                                     Background="{DynamicResource AppBackgroundBrush}">
@@ -392,7 +400,7 @@
                                                    PreviewKeyDown="Confirm_KeyDown">
                                             <ui:Button x:Name="Keep" DockPanel.Dock="Right" Margin="8,0,0,0" VerticalAlignment="Center"
                                                        Content="{DynamicResource PowerPlanView_Cancel}"
-                                                       IsVisibleChanged="Keep_IsVisibleChanged"
+                                                       IsVisibleChanged="Keep_IsVisibleChanged" Click="Keep_Click"
                                                        Command="{Binding DataContext.CancelDeletePowerPlanCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                        CommandParameter="{Binding}"/>
                                             <ui:Button DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Center"
@@ -487,8 +495,8 @@
                                     <Button x:Name="About" Grid.Column="2" Style="{StaticResource RowIconButtonStyle}" Margin="0,0,8,0"
                                             Visibility="Collapsed"
                                             Command="{Binding DataContext.ShowAntiStutterInfoCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                            AutomationProperties.Name="{DynamicResource PowerPlanView_AntiStutterInfoName}"
-                                            AutomationProperties.HelpText="{DynamicResource PowerPlanView_AntiStutterInfo}">
+                                            CommandParameter="{Binding CStatesOff}"
+                                            AutomationProperties.Name="{DynamicResource PowerPlanView_AntiStutterInfoName}">
                                         <ui:SymbolIcon Symbol="Info16"/>
                                     </Button>
                                     <ui:Button x:Name="Create" Grid.Column="3" Content="{DynamicResource PowerPlanView_Create}" Visibility="Collapsed"
@@ -519,12 +527,15 @@
                                     <Setter TargetName="Create" Property="Command"
                                             Value="{Binding DataContext.CreateAntiStutterPlanCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
                                     <Setter TargetName="About" Property="Visibility" Value="Visible"/>
+                                    <Setter TargetName="About" Property="AutomationProperties.HelpText" Value="{DynamicResource PowerPlanView_AntiStutterInfo}"/>
                                     <Setter TargetName="Import" Property="Visibility" Value="Collapsed"/>
                                 </DataTrigger>
                                 <DataTrigger Binding="{Binding CStatesOff}" Value="True">
                                     <Setter TargetName="Create" Property="Visibility" Value="Visible"/>
                                     <Setter TargetName="Create" Property="Command"
                                             Value="{Binding DataContext.CreateCStatesOffPlanCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                                    <Setter TargetName="About" Property="Visibility" Value="Visible"/>
+                                    <Setter TargetName="About" Property="AutomationProperties.HelpText" Value="{DynamicResource PowerPlanView_CStatesOffInfo}"/>
                                     <Setter TargetName="Import" Property="Visibility" Value="Collapsed"/>
                                 </DataTrigger>
                                 <DataTrigger Binding="{Binding IsPreset}" Value="False">

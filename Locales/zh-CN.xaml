@@ -1955,6 +1955,7 @@
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU 始终 100%（关闭 C-States）：温度和功耗更高。</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">关于防卡顿计划</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">作用：复制当前电源计划，让处理器保持 100%、关闭核心停放，并要求优先性能。同时关闭该计划的节能：USB、PCI Express、磁盘、无线网卡、屏幕、睡眠和休眠。&#10;&#10;单独的“关闭设备节能”按钮会阻止 Windows 关闭 USB、网络等设备。它一直生效，而不只是游戏运行时，直到你恢复为止。&#10;&#10;不要期待：平均 FPS 不会提高，还可能略低。发热和耗电增加，电池续航缩短。&#10;&#10;它解决特定情况下的特定问题，例如 Fiesta Online 拥挤大厅地图上的卡顿。当普通 Windows 计划仍有明显卡顿或帧时间不稳时再试，并对比开启前后。</sys:String>
+    <sys:String x:Key="PowerPlanView_CStatesOffInfo" xml:space="preserve">作用：复制当前电源计划并关闭 C-States，使核心永不休眠，处理器保持 100%。同时关闭该计划的节能功能。&#10;&#10;电脑即使空闲也会明显更热、更耗电。&#10;&#10;创建后不会自动启用。</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerOff" xml:space="preserve">关闭设备节能</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">阻止 Windows 为节能而关闭 USB、网络等设备。一直生效，直到恢复。</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">恢复设备节能</sys:String>

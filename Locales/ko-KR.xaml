@@ -1955,6 +1955,7 @@
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU 항상 100%(C-States 끔): 발열과 전력 소모가 늘어납니다.</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">Anti-stutter 계획 정보</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">하는 일: 현재 전원 계획의 복사본을 만들어 코어 파킹을 끄고 프로세서를 100%로 유지하며 성능 우선을 요청합니다. 해당 계획의 절전 기능(USB, PCI Express, 디스크, 무선 어댑터, 화면, 절전 모드, 최대 절전 모드)도 끕니다.&#10;&#10;별도의 “장치 절전 끄기” 버튼은 Windows가 USB, 네트워크 등의 장치를 끄지 못하게 합니다. 게임 중뿐 아니라 복원할 때까지 항상 적용됩니다.&#10;&#10;기대하지 말 것: 평균 FPS는 높아지지 않으며 약간 낮아질 수 있습니다. 발열과 전력 소모가 늘고 배터리 사용 시간이 줄어듭니다.&#10;&#10;특정 상황의 특정 문제를 해결합니다. 예를 들면 Fiesta Online의 붐비는 로비 맵에서 생기는 끊김입니다. 일반 Windows 계획에서 눈에 띄는 끊김이나 불규칙한 프레임 타임이 남을 때 시험하고, 적용 전후를 비교하세요.</sys:String>
+    <sys:String x:Key="PowerPlanView_CStatesOffInfo" xml:space="preserve">기능: 현재 전원 계획의 복사본을 C-States를 끈 상태로 만들어 코어가 쉬지 않고 프로세서가 100%로 유지됩니다. 해당 계획의 절전 기능도 끕니다.&#10;&#10;유휴 상태에서도 PC가 훨씬 뜨거워지고 전력을 더 씁니다.&#10;&#10;만들어도 활성화되지는 않습니다.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerOff" xml:space="preserve">장치 절전 끄기</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">Windows가 절전을 위해 USB, 네트워크 등의 장치를 끄지 못하게 합니다. 복원할 때까지 항상 적용됩니다.</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">장치 절전 복원</sys:String>

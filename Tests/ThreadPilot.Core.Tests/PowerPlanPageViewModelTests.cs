@@ -274,6 +274,43 @@ namespace ThreadPilot.Core.Tests
         private static ProcessPowerPlanAssociation Rule(string program, int priority, string plan) =>
             new(program + ".exe", plan, plan) { Priority = priority, Id = program };
 
+        [Fact]
+        public async Task TheSentence_WithTheNextPlanDeleted_SaysThePlanStays_AndDrawsNoNextStretch()
+        {
+            var page = await Page.OpenAsync(rules => rules[1] = Rule("editor", 2, "00000000-0000-0000-0000-00000000dead"));
+
+            Assert.Equal("If you close game, the plan does not change: the one it would use no longer exists", page.ViewModel.Detail);
+            Assert.Null(page.ViewModel.ForecastPlanGuid);
+        }
+
+        [Fact]
+        public async Task ARowWithThreeRules_ShowsTheOneDecidingNow_AndKeepsTheOthersByPrecedence()
+        {
+            var page = await Page.OpenAsync(rules => rules.AddRange([Rule("tool", 9, Turbo), Rule("zz", 0, Turbo)]));
+            var row = page.Row(Turbo);
+
+            Assert.Equal("game", Assert.Single(row.Programs).Name);
+            Assert.Equal("Others: 2", row.MoreText);
+            Assert.Equal(["tool", "zz"], row.Others.Select(program => program.Name));
+            Assert.Equal("tool, closed. Open the rule", row.Others[0].AccessibleName);
+        }
+
+        [Theory]
+        [InlineData(false, "What the Anti-stutter plan does.", AntiStutterPreset.PlanName)]
+        [InlineData(true, "What the plan without C-States does.", AntiStutterPreset.CStatesOffPlanName)]
+        public void EachPreset_ExplainsItself(bool cStatesOff, string message, string title)
+        {
+            (string, string)? shown = null;
+            var viewModel = new PowerPlanViewModel(NullLogger<PowerPlanViewModel>.Instance, new Mock<IPowerPlanService>().Object)
+            {
+                ShowInfo = (text, name) => shown = (text, name),
+            };
+
+            viewModel.ShowAntiStutterInfoCommand.Execute(cStatesOff);
+
+            Assert.Equal((message, title), shown);
+        }
+
         private sealed class Page
         {
             private readonly DateTimeOffset start = new(2027, 1, 1, 12, 0, 0, TimeSpan.Zero);

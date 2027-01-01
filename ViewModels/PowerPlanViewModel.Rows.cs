@@ -27,6 +27,10 @@ namespace ThreadPilot.ViewModels
 
         public ObservableCollection<PlanProgram> Programs { get; } = new();
 
+        /// <summary>Gets or sets the rules asking for the plan that the row does not show, by precedence.</summary>
+        [ObservableProperty]
+        private IReadOnlyList<PlanProgram> others = [];
+
         [ObservableProperty]
         private PowerPlanModel? plan;
 

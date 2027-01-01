@@ -317,9 +317,11 @@ namespace ThreadPilot.ViewModels
             AppMessageBox.Show(message, title, System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
 
         [RelayCommand]
-        private void ShowAntiStutterInfo() => this.ShowInfo(
-            UiText.Text("PowerPlanView_AntiStutterInfo", "What the Anti-stutter plan does."),
-            AntiStutterPreset.PlanName);
+        private void ShowAntiStutterInfo(bool? cStatesOff) => this.ShowInfo(
+            cStatesOff == true
+                ? UiText.Text("PowerPlanView_CStatesOffInfo", "What the plan without C-States does.")
+                : UiText.Text("PowerPlanView_AntiStutterInfo", "What the Anti-stutter plan does."),
+            AntiStutterPreset.NameFor(cStatesOff == true));
 
         [RelayCommand]
         private async Task TurnOffDevicePowerSaving()

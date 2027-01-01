@@ -1955,6 +1955,7 @@
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU を常に100%（C-States オフ）：発熱と消費電力が増えます。</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">Anti-stutter プランについて</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">内容: 現在の電源プランのコピーを作り、コアパーキングをオフにしてプロセッサを 100% に保ち、パフォーマンス優先を指定します。そのプランの省電力（USB、PCI Express、ディスク、無線アダプター、画面、スリープ、休止状態）もオフにします。&#10;&#10;別のボタン「デバイスの省電力をオフ」は、Windows が USB やネットワークなどのデバイスの電源を切るのを止めます。ゲーム中だけでなく、元に戻すまで常に有効です。&#10;&#10;期待できないこと: 平均 FPS は上がらず、わずかに下がることがあります。発熱と消費電力が増え、バッテリー駆動時間は短くなります。&#10;&#10;特定の場面の特定の問題を解決します。たとえば Fiesta Online の混雑したロビーマップでのカクつきです。通常の Windows プランで目に見えるカクつきやフレームタイムの乱れが残るときに試し、有無を比較してください。</sys:String>
+    <sys:String x:Key="PowerPlanView_CStatesOffInfo" xml:space="preserve">内容: 現在の電源プランをコピーして C-States を無効にし、コアを休ませず、プロセッサを 100% に保ちます。そのプランの省電力機能も無効にします。&#10;&#10;アイドル時でも発熱と消費電力が大きく増えます。&#10;&#10;作成しても有効にはなりません。</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerOff" xml:space="preserve">デバイスの省電力をオフ</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerOffTooltip" xml:space="preserve">省電力のために Windows が USB やネットワークなどのデバイスの電源を切るのを止めます。元に戻すまで常に有効です。</sys:String>
     <sys:String x:Key="PowerPlanView_DevicePowerRestore" xml:space="preserve">デバイスの省電力を元に戻す</sys:String>

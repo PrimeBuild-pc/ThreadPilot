@@ -1,5 +1,7 @@
 namespace ThreadPilot.Views
 {
+    using System;
+    using System.Collections.Specialized;
     using System.Linq;
     using System.Windows;
     using System.Windows.Automation;
@@ -18,6 +20,18 @@ namespace ThreadPilot.Views
             this.InitializeComponent();
             this.PageScroll.ScrollChanged += (_, _) => this.PinColumnHeader();
             this.SizeChanged += (_, e) => this.ApplyWidth(e.NewSize.Width < NarrowWidth);
+            this.DataContextChanged += (_, e) =>
+            {
+                if (e.OldValue is PowerPlanViewModel old)
+                {
+                    old.Rows.CollectionChanged -= this.Rows_Changed;
+                }
+
+                if (e.NewValue is PowerPlanViewModel current)
+                {
+                    current.Rows.CollectionChanged += this.Rows_Changed;
+                }
+            };
         }
 
         public PowerPlanView(PowerPlanViewModel viewModel)
@@ -49,6 +63,65 @@ namespace ThreadPilot.Views
             this.ColumnHeaderShift.Y = Math.Max(0, this.PageScroll.VerticalOffset - natural);
         }
 
+        internal static string? RuleUnderFocus(object? focused) =>
+            focused is FrameworkElement { DataContext: PlanProgram program } ? program.RuleId : null;
+
+        /// <summary>Focuses the control <paramref name="name"/> of the row at <paramref name="index"/>, or of the nearest one before it.</summary>
+        internal static void FocusNear(ItemsControl rows, int index, string name)
+        {
+            rows.UpdateLayout();
+            for (var i = Math.Min(index, rows.Items.Count - 1); i >= 0; i--)
+            {
+                if (rows.ItemContainerGenerator.ContainerFromIndex(i) is ContentPresenter row
+                    && rows.ItemTemplate.FindName(name, row) is UIElement { IsVisible: true } control)
+                {
+                    control.Focus();
+                    return;
+                }
+            }
+        }
+
+        private void FocusAfterUpdate(int index, string name) =>
+            this.Dispatcher.BeginInvoke(() => FocusNear(this.PlanRows, index, name));
+
+        // A row that leaves while asking was deleted: the focus goes to the plan that took its place.
+        private void Rows_Changed(object? sender, NotifyCollectionChangedEventArgs e)
+        {
+            if (e.Action == NotifyCollectionChangedAction.Remove && e.OldItems?[0] is PlanRow { IsAsking: true })
+            {
+                this.FocusAfterUpdate(e.OldStartingIndex, "Radio");
+            }
+        }
+
+        private void Keep_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is FrameworkElement { DataContext: PlanRow row })
+            {
+                this.FocusAfterUpdate(this.PlanRows.Items.IndexOf(row), "Trash");
+            }
+        }
+
+        private void More_Click(object sender, RoutedEventArgs e)
+        {
+            if (this.ViewModel is not { } viewModel || sender is not Button { DataContext: PlanRow row } button)
+            {
+                return;
+            }
+
+            var menu = new ContextMenu { PlacementTarget = button, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+            foreach (var program in row.Others)
+            {
+                menu.Items.Add(new MenuItem
+                {
+                    Header = new TextBlock { Text = program.AccessibleName },
+                    Command = viewModel.OpenRuleCommand,
+                    CommandParameter = program,
+                });
+            }
+
+            menu.IsOpen = true;
+        }
+
         private void Program_Point(object sender, RoutedEventArgs e)
         {
             if (this.ViewModel is { } viewModel && sender is FrameworkElement { DataContext: PlanProgram program })
@@ -61,7 +134,7 @@ namespace ThreadPilot.Views
         {
             if (this.ViewModel is { } viewModel && sender is UIElement { IsKeyboardFocused: false, IsMouseOver: false })
             {
-                viewModel.PointedRuleId = null;
+                viewModel.PointedRuleId = RuleUnderFocus(Keyboard.FocusedElement);
             }
         }
 
@@ -106,14 +179,12 @@ namespace ThreadPilot.Views
             }
 
             var menu = new ContextMenu { PlacementTarget = button, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
-            if (!off)
+            menu.Items.Add(new MenuItem
             {
-                menu.Items.Add(new MenuItem
-                {
-                    Header = UiText.Text("PowerPlanView_WhatItDoes", "What it does"),
-                    Command = viewModel.ShowAntiStutterInfoCommand,
-                });
-            }
+                Header = UiText.Text("PowerPlanView_WhatItDoes", "What it does"),
+                Command = viewModel.ShowAntiStutterInfoCommand,
+                CommandParameter = off,
+            });
 
             menu.Items.Add(new MenuItem
             {
@@ -137,6 +208,7 @@ namespace ThreadPilot.Views
             if (e.Key == Key.Escape && this.ViewModel is { } viewModel && sender is FrameworkElement { DataContext: PlanRow row })
             {
                 viewModel.CancelDeletePowerPlanCommand.Execute(row);
+                this.FocusAfterUpdate(this.PlanRows.Items.IndexOf(row), "Trash");
                 e.Handled = true;
             }
         }

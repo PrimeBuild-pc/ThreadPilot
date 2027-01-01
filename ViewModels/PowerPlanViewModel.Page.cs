@@ -164,7 +164,10 @@ namespace ThreadPilot.ViewModels
                 }
 
                 var plan = plans[key];
-                var asking = PowerPlanRuleSelection.InPrecedence(rules.Where(rule => Same(rule.PowerPlanGuid, key))).ToList();
+                // The rule deciding now comes first, the others by precedence.
+                var asking = PowerPlanRuleSelection.InPrecedence(rules.Where(rule => Same(rule.PowerPlanGuid, key)))
+                    .OrderByDescending(rule => rule.Id == winner?.Id)
+                    .ToList();
                 var shown = asking.Count > 2 ? asking.Take(1).ToList() : asking;
                 row.Plan = plan;
                 row.Name = plan.Name;
@@ -177,7 +180,7 @@ namespace ThreadPilot.ViewModels
                 row.MoreText = asking.Count > shown.Count
                     ? UiText.Text("PowerPlanView_MorePrograms", "Others: {0}", asking.Count - shown.Count)
                     : string.Empty;
-                Sync(row.Programs, shown, program => program.RuleId, rule => rule.Id, rule => new PlanProgram(rule.Id), (program, rule) =>
+                void Fill(PlanProgram program, ProcessPowerPlanAssociation rule)
                 {
                     program.Name = ProgramName(rule);
                     program.IsEnabled = rule.IsEnabled;
@@ -187,7 +190,15 @@ namespace ThreadPilot.ViewModels
                         : !rule.IsEnabled ? UiText.Text("PowerPlanView_ProgramOff", "{0}, rule off. Open the rule", program.Name)
                         : program.IsOpen ? UiText.Text("PowerPlanView_ProgramOpen", "{0}, open. Open the rule", program.Name)
                         : UiText.Text("PowerPlanView_ProgramClosed", "{0}, closed. Open the rule", program.Name);
-                });
+                }
+
+                Sync(row.Programs, shown, program => program.RuleId, rule => rule.Id, rule => new PlanProgram(rule.Id), Fill);
+                row.Others = asking.Skip(shown.Count).Select(rule =>
+                {
+                    var program = new PlanProgram(rule.Id);
+                    Fill(program, rule);
+                    return program;
+                }).ToList();
                 row.LinkChoices = rules
                     .Where(rule => !Same(rule.PowerPlanGuid, key))
                     .Select(rule => new PlanLink(
