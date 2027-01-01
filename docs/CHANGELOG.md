@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- Rules: a screen reader no longer says to choose a plan first when the rule already has one.
 - Diagnostics: the filter, the sort order and the tables now have a name for screen readers.
 - Diagnostics: counting processes no longer logs a failed WMI query each time.
 - Processes: coming back to the page keeps the last disk and network values on screen and refreshes them after about a second. Before, both columns stayed empty until the next refresh.

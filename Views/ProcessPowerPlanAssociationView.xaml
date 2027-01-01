@@ -175,7 +175,7 @@
                     <TextBlock Style="{StaticResource RowCaptionStyle}" Margin="0,6,0,0" Text="{DynamicResource Rules_EnergyMode}"/>
                     <ComboBox Style="{StaticResource ValueComboBoxStyle}" ItemsSource="{Binding DataContext.PowerModeOptions, ElementName=Page}"
                               SelectedValuePath="Value" SelectedValue="{Binding ModeChoice}" ToolTip="{Binding SelectedItem.Label, RelativeSource={RelativeSource Self}}" AutomationProperties.Name="{DynamicResource Rules_EnergyMode}"
-                              IsEnabled="{Binding CanChooseMode}" AutomationProperties.HelpText="{DynamicResource Rules_ModeNeedsPlan}"/>
+                              IsEnabled="{Binding CanChooseMode}"/>
                     <TextBlock Style="{StaticResource ModeNeedsPlan}" Text="{DynamicResource Rules_ModeNeedsPlan}"/>
                 </StackPanel>
                 </StackPanel>
