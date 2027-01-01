@@ -790,6 +790,22 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal("Saved rule exists: Game.exe rule", viewModel.SelectedProcessSummary.RuleStatusText);
         }
 
+        [Fact]
+        public void LanguageChange_RewritesTheSelectedProcessPanel()
+        {
+            var italian = false;
+            var localization = new Mock<ILocalizationService>();
+            localization.Setup(service => service.GetString(It.IsAny<string>()))
+                .Returns((string key) => italian && key == "ProcessSummary_SelectedProcessFormat" ? "Processo: {0} ({1})" : key);
+            var viewModel = CreateViewModel(CreateProcessService().Object, localizationService: localization.Object);
+            viewModel.SelectedProcess = CreateProcess();
+
+            italian = true;
+            localization.Raise(service => service.LanguageChanged += null, localization.Object, "it-IT");
+
+            Assert.Equal("Processo: Game.exe (42)", viewModel.SelectedProcessSummary.ProcessTitle);
+        }
+
         private static Mock<IProcessService> CreateProcessService()
         {
             var processService = new Mock<IProcessService>(MockBehavior.Loose);
@@ -907,7 +923,8 @@ namespace ThreadPilot.Core.Tests
             IActivityAuditService? activityAuditService = null,
             IVirtualizedProcessService? virtualizedProcessService = null,
             IProcessIoSampler? processIoSampler = null,
-            IProcessAttentionService? processAttentionService = null)
+            IProcessAttentionService? processAttentionService = null,
+            ILocalizationService? localizationService = null)
         {
             if (virtualizedProcessService == null)
             {
@@ -948,7 +965,8 @@ namespace ThreadPilot.Core.Tests
                 clipboardSetter: clipboardSetter,
                 executableLocationOpener: executableLocationOpener,
                 processIoSampler: processIoSampler,
-                processAttentionService: processAttentionService);
+                processAttentionService: processAttentionService,
+                localizationService: localizationService);
         }
 
         private static ProcessModel CreateProcess(

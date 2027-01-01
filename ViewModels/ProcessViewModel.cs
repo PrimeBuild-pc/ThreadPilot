@@ -282,6 +282,16 @@ namespace ThreadPilot.ViewModels
                 SystemTweaksService.IsPowerThrottlingOff);
             this.SelectedProcessSummary.PropertyChanged += this.OnSelectedProcessSummaryChanged;
 
+            if (localizationService != null)
+            {
+                // These texts are built in code: without this they keep the old language until another process is selected.
+                localizationService.LanguageChanged += (_, _) =>
+                {
+                    this.UpdatePendingChanges();
+                    this.UpdateSelectedProcessSummary(this.SelectedProcess);
+                };
+            }
+
             if (persistentRuleStore != null)
             {
                 persistentRuleStore.Changed += (_, _) => TaskSafety.FireAndForget(
