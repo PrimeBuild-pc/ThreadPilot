@@ -6,6 +6,10 @@ namespace ThreadPilot
 
     public partial class MainWindow
     {
+        private const double NarrowWindowWidth = 960;
+
+        private bool narrowWindow;
+
         // Puts the menu and the window back the way the user left them. A position that is now
         // off-screen (unplugged monitor) is pulled back by EnsureDashboardVisibleOnScreen at startup.
         private void RestoreUiState()
@@ -17,8 +21,20 @@ namespace ThreadPilot
             this.RootNavigation.Loaded += (_, _) =>
                 (this.RootNavigation.Template.FindName("PART_ToggleButton", this.RootNavigation) as FrameworkElement)
                     ?.SetResourceReference(AutomationProperties.NameProperty, "MainWindow_PrimaryNavigation");
-            this.RootNavigation.PaneOpened += (_, _) => UiStateStore.Update(s => s with { NavigationPaneOpen = true });
-            this.RootNavigation.PaneClosed += (_, _) => UiStateStore.Update(s => s with { NavigationPaneOpen = false });
+            this.RootNavigation.PaneOpened += (_, _) => UiStateStore.Update(s => this.narrowWindow ? s : s with { NavigationPaneOpen = true });
+            this.RootNavigation.PaneClosed += (_, _) => UiStateStore.Update(s => this.narrowWindow ? s : s with { NavigationPaneOpen = false });
+
+            // In a narrow window the open menu leaves too little room for the pages: it shrinks to its icons, and
+            // the user's own choice, which is what gets saved, comes back when the window is wide again.
+            this.SizeChanged += (_, e) =>
+            {
+                var narrow = e.NewSize.Width < NarrowWindowWidth;
+                if (narrow != this.narrowWindow)
+                {
+                    this.narrowWindow = narrow;
+                    this.RootNavigation.IsPaneOpen = !narrow && UiStateStore.Current.NavigationPaneOpen;
+                }
+            };
 
             if (state.WindowWidth is > 0 && state.WindowHeight is > 0 && state.WindowLeft.HasValue && state.WindowTop.HasValue)
             {

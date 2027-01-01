@@ -48,7 +48,9 @@
         </Style>
     </UserControl.Resources>
 
-    <Grid Margin="12">
+    <!-- The lists share the height of the page; in a short window the page scrolls instead of hiding them. -->
+    <ScrollViewer x:Name="PageScroll" Margin="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <Grid x:Name="Page" Height="{Binding ViewportHeight, ElementName=PageScroll}" MinHeight="460" Margin="0,0,12,0" SizeChanged="Page_SizeChanged">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -62,13 +64,15 @@
         <Grid Grid.Row="0" Margin="0,0,0,12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="2*"/>
             </Grid.ColumnDefinitions>
-            <StackPanel>
-                <TextBlock Text="{DynamicResource LogViewerView_Title}" Style="{StaticResource PageTitleTextStyle}" Margin="0,0,0,4"/>
-                <TextBlock Text="{DynamicResource LogViewerView_Subtitle}" Style="{StaticResource PageSubtitleTextStyle}"/>
-            </StackPanel>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="{DynamicResource LogViewerView_Title}" Style="{StaticResource PageTitleTextStyle}" Margin="0,0,0,4"/>
+            <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{DynamicResource LogViewerView_Subtitle}" Style="{StaticResource PageSubtitleTextStyle}"/>
+            <WrapPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top">
                 <ui:Button Icon="{ui:SymbolIcon ArrowClockwise24}"
                            Content="{DynamicResource LogViewerView_Refresh}"
                            Command="{Binding RefreshLogsCommand}"
@@ -77,12 +81,12 @@
                 <ui:Button Icon="{ui:SymbolIcon ArrowDownload24}"
                            Content="{DynamicResource LogViewerView_ExportActivity}"
                            Command="{Binding ExportLogsCommand}"
-                           Margin="8,0,0,0"/>
+                           Margin="8,0,0,4"/>
                 <ui:Button Icon="{ui:SymbolIcon Broom24}"
                            Content="{DynamicResource LogViewerView_ClearDisplay}"
                            Command="{Binding ClearLogsCommand}"
-                           Margin="8,0,0,0"/>
-            </StackPanel>
+                           Margin="8,0,0,4"/>
+            </WrapPanel>
         </Grid>
 
         <!-- Every filter applies as soon as it changes. -->
@@ -90,46 +94,65 @@
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="12"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="12"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="12"/>
-                    <ColumnDefinition Width="136"/>
-                    <ColumnDefinition Width="12"/>
-                    <ColumnDefinition Width="136"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <TextBlock Text="{DynamicResource LogViewerView_Search}" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,4"/>
-                <TextBox Grid.Row="1" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
-                         AutomationProperties.Name="{DynamicResource LogViewerView_SearchAutomationName}"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-                <TextBlock Grid.Column="2" Text="{DynamicResource LogViewerView_HeaderCategory}" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,4"/>
-                <ComboBox Grid.Row="1" Grid.Column="2" ItemsSource="{Binding AvailableCategories}"
-                          SelectedItem="{Binding SelectedCategory}"
-                          ItemTemplate="{StaticResource ActivityTextTemplate}"
-                          ItemContainerStyle="{StaticResource ActivityTextItemStyle}"
-                          AutomationProperties.Name="{DynamicResource LogViewerView_CategoryFilterAutomationName}"/>
+                    <TextBlock Text="{DynamicResource LogViewerView_Search}" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,4"/>
+                    <TextBox Grid.Row="1" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             AutomationProperties.Name="{DynamicResource LogViewerView_SearchAutomationName}"/>
 
-                <TextBlock Grid.Column="4" Text="{DynamicResource LogViewerView_LevelLabel}" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,4"/>
-                <ComboBox Grid.Row="1" Grid.Column="4" ItemsSource="{Binding AvailableLogLevels}"
-                          SelectedItem="{Binding SelectedLogLevel}"
-                          ItemTemplate="{StaticResource ActivityTextTemplate}"
-                          ItemContainerStyle="{StaticResource ActivityTextItemStyle}"
-                          AutomationProperties.Name="{DynamicResource LogViewerView_LevelFilterAutomationName}"/>
+                    <TextBlock Grid.Column="2" Text="{DynamicResource LogViewerView_HeaderCategory}" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,4"/>
+                    <ComboBox Grid.Row="1" Grid.Column="2" ItemsSource="{Binding AvailableCategories}"
+                              SelectedItem="{Binding SelectedCategory}"
+                              ItemTemplate="{StaticResource ActivityTextTemplate}"
+                              ItemContainerStyle="{StaticResource ActivityTextItemStyle}"
+                              AutomationProperties.Name="{DynamicResource LogViewerView_CategoryFilterAutomationName}"/>
 
-                <!-- Language on the box itself: it writes its text before it can inherit the window's language. -->
-                <TextBlock Grid.Column="6" Text="{DynamicResource LogViewerView_From}" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,4"/>
-                <DatePicker Grid.Row="1" Grid.Column="6" Language="{DynamicResource AppXmlLanguage}" SelectedDate="{Binding FromDate}" SelectedDateFormat="Short"
-                            AutomationProperties.Name="{DynamicResource LogViewerView_FromDateAutomationName}"/>
+                    <TextBlock Grid.Column="4" Text="{DynamicResource LogViewerView_LevelLabel}" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,4"/>
+                    <ComboBox Grid.Row="1" Grid.Column="4" ItemsSource="{Binding AvailableLogLevels}"
+                              SelectedItem="{Binding SelectedLogLevel}"
+                              ItemTemplate="{StaticResource ActivityTextTemplate}"
+                              ItemContainerStyle="{StaticResource ActivityTextItemStyle}"
+                              AutomationProperties.Name="{DynamicResource LogViewerView_LevelFilterAutomationName}"/>
+                </Grid>
 
-                <TextBlock Grid.Column="8" Text="{DynamicResource LogViewerView_To}" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,4"/>
-                <DatePicker Grid.Row="1" Grid.Column="8" Language="{DynamicResource AppXmlLanguage}" SelectedDate="{Binding ToDate}" SelectedDateFormat="Short"
-                            AutomationProperties.Name="{DynamicResource LogViewerView_ToDateAutomationName}"/>
+                <Grid x:Name="DateFilters" Grid.Column="1" Margin="12,0,0,0" HorizontalAlignment="Left">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="136"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="136"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Language on the box itself: it writes its text before it can inherit the window's language. -->
+                    <TextBlock Grid.Column="0" Text="{DynamicResource LogViewerView_From}" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,4"/>
+                    <DatePicker Grid.Row="1" Grid.Column="0" Language="{DynamicResource AppXmlLanguage}" SelectedDate="{Binding FromDate}" SelectedDateFormat="Short"
+                                AutomationProperties.Name="{DynamicResource LogViewerView_FromDateAutomationName}"/>
+
+                    <TextBlock Grid.Column="2" Text="{DynamicResource LogViewerView_To}" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,4"/>
+                    <DatePicker Grid.Row="1" Grid.Column="2" Language="{DynamicResource AppXmlLanguage}" SelectedDate="{Binding ToDate}" SelectedDateFormat="Short"
+                                AutomationProperties.Name="{DynamicResource LogViewerView_ToDateAutomationName}"/>
+                </Grid>
             </Grid>
         </Border>
 
@@ -151,7 +174,7 @@
                       HeadersVisibility="Column"
                       GridLinesVisibility="Horizontal"
                       KeyboardNavigation.TabNavigation="Once"
-                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                      ScrollViewer.HorizontalScrollBarVisibility="Auto"
                       BorderThickness="1"
                       AutomationProperties.Name="{DynamicResource LogViewerView_EntryListAutomationName}">
                 <DataGrid.Columns>
@@ -159,23 +182,24 @@
                                         Binding="{Binding Timestamp, Converter={x:Static local:ActivityTimeConverter.Instance}}"
                                         CellStyle="{StaticResource TabStopCellStyle}"
                                         Width="Auto"
-                                        MinWidth="150"/>
+                                        MinWidth="140"/>
                     <DataGridTextColumn Header="{helpers:ColumnText LogViewerView_HeaderStatus}"
                                         Binding="{local:ActivityText Status}"
                                         SortMemberPath="Status"
                                         ElementStyle="{StaticResource ActivityStatusTextStyle}"
                                         Width="Auto"
-                                        MinWidth="100"/>
+                                        MinWidth="70"/>
                     <DataGridTextColumn Header="{helpers:ColumnText LogViewerView_HeaderCategory}"
                                         Binding="{local:ActivityText Category}"
                                         SortMemberPath="Category"
                                         ElementStyle="{StaticResource TrimmedTextStyle}"
-                                        Width="140"/>
+                                        Width="140"
+                                        MinWidth="90"/>
                     <DataGridTextColumn Header="{helpers:ColumnText LogViewerView_HeaderMessage}"
                                         Binding="{Binding Message}"
                                         ElementStyle="{StaticResource TrimmedTextStyle}"
                                         Width="*"
-                                        MinWidth="100"/>
+                                        MinWidth="85"/>
                     <!-- Marks the entries with more to read in the panel below. -->
                     <DataGridTemplateColumn Header="{helpers:ColumnText LogViewerView_HeaderDetails}"
                                             SortMemberPath="HasDetails"
@@ -347,4 +371,5 @@
             </StackPanel>
         </Expander>
     </Grid>
+    </ScrollViewer>
 </UserControl>
