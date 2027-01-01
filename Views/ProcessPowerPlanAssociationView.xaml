@@ -1,51 +1,56 @@
 <UserControl x:Class="ThreadPilot.Views.ProcessPowerPlanAssociationView"
+             x:Name="Page"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:views="clr-namespace:ThreadPilot.Views"
              xmlns:converters="clr-namespace:ThreadPilot.Converters"
-             xmlns:local="clr-namespace:ThreadPilot.Views"
-             xmlns:helpers="clr-namespace:ThreadPilot.Helpers"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
              mc:Ignorable="d"
-             d:DesignHeight="800" d:DesignWidth="1200">
+             d:DesignHeight="800" d:DesignWidth="1100">
 
+    <!-- One table: the programs on the left, then their cores, priority, plan and switch. A row opens where it is. -->
     <UserControl.Resources>
-        <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter"/>
+        <converters:InverseBoolToVisibilityConverter x:Key="NotVisible"/>
+        <converters:StringToVisibilityConverter x:Key="TextVisible"/>
 
-        <!-- Text inside a check box or a button: it wraps, and it fades with the control. The page text style fixes the
-             colour, so without this a control that is off looks like one that is on. -->
-        <Style x:Key="FieldTextStyle" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
-            <Setter Property="TextWrapping" Value="Wrap"/>
+        <!-- The columns, narrower in a small window (code-behind). -->
+        <GridLength x:Key="ColPosition">32</GridLength>
+        <GridLength x:Key="ColName">168</GridLength>
+        <GridLength x:Key="ColPriority">144</GridLength>
+        <GridLength x:Key="ColPlan">196</GridLength>
+        <GridLength x:Key="ColSwitch">40</GridLength>
+        <Thickness x:Key="Gap">0,0,14,0</Thickness>
+
+        <!-- Where the core editor goes: in the strip column, or below the row when the numbers would not fit there. -->
+        <sys:Int32 x:Key="EditorRow">1</sys:Int32>
+        <sys:Int32 x:Key="EditorColumn">2</sys:Int32>
+        <sys:Int32 x:Key="EditorSpan">1</sys:Int32>
+
+        <Style x:Key="NameStyle" TargetType="TextBlock" BasedOn="{StaticResource RowNameStyle}">
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
             <Style.Triggers>
-                <Trigger Property="IsEnabled" Value="False">
-                    <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}"/>
-                </Trigger>
+                <DataTrigger Binding="{Binding IsOn}" Value="False">
+                    <Setter Property="Foreground" Value="{DynamicResource TextDimmedBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsOpen}" Value="True">
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                </DataTrigger>
             </Style.Triggers>
         </Style>
 
-        <Style x:Key="EditorSectionStyle" TargetType="TextBlock" BasedOn="{StaticResource FieldLabelStyle}">
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Margin" Value="0,12,0,0"/>
-        </Style>
-
-        <!-- The box lines up with the fields and with the column title: the default style indents it. -->
-        <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
-            <Setter Property="Padding" Value="0,5,0,6"/>
-        </Style>
-
-        <!-- Table text wraps, so names stay whole in a narrow window too. -->
-        <Style x:Key="CellTextStyle" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Style x:Key="ValueTextStyle" TargetType="TextBlock" BasedOn="{StaticResource RowNameStyle}">
             <Setter Property="TextWrapping" Value="Wrap"/>
-            <Setter Property="Margin" Value="0,4"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsOn}" Value="False">
+                    <Setter Property="Foreground" Value="{DynamicResource TextDimmedBrush}"/>
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
 
-        <!-- One line under it, close to it; what does not fit is in the tooltip. -->
-        <Style x:Key="CellDetailStyle" TargetType="TextBlock" BasedOn="{StaticResource DescriptionStyle}">
-            <Setter Property="Margin" Value="0,-4,0,4"/>
-            <Setter Property="TextWrapping" Value="NoWrap"/>
-            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
-            <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+        <Style x:Key="CaptionStyle" TargetType="TextBlock" BasedOn="{StaticResource RowCaptionStyle}">
             <Style.Triggers>
                 <Trigger Property="Text" Value="">
                     <Setter Property="Visibility" Value="Collapsed"/>
@@ -53,905 +58,672 @@
             </Style.Triggers>
         </Style>
 
-        <!-- Screen readers name an entry with ToString, which for a mask is not the text shown. -->
-        <Style x:Key="MaskItemStyle" TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
-            <Setter Property="AutomationProperties.Name" Value="{Binding Name}"/>
+        <!-- A closed row centres its cells; an open one lines them up at the top. -->
+        <Style x:Key="CellStyle" TargetType="FrameworkElement">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsOpen}" Value="True">
+                    <Setter Property="VerticalAlignment" Value="Top"/>
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
 
-        <!-- Tab enters a table on the last cell used and leaves it at once. For that every cell must take the focus from
-             Tab, and the cells of a row must not be a Tab group of their own, which is what their panel makes them. -->
-        <Style x:Key="RuleRowStyle" TargetType="DataGridRow" BasedOn="{StaticResource DefaultDataGridRowStyle}">
-            <Setter Property="ItemsPanel">
+        <!-- Blue only while the rule is the one in charge, and always with its words. -->
+        <Style x:Key="PlanStateStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionStyle}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsDeciding}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+
+        <Style x:Key="Field" TargetType="DockPanel">
+            <Setter Property="Margin" Value="0,0,14,2"/>
+            <Setter Property="MinHeight" Value="32"/>
+        </Style>
+
+        <Style x:Key="ChoiceStyle" TargetType="ToggleButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
+            <Setter Property="Margin" Value="0,0,4,4"/>
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource TableFocusVisualStyle}"/>
+            <Setter Property="Template">
                 <Setter.Value>
-                    <ItemsPanelTemplate>
-                        <DataGridCellsPanel KeyboardNavigation.TabNavigation="Continue"/>
-                    </ItemsPanelTemplate>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Frame" Background="{DynamicResource RowHoverBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                                BorderThickness="1" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource TextPrimaryBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource CoreCellBorderBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
 
-        <Style x:Key="EnabledCellStyle" TargetType="DataGridCell" BasedOn="{StaticResource TabStopCellStyle}">
-            <Setter Property="AutomationProperties.Name" Value="{DynamicResource MasksView_Enabled}"/>
-            <EventSetter Event="KeyDown" Handler="EnabledCell_KeyDown"/>
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding IsEnabled}" Value="False">
-                    <Setter Property="AutomationProperties.Name" Value="{DynamicResource Rules_StatusDisabled}"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
+        <!-- The core editor of the open row, with the ready-made choices under it. -->
+        <DataTemplate x:Key="CoreEditorTemplate">
+            <StackPanel Margin="0,8,0,4">
+                <views:CoreStrip Mode="Edit" Map="{Binding DataContext.Map, ElementName=Page}" Cores="{Binding Cores}" SavedCores="{Binding SavedCores}"
+                                 IsLive="{Binding IsLive}" IsDimmed="{Binding IsOn, Converter={StaticResource InverseBooleanConverter}}"
+                                 Loaded="EditorStrip_Loaded" CoresEdited="EditorStrip_CoresEdited"
+                                 AutomationProperties.Name="{Binding AccessibleName}"/>
+                <WrapPanel Margin="0,6,0,0">
+                    <ItemsControl ItemsSource="{Binding Presets}" Focusable="False">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <ToggleButton Style="{StaticResource ChoiceStyle}" Content="{Binding Name}" IsChecked="{Binding IsCurrent, Mode=OneWay}" Click="Preset_Click"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button Style="{StaticResource FlatButtonStyle}" Click="SavedMasks_Click"
+                            AutomationProperties.Name="{DynamicResource Rules_SavedMasks}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{DynamicResource Rules_SavedMasks}"/>
+                            <ui:SymbolIcon Symbol="ChevronDown12" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </WrapPanel>
+            </StackPanel>
+        </DataTemplate>
 
-        <Style x:Key="WithSavedRuleStyle" TargetType="FrameworkElement">
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding SelectedSavedProcessRule}" Value="{x:Null}">
-                    <Setter Property="Visibility" Value="Collapsed"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
+        <DataTemplate x:Key="PriorityEditorTemplate">
+            <ComboBox Style="{StaticResource ValueComboBoxStyle}" ItemsSource="{Binding DataContext.PriorityOptions, ElementName=Page}"
+                      SelectedValuePath="Value" SelectedValue="{Binding PriorityChoice}"
+                      AutomationProperties.Name="{DynamicResource Rules_ColPriority}"/>
+        </DataTemplate>
 
-        <Style x:Key="WithAssociationStyle" TargetType="FrameworkElement">
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding SelectedAssociation}" Value="{x:Null}">
-                    <Setter Property="Visibility" Value="Collapsed"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
+        <DataTemplate x:Key="PlanEditorTemplate">
+            <StackPanel>
+                <ComboBox Style="{StaticResource ValueComboBoxStyle}" ItemsSource="{Binding DataContext.PlanOptions, ElementName=Page}"
+                          SelectedValuePath="Value" SelectedValue="{Binding PlanChoice}" AutomationProperties.Name="{DynamicResource Rules_ColPlan}"/>
+                <TextBlock Style="{StaticResource PlanStateStyle}" Text="{Binding PlanCaption}"/>
+                <StackPanel Visibility="{Binding DataContext.IsPowerModeSupported, ElementName=Page, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <TextBlock Style="{StaticResource RowCaptionStyle}" Margin="0,6,0,0" Text="{DynamicResource Rules_EnergyMode}"/>
+                    <ComboBox Style="{StaticResource ValueComboBoxStyle}" ItemsSource="{Binding DataContext.PowerModeOptions, ElementName=Page}"
+                              SelectedValuePath="Value" SelectedValue="{Binding ModeChoice}" AutomationProperties.Name="{DynamicResource Rules_EnergyMode}"/>
+                </StackPanel>
+            </StackPanel>
+        </DataTemplate>
 
-        <Style x:Key="OneProgramStyle" TargetType="StackPanel">
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding SelectedSavedProcessRule.Source.AppliesToAllGames}" Value="True">
-                    <Setter Property="Visibility" Value="Collapsed"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
+        <!-- Everything the row can do beyond cores, priority and plan. -->
+        <DataTemplate x:Key="MoreTemplate">
+            <Border BorderThickness="0,1,0,0" BorderBrush="{DynamicResource RowSeparatorBrush}" Margin="0,4,0,4" Padding="0,10,0,0">
+                <StackPanel>
+                    <views:FieldGrid MinColumnWidth="250">
+                        <DockPanel Style="{StaticResource Field}">
+                            <TextBlock Style="{StaticResource FieldLabel}" Width="128" Text="{DynamicResource Rules_Memory}"/>
+                            <ComboBox Style="{StaticResource ValueComboBoxStyle}" ItemsSource="{Binding DataContext.MemoryPriorityOptions, ElementName=Page}"
+                                      SelectedValuePath="Value" SelectedValue="{Binding MemoryChoice}" AutomationProperties.Name="{DynamicResource Rules_Memory}"/>
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource Field}">
+                            <TextBlock Style="{StaticResource FieldLabel}" Width="128" Text="{DynamicResource Rules_Io}"/>
+                            <ComboBox Style="{StaticResource ValueComboBoxStyle}" ItemsSource="{Binding DataContext.IoPriorityOptions, ElementName=Page}"
+                                      SelectedValuePath="Value" SelectedValue="{Binding IoChoice}" AutomationProperties.Name="{DynamicResource Rules_Io}"/>
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource Field}">
+                            <TextBlock Style="{StaticResource FieldLabel}" Width="128" Text="{DynamicResource Rules_Efficiency}"/>
+                            <ComboBox Style="{StaticResource ValueComboBoxStyle}" ItemsSource="{Binding DataContext.EfficiencyOptions, ElementName=Page}"
+                                      SelectedValuePath="Value" SelectedValue="{Binding EfficiencyChoice}" AutomationProperties.Name="{DynamicResource Rules_Efficiency}"/>
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource Field}">
+                            <TextBlock Style="{StaticResource FieldLabel}" Width="128" Text="{DynamicResource Rules_Timing}"/>
+                            <ComboBox Style="{StaticResource ValueComboBoxStyle}" SelectedIndex="{Binding TimingIndex}"
+                                      AutomationProperties.Name="{DynamicResource Rules_Timing}" ToolTip="{DynamicResource Rules_TimingHelp}">
+                                <ComboBoxItem Content="{DynamicResource Rules_TimingStart}"/>
+                                <ComboBoxItem Content="{DynamicResource Rules_TimingLoad}"/>
+                                <ComboBoxItem Content="{DynamicResource Rules_TimingWindows}"/>
+                            </ComboBox>
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource Field}" Visibility="{Binding IsUnderLoad, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBlock Style="{StaticResource FieldLabel}" Width="128" Text="{DynamicResource Rules_CpuLoad}"/>
+                            <views:NumberValue Value="{Binding LoadPercent, Mode=TwoWay}" Minimum="1" Maximum="100" Format="{DynamicResource Rules_AboveFormat}"
+                                               AutomationProperties.Name="{DynamicResource Rules_CpuLoad}"/>
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource Field}" Visibility="{Binding IsUnderLoad, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBlock Style="{StaticResource FieldLabel}" Width="128" Text="{DynamicResource Rules_ForAtLeast}"/>
+                            <views:NumberValue Value="{Binding LoadSeconds, Mode=TwoWay}" Minimum="10" Maximum="3600" Format="{DynamicResource Rules_SecondsFormat}"
+                                               AutomationProperties.Name="{DynamicResource Rules_ForAtLeast}"/>
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource Field}" Visibility="{Binding IsUnderLoad, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBlock Style="{StaticResource FieldLabel}" Width="128" Text="{DynamicResource Rules_AboveThreshold}"/>
+                            <ComboBox Style="{StaticResource ValueComboBoxStyle}" SelectedIndex="{Binding LoadModeIndex}" AutomationProperties.Name="{DynamicResource Rules_AboveThreshold}">
+                                <ComboBoxItem Content="{DynamicResource Rules_PreviewOnly}"/>
+                                <ComboBoxItem Content="{DynamicResource Rules_Acts}"/>
+                            </ComboBox>
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource Field}">
+                            <TextBlock Style="{StaticResource FieldLabel}" Width="128" Text="{DynamicResource Rules_PcSleep}"/>
+                            <ComboBox Style="{StaticResource ValueComboBoxStyle}" SelectedIndex="{Binding SleepIndex}" AutomationProperties.Name="{DynamicResource Rules_PcSleep}">
+                                <ComboBoxItem Content="{DynamicResource Rules_SleepAllowed}"/>
+                                <ComboBoxItem Content="{DynamicResource Rules_SleepBlocked}"/>
+                            </ComboBox>
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource Field}" Visibility="{Binding IsAllGames, Converter={StaticResource NotVisible}}">
+                            <TextBlock Style="{StaticResource FieldLabel}" Width="128" Text="{DynamicResource Rules_AppliesTo}"/>
+                            <ComboBox Style="{StaticResource ValueComboBoxStyle}" SelectedIndex="{Binding ScopeIndex}" IsEnabled="{Binding HasPath}"
+                                      AutomationProperties.Name="{DynamicResource Rules_AppliesTo}">
+                                <ComboBoxItem Content="{DynamicResource Rules_AnyPath}"/>
+                                <ComboBoxItem Content="{DynamicResource Rules_ThisPath}"/>
+                            </ComboBox>
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource Field}">
+                            <TextBlock Style="{StaticResource FieldLabel}" Width="128" Text="{DynamicResource Rules_Assignment}"/>
+                            <ComboBox Style="{StaticResource ValueComboBoxStyle}" ItemsSource="{Binding DataContext.AssignmentOptions, ElementName=Page}"
+                                      SelectedValuePath="Value" SelectedValue="{Binding AssignmentChoice}" AutomationProperties.Name="{DynamicResource Rules_Assignment}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel ToolTip="{Binding Help}">
+                                            <TextBlock Text="{Binding Label}"/>
+                                            <views:AssignmentGlyph Mode="{Binding Value}" Margin="0,3,0,0" HorizontalAlignment="Left"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource Field}">
+                            <TextBlock Style="{StaticResource FieldLabel}" Width="128" Text="{DynamicResource Rules_Recheck}"/>
+                            <views:NumberValue Value="{Binding RecheckSeconds, Mode=TwoWay}" Minimum="0" Maximum="3600" IsEnabled="{Binding CanRecheck}"
+                                               Format="{DynamicResource Rules_RecheckFormat}" NoneText="{DynamicResource Rules_Never}"
+                                               AutomationProperties.Name="{DynamicResource Rules_Recheck}"/>
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource Field}">
+                            <TextBlock Style="{StaticResource FieldLabel}" Width="128" Text="{DynamicResource Rules_Color}"/>
+                            <Grid HorizontalAlignment="Left">
+                                <ToggleButton x:Name="ColorButton" Style="{StaticResource ValueToggleStyle}" AutomationProperties.Name="{DynamicResource Rules_Color}">
+                                    <TextBlock>
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="{Binding Color}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Color}" Value="{x:Null}">
+                                                        <Setter Property="Text" Value="{DynamicResource Rules_NoColor}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </ToggleButton>
+                                <Popup IsOpen="{Binding IsChecked, ElementName=ColorButton, Mode=TwoWay}" PlacementTarget="{Binding ElementName=ColorButton}"
+                                       StaysOpen="False" AllowsTransparency="True">
+                                    <Border Padding="12" Margin="0,2,8,8" MaxWidth="320" Background="{DynamicResource PopupBackgroundBrush}"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6">
+                                        <views:ColorTagPicker Color="{Binding Color, Mode=TwoWay}"/>
+                                    </Border>
+                                </Popup>
+                            </Grid>
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource Field}">
+                            <TextBlock Style="{StaticResource FieldLabel}" Width="128" Text="{DynamicResource Rules_Note}"/>
+                            <TextBox Text="{Binding Note, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="False" MinHeight="32"
+                                     AutomationProperties.Name="{DynamicResource Rules_Note}"/>
+                        </DockPanel>
+                        <DockPanel Style="{StaticResource Field}" Visibility="{Binding IsAllGames, Converter={StaticResource NotVisible}}">
+                            <TextBlock Style="{StaticResource FieldLabel}" Width="128" Text="{DynamicResource Rules_ProgramName}"/>
+                            <TextBox Text="{Binding ProgramName, UpdateSourceTrigger=PropertyChanged}" MinHeight="32"
+                                     AutomationProperties.Name="{DynamicResource Rules_ProgramName}"/>
+                        </DockPanel>
+                    </views:FieldGrid>
+
+                    <DockPanel Margin="0,2,0,0" Visibility="{Binding HasPath, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource FlatButtonStyle}" Content="{DynamicResource Rules_ClearPath}" Click="ClearPath_Click"/>
+                        <TextBlock Style="{StaticResource CaptionStyle}" Text="{Binding ProgramPath}" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <WrapPanel Margin="-12,0,0,0">
+                        <Button Style="{StaticResource FlatButtonStyle}" Content="{DynamicResource Rules_Browse}" CommandParameter="{Binding}"
+                                Command="{Binding DataContext.BrowseExecutableCommand, ElementName=Page}"
+                                Visibility="{Binding IsAllGames, Converter={StaticResource NotVisible}}"/>
+                        <Button Style="{StaticResource FlatButtonStyle}" Content="{DynamicResource Rules_OpenPrograms}" Click="OpenPrograms_Click"
+                                Visibility="{Binding IsAllGames, Converter={StaticResource NotVisible}}"/>
+                        <Button Style="{StaticResource FlatButtonStyle}" Content="{DynamicResource Rules_SaveAsNew}" CommandParameter="{Binding}"
+                                Command="{Binding DataContext.SaveAsNewCommand, ElementName=Page}" IsEnabled="{Binding HasPlan}"
+                                Visibility="{Binding IsAllGames, Converter={StaticResource NotVisible}}"/>
+                        <Button Style="{StaticResource FlatButtonStyle}" Content="{DynamicResource Rules_ApplyNow}" CommandParameter="{Binding}"
+                                Command="{Binding DataContext.ApplyNowCommand, ElementName=Page}" IsEnabled="{Binding CanApplyNow}"/>
+                    </WrapPanel>
+                    <TextBlock Style="{StaticResource CaptionStyle}" Text="{Binding OverriddenText}"/>
+                    <TextBlock Style="{StaticResource CaptionStyle}" Text="{Binding StateDetails, TargetNullValue=''}"/>
+                    <TextBlock Style="{StaticResource CaptionStyle}" Text="{Binding UpdatedText}"/>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="OpenRowTemplate">
+            <StackPanel>
+                <DockPanel Margin="0,6,0,8">
+                    <ToggleButton DockPanel.Dock="Left" Style="{StaticResource ValueToggleStyle}" Margin="0,0,16,0" VerticalAlignment="Top"
+                                  IsChecked="{Binding IsMoreOpen}" Content="{DynamicResource Rules_MoreOptions}"/>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                        <Button Style="{StaticResource FlatButtonStyle}" Content="{DynamicResource Rules_Delete}" CommandParameter="{Binding}"
+                                Command="{Binding DataContext.DeleteRowCommand, ElementName=Page}" Click="Delete_Click"
+                                Visibility="{Binding IsNew, Converter={StaticResource NotVisible}}"/>
+                        <Button Margin="6,0,0,0" MinHeight="32" Content="{DynamicResource Rules_Cancel}" CommandParameter="{Binding}"
+                                Command="{Binding DataContext.CancelRowCommand, ElementName=Page}" IsEnabled="{Binding IsDirty}"/>
+                        <Button Margin="6,0,0,0" MinHeight="32" Content="{DynamicResource Rules_Save}" CommandParameter="{Binding}" x:Name="SaveButton"
+                                Command="{Binding DataContext.SaveRowCommand, ElementName=Page}">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CanSave}" Value="False">
+                                            <Setter Property="IsEnabled" Value="False"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </StackPanel>
+                    <WrapPanel VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="{Binding SayText}" AutomationProperties.LiveSetting="Polite"/>
+                        <Button Style="{StaticResource LinkButtonStyle}" Content="{Binding MoveAboveText}" CommandParameter="{Binding}"
+                                Command="{Binding DataContext.MoveAboveBlockerCommand, ElementName=Page}"
+                                Visibility="{Binding MoveAboveText, Converter={StaticResource TextVisible}}"/>
+                    </WrapPanel>
+                </DockPanel>
+
+                <ContentControl Content="{Binding}" Focusable="False">
+                    <ContentControl.Style>
+                        <Style TargetType="ContentControl">
+                            <Setter Property="ContentTemplate" Value="{x:Null}"/>
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsMoreOpen}" Value="True">
+                                    <Setter Property="ContentTemplate" Value="{StaticResource MoreTemplate}"/>
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ContentControl.Style>
+                </ContentControl>
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="RowTemplate">
+            <Border x:Name="Row" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource RowSeparatorBrush}" Padding="8,0"
+                    MouseLeftButtonUp="Row_MouseLeftButtonUp" ContextMenuOpening="Row_ContextMenuOpening" PreviewKeyDown="Row_PreviewKeyDown">
+                <Border.ContextMenu>
+                    <ContextMenu/>
+                </Border.ContextMenu>
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource RowHoverBrush}"/>
+                            </Trigger>
+                            <DataTrigger Binding="{Binding IsOpen}" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource RowOpenBrush}"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="{DynamicResource ColPosition}"/>
+                        <ColumnDefinition Width="{DynamicResource ColName}"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="{DynamicResource ColPriority}"/>
+                        <ColumnDefinition Width="{DynamicResource ColPlan}"/>
+                        <ColumnDefinition Width="{DynamicResource ColSwitch}"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" MinHeight="44"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- The place in the order, which is the precedence; drag it to change it. -->
+                    <Border Background="Transparent" Margin="0,4" VerticalAlignment="Top" MinHeight="36" Cursor="SizeNS"
+                            ToolTip="{DynamicResource Rules_DragHandle}" MouseLeftButtonDown="Grip_MouseDown" MouseMove="Grip_MouseMove"
+                            MouseLeftButtonUp="Grip_MouseUp" LostMouseCapture="Grip_LostCapture">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Position}" Value="0">
+                                        <Setter Property="Visibility" Value="Hidden"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock Text="{Binding Position}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    </Border>
+
+                    <Button x:Name="NameButton" Grid.Column="1" Margin="{DynamicResource Gap}" Padding="0,5" Style="{StaticResource CellStyle}"
+                            HorizontalContentAlignment="Stretch" Command="{Binding DataContext.ToggleOpenCommand, ElementName=Page}"
+                            CommandParameter="{Binding}" AutomationProperties.Name="{Binding AccessibleName}" Tag="name">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <Button.FocusVisualStyle>
+                            <Style>
+                                <Setter Property="Control.Template">
+                                    <Setter.Value>
+                                        <ControlTemplate>
+                                            <Rectangle Margin="-2,0" RadiusX="5" RadiusY="5" StrokeThickness="2" Stroke="{DynamicResource TextPrimaryBrush}"/>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Button.FocusVisualStyle>
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource NameStyle}" Text="{Binding Name}" ToolTip="{Binding ProgramPath}"/>
+                            <TextBlock Text="{Binding StateText}" ToolTip="{Binding StateDetails}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource CaptionStyle}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsError}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource CaptionStyle}" Text="{Binding StateNote}"/>
+                        </StackPanel>
+                    </Button>
+
+                    <views:CoreStrip Grid.Column="2" Mode="Read" Map="{Binding DataContext.Map, ElementName=Page}" Cores="{Binding Cores}" IsLive="{Binding IsLive}"
+                                     IsDimmed="{Binding IsOn, Converter={StaticResource InverseBooleanConverter}}" AutomationProperties.Name="{Binding AccessibleName}">
+                        <views:CoreStrip.Style>
+                            <Style TargetType="views:CoreStrip">
+                                <Setter Property="Margin" Value="0,0,14,0"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsOpen}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </views:CoreStrip.Style>
+                    </views:CoreStrip>
+                    <ContentControl Grid.Row="{DynamicResource EditorRow}" Grid.Column="{DynamicResource EditorColumn}"
+                                    Grid.ColumnSpan="{DynamicResource EditorSpan}" Content="{Binding}" Focusable="False" Margin="{DynamicResource Gap}">
+                        <ContentControl.Style>
+                            <Style TargetType="ContentControl">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsOpen}" Value="True">
+                                        <Setter Property="ContentTemplate" Value="{StaticResource CoreEditorTemplate}"/>
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ContentControl.Style>
+                    </ContentControl>
+
+                    <StackPanel Grid.Column="3" Margin="0,5,14,5" Style="{StaticResource CellStyle}">
+                        <ContentControl Content="{Binding}" Focusable="False">
+                            <ContentControl.Style>
+                                <Style TargetType="ContentControl">
+                                    <Setter Property="ContentTemplate">
+                                        <Setter.Value>
+                                            <DataTemplate>
+                                                <Grid>
+                                                    <TextBlock Style="{StaticResource ValueTextStyle}" Text="{Binding PriorityText}"/>
+                                                    <TextBlock Text="{DynamicResource Rules_Unchanged}">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource RowNameStyle}">
+                                                                <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}"/>
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding PriorityText}" Value="">
+                                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsOpen}" Value="True">
+                                            <Setter Property="ContentTemplate" Value="{StaticResource PriorityEditorTemplate}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ContentControl.Style>
+                        </ContentControl>
+                        <TextBlock Style="{StaticResource CaptionStyle}" Text="{Binding PriorityCaption}"/>
+                    </StackPanel>
+
+                    <ContentControl Grid.Column="4" Margin="0,5,14,5" Content="{Binding}" Focusable="False">
+                        <ContentControl.Style>
+                            <Style TargetType="ContentControl">
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <StackPanel>
+                                                <TextBlock Style="{StaticResource ValueTextStyle}" Text="{Binding PlanText}"
+                                                           Visibility="{Binding HasPlan, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                <TextBlock Style="{StaticResource RowCaptionStyle}" Text="{DynamicResource Rules_Unchanged}"
+                                                           Visibility="{Binding HasPlan, Converter={StaticResource NotVisible}}"/>
+                                                <TextBlock Style="{StaticResource PlanStateStyle}" Text="{Binding PlanCaption}"/>
+                                                <TextBlock Style="{StaticResource CaptionStyle}" Text="{Binding ModeCaption}"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsOpen}" Value="True">
+                                        <Setter Property="ContentTemplate" Value="{StaticResource PlanEditorTemplate}"/>
+                                        <Setter Property="VerticalAlignment" Value="Top"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ContentControl.Style>
+                    </ContentControl>
+
+                    <Decorator Grid.Column="5" Style="{StaticResource CellStyle}">
+                        <ui:ToggleSwitch Style="{StaticResource NeutralToggleSwitchStyle}" Margin="0,4,0,0"
+                                         IsChecked="{Binding IsOn, Mode=OneWay}" CommandParameter="{Binding}"
+                                         Command="{Binding DataContext.ToggleRowCommand, ElementName=Page}" AutomationProperties.Name="{Binding Name}"/>
+                    </Decorator>
+
+                    <ContentControl Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="5" Content="{Binding}" Focusable="False">
+                        <ContentControl.Style>
+                            <Style TargetType="ContentControl">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsOpen}" Value="True">
+                                        <Setter Property="ContentTemplate" Value="{StaticResource OpenRowTemplate}"/>
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ContentControl.Style>
+                    </ContentControl>
+                </Grid>
+            </Border>
+        </DataTemplate>
     </UserControl.Resources>
 
-    <Grid Margin="12">
+    <Grid x:Name="Root" Margin="24,16,24,0">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Grid Margin="0,0,0,12">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            <StackPanel>
-                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_Title}" Style="{StaticResource PageTitleTextStyle}" Margin="0,0,0,4"/>
-                <TextBlock Text="{Binding PageSummary}" Style="{StaticResource PageSubtitleTextStyle}"/>
+        <DockPanel Margin="0,0,0,10">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                <TextBlock Text="{DynamicResource Rules_Monitoring}" VerticalAlignment="Center" Margin="0,0,10,0"
+                           Foreground="{DynamicResource TextPrimaryBrush}"/>
+                <ui:ToggleSwitch x:Name="MonitoringSwitch" Style="{StaticResource NeutralToggleSwitchStyle}" Margin="0,0,16,0"
+                                 IsChecked="{Binding IsServiceRunning, Mode=OneWay}" Click="Monitoring_Click"
+                                 AutomationProperties.Name="{DynamicResource Rules_Monitoring}" ToolTip="{Binding ServiceStatus}"/>
+                <Button MinHeight="32" Content="{DynamicResource Rules_NewRule}" Click="NewRule_Click"/>
             </StackPanel>
-
-            <!-- Outcome of the last action, away from the buttons at the bottom of the editors. Errors stay until the next message. -->
-            <Border Grid.Column="1"
-                    MaxWidth="400"
-                    VerticalAlignment="Top"
-                    Margin="16,0,0,0"
-                    Padding="10,7"
-                    CornerRadius="{DynamicResource StandardCardCornerRadius}"
-                    BorderThickness="1">
-                <Border.Style>
-                    <Style TargetType="Border">
-                        <Setter Property="Background" Value="{DynamicResource SuccessBackgroundBrush}"/>
-                        <Setter Property="BorderBrush" Value="{DynamicResource SuccessBorderBrush}"/>
-                        <Setter Property="Opacity" Value="{Binding StatusOpacity}"/>
-                        <Setter Property="Visibility" Value="{Binding StatusMessage, Converter={StaticResource StringToVisibilityConverter}}"/>
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding HasError}" Value="True">
-                                <Setter Property="Background" Value="{DynamicResource ErrorBackgroundBrush}"/>
-                                <Setter Property="BorderBrush" Value="{DynamicResource ErrorBorderBrush}"/>
-                                <Setter Property="Opacity" Value="1"/>
-                                <Setter Property="Visibility" Value="Visible"/>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Border.Style>
-                <TextBlock TextWrapping="Wrap"
-                           helpers:LiveRegion.Announce="{Binding Text, RelativeSource={RelativeSource Self}}">
+            <StackPanel>
+                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_Title}" Style="{StaticResource PageTitleTextStyle}"
+                           Margin="0,0,0,2" AutomationProperties.HeadingLevel="Level1"/>
+                <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite">
                     <TextBlock.Style>
-                        <Style TargetType="TextBlock">
-                            <Setter Property="Text" Value="{Binding StatusMessage}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}"/>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource PageSubtitleTextStyle}">
+                            <Setter Property="Visibility" Value="Collapsed"/>
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding HasError}" Value="True">
-                                    <Setter Property="Text" Value="{Binding ErrorMessage}"/>
-                                    <Setter Property="Foreground" Value="{DynamicResource ErrorTextBrush}"/>
+                                <DataTrigger Binding="{Binding UndoText}" Value="">
+                                    <Setter Property="Visibility" Value="Visible"/>
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
                     </TextBlock.Style>
                 </TextBlock>
-            </Border>
+                <WrapPanel Visibility="{Binding UndoText, Converter={StaticResource TextVisible}}">
+                    <TextBlock Style="{StaticResource PageSubtitleTextStyle}" Text="{Binding UndoText}" VerticalAlignment="Center"
+                               Margin="0,0,8,0" AutomationProperties.LiveSetting="Polite"/>
+                    <Button x:Name="UndoButton" Style="{StaticResource LinkButtonStyle}" MinHeight="20" Content="{DynamicResource Rules_Undo}"
+                            Command="{Binding UndoDeleteCommand}"/>
+                </WrapPanel>
+                <TextBlock Style="{StaticResource CaptionStyle}" Text="{Binding ErrorMessage, TargetNullValue=''}" Foreground="{DynamicResource WarningTextBrush}"
+                           AutomationProperties.LiveSetting="Assertive"
+                           Visibility="{Binding HasError, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                <TextBlock Style="{StaticResource CaptionStyle}" Text="{Binding SavedRulesReviewMessage}" Foreground="{DynamicResource WarningTextBrush}"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- The header stays while the rows scroll: its strip counts the open programs on each core. -->
+        <Grid x:Name="Header" Grid.Row="1" Margin="8,0,8,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="{DynamicResource ColPosition}"/>
+                <ColumnDefinition Width="{DynamicResource ColName}"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="{DynamicResource ColPriority}"/>
+                <ColumnDefinition Width="{DynamicResource ColPlan}"/>
+                <ColumnDefinition Width="{DynamicResource ColSwitch}"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="1" Style="{StaticResource TableHeaderTextStyle}" Text="{DynamicResource Rules_ColProgram}" Margin="{DynamicResource Gap}"/>
+            <StackPanel Grid.Column="2" Margin="{DynamicResource Gap}" VerticalAlignment="Bottom">
+                <TextBlock x:Name="Legend" Style="{StaticResource RowCaptionStyle}" Text="{DynamicResource Rules_OpenPerCore}" TextWrapping="NoWrap"
+                           TextTrimming="CharacterEllipsis"/>
+                <Canvas x:Name="GroupLabels" Height="18" FlowDirection="LeftToRight"/>
+                <views:CoreStrip x:Name="Ruler" Mode="Counts" Focusable="True" Map="{Binding Map}" Counts="{Binding CoreCounts}"
+                                 SizeChanged="Ruler_SizeChanged" AutomationProperties.Name="{DynamicResource Rules_OpenPerCore}"/>
+            </StackPanel>
+            <TextBlock Grid.Column="3" Style="{StaticResource TableHeaderTextStyle}" Text="{DynamicResource Rules_ColPriority}"/>
+            <TextBlock Grid.Column="4" Style="{StaticResource TableHeaderTextStyle}" Text="{DynamicResource Rules_ColPlan}"/>
         </Grid>
 
-        <!-- With monitoring off no rule is applied: said here, not only in the third tab. -->
-        <Border Grid.Row="1"
-                Background="{DynamicResource CardSurfaceBrush}"
-                BorderBrush="{DynamicResource BorderSubtleBrush}"
-                BorderThickness="1"
-                CornerRadius="6"
-                Padding="12,8"
-                Margin="0,0,0,8"
-                Visibility="{Binding IsServiceRunning, Converter={StaticResource InverseBoolToVisibilityConverter}}">
-            <DockPanel>
-                <ui:SymbolIcon Symbol="Warning24" FontSize="18" Margin="0,0,10,0" VerticalAlignment="Center"
-                               Foreground="{DynamicResource WarningTextBrush}"/>
-                <TextBlock Text="{DynamicResource Notification_AutomationMonitoringDisabledMessage}"
-                           TextWrapping="Wrap" VerticalAlignment="Center"/>
-            </DockPanel>
-        </Border>
+        <!-- The scroll bar takes the page margin, not the switches. -->
+        <ScrollViewer x:Name="Scroller" Grid.Row="2" VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,0,-12,0">
+            <Grid x:Name="TableArea" Margin="0,0,12,0">
+                <StackPanel Margin="0,0,0,24">
+                    <StackPanel Visibility="{Binding HasRows, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Grid Background="{DynamicResource GroupHeaderBrush}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <ToggleButton x:Name="PlanGroup" Style="{StaticResource GroupHeaderToggleStyle}" Content="{DynamicResource Rules_GroupPlan}"
+                                          Tag="{Binding PlanRows.Count}"/>
+                            <TextBlock Grid.Column="1" Style="{StaticResource RowCaptionStyle}" Text="{DynamicResource Rules_GroupPlanNote}"
+                                       TextAlignment="Right" VerticalAlignment="Center" Margin="8,0"/>
+                        </Grid>
+                        <StackPanel Visibility="{Binding IsChecked, ElementName=PlanGroup, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <ItemsControl x:Name="PlanList" ItemsSource="{Binding PlanRows}" ItemTemplate="{StaticResource RowTemplate}" Focusable="False"/>
 
-        <TabControl Grid.Row="2" Background="Transparent" BorderThickness="0">
-            <TabControl.Resources>
-                <Style TargetType="TabItem" BasedOn="{StaticResource PageTabItemStyle}"/>
-            </TabControl.Resources>
-
-            <!-- Rules saved from the Processes page -->
-            <TabItem Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRulesHeader}">
-                <Grid Margin="0,12,0,0">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-
-                    <DockPanel Margin="0,0,0,12">
-                        <ui:Button DockPanel.Dock="Right"
-                                   Content="{DynamicResource ProcessPowerPlanAssociationView_AllGamesRuleAdd}"
-                                   ToolTip="{DynamicResource ProcessPowerPlanAssociationView_AllGamesRuleHint}"
-                                   Command="{Binding AddAllGamesRuleCommand}"
-                                   VerticalAlignment="Top"
-                                   Margin="16,0,0,0"/>
-                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRulesDescription}"
-                                   Foreground="{DynamicResource TextSecondaryBrush}"
-                                   TextWrapping="Wrap"
-                                   VerticalAlignment="Center"/>
-                    </DockPanel>
-
-                    <Border Grid.Row="1"
-                            Background="{DynamicResource CardSurfaceBrush}"
-                            BorderBrush="{DynamicResource BorderSubtleBrush}"
-                            BorderThickness="1"
-                            CornerRadius="6"
-                            Padding="12,8"
-                            Margin="0,0,0,12"
-                            Visibility="{Binding SavedRulesReviewMessage, Converter={StaticResource StringToVisibilityConverter}}">
-                        <TextBlock Text="{Binding SavedRulesReviewMessage}" TextWrapping="Wrap" FontSize="12"/>
-                    </Border>
-
-                    <Grid Grid.Row="2">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="12"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-
-                        <DataGrid x:Name="SavedRulesTable"
-                                  ItemsSource="{Binding SavedProcessRules}"
-                                  SelectedItem="{Binding SelectedSavedProcessRule, Mode=TwoWay}"
-                                  SizeChanged="SavedRulesTable_SizeChanged"
-                                  RowStyle="{StaticResource RuleRowStyle}"
-                                  CellStyle="{StaticResource TabStopCellStyle}"
-                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRulesHeader}"
-                                  KeyboardNavigation.TabNavigation="Once"
-                                  AutoGenerateColumns="False"
-                                  CanUserAddRows="False"
-                                  IsReadOnly="True"
-                                  GridLinesVisibility="Horizontal"
-                                  HeadersVisibility="Column"
-                                  BorderThickness="1">
-                            <DataGrid.InputBindings>
-                                <KeyBinding Key="Delete"
-                                            Command="{Binding DeleteSavedProcessRuleCommand}"
-                                            CommandParameter="{Binding SelectedSavedProcessRule}"/>
-                            </DataGrid.InputBindings>
-                            <DataGrid.Columns>
-                                <!-- Each star weight equals its MinWidth, so all four reach the minimum together. Otherwise WPF
-                                     stops shrinking them when the first one gets there, and the table scrolls sideways. -->
-                                <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_SavedRuleProcess}"
-                                                    Binding="{Binding ProcessName}"
-                                                    ElementStyle="{StaticResource CellTextStyle}"
-                                                    Width="116*"
-                                                    MinWidth="116"/>
-                                <DataGridTextColumn Header="{helpers:ColumnText LogViewerView_HeaderStatus}"
-                                                    Binding="{Binding Status.Text, Mode=OneWay}"
-                                                    Width="130*"
-                                                    MinWidth="130">
-                                    <DataGridTextColumn.ElementStyle>
-                                        <Style TargetType="TextBlock" BasedOn="{StaticResource CellTextStyle}">
-                                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
-                                            <!-- Exactly two lines, whatever the font: a lower cap leaves room for one and stops the wrapping. -->
-                                            <Setter Property="LineHeight" Value="19"/>
-                                            <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
-                                            <Setter Property="MaxHeight" Value="38"/>
-                                            <Setter Property="ToolTip" Value="{Binding Status.Details}"/>
-                                        </Style>
-                                    </DataGridTextColumn.ElementStyle>
-                                    <!-- Screen readers get the tooltip's details too. -->
-                                    <DataGridTextColumn.CellStyle>
-                                        <Style TargetType="DataGridCell" BasedOn="{StaticResource TabStopCellStyle}">
-                                            <Setter Property="AutomationProperties.Name" Value="{Binding Status.FullText}"/>
-                                        </Style>
-                                    </DataGridTextColumn.CellStyle>
-                                </DataGridTextColumn>
-                                <DataGridTextColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_SavedRuleApplies}"
-                                                    Binding="{Binding Applies}"
-                                                    ElementStyle="{StaticResource CellTextStyle}"
-                                                    Width="116*"
-                                                    MinWidth="116"/>
-                                <DataGridTextColumn x:Name="ModeColumn"
-                                                    Header="{helpers:ColumnText ProcessPowerPlanAssociationView_SavedRuleMode}"
-                                                    Binding="{Binding Mode}"
-                                                    Width="72*"
-                                                    MinWidth="72">
-                                    <DataGridTextColumn.ElementStyle>
-                                        <Style TargetType="TextBlock" BasedOn="{StaticResource CellTextStyle}">
-                                            <!-- Breaks between words only; a word that does not fit ends in an ellipsis. -->
-                                            <Setter Property="TextWrapping" Value="WrapWithOverflow"/>
-                                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
-                                            <Setter Property="ToolTip" Value="{Binding Mode}"/>
-                                        </Style>
-                                    </DataGridTextColumn.ElementStyle>
-                                </DataGridTextColumn>
-                                <DataGridTextColumn x:Name="UpdatedColumn"
-                                                    Header="{helpers:ColumnText ProcessPowerPlanAssociationView_SavedRuleUpdated}"
-                                                    Binding="{Binding UpdatedAt, StringFormat=g}"
-                                                    Width="Auto"/>
-                            </DataGrid.Columns>
-                        </DataGrid>
-
-                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_NoSavedRules}"
-                                   Foreground="{DynamicResource TextSecondaryBrush}"
-                                   TextWrapping="Wrap"
-                                   TextAlignment="Center"
-                                   IsHitTestVisible="False"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"
-                                   MaxWidth="320"
-                                   Margin="18">
-                            <TextBlock.Style>
-                                <Style TargetType="TextBlock">
-                                    <Setter Property="Visibility" Value="Collapsed"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding SavedProcessRules.Count}" Value="0">
-                                            <Setter Property="Visibility" Value="Visible"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
-
-                        <GroupBox Grid.Column="2"
-                                  Width="330"
-                                  Header="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleEditor}">
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="*"/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
-
-                                <TextBlock Text="{DynamicResource Msg_ProcessPowerPlanAssociation_PleaseSelectARuleTo}"
-                                           Foreground="{DynamicResource TextSecondaryBrush}"
-                                           TextWrapping="Wrap">
-                                    <TextBlock.Style>
-                                        <Style TargetType="TextBlock">
-                                            <Setter Property="Visibility" Value="Collapsed"/>
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding SelectedSavedProcessRule}" Value="{x:Null}">
-                                                    <Setter Property="Visibility" Value="Visible"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </TextBlock.Style>
-                                </TextBlock>
-
-                                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                                    <StackPanel Style="{StaticResource WithSavedRuleStyle}" Margin="0,0,12,0">
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="{Binding SelectedSavedProcessRule.ProcessName}" FontWeight="SemiBold"
-                                                       MaxWidth="250" TextWrapping="Wrap"/>
-                                            <Label Style="{StaticResource InfoIconStyle}"
-                                                   Visibility="{Binding SelectedSavedProcessRule.Source.AppliesToAllGames, Converter={StaticResource BoolToVisibilityConverter}, FallbackValue=Collapsed}"
-                                                   AutomationProperties.Name="{Binding SelectedSavedProcessRule.ProcessName}"
-                                                   AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_AllGamesRuleHint}"/>
-                                        </StackPanel>
-                                        <TextBlock Style="{StaticResource DescriptionStyle}"><Run Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleUpdated}"/>: <Run Text="{Binding SelectedSavedProcessRule.UpdatedAt, StringFormat=g, Mode=OneWay}"/></TextBlock>
-
-                                        <CheckBox Content="{DynamicResource MasksView_Enabled}"
-                                                  IsChecked="{Binding SavedRuleIsEnabled, Mode=TwoWay}"
-                                                  Margin="0,8,0,0"/>
-
-                                        <TextBlock Text="{DynamicResource ProcessView_PrioritySection}" Style="{StaticResource EditorSectionStyle}"/>
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuPriority}" Style="{StaticResource FieldLabelStyle}"/>
-                                        <ComboBox ItemsSource="{Binding SavedRulePriorityOptions}"
-                                                  SelectedValuePath="Value"
-                                                  DisplayMemberPath="Label"
-                                                  SelectedValue="{Binding SavedRulePriority, Mode=TwoWay}"
-                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuPriority}"/>
-
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMemoryPriority}" Style="{StaticResource FieldLabelStyle}"/>
-                                        <ComboBox ItemsSource="{Binding SavedRuleMemoryPriorityOptions}"
-                                                  SelectedValuePath="Value"
-                                                  DisplayMemberPath="Label"
-                                                  SelectedValue="{Binding SavedRuleMemoryPriority, Mode=TwoWay}"
-                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMemoryPriority}"/>
-
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleIoPriority}" Style="{StaticResource FieldLabelStyle}"/>
-                                        <ComboBox ItemsSource="{Binding SavedRuleIoPriorityOptions}"
-                                                  SelectedValuePath="Value"
-                                                  DisplayMemberPath="Label"
-                                                  SelectedValue="{Binding SavedRuleIoPriority, Mode=TwoWay}"
-                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleIoPriority}"/>
-
-                                        <StackPanel Style="{StaticResource OneProgramStyle}" Margin="0,12,0,0">
-                                            <CheckBox IsChecked="{Binding SavedRuleWindowsPriority, Mode=TwoWay}"
-                                                      AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleWindowsPriority}"
-                                                      AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint}">
-                                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleWindowsPriority}" Style="{StaticResource FieldTextStyle}"/>
-                                            </CheckBox>
-                                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleWindowsPriorityHint}" Style="{StaticResource DescriptionStyle}"/>
-                                        </StackPanel>
-
-                                        <StackPanel Style="{StaticResource OneProgramStyle}" Margin="0,12,0,0">
-                                            <CheckBox IsChecked="{Binding SavedRuleCpuLoadEnabled, Mode=TwoWay}"
-                                                      AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoad}"
-                                                      AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint}">
-                                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoad}" Style="{StaticResource FieldTextStyle}"/>
-                                            </CheckBox>
-                                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadHint}" Style="{StaticResource DescriptionStyle}"/>
-                                            <StackPanel Visibility="{Binding SavedRuleCpuLoadEnabled, Converter={StaticResource BoolToVisibilityConverter}}">
-                                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent}" Style="{StaticResource FieldLabelStyle}"/>
-                                                <TextBox Text="{Binding SavedRuleCpuLoadPercentText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                         AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadPercent}"/>
-                                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds}" Style="{StaticResource FieldLabelStyle}"/>
-                                                <TextBox Text="{Binding SavedRuleCpuLoadSecondsText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                         AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadSeconds}"/>
-                                                <CheckBox IsChecked="{Binding SavedRuleCpuLoadPreview, Mode=TwoWay}"
-                                                          AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview}"
-                                                          Margin="0,8,0,0">
-                                                    <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuLoadPreview}" Style="{StaticResource FieldTextStyle}"/>
-                                                </CheckBox>
-                                            </StackPanel>
-                                        </StackPanel>
-
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode}" Style="{StaticResource FieldLabelStyle}"
-                                                   ToolTip="{DynamicResource ProcessView_EfficiencyModeTooltip}"/>
-                                        <ComboBox ItemsSource="{Binding SavedRuleEfficiencyModeOptions}"
-                                                  SelectedValuePath="Value"
-                                                  DisplayMemberPath="Label"
-                                                  SelectedValue="{Binding SavedRuleEfficiencyMode, Mode=TwoWay}"
-                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleEfficiencyMode}"
-                                                  ToolTip="{DynamicResource ProcessView_EfficiencyModeTooltip}"/>
-
-                                        <Separator Margin="0,16,0,0"/>
-                                        <TextBlock Text="{DynamicResource ProcessView_CoresSection}" Style="{StaticResource EditorSectionStyle}"/>
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleModeLabel}" Style="{StaticResource FieldLabelStyle}"/>
-                                        <ComboBox ItemsSource="{Binding SavedRuleCpuAssignmentModeOptions}"
-                                                  SelectedValuePath="Value"
-                                                  DisplayMemberPath="Label"
-                                                  SelectedValue="{Binding SavedRuleCpuAssignmentMode, Mode=TwoWay}"
-                                                  ToolTip="{Binding SelectedItem.Help, RelativeSource={RelativeSource Self}}"
-                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleModeLabel}"
-                                                  AutomationProperties.HelpText="{Binding SelectedItem.Help, RelativeSource={RelativeSource Self}}">
-                                            <ComboBox.ItemContainerStyle>
-                                                <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
-                                                    <Setter Property="ToolTip" Value="{Binding Help}"/>
+                            <!-- What happens when none of these is open: saved as soon as it is chosen. -->
+                            <Border BorderThickness="0,0,0,1" BorderBrush="{DynamicResource RowSeparatorBrush}" Padding="8,4">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="{DynamicResource ColPosition}"/>
+                                        <ColumnDefinition Width="{DynamicResource ColName}"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="{DynamicResource ColPriority}"/>
+                                        <ColumnDefinition Width="{DynamicResource ColPlan}"/>
+                                        <ColumnDefinition Width="{DynamicResource ColSwitch}"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="1" Style="{StaticResource RowNameStyle}" TextWrapping="Wrap" VerticalAlignment="Center"
+                                               Margin="0,0,12,0" Text="{DynamicResource Rules_NoneOpen}"/>
+                                    <views:NumberValue Grid.Column="2" VerticalAlignment="Center" Value="{Binding PowerPlanChangeDelayMs, Mode=TwoWay}"
+                                                       Minimum="0" Maximum="2000" Step="50" Format="{DynamicResource Rules_DelayFormat}"
+                                                       AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_ChangeDelay}"/>
+                                    <StackPanel Grid.Column="4" Margin="0,0,14,0" VerticalAlignment="Center">
+                                        <ComboBox Style="{StaticResource ValueComboBoxStyle}" ItemsSource="{Binding DefaultPlanOptions}"
+                                                  SelectedItem="{Binding DefaultPlan}" DisplayMemberPath="Name" TextSearch.TextPath="Name"
+                                                  AutomationProperties.Name="{DynamicResource Rules_ReturnPlan}"/>
+                                        <TextBlock Text="{Binding ReturnPlanCaption}">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock" BasedOn="{StaticResource CaptionStyle}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsReturnPlanInUse}" Value="True">
+                                                            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
                                                 </Style>
-                                            </ComboBox.ItemContainerStyle>
-                                        </ComboBox>
-
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCores}" Style="{StaticResource FieldLabelStyle}"/>
-                                        <TextBlock Text="{Binding SelectedSavedProcessRule.Cores}" FontWeight="SemiBold" TextWrapping="Wrap"/>
-                                        <!-- Masks are only a set of cores: the rule's CPU assignment mode above decides
-                                             whether they become CPU Sets, a hard affinity mask or ideal processors. -->
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMaskLabel}" Style="{StaticResource FieldLabelStyle}"/>
-                                        <Grid>
-                                            <ComboBox ItemsSource="{Binding AvailableCoreMasks}"
-                                                      ItemContainerStyle="{StaticResource MaskItemStyle}"
-                                                      ToolTip="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleEditorHint}"
-                                                      SelectedItem="{Binding SavedRuleCoreMask, Mode=TwoWay}"
-                                                      DisplayMemberPath="Name"
-                                                      AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMaskLabel}"/>
-                                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleMaskPlaceholder}"
-                                                       IsHitTestVisible="False"
-                                                       VerticalAlignment="Center"
-                                                       Margin="12,0,36,0"
-                                                       TextTrimming="CharacterEllipsis"
-                                                       Foreground="{DynamicResource TextSecondaryBrush}">
-                                                <TextBlock.Style>
-                                                    <Style TargetType="TextBlock">
-                                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding SavedRuleCoreMask}" Value="{x:Null}">
-                                                                <Setter Property="Visibility" Value="Visible"/>
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
-                                        </Grid>
-
-                                        <StackPanel IsEnabled="{Binding CanConfigureAffinityVerification}"
-                                                    ToolTip="{DynamicResource Rules_VerifyAffinityHint}"
-                                                    ToolTipService.ShowOnDisabled="True"
-                                                    Margin="0,12,0,0">
-                                            <CheckBox IsChecked="{Binding SavedRuleVerifyAffinityAfterStart, Mode=TwoWay}"
-                                                      AutomationProperties.Name="{DynamicResource Rules_VerifyAffinityAfterStart}">
-                                                <TextBlock Text="{DynamicResource Rules_VerifyAffinityAfterStart}" Style="{StaticResource FieldTextStyle}"/>
-                                            </CheckBox>
-                                            <DockPanel IsEnabled="{Binding SavedRuleVerifyAffinityAfterStart}" Margin="0,4,0,0">
-                                                <TextBox DockPanel.Dock="Right" Width="76" Margin="8,0,0,0"
-                                                         AutomationProperties.Name="{DynamicResource Rules_AffinityDelaySeconds}"
-                                                         Text="{Binding SavedRuleAffinityDelayText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                                <TextBlock Text="{DynamicResource Rules_AffinityDelaySeconds}" Style="{StaticResource FieldTextStyle}" VerticalAlignment="Center"/>
-                                            </DockPanel>
-                                        </StackPanel>
-
-                                        <Separator Margin="0,16,0,12"/>
-                                        <CheckBox IsChecked="{Binding SavedRulePreventSleep, Mode=TwoWay}"
-                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRulePreventSleep}"
-                                                  Margin="0,0,0,12">
-                                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRulePreventSleep}" Style="{StaticResource FieldTextStyle}"/>
-                                        </CheckBox>
-                                        <local:ColorTagPicker Color="{Binding SavedRuleColor, Mode=TwoWay}"/>
+                                            </TextBlock.Style>
+                                        </TextBlock>
                                     </StackPanel>
-                                </ScrollViewer>
-
-                                <StackPanel Grid.Row="1" Style="{StaticResource WithSavedRuleStyle}" Margin="0,12,0,0">
-                                    <TextBlock Text="{DynamicResource Rules_PendingChanges}" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,0,0,8"
-                                               helpers:LiveRegion.Announce="{Binding HasPendingRuleChanges}"
-                                               Visibility="{Binding HasPendingRuleChanges, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                    <WrapPanel>
-                                        <ui:Button Content="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleSave}"
-                                                   Appearance="Primary"
-                                                   Command="{Binding SaveSavedProcessRuleCommand}"
-                                                   Margin="0,0,8,0"/>
-                                        <ui:Button Content="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleDelete}"
-                                                   Command="{Binding DeleteSavedProcessRuleCommand}"
-                                                   CommandParameter="{Binding SelectedSavedProcessRule}"
-                                                   Click="DeleteSavedRule_Click"/>
-                                    </WrapPanel>
-                                </StackPanel>
-                            </Grid>
-                        </GroupBox>
-                    </Grid>
-                </Grid>
-            </TabItem>
-
-            <!-- Rules that switch the power plan -->
-            <TabItem Header="{DynamicResource ProcessPowerPlanAssociationView_RulesHeader}">
-                <Grid Margin="0,12,0,0">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-
-                    <DockPanel Margin="0,0,0,12">
-                        <ui:Button DockPanel.Dock="Right"
-                                   Content="{DynamicResource ProcessPowerPlanAssociationView_NewRule}"
-                                   Command="{Binding NewAssociationCommand}"
-                                   VerticalAlignment="Top"
-                                   Margin="16,0,0,0"/>
-                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_RulePowerPlanHelp}"
-                                   Foreground="{DynamicResource TextSecondaryBrush}"
-                                   TextWrapping="Wrap"
-                                   VerticalAlignment="Center"/>
-                    </DockPanel>
-
-                    <Grid Grid.Row="1">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="12"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-
-                        <DataGrid x:Name="AssociationsTable"
-                                  ItemsSource="{Binding Associations}"
-                                  SelectedItem="{Binding SelectedAssociation}"
-                                  SizeChanged="AssociationsTable_SizeChanged"
-                                  RowStyle="{StaticResource RuleRowStyle}"
-                                  CellStyle="{StaticResource TabStopCellStyle}"
-                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_RulesHeader}"
-                                  KeyboardNavigation.TabNavigation="Once"
-                                  AutoGenerateColumns="False"
-                                  CanUserAddRows="False"
-                                  IsReadOnly="True"
-                                  GridLinesVisibility="Horizontal"
-                                  HeadersVisibility="Column"
-                                  BorderThickness="1">
-                            <DataGrid.InputBindings>
-                                <KeyBinding Key="Delete" Command="{Binding RemoveAssociationCommand}"/>
-                            </DataGrid.InputBindings>
-                            <DataGrid.Columns>
-                                <!-- The keyboard reaches this cell with the arrows and changes it with Space. -->
-                                <DataGridTemplateColumn Header="{helpers:ColumnText MasksView_Enabled}"
-                                                        SortMemberPath="IsEnabled"
-                                                        Width="Auto"
-                                                        CellStyle="{StaticResource EnabledCellStyle}">
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <CheckBox IsChecked="{Binding IsEnabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                      Focusable="False"
-                                                      MinWidth="0"
-                                                      AutomationProperties.Name="{Binding ExecutableName}"/>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                                <DataGridTemplateColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_Executable}"
-                                                        SortMemberPath="ExecutableName"
-                                                        Width="112*"
-                                                        MinWidth="112">
-                                    <DataGridTemplateColumn.CellStyle>
-                                        <Style TargetType="DataGridCell" BasedOn="{StaticResource TabStopCellStyle}">
-                                            <Setter Property="AutomationProperties.Name" Value="{Binding ExecutableName}"/>
-                                            <Setter Property="AutomationProperties.HelpText" Value="{Binding Description}"/>
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding MatchByPath}" Value="True">
-                                                    <Setter Property="AutomationProperties.HelpText">
-                                                        <Setter.Value>
-                                                            <MultiBinding StringFormat="{}{0} {1}">
-                                                                <Binding Path="Description"/>
-                                                                <Binding Path="ExecutablePath"/>
-                                                            </MultiBinding>
-                                                        </Setter.Value>
-                                                    </Setter>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </DataGridTemplateColumn.CellStyle>
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <StackPanel>
-                                                <TextBlock Text="{Binding ExecutableName}" Style="{StaticResource CellTextStyle}"/>
-                                                <TextBlock Text="{Binding Description}" Style="{StaticResource CellDetailStyle}"/>
-                                                <StackPanel Visibility="{Binding MatchByPath, Converter={StaticResource BoolToVisibilityConverter}}">
-                                                    <TextBlock Text="{Binding ExecutablePath}" Style="{StaticResource CellDetailStyle}" FlowDirection="LeftToRight"/>
-                                                </StackPanel>
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                                <DataGridTemplateColumn Header="{helpers:ColumnText ProcessPowerPlanAssociationView_PowerPlan}"
-                                                        SortMemberPath="PowerPlanName"
-                                                        Width="134*"
-                                                        MinWidth="134">
-                                    <DataGridTemplateColumn.CellStyle>
-                                        <Style TargetType="DataGridCell" BasedOn="{StaticResource TabStopCellStyle}">
-                                            <Setter Property="AutomationProperties.Name" Value="{Binding PowerPlanName}"/>
-                                            <Setter Property="AutomationProperties.HelpText" Value="{helpers:PowerModeText PowerModeGuid}"/>
-                                        </Style>
-                                    </DataGridTemplateColumn.CellStyle>
-                                    <DataGridTemplateColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <StackPanel>
-                                                <TextBlock Text="{Binding PowerPlanName}" Style="{StaticResource CellTextStyle}"/>
-                                                <StackPanel Visibility="{Binding DataContext.IsPowerModeSupported, RelativeSource={RelativeSource AncestorType=DataGrid}, Converter={StaticResource BoolToVisibilityConverter}}">
-                                                    <TextBlock Text="{helpers:PowerModeText PowerModeGuid}" Style="{StaticResource CellDetailStyle}" TextWrapping="Wrap"/>
-                                                </StackPanel>
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                                <DataGridTextColumn x:Name="MaskColumn"
-                                                    Header="{helpers:ColumnText ProcessPowerPlanAssociationView_CpuMask}"
-                                                    Binding="{Binding CoreMaskName}"
-                                                    ElementStyle="{StaticResource CellTextStyle}"
-                                                    Width="Auto"
-                                                    MaxWidth="130"/>
-                                <DataGridTextColumn x:Name="CpuPriorityColumn"
-                                                    Header="{helpers:ColumnText ProcessPowerPlanAssociationView_SavedRuleCpuPriority}"
-                                                    Binding="{helpers:PriorityText ProcessPriority}" SortMemberPath="ProcessPriority"
-                                                    ElementStyle="{StaticResource CellTextStyle}"
-                                                    Width="Auto"
-                                                    MaxWidth="120"/>
-                                <DataGridTextColumn x:Name="RulePriorityColumn"
-                                                    Header="{helpers:ColumnText ProcessPowerPlanAssociationView_RulePriority}"
-                                                    Binding="{Binding Priority}"
-                                                    Width="Auto"/>
-                            </DataGrid.Columns>
-                        </DataGrid>
-
-                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_NoRules}"
-                                   Foreground="{DynamicResource TextSecondaryBrush}"
-                                   TextWrapping="Wrap"
-                                   TextAlignment="Center"
-                                   IsHitTestVisible="False"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"
-                                   MaxWidth="320"
-                                   Margin="18">
-                            <TextBlock.Style>
-                                <Style TargetType="TextBlock">
-                                    <Setter Property="Visibility" Value="Collapsed"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding Associations.Count}" Value="0">
-                                            <Setter Property="Visibility" Value="Visible"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
-
-                        <GroupBox Grid.Column="2" Width="330"
-                                  AutomationProperties.Name="{Binding Text, ElementName=AssociationEditorTitle}">
-                            <GroupBox.Header>
-                                <TextBlock x:Name="AssociationEditorTitle">
-                                    <TextBlock.Style>
-                                        <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
-                                            <Setter Property="Text" Value="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleEditor}"/>
-                                            <Setter Property="FontWeight" Value="SemiBold"/>
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding SelectedAssociation}" Value="{x:Null}">
-                                                    <Setter Property="Text" Value="{DynamicResource ProcessPowerPlanAssociationView_NewRule}"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </TextBlock.Style>
-                                </TextBlock>
-                            </GroupBox.Header>
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="*"/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
-
-                                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                                    <StackPanel Margin="0,0,12,0">
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_Executable}"/>
-                                            <Label Style="{StaticResource InfoIconStyle}"
-                                                   AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_Executable}"
-                                                   AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_ExecutableHelp}"/>
-                                        </StackPanel>
-                                        <Border Background="{DynamicResource SurfaceAltBrush}"
-                                                BorderBrush="{DynamicResource BorderSubtleBrush}"
-                                                BorderThickness="1"
-                                                CornerRadius="4"
-                                                Padding="10,6"
-                                                MinHeight="36">
-                                            <DockPanel>
-                                                <ui:Button DockPanel.Dock="Right"
-                                                           Icon="{ui:SymbolIcon Dismiss24}"
-                                                           Appearance="Transparent"
-                                                           Padding="4"
-                                                           Margin="8,0,0,0"
-                                                           VerticalAlignment="Top"
-                                                           Command="{Binding ClearSelectedExecutableCommand}"
-                                                           ToolTip="{DynamicResource ProcessPowerPlanAssociationView_ClearSelectionTooltip}"
-                                                           AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_ClearSelectionTooltip}"
-                                                           Visibility="{Binding NewExecutableName, Converter={StaticResource StringToVisibilityConverter}}"/>
-                                                <StackPanel VerticalAlignment="Center">
-                                                    <TextBlock TextWrapping="Wrap">
-                                                        <TextBlock.Style>
-                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
-                                                                <Setter Property="Text" Value="{Binding NewExecutableName}"/>
-                                                                <Setter Property="FontWeight" Value="SemiBold"/>
-                                                                <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding NewExecutableName}" Value="">
-                                                                        <Setter Property="Text" Value="{DynamicResource Msg_ProcessPowerPlanAssociation_NoExecutableSelected}"/>
-                                                                        <Setter Property="FontWeight" Value="Normal"/>
-                                                                        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
-                                                                    </DataTrigger>
-                                                                </Style.Triggers>
-                                                            </Style>
-                                                        </TextBlock.Style>
-                                                    </TextBlock>
-                                                    <TextBlock Text="{Binding NewExecutablePath}"
-                                                               Style="{StaticResource DescriptionStyle}"
-                                                               FlowDirection="LeftToRight"
-                                                               Visibility="{Binding NewExecutablePath, Converter={StaticResource StringToVisibilityConverter}}"/>
-                                                </StackPanel>
-                                            </DockPanel>
-                                        </Border>
-
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_UseRunningProcess}" Style="{StaticResource FieldLabelStyle}"/>
-                                        <ComboBox ItemsSource="{Binding RunningProcesses}"
-                                                  SelectedItem="{Binding SelectedProcess}"
-                                                  DisplayMemberPath="Name"
-                                                  DropDownOpened="RunningProcesses_DropDownOpened"
-                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_UseRunningProcess}">
-                                            <ComboBox.ItemContainerStyle>
-                                                <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
-                                                    <Setter Property="ToolTip" Value="{Binding ExecutablePath}"/>
-                                                    <Setter Property="AutomationProperties.HelpText" Value="{Binding ExecutablePath}"/>
-                                                </Style>
-                                            </ComboBox.ItemContainerStyle>
-                                        </ComboBox>
-                                        <WrapPanel>
-                                            <ui:Button Command="{Binding UseSelectedProcessForAssociationCommand}"
-                                                       IsEnabled="{Binding SelectedProcess, Converter={StaticResource NullToBoolConverter}}"
-                                                       Margin="0,8,8,0">
-                                                <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_UseSelectedProcess}" Style="{StaticResource FieldTextStyle}"/>
-                                            </ui:Button>
-                                            <ui:Button Content="{DynamicResource ProcessPowerPlanAssociationView_Browse}"
-                                                       Command="{Binding BrowseExecutableCommand}"
-                                                       ToolTip="{DynamicResource ProcessPowerPlanAssociationView_BrowseTooltip}"
-                                                       Margin="0,8,0,0"/>
-                                        </WrapPanel>
-
-                                        <CheckBox IsChecked="{Binding MatchByPath}"
-                                                  ToolTip="{DynamicResource ProcessPowerPlanAssociationView_MatchByPathTooltip}"
-                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_MatchByPath}"
-                                                  AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_MatchByPathTooltip}"
-                                                  Margin="0,8,0,0">
-                                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_MatchByPath}" Style="{StaticResource FieldTextStyle}"/>
-                                        </CheckBox>
-
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_PowerPlan}" Style="{StaticResource FieldLabelStyle}"/>
-                                        <ComboBox ItemsSource="{Binding AvailablePowerPlans}"
-                                                  SelectedItem="{Binding SelectedPowerPlan}"
-                                                  DisplayMemberPath="Name"
-                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_PowerPlan}"/>
-
-                                        <StackPanel Visibility="{Binding IsPowerModeSupported, Converter={StaticResource BoolToVisibilityConverter}}">
-                                            <TextBlock Text="{DynamicResource PowerPlanView_PowerMode}" Style="{StaticResource FieldLabelStyle}"/>
-                                            <ComboBox ItemsSource="{Binding PowerModeOptions}"
-                                                      SelectedItem="{Binding SelectedPowerMode}"
-                                                      DisplayMemberPath="Name"
-                                                      AutomationProperties.Name="{DynamicResource PowerPlanView_PowerMode}"/>
-                                        </StackPanel>
-
-                                        <Separator Margin="0,16,0,0"/>
-                                        <TextBlock Text="{DynamicResource SettingsView_Advanced}" Style="{StaticResource EditorSectionStyle}"/>
-
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_CpuMask}" Style="{StaticResource FieldLabelStyle}"/>
-                                        <Grid>
-                                            <ComboBox ItemsSource="{Binding AvailableCoreMasks}"
-                                                      ItemContainerStyle="{StaticResource MaskItemStyle}"
-                                                      SelectedItem="{Binding SelectedCoreMask}"
-                                                      DisplayMemberPath="Name"
-                                                      AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_CpuMask}"
-                                                      AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_RuleCpuMaskHelp}"/>
-                                            <TextBlock Text="{DynamicResource Rules_NotSet}"
-                                                       IsHitTestVisible="False"
-                                                       VerticalAlignment="Center"
-                                                       Margin="12,0,36,0"
-                                                       TextTrimming="CharacterEllipsis"
-                                                       Foreground="{DynamicResource TextSecondaryBrush}">
-                                                <TextBlock.Style>
-                                                    <Style TargetType="TextBlock">
-                                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding SelectedCoreMask}" Value="{x:Null}">
-                                                                <Setter Property="Visibility" Value="Visible"/>
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
-                                        </Grid>
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_RuleCpuMaskHelp}" Style="{StaticResource DescriptionStyle}"/>
-
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuPriority}" Style="{StaticResource FieldLabelStyle}"/>
-                                        <ComboBox ItemsSource="{Binding SavedRulePriorityOptions}"
-                                                  SelectedValuePath="Value"
-                                                  DisplayMemberPath="Label"
-                                                  SelectedValue="{Binding SelectedProcessPriority, Mode=TwoWay}"
-                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleCpuPriority}"
-                                                  AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_RulePriorityHelp}"/>
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_RulePriorityHelp}" Style="{StaticResource DescriptionStyle}"/>
-
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_RulePriority}" Style="{StaticResource FieldLabelStyle}"/>
-                                        <TextBox Text="{Binding Priority}"
-                                                 AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_RulePriority}"
-                                                 AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_AssociationPriorityHelp}"/>
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_AssociationPriorityHelp}" Style="{StaticResource DescriptionStyle}"/>
-
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_Description}" Style="{StaticResource FieldLabelStyle}"/>
-                                        <TextBox Text="{Binding Description}"
-                                                 AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_Description}"/>
-                                    </StackPanel>
-                                </ScrollViewer>
-
-                                <Grid Grid.Row="1" Margin="0,4,0,0">
-                                    <ui:Button Content="{DynamicResource ProcessPowerPlanAssociationView_AddRule}"
-                                               Appearance="Primary"
-                                               Command="{Binding AddAssociationCommand}"
-                                               HorizontalAlignment="Left"
-                                               Margin="0,8,0,0">
-                                        <ui:Button.Style>
-                                            <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
-                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding SelectedAssociation}" Value="{x:Null}">
-                                                        <Setter Property="Visibility" Value="Visible"/>
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </ui:Button.Style>
-                                    </ui:Button>
-                                    <WrapPanel Style="{StaticResource WithAssociationStyle}">
-                                        <ui:Button Content="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleSave}"
-                                                   Appearance="Primary"
-                                                   Command="{Binding UpdateAssociationCommand}"
-                                                   Margin="0,8,8,0"/>
-                                        <ui:Button Content="{DynamicResource ProcessPowerPlanAssociationView_AddAsNew}"
-                                                   Command="{Binding AddAssociationCommand}"
-                                                   Margin="0,8,8,0"/>
-                                        <ui:Button Content="{DynamicResource ProcessPowerPlanAssociationView_SavedRuleDelete}"
-                                                   Command="{Binding RemoveAssociationCommand}"
-                                                   Click="DeleteAssociation_Click"
-                                                   Margin="0,8,0,0"/>
-                                    </WrapPanel>
                                 </Grid>
-                            </Grid>
-                        </GroupBox>
-                    </Grid>
-                </Grid>
-            </TabItem>
-
-            <!-- Monitoring -->
-            <TabItem Header="{DynamicResource ProcessPowerPlanAssociationView_AutomationMonitoring}">
-                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,12,0,0">
-                    <Grid Margin="0,0,12,12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" MaxWidth="980"/>
-                        </Grid.ColumnDefinitions>
-                        <StackPanel>
-                            <Border Style="{StaticResource SettingRowStyle}">
-                                <DockPanel>
-                                    <ui:Button DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                               Content="{DynamicResource ProcessPowerPlanAssociationView_StartAutomation}"
-                                               Command="{Binding StartMonitoringCommand}"
-                                               Visibility="{Binding IsServiceRunning, Converter={StaticResource InverseBoolToVisibilityConverter}}"/>
-                                    <ui:Button DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"
-                                               Content="{DynamicResource ProcessPowerPlanAssociationView_StopAutomation}"
-                                               Command="{Binding StopMonitoringCommand}"
-                                               Visibility="{Binding IsServiceRunning, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                    <StackPanel>
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_AutomationService}" Style="{StaticResource SettingTitleStyle}"/>
-                                        <TextBlock Text="{Binding ServiceStatus}"
-                                                   FontWeight="SemiBold"
-                                                   TextWrapping="Wrap"
-                                                   Margin="0,2,0,0"
-                                                   helpers:LiveRegion.Announce="{Binding ServiceStatus}"/>
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_Subtitle}" Style="{StaticResource DescriptionStyle}"/>
-                                    </StackPanel>
-                                </DockPanel>
-                            </Border>
-
-                            <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_RulesHeader}" Style="{StaticResource SectionHeaderStyle}"/>
-                            <Border Style="{StaticResource SettingRowStyle}">
-                                <DockPanel>
-                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
-                                        <ComboBox ItemsSource="{Binding DefaultPlanOptions}"
-                                                  SelectedItem="{Binding DefaultPowerPlan}"
-                                                  DisplayMemberPath="Name"
-                                                  MinWidth="240"
-                                                  MaxWidth="320"
-                                                  AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_DefaultPowerPlan}"
-                                                  AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_DefaultPowerPlanHelp}"/>
-                                        <ui:Button Content="{DynamicResource SettingsWindow_Save}"
-                                                   Command="{Binding SetDefaultPowerPlanCommand}"
-                                                   AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_DefaultPowerPlan}"
-                                                   Margin="8,0,0,0"/>
-                                    </StackPanel>
-                                    <StackPanel>
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_DefaultPowerPlan}" Style="{StaticResource SettingTitleStyle}"/>
-                                        <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_DefaultPowerPlanHelp}" Style="{StaticResource DescriptionStyle}"/>
-                                    </StackPanel>
-                                </DockPanel>
-                            </Border>
-                            <Border Style="{StaticResource SettingRowStyle}">
-                                <DockPanel>
-                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
-                                        <TextBox Text="{Binding PowerPlanChangeDelayMs}"
-                                                 Width="80"
-                                                 AutomationProperties.Name="{DynamicResource ProcessPowerPlanAssociationView_ChangeDelay}"/>
-                                        <ui:Button Content="{DynamicResource SettingsWindow_Save}"
-                                                   Command="{Binding SaveConfigurationCommand}"
-                                                   AutomationProperties.HelpText="{DynamicResource ProcessPowerPlanAssociationView_ChangeDelay}"
-                                                   Margin="8,0,0,0"/>
-                                    </StackPanel>
-                                    <TextBlock Text="{DynamicResource ProcessPowerPlanAssociationView_ChangeDelay}" Style="{StaticResource SettingTitleStyle}"/>
-                                </DockPanel>
                             </Border>
                         </StackPanel>
-                    </Grid>
-                </ScrollViewer>
-            </TabItem>
-        </TabControl>
+
+                        <ToggleButton x:Name="OwnGroup" Style="{StaticResource GroupHeaderToggleStyle}" Content="{DynamicResource Rules_GroupOwn}"
+                                      Tag="{Binding OtherRows.Count}" Margin="0,10,0,0"/>
+                        <ItemsControl x:Name="OtherList" ItemsSource="{Binding OtherRows}" ItemTemplate="{StaticResource RowTemplate}" Focusable="False"
+                                      Visibility="{Binding IsChecked, ElementName=OwnGroup, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                    </StackPanel>
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Margin="40,12" Text="{DynamicResource Rules_Empty}"
+                               Visibility="{Binding HasRows, Converter={StaticResource NotVisible}}"/>
+
+                    <!-- A rule starts from the name of its program. -->
+                    <Border x:Name="AddRow" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource RowSeparatorBrush}" Padding="8,6">
+                        <DockPanel>
+                            <TextBlock Text="+" Width="32" FontSize="18" TextAlignment="Center" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            <Button DockPanel.Dock="Right" Style="{StaticResource FlatButtonStyle}" Content="{DynamicResource Rules_Browse}"
+                                    Command="{Binding BrowseExecutableCommand}"/>
+                            <ui:TextBox x:Name="AddBox" Background="Transparent" BorderThickness="0" PlaceholderText="{DynamicResource Rules_AddPlaceholder}" MinHeight="32"
+                                        AutomationProperties.Name="{DynamicResource Rules_AddPlaceholder}"
+                                        GotKeyboardFocus="AddBox_GotFocus" LostKeyboardFocus="AddBox_LostFocus" TextChanged="AddBox_TextChanged"
+                                        PreviewKeyDown="AddBox_KeyDown"/>
+                        </DockPanel>
+                    </Border>
+                    <Popup x:Name="Suggestions" PlacementTarget="{Binding ElementName=AddBox}" Placement="Bottom" AllowsTransparency="True">
+                        <Border Margin="0,2,8,8" Padding="4" MinWidth="320" Background="{DynamicResource PopupBackgroundBrush}"
+                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6">
+                            <StackPanel>
+                                <TextBlock x:Name="SuggestionsHeader" Style="{StaticResource RowCaptionStyle}" Margin="8,2" Text="{DynamicResource Rules_Suggestions}"/>
+                                <ListBox x:Name="SuggestionList" MaxHeight="280" BorderThickness="0" Background="Transparent"
+                                         PreviewKeyDown="SuggestionList_KeyDown" PreviewMouseLeftButtonUp="SuggestionList_Click"
+                                         LostKeyboardFocus="AddBox_LostFocus" AutomationProperties.Name="{DynamicResource Rules_Suggestions}"/>
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                </StackPanel>
+
+                <!-- The column of the core under the pointer, and the place a dragged row would go. -->
+                <Canvas IsHitTestVisible="False" FlowDirection="LeftToRight">
+                    <Rectangle x:Name="ColumnMark" Visibility="Collapsed" Fill="{DynamicResource TextPrimaryBrush}" Opacity="0.08"/>
+                    <Rectangle x:Name="DropLine" Visibility="Collapsed" Height="2" Fill="{DynamicResource TextPrimaryBrush}"/>
+                </Canvas>
+            </Grid>
+        </ScrollViewer>
     </Grid>
 </UserControl>

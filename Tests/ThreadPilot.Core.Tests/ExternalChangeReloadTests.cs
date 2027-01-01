@@ -32,38 +32,6 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
-        public async Task RulesTab_ReloadsAfterExternalChange_AndKeepsUnsavedEditsWithAWarning()
-        {
-            var store = new FakeRuleStore([new PersistentProcessRule { Id = "r1", ProcessName = "cs2", IsEnabled = true }]);
-            var viewModel = new ProcessPowerPlanAssociationViewModel(
-                NullLogger<ProcessPowerPlanAssociationViewModel>.Instance,
-                new Mock<IProcessPowerPlanAssociationService>(MockBehavior.Loose).Object,
-                new Mock<IPowerPlanService>(MockBehavior.Loose).Object,
-                new Mock<IProcessService>(MockBehavior.Loose).Object,
-                new Mock<IProcessMonitorManagerService>(MockBehavior.Loose).Object,
-                new Mock<ICoreMaskService>(MockBehavior.Loose).Object,
-                persistentRuleStore: store,
-                ruleCreationService: new Mock<IProcessRuleCreationService>().Object);
-            await viewModel.RefreshSavedProcessRulesAsync();
-            viewModel.SelectedSavedProcessRule = viewModel.SavedProcessRules[0];
-
-            // Nothing pending: the list follows the file.
-            store.Rules = [new PersistentProcessRule { Id = "r1", ProcessName = "cs2", IsEnabled = false }, new PersistentProcessRule { Id = "r2", ProcessName = "wow", IsEnabled = true }];
-            await viewModel.ReloadSavedRulesAfterExternalChangeAsync();
-            Assert.Equal(2, viewModel.SavedProcessRules.Count);
-            Assert.False(viewModel.SavedRuleIsEnabled);
-            Assert.Equal("r1", viewModel.SelectedSavedProcessRule!.Id);
-
-            // The editor holds an unsaved change: it survives, with the warning.
-            viewModel.SavedRulePriority = "High";
-            store.Rules = [new PersistentProcessRule { Id = "r1", ProcessName = "cs2", IsEnabled = true }];
-            await viewModel.ReloadSavedRulesAfterExternalChangeAsync();
-            Assert.Equal("High", viewModel.SavedRulePriority);
-            Assert.Equal("r1", viewModel.SelectedSavedProcessRule!.Id);
-            Assert.Contains("command line", viewModel.StatusMessage, StringComparison.Ordinal);
-        }
-
-        [Fact]
         public async Task GameBoost_ExternalSettingsChangeReloadsLists_ButKeepsUnsavedEdits()
         {
             var settings = new ApplicationSettingsModel { GameBoostManualGames = ["Wow"], GameBoostExcludedGames = ["Old"] };

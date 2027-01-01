@@ -1,104 +1,88 @@
 /*
- * ThreadPilot - rules page: every list and field has a name, and there is one way to do each thing.
+ * ThreadPilot - rules page: every control has a name, nothing the page can do is left without a way to ask for it, and
+ * every text it shows is translated.
  */
 namespace ThreadPilot.Core.Tests
 {
+    using System.Text.RegularExpressions;
     using System.Xml.Linq;
 
     public sealed class ProcessPowerPlanAssociationViewXamlTests
     {
-        private static readonly XDocument View = XDocument.Load(Path.Combine(
-            AppContext.BaseDirectory, "..", "..", "..", "..", "..", "Views", "ProcessPowerPlanAssociationView.xaml"));
+        private static readonly string Root = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..");
+
+        private static readonly XDocument View = XDocument.Load(Path.Combine(Root, "Views", "ProcessPowerPlanAssociationView.xaml"));
+
+        private static readonly string CodeBehind = File.ReadAllText(Path.Combine(Root, "Views", "ProcessPowerPlanAssociationView.xaml.cs"));
 
         [Fact]
-        public void EveryListAndTextField_HasAnAccessibleName()
+        public void EveryListFieldSwitchAndNumber_HasAnAccessibleName()
         {
-            var fields = View.Descendants().Where(element => element.Name.LocalName is "ComboBox" or "TextBox").ToList();
+            var fields = View.Descendants()
+                .Where(element => element.Name.LocalName is "ComboBox" or "TextBox" or "ListBox" or "ToggleSwitch" or "NumberValue" or "CoreStrip")
+                .ToList();
 
             Assert.NotEmpty(fields);
             Assert.DoesNotContain(fields, field => string.IsNullOrEmpty((string?)field.Attribute("AutomationProperties.Name")));
         }
 
-        // Screen readers name an entry with ToString, and a mask's ToString is not the text shown.
-        [Fact]
-        public void EveryMaskList_AnnouncesTheNameShown()
+        [Theory]
+        [InlineData("ToggleOpenCommand")]
+        [InlineData("ToggleRowCommand")]
+        [InlineData("SaveRowCommand")]
+        [InlineData("CancelRowCommand")]
+        [InlineData("DeleteRowCommand")]
+        [InlineData("UndoDeleteCommand")]
+        [InlineData("SaveAsNewCommand")]
+        [InlineData("ApplyNowCommand")]
+        [InlineData("MoveAboveBlockerCommand")]
+        [InlineData("MoveUpCommand")]
+        [InlineData("MoveDownCommand")]
+        [InlineData("MoveToTopCommand")]
+        [InlineData("BrowseExecutableCommand")]
+        [InlineData("AddAllGamesRuleCommand")]
+        [InlineData("UseProcessCommand")]
+        [InlineData("StartMonitoringCommand")]
+        [InlineData("StopMonitoringCommand")]
+        public void Command_CanBeAskedFromThePage(string command)
         {
-            var lists = View.Descendants()
-                .Where(element => ((string?)element.Attribute("ItemsSource"))?.Contains("AvailableCoreMasks", StringComparison.Ordinal) == true)
-                .ToList();
+            var bound = View.Descendants()
+                .SelectMany(element => element.Attributes())
+                .Any(attribute => attribute.Value.Contains(command, StringComparison.Ordinal));
 
-            Assert.Equal(2, lists.Count);
-            Assert.All(lists, list => Assert.Equal("{StaticResource MaskItemStyle}", (string?)list.Attribute("ItemContainerStyle")));
+            Assert.True(bound || CodeBehind.Contains(command, StringComparison.Ordinal), command);
         }
 
-        // Its box looks editable and is not: the state is a text or a real check box.
-        [Fact]
-        public void Tables_HaveNoReadOnlyCheckBoxes()
+        // Saved as they are chosen: they have no button of their own.
+        [Theory]
+        [InlineData("{Binding DefaultPlan}")]
+        [InlineData("{Binding PowerPlanChangeDelayMs, Mode=TwoWay}")]
+        public void TheFooterSettings_AreOnThePage(string binding)
         {
-            Assert.DoesNotContain(View.Descendants(), element => element.Name.LocalName == "DataGridCheckBoxColumn");
-        }
-
-        // Tab enters a table on the last cell used and leaves it at once: every cell must be a stop, and a row must not
-        // be a group of its own, or Tab skips the table or walks through its cells.
-        [Fact]
-        public void Tables_AreOneTabStop_AndNeverScrollSideways()
-        {
-            var tables = View.Descendants().Where(element => element.Name.LocalName == "DataGrid").ToList();
-            var cellStyles = View.Descendants()
-                .Where(element => element.Name.LocalName == "Style" && (string?)element.Attribute("TargetType") == "DataGridCell")
-                .ToList();
-
-            Assert.Equal(2, tables.Count);
-            Assert.All(tables, table =>
-            {
-                Assert.Equal("Once", (string?)table.Attribute("KeyboardNavigation.TabNavigation"));
-                Assert.Equal("{StaticResource RuleRowStyle}", (string?)table.Attribute("RowStyle"));
-                Assert.Equal("{StaticResource TabStopCellStyle}", (string?)table.Attribute("CellStyle"));
-                Assert.Equal("Disabled", (string?)table.Attribute("ScrollViewer.HorizontalScrollBarVisibility"));
-            });
-            Assert.NotEmpty(cellStyles);
-            Assert.All(cellStyles, style => Assert.Equal("{StaticResource TabStopCellStyle}", (string?)style.Attribute("BasedOn")));
-            Assert.Equal(
-                "Continue",
-                (string?)Assert.Single(View.Descendants(), element => element.Name.LocalName == "DataGridCellsPanel").Attribute("KeyboardNavigation.TabNavigation"));
-        }
-
-        // Program, plan and power mode are read whole in a narrow window too.
-        [Fact]
-        public void PlanRules_WrapTheProgramThePlanAndTheMode()
-        {
-            var wraps = View.Descendants()
-                .Single(element => element.Name.LocalName == "Style" && element.Attributes().Any(attribute => attribute.Value == "CellTextStyle"))
-                .Elements()
-                .Any(setter => (string?)setter.Attribute("Property") == "TextWrapping" && (string?)setter.Attribute("Value") == "Wrap");
-            string? Attribute(string text, string name) =>
-                (string?)View.Descendants().Single(element => element.Name.LocalName == "TextBlock" && (string?)element.Attribute("Text") == text).Attribute(name);
-
-            Assert.True(wraps);
-            Assert.Equal("{StaticResource CellTextStyle}", Attribute("{Binding ExecutableName}", "Style"));
-            Assert.Equal("{StaticResource CellTextStyle}", Attribute("{Binding PowerPlanName}", "Style"));
-            Assert.Equal("Wrap", Attribute("{helpers:PowerModeText PowerModeGuid}", "TextWrapping"));
+            Assert.Single(View.Descendants().SelectMany(element => element.Attributes()), attribute => attribute.Value == binding);
         }
 
         [Theory]
-        [InlineData("AddAllGamesRuleCommand")]
-        [InlineData("SaveSavedProcessRuleCommand")]
-        [InlineData("NewAssociationCommand")]
-        [InlineData("UpdateAssociationCommand")]
-        [InlineData("SetDefaultPowerPlanCommand")]
-        [InlineData("SaveConfigurationCommand")]
-        [InlineData("StartMonitoringCommand")]
-        [InlineData("StopMonitoringCommand")]
-        [InlineData("BrowseExecutableCommand")]
-        [InlineData("UseSelectedProcessForAssociationCommand")]
-        [InlineData("ClearSelectedExecutableCommand")]
-        public void Command_IsOfferedOnce(string command)
+        [InlineData("en-US")]
+        [InlineData("it-IT")]
+        [InlineData("ar-SA")]
+        public void EveryTextOfThePage_IsInTheLanguageFile(string language)
         {
-            var uses = View.Descendants()
-                .SelectMany(element => element.Attributes())
-                .Count(attribute => attribute.Value == $"{{Binding {command}}}");
+            var keys = XDocument.Load(Path.Combine(Root, "Locales", language + ".xaml")).Root!.Elements()
+                .Select(element => element.Attributes().First(attribute => attribute.Name.LocalName == "Key").Value)
+                .ToHashSet(StringComparer.Ordinal);
+            var sources = new[]
+            {
+                View.ToString(),
+                CodeBehind,
+                File.ReadAllText(Path.Combine(Root, "ViewModels", "ProcessPowerPlanAssociationViewModel.cs")),
+                File.ReadAllText(Path.Combine(Root, "ViewModels", "ProcessPowerPlanAssociationViewModel.Save.cs")),
+            };
+            var used = sources.SelectMany(source => Regex.Matches(source, @"(?:DynamicResource |"")((?:Rules|ProcessPowerPlanAssociationView)_[A-Za-z0-9]+)"))
+                .Select(match => match.Groups[1].Value)
+                .Distinct();
 
-            Assert.Equal(1, uses);
+            Assert.Empty(used.Where(key => !keys.Contains(key)));
         }
     }
 }
