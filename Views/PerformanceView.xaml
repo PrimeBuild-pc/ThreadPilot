@@ -203,55 +203,41 @@
                                 </WrapPanel>
                             </Grid>
 
-                            <Grid Grid.Row="1" Margin="0,0,0,10">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="2*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-
-                                <TextBlock Grid.Column="0"
-                                           Text="{DynamicResource PerformanceView_Filter}"
+                            <WrapPanel Grid.Row="1" Margin="0,0,0,2">
+                                <TextBlock Text="{DynamicResource PerformanceView_Filter}"
                                            Style="{StaticResource LabelTextStyle}"
-                                           Margin="0,0,8,0"
+                                           Margin="0,0,8,8"
                                            VerticalAlignment="Center"/>
 
-                                <TextBox Grid.Column="1"
-                                         Text="{Binding ProcessSearchText, UpdateSourceTrigger=PropertyChanged}"
-                                         MinWidth="220"
-                                         Margin="0,0,8,0"
+                                <TextBox Text="{Binding ProcessSearchText, UpdateSourceTrigger=PropertyChanged}"
+                                         Width="220"
+                                         Margin="0,0,8,8"
                                          VerticalContentAlignment="Center"/>
 
-                                <ComboBox Grid.Column="2"
-                                          SelectedValue="{Binding SortMode}"
+                                <ComboBox SelectedValue="{Binding SortMode}"
                                           SelectedValuePath="Tag"
                                           Width="110"
-                                          Margin="0,0,8,0">
+                                          Margin="0,0,8,8">
                                     <ComboBoxItem Content="CPU" Tag="Cpu"/>
                                     <ComboBoxItem Content="{DynamicResource PerformanceView_Memory}" Tag="Memory"/>
                                     <ComboBoxItem Content="{DynamicResource PerformanceView_Name}" Tag="Name"/>
                                 </ComboBox>
 
-                                <CheckBox Grid.Column="3"
-                                          Content="{DynamicResource PerformanceView_ActionableOnly}"
+                                <CheckBox Content="{DynamicResource PerformanceView_ActionableOnly}"
                                           IsChecked="{Binding ShowOnlyActionableHotspots}"
-                                          Margin="0,0,8,0"
+                                          Margin="0,0,8,8"
                                           VerticalAlignment="Center"/>
 
-                                <CheckBox Grid.Column="4"
-                                          Content="{DynamicResource PerformanceView_RuleBackedOnly}"
+                                <CheckBox Content="{DynamicResource PerformanceView_RuleBackedOnly}"
                                           IsChecked="{Binding ShowOnlyRuleBackedHotspots}"
-                                          Margin="0,0,8,0"
+                                          Margin="0,0,8,8"
                                           VerticalAlignment="Center"/>
 
-                                <TextBlock Grid.Column="5"
-                                           Text="{Binding MonitoringStatusText}"
+                                <TextBlock Text="{Binding MonitoringStatusText}"
                                            Style="{StaticResource LabelTextStyle}"
+                                           Margin="0,0,0,8"
                                            VerticalAlignment="Center"/>
-                            </Grid>
+                            </WrapPanel>
 
                             <DataGrid Grid.Row="2"
                                        ItemsSource="{Binding TopCpuProcesses}"
@@ -267,12 +253,12 @@
                                        MinHeight="220"
                                        MaxHeight="380">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Process}" Binding="{Binding ProcessName}" Width="2*" CellStyle="{StaticResource TabStopCellStyle}"/>
-                                    <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_CpuPercent}" Binding="{Binding CpuUsage, Converter={StaticResource CpuUsageDisplayConverter}, ConverterParameter=NoPercent}" Width="90"/>
-                                    <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Memory}" Binding="{Binding MemoryUsage, Converter={StaticResource BytesToStringConverter}}" Width="110"/>
-                                    <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Threads}" Binding="{Binding ThreadCount}" Width="80"/>
-                                    <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Priority}" Binding="{helpers:PriorityText Priority}" SortMemberPath="Priority" Width="110"/>
-                                    <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Window}" Binding="{Binding WindowTitle}" Width="3*"/>
+                                    <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Process}" Binding="{Binding ProcessName}" Width="2*" MinWidth="140" CellStyle="{StaticResource TabStopCellStyle}"/>
+                                    <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_CpuPercent}" Binding="{Binding CpuUsage, Converter={StaticResource CpuUsageDisplayConverter}, ConverterParameter=NoPercent}" Width="90" MinWidth="70"/>
+                                    <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Memory}" Binding="{Binding MemoryUsage, Converter={StaticResource BytesToStringConverter}}" Width="110" MinWidth="90"/>
+                                    <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Threads}" Binding="{Binding ThreadCount}" Width="80" MinWidth="80"/>
+                                    <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Priority}" Binding="{helpers:PriorityText Priority}" SortMemberPath="Priority" Width="110" MinWidth="110"/>
+                                    <DataGridTextColumn Header="{helpers:ColumnText PerformanceView_Window}" Binding="{Binding WindowTitle}" Width="3*" MinWidth="140"/>
                                 </DataGrid.Columns>
                             </DataGrid>
 

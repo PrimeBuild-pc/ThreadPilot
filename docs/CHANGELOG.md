@@ -14,6 +14,7 @@ All notable changes to this project are documented in this file.
 - Changing the language with a saved rule open no longer empties its priorities.
 - Activity: an app left open overnight shows the entries of the new day.
 - CPU masks saved by ThreadPilot are no longer marked as made for another CPU on the PC that made them.
+- Diagnostics: in a narrow window the search box of Process Hotspots no longer disappears and the process column stays readable; the table scrolls sideways instead.
 - Interrupts: the USB controller with the mouse now has the USB core of the suggested layout to itself. Other USB controllers go to another core when enough cores are left; otherwise they share it as before. When the mouse and the default USB audio device are on the same controller, the layout says so and suggests another port.
 - Interrupts: the driver list now points out drivers with a DPC longer than 100 µs or an ISR longer than 25 µs, the limits Microsoft recommends. Moving those to another core may not help.
 - Interrupts: the suggested layout can now be ordered by a measurement. **Measure cores** in its window runs two rounds of about 12 seconds: the interrupt time of drivers that cannot be moved, and how late a timer wakes each core. The rules stay the same (never CPU 0 or the game's cores, P-cores on hybrids, the right cache group): the measurement only orders the cores they leave, and the numbers of each core are shown. If the rounds disagree, the order is the estimated one and says so. A device already on an equally good core is no longer moved.
