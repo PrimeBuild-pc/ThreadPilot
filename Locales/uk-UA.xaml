@@ -179,21 +179,85 @@
 
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">Схеми живлення</sys:String>
-    <sys:String x:Key="PowerPlanView_Subtitle">Змініть активну схему Windows або імпортуйте файли .pow.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Схеми живлення Windows</sys:String>
-    <sys:String x:Key="PowerPlanView_SelectActiveTip">Виберіть схему Windows, щоб зробити її активною.</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">Активувати</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Оновити схеми</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Оновити список доступних схем живлення</sys:String>
-    <sys:String x:Key="PowerPlanView_CustomPowerPlans">Власні схеми живлення</sys:String>
-    <sys:String x:Key="PowerPlanView_LocalPlansTip">Локальні файли .pow, готові до імпорту у Windows.</sys:String>
     <sys:String x:Key="PowerPlanView_ImportSelected">Імпортувати</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">Додати файл .pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Додати новий файл схеми живлення до власної бібліотеки</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Потрібно більше схем?</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlansTooltip">Перегляньте додаткові схеми живлення спільноти в Discord.</sys:String>
     <sys:String x:Key="PowerPlanView_Delete">Видалити</sys:String>
-    <sys:String x:Key="PowerPlanView_Active">Активна</sys:String>
+    <sys:String x:Key="PowerPlanView_CountPlans" xml:space="preserve">Схеми: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_Counts" xml:space="preserve">Схеми: {0} · Перемикання із запуску ThreadPilot: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_InUse" xml:space="preserve">Використовується</sys:String>
+    <sys:String x:Key="PowerPlanView_ReturnsTo" xml:space="preserve">Повернеться, коли жодне правило не діє</sys:String>
+    <sys:String x:Key="PowerPlanView_MorePrograms" xml:space="preserve">Ще: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramDecides" xml:space="preserve">{0}, діє зараз. Відкрити правило</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOff" xml:space="preserve">{0}, правило вимкнено. Відкрити правило</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOpen" xml:space="preserve">{0}, запущена. Відкрити правило</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramClosed" xml:space="preserve">{0}, не запущена. Відкрити правило</sys:String>
+    <sys:String x:Key="PowerPlanView_LostPlans" xml:space="preserve">Видалені схеми</sys:String>
+    <sys:String x:Key="PowerPlanView_MonitoringOff" xml:space="preserve">Моніторинг вимкнено: схема не зміниться, доки ви не зміните її самі.</sys:String>
+    <sys:String x:Key="PowerPlanView_ManualStays" xml:space="preserve">Залишиться, доки ви не запустите чи не закриєте одну з цих програм або не зміните правило</sys:String>
+    <sys:String x:Key="PowerPlanView_Idle" xml:space="preserve">Зміниться, коли ви запустите одну з цих програм</sys:String>
+    <sys:String x:Key="PowerPlanView_NoRules" xml:space="preserve">Жодна програма не запитує схему: залишиться, доки ви її не зміните</sys:String>
+    <sys:String x:Key="PowerPlanView_RuleOff" xml:space="preserve">Правило для {0} вимкнено</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItCloses" xml:space="preserve">Якщо закрити: {0}, для {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesNoRule" xml:space="preserve">Якщо закрити: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesStays" xml:space="preserve">Якщо закрити, залишиться {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfClose" xml:space="preserve">Якщо закрити {0}: {1}, для {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseNoRule" xml:space="preserve">Якщо закрити {0}: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpen" xml:space="preserve">Якщо запустити {0}: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenFor" xml:space="preserve">Якщо запустити {0}: {1}, для {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameClose" xml:space="preserve">Якщо закрити {0}, схема не зміниться, діє {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">Якщо закрити {0}, схема не зміниться</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">Якщо запустити {0}, схема не зміниться, діє {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">Якщо запустити {0}, схема не зміниться</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">З {0}, для {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">З {0}, вибрана вами</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">З {0}, змінена поза ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceNoRule" xml:space="preserve">З {0}, без правила</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceOpened" xml:space="preserve">З {0}, під час запуску ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_PastRule" xml:space="preserve">З {0} до {1}, для {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_PastUser" xml:space="preserve">З {0} до {1}, вибрана вами</sys:String>
+    <sys:String x:Key="PowerPlanView_PastExternal" xml:space="preserve">З {0} до {1}, змінена поза ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_PastNoRule" xml:space="preserve">З {0} до {1}, без правила</sys:String>
+    <sys:String x:Key="PowerPlanView_PastOpened" xml:space="preserve">З {0} до {1}, під час запуску ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterShort" xml:space="preserve">ЦП на 100 %, жодне ядро не простоює</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsedAndReturn" xml:space="preserve">Видалити {0} з Windows? Її запитують програми: {1}. До цієї схеми також відбувається повернення: без неї їхні правила більше не змінюватимуть схему й залишиться поточна. Скасувати це не можна.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsed" xml:space="preserve">Видалити {0} з Windows? Її запитують програми: {1}. Їхні правила більше не змінюватимуть схему. Скасувати це не можна.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteReturn" xml:space="preserve">Видалити {0} з Windows? До цієї схеми відбувається повернення: без неї після правил залишиться поточна. Скасувати це не можна.</sys:String>
+    <sys:String x:Key="PowerPlanView_Linked" xml:space="preserve">Тепер {0} запитує {1}.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkFailed" xml:space="preserve">Не вдалося зберегти правило для {0}.</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeYours" xml:space="preserve">Ваш вибір</sys:String>
+    <sys:String x:Key="PowerPlanView_PluggedIn" xml:space="preserve">Від мережі</sys:String>
+    <sys:String x:Key="PowerPlanView_OnBattery" xml:space="preserve">Від акумулятора</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeWhenPlugged" xml:space="preserve">Можна змінити під час живлення від мережі</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeOnBattery" xml:space="preserve">Можна змінити під час живлення від акумулятора</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedByRule" xml:space="preserve">Його запитує правило. Ваш: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedBy" xml:space="preserve">Його запитує {0}. Ваш: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_Now" xml:space="preserve">зараз</sys:String>
+    <sys:String x:Key="PowerPlanView_Opened" xml:space="preserve">{0}, запуск</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineName" xml:space="preserve">Схеми, використані із запуску ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineHelp" xml:space="preserve">Стрілки зачитують по одному відрізку часу.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkTitle" xml:space="preserve">Яка програма її запитує?</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkNow" xml:space="preserve">Зараз запитує {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkRules" xml:space="preserve">Нове правило в розділі «Правила»…</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkShort" xml:space="preserve">Прив’язати програму</sys:String>
+    <sys:String x:Key="PowerPlanView_WhatItDoes" xml:space="preserve">Що вона робить</sys:String>
+    <sys:String x:Key="PowerPlanView_Rewrite" xml:space="preserve">Записати налаштування знову</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeSubtitle" xml:space="preserve">На цьому ПК він важливіший за схему</sys:String>
+    <sys:String x:Key="PowerPlanView_InUseSuffix" xml:space="preserve">, використовується</sys:String>
+    <sys:String x:Key="PowerPlanView_ResumeMonitoring" xml:space="preserve">Увімкнути моніторинг</sys:String>
+    <sys:String x:Key="PowerPlanView_Plan" xml:space="preserve">Схема</sys:String>
+    <sys:String x:Key="PowerPlanView_Programs" xml:space="preserve">Програми, які її запитують</sys:String>
+    <sys:String x:Key="PowerPlanView_InWindows" xml:space="preserve">У Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ToAdd" xml:space="preserve">Можна додати</sys:String>
+    <sys:String x:Key="PowerPlanView_Create" xml:space="preserve">Створити</sys:String>
+    <sys:String x:Key="PowerPlanView_TurnOff" xml:space="preserve">Вимкнути</sys:String>
+    <sys:String x:Key="PowerPlanView_Restore" xml:space="preserve">Відновити</sys:String>
+    <sys:String x:Key="PowerPlanView_Cancel" xml:space="preserve">Скасувати</sys:String>
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Правила</sys:String>
@@ -1777,7 +1841,6 @@
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Ядра: {0} · Потоки: {1} · SMT увімкнено</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Ядра: {0} · Потоки: {1} · SMT вимкнено</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Правила: {0} · Застосовано: {1} · З помилкою: {2}</sys:String>
-    <sys:String x:Key="PowerPlanView_SummaryFormat">Активна: {0} · Схеми: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Як рекомендовано: {0} з {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU, відібраний у гри</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Перевести {0} у фон</sys:String>
@@ -1793,9 +1856,6 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">Ривки</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} додано до фонових програм Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} додано до фонових програм Game Boost. Game Boost вимкнено: увімкніть його в налаштуваннях.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Створити схему Anti-stutter</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Копія активної схеми: процесор на 100 %, паркування ядер і енергозбереження схеми вимкнені. Не вмикається: прив'яжіть до гри.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Створити схему без C-States</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">ЦП завжди на 100 % (C-States вимкнено): більше гріється та споживає.</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">Про схему Anti-stutter</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">Що робить: створює копію активної схеми живлення, яка тримає процесор на 100 % без паркування ядер і просить його віддавати перевагу продуктивності. Також вимикає енергозбереження цієї схеми: USB, PCI Express, диски, Wi-Fi-адаптер, екран, сон і гібернацію.&#10;&#10;Окрема кнопка «Вимкнути енергозбереження пристроїв» забороняє Windows вимикати USB, мережеві та інші пристрої. Це діє завжди, а не лише під час гри, доки ви не відновите налаштування.&#10;&#10;Чого не чекати: середній FPS не зросте і може бути трохи нижчим. Буде більше тепла та споживання, менше часу від батареї.&#10;&#10;Розв'язує конкретну проблему в конкретних випадках, наприклад підгальмовування на переповненій карті лобі у Fiesta Online. Спробуйте, якщо на звичайній схемі Windows лишаються помітні статери чи нерівний час кадру, і порівняйте з нею та без неї.</sys:String>
@@ -1824,7 +1884,6 @@
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">Схема {0} вже існувала: налаштування записано знову. Прив'яжіть її до гри на сторінці «Правила».</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Не вдалося створити схему живлення {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">Режим живлення</sys:String>
-    <sys:String x:Key="PowerPlanView_PowerModeHelp">Діє для поточного джерела живлення (мережа або акумулятор). Цей ПК використовує Modern Standby, де режим важливіший за схему.</sys:String>
     <sys:String x:Key="NumberValue_Range">Від {0} до {1}</sys:String>
     <sys:String x:Key="NumberValue_Set">Задати</sys:String>
     <sys:String x:Key="NumberValue_Invalid">Введіть ціле число від {0} до {1}.</sys:String>

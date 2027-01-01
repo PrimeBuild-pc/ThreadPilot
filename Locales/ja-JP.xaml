@@ -179,21 +179,85 @@
 
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">電源プラン</sys:String>
-    <sys:String x:Key="PowerPlanView_Subtitle">使用中の Windows 電源プランを切り替えるか、.pow ファイルをインポートします。</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows の電源プラン</sys:String>
-    <sys:String x:Key="PowerPlanView_SelectActiveTip">有効にする Windows のプランを選択します。</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">有効にする</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">プランを更新</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">利用可能な電源プランの一覧を更新します</sys:String>
-    <sys:String x:Key="PowerPlanView_CustomPowerPlans">カスタム電源プラン</sys:String>
-    <sys:String x:Key="PowerPlanView_LocalPlansTip">Windows にインポートできるローカルの .pow ファイルです。</sys:String>
     <sys:String x:Key="PowerPlanView_ImportSelected">インポート</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">.pow ファイルを追加</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">新しいカスタム電源プラン ファイルをライブラリに追加します</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">ほかのプランも必要ですか?</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlansTooltip">Discord でコミュニティの電源プランをさらに探せます。</sys:String>
     <sys:String x:Key="PowerPlanView_Delete">削除</sys:String>
-    <sys:String x:Key="PowerPlanView_Active">使用中</sys:String>
+    <sys:String x:Key="PowerPlanView_CountPlans" xml:space="preserve">プラン: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_Counts" xml:space="preserve">プラン: {0} · ThreadPilot 起動後の切り替え: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_InUse" xml:space="preserve">使用中</sys:String>
+    <sys:String x:Key="PowerPlanView_ReturnsTo" xml:space="preserve">適用するルールがなければ戻ります</sys:String>
+    <sys:String x:Key="PowerPlanView_MorePrograms" xml:space="preserve">ほか: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramDecides" xml:space="preserve">{0}、現在適用中。ルールを開く</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOff" xml:space="preserve">{0}、ルールはオフ。ルールを開く</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOpen" xml:space="preserve">{0}、起動中。ルールを開く</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramClosed" xml:space="preserve">{0}、未起動。ルールを開く</sys:String>
+    <sys:String x:Key="PowerPlanView_LostPlans" xml:space="preserve">削除されたプラン</sys:String>
+    <sys:String x:Key="PowerPlanView_MonitoringOff" xml:space="preserve">監視はオフです。変更するまでプランはそのままです。</sys:String>
+    <sys:String x:Key="PowerPlanView_ManualStays" xml:space="preserve">これらのプログラムを起動または終了するか、ルールを変更するまで維持されます</sys:String>
+    <sys:String x:Key="PowerPlanView_Idle" xml:space="preserve">これらのプログラムを起動すると切り替わります</sys:String>
+    <sys:String x:Key="PowerPlanView_NoRules" xml:space="preserve">プランを指定するプログラムはありません。変更するまで維持されます</sys:String>
+    <sys:String x:Key="PowerPlanView_RuleOff" xml:space="preserve">{0} のルールはオフです</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItCloses" xml:space="preserve">終了すると: {0}（{1} のため）</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesNoRule" xml:space="preserve">終了すると: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesStays" xml:space="preserve">終了しても {0} のままです</sys:String>
+    <sys:String x:Key="PowerPlanView_IfClose" xml:space="preserve">{0} を終了すると: {1}（{2} のため）</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseNoRule" xml:space="preserve">{0} を終了すると: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpen" xml:space="preserve">{0} を起動すると: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenFor" xml:space="preserve">{0} を起動すると: {1}（{2} のため）</sys:String>
+    <sys:String x:Key="PowerPlanView_SameClose" xml:space="preserve">{0} を終了してもプランは変わりません（{1} を適用）</sys:String>
+    <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">{0} を終了してもプランは変わりません</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">{0} を起動してもプランは変わりません（{1} を適用）</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">{0} を起動してもプランは変わりません</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">{0} から、{1} のため</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">{0} から、手動で選択</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">{0} から、ThreadPilot の外で変更</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceNoRule" xml:space="preserve">{0} から、ルールなし</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceOpened" xml:space="preserve">{0} から、ThreadPilot 起動時</sys:String>
+    <sys:String x:Key="PowerPlanView_PastRule" xml:space="preserve">{0}～{1}、{2} のため</sys:String>
+    <sys:String x:Key="PowerPlanView_PastUser" xml:space="preserve">{0}～{1}、手動で選択</sys:String>
+    <sys:String x:Key="PowerPlanView_PastExternal" xml:space="preserve">{0}～{1}、ThreadPilot の外で変更</sys:String>
+    <sys:String x:Key="PowerPlanView_PastNoRule" xml:space="preserve">{0}～{1}、ルールなし</sys:String>
+    <sys:String x:Key="PowerPlanView_PastOpened" xml:space="preserve">{0}～{1}、ThreadPilot 起動時</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterShort" xml:space="preserve">CPU 100%、すべてのコアが常に稼働</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsedAndReturn" xml:space="preserve">Windows から {0} を削除しますか？ このプランを指定しているプログラム: {1}。また、戻り先のプランでもあります。削除すると、これらのルールはプランを切り替えなくなり、使用中のプランのままになります。この操作は元に戻せません。</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsed" xml:space="preserve">Windows から {0} を削除しますか？ このプランを指定しているプログラム: {1}。これらのルールはプランを切り替えなくなります。この操作は元に戻せません。</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteReturn" xml:space="preserve">Windows から {0} を削除しますか？ 戻り先のプランです。削除すると、ルールの後は使用中のプランのままになります。この操作は元に戻せません。</sys:String>
+    <sys:String x:Key="PowerPlanView_Linked" xml:space="preserve">{0} は {1} を指定するようになりました。</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkFailed" xml:space="preserve">{0} のルールを保存できませんでした。</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeYours" xml:space="preserve">あなたの選択</sys:String>
+    <sys:String x:Key="PowerPlanView_PluggedIn" xml:space="preserve">電源接続時</sys:String>
+    <sys:String x:Key="PowerPlanView_OnBattery" xml:space="preserve">バッテリー使用時</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeWhenPlugged" xml:space="preserve">電源接続時に変更できます</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeOnBattery" xml:space="preserve">バッテリー使用時に変更できます</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedByRule" xml:space="preserve">ルールが指定しています。あなたの設定: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedBy" xml:space="preserve">{0} が指定しています。あなたの設定: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_Now" xml:space="preserve">現在</sys:String>
+    <sys:String x:Key="PowerPlanView_Opened" xml:space="preserve">{0} 起動</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineName" xml:space="preserve">ThreadPilot 起動後に使用されたプラン</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineHelp" xml:space="preserve">矢印キーで時間帯を 1 つずつ読み上げます。</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkTitle" xml:space="preserve">どのプログラムがこのプランを使いますか？</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkNow" xml:space="preserve">現在の指定: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkRules" xml:space="preserve">「ルール」で新規ルール…</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkShort" xml:space="preserve">プログラムを関連付ける</sys:String>
+    <sys:String x:Key="PowerPlanView_WhatItDoes" xml:space="preserve">このプランの内容</sys:String>
+    <sys:String x:Key="PowerPlanView_Rewrite" xml:space="preserve">設定を書き直す</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeSubtitle" xml:space="preserve">この PC ではプランより影響が大きい設定です</sys:String>
+    <sys:String x:Key="PowerPlanView_InUseSuffix" xml:space="preserve">、使用中</sys:String>
+    <sys:String x:Key="PowerPlanView_ResumeMonitoring" xml:space="preserve">監視をオンにする</sys:String>
+    <sys:String x:Key="PowerPlanView_Plan" xml:space="preserve">プラン</sys:String>
+    <sys:String x:Key="PowerPlanView_Programs" xml:space="preserve">指定しているプログラム</sys:String>
+    <sys:String x:Key="PowerPlanView_InWindows" xml:space="preserve">Windows 内</sys:String>
+    <sys:String x:Key="PowerPlanView_ToAdd" xml:space="preserve">追加できるもの</sys:String>
+    <sys:String x:Key="PowerPlanView_Create" xml:space="preserve">作成</sys:String>
+    <sys:String x:Key="PowerPlanView_TurnOff" xml:space="preserve">無効化</sys:String>
+    <sys:String x:Key="PowerPlanView_Restore" xml:space="preserve">復元</sys:String>
+    <sys:String x:Key="PowerPlanView_Cancel" xml:space="preserve">キャンセル</sys:String>
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">ルール</sys:String>
@@ -1777,7 +1841,6 @@
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">コア: {0} · スレッド: {1} · SMT オン</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">コア: {0} · スレッド: {1} · SMT オフ</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">ルール: {0} · 適用済み: {1} · 失敗: {2}</sys:String>
-    <sys:String x:Key="PowerPlanView_SummaryFormat">使用中: {0} · プラン数: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">推奨どおり: {0}/{1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">ゲームから奪われた CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">{0} をバックグラウンドに移す</sys:String>
@@ -1793,9 +1856,6 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">カクつき</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} を Game Boost のバックグラウンドアプリに追加しました</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} を Game Boost のバックグラウンドアプリに追加しました。Game Boost はオフです。調整画面でオンにしてください。</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Anti-stutter プランを作成</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">現在のプランをコピーし、プロセッサを 100%、コアパーキングとプランの省電力をオフにします。有効化はしません。ゲームに割り当ててください。</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">C-States オフのプランを作成</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU を常に100%（C-States オフ）：発熱と消費電力が増えます。</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">Anti-stutter プランについて</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">内容: 現在の電源プランのコピーを作り、コアパーキングをオフにしてプロセッサを 100% に保ち、パフォーマンス優先を指定します。そのプランの省電力（USB、PCI Express、ディスク、無線アダプター、画面、スリープ、休止状態）もオフにします。&#10;&#10;別のボタン「デバイスの省電力をオフ」は、Windows が USB やネットワークなどのデバイスの電源を切るのを止めます。ゲーム中だけでなく、元に戻すまで常に有効です。&#10;&#10;期待できないこと: 平均 FPS は上がらず、わずかに下がることがあります。発熱と消費電力が増え、バッテリー駆動時間は短くなります。&#10;&#10;特定の場面の特定の問題を解決します。たとえば Fiesta Online の混雑したロビーマップでのカクつきです。通常の Windows プランで目に見えるカクつきやフレームタイムの乱れが残るときに試し、有無を比較してください。</sys:String>
@@ -1824,7 +1884,6 @@
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} は既に存在するため、設定を書き直しました。「ルール」ページでゲームに割り当ててください。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">電源プラン {0} を作成できませんでした</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">電源モード</sys:String>
-    <sys:String x:Key="PowerPlanView_PowerModeHelp">使用中の電源（AC またはバッテリー）に適用されます。この PC はモダン スタンバイを使用しているため、電源プランよりモードが重要です。</sys:String>
     <sys:String x:Key="NumberValue_Range">{0}～{1}</sys:String>
     <sys:String x:Key="NumberValue_Set">設定</sys:String>
     <sys:String x:Key="NumberValue_Invalid">{0}～{1} の整数を入力してください。</sys:String>

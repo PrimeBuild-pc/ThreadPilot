@@ -179,21 +179,85 @@
 
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">Paket Daya</sys:String>
-    <sys:String x:Key="PowerPlanView_Subtitle">Ganti paket Windows yang aktif atau impor file .pow.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Paket daya Windows</sys:String>
-    <sys:String x:Key="PowerPlanView_SelectActiveTip">Pilih paket Windows yang akan diaktifkan.</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">Aktifkan</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Segarkan paket</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Segarkan daftar paket daya yang tersedia</sys:String>
-    <sys:String x:Key="PowerPlanView_CustomPowerPlans">Paket daya kustom</sys:String>
-    <sys:String x:Key="PowerPlanView_LocalPlansTip">File .pow lokal yang siap diimpor ke Windows.</sys:String>
     <sys:String x:Key="PowerPlanView_ImportSelected">Impor</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">Tambah file .pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Tambahkan file paket daya baru ke pustaka kustom</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Paket lainnya?</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlansTooltip">Lihat paket daya tambahan dari komunitas di Discord.</sys:String>
     <sys:String x:Key="PowerPlanView_Delete">Hapus</sys:String>
-    <sys:String x:Key="PowerPlanView_Active">Aktif</sys:String>
+    <sys:String x:Key="PowerPlanView_CountPlans" xml:space="preserve">Rencana: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_Counts" xml:space="preserve">Rencana: {0} · Pergantian sejak ThreadPilot dibuka: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_InUse" xml:space="preserve">Dipakai</sys:String>
+    <sys:String x:Key="PowerPlanView_ReturnsTo" xml:space="preserve">Kembali saat tidak ada aturan yang menentukan</sys:String>
+    <sys:String x:Key="PowerPlanView_MorePrograms" xml:space="preserve">Lainnya: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramDecides" xml:space="preserve">{0}, sedang menentukan. Buka aturan</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOff" xml:space="preserve">{0}, aturan nonaktif. Buka aturan</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOpen" xml:space="preserve">{0}, terbuka. Buka aturan</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramClosed" xml:space="preserve">{0}, tertutup. Buka aturan</sys:String>
+    <sys:String x:Key="PowerPlanView_LostPlans" xml:space="preserve">Rencana yang dihapus</sys:String>
+    <sys:String x:Key="PowerPlanView_MonitoringOff" xml:space="preserve">Pemantauan mati: rencana tetap sampai Anda mengubahnya.</sys:String>
+    <sys:String x:Key="PowerPlanView_ManualStays" xml:space="preserve">Tetap sampai Anda membuka atau menutup salah satu program ini, atau mengubah aturan</sys:String>
+    <sys:String x:Key="PowerPlanView_Idle" xml:space="preserve">Berubah saat Anda membuka salah satu program ini</sys:String>
+    <sys:String x:Key="PowerPlanView_NoRules" xml:space="preserve">Tidak ada program yang meminta rencana: tetap sampai Anda mengubahnya</sys:String>
+    <sys:String x:Key="PowerPlanView_RuleOff" xml:space="preserve">Aturan {0} nonaktif</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItCloses" xml:space="preserve">Jika ditutup: {0}, untuk {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesNoRule" xml:space="preserve">Jika ditutup: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesStays" xml:space="preserve">Jika ditutup, {0} tetap</sys:String>
+    <sys:String x:Key="PowerPlanView_IfClose" xml:space="preserve">Jika menutup {0}: {1}, untuk {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseNoRule" xml:space="preserve">Jika menutup {0}: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpen" xml:space="preserve">Jika membuka {0}: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenFor" xml:space="preserve">Jika membuka {0}: {1}, untuk {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameClose" xml:space="preserve">Jika menutup {0} rencana tidak berubah, {1} yang menentukan</sys:String>
+    <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">Jika menutup {0} rencana tidak berubah</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">Jika membuka {0} rencana tidak berubah, {1} yang menentukan</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">Jika membuka {0} rencana tidak berubah</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">Sejak {0}, untuk {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">Sejak {0}, dipilih oleh Anda</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">Sejak {0}, diubah di luar ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceNoRule" xml:space="preserve">Sejak {0}, tanpa aturan</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceOpened" xml:space="preserve">Sejak {0}, saat ThreadPilot dibuka</sys:String>
+    <sys:String x:Key="PowerPlanView_PastRule" xml:space="preserve">{0}–{1}, untuk {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_PastUser" xml:space="preserve">{0}–{1}, dipilih oleh Anda</sys:String>
+    <sys:String x:Key="PowerPlanView_PastExternal" xml:space="preserve">{0}–{1}, diubah di luar ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_PastNoRule" xml:space="preserve">{0}–{1}, tanpa aturan</sys:String>
+    <sys:String x:Key="PowerPlanView_PastOpened" xml:space="preserve">{0}–{1}, saat ThreadPilot dibuka</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterShort" xml:space="preserve">CPU 100%, tidak ada inti yang beristirahat</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsedAndReturn" xml:space="preserve">Hapus {0} dari Windows? Program ini memintanya: {1}. Ini juga rencana tempat kembali: tanpanya, aturan mereka tidak lagi mengubah rencana dan yang sedang dipakai tetap. Tindakan ini tidak dapat dibatalkan.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsed" xml:space="preserve">Hapus {0} dari Windows? Program ini memintanya: {1}. Aturan mereka tidak lagi mengubah rencana. Tindakan ini tidak dapat dibatalkan.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteReturn" xml:space="preserve">Hapus {0} dari Windows? Ini rencana tempat kembali: tanpanya, setelah aturan yang sedang dipakai tetap. Tindakan ini tidak dapat dibatalkan.</sys:String>
+    <sys:String x:Key="PowerPlanView_Linked" xml:space="preserve">{0} sekarang meminta {1}.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkFailed" xml:space="preserve">Aturan {0} tidak dapat disimpan.</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeYours" xml:space="preserve">Pilihan Anda</sys:String>
+    <sys:String x:Key="PowerPlanView_PluggedIn" xml:space="preserve">Tersambung listrik</sys:String>
+    <sys:String x:Key="PowerPlanView_OnBattery" xml:space="preserve">Pakai baterai</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeWhenPlugged" xml:space="preserve">Bisa diubah saat tersambung listrik</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeOnBattery" xml:space="preserve">Bisa diubah saat pakai baterai</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedByRule" xml:space="preserve">Diminta oleh aturan. Milik Anda: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedBy" xml:space="preserve">Diminta {0}. Milik Anda: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_Now" xml:space="preserve">sekarang</sys:String>
+    <sys:String x:Key="PowerPlanView_Opened" xml:space="preserve">{0}, dibuka</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineName" xml:space="preserve">Rencana yang dipakai sejak ThreadPilot dibuka</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineHelp" xml:space="preserve">Tombol panah membaca satu rentang waktu setiap kali.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkTitle" xml:space="preserve">Program mana yang memintanya?</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkNow" xml:space="preserve">Sekarang meminta {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkRules" xml:space="preserve">Aturan baru di Aturan…</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkShort" xml:space="preserve">Tautkan program</sys:String>
+    <sys:String x:Key="PowerPlanView_WhatItDoes" xml:space="preserve">Apa fungsinya</sys:String>
+    <sys:String x:Key="PowerPlanView_Rewrite" xml:space="preserve">Tulis ulang pengaturannya</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeSubtitle" xml:space="preserve">Di PC ini lebih berpengaruh daripada rencana</sys:String>
+    <sys:String x:Key="PowerPlanView_InUseSuffix" xml:space="preserve">, dipakai</sys:String>
+    <sys:String x:Key="PowerPlanView_ResumeMonitoring" xml:space="preserve">Nyalakan pemantauan</sys:String>
+    <sys:String x:Key="PowerPlanView_Plan" xml:space="preserve">Rencana</sys:String>
+    <sys:String x:Key="PowerPlanView_Programs" xml:space="preserve">Program yang memintanya</sys:String>
+    <sys:String x:Key="PowerPlanView_InWindows" xml:space="preserve">Di Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ToAdd" xml:space="preserve">Bisa ditambahkan</sys:String>
+    <sys:String x:Key="PowerPlanView_Create" xml:space="preserve">Buat</sys:String>
+    <sys:String x:Key="PowerPlanView_TurnOff" xml:space="preserve">Matikan</sys:String>
+    <sys:String x:Key="PowerPlanView_Restore" xml:space="preserve">Pulihkan</sys:String>
+    <sys:String x:Key="PowerPlanView_Cancel" xml:space="preserve">Batal</sys:String>
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Aturan</sys:String>
@@ -1777,7 +1841,6 @@
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Inti: {0} · Thread: {1} · SMT aktif</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Inti: {0} · Thread: {1} · SMT nonaktif</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Aturan: {0} · Diterapkan: {1} · Gagal: {2}</sys:String>
-    <sys:String x:Key="PowerPlanView_SummaryFormat">Aktif: {0} · Rencana: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Sesuai saran: {0} dari {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU yang diambil dari game</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Pindahkan {0} ke latar belakang</sys:String>
@@ -1793,9 +1856,6 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">Stutter</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} ditambahkan ke aplikasi latar belakang Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} ditambahkan ke aplikasi latar belakang Game Boost. Game Boost mati: aktifkan di pengaturan.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Buat rencana Anti-stutter</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Salinan rencana aktif dengan prosesor 100%, core parking mati, dan penghematan daya rencana mati. Tidak diaktifkan: kaitkan ke satu game.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Buat rencana tanpa C-States</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU selalu 100% (C-States mati): lebih panas dan boros daya.</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">Tentang rencana Anti-stutter</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">Fungsinya: membuat salinan rencana daya aktif yang menahan prosesor di 100% dengan core parking mati dan memintanya mengutamakan performa. Juga mematikan penghematan daya rencana itu: USB, PCI Express, disk, adaptor Wi-Fi, layar, tidur, dan hibernasi.&#10;&#10;Tombol terpisah “Matikan penghematan daya perangkat” mencegah Windows mematikan perangkat USB, jaringan, dan lainnya. Berlaku sepanjang waktu, tidak hanya saat bermain, sampai Anda memulihkannya.&#10;&#10;Yang tidak perlu diharapkan: FPS rata-rata tidak naik dan bisa sedikit turun. Panas dan konsumsi daya lebih tinggi, daya tahan baterai lebih pendek.&#10;&#10;Ini menyelesaikan masalah tertentu pada kasus tertentu, misalnya stutter di peta lobi Fiesta Online yang ramai. Coba saat rencana Windows biasa masih menyisakan stutter yang terlihat atau frame time tidak rata, lalu bandingkan dengan dan tanpanya.</sys:String>
@@ -1824,7 +1884,6 @@
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} sudah ada: pengaturannya ditulis ulang. Kaitkan ke game di halaman Aturan.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Gagal membuat rencana daya {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">Mode daya</sys:String>
-    <sys:String x:Key="PowerPlanView_PowerModeHelp">Berlaku untuk sumber daya yang sedang dipakai (listrik atau baterai). PC ini memakai Modern Standby, sehingga mode lebih berpengaruh daripada rencana daya.</sys:String>
     <sys:String x:Key="NumberValue_Range">Dari {0} hingga {1}</sys:String>
     <sys:String x:Key="NumberValue_Set">Terapkan</sys:String>
     <sys:String x:Key="NumberValue_Invalid">Masukkan bilangan bulat dari {0} hingga {1}.</sys:String>

@@ -17,15 +17,16 @@ namespace ThreadPilot.Core.Tests
         private static XDocument Load() => XDocument.Load(PowerPlanViewPath, LoadOptions.PreserveWhitespace);
 
         [Theory]
-        [InlineData("SetActivePlanCommand")]
-        [InlineData("DeletePowerPlanCommand")]
-        [InlineData("ImportCustomPlanCommand")]
-        public void PlanRows_ActOnTheirOwnPlanAndNameItToScreenReaders(string command)
+        [InlineData("SetActivePlanCommand", "{Binding Plan}")]
+        [InlineData("DeletePowerPlanCommand", "{Binding Plan}")]
+        [InlineData("AskDeletePowerPlanCommand", "{Binding}")]
+        [InlineData("ImportCustomPlanCommand", "{Binding File}")]
+        public void PlanRows_ActOnTheirOwnPlanAndNameItToScreenReaders(string command, string parameter)
         {
             var button = Assert.Single(Load().Descendants(), element =>
-                (element.Attribute("Command")?.Value ?? string.Empty).Contains(command, StringComparison.Ordinal));
+                (element.Attribute("Command")?.Value ?? string.Empty).Contains("." + command, StringComparison.Ordinal));
 
-            Assert.Equal("{Binding}", button.Attribute("CommandParameter")?.Value);
+            Assert.Equal(parameter, button.Attribute("CommandParameter")?.Value);
             var name = Assert.Single(button.Elements(), element => element.Name.LocalName == "AutomationProperties.Name");
             Assert.Contains(name.Descendants(), element => element.Attribute("Path")?.Value == "Name");
         }
@@ -36,14 +37,15 @@ namespace ThreadPilot.Core.Tests
             var document = Load();
 
             Assert.DoesNotContain(document.Descendants(), element => element.Attribute("Text")?.Value == "{Binding Guid}");
-            Assert.Contains(document.Descendants(), element => element.Attribute("ToolTip")?.Value == "{Binding Guid}");
+            Assert.Contains(document.Descendants(), element => element.Attribute("ToolTip")?.Value == "{Binding Plan.Guid}");
         }
 
         [Fact]
         public void IconButtons_HaveAnAccessibleName()
         {
             var iconButtons = Load().Descendants()
-                .Where(element => element.Name.LocalName == "Button" && element.Attribute("Icon") != null && element.Attribute("Content") == null)
+                .Where(element => element.Name.LocalName == "Button"
+                    && (element.Attribute("Icon") != null || element.Elements().Any(child => child.Name.LocalName == "SymbolIcon")))
                 .ToList();
 
             Assert.NotEmpty(iconButtons);
@@ -57,42 +59,24 @@ namespace ThreadPilot.Core.Tests
         [Fact]
         public void ResultBar_KeepsErrorsOnScreenAndAnnouncesThem()
         {
-            var text = Assert.Single(Load().Descendants(), element => element.Attributes().Any(attribute => attribute.Name.LocalName == "LiveRegion.Announce"));
+            var text = Assert.Single(Load().Descendants(), element => element.Attributes().Any(attribute => attribute.Name.LocalName == "LiveRegion.Announce")
+                && element.Descendants().Any());
 
             Assert.Contains(text.Descendants(), element => element.Attribute("Value")?.Value == "{Binding StatusMessage}");
             var error = Assert.Single(text.Descendants(), element => element.Attribute("Value")?.Value == "{Binding ErrorMessage}");
             Assert.Equal("{Binding HasError}", error.Parent?.Attribute("Binding")?.Value);
         }
 
+        // The accent means "in effect now", and never without a word that says it.
         [Fact]
-        public void HeaderInstructionText_WrapsToAvoidButtonOverlap()
+        public void ThePlanInUse_IsMarkedWithAccentAndText()
         {
-            var document = Load();
-            var instructionTextBlocks = document
-                .Descendants()
-                .Where(element => element.Name.LocalName == "TextBlock")
-                .Where(element => element.Attributes().Any(attribute =>
-                    attribute.Value.Contains("PowerPlanView_SelectActiveTip", StringComparison.Ordinal) ||
-                    attribute.Value.Contains("PowerPlanView_LocalPlansTip", StringComparison.Ordinal)))
-                .ToList();
+            var serialized = Load().ToString(SaveOptions.DisableFormatting);
 
-            Assert.Equal(2, instructionTextBlocks.Count);
-            Assert.All(instructionTextBlocks, textBlock =>
-                Assert.Contains(textBlock.Attributes(), attribute =>
-                    attribute.Name.LocalName == "TextWrapping" && attribute.Value == "Wrap"));
-        }
-
-        [Fact]
-        public void ActivePowerPlanTemplate_MarksTheActivePlanWithBadgeAndAccentBorder()
-        {
-            var document = Load();
-            var serialized = document.ToString(SaveOptions.DisableFormatting);
-
-            Assert.Contains("PowerPlanView_Active", serialized, StringComparison.Ordinal);
-            Assert.Contains("IsActive", serialized, StringComparison.Ordinal);
-            Assert.Contains("Property=\"BorderBrush\" Value=\"{DynamicResource AccentBrush}\"", serialized, StringComparison.Ordinal);
-            Assert.Contains("StatusPillBackgroundBrush", serialized, StringComparison.Ordinal);
-            Assert.DoesNotContain("BorderThickness=\"4,1,1,1\"", serialized, StringComparison.Ordinal);
+            Assert.Contains("Binding=\"{Binding IsActive}\"", serialized, StringComparison.Ordinal);
+            Assert.Contains(
+                "TargetName=\"Note\" Property=\"Foreground\" Value=\"{DynamicResource AccentBrush}\"", serialized, StringComparison.Ordinal);
+            Assert.Contains("Text=\"{Binding Note}\"", serialized, StringComparison.Ordinal);
         }
 
         [Fact]

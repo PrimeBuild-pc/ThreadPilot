@@ -179,21 +179,85 @@
 
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">Güç planları</sys:String>
-    <sys:String x:Key="PowerPlanView_Subtitle">Etkin Windows planını değiştirin veya .pow dosyaları içe aktarın.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows güç planları</sys:String>
-    <sys:String x:Key="PowerPlanView_SelectActiveTip">Etkinleştirilecek Windows planını seçin.</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">Etkinleştir</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Planları yenile</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Kullanılabilir güç planları listesini yenile</sys:String>
-    <sys:String x:Key="PowerPlanView_CustomPowerPlans">Özel güç planları</sys:String>
-    <sys:String x:Key="PowerPlanView_LocalPlansTip">Windows'a içe aktarılmaya hazır yerel .pow dosyaları.</sys:String>
     <sys:String x:Key="PowerPlanView_ImportSelected">İçe aktar</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">.pow dosyası ekle</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Özel kitaplığa yeni bir güç planı dosyası ekle</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Daha fazla plan?</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlansTooltip">Discord'da topluluğun ek güç planlarına göz atın.</sys:String>
     <sys:String x:Key="PowerPlanView_Delete">Sil</sys:String>
-    <sys:String x:Key="PowerPlanView_Active">Etkin</sys:String>
+    <sys:String x:Key="PowerPlanView_CountPlans" xml:space="preserve">Planlar: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_Counts" xml:space="preserve">Planlar: {0} · ThreadPilot açıldığından beri değişiklik: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_InUse" xml:space="preserve">Kullanımda</sys:String>
+    <sys:String x:Key="PowerPlanView_ReturnsTo" xml:space="preserve">Hiçbir kural karar vermediğinde geri döner</sys:String>
+    <sys:String x:Key="PowerPlanView_MorePrograms" xml:space="preserve">Diğerleri: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramDecides" xml:space="preserve">{0}, şu an karar veriyor. Kuralı aç</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOff" xml:space="preserve">{0}, kural kapalı. Kuralı aç</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOpen" xml:space="preserve">{0}, açık. Kuralı aç</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramClosed" xml:space="preserve">{0}, kapalı. Kuralı aç</sys:String>
+    <sys:String x:Key="PowerPlanView_LostPlans" xml:space="preserve">Silinen planlar</sys:String>
+    <sys:String x:Key="PowerPlanView_MonitoringOff" xml:space="preserve">İzleme kapalı: siz değiştirene kadar plan aynı kalır.</sys:String>
+    <sys:String x:Key="PowerPlanView_ManualStays" xml:space="preserve">Bu programlardan birini açana veya kapatana ya da bir kuralı değiştirene kadar kalır</sys:String>
+    <sys:String x:Key="PowerPlanView_Idle" xml:space="preserve">Bu programlardan birini açtığınızda değişir</sys:String>
+    <sys:String x:Key="PowerPlanView_NoRules" xml:space="preserve">Hiçbir program plan istemiyor: siz değiştirene kadar kalır</sys:String>
+    <sys:String x:Key="PowerPlanView_RuleOff" xml:space="preserve">{0} kuralı kapalı</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItCloses" xml:space="preserve">Kapatırsanız: {0}, {1} için</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesNoRule" xml:space="preserve">Kapatırsanız: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesStays" xml:space="preserve">Kapatırsanız {0} kalır</sys:String>
+    <sys:String x:Key="PowerPlanView_IfClose" xml:space="preserve">{0} kapatılırsa: {1}, {2} için</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseNoRule" xml:space="preserve">{0} kapatılırsa: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpen" xml:space="preserve">{0} açılırsa: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenFor" xml:space="preserve">{0} açılırsa: {1}, {2} için</sys:String>
+    <sys:String x:Key="PowerPlanView_SameClose" xml:space="preserve">{0} kapatılırsa plan değişmez, karar veren: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">{0} kapatılırsa plan değişmez</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">{0} açılırsa plan değişmez, karar veren: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">{0} açılırsa plan değişmez</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">{0} itibarıyla, {1} için</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">{0} itibarıyla, sizin seçiminiz</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">{0} itibarıyla, ThreadPilot dışında değiştirildi</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceNoRule" xml:space="preserve">{0} itibarıyla, kural yok</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceOpened" xml:space="preserve">{0} itibarıyla, ThreadPilot açılışında</sys:String>
+    <sys:String x:Key="PowerPlanView_PastRule" xml:space="preserve">{0}–{1}, {2} için</sys:String>
+    <sys:String x:Key="PowerPlanView_PastUser" xml:space="preserve">{0}–{1}, sizin seçiminiz</sys:String>
+    <sys:String x:Key="PowerPlanView_PastExternal" xml:space="preserve">{0}–{1}, ThreadPilot dışında değiştirildi</sys:String>
+    <sys:String x:Key="PowerPlanView_PastNoRule" xml:space="preserve">{0}–{1}, kural yok</sys:String>
+    <sys:String x:Key="PowerPlanView_PastOpened" xml:space="preserve">{0}–{1}, ThreadPilot açılışında</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterShort" xml:space="preserve">CPU %100, hiçbir çekirdek beklemede değil</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsedAndReturn" xml:space="preserve">{0} Windows’tan silinsin mi? Bu programlar onu istiyor: {1}. Ayrıca geri dönülen plan bu: o olmadan kuralları artık planı değiştirmez ve kullanımdaki plan kalır. Bu işlem geri alınamaz.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsed" xml:space="preserve">{0} Windows’tan silinsin mi? Bu programlar onu istiyor: {1}. Kuralları artık planı değiştirmez. Bu işlem geri alınamaz.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteReturn" xml:space="preserve">{0} Windows’tan silinsin mi? Geri dönülen plan bu: o olmadan kurallardan sonra kullanımdaki plan kalır. Bu işlem geri alınamaz.</sys:String>
+    <sys:String x:Key="PowerPlanView_Linked" xml:space="preserve">{0} artık {1} istiyor.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkFailed" xml:space="preserve">{0} kuralı kaydedilemedi.</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeYours" xml:space="preserve">Sizin seçiminiz</sys:String>
+    <sys:String x:Key="PowerPlanView_PluggedIn" xml:space="preserve">Prize takılı</sys:String>
+    <sys:String x:Key="PowerPlanView_OnBattery" xml:space="preserve">Pilde</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeWhenPlugged" xml:space="preserve">Prize takılıyken değiştirilebilir</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeOnBattery" xml:space="preserve">Pildeyken değiştirilebilir</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedByRule" xml:space="preserve">Bir kural istiyor. Sizinki: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedBy" xml:space="preserve">{0} istiyor. Sizinki: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_Now" xml:space="preserve">şimdi</sys:String>
+    <sys:String x:Key="PowerPlanView_Opened" xml:space="preserve">{0}, açılış</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineName" xml:space="preserve">ThreadPilot açıldığından beri kullanılan planlar</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineHelp" xml:space="preserve">Ok tuşları her seferinde bir zaman aralığını okur.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkTitle" xml:space="preserve">Onu hangi program istiyor?</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkNow" xml:space="preserve">Şu an {0} istiyor</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkRules" xml:space="preserve">Kurallar’da yeni kural…</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkShort" xml:space="preserve">Program bağla</sys:String>
+    <sys:String x:Key="PowerPlanView_WhatItDoes" xml:space="preserve">Ne yapar</sys:String>
+    <sys:String x:Key="PowerPlanView_Rewrite" xml:space="preserve">Ayarlarını yeniden yaz</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeSubtitle" xml:space="preserve">Bu bilgisayarda plandan daha etkilidir</sys:String>
+    <sys:String x:Key="PowerPlanView_InUseSuffix" xml:space="preserve">, kullanımda</sys:String>
+    <sys:String x:Key="PowerPlanView_ResumeMonitoring" xml:space="preserve">İzlemeyi aç</sys:String>
+    <sys:String x:Key="PowerPlanView_Plan" xml:space="preserve">Plan</sys:String>
+    <sys:String x:Key="PowerPlanView_Programs" xml:space="preserve">Onu isteyen programlar</sys:String>
+    <sys:String x:Key="PowerPlanView_InWindows" xml:space="preserve">Windows’ta</sys:String>
+    <sys:String x:Key="PowerPlanView_ToAdd" xml:space="preserve">Eklenebilecekler</sys:String>
+    <sys:String x:Key="PowerPlanView_Create" xml:space="preserve">Oluştur</sys:String>
+    <sys:String x:Key="PowerPlanView_TurnOff" xml:space="preserve">Kapat</sys:String>
+    <sys:String x:Key="PowerPlanView_Restore" xml:space="preserve">Geri yükle</sys:String>
+    <sys:String x:Key="PowerPlanView_Cancel" xml:space="preserve">İptal</sys:String>
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Kurallar</sys:String>
@@ -1777,7 +1841,6 @@
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Çekirdek: {0} · İş parçacığı: {1} · SMT açık</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Çekirdek: {0} · İş parçacığı: {1} · SMT kapalı</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Kural: {0} · Uygulanan: {1} · Başarısız: {2}</sys:String>
-    <sys:String x:Key="PowerPlanView_SummaryFormat">Etkin: {0} · Plan: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Önerildiği gibi: {0} / {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">Oyundan alınan CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">{0} uygulamasını arka plana al</sys:String>
@@ -1793,9 +1856,6 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">Takılmalar</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0}, Game Boost arka plan uygulamalarına eklendi</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0}, Game Boost arka plan uygulamalarına eklendi. Game Boost kapalı: ayarlardan açın.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Anti-stutter planı oluştur</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Etkin planın kopyası: işlemci %100, core parking ve planın güç tasarrufu kapalı. Etkinleştirilmez: bir oyuna bağlayın.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">C-States kapalı plan oluştur</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU sürekli %100 (C-States kapalı): daha sıcak çalışır ve daha çok güç harcar.</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">Anti-stutter planı hakkında</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">Ne yapar: etkin güç planının, işlemciyi core parking kapalıyken %100'de tutan ve performansa öncelik vermesini isteyen bir kopyasını oluşturur. O planın güç tasarrufunu da kapatır: USB, PCI Express, diskler, Wi-Fi bağdaştırıcısı, ekran, uyku ve hazırda bekletme.&#10;&#10;Ayrı “Aygıt güç tasarrufunu kapat” düğmesi, Windows'un USB, ağ ve diğer aygıtları kapatmasını engeller. Yalnızca oyun sırasında değil, geri yükleyene kadar her zaman geçerlidir.&#10;&#10;Ne beklememeli: ortalama FPS artmaz, biraz düşebilir. Daha fazla ısı, daha fazla güç tüketimi ve daha kısa pil süresi beklenir.&#10;&#10;Belirli durumlarda belirli bir sorunu çözer; örneğin Fiesta Online'ın kalabalık lobi haritasındaki takılma. Normal Windows planında görünür takılma veya düzensiz kare süresi kalıyorsa deneyin, sonra onunla ve onsuz karşılaştırın.</sys:String>
@@ -1824,7 +1884,6 @@
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} zaten vardı: ayarları yeniden yazıldı. Kurallar sayfasında bir oyuna bağlayın.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">{0} güç planı oluşturulamadı</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">Güç modu</sys:String>
-    <sys:String x:Key="PowerPlanView_PowerModeHelp">Kullanılan güç kaynağı (priz veya pil) için geçerlidir. Bu bilgisayar Modern Standby kullanıyor; burada mod, plandan daha önemlidir.</sys:String>
     <sys:String x:Key="NumberValue_Range">{0} ile {1} arası</sys:String>
     <sys:String x:Key="NumberValue_Set">Ayarla</sys:String>
     <sys:String x:Key="NumberValue_Invalid">{0} ile {1} arasında bir tam sayı girin.</sys:String>

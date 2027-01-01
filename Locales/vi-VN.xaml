@@ -179,21 +179,85 @@
 
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">Gói nguồn</sys:String>
-    <sys:String x:Key="PowerPlanView_Subtitle">Đổi gói Windows đang hoạt động hoặc nhập tệp .pow.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Gói nguồn của Windows</sys:String>
-    <sys:String x:Key="PowerPlanView_SelectActiveTip">Chọn gói Windows để kích hoạt.</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">Kích hoạt</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Làm mới gói</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Làm mới danh sách gói nguồn khả dụng</sys:String>
-    <sys:String x:Key="PowerPlanView_CustomPowerPlans">Gói nguồn tùy chỉnh</sys:String>
-    <sys:String x:Key="PowerPlanView_LocalPlansTip">Tệp .pow trên máy, sẵn sàng nhập vào Windows.</sys:String>
     <sys:String x:Key="PowerPlanView_ImportSelected">Nhập</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">Thêm tệp .pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Thêm tệp gói nguồn tùy chỉnh mới vào thư viện</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">Muốn thêm gói?</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlansTooltip">Xem thêm gói nguồn từ cộng đồng trên Discord.</sys:String>
     <sys:String x:Key="PowerPlanView_Delete">Xóa</sys:String>
-    <sys:String x:Key="PowerPlanView_Active">Đang hoạt động</sys:String>
+    <sys:String x:Key="PowerPlanView_CountPlans" xml:space="preserve">Gói: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_Counts" xml:space="preserve">Gói: {0} · Số lần đổi từ khi mở ThreadPilot: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_InUse" xml:space="preserve">Đang dùng</sys:String>
+    <sys:String x:Key="PowerPlanView_ReturnsTo" xml:space="preserve">Trở lại khi không quy tắc nào quyết định</sys:String>
+    <sys:String x:Key="PowerPlanView_MorePrograms" xml:space="preserve">Khác: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramDecides" xml:space="preserve">{0}, đang quyết định. Mở quy tắc</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOff" xml:space="preserve">{0}, quy tắc đã tắt. Mở quy tắc</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOpen" xml:space="preserve">{0}, đang mở. Mở quy tắc</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramClosed" xml:space="preserve">{0}, đã đóng. Mở quy tắc</sys:String>
+    <sys:String x:Key="PowerPlanView_LostPlans" xml:space="preserve">Gói đã xóa</sys:String>
+    <sys:String x:Key="PowerPlanView_MonitoringOff" xml:space="preserve">Giám sát đang tắt: gói giữ nguyên cho đến khi bạn đổi.</sys:String>
+    <sys:String x:Key="PowerPlanView_ManualStays" xml:space="preserve">Giữ nguyên cho đến khi bạn mở hoặc đóng một trong các chương trình này, hoặc đổi quy tắc</sys:String>
+    <sys:String x:Key="PowerPlanView_Idle" xml:space="preserve">Sẽ đổi khi bạn mở một trong các chương trình này</sys:String>
+    <sys:String x:Key="PowerPlanView_NoRules" xml:space="preserve">Không chương trình nào yêu cầu gói: giữ nguyên cho đến khi bạn đổi</sys:String>
+    <sys:String x:Key="PowerPlanView_RuleOff" xml:space="preserve">Quy tắc của {0} đã tắt</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItCloses" xml:space="preserve">Nếu đóng: {0}, cho {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesNoRule" xml:space="preserve">Nếu đóng: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesStays" xml:space="preserve">Nếu đóng, vẫn là {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfClose" xml:space="preserve">Nếu đóng {0}: {1}, cho {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseNoRule" xml:space="preserve">Nếu đóng {0}: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpen" xml:space="preserve">Nếu mở {0}: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenFor" xml:space="preserve">Nếu mở {0}: {1}, cho {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameClose" xml:space="preserve">Nếu đóng {0} thì gói không đổi, {1} quyết định</sys:String>
+    <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">Nếu đóng {0} thì gói không đổi</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">Nếu mở {0} thì gói không đổi, {1} quyết định</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">Nếu mở {0} thì gói không đổi</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">Từ {0}, cho {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">Từ {0}, do bạn chọn</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">Từ {0}, được đổi ngoài ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceNoRule" xml:space="preserve">Từ {0}, không có quy tắc</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceOpened" xml:space="preserve">Từ {0}, khi mở ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_PastRule" xml:space="preserve">Từ {0} đến {1}, cho {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_PastUser" xml:space="preserve">Từ {0} đến {1}, do bạn chọn</sys:String>
+    <sys:String x:Key="PowerPlanView_PastExternal" xml:space="preserve">Từ {0} đến {1}, được đổi ngoài ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_PastNoRule" xml:space="preserve">Từ {0} đến {1}, không có quy tắc</sys:String>
+    <sys:String x:Key="PowerPlanView_PastOpened" xml:space="preserve">Từ {0} đến {1}, khi mở ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterShort" xml:space="preserve">CPU 100%, không lõi nào nghỉ</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsedAndReturn" xml:space="preserve">Xóa {0} khỏi Windows? Các chương trình này yêu cầu gói đó: {1}. Đây cũng là gói để quay về: không có nó, quy tắc của chúng sẽ không đổi gói nữa và gói đang dùng được giữ. Không thể hoàn tác.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsed" xml:space="preserve">Xóa {0} khỏi Windows? Các chương trình này yêu cầu gói đó: {1}. Quy tắc của chúng sẽ không đổi gói nữa. Không thể hoàn tác.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteReturn" xml:space="preserve">Xóa {0} khỏi Windows? Đây là gói để quay về: không có nó, sau các quy tắc gói đang dùng được giữ. Không thể hoàn tác.</sys:String>
+    <sys:String x:Key="PowerPlanView_Linked" xml:space="preserve">{0} giờ yêu cầu {1}.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkFailed" xml:space="preserve">Không lưu được quy tắc của {0}.</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeYours" xml:space="preserve">Lựa chọn của bạn</sys:String>
+    <sys:String x:Key="PowerPlanView_PluggedIn" xml:space="preserve">Cắm điện</sys:String>
+    <sys:String x:Key="PowerPlanView_OnBattery" xml:space="preserve">Dùng pin</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeWhenPlugged" xml:space="preserve">Có thể đổi khi cắm điện</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeOnBattery" xml:space="preserve">Có thể đổi khi dùng pin</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedByRule" xml:space="preserve">Một quy tắc yêu cầu. Của bạn: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedBy" xml:space="preserve">{0} yêu cầu. Của bạn: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_Now" xml:space="preserve">hiện tại</sys:String>
+    <sys:String x:Key="PowerPlanView_Opened" xml:space="preserve">{0}, lúc mở</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineName" xml:space="preserve">Các gói đã dùng từ khi mở ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineHelp" xml:space="preserve">Phím mũi tên đọc từng khoảng thời gian.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkTitle" xml:space="preserve">Chương trình nào yêu cầu gói này?</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkNow" xml:space="preserve">Đang yêu cầu {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkRules" xml:space="preserve">Quy tắc mới trong Quy tắc…</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkShort" xml:space="preserve">Liên kết chương trình</sys:String>
+    <sys:String x:Key="PowerPlanView_WhatItDoes" xml:space="preserve">Tác dụng</sys:String>
+    <sys:String x:Key="PowerPlanView_Rewrite" xml:space="preserve">Ghi lại thiết lập</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeSubtitle" xml:space="preserve">Trên máy này nó quan trọng hơn gói nguồn</sys:String>
+    <sys:String x:Key="PowerPlanView_InUseSuffix" xml:space="preserve">, đang dùng</sys:String>
+    <sys:String x:Key="PowerPlanView_ResumeMonitoring" xml:space="preserve">Bật giám sát</sys:String>
+    <sys:String x:Key="PowerPlanView_Plan" xml:space="preserve">Gói</sys:String>
+    <sys:String x:Key="PowerPlanView_Programs" xml:space="preserve">Chương trình yêu cầu</sys:String>
+    <sys:String x:Key="PowerPlanView_InWindows" xml:space="preserve">Trong Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ToAdd" xml:space="preserve">Có thể thêm</sys:String>
+    <sys:String x:Key="PowerPlanView_Create" xml:space="preserve">Tạo</sys:String>
+    <sys:String x:Key="PowerPlanView_TurnOff" xml:space="preserve">Tắt</sys:String>
+    <sys:String x:Key="PowerPlanView_Restore" xml:space="preserve">Khôi phục</sys:String>
+    <sys:String x:Key="PowerPlanView_Cancel" xml:space="preserve">Hủy</sys:String>
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Quy tắc</sys:String>
@@ -1777,7 +1841,6 @@
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Nhân: {0} · Luồng: {1} · SMT bật</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Nhân: {0} · Luồng: {1} · SMT tắt</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Quy tắc: {0} · Đã áp dụng: {1} · Thất bại: {2}</sys:String>
-    <sys:String x:Key="PowerPlanView_SummaryFormat">Đang dùng: {0} · Gói nguồn: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Đúng như đề xuất: {0}/{1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU bị lấy khỏi trò chơi</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Chuyển {0} xuống nền</sys:String>
@@ -1793,9 +1856,6 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">Giật hình</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">Đã thêm {0} vào ứng dụng nền của Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">Đã thêm {0} vào ứng dụng nền của Game Boost. Game Boost đang tắt: hãy bật trong phần tinh chỉnh.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Tạo gói Anti-stutter</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Bản sao của gói đang dùng với bộ xử lý ở 100%, tắt core parking và tắt tiết kiệm điện của gói. Không được kích hoạt: hãy gắn vào một trò chơi.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Tạo gói tắt C-States</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU luôn ở 100% (tắt C-States): nóng hơn và tốn điện hơn.</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">Giới thiệu gói Anti-stutter</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">Công dụng: tạo bản sao của gói nguồn đang dùng, giữ bộ xử lý ở 100% với core parking tắt và yêu cầu ưu tiên hiệu năng. Đồng thời tắt tiết kiệm điện của gói đó: USB, PCI Express, ổ đĩa, card Wi-Fi, màn hình, ngủ và ngủ đông.&#10;&#10;Nút riêng “Tắt tiết kiệm điện thiết bị” ngăn Windows tắt thiết bị USB, mạng và thiết bị khác. Nó áp dụng mọi lúc, không chỉ khi chơi, cho đến khi bạn khôi phục.&#10;&#10;Đừng mong đợi: FPS trung bình không tăng và có thể thấp hơn một chút. Máy nóng hơn, tốn điện hơn, pin hết nhanh hơn.&#10;&#10;Nó giải quyết một vấn đề cụ thể trong trường hợp cụ thể, ví dụ giật hình ở bản đồ sảnh đông người của Fiesta Online. Hãy thử khi gói Windows thông thường vẫn còn giật thấy rõ hoặc thời gian khung hình không đều, rồi so sánh khi có và không có nó.</sys:String>
@@ -1824,7 +1884,6 @@
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} đã tồn tại: thiết lập đã được ghi lại. Hãy gán cho trò chơi ở trang Quy tắc.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Không thể tạo gói nguồn {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">Chế độ nguồn</sys:String>
-    <sys:String x:Key="PowerPlanView_PowerModeHelp">Áp dụng cho nguồn điện đang dùng (cắm điện hoặc pin). PC này dùng Modern Standby, nơi chế độ quan trọng hơn gói nguồn.</sys:String>
     <sys:String x:Key="NumberValue_Range">Từ {0} đến {1}</sys:String>
     <sys:String x:Key="NumberValue_Set">Đặt</sys:String>
     <sys:String x:Key="NumberValue_Invalid">Nhập một số nguyên từ {0} đến {1}.</sys:String>

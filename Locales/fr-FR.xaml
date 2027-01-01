@@ -182,21 +182,85 @@
 
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">Plans d'alimentation</sys:String>
-    <sys:String x:Key="PowerPlanView_Subtitle">Changez le plan Windows actif ou importez des fichiers .pow.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Plans d'alimentation de Windows</sys:String>
-    <sys:String x:Key="PowerPlanView_SelectActiveTip">Sélectionnez le plan Windows à rendre actif.</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">Activer</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Actualiser les plans</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Actualiser la liste des plans d'alimentation disponibles</sys:String>
-    <sys:String x:Key="PowerPlanView_CustomPowerPlans">Plans d'alimentation personnalisés</sys:String>
-    <sys:String x:Key="PowerPlanView_LocalPlansTip">Fichiers .pow locaux prêts à être importés dans Windows.</sys:String>
     <sys:String x:Key="PowerPlanView_ImportSelected">Importer</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">Ajouter un fichier .pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Ajouter un nouveau fichier de plan d'alimentation personnalisé à la bibliothèque personnalisée</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">D'autres plans ?</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlansTooltip">Découvrez d'autres plans d'alimentation de la communauté sur Discord.</sys:String>
     <sys:String x:Key="PowerPlanView_Delete">Supprimer</sys:String>
-    <sys:String x:Key="PowerPlanView_Active">Actif</sys:String>
+    <sys:String x:Key="PowerPlanView_CountPlans" xml:space="preserve">Modes : {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_Counts" xml:space="preserve">Modes : {0} · Changements depuis l’ouverture de ThreadPilot : {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_InUse" xml:space="preserve">Actif</sys:String>
+    <sys:String x:Key="PowerPlanView_ReturnsTo" xml:space="preserve">Revient quand aucune règle ne décide</sys:String>
+    <sys:String x:Key="PowerPlanView_MorePrograms" xml:space="preserve">Autres : {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramDecides" xml:space="preserve">{0}, décide en ce moment. Ouvrir la règle</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOff" xml:space="preserve">{0}, règle désactivée. Ouvrir la règle</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOpen" xml:space="preserve">{0}, ouvert. Ouvrir la règle</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramClosed" xml:space="preserve">{0}, fermé. Ouvrir la règle</sys:String>
+    <sys:String x:Key="PowerPlanView_LostPlans" xml:space="preserve">Modes supprimés</sys:String>
+    <sys:String x:Key="PowerPlanView_MonitoringOff" xml:space="preserve">Surveillance désactivée : le mode reste tel quel jusqu’à ce que vous le changiez.</sys:String>
+    <sys:String x:Key="PowerPlanView_ManualStays" xml:space="preserve">Il reste jusqu’à ce que vous ouvriez ou fermiez l’un de ces programmes, ou modifiiez une règle</sys:String>
+    <sys:String x:Key="PowerPlanView_Idle" xml:space="preserve">Il change quand vous ouvrez l’un de ces programmes</sys:String>
+    <sys:String x:Key="PowerPlanView_NoRules" xml:space="preserve">Aucun programme ne demande de mode : il reste jusqu’à ce que vous le changiez</sys:String>
+    <sys:String x:Key="PowerPlanView_RuleOff" xml:space="preserve">La règle de {0} est désactivée</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItCloses" xml:space="preserve">Si vous le fermez : {0}, pour {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesNoRule" xml:space="preserve">Si vous le fermez : {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesStays" xml:space="preserve">Si vous le fermez, {0} reste</sys:String>
+    <sys:String x:Key="PowerPlanView_IfClose" xml:space="preserve">Si vous fermez {0} : {1}, pour {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseNoRule" xml:space="preserve">Si vous fermez {0} : {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpen" xml:space="preserve">Si vous ouvrez {0} : {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenFor" xml:space="preserve">Si vous ouvrez {0} : {1}, pour {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameClose" xml:space="preserve">Si vous fermez {0}, le mode ne change pas, {1} décide</sys:String>
+    <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">Si vous fermez {0}, le mode ne change pas</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">Si vous ouvrez {0}, le mode ne change pas, {1} décide</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">Si vous ouvrez {0}, le mode ne change pas</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">Depuis {0}, pour {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">Depuis {0}, choisi par vous</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">Depuis {0}, modifié hors de ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceNoRule" xml:space="preserve">Depuis {0}, aucune règle</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceOpened" xml:space="preserve">Depuis {0}, à l’ouverture de ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_PastRule" xml:space="preserve">De {0} à {1}, pour {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_PastUser" xml:space="preserve">De {0} à {1}, choisi par vous</sys:String>
+    <sys:String x:Key="PowerPlanView_PastExternal" xml:space="preserve">De {0} à {1}, modifié hors de ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_PastNoRule" xml:space="preserve">De {0} à {1}, aucune règle</sys:String>
+    <sys:String x:Key="PowerPlanView_PastOpened" xml:space="preserve">De {0} à {1}, à l’ouverture de ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterShort" xml:space="preserve">Processeur à 100 %, aucun cœur au repos</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsedAndReturn" xml:space="preserve">Supprimer {0} de Windows ? Ces programmes le demandent : {1}. C’est aussi le mode auquel on revient : sans lui, leurs règles ne changeront plus de mode et le mode actif restera. Cette action est irréversible.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsed" xml:space="preserve">Supprimer {0} de Windows ? Ces programmes le demandent : {1}. Leurs règles ne changeront plus de mode. Cette action est irréversible.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteReturn" xml:space="preserve">Supprimer {0} de Windows ? C’est le mode auquel on revient : sans lui, le mode actif restera après les règles. Cette action est irréversible.</sys:String>
+    <sys:String x:Key="PowerPlanView_Linked" xml:space="preserve">{0} demande maintenant {1}.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkFailed" xml:space="preserve">La règle de {0} n’a pas pu être enregistrée.</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeYours" xml:space="preserve">Votre choix</sys:String>
+    <sys:String x:Key="PowerPlanView_PluggedIn" xml:space="preserve">Sur secteur</sys:String>
+    <sys:String x:Key="PowerPlanView_OnBattery" xml:space="preserve">Sur batterie</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeWhenPlugged" xml:space="preserve">Modifiable sur secteur</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeOnBattery" xml:space="preserve">Modifiable sur batterie</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedByRule" xml:space="preserve">Une règle le demande. Le vôtre : {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedBy" xml:space="preserve">{0} le demande. Le vôtre : {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_Now" xml:space="preserve">maintenant</sys:String>
+    <sys:String x:Key="PowerPlanView_Opened" xml:space="preserve">{0}, ouverture</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineName" xml:space="preserve">Modes utilisés depuis l’ouverture de ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineHelp" xml:space="preserve">Les flèches lisent une période à la fois.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkTitle" xml:space="preserve">Quel programme le demande ?</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkNow" xml:space="preserve">Demande {0} actuellement</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkRules" xml:space="preserve">Nouvelle règle dans Règles…</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkShort" xml:space="preserve">Associer un programme</sys:String>
+    <sys:String x:Key="PowerPlanView_WhatItDoes" xml:space="preserve">Ce qu’il fait</sys:String>
+    <sys:String x:Key="PowerPlanView_Rewrite" xml:space="preserve">Réécrire ses réglages</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeSubtitle" xml:space="preserve">Sur ce PC, il compte plus que le mode de gestion</sys:String>
+    <sys:String x:Key="PowerPlanView_InUseSuffix" xml:space="preserve">, en cours</sys:String>
+    <sys:String x:Key="PowerPlanView_ResumeMonitoring" xml:space="preserve">Activer la surveillance</sys:String>
+    <sys:String x:Key="PowerPlanView_Plan" xml:space="preserve">Mode de gestion</sys:String>
+    <sys:String x:Key="PowerPlanView_Programs" xml:space="preserve">Programmes qui le demandent</sys:String>
+    <sys:String x:Key="PowerPlanView_InWindows" xml:space="preserve">Dans Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ToAdd" xml:space="preserve">À ajouter</sys:String>
+    <sys:String x:Key="PowerPlanView_Create" xml:space="preserve">Créer</sys:String>
+    <sys:String x:Key="PowerPlanView_TurnOff" xml:space="preserve">Désactiver</sys:String>
+    <sys:String x:Key="PowerPlanView_Restore" xml:space="preserve">Rétablir</sys:String>
+    <sys:String x:Key="PowerPlanView_Cancel" xml:space="preserve">Annuler</sys:String>
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Règles</sys:String>
@@ -1777,7 +1841,6 @@
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Cœurs: {0} · Threads: {1} · SMT activé</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Cœurs: {0} · Threads: {1} · SMT désactivé</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Règles : {0} · Appliquées : {1} · En échec : {2}</sys:String>
-    <sys:String x:Key="PowerPlanView_SummaryFormat">Actif : {0} · Plans : {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">Conformes à la suggestion : {0} sur {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU prise au jeu</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">Mettre {0} en arrière-plan</sys:String>
@@ -1793,9 +1856,6 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">Saccades</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} a été ajouté aux applications en arrière-plan de Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} a été ajouté aux applications en arrière-plan de Game Boost. Game Boost est désactivé : activez-le dans les réglages.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Créer le plan Anti-saccades</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Copie du plan actif avec le processeur à 100 %, sans parcage des cœurs et sans les économies d'énergie du plan. Non activé : associez-le à un jeu.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">Créer le plan sans C-States</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU toujours à 100 % (C-States désactivés) : plus chaud et plus gourmand.</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">À propos du plan Anti-saccades</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">Ce qu'il fait : il crée une copie du plan d'alimentation actif qui maintient le processeur à 100 % sans parcage des cœurs et lui demande de privilégier les performances. Il désactive aussi les économies d'énergie de ce plan : USB, PCI Express, disques, carte Wi-Fi, écran, veille et veille prolongée.&#10;&#10;Le bouton distinct « Désactiver l'économie d'énergie des périphériques » empêche Windows d'éteindre des périphériques USB, réseau et autres. Cela s'applique tout le temps, pas seulement en jeu, jusqu'à la restauration.&#10;&#10;À ne pas attendre : les FPS moyens n'augmentent pas et peuvent être un peu plus bas. Plus de chaleur, de consommation et une autonomie réduite.&#10;&#10;Il résout un problème précis dans des cas précis, comme les saccades sur la carte lobby bondée de Fiesta Online. Essayez-le quand le plan Windows normal laisse des saccades visibles ou des temps d'image irréguliers, puis comparez avec et sans.</sys:String>
@@ -1824,7 +1884,6 @@
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} existait déjà : ses réglages ont été réécrits. Associez-le à un jeu sur la page Règles.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Impossible de créer le plan {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">Mode d’alimentation</sys:String>
-    <sys:String x:Key="PowerPlanView_PowerModeHelp">S’applique à la source d’alimentation utilisée (secteur ou batterie). Ce PC utilise la veille moderne, où le mode compte plus que le plan.</sys:String>
     <sys:String x:Key="NumberValue_Range">De {0} à {1}</sys:String>
     <sys:String x:Key="NumberValue_Set">Définir</sys:String>
     <sys:String x:Key="NumberValue_Invalid">Saisissez un nombre entier de {0} à {1}.</sys:String>

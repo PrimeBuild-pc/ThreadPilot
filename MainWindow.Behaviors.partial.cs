@@ -32,6 +32,7 @@ namespace ThreadPilot
 
             // Set DataContext for the power plans view
             this.PowerPlanViewControl.DataContext = this.powerPlanViewModel;
+            this.powerPlanViewModel.OpenRulesRequested += this.OnOpenRulesRequested;
 
             // Set DataContext for the association view
             this.AssociationView.DataContext = this.associationViewModel;
@@ -1865,6 +1866,20 @@ namespace ThreadPilot
             return WindowPlacementHelper.TryCorrectWindowPlacement(this, shrinkWhenFillingWorkingArea);
         }
 
+        // The links of the Power plans page: the Rules page, on the rule named if there is one.
+        private void OnOpenRulesRequested(string? ruleId) => TaskSafety.FireAndForget(this.OpenRulesAsync(ruleId), ex =>
+            this.LogDebug($"Failed to open the Rules page: {ex.Message}"));
+
+        private async Task OpenRulesAsync(string? ruleId)
+        {
+            await this.InitializeSectionAsync("Rules");
+            this.SelectMainTab("Rules");
+            if (ruleId != null)
+            {
+                this.associationViewModel.OpenRule(ruleId);
+            }
+        }
+
         private void SelectMainTab(string tag)
         {
             if (string.IsNullOrEmpty(tag))
@@ -2533,6 +2548,7 @@ namespace ThreadPilot
 
                 this.performanceViewModel?.Dispose();
                 this.settingsViewModel.Dispose();
+                this.powerPlanViewModel.OpenRulesRequested -= this.OnOpenRulesRequested;
                 this.powerPlanViewModel.Dispose();
                 this.associationViewModel.Dispose();
                 this.logViewerViewModel.Dispose();

@@ -179,21 +179,85 @@
 
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">전원 관리 옵션</sys:String>
-    <sys:String x:Key="PowerPlanView_Subtitle">활성 Windows 전원 관리 옵션을 전환하거나 .pow 파일을 가져옵니다.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows 전원 관리 옵션</sys:String>
-    <sys:String x:Key="PowerPlanView_SelectActiveTip">활성화할 Windows 전원 관리 옵션을 선택하세요.</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">활성화</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">옵션 새로 고침</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">사용 가능한 전원 관리 옵션 목록을 새로 고칩니다</sys:String>
-    <sys:String x:Key="PowerPlanView_CustomPowerPlans">사용자 지정 전원 관리 옵션</sys:String>
-    <sys:String x:Key="PowerPlanView_LocalPlansTip">Windows로 가져올 수 있는 로컬 .pow 파일입니다.</sys:String>
     <sys:String x:Key="PowerPlanView_ImportSelected">가져오기</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">.pow 파일 추가</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">새 사용자 지정 전원 관리 옵션 파일을 라이브러리에 추가합니다</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">더 많은 옵션이 필요하신가요?</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlansTooltip">Discord에서 커뮤니티 전원 관리 옵션을 더 찾아보세요.</sys:String>
     <sys:String x:Key="PowerPlanView_Delete">삭제</sys:String>
-    <sys:String x:Key="PowerPlanView_Active">활성</sys:String>
+    <sys:String x:Key="PowerPlanView_CountPlans" xml:space="preserve">전원 계획: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_Counts" xml:space="preserve">전원 계획: {0} · ThreadPilot을 연 뒤 전환 횟수: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_InUse" xml:space="preserve">사용 중</sys:String>
+    <sys:String x:Key="PowerPlanView_ReturnsTo" xml:space="preserve">적용할 규칙이 없으면 돌아옵니다</sys:String>
+    <sys:String x:Key="PowerPlanView_MorePrograms" xml:space="preserve">기타: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramDecides" xml:space="preserve">{0}, 지금 적용 중. 규칙 열기</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOff" xml:space="preserve">{0}, 규칙 꺼짐. 규칙 열기</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOpen" xml:space="preserve">{0}, 실행 중. 규칙 열기</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramClosed" xml:space="preserve">{0}, 닫힘. 규칙 열기</sys:String>
+    <sys:String x:Key="PowerPlanView_LostPlans" xml:space="preserve">삭제된 전원 계획</sys:String>
+    <sys:String x:Key="PowerPlanView_MonitoringOff" xml:space="preserve">모니터링이 꺼져 있습니다. 직접 바꾸기 전까지 전원 계획이 유지됩니다.</sys:String>
+    <sys:String x:Key="PowerPlanView_ManualStays" xml:space="preserve">이 프로그램 중 하나를 열거나 닫거나 규칙을 바꿀 때까지 유지됩니다</sys:String>
+    <sys:String x:Key="PowerPlanView_Idle" xml:space="preserve">이 프로그램 중 하나를 열면 바뀝니다</sys:String>
+    <sys:String x:Key="PowerPlanView_NoRules" xml:space="preserve">전원 계획을 요청하는 프로그램이 없습니다. 직접 바꾸기 전까지 유지됩니다</sys:String>
+    <sys:String x:Key="PowerPlanView_RuleOff" xml:space="preserve">{0}의 규칙이 꺼져 있습니다</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItCloses" xml:space="preserve">닫으면: {0}, {1} 때문</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesNoRule" xml:space="preserve">닫으면: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesStays" xml:space="preserve">닫아도 {0} 유지</sys:String>
+    <sys:String x:Key="PowerPlanView_IfClose" xml:space="preserve">{0}을(를) 닫으면: {1}, {2} 때문</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseNoRule" xml:space="preserve">{0}을(를) 닫으면: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpen" xml:space="preserve">{0}을(를) 열면: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenFor" xml:space="preserve">{0}을(를) 열면: {1}, {2} 때문</sys:String>
+    <sys:String x:Key="PowerPlanView_SameClose" xml:space="preserve">{0}을(를) 닫아도 전원 계획은 그대로이며 {1}이(가) 결정합니다</sys:String>
+    <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">{0}을(를) 닫아도 전원 계획은 그대로입니다</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">{0}을(를) 열어도 전원 계획은 그대로이며 {1}이(가) 결정합니다</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">{0}을(를) 열어도 전원 계획은 그대로입니다</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">{0}부터, {1} 때문</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">{0}부터, 직접 선택</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">{0}부터, ThreadPilot 밖에서 변경</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceNoRule" xml:space="preserve">{0}부터, 규칙 없음</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceOpened" xml:space="preserve">{0}부터, ThreadPilot을 열 때</sys:String>
+    <sys:String x:Key="PowerPlanView_PastRule" xml:space="preserve">{0}~{1}, {2} 때문</sys:String>
+    <sys:String x:Key="PowerPlanView_PastUser" xml:space="preserve">{0}~{1}, 직접 선택</sys:String>
+    <sys:String x:Key="PowerPlanView_PastExternal" xml:space="preserve">{0}~{1}, ThreadPilot 밖에서 변경</sys:String>
+    <sys:String x:Key="PowerPlanView_PastNoRule" xml:space="preserve">{0}~{1}, 규칙 없음</sys:String>
+    <sys:String x:Key="PowerPlanView_PastOpened" xml:space="preserve">{0}~{1}, ThreadPilot을 열 때</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterShort" xml:space="preserve">CPU 100%, 쉬는 코어 없음</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsedAndReturn" xml:space="preserve">Windows에서 {0}을(를) 삭제할까요? 이 프로그램들이 요청합니다: {1}. 되돌아갈 전원 계획이기도 합니다. 삭제하면 해당 규칙은 더 이상 전원 계획을 바꾸지 않고 사용 중인 계획이 유지됩니다. 되돌릴 수 없습니다.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsed" xml:space="preserve">Windows에서 {0}을(를) 삭제할까요? 이 프로그램들이 요청합니다: {1}. 해당 규칙은 더 이상 전원 계획을 바꾸지 않습니다. 되돌릴 수 없습니다.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteReturn" xml:space="preserve">Windows에서 {0}을(를) 삭제할까요? 되돌아갈 전원 계획입니다. 삭제하면 규칙이 끝난 뒤에도 사용 중인 계획이 유지됩니다. 되돌릴 수 없습니다.</sys:String>
+    <sys:String x:Key="PowerPlanView_Linked" xml:space="preserve">이제 {0}이(가) {1}을(를) 요청합니다.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkFailed" xml:space="preserve">{0}의 규칙을 저장할 수 없습니다.</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeYours" xml:space="preserve">내 선택</sys:String>
+    <sys:String x:Key="PowerPlanView_PluggedIn" xml:space="preserve">전원 연결</sys:String>
+    <sys:String x:Key="PowerPlanView_OnBattery" xml:space="preserve">배터리 사용</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeWhenPlugged" xml:space="preserve">전원에 연결하면 바꿀 수 있습니다</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeOnBattery" xml:space="preserve">배터리를 사용할 때 바꿀 수 있습니다</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedByRule" xml:space="preserve">규칙이 요청합니다. 내 설정: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedBy" xml:space="preserve">{0}이(가) 요청합니다. 내 설정: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_Now" xml:space="preserve">지금</sys:String>
+    <sys:String x:Key="PowerPlanView_Opened" xml:space="preserve">{0} 실행</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineName" xml:space="preserve">ThreadPilot을 연 뒤 사용한 전원 계획</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineHelp" xml:space="preserve">화살표 키로 시간 구간을 하나씩 읽습니다.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkTitle" xml:space="preserve">어떤 프로그램이 이 계획을 요청하나요?</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkNow" xml:space="preserve">지금은 {0} 요청</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkRules" xml:space="preserve">규칙에서 새 규칙…</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkShort" xml:space="preserve">프로그램 연결</sys:String>
+    <sys:String x:Key="PowerPlanView_WhatItDoes" xml:space="preserve">하는 일</sys:String>
+    <sys:String x:Key="PowerPlanView_Rewrite" xml:space="preserve">설정 다시 쓰기</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeSubtitle" xml:space="preserve">이 PC에서는 전원 계획보다 영향이 큽니다</sys:String>
+    <sys:String x:Key="PowerPlanView_InUseSuffix" xml:space="preserve">, 사용 중</sys:String>
+    <sys:String x:Key="PowerPlanView_ResumeMonitoring" xml:space="preserve">모니터링 켜기</sys:String>
+    <sys:String x:Key="PowerPlanView_Plan" xml:space="preserve">전원 계획</sys:String>
+    <sys:String x:Key="PowerPlanView_Programs" xml:space="preserve">요청하는 프로그램</sys:String>
+    <sys:String x:Key="PowerPlanView_InWindows" xml:space="preserve">Windows에 있음</sys:String>
+    <sys:String x:Key="PowerPlanView_ToAdd" xml:space="preserve">추가할 항목</sys:String>
+    <sys:String x:Key="PowerPlanView_Create" xml:space="preserve">만들기</sys:String>
+    <sys:String x:Key="PowerPlanView_TurnOff" xml:space="preserve">끄기</sys:String>
+    <sys:String x:Key="PowerPlanView_Restore" xml:space="preserve">복원</sys:String>
+    <sys:String x:Key="PowerPlanView_Cancel" xml:space="preserve">취소</sys:String>
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">규칙</sys:String>
@@ -1777,7 +1841,6 @@
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">코어: {0} · 스레드: {1} · SMT 켜짐</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">코어: {0} · 스레드: {1} · SMT 꺼짐</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">규칙: {0} · 적용됨: {1} · 실패: {2}</sys:String>
-    <sys:String x:Key="PowerPlanView_SummaryFormat">활성: {0} · 전원 관리 옵션: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">권장 상태와 일치: {0}/{1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">게임에서 빼앗긴 CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">{0}을(를) 백그라운드로 이동</sys:String>
@@ -1793,9 +1856,6 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">끊김</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0}을(를) Game Boost 백그라운드 앱에 추가했습니다</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0}을(를) Game Boost 백그라운드 앱에 추가했습니다. Game Boost가 꺼져 있습니다. 조정 화면에서 켜세요.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Anti-stutter 전원 계획 만들기</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">현재 계획을 복사해 프로세서 100%, 코어 파킹 끔, 계획의 절전 기능 끔으로 만듭니다. 활성화하지 않습니다. 게임에 연결하세요.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">C-States 끔 계획 만들기</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU 항상 100%(C-States 끔): 발열과 전력 소모가 늘어납니다.</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">Anti-stutter 계획 정보</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">하는 일: 현재 전원 계획의 복사본을 만들어 코어 파킹을 끄고 프로세서를 100%로 유지하며 성능 우선을 요청합니다. 해당 계획의 절전 기능(USB, PCI Express, 디스크, 무선 어댑터, 화면, 절전 모드, 최대 절전 모드)도 끕니다.&#10;&#10;별도의 “장치 절전 끄기” 버튼은 Windows가 USB, 네트워크 등의 장치를 끄지 못하게 합니다. 게임 중뿐 아니라 복원할 때까지 항상 적용됩니다.&#10;&#10;기대하지 말 것: 평균 FPS는 높아지지 않으며 약간 낮아질 수 있습니다. 발열과 전력 소모가 늘고 배터리 사용 시간이 줄어듭니다.&#10;&#10;특정 상황의 특정 문제를 해결합니다. 예를 들면 Fiesta Online의 붐비는 로비 맵에서 생기는 끊김입니다. 일반 Windows 계획에서 눈에 띄는 끊김이나 불규칙한 프레임 타임이 남을 때 시험하고, 적용 전후를 비교하세요.</sys:String>
@@ -1824,7 +1884,6 @@
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0}이(가) 이미 있어 설정을 다시 기록했습니다. 규칙 페이지에서 게임에 연결하세요.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">전원 계획 {0}을(를) 만들지 못했습니다</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">전원 모드</sys:String>
-    <sys:String x:Key="PowerPlanView_PowerModeHelp">현재 사용 중인 전원(어댑터 또는 배터리)에 적용됩니다. 이 PC는 최신 대기 모드를 사용하므로 전원 관리 옵션보다 모드가 더 중요합니다.</sys:String>
     <sys:String x:Key="NumberValue_Range">{0}~{1}</sys:String>
     <sys:String x:Key="NumberValue_Set">설정</sys:String>
     <sys:String x:Key="NumberValue_Invalid">{0}에서 {1} 사이의 정수를 입력하세요.</sys:String>

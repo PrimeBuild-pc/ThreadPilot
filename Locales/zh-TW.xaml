@@ -179,21 +179,85 @@
 
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">電源計畫</sys:String>
-    <sys:String x:Key="PowerPlanView_Subtitle">切換使用中的 Windows 計畫，或匯入 .pow 檔案。</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows 電源計畫</sys:String>
-    <sys:String x:Key="PowerPlanView_SelectActiveTip">選取要啟用的 Windows 計畫。</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">啟用</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">重新整理計畫</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">重新整理可用的電源計畫清單</sys:String>
-    <sys:String x:Key="PowerPlanView_CustomPowerPlans">自訂電源計畫</sys:String>
-    <sys:String x:Key="PowerPlanView_LocalPlansTip">可匯入 Windows 的本機 .pow 檔案。</sys:String>
     <sys:String x:Key="PowerPlanView_ImportSelected">匯入</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">新增 .pow 檔案</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">將新的自訂電源計畫檔案加入自訂庫</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">想要更多計畫？</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlansTooltip">到 Discord 瀏覽更多社群電源計畫。</sys:String>
     <sys:String x:Key="PowerPlanView_Delete">刪除</sys:String>
-    <sys:String x:Key="PowerPlanView_Active">使用中</sys:String>
+    <sys:String x:Key="PowerPlanView_CountPlans" xml:space="preserve">計劃：{0}</sys:String>
+    <sys:String x:Key="PowerPlanView_Counts" xml:space="preserve">計劃：{0} · 自開啟 ThreadPilot 以來的切換次數：{1}</sys:String>
+    <sys:String x:Key="PowerPlanView_InUse" xml:space="preserve">使用中</sys:String>
+    <sys:String x:Key="PowerPlanView_ReturnsTo" xml:space="preserve">沒有規則生效時還原</sys:String>
+    <sys:String x:Key="PowerPlanView_MorePrograms" xml:space="preserve">其他：{0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramDecides" xml:space="preserve">{0}，目前生效。開啟規則</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOff" xml:space="preserve">{0}，規則已關閉。開啟規則</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOpen" xml:space="preserve">{0}，已開啟。開啟規則</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramClosed" xml:space="preserve">{0}，未開啟。開啟規則</sys:String>
+    <sys:String x:Key="PowerPlanView_LostPlans" xml:space="preserve">已刪除的計劃</sys:String>
+    <sys:String x:Key="PowerPlanView_MonitoringOff" xml:space="preserve">監控已關閉：在你變更之前，計劃保持不變。</sys:String>
+    <sys:String x:Key="PowerPlanView_ManualStays" xml:space="preserve">保持不變，直到你開啟或關閉其中某個程式，或變更規則</sys:String>
+    <sys:String x:Key="PowerPlanView_Idle" xml:space="preserve">開啟其中某個程式時會切換</sys:String>
+    <sys:String x:Key="PowerPlanView_NoRules" xml:space="preserve">沒有程式要求計劃：在你變更之前保持不變</sys:String>
+    <sys:String x:Key="PowerPlanView_RuleOff" xml:space="preserve">{0} 的規則已關閉</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItCloses" xml:space="preserve">關閉它後：{0}，因為 {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesNoRule" xml:space="preserve">關閉它後：{0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesStays" xml:space="preserve">關閉它後仍為 {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfClose" xml:space="preserve">關閉 {0} 後：{1}，因為 {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseNoRule" xml:space="preserve">關閉 {0} 後：{1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpen" xml:space="preserve">開啟 {0} 後：{1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenFor" xml:space="preserve">開啟 {0} 後：{1}，因為 {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameClose" xml:space="preserve">關閉 {0} 後計劃不變，由 {1} 決定</sys:String>
+    <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">關閉 {0} 後計劃不變</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">開啟 {0} 後計劃不變，由 {1} 決定</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">開啟 {0} 後計劃不變</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">自 {0} 起，因為 {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">自 {0} 起，由你選擇</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">自 {0} 起，在 ThreadPilot 之外變更</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceNoRule" xml:space="preserve">自 {0} 起，無規則</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceOpened" xml:space="preserve">自 {0} 起，ThreadPilot 開啟時</sys:String>
+    <sys:String x:Key="PowerPlanView_PastRule" xml:space="preserve">{0} 至 {1}，因為 {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_PastUser" xml:space="preserve">{0} 至 {1}，由你選擇</sys:String>
+    <sys:String x:Key="PowerPlanView_PastExternal" xml:space="preserve">{0} 至 {1}，在 ThreadPilot 之外變更</sys:String>
+    <sys:String x:Key="PowerPlanView_PastNoRule" xml:space="preserve">{0} 至 {1}，無規則</sys:String>
+    <sys:String x:Key="PowerPlanView_PastOpened" xml:space="preserve">{0} 至 {1}，ThreadPilot 開啟時</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterShort" xml:space="preserve">CPU 100%，沒有核心休眠</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsedAndReturn" xml:space="preserve">要從 Windows 刪除 {0} 嗎？下列程式要求使用它：{1}。它也是還原時使用的計劃：刪除後，這些規則將不再切換計劃，目前的計劃保持不變。此動作無法復原。</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsed" xml:space="preserve">要從 Windows 刪除 {0} 嗎？下列程式要求使用它：{1}。這些規則將不再切換計劃。此動作無法復原。</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteReturn" xml:space="preserve">要從 Windows 刪除 {0} 嗎？它是還原時使用的計劃：刪除後，規則結束時會保留目前的計劃。此動作無法復原。</sys:String>
+    <sys:String x:Key="PowerPlanView_Linked" xml:space="preserve">{0} 現在要求 {1}。</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkFailed" xml:space="preserve">無法儲存 {0} 的規則。</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeYours" xml:space="preserve">你的選擇</sys:String>
+    <sys:String x:Key="PowerPlanView_PluggedIn" xml:space="preserve">接上電源</sys:String>
+    <sys:String x:Key="PowerPlanView_OnBattery" xml:space="preserve">使用電池</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeWhenPlugged" xml:space="preserve">接上電源時可以變更</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeOnBattery" xml:space="preserve">使用電池時可以變更</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedByRule" xml:space="preserve">某條規則要求使用。你的設定：{0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedBy" xml:space="preserve">{0} 要求使用。你的設定：{1}</sys:String>
+    <sys:String x:Key="PowerPlanView_Now" xml:space="preserve">現在</sys:String>
+    <sys:String x:Key="PowerPlanView_Opened" xml:space="preserve">{0} 開啟</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineName" xml:space="preserve">自開啟 ThreadPilot 以來使用的計劃</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineHelp" xml:space="preserve">方向鍵每次讀出一個時段。</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkTitle" xml:space="preserve">哪個程式要求使用它？</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkNow" xml:space="preserve">目前要求 {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkRules" xml:space="preserve">在「規則」中新增規則…</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkShort" xml:space="preserve">連結程式</sys:String>
+    <sys:String x:Key="PowerPlanView_WhatItDoes" xml:space="preserve">它的作用</sys:String>
+    <sys:String x:Key="PowerPlanView_Rewrite" xml:space="preserve">重新寫入其設定</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeSubtitle" xml:space="preserve">在這台電腦上，它比電源計劃更重要</sys:String>
+    <sys:String x:Key="PowerPlanView_InUseSuffix" xml:space="preserve">，使用中</sys:String>
+    <sys:String x:Key="PowerPlanView_ResumeMonitoring" xml:space="preserve">開啟監控</sys:String>
+    <sys:String x:Key="PowerPlanView_Plan" xml:space="preserve">計劃</sys:String>
+    <sys:String x:Key="PowerPlanView_Programs" xml:space="preserve">要求它的程式</sys:String>
+    <sys:String x:Key="PowerPlanView_InWindows" xml:space="preserve">Windows 中</sys:String>
+    <sys:String x:Key="PowerPlanView_ToAdd" xml:space="preserve">可新增</sys:String>
+    <sys:String x:Key="PowerPlanView_Create" xml:space="preserve">建立</sys:String>
+    <sys:String x:Key="PowerPlanView_TurnOff" xml:space="preserve">關閉</sys:String>
+    <sys:String x:Key="PowerPlanView_Restore" xml:space="preserve">還原</sys:String>
+    <sys:String x:Key="PowerPlanView_Cancel" xml:space="preserve">取消</sys:String>
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">規則</sys:String>
@@ -1777,7 +1841,6 @@
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">核心: {0} · 執行緒: {1} · SMT 已開啟</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">核心: {0} · 執行緒: {1} · SMT 已關閉</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">規則: {0} · 已套用: {1} · 失敗: {2}</sys:String>
-    <sys:String x:Key="PowerPlanView_SummaryFormat">使用中: {0} · 計劃數: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">符合建議: {0}/{1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">從遊戲搶走的 CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">將 {0} 移到背景</sys:String>
@@ -1793,9 +1856,6 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">卡頓</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">已將 {0} 加入 Game Boost 的背景應用程式</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">已將 {0} 加入 Game Boost 的背景應用程式。Game Boost 已關閉：請在調整頁面中開啟。</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">建立防卡頓計劃</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">複製目前計劃：處理器 100%、關閉核心暫停、關閉計劃內的省電。不會自動啟用：請綁定到某個遊戲。</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">建立關閉 C-States 的計劃</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU 一律 100%（關閉 C-States）：溫度與耗電更高。</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">關於防卡頓計劃</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">作用：複製目前的電源計劃，讓處理器維持 100%、關閉核心暫停，並要求以效能優先。同時關閉該計劃的省電：USB、PCI Express、磁碟、無線網卡、螢幕、睡眠與休眠。&#10;&#10;獨立的「關閉裝置省電」按鈕會阻止 Windows 關閉 USB、網路等裝置。它隨時有效，不只在遊戲執行時，直到你還原為止。&#10;&#10;請勿期待：平均 FPS 不會提高，還可能略低。發熱與耗電增加，電池續航縮短。&#10;&#10;它解決特定情況下的特定問題，例如 Fiesta Online 擁擠大廳地圖上的卡頓。當一般 Windows 計劃仍有明顯卡頓或畫格時間不穩時再嘗試，並比較啟用前後。</sys:String>
@@ -1824,7 +1884,6 @@
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} 已存在：已重新寫入其設定。請在「規則」頁面將其綁定到遊戲。</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">無法建立電源計劃 {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">電源模式</sys:String>
-    <sys:String x:Key="PowerPlanView_PowerModeHelp">套用於目前使用的電源（插電或電池）。此電腦使用新式待命，模式比電源計畫更重要。</sys:String>
     <sys:String x:Key="NumberValue_Range">{0} 到 {1}</sys:String>
     <sys:String x:Key="NumberValue_Set">設定</sys:String>
     <sys:String x:Key="NumberValue_Invalid">請輸入 {0} 到 {1} 之間的整數。</sys:String>

@@ -69,24 +69,6 @@ namespace ThreadPilot.Core.Tests
         }
 
         [Fact]
-        public async Task DeletePowerPlanCommand_DoesNothingWhenDeclined()
-        {
-            var harness = new Harness();
-            var questions = new List<string>();
-            var viewModel = harness.CreateViewModel(question =>
-            {
-                questions.Add(question);
-                return false;
-            });
-
-            await viewModel.DeletePowerPlanCommand.ExecuteAsync(new PowerPlanModel { Guid = Harness.DeleteGuid, Name = "Gaming" });
-
-            Assert.Contains("Gaming", Assert.Single(questions), StringComparison.Ordinal);
-            harness.PowerPlan.Verify(service => service.DeletePowerPlanAsync(It.IsAny<string>()), Times.Never);
-            Assert.Empty(viewModel.StatusMessage);
-        }
-
-        [Fact]
         public async Task ImportCustomPlanCommand_ImportsTheGivenFile()
         {
             var harness = new Harness();

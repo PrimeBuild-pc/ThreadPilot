@@ -45,12 +45,7 @@ namespace ThreadPilot.ViewModels
         private ObservableCollection<PowerPlanModel> customPowerPlans = new();
 
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(PageSummary))]
         private PowerPlanModel? activePowerPlan;
-
-        public string PageSummary => this.ActivePowerPlan == null
-            ? UiText.Text("PowerPlanView_Subtitle", "Switch the active Windows plan or import .pow files.")
-            : UiText.Text("PowerPlanView_SummaryFormat", "Active: {0} · Plans: {1}", this.ActivePowerPlan.Name, this.PowerPlans.Count);
 
         public PowerPlanViewModel(
             ILogger<PowerPlanViewModel> logger,
@@ -60,9 +55,19 @@ namespace ThreadPilot.ViewModels
             ILocalizationService? localizationService = null,
             ICpuTopologyProvider? cpuTopologyProvider = null,
             IDevicePowerSavingService? devicePowerSaving = null,
-            IPowerModeService? powerModes = null)
+            IPowerModeService? powerModes = null,
+            IPowerPlanTimeline? timeline = null,
+            IRunningPrograms? runningPrograms = null,
+            IProcessPowerPlanAssociationService? associations = null,
+            IProcessMonitorManagerService? monitor = null,
+            TimeProvider? timeProvider = null)
             : base(logger, enhancedLoggingService, activityAuditService)
         {
+            this.timeline = timeline;
+            this.runningPrograms = runningPrograms;
+            this.associations = associations;
+            this.monitor = monitor;
+            this.timeProvider = timeProvider ?? TimeProvider.System;
             this.powerModes = powerModes;
             this.powerPlanService = powerPlanService;
             this.cpuTopologyProvider = cpuTopologyProvider;
@@ -71,13 +76,74 @@ namespace ThreadPilot.ViewModels
             {
                 localizationService.LanguageChanged += (_, _) =>
                 {
-                    this.OnPropertyChanged(nameof(this.PageSummary));
                     this.PowerModeOptions = new();
-                    this.ReadPowerMode();
+                    this.UpdatePage();
                 };
             }
 
+            if (timeline != null)
+            {
+                timeline.Changed += this.OnTimelineChanged;
+            }
+
+            if (runningPrograms != null)
+            {
+                runningPrograms.Changed += this.OnPageSourceChanged;
+            }
+
+            if (associations != null)
+            {
+                associations.ConfigurationChanged += this.OnConfigurationChanged;
+            }
+
+            if (monitor != null)
+            {
+                monitor.DecisionChanged += this.OnPageSourceChanged;
+                monitor.ServiceStatusChanged += this.OnServiceStatusChanged;
+            }
+
             this.SetupRefreshTimer();
+        }
+
+        private void OnPageSourceChanged(object? sender, EventArgs e) => this.OnPage(this.UpdatePage);
+
+        private void OnConfigurationChanged(object? sender, ConfigurationChangedEventArgs e) => this.OnPage(this.UpdatePage);
+
+        private void OnServiceStatusChanged(object? sender, ServiceStatusEventArgs e) => this.OnPage(this.UpdatePage);
+
+        // A change of plan made elsewhere also moves which plan is in use.
+        private void OnTimelineChanged(object? sender, EventArgs e) => this.OnPage(() =>
+        {
+            var history = this.timeline!.Segments;
+            if (history.Count > 0 && !string.Equals(history[^1].PlanGuid, this.ActivePowerPlan?.Guid, StringComparison.OrdinalIgnoreCase))
+            {
+                TaskSafety.FireAndForget(
+                    this.RefreshPowerPlansCoreAsync(reportStatus: false),
+                    ex => this.Logger.LogWarning(ex, "Power plans not refreshed after a change"));
+            }
+            else
+            {
+                this.UpdatePage();
+            }
+        });
+
+        // The events come from any thread. A hidden page is brought up to date when it is shown again.
+        private void OnPage(Action update)
+        {
+            if (this.isAutoRefreshPaused)
+            {
+                return;
+            }
+
+            var dispatcher = System.Windows.Application.Current?.Dispatcher;
+            if (dispatcher == null || dispatcher.CheckAccess())
+            {
+                update();
+            }
+            else
+            {
+                dispatcher.BeginInvoke(update);
+            }
         }
 
         private void SetupRefreshTimer()
@@ -126,6 +192,27 @@ namespace ThreadPilot.ViewModels
         {
             this.isAutoRefreshPaused = true;
 
+            if (this.timeline != null)
+            {
+                this.timeline.Changed -= this.OnTimelineChanged;
+            }
+
+            if (this.runningPrograms != null)
+            {
+                this.runningPrograms.Changed -= this.OnPageSourceChanged;
+            }
+
+            if (this.associations != null)
+            {
+                this.associations.ConfigurationChanged -= this.OnConfigurationChanged;
+            }
+
+            if (this.monitor != null)
+            {
+                this.monitor.DecisionChanged -= this.OnPageSourceChanged;
+                this.monitor.ServiceStatusChanged -= this.OnServiceStatusChanged;
+            }
+
             if (this.refreshTimer != null)
             {
                 this.refreshTimer.Stop();
@@ -158,6 +245,7 @@ namespace ThreadPilot.ViewModels
                 try
                 {
                     await this.RefreshPowerPlansCoreAsync(reportStatus: false);
+                    await this.ActivateAsync();
                 }
                 catch (Exception ex)
                 {
@@ -184,6 +272,7 @@ namespace ThreadPilot.ViewModels
 
                 var current = this.powerModes!.GetCurrent().ToString("D");
                 this.SelectedPowerMode = this.PowerModeOptions.Find(option => option.Guid == current);
+                this.UpdateModeRows();
             }
             finally
             {
@@ -532,12 +621,6 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
-            var question = UiText.Text("Msg_PowerPlan_DeleteConfirm", "Delete the plan “{0}” from Windows? This can't be undone.", targetPlan.Name);
-            if (!this.Confirm(question, UiText.Text("PowerPlanView_Delete", "Delete")))
-            {
-                return;
-            }
-
             try
             {
                 this.SetStatus(UiText.Text("Msg_PowerPlan_DeletingPowerPlan", "Deleting power plan {0}...", targetPlan.Name));
@@ -568,7 +651,7 @@ namespace ThreadPilot.ViewModels
             this.PowerPlans = KeepRows(this.PowerPlans, currentPlans);
             this.CustomPowerPlans = KeepRows(this.CustomPowerPlans, customPlans);
             this.ActivePowerPlan = this.PowerPlans.FirstOrDefault(plan => plan.IsActive);
-            this.ReadPowerMode();
+            this.UpdatePage();
 
             if (reportStatus)
             {

@@ -179,21 +179,85 @@
 
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">طرح‌های توان</sys:String>
-    <sys:String x:Key="PowerPlanView_Subtitle">طرح فعال ویندوز را تغییر دهید یا فایل‌های ‎.pow را درون‌برید.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">طرح‌های توان ویندوز</sys:String>
-    <sys:String x:Key="PowerPlanView_SelectActiveTip">یک طرح ویندوز را برای فعال کردن انتخاب کنید.</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">فعال‌سازی</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">تازه‌سازی طرح‌ها</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">تازه‌سازی فهرست طرح‌های توان موجود</sys:String>
-    <sys:String x:Key="PowerPlanView_CustomPowerPlans">طرح‌های توان سفارشی</sys:String>
-    <sys:String x:Key="PowerPlanView_LocalPlansTip">فایل‌های ‎.pow محلی آماده درون‌برد به ویندوز.</sys:String>
     <sys:String x:Key="PowerPlanView_ImportSelected">درون‌برد</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">افزودن فایل ‎.pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">افزودن فایل طرح توان سفارشی جدید به کتابخانه سفارشی</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">طرح‌های بیشتر می‌خواهید؟</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlansTooltip">طرح‌های توان بیشتر جامعه کاربران را در Discord ببینید.</sys:String>
     <sys:String x:Key="PowerPlanView_Delete">حذف</sys:String>
-    <sys:String x:Key="PowerPlanView_Active">فعال</sys:String>
+    <sys:String x:Key="PowerPlanView_CountPlans" xml:space="preserve">طرح‌ها: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_Counts" xml:space="preserve">طرح‌ها: {0} · تعداد تغییرها از زمان باز شدن ThreadPilot: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_InUse" xml:space="preserve">در حال استفاده</sys:String>
+    <sys:String x:Key="PowerPlanView_ReturnsTo" xml:space="preserve">وقتی هیچ قاعده‌ای تصمیم نگیرد برمی‌گردد</sys:String>
+    <sys:String x:Key="PowerPlanView_MorePrograms" xml:space="preserve">دیگر موارد: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramDecides" xml:space="preserve">{0}، اکنون تصمیم می‌گیرد. باز کردن قاعده</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOff" xml:space="preserve">{0}، قاعده خاموش است. باز کردن قاعده</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOpen" xml:space="preserve">{0}، باز است. باز کردن قاعده</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramClosed" xml:space="preserve">{0}، بسته است. باز کردن قاعده</sys:String>
+    <sys:String x:Key="PowerPlanView_LostPlans" xml:space="preserve">طرح‌های حذف‌شده</sys:String>
+    <sys:String x:Key="PowerPlanView_MonitoringOff" xml:space="preserve">پایش خاموش است: طرح تا وقتی تغییرش ندهید همین می‌ماند.</sys:String>
+    <sys:String x:Key="PowerPlanView_ManualStays" xml:space="preserve">تا وقتی یکی از این برنامه‌ها را باز یا بسته نکنید یا قاعده‌ای را تغییر ندهید می‌ماند</sys:String>
+    <sys:String x:Key="PowerPlanView_Idle" xml:space="preserve">با باز کردن یکی از این برنامه‌ها تغییر می‌کند</sys:String>
+    <sys:String x:Key="PowerPlanView_NoRules" xml:space="preserve">هیچ برنامه‌ای طرحی نمی‌خواهد: تا وقتی تغییرش ندهید می‌ماند</sys:String>
+    <sys:String x:Key="PowerPlanView_RuleOff" xml:space="preserve">قاعده {0} خاموش است</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItCloses" xml:space="preserve">اگر آن را ببندید: {0}، برای {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesNoRule" xml:space="preserve">اگر آن را ببندید: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesStays" xml:space="preserve">اگر آن را ببندید {0} می‌ماند</sys:String>
+    <sys:String x:Key="PowerPlanView_IfClose" xml:space="preserve">اگر {0} را ببندید: {1}، برای {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseNoRule" xml:space="preserve">اگر {0} را ببندید: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpen" xml:space="preserve">اگر {0} را باز کنید: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenFor" xml:space="preserve">اگر {0} را باز کنید: {1}، برای {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameClose" xml:space="preserve">اگر {0} را ببندید طرح تغییر نمی‌کند، {1} تصمیم می‌گیرد</sys:String>
+    <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">اگر {0} را ببندید طرح تغییر نمی‌کند</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">اگر {0} را باز کنید طرح تغییر نمی‌کند، {1} تصمیم می‌گیرد</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">اگر {0} را باز کنید طرح تغییر نمی‌کند</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">از {0}، برای {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">از {0}، انتخاب شما</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">از {0}، بیرون از ThreadPilot تغییر کرده</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceNoRule" xml:space="preserve">از {0}، بدون قاعده</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceOpened" xml:space="preserve">از {0}، هنگام باز شدن ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_PastRule" xml:space="preserve">از {0} تا {1}، برای {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_PastUser" xml:space="preserve">از {0} تا {1}، انتخاب شما</sys:String>
+    <sys:String x:Key="PowerPlanView_PastExternal" xml:space="preserve">از {0} تا {1}، بیرون از ThreadPilot تغییر کرده</sys:String>
+    <sys:String x:Key="PowerPlanView_PastNoRule" xml:space="preserve">از {0} تا {1}، بدون قاعده</sys:String>
+    <sys:String x:Key="PowerPlanView_PastOpened" xml:space="preserve">از {0} تا {1}، هنگام باز شدن ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterShort" xml:space="preserve">پردازنده ۱۰۰٪، هیچ هسته‌ای بیکار نیست</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsedAndReturn" xml:space="preserve">{0} از Windows حذف شود؟ این برنامه‌ها آن را می‌خواهند: {1}. همچنین طرحی است که به آن بازمی‌گردد: بدون آن، قاعده‌هایشان دیگر طرح را تغییر نمی‌دهند و طرح فعلی می‌ماند. این کار برگشت‌پذیر نیست.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsed" xml:space="preserve">{0} از Windows حذف شود؟ این برنامه‌ها آن را می‌خواهند: {1}. قاعده‌هایشان دیگر طرح را تغییر نمی‌دهند. این کار برگشت‌پذیر نیست.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteReturn" xml:space="preserve">{0} از Windows حذف شود؟ طرحی است که به آن بازمی‌گردد: بدون آن، پس از قاعده‌ها طرح فعلی می‌ماند. این کار برگشت‌پذیر نیست.</sys:String>
+    <sys:String x:Key="PowerPlanView_Linked" xml:space="preserve">اکنون {0}، {1} را می‌خواهد.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkFailed" xml:space="preserve">ذخیره قاعده {0} ممکن نشد.</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeYours" xml:space="preserve">انتخاب شما</sys:String>
+    <sys:String x:Key="PowerPlanView_PluggedIn" xml:space="preserve">متصل به برق</sys:String>
+    <sys:String x:Key="PowerPlanView_OnBattery" xml:space="preserve">با باتری</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeWhenPlugged" xml:space="preserve">هنگام اتصال به برق قابل تغییر است</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeOnBattery" xml:space="preserve">هنگام کار با باتری قابل تغییر است</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedByRule" xml:space="preserve">یک قاعده آن را می‌خواهد. انتخاب شما: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedBy" xml:space="preserve">{0} آن را می‌خواهد. انتخاب شما: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_Now" xml:space="preserve">اکنون</sys:String>
+    <sys:String x:Key="PowerPlanView_Opened" xml:space="preserve">{0}، باز شدن</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineName" xml:space="preserve">طرح‌های استفاده‌شده از زمان باز شدن ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineHelp" xml:space="preserve">کلیدهای جهت‌دار هر بار یک بازه زمانی را می‌خوانند.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkTitle" xml:space="preserve">کدام برنامه آن را می‌خواهد؟</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkNow" xml:space="preserve">اکنون {0} را می‌خواهد</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkRules" xml:space="preserve">قاعده جدید در قاعده‌ها…</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkShort" xml:space="preserve">پیوند دادن برنامه</sys:String>
+    <sys:String x:Key="PowerPlanView_WhatItDoes" xml:space="preserve">چه کاری می‌کند</sys:String>
+    <sys:String x:Key="PowerPlanView_Rewrite" xml:space="preserve">نوشتن دوباره تنظیمات آن</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeSubtitle" xml:space="preserve">در این رایانه اثرش از طرح بیشتر است</sys:String>
+    <sys:String x:Key="PowerPlanView_InUseSuffix" xml:space="preserve">، در حال استفاده</sys:String>
+    <sys:String x:Key="PowerPlanView_ResumeMonitoring" xml:space="preserve">روشن کردن پایش</sys:String>
+    <sys:String x:Key="PowerPlanView_Plan" xml:space="preserve">طرح</sys:String>
+    <sys:String x:Key="PowerPlanView_Programs" xml:space="preserve">برنامه‌هایی که آن را می‌خواهند</sys:String>
+    <sys:String x:Key="PowerPlanView_InWindows" xml:space="preserve">در Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ToAdd" xml:space="preserve">قابل افزودن</sys:String>
+    <sys:String x:Key="PowerPlanView_Create" xml:space="preserve">ساختن</sys:String>
+    <sys:String x:Key="PowerPlanView_TurnOff" xml:space="preserve">خاموش کردن</sys:String>
+    <sys:String x:Key="PowerPlanView_Restore" xml:space="preserve">بازگردانی</sys:String>
+    <sys:String x:Key="PowerPlanView_Cancel" xml:space="preserve">لغو</sys:String>
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">قوانین</sys:String>
@@ -1777,7 +1841,6 @@
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">هسته‌ها: {0} · رشته‌ها: {1} · SMT روشن</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">هسته‌ها: {0} · رشته‌ها: {1} · SMT خاموش</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">قوانین: {0} · اعمال‌شده: {1} · ناموفق: {2}</sys:String>
-    <sys:String x:Key="PowerPlanView_SummaryFormat">فعال: {0} · طرح‌ها: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">مطابق پیشنهاد: {0} از {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">CPU گرفته‌شده از بازی</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">انتقال {0} به پس‌زمینه</sys:String>
@@ -1793,9 +1856,6 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">لکنت‌ها</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} به برنامه‌های پس‌زمینهٔ Game Boost اضافه شد</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} به برنامه‌های پس‌زمینهٔ Game Boost اضافه شد. Game Boost خاموش است: آن را از تنظیمات روشن کنید.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">ساخت طرح Anti-stutter</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">رونوشت طرح فعال با پردازنده ۱۰۰٪، بدون core parking و بدون صرفه‌جویی انرژی طرح. فعال نمی‌شود: آن را به یک بازی متصل کنید.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">ساخت طرح بدون C-States</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">پردازنده همیشه ۱۰۰٪ (C-States خاموش): دما و مصرف بالاتر.</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">درباره طرح Anti-stutter</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">کارکرد: رونوشتی از طرح انرژی فعال می‌سازد که پردازنده را بدون core parking روی ۱۰۰٪ نگه می‌دارد و از آن می‌خواهد کارایی را ترجیح دهد. صرفه‌جویی انرژی همان طرح را هم خاموش می‌کند: USB، PCI Express، دیسک‌ها، کارت بی‌سیم، صفحه‌نمایش، خواب و هایبرنیت.&#10;&#10;دکمه جداگانه «خاموش‌کردن صرفه‌جویی انرژی دستگاه‌ها» مانع خاموش‌شدن دستگاه‌های USB، شبکه و دیگر دستگاه‌ها توسط Windows می‌شود. تا وقتی بازیابی نکنید همیشه برقرار است، نه فقط هنگام بازی.&#10;&#10;انتظار نداشته باشید: FPS میانگین بالاتر نمی‌رود و ممکن است کمی کمتر شود. گرما و مصرف بیشتر و عمر باتری کمتر است.&#10;&#10;یک مشکل مشخص را در موارد مشخص حل می‌کند، مانند لکنت در نقشه شلوغ لابی Fiesta Online. وقتی طرح معمولی Windows لکنت آشکار یا زمان فریم نامنظم دارد امتحانش کنید و با و بدون آن مقایسه کنید.</sys:String>
@@ -1824,7 +1884,6 @@
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} از قبل وجود داشت: تنظیماتش دوباره نوشته شد. آن را در صفحه قوانین به یک بازی وصل کنید.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">ساخت طرح توان {0} ناموفق بود</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">حالت توان</sys:String>
-    <sys:String x:Key="PowerPlanView_PowerModeHelp">برای منبع برق در حال استفاده (برق شهر یا باتری) اعمال می‌شود. این رایانه از Modern Standby استفاده می‌کند و حالت توان از طرح توان مهم‌تر است.</sys:String>
     <sys:String x:Key="NumberValue_Range">از {0} تا {1}</sys:String>
     <sys:String x:Key="NumberValue_Set">تنظیم</sys:String>
     <sys:String x:Key="NumberValue_Invalid">یک عدد صحیح از {0} تا {1} وارد کنید.</sys:String>

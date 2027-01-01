@@ -179,21 +179,85 @@
 
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">خطط الطاقة</sys:String>
-    <sys:String x:Key="PowerPlanView_Subtitle">بدّل خطة Windows النشطة أو استورد ملفات ‎.pow.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">خطط طاقة Windows</sys:String>
-    <sys:String x:Key="PowerPlanView_SelectActiveTip">حدد خطة Windows لجعلها نشطة.</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">تنشيط</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">تحديث الخطط</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">تحديث قائمة خطط الطاقة المتاحة</sys:String>
-    <sys:String x:Key="PowerPlanView_CustomPowerPlans">خطط طاقة مخصصة</sys:String>
-    <sys:String x:Key="PowerPlanView_LocalPlansTip">ملفات ‎.pow محلية جاهزة للاستيراد إلى Windows.</sys:String>
     <sys:String x:Key="PowerPlanView_ImportSelected">استيراد</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">إضافة ملف ‎.pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">إضافة ملف خطة طاقة مخصصة جديد إلى المكتبة المخصصة</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">تريد خططًا أكثر؟</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlansTooltip">تصفح خطط طاقة إضافية من المجتمع على Discord.</sys:String>
     <sys:String x:Key="PowerPlanView_Delete">حذف</sys:String>
-    <sys:String x:Key="PowerPlanView_Active">نشطة</sys:String>
+    <sys:String x:Key="PowerPlanView_CountPlans" xml:space="preserve">الخطط: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_Counts" xml:space="preserve">الخطط: {0} · مرات التبديل منذ فتح ThreadPilot: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_InUse" xml:space="preserve">قيد الاستخدام</sys:String>
+    <sys:String x:Key="PowerPlanView_ReturnsTo" xml:space="preserve">تعود عندما لا تقرر أي قاعدة</sys:String>
+    <sys:String x:Key="PowerPlanView_MorePrograms" xml:space="preserve">غيرها: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramDecides" xml:space="preserve">{0}، يقرر الآن. فتح القاعدة</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOff" xml:space="preserve">{0}، القاعدة متوقفة. فتح القاعدة</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOpen" xml:space="preserve">{0}، مفتوح. فتح القاعدة</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramClosed" xml:space="preserve">{0}، مغلق. فتح القاعدة</sys:String>
+    <sys:String x:Key="PowerPlanView_LostPlans" xml:space="preserve">الخطط المحذوفة</sys:String>
+    <sys:String x:Key="PowerPlanView_MonitoringOff" xml:space="preserve">المراقبة متوقفة: تبقى الخطة كما هي حتى تغيّرها.</sys:String>
+    <sys:String x:Key="PowerPlanView_ManualStays" xml:space="preserve">تبقى حتى تفتح أحد هذه البرامج أو تغلقه، أو تغيّر قاعدة</sys:String>
+    <sys:String x:Key="PowerPlanView_Idle" xml:space="preserve">تتغير عند فتح أحد هذه البرامج</sys:String>
+    <sys:String x:Key="PowerPlanView_NoRules" xml:space="preserve">لا يطلب أي برنامج خطة: تبقى حتى تغيّرها</sys:String>
+    <sys:String x:Key="PowerPlanView_RuleOff" xml:space="preserve">قاعدة {0} متوقفة</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItCloses" xml:space="preserve">إذا أغلقته: {0}، من أجل {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesNoRule" xml:space="preserve">إذا أغلقته: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesStays" xml:space="preserve">إذا أغلقته تبقى {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfClose" xml:space="preserve">إذا أغلقت {0}: {1}، من أجل {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseNoRule" xml:space="preserve">إذا أغلقت {0}: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpen" xml:space="preserve">إذا فتحت {0}: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenFor" xml:space="preserve">إذا فتحت {0}: {1}، من أجل {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameClose" xml:space="preserve">إذا أغلقت {0} فلن تتغير الخطة، ويقرر {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">إذا أغلقت {0} فلن تتغير الخطة</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">إذا فتحت {0} فلن تتغير الخطة، ويقرر {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">إذا فتحت {0} فلن تتغير الخطة</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">منذ {0}، من أجل {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">منذ {0}، باختيارك</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">منذ {0}، تغيّرت من خارج ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceNoRule" xml:space="preserve">منذ {0}، بلا قاعدة</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceOpened" xml:space="preserve">منذ {0}، عند فتح ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_PastRule" xml:space="preserve">من {0} إلى {1}، من أجل {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_PastUser" xml:space="preserve">من {0} إلى {1}، باختيارك</sys:String>
+    <sys:String x:Key="PowerPlanView_PastExternal" xml:space="preserve">من {0} إلى {1}، تغيّرت من خارج ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_PastNoRule" xml:space="preserve">من {0} إلى {1}، بلا قاعدة</sys:String>
+    <sys:String x:Key="PowerPlanView_PastOpened" xml:space="preserve">من {0} إلى {1}، عند فتح ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterShort" xml:space="preserve">المعالج 100%، دون أي نواة خاملة</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsedAndReturn" xml:space="preserve">هل تريد حذف {0} من Windows؟ تطلبها هذه البرامج: {1}. وهي أيضًا الخطة التي يُعاد إليها: من دونها لن تغيّر قواعدها الخطة وتبقى المستخدمة حاليًا. لا يمكن التراجع عن ذلك.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsed" xml:space="preserve">هل تريد حذف {0} من Windows؟ تطلبها هذه البرامج: {1}. لن تغيّر قواعدها الخطة بعد ذلك. لا يمكن التراجع عن ذلك.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteReturn" xml:space="preserve">هل تريد حذف {0} من Windows؟ إنها الخطة التي يُعاد إليها: من دونها تبقى المستخدمة حاليًا بعد القواعد. لا يمكن التراجع عن ذلك.</sys:String>
+    <sys:String x:Key="PowerPlanView_Linked" xml:space="preserve">يطلب {0} الآن {1}.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkFailed" xml:space="preserve">تعذّر حفظ قاعدة {0}.</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeYours" xml:space="preserve">اختيارك</sys:String>
+    <sys:String x:Key="PowerPlanView_PluggedIn" xml:space="preserve">موصول بالكهرباء</sys:String>
+    <sys:String x:Key="PowerPlanView_OnBattery" xml:space="preserve">على البطارية</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeWhenPlugged" xml:space="preserve">يمكن تغييره عند التوصيل بالكهرباء</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeOnBattery" xml:space="preserve">يمكن تغييره عند العمل على البطارية</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedByRule" xml:space="preserve">تطلبه قاعدة. اختيارك: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedBy" xml:space="preserve">يطلبه {0}. اختيارك: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_Now" xml:space="preserve">الآن</sys:String>
+    <sys:String x:Key="PowerPlanView_Opened" xml:space="preserve">{0}، الفتح</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineName" xml:space="preserve">الخطط المستخدمة منذ فتح ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineHelp" xml:space="preserve">تقرأ مفاتيح الأسهم فترة زمنية واحدة في كل مرة.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkTitle" xml:space="preserve">أي برنامج يطلبها؟</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkNow" xml:space="preserve">يطلب الآن {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkRules" xml:space="preserve">قاعدة جديدة في القواعد…</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkShort" xml:space="preserve">ربط برنامج</sys:String>
+    <sys:String x:Key="PowerPlanView_WhatItDoes" xml:space="preserve">ماذا تفعل</sys:String>
+    <sys:String x:Key="PowerPlanView_Rewrite" xml:space="preserve">إعادة كتابة إعداداتها</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeSubtitle" xml:space="preserve">على هذا الكمبيوتر له أثر أكبر من الخطة</sys:String>
+    <sys:String x:Key="PowerPlanView_InUseSuffix" xml:space="preserve">، قيد الاستخدام</sys:String>
+    <sys:String x:Key="PowerPlanView_ResumeMonitoring" xml:space="preserve">تشغيل المراقبة</sys:String>
+    <sys:String x:Key="PowerPlanView_Plan" xml:space="preserve">الخطة</sys:String>
+    <sys:String x:Key="PowerPlanView_Programs" xml:space="preserve">البرامج التي تطلبها</sys:String>
+    <sys:String x:Key="PowerPlanView_InWindows" xml:space="preserve">في Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ToAdd" xml:space="preserve">يمكن إضافتها</sys:String>
+    <sys:String x:Key="PowerPlanView_Create" xml:space="preserve">إنشاء</sys:String>
+    <sys:String x:Key="PowerPlanView_TurnOff" xml:space="preserve">إيقاف</sys:String>
+    <sys:String x:Key="PowerPlanView_Restore" xml:space="preserve">استعادة</sys:String>
+    <sys:String x:Key="PowerPlanView_Cancel" xml:space="preserve">إلغاء</sys:String>
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">القواعد</sys:String>
@@ -1777,7 +1841,6 @@
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">الأنوية: {0} · الخيوط: {1} · SMT مفعّل</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">الأنوية: {0} · الخيوط: {1} · SMT معطّل</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">القواعد: {0} · المطبّقة: {1} · الفاشلة: {2}</sys:String>
-    <sys:String x:Key="PowerPlanView_SummaryFormat">النشطة: {0} · الخطط: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">مطابقة للمقترح: {0} من {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">المعالج المأخوذ من اللعبة</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">نقل {0} إلى الخلفية</sys:String>
@@ -1793,9 +1856,6 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">التقطّع</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">تمت إضافة {0} إلى تطبيقات الخلفية في Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">تمت إضافة {0} إلى تطبيقات الخلفية في Game Boost. ‏Game Boost متوقف: شغّله من الإعدادات.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">إنشاء خطة Anti-stutter</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">نسخة من الخطة النشطة بمعالج عند 100% مع إيقاف core parking وتوفير طاقة الخطة. لا يتم تفعيلها: اربطها بلعبة.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">إنشاء خطة بدون C-States</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">المعالج دائمًا عند 100% (C-States متوقفة): حرارة واستهلاك أعلى.</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">حول خطة Anti-stutter</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">ما تفعله: تنشئ نسخة من خطة الطاقة النشطة تُبقي المعالج عند 100% مع إيقاف core parking وتطلب منه تفضيل الأداء. وتوقف أيضاً توفير الطاقة في تلك الخطة: USB وPCI Express والأقراص وبطاقة اللاسلكي والشاشة والسكون والإسبات.&#10;&#10;الزر المنفصل «إيقاف توفير طاقة الأجهزة» يمنع Windows من إيقاف أجهزة USB والشبكة وغيرها. يسري طوال الوقت، لا أثناء اللعب فقط، حتى تستعيده.&#10;&#10;ما لا ينبغي توقعه: لن يرتفع متوسط FPS وقد ينخفض قليلاً. توقع حرارة واستهلاكاً أعلى وعمر بطارية أقصر.&#10;&#10;تحل مشكلة محددة في حالات محددة، مثل التقطيع في خريطة الردهة المزدحمة في Fiesta Online. جرّبها عندما تترك خطة Windows العادية تقطيعاً ظاهراً أو زمن إطارات غير منتظم، ثم قارن بها وبدونها.</sys:String>
@@ -1824,7 +1884,6 @@
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} موجودة بالفعل: تمت كتابة إعداداتها مجددًا. اربطها بلعبة من صفحة القواعد.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">تعذر إنشاء خطة الطاقة {0}</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">وضع الطاقة</sys:String>
-    <sys:String x:Key="PowerPlanView_PowerModeHelp">يسري على مصدر الطاقة المستخدم (الكهرباء أو البطارية). يستخدم هذا الكمبيوتر وضع الاستعداد الحديث، حيث يكون الوضع أهم من خطة الطاقة.</sys:String>
     <sys:String x:Key="NumberValue_Range">من {0} إلى {1}</sys:String>
     <sys:String x:Key="NumberValue_Set">تعيين</sys:String>
     <sys:String x:Key="NumberValue_Invalid">أدخل عددًا صحيحًا من {0} إلى {1}.</sys:String>

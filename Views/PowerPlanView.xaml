@@ -1,290 +1,394 @@
 <UserControl x:Class="ThreadPilot.Views.PowerPlanView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:helpers="clr-namespace:ThreadPilot.Helpers"
              xmlns:converters="clr-namespace:ThreadPilot.Converters"
-             xmlns:services="clr-namespace:ThreadPilot.Services"
+             xmlns:views="clr-namespace:ThreadPilot.Views"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-             mc:Ignorable="d" 
-             d:DesignHeight="650" d:DesignWidth="1200">
+             mc:Ignorable="d"
+             d:DesignHeight="650" d:DesignWidth="1100">
     <UserControl.Resources>
-        <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter"/>
+        <!-- The columns shared by the mode, the column headers and the rows. Narrower windows replace them. -->
+        <GridLength x:Key="PlanColumnRadio">46</GridLength>
+        <GridLength x:Key="PlanColumnName">214</GridLength>
+        <GridLength x:Key="PlanColumnPrograms">210</GridLength>
+        <GridLength x:Key="PlanColumnEnd">46</GridLength>
+
+        <converters:InverseBoolToVisibilityConverter x:Key="NotVisible"/>
+
+        <!-- A radio drawn on a button: pressing it asks for the plan, and only the plan in use is ever marked. -->
+        <Style x:Key="PlanRadioStyle" TargetType="Button">
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource TableFocusVisualStyle}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Background="Transparent">
+                            <Ellipse x:Name="Ring" Width="18" Height="18" StrokeThickness="1" Stroke="{DynamicResource CoreCellBorderBrush}"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Ring" Property="Stroke" Value="{DynamicResource TextPrimaryBrush}"/>
+                            </Trigger>
+                            <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                <Setter TargetName="Ring" Property="Stroke" Value="{DynamicResource AccentBrush}"/>
+                                <Setter TargetName="Ring" Property="StrokeThickness" Value="5"/>
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- One of the power modes: underlined in accent when in force, in grey when it is yours but a rule replaced it. -->
+        <Style x:Key="PowerModeStyle" TargetType="Button">
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Margin" Value="0,0,4,0"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource TableFocusVisualStyle}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Frame" Background="Transparent" CornerRadius="4">
+                            <Grid>
+                                <ContentPresenter Margin="9,0" VerticalAlignment="Center"/>
+                                <Rectangle x:Name="Line" Height="2" Margin="9,0,9,2" VerticalAlignment="Bottom"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Frame" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
+                            </Trigger>
+                            <DataTrigger Binding="{Binding IsMine}" Value="True">
+                                <Setter TargetName="Line" Property="Fill" Value="{DynamicResource CoreFillBrush}"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsEffective}" Value="True">
+                                <Setter TargetName="Line" Property="Fill" Value="{DynamicResource AccentBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PlanProgramStyle" TargetType="Button" BasedOn="{StaticResource FlatButtonStyle}">
+            <Setter Property="MinHeight" Value="24"/>
+            <Setter Property="Padding" Value="6,0"/>
+            <Setter Property="Margin" Value="-6,0,0,0"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+        </Style>
     </UserControl.Resources>
 
-    <Grid Margin="12">
+    <Grid Margin="24,10,12,0">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0" Margin="0,0,0,8">
+        <Grid Grid.Row="0" Margin="0,0,0,16">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel>
-                <TextBlock Text="{DynamicResource PowerPlanView_Title}" Style="{StaticResource PageTitleTextStyle}" Margin="0,0,0,4"/>
-                <TextBlock Text="{Binding PageSummary}" Style="{StaticResource PageSubtitleTextStyle}" TextWrapping="Wrap"/>
+                <TextBlock Text="{DynamicResource PowerPlanView_Title}" Style="{StaticResource PageTitleTextStyle}" Margin="0"
+                           AutomationProperties.HeadingLevel="Level1"/>
+                <!-- The counts, or the outcome of the last action. Errors stay until the next message. -->
+                <TextBlock TextWrapping="Wrap" helpers:LiveRegion.Announce="{Binding Text, RelativeSource={RelativeSource Self}}">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource PageSubtitleTextStyle}">
+                            <Setter Property="Text" Value="{Binding PageSummary}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding StatusMessage, Converter={x:Static converters:StringToVisibilityConverter.Instance}}" Value="Visible">
+                                    <Setter Property="Text" Value="{Binding StatusMessage}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding HasError}" Value="True">
+                                    <Setter Property="Text" Value="{Binding ErrorMessage}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource ErrorTextBrush}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
             </StackPanel>
-            <Button Grid.Column="1"
-                    Command="{Binding OpenMorePlansCommand}"
-                    Padding="12,7"
-                    Margin="16,0,0,0"
-                    ToolTip="{DynamicResource PowerPlanView_MorePlansTooltip}"
-                    AutomationProperties.Name="{DynamicResource PowerPlanView_MorePlans}">
-                <StackPanel Orientation="Horizontal">
-                    <ui:SymbolIcon Symbol="Chat32" Margin="0,0,7,0"/>
-                    <TextBlock Text="{DynamicResource PowerPlanView_MorePlans}" VerticalAlignment="Center"/>
-                </StackPanel>
-            </Button>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="16,0,0,0">
+                <ui:Button MinHeight="32"
+                           Command="{Binding OpenMorePlansCommand}"
+                           Content="{DynamicResource PowerPlanView_MorePlans}"
+                           ToolTip="{DynamicResource PowerPlanView_MorePlansTooltip}"
+                           AutomationProperties.Name="{DynamicResource PowerPlanView_MorePlans}"/>
+                <ui:Button Width="32"
+                           Height="32"
+                           Padding="0"
+                           Margin="8,0,0,0"
+                           Command="{Binding RefreshPowerPlansCommand}"
+                           Icon="{ui:SymbolIcon ArrowClockwise16}"
+                           ToolTip="{DynamicResource PowerPlanView_RefreshTooltip}"
+                           AutomationProperties.Name="{DynamicResource PowerPlanView_Refresh}"/>
+            </StackPanel>
         </Grid>
 
-        <ScrollViewer x:Name="PageScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto">
-            <Grid Margin="0,0,12,12">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" MaxWidth="980"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel>
+        <ScrollViewer x:Name="PageScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel x:Name="Sheet" Margin="0,0,8,16">
 
-                    <!-- Modern Standby PCs: the power mode is what Windows lets you choose there. -->
-                    <Border Style="{StaticResource SettingRowStyle}"
-                            Margin="0,8,0,4"
-                            Visibility="{Binding IsPowerModeSupported, Converter={StaticResource BooleanToVisibilityConverter}}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="{DynamicResource PowerPlanView_PowerMode}" Style="{StaticResource SettingTitleStyle}"/>
-                                <TextBlock Text="{DynamicResource PowerPlanView_PowerModeHelp}" Style="{StaticResource DescriptionStyle}"/>
-                            </StackPanel>
-                            <ComboBox Grid.Column="1"
-                                      MinWidth="240"
-                                      Margin="16,0,0,0"
-                                      VerticalAlignment="Center"
-                                      ItemsSource="{Binding PowerModeOptions}"
-                                      SelectedItem="{Binding SelectedPowerMode}"
-                                      DisplayMemberPath="Name"
-                                      DropDownOpened="PowerMode_DropDownOpened"
-                                      PreviewMouseWheel="PowerMode_PreviewMouseWheel"
-                                      AutomationProperties.Name="{DynamicResource PowerPlanView_PowerMode}"
-                                      AutomationProperties.HelpText="{DynamicResource PowerPlanView_PowerModeHelp}"/>
-                        </Grid>
-                    </Border>
+                <!-- Windows power mode: on many laptops it counts more than the plan. -->
+                <Grid Margin="8,0,8,18" Visibility="{Binding IsPowerModeSupported, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="{DynamicResource PlanColumnRadio}"/>
+                        <ColumnDefinition Width="{DynamicResource PlanColumnName}"/>
+                        <ColumnDefinition Width="{DynamicResource PlanColumnPrograms}"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-                    <!-- The plans Windows has -->
-                    <Grid>
+                    <StackPanel Grid.Column="1" Grid.RowSpan="2" Margin="0,6,14,0">
+                        <TextBlock Text="{DynamicResource PowerPlanView_PowerMode}" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                        <TextBlock Text="{DynamicResource PowerPlanView_ModeSubtitle}" Style="{StaticResource RowCaptionStyle}" Margin="0,6,0,0"/>
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="2" Margin="0,6,14,0" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}">
+                        <Run Text="{Binding SourceInUse, Mode=OneWay}"/><Run Text="{DynamicResource PowerPlanView_InUseSuffix}" Foreground="{DynamicResource AccentBrush}"/>
+                    </TextBlock>
+                    <StackPanel Grid.Column="3" Margin="-9,0,0,0">
+                        <ItemsControl ItemsSource="{Binding ModeChoices}" Focusable="False" AutomationProperties.Name="{DynamicResource PowerPlanView_PowerMode}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource PowerModeStyle}"
+                                            Content="{Binding Name}"
+                                            Command="{Binding DataContext.SelectPowerModeCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"
+                                            AutomationProperties.ItemStatus="{Binding Status}"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{Binding ModeRequest}" Style="{StaticResource RowCaptionStyle}" Margin="9,2,0,4"
+                                   Visibility="{Binding ModeRequest, Converter={x:Static converters:StringToVisibilityConverter.Instance}}"/>
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="2" Grid.Row="1" Margin="0,8,14,0" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}"
+                               Text="{Binding OtherSource}" Visibility="{Binding HasBattery, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                    <WrapPanel Grid.Column="3" Grid.Row="1" Margin="0,8,0,0" Visibility="{Binding HasBattery, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <TextBlock Text="{Binding OtherModeName}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                        <TextBlock Text="{Binding OtherModeHint}" Style="{StaticResource RowCaptionStyle}" VerticalAlignment="Center"/>
+                    </WrapPanel>
+                </Grid>
+
+                <!-- Column headers and the sentence about the traces: they stay on top while the rows scroll. -->
+                <Border x:Name="ColumnHeader" Panel.ZIndex="2" Background="{DynamicResource AppBackgroundBrush}" Padding="8,0,8,6">
+                    <Border.RenderTransform>
+                        <TranslateTransform x:Name="ColumnHeaderShift"/>
+                    </Border.RenderTransform>
+                    <Grid MinHeight="40">
                         <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="{DynamicResource PlanColumnRadio}"/>
+                            <ColumnDefinition Width="{DynamicResource PlanColumnName}"/>
+                            <ColumnDefinition Width="{DynamicResource PlanColumnPrograms}"/>
                             <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <StackPanel>
-                            <TextBlock Text="{DynamicResource PowerPlanView_WindowsPowerPlans}" Style="{StaticResource SectionHeaderStyle}" Margin="0,20,0,0"/>
-                            <TextBlock Text="{DynamicResource PowerPlanView_SelectActiveTip}"
-                                       Style="{StaticResource DescriptionStyle}"
-                                       TextWrapping="Wrap"
-                                       Margin="0,2,0,8"/>
+                        <TextBlock Grid.Column="1" Text="{DynamicResource PowerPlanView_Plan}" Style="{StaticResource TableHeaderTextStyle}" Margin="0,0,14,0"/>
+                        <TextBlock Grid.Column="2" Text="{DynamicResource PowerPlanView_Programs}" Style="{StaticResource TableHeaderTextStyle}" Margin="0,0,14,0"/>
+                        <StackPanel Grid.Column="3" VerticalAlignment="Bottom">
+                            <TextBlock Text="{Binding Headline}" TextWrapping="Wrap" LineHeight="20" Foreground="{DynamicResource TextPrimaryBrush}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsShowingPast}" Value="True">
+                                                <Setter Property="FontWeight" Value="Normal"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <WrapPanel>
+                                <TextBlock Text="{Binding Detail}" TextWrapping="Wrap" LineHeight="20" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <Button Style="{StaticResource LinkButtonStyle}"
+                                        MinHeight="20"
+                                        Margin="8,0,0,0"
+                                        Command="{Binding EnableMonitoringCommand}"
+                                        Content="{DynamicResource PowerPlanView_ResumeMonitoring}"
+                                        Visibility="{Binding CanResumeMonitoring, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                            </WrapPanel>
                         </StackPanel>
-                        <ui:Button Grid.Column="1"
-                                   Margin="16,0,0,8"
-                                   VerticalAlignment="Bottom"
-                                   Command="{Binding LoadPowerPlansCommand}"
-                                   Icon="{ui:SymbolIcon ArrowClockwise24}"
-                                   ToolTip="{DynamicResource PowerPlanView_RefreshTooltip}"
-                                   AutomationProperties.Name="{DynamicResource PowerPlanView_Refresh}"/>
                     </Grid>
-                    <ItemsControl ItemsSource="{Binding PowerPlans}" Focusable="False">
+                </Border>
+
+                <!-- The plans Windows has, with the traces drawn over the fourth column. -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="{DynamicResource PlanColumnRadio}"/>
+                        <ColumnDefinition Width="{DynamicResource PlanColumnName}"/>
+                        <ColumnDefinition Width="{DynamicResource PlanColumnPrograms}"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="{DynamicResource PlanColumnEnd}"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <ToggleButton x:Name="InWindowsToggle" Grid.ColumnSpan="5" Style="{StaticResource GroupHeaderToggleStyle}"
+                                  Content="{DynamicResource PowerPlanView_InWindows}" Tag="{Binding PowerPlans.Count}"
+                                  AutomationProperties.Name="{DynamicResource PowerPlanView_InWindows}"/>
+
+                    <ItemsControl x:Name="PlanRows" Grid.Row="1" Grid.ColumnSpan="5" ItemsSource="{Binding Rows}" Focusable="False"
+                                  Visibility="{Binding IsChecked, ElementName=InWindowsToggle, Converter={StaticResource BooleanToVisibilityConverter}}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border>
+                                <Border x:Name="Row">
                                     <Border.Style>
-                                        <Style TargetType="Border" BasedOn="{StaticResource SettingRowStyle}">
+                                        <Style TargetType="Border" BasedOn="{StaticResource TableRowStyle}">
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsActive}" Value="True">
                                                     <Setter Property="Background" Value="{DynamicResource SoftSelectionBackgroundBrush}"/>
-                                                    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
                                     </Border.Style>
-                                    <Grid MinHeight="32">
+                                    <Grid>
                                         <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="{DynamicResource PlanColumnRadio}"/>
+                                            <ColumnDefinition Width="{DynamicResource PlanColumnName}"/>
+                                            <ColumnDefinition Width="{DynamicResource PlanColumnPrograms}"/>
                                             <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="{DynamicResource PlanColumnEnd}"/>
                                         </Grid.ColumnDefinitions>
-                                        <TextBlock Text="{Binding Name}"
-                                                   Style="{StaticResource SettingTitleStyle}"
-                                                   ToolTip="{Binding Guid}"
-                                                   FontWeight="{Binding IsActive, Converter={StaticResource BoolToFontWeightConverter}}"/>
-                                        <Border Grid.Column="1"
-                                                Grid.ColumnSpan="2"
-                                                Margin="16,0,0,0"
-                                                Background="{DynamicResource StatusPillBackgroundBrush}"
-                                                BorderBrush="{DynamicResource StatusPillBorderBrush}"
-                                                BorderThickness="1"
-                                                CornerRadius="4"
-                                                Padding="8,2"
-                                                VerticalAlignment="Center"
-                                                Visibility="{Binding IsActive, Converter={StaticResource BoolToVisibilityConverter}}">
-                                            <StackPanel Orientation="Horizontal">
-                                                <ui:SymbolIcon Symbol="Checkmark16" Margin="0,0,6,0" Foreground="{DynamicResource AccentBrush}"/>
-                                                <TextBlock Text="{DynamicResource PowerPlanView_Active}"
-                                                           FontSize="{DynamicResource CaptionFontSize}"
-                                                           FontWeight="SemiBold"
-                                                           VerticalAlignment="Center"
-                                                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                                            </StackPanel>
-                                        </Border>
-                                        <ui:Button Grid.Column="1"
-                                                   Margin="16,0,0,0"
-                                                   VerticalAlignment="Center"
-                                                   Content="{DynamicResource PowerPlanView_SetActive}"
-                                                   Command="{Binding DataContext.SetActivePlanCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                   CommandParameter="{Binding}"
-                                                   Visibility="{Binding IsActive, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+
+                                        <Button Style="{StaticResource PlanRadioStyle}"
+                                                Content="{DynamicResource PowerPlanView_SetActive}"
+                                                Command="{Binding DataContext.SetActivePlanCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding Plan}"
+                                                Visibility="{Binding IsLost, Converter={StaticResource NotVisible}}">
                                             <AutomationProperties.Name>
                                                 <MultiBinding StringFormat="{}{0}: {1}">
                                                     <Binding Path="Content" RelativeSource="{RelativeSource Self}"/>
                                                     <Binding Path="Name"/>
                                                 </MultiBinding>
                                             </AutomationProperties.Name>
-                                        </ui:Button>
-                                        <ui:Button Grid.Column="2"
-                                                   Margin="8,0,0,0"
-                                                   MinWidth="32"
-                                                   MinHeight="32"
-                                                   VerticalAlignment="Center"
-                                                   Appearance="Transparent"
-                                                   Icon="{ui:SymbolIcon Delete24}"
-                                                   ToolTip="{DynamicResource PowerPlanView_Delete}"
-                                                   ToolTipService.ShowsToolTipOnKeyboardFocus="True"
-                                                   Command="{Binding DataContext.DeletePowerPlanCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                   CommandParameter="{Binding}"
-                                                   Visibility="{Binding IsActive, Converter={StaticResource InverseBoolToVisibilityConverter}}">
-                                            <AutomationProperties.Name>
-                                                <MultiBinding StringFormat="{}{0}: {1}">
-                                                    <Binding Path="ToolTip" RelativeSource="{RelativeSource Self}"/>
-                                                    <Binding Path="Name"/>
-                                                </MultiBinding>
-                                            </AutomationProperties.Name>
-                                        </ui:Button>
-                                    </Grid>
-                                </Border>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                                            <AutomationProperties.ItemStatus>
+                                                <Binding Path="Note"/>
+                                            </AutomationProperties.ItemStatus>
+                                        </Button>
 
-                    <!-- The plans that can be added to them -->
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Text="{DynamicResource PowerPlanView_CustomPowerPlans}" Style="{StaticResource SectionHeaderStyle}" TextWrapping="Wrap"/>
-                        <ui:Button Grid.Column="1"
-                                   Margin="16,12,0,8"
-                                   VerticalAlignment="Bottom"
-                                   Command="{Binding AddCustomPlanFileCommand}"
-                                   Content="{DynamicResource PowerPlanView_AddFile}"
-                                   ToolTip="{DynamicResource PowerPlanView_AddFileTooltip}"/>
-                    </Grid>
-                    <Border Style="{StaticResource SettingRowStyle}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="{x:Static services:AntiStutterPreset.PlanName}" Style="{StaticResource SettingTitleStyle}"/>
-                                <TextBlock Text="{DynamicResource PowerPlanView_CreateAntiStutterTooltip}" Style="{StaticResource DescriptionStyle}"/>
-                            </StackPanel>
-                            <ui:Button Grid.Column="1"
-                                       Margin="16,0,0,0"
-                                       MinWidth="32"
-                                       MinHeight="32"
-                                       VerticalAlignment="Center"
-                                       Appearance="Transparent"
-                                       Icon="{ui:SymbolIcon Info24}"
-                                       Command="{Binding ShowAntiStutterInfoCommand}"
-                                       ToolTipService.ShowsToolTipOnKeyboardFocus="True"
-                                       ToolTipService.ShowDuration="120000"
-                                       AutomationProperties.Name="{DynamicResource PowerPlanView_AntiStutterInfoName}"
-                                       AutomationProperties.HelpText="{DynamicResource PowerPlanView_AntiStutterInfo}">
-                                <ui:Button.ToolTip>
-                                    <ToolTip MaxWidth="460">
-                                        <TextBlock Text="{DynamicResource PowerPlanView_AntiStutterInfo}" TextWrapping="Wrap"/>
-                                    </ToolTip>
-                                </ui:Button.ToolTip>
-                            </ui:Button>
-                            <ui:Button Grid.Column="2"
-                                       Margin="8,0,0,0"
-                                       VerticalAlignment="Center"
-                                       Command="{Binding CreateAntiStutterPlanCommand}"
-                                       Content="{DynamicResource PowerPlanView_CreateAntiStutter}"/>
-                        </Grid>
-                    </Border>
-                    <Border Style="{StaticResource SettingRowStyle}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="{x:Static services:AntiStutterPreset.CStatesOffPlanName}" Style="{StaticResource SettingTitleStyle}" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
-                                <TextBlock Text="{DynamicResource PowerPlanView_CreateCStatesOffTooltip}" Style="{StaticResource DescriptionStyle}"/>
-                            </StackPanel>
-                            <ui:Button Grid.Column="1"
-                                       Margin="16,0,0,0"
-                                       VerticalAlignment="Center"
-                                       Command="{Binding CreateCStatesOffPlanCommand}"
-                                       Content="{DynamicResource PowerPlanView_CreateCStatesOff}"/>
-                        </Grid>
-                    </Border>
-                    <StackPanel>
-                        <StackPanel.Style>
-                            <Style TargetType="StackPanel">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding CustomPowerPlans.Count}" Value="0">
-                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </StackPanel.Style>
-                        <TextBlock Text="{DynamicResource PowerPlanView_LocalPlansTip}"
-                                   Style="{StaticResource DescriptionStyle}"
-                                   TextWrapping="Wrap"
-                                   Margin="0,12,0,8"/>
-                        <ItemsControl ItemsSource="{Binding CustomPowerPlans}" Focusable="False">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <Border Style="{StaticResource SettingRowStyle}">
-                                        <Grid>
+                                        <DockPanel x:Name="NameCell" Grid.Column="1" Margin="0,5,14,5" VerticalAlignment="Center">
+                                            <Button x:Name="PresetMenu" DockPanel.Dock="Right" Style="{StaticResource RowIconButtonStyle}"
+                                                    Click="Preset_Click" Visibility="Collapsed" VerticalAlignment="Center"
+                                                    AutomationProperties.Name="{DynamicResource PowerPlanView_WhatItDoes}">
+                                                <ui:SymbolIcon Symbol="Info16"/>
+                                            </Button>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock x:Name="PlanName" Text="{Binding Name}" Style="{StaticResource RowNameStyle}"
+                                                           ToolTip="{Binding Plan.Guid}" TextWrapping="Wrap"/>
+                                                <TextBlock x:Name="Note" Text="{Binding Note}" Style="{StaticResource RowCaptionStyle}"
+                                                           Visibility="{Binding Note, Converter={x:Static converters:StringToVisibilityConverter.Instance}}"/>
+                                            </StackPanel>
+                                        </DockPanel>
+
+                                        <Grid x:Name="ProgramsCell" Grid.Column="2" Margin="0,4,14,4" Background="Transparent">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
                                             <StackPanel VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding Name}" Style="{StaticResource SettingTitleStyle}"/>
-                                                <TextBlock Text="{Binding FilePath}"
-                                                           Style="{StaticResource DescriptionStyle}"
-                                                           ToolTip="{Binding FilePath}"
-                                                           FlowDirection="LeftToRight"
-                                                           HorizontalAlignment="Left"
-                                                           TextWrapping="NoWrap"
-                                                           TextTrimming="CharacterEllipsis"/>
+                                                <ItemsControl ItemsSource="{Binding Programs}" Focusable="False">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Button Style="{StaticResource PlanProgramStyle}"
+                                                                    Command="{Binding DataContext.OpenRuleCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                    CommandParameter="{Binding}"
+                                                                    MouseEnter="Program_Point" GotKeyboardFocus="Program_Point"
+                                                                    MouseLeave="Program_Leave" LostKeyboardFocus="Program_Leave"
+                                                                    AutomationProperties.Name="{Binding AccessibleName}">
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Ellipse Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center" StrokeThickness="1">
+                                                                        <Ellipse.Style>
+                                                                            <Style TargetType="Ellipse">
+                                                                                <Setter Property="Stroke" Value="{DynamicResource TextSecondaryBrush}"/>
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding IsOpen}" Value="True">
+                                                                                        <Setter Property="Fill" Value="{DynamicResource TextSecondaryBrush}"/>
+                                                                                    </DataTrigger>
+                                                                                    <DataTrigger Binding="{Binding Decides}" Value="True">
+                                                                                        <Setter Property="Fill" Value="{DynamicResource AccentBrush}"/>
+                                                                                        <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </Ellipse.Style>
+                                                                    </Ellipse>
+                                                                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" MaxWidth="150">
+                                                                        <TextBlock.Style>
+                                                                            <Style TargetType="TextBlock">
+                                                                                <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding IsEnabled}" Value="False">
+                                                                                        <Setter Property="Foreground" Value="{DynamicResource TextDimmedBrush}"/>
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </TextBlock.Style>
+                                                                    </TextBlock>
+                                                                </StackPanel>
+                                                            </Button>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                                <TextBlock Text="{Binding MoreText}" Style="{StaticResource RowCaptionStyle}"
+                                                           Visibility="{Binding MoreText, Converter={x:Static converters:StringToVisibilityConverter.Instance}}"/>
                                             </StackPanel>
-                                            <ui:Button Grid.Column="1"
-                                                       Margin="16,0,0,0"
-                                                       VerticalAlignment="Center"
-                                                       Content="{DynamicResource PowerPlanView_ImportSelected}"
-                                                       Command="{Binding DataContext.ImportCustomPlanCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                       CommandParameter="{Binding}">
+                                            <Button x:Name="Link" Grid.Column="1" Style="{StaticResource RowIconButtonStyle}" Opacity="0"
+                                                    VerticalAlignment="Center" Click="Link_Click" Tag="{DynamicResource PowerPlanView_LinkShort}">
+                                                <AutomationProperties.Name>
+                                                    <MultiBinding StringFormat="{}{0}: {1}">
+                                                        <Binding Path="Tag" RelativeSource="{RelativeSource Self}"/>
+                                                        <Binding Path="Name"/>
+                                                    </MultiBinding>
+                                                </AutomationProperties.Name>
+                                                <ui:SymbolIcon Symbol="Add16"/>
+                                            </Button>
+                                        </Grid>
+
+                                        <Button x:Name="Trash" Grid.Column="4" Style="{StaticResource RowIconButtonStyle}" HorizontalAlignment="Right"
+                                                Command="{Binding DataContext.AskDeletePowerPlanCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}"
+                                                Tag="{DynamicResource PowerPlanView_Delete}">
+                                            <AutomationProperties.Name>
+                                                <MultiBinding StringFormat="{}{0}: {1}">
+                                                    <Binding Path="Tag" RelativeSource="{RelativeSource Self}"/>
+                                                    <Binding Path="Name"/>
+                                                </MultiBinding>
+                                            </AutomationProperties.Name>
+                                            <ui:SymbolIcon Symbol="Delete16"/>
+                                        </Button>
+
+                                        <!-- The confirmation takes the place of the row, where the plan was read. -->
+                                        <DockPanel x:Name="Confirm" Grid.Column="1" Grid.ColumnSpan="4" Margin="0,6" Visibility="Collapsed"
+                                                   PreviewKeyDown="Confirm_KeyDown">
+                                            <ui:Button x:Name="Keep" DockPanel.Dock="Right" Margin="8,0,0,0" VerticalAlignment="Center"
+                                                       Content="{DynamicResource PowerPlanView_Cancel}"
+                                                       IsVisibleChanged="Keep_IsVisibleChanged"
+                                                       Command="{Binding DataContext.CancelDeletePowerPlanCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                       CommandParameter="{Binding}"/>
+                                            <ui:Button DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Center"
+                                                       Content="{DynamicResource PowerPlanView_Delete}"
+                                                       Command="{Binding DataContext.DeletePowerPlanCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                       CommandParameter="{Binding Plan}">
                                                 <AutomationProperties.Name>
                                                     <MultiBinding StringFormat="{}{0}: {1}">
                                                         <Binding Path="Content" RelativeSource="{RelativeSource Self}"/>
@@ -292,81 +396,158 @@
                                                     </MultiBinding>
                                                 </AutomationProperties.Name>
                                             </ui:Button>
-                                        </Grid>
-                                    </Border>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
+                                            <TextBlock Text="{Binding Question}" TextWrapping="Wrap" VerticalAlignment="Center"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                                       helpers:LiveRegion.Announce="{Binding Question}"/>
+                                        </DockPanel>
+                                    </Grid>
+                                </Border>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                        <Setter TargetName="PlanName" Property="FontWeight" Value="SemiBold"/>
+                                        <Setter TargetName="Note" Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+                                        <Setter TargetName="Trash" Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsLost}" Value="True">
+                                        <Setter TargetName="PlanName" Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                                        <Setter TargetName="ProgramsCell" Property="Visibility" Value="Collapsed"/>
+                                        <Setter TargetName="Trash" Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding PresetCStatesOff}" Value="False">
+                                        <Setter TargetName="PresetMenu" Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding PresetCStatesOff}" Value="True">
+                                        <Setter TargetName="PresetMenu" Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                    <Trigger SourceName="Row" Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Link" Property="Opacity" Value="1"/>
+                                    </Trigger>
+                                    <Trigger SourceName="Link" Property="IsKeyboardFocused" Value="True">
+                                        <Setter TargetName="Link" Property="Opacity" Value="1"/>
+                                    </Trigger>
+                                    <DataTrigger Binding="{Binding IsAsking}" Value="True">
+                                        <Setter TargetName="NameCell" Property="Visibility" Value="Collapsed"/>
+                                        <Setter TargetName="ProgramsCell" Property="Visibility" Value="Collapsed"/>
+                                        <Setter TargetName="Trash" Property="Visibility" Value="Collapsed"/>
+                                        <Setter TargetName="Confirm" Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <views:PowerPlanTimelineStrip x:Name="Timeline"
+                                                  Grid.Column="3"
+                                                  Grid.RowSpan="2"
+                                                  Margin="8,0"
+                                                  Host="{Binding ElementName=PlanRows}"
+                                                  Segments="{Binding Segments}"
+                                                  Now="{Binding Now}"
+                                                  FuturePlan="{Binding ForecastPlanGuid}"
+                                                  PointedSegment="{Binding PointedSegment, Mode=TwoWay}"
+                                                  Visibility="{Binding IsChecked, ElementName=InWindowsToggle, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                </Grid>
+
+                <!-- The plans that can be added to them -->
+                <Grid Margin="0,10,0,0">
+                    <ToggleButton x:Name="ToAddToggle" Style="{StaticResource GroupHeaderToggleStyle}"
+                                  Content="{DynamicResource PowerPlanView_ToAdd}" Tag="{Binding Additions.Count}"
+                                  AutomationProperties.Name="{DynamicResource PowerPlanView_ToAdd}"/>
+                    <Button Style="{StaticResource FlatButtonStyle}" HorizontalAlignment="Right"
+                            Command="{Binding AddCustomPlanFileCommand}"
+                            Content="{DynamicResource PowerPlanView_AddFile}"
+                            ToolTip="{DynamicResource PowerPlanView_AddFileTooltip}"/>
+                </Grid>
+                <ItemsControl ItemsSource="{Binding Additions}" Focusable="False"
+                              Visibility="{Binding IsChecked, ElementName=ToAddToggle, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource TableRowStyle}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="{DynamicResource PlanColumnRadio}"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="1" Margin="0,5,14,5" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource RowNameStyle}" HorizontalAlignment="Left"/>
+                                        <TextBlock x:Name="Description" Text="{Binding Description}" Style="{StaticResource RowCaptionStyle}" HorizontalAlignment="Left"/>
+                                    </StackPanel>
+                                    <Button x:Name="About" Grid.Column="2" Style="{StaticResource RowIconButtonStyle}" Margin="0,0,8,0"
+                                            Visibility="Collapsed"
+                                            Command="{Binding DataContext.ShowAntiStutterInfoCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            AutomationProperties.Name="{DynamicResource PowerPlanView_AntiStutterInfoName}"
+                                            AutomationProperties.HelpText="{DynamicResource PowerPlanView_AntiStutterInfo}">
+                                        <ui:SymbolIcon Symbol="Info16"/>
+                                    </Button>
+                                    <ui:Button x:Name="Create" Grid.Column="3" Content="{DynamicResource PowerPlanView_Create}" Visibility="Collapsed"
+                                               VerticalAlignment="Center">
+                                        <AutomationProperties.Name>
+                                            <MultiBinding StringFormat="{}{0}: {1}">
+                                                <Binding Path="Content" RelativeSource="{RelativeSource Self}"/>
+                                                <Binding Path="Name"/>
+                                            </MultiBinding>
+                                        </AutomationProperties.Name>
+                                    </ui:Button>
+                                    <ui:Button x:Name="Import" Grid.Column="3" Content="{DynamicResource PowerPlanView_ImportSelected}"
+                                               VerticalAlignment="Center"
+                                               Command="{Binding DataContext.ImportCustomPlanCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                               CommandParameter="{Binding File}">
+                                        <AutomationProperties.Name>
+                                            <MultiBinding StringFormat="{}{0}: {1}">
+                                                <Binding Path="Content" RelativeSource="{RelativeSource Self}"/>
+                                                <Binding Path="Name"/>
+                                            </MultiBinding>
+                                        </AutomationProperties.Name>
+                                    </ui:Button>
+                                </Grid>
+                            </Border>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding CStatesOff}" Value="False">
+                                    <Setter TargetName="Create" Property="Visibility" Value="Visible"/>
+                                    <Setter TargetName="Create" Property="Command"
+                                            Value="{Binding DataContext.CreateAntiStutterPlanCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                                    <Setter TargetName="About" Property="Visibility" Value="Visible"/>
+                                    <Setter TargetName="Import" Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding CStatesOff}" Value="True">
+                                    <Setter TargetName="Create" Property="Visibility" Value="Visible"/>
+                                    <Setter TargetName="Create" Property="Command"
+                                            Value="{Binding DataContext.CreateCStatesOffPlanCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                                    <Setter TargetName="Import" Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsPreset}" Value="False">
+                                    <Setter TargetName="Description" Property="FlowDirection" Value="LeftToRight"/>
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Not part of any plan: it applies all the time -->
+                <Grid Margin="8,12,8,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="{DynamicResource PlanColumnRadio}"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="1" Margin="0,0,14,0" VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource PowerPlanView_DevicePower}" Style="{StaticResource RowNameStyle}" TextWrapping="Wrap"/>
+                        <TextBlock Text="{DynamicResource PowerPlanView_DevicePowerOffTooltip}" Style="{StaticResource RowCaptionStyle}"/>
                     </StackPanel>
-
-                    <!-- Not part of any plan: it applies all the time -->
-                    <TextBlock Text="{DynamicResource PowerPlanView_DevicePower}" Style="{StaticResource SectionHeaderStyle}" TextWrapping="Wrap"/>
-                    <Border Style="{StaticResource SettingRowStyle}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-                            <ui:SymbolIcon Symbol="Warning24"
-                                           FontSize="20"
-                                           Margin="0,0,12,0"
-                                           VerticalAlignment="Top"
-                                           Foreground="{DynamicResource WarningTextBrush}"/>
-                            <StackPanel Grid.Column="1">
-                                <TextBlock Text="{DynamicResource PowerPlanView_DevicePowerOffTooltip}" Style="{StaticResource DescriptionStyle}"/>
-                                <WrapPanel Margin="0,4,0,0">
-                                    <ui:Button Command="{Binding TurnOffDevicePowerSavingCommand}"
-                                               Content="{DynamicResource PowerPlanView_DevicePowerOff}"
-                                               Margin="0,8,8,0"/>
-                                    <ui:Button Command="{Binding RestoreDevicePowerSavingCommand}"
-                                               Content="{DynamicResource PowerPlanView_DevicePowerRestore}"
-                                               Margin="0,8,0,0"
-                                               ToolTip="{DynamicResource PowerPlanView_DevicePowerRestoreTooltip}"/>
-                                </WrapPanel>
-                            </StackPanel>
-                        </Grid>
-                    </Border>
-                </StackPanel>
-            </Grid>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <ui:Button Command="{Binding TurnOffDevicePowerSavingCommand}"
+                                   Content="{DynamicResource PowerPlanView_TurnOff}"
+                                   AutomationProperties.Name="{DynamicResource PowerPlanView_DevicePowerOff}"/>
+                        <ui:Button Margin="8,0,0,0"
+                                   Command="{Binding RestoreDevicePowerSavingCommand}"
+                                   Content="{DynamicResource PowerPlanView_Restore}"
+                                   ToolTip="{DynamicResource PowerPlanView_DevicePowerRestoreTooltip}"
+                                   AutomationProperties.Name="{DynamicResource PowerPlanView_DevicePowerRestore}"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
         </ScrollViewer>
-
-        <!-- Outcome of the last action, outside the scrolling part. Errors stay until the next message. -->
-        <Border Grid.Row="2"
-                Margin="0,12,0,0"
-                Padding="10,7"
-                CornerRadius="{DynamicResource StandardCardCornerRadius}"
-                BorderThickness="1">
-            <Border.Style>
-                <Style TargetType="Border">
-                    <Setter Property="Background" Value="{DynamicResource SuccessBackgroundBrush}"/>
-                    <Setter Property="BorderBrush" Value="{DynamicResource SuccessBorderBrush}"/>
-                    <Setter Property="Opacity" Value="{Binding StatusOpacity}"/>
-                    <Setter Property="Visibility" Value="{Binding StatusMessage, Converter={x:Static converters:StringToVisibilityConverter.Instance}}"/>
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding HasError}" Value="True">
-                            <Setter Property="Background" Value="{DynamicResource ErrorBackgroundBrush}"/>
-                            <Setter Property="BorderBrush" Value="{DynamicResource ErrorBorderBrush}"/>
-                            <Setter Property="Opacity" Value="1"/>
-                            <Setter Property="Visibility" Value="Visible"/>
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </Border.Style>
-            <TextBlock TextWrapping="Wrap"
-                       helpers:LiveRegion.Announce="{Binding Text, RelativeSource={RelativeSource Self}}">
-                <TextBlock.Style>
-                    <Style TargetType="TextBlock">
-                        <Setter Property="Text" Value="{Binding StatusMessage}"/>
-                        <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}"/>
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding HasError}" Value="True">
-                                <Setter Property="Text" Value="{Binding ErrorMessage}"/>
-                                <Setter Property="Foreground" Value="{DynamicResource ErrorTextBrush}"/>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
-        </Border>
     </Grid>
 </UserControl>

@@ -179,21 +179,85 @@
 
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">תוכניות צריכת חשמל</sys:String>
-    <sys:String x:Key="PowerPlanView_Subtitle">החלפת תוכנית Windows הפעילה או ייבוא קובצי ‎.pow.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">תוכניות צריכת החשמל של Windows</sys:String>
-    <sys:String x:Key="PowerPlanView_SelectActiveTip">בחר את תוכנית Windows להפעלה.</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">הפעל</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">רענן תוכניות</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">רענון רשימת תוכניות החשמל הזמינות</sys:String>
-    <sys:String x:Key="PowerPlanView_CustomPowerPlans">תוכניות חשמל מותאמות אישית</sys:String>
-    <sys:String x:Key="PowerPlanView_LocalPlansTip">קובצי ‎.pow מקומיים מוכנים לייבוא ל-Windows.</sys:String>
     <sys:String x:Key="PowerPlanView_ImportSelected">ייבא</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">הוסף קובץ ‎.pow</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">הוספת קובץ תוכנית חשמל חדש לספרייה המותאמת</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">רוצה עוד תוכניות?</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlansTooltip">עיין בתוכניות חשמל נוספות של הקהילה ב-Discord.</sys:String>
     <sys:String x:Key="PowerPlanView_Delete">מחק</sys:String>
-    <sys:String x:Key="PowerPlanView_Active">פעילה</sys:String>
+    <sys:String x:Key="PowerPlanView_CountPlans" xml:space="preserve">תוכניות: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_Counts" xml:space="preserve">תוכניות: {0} · החלפות מאז ש-ThreadPilot נפתח: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_InUse" xml:space="preserve">בשימוש</sys:String>
+    <sys:String x:Key="PowerPlanView_ReturnsTo" xml:space="preserve">חוזרת כשאף כלל אינו קובע</sys:String>
+    <sys:String x:Key="PowerPlanView_MorePrograms" xml:space="preserve">נוספים: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramDecides" xml:space="preserve">{0}, קובע כעת. פתיחת הכלל</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOff" xml:space="preserve">{0}, הכלל כבוי. פתיחת הכלל</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOpen" xml:space="preserve">{0}, פתוח. פתיחת הכלל</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramClosed" xml:space="preserve">{0}, סגור. פתיחת הכלל</sys:String>
+    <sys:String x:Key="PowerPlanView_LostPlans" xml:space="preserve">תוכניות שנמחקו</sys:String>
+    <sys:String x:Key="PowerPlanView_MonitoringOff" xml:space="preserve">הניטור כבוי: התוכנית נשארת כך עד שתשנה אותה.</sys:String>
+    <sys:String x:Key="PowerPlanView_ManualStays" xml:space="preserve">נשארת עד שתפתח או תסגור אחת מהתוכנות האלה, או תשנה כלל</sys:String>
+    <sys:String x:Key="PowerPlanView_Idle" xml:space="preserve">תשתנה כשתפתח אחת מהתוכנות האלה</sys:String>
+    <sys:String x:Key="PowerPlanView_NoRules" xml:space="preserve">אף תוכנה אינה מבקשת תוכנית: נשארת עד שתשנה אותה</sys:String>
+    <sys:String x:Key="PowerPlanView_RuleOff" xml:space="preserve">הכלל של {0} כבוי</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItCloses" xml:space="preserve">אם תסגור: {0}, עבור {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesNoRule" xml:space="preserve">אם תסגור: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesStays" xml:space="preserve">אם תסגור, {0} תישאר</sys:String>
+    <sys:String x:Key="PowerPlanView_IfClose" xml:space="preserve">אם תסגור את {0}: {1}, עבור {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseNoRule" xml:space="preserve">אם תסגור את {0}: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpen" xml:space="preserve">אם תפתח את {0}: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenFor" xml:space="preserve">אם תפתח את {0}: {1}, עבור {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameClose" xml:space="preserve">אם תסגור את {0} התוכנית לא תשתנה, {1} קובע</sys:String>
+    <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">אם תסגור את {0} התוכנית לא תשתנה</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">אם תפתח את {0} התוכנית לא תשתנה, {1} קובע</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">אם תפתח את {0} התוכנית לא תשתנה</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">מאז {0}, עבור {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">מאז {0}, לפי בחירתך</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">מאז {0}, שונתה מחוץ ל-ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceNoRule" xml:space="preserve">מאז {0}, ללא כלל</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceOpened" xml:space="preserve">מאז {0}, עם פתיחת ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_PastRule" xml:space="preserve">מ-{0} עד {1}, עבור {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_PastUser" xml:space="preserve">מ-{0} עד {1}, לפי בחירתך</sys:String>
+    <sys:String x:Key="PowerPlanView_PastExternal" xml:space="preserve">מ-{0} עד {1}, שונתה מחוץ ל-ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_PastNoRule" xml:space="preserve">מ-{0} עד {1}, ללא כלל</sys:String>
+    <sys:String x:Key="PowerPlanView_PastOpened" xml:space="preserve">מ-{0} עד {1}, עם פתיחת ThreadPilot</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterShort" xml:space="preserve">מעבד ב-100%, אף ליבה אינה נחה</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsedAndReturn" xml:space="preserve">למחוק את {0} מ-Windows? התוכנות האלה מבקשות אותה: {1}. זו גם התוכנית שאליה חוזרים: בלעדיה הכללים שלהן לא ישנו עוד את התוכנית והנוכחית תישאר. לא ניתן לבטל פעולה זו.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsed" xml:space="preserve">למחוק את {0} מ-Windows? התוכנות האלה מבקשות אותה: {1}. הכללים שלהן לא ישנו עוד את התוכנית. לא ניתן לבטל פעולה זו.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteReturn" xml:space="preserve">למחוק את {0} מ-Windows? זו התוכנית שאליה חוזרים: בלעדיה, אחרי הכללים תישאר הנוכחית. לא ניתן לבטל פעולה זו.</sys:String>
+    <sys:String x:Key="PowerPlanView_Linked" xml:space="preserve">כעת {0} מבקשת את {1}.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkFailed" xml:space="preserve">לא ניתן היה לשמור את הכלל של {0}.</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeYours" xml:space="preserve">הבחירה שלך</sys:String>
+    <sys:String x:Key="PowerPlanView_PluggedIn" xml:space="preserve">מחובר לחשמל</sys:String>
+    <sys:String x:Key="PowerPlanView_OnBattery" xml:space="preserve">על סוללה</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeWhenPlugged" xml:space="preserve">אפשר לשנות כשמחוברים לחשמל</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeOnBattery" xml:space="preserve">אפשר לשנות כשעובדים על סוללה</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedByRule" xml:space="preserve">כלל מבקש אותו. שלך: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedBy" xml:space="preserve">{0} מבקש אותו. שלך: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_Now" xml:space="preserve">עכשיו</sys:String>
+    <sys:String x:Key="PowerPlanView_Opened" xml:space="preserve">{0}, פתיחה</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineName" xml:space="preserve">תוכניות שהיו בשימוש מאז ש-ThreadPilot נפתח</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineHelp" xml:space="preserve">מקשי החצים קוראים פרק זמן אחד בכל פעם.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkTitle" xml:space="preserve">איזו תוכנה מבקשת אותה?</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkNow" xml:space="preserve">כעת מבקשת את {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkRules" xml:space="preserve">כלל חדש בדף הכללים…</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkShort" xml:space="preserve">קישור תוכנה</sys:String>
+    <sys:String x:Key="PowerPlanView_WhatItDoes" xml:space="preserve">מה היא עושה</sys:String>
+    <sys:String x:Key="PowerPlanView_Rewrite" xml:space="preserve">כתיבת ההגדרות מחדש</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeSubtitle" xml:space="preserve">במחשב זה הוא משפיע יותר מהתוכנית</sys:String>
+    <sys:String x:Key="PowerPlanView_InUseSuffix" xml:space="preserve">, בשימוש</sys:String>
+    <sys:String x:Key="PowerPlanView_ResumeMonitoring" xml:space="preserve">הפעלת הניטור</sys:String>
+    <sys:String x:Key="PowerPlanView_Plan" xml:space="preserve">תוכנית</sys:String>
+    <sys:String x:Key="PowerPlanView_Programs" xml:space="preserve">תוכנות שמבקשות אותה</sys:String>
+    <sys:String x:Key="PowerPlanView_InWindows" xml:space="preserve">ב-Windows</sys:String>
+    <sys:String x:Key="PowerPlanView_ToAdd" xml:space="preserve">להוספה</sys:String>
+    <sys:String x:Key="PowerPlanView_Create" xml:space="preserve">יצירה</sys:String>
+    <sys:String x:Key="PowerPlanView_TurnOff" xml:space="preserve">כיבוי</sys:String>
+    <sys:String x:Key="PowerPlanView_Restore" xml:space="preserve">שחזור</sys:String>
+    <sys:String x:Key="PowerPlanView_Cancel" xml:space="preserve">ביטול</sys:String>
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">כללים</sys:String>
@@ -1777,7 +1841,6 @@
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">ליבות: {0} · תהליכונים: {1} · SMT פעיל</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">ליבות: {0} · תהליכונים: {1} · SMT כבוי</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">כללים: {0} · הוחלו: {1} · נכשלו: {2}</sys:String>
-    <sys:String x:Key="PowerPlanView_SummaryFormat">פעילה: {0} · תוכניות: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">לפי ההמלצה: {0} מתוך {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">מעבד שנלקח מהמשחק</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">העברת {0} לרקע</sys:String>
@@ -1793,9 +1856,6 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">גמגומים</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">{0} נוסף ליישומי הרקע של Game Boost</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">{0} נוסף ליישומי הרקע של Game Boost. ‏Game Boost כבוי: אפשר להפעיל אותו בהגדרות.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">יצירת תוכנית Anti-stutter</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">עותק של התוכנית הפעילה עם מעבד ב-100%, בלי core parking ובלי חיסכון בחשמל של התוכנית. לא מופעלת: קשרו אותה למשחק.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">יצירת תוכנית ללא C-States</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">המעבד תמיד ב-100% (C-States כבוי): חם יותר וצורך יותר חשמל.</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">אודות תוכנית Anti-stutter</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">מה היא עושה: יוצרת עותק של תוכנית החשמל הפעילה שמחזיק את המעבד ב-100% עם core parking כבוי ומבקש ממנו להעדיף ביצועים. היא גם מכבה את החיסכון בחשמל של אותה תוכנית: USB, PCI Express, דיסקים, מתאם אלחוטי, מסך, שינה ומצב שינה עמוקה.&#10;&#10;הכפתור הנפרד „כיבוי חיסכון בחשמל בהתקנים” מונע מ-Windows לכבות התקני USB, רשת ואחרים. הוא פועל כל הזמן, לא רק בזמן משחק, עד לשחזור.&#10;&#10;למה לא לצפות: ה-FPS הממוצע לא יעלה ועשוי לרדת מעט. צפו ליותר חום, יותר צריכת חשמל וחיי סוללה קצרים יותר.&#10;&#10;היא פותרת בעיה מסוימת במקרים מסוימים, כגון גמגום במפת הלובי העמוסה של Fiesta Online. נסו אותה כשתוכנית Windows הרגילה משאירה גמגום נראה לעין או זמני פריים לא אחידים, והשוו עם ובלי.</sys:String>
@@ -1824,7 +1884,6 @@
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} כבר הייתה קיימת: ההגדרות נכתבו מחדש. שייכו אותה למשחק בדף הכללים.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">יצירת תוכנית החשמל {0} נכשלה</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">מצב צריכת חשמל</sys:String>
-    <sys:String x:Key="PowerPlanView_PowerModeHelp">חל על מקור החשמל שבשימוש (חשמל או סוללה). המחשב משתמש ב-Modern Standby, שבו המצב חשוב יותר מתוכנית צריכת החשמל.</sys:String>
     <sys:String x:Key="NumberValue_Range">מ-{0} עד {1}</sys:String>
     <sys:String x:Key="NumberValue_Set">הגדרה</sys:String>
     <sys:String x:Key="NumberValue_Invalid">יש להזין מספר שלם מ-{0} עד {1}.</sys:String>

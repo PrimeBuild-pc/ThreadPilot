@@ -179,21 +179,85 @@
 
     <!-- PowerPlanView -->
     <sys:String x:Key="PowerPlanView_Title">Energiasémák</sys:String>
-    <sys:String x:Key="PowerPlanView_Subtitle">Váltsa az aktív Windows-sémát, vagy importáljon .pow fájlokat.</sys:String>
-    <sys:String x:Key="PowerPlanView_WindowsPowerPlans">Windows energiasémák</sys:String>
-    <sys:String x:Key="PowerPlanView_SelectActiveTip">Válassza ki az aktívvá teendő Windows-sémát.</sys:String>
     <sys:String x:Key="PowerPlanView_SetActive">Aktiválás</sys:String>
     <sys:String x:Key="PowerPlanView_Refresh">Sémák frissítése</sys:String>
     <sys:String x:Key="PowerPlanView_RefreshTooltip">Az elérhető energiasémák listájának frissítése</sys:String>
-    <sys:String x:Key="PowerPlanView_CustomPowerPlans">Egyéni energiasémák</sys:String>
-    <sys:String x:Key="PowerPlanView_LocalPlansTip">Helyi .pow fájlok, készen a Windowsba importálásra.</sys:String>
     <sys:String x:Key="PowerPlanView_ImportSelected">Importálás</sys:String>
     <sys:String x:Key="PowerPlanView_AddFile">.pow fájl hozzáadása</sys:String>
     <sys:String x:Key="PowerPlanView_AddFileTooltip">Új egyéni energiaséma-fájl hozzáadása az egyéni tárhoz</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlans">További sémák?</sys:String>
     <sys:String x:Key="PowerPlanView_MorePlansTooltip">Böngésszen további közösségi energiasémák között a Discordon.</sys:String>
     <sys:String x:Key="PowerPlanView_Delete">Törlés</sys:String>
-    <sys:String x:Key="PowerPlanView_Active">Aktív</sys:String>
+    <sys:String x:Key="PowerPlanView_CountPlans" xml:space="preserve">Sémák: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_Counts" xml:space="preserve">Sémák: {0} · Váltások a ThreadPilot megnyitása óta: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_InUse" xml:space="preserve">Használatban</sys:String>
+    <sys:String x:Key="PowerPlanView_ReturnsTo" xml:space="preserve">Visszatér, ha egy szabály sem dönt</sys:String>
+    <sys:String x:Key="PowerPlanView_MorePrograms" xml:space="preserve">További: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramDecides" xml:space="preserve">{0}, most ez dönt. Szabály megnyitása</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOff" xml:space="preserve">{0}, a szabály ki van kapcsolva. Szabály megnyitása</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramOpen" xml:space="preserve">{0}, fut. Szabály megnyitása</sys:String>
+    <sys:String x:Key="PowerPlanView_ProgramClosed" xml:space="preserve">{0}, nem fut. Szabály megnyitása</sys:String>
+    <sys:String x:Key="PowerPlanView_LostPlans" xml:space="preserve">Törölt sémák</sys:String>
+    <sys:String x:Key="PowerPlanView_MonitoringOff" xml:space="preserve">A figyelés ki van kapcsolva: a séma marad, amíg meg nem változtatja.</sys:String>
+    <sys:String x:Key="PowerPlanView_ManualStays" xml:space="preserve">Marad, amíg meg nem nyitja vagy be nem zárja valamelyik programot, vagy nem módosít egy szabályt</sys:String>
+    <sys:String x:Key="PowerPlanView_Idle" xml:space="preserve">Akkor vált, amikor megnyitja valamelyik programot</sys:String>
+    <sys:String x:Key="PowerPlanView_NoRules" xml:space="preserve">Egyik program sem kér sémát: marad, amíg meg nem változtatja</sys:String>
+    <sys:String x:Key="PowerPlanView_RuleOff" xml:space="preserve">A(z) {0} szabálya ki van kapcsolva</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItCloses" xml:space="preserve">Ha bezárja: {0}, ehhez: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesNoRule" xml:space="preserve">Ha bezárja: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfItClosesStays" xml:space="preserve">Ha bezárja, marad: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfClose" xml:space="preserve">Ha bezárja ezt: {0}, akkor {1}, ehhez: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfCloseNoRule" xml:space="preserve">Ha bezárja ezt: {0}, akkor {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpen" xml:space="preserve">Ha megnyitja ezt: {0}, akkor {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_IfOpenFor" xml:space="preserve">Ha megnyitja ezt: {0}, akkor {1}, ehhez: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameClose" xml:space="preserve">Ha bezárja ezt: {0}, a séma nem változik, dönt: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameCloseNoRule" xml:space="preserve">Ha bezárja ezt: {0}, a séma nem változik</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpen" xml:space="preserve">Ha megnyitja ezt: {0}, a séma nem változik, dönt: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SameOpenNoRule" xml:space="preserve">Ha megnyitja ezt: {0}, a séma nem változik</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceRule" xml:space="preserve">{0} óta, ehhez: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceUser" xml:space="preserve">{0} óta, Ön választotta</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceExternal" xml:space="preserve">{0} óta, a ThreadPiloton kívül módosítva</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceNoRule" xml:space="preserve">{0} óta, nincs szabály</sys:String>
+    <sys:String x:Key="PowerPlanView_SinceOpened" xml:space="preserve">{0} óta, a ThreadPilot megnyitásakor</sys:String>
+    <sys:String x:Key="PowerPlanView_PastRule" xml:space="preserve">{0}–{1}, ehhez: {2}</sys:String>
+    <sys:String x:Key="PowerPlanView_PastUser" xml:space="preserve">{0}–{1}, Ön választotta</sys:String>
+    <sys:String x:Key="PowerPlanView_PastExternal" xml:space="preserve">{0}–{1}, a ThreadPiloton kívül módosítva</sys:String>
+    <sys:String x:Key="PowerPlanView_PastNoRule" xml:space="preserve">{0}–{1}, nincs szabály</sys:String>
+    <sys:String x:Key="PowerPlanView_PastOpened" xml:space="preserve">{0}–{1}, a ThreadPilot megnyitásakor</sys:String>
+    <sys:String x:Key="PowerPlanView_AntiStutterShort" xml:space="preserve">CPU 100%-on, egy mag sem pihen</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsedAndReturn" xml:space="preserve">Törli a(z) {0} sémát a Windowsból? Ezek a programok kérik: {1}. Ez az a séma is, amelyre visszaáll: nélküle a szabályaik már nem váltanak sémát, és a jelenlegi marad. A művelet nem vonható vissza.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteUsed" xml:space="preserve">Törli a(z) {0} sémát a Windowsból? Ezek a programok kérik: {1}. A szabályaik már nem váltanak sémát. A művelet nem vonható vissza.</sys:String>
+    <sys:String x:Key="PowerPlanView_DeleteReturn" xml:space="preserve">Törli a(z) {0} sémát a Windowsból? Erre a sémára áll vissza: nélküle a szabályok után a jelenlegi marad. A művelet nem vonható vissza.</sys:String>
+    <sys:String x:Key="PowerPlanView_Linked" xml:space="preserve">A(z) {0} mostantól ezt kéri: {1}.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkFailed" xml:space="preserve">A(z) {0} szabályát nem sikerült menteni.</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeYours" xml:space="preserve">Az Ön választása</sys:String>
+    <sys:String x:Key="PowerPlanView_PluggedIn" xml:space="preserve">Hálózatról</sys:String>
+    <sys:String x:Key="PowerPlanView_OnBattery" xml:space="preserve">Akkumulátorról</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeWhenPlugged" xml:space="preserve">Hálózatról módosítható</sys:String>
+    <sys:String x:Key="PowerPlanView_ChangeOnBattery" xml:space="preserve">Akkumulátorról módosítható</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedByRule" xml:space="preserve">Egy szabály kéri. Az Öné: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeAskedBy" xml:space="preserve">Kéri: {0}. Az Öné: {1}</sys:String>
+    <sys:String x:Key="PowerPlanView_Now" xml:space="preserve">most</sys:String>
+    <sys:String x:Key="PowerPlanView_Opened" xml:space="preserve">{0}, megnyitás</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineName" xml:space="preserve">A ThreadPilot megnyitása óta használt sémák</sys:String>
+    <sys:String x:Key="PowerPlanView_TimelineHelp" xml:space="preserve">A nyílbillentyűk egyszerre egy időszakaszt olvasnak fel.</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkTitle" xml:space="preserve">Melyik program kéri?</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkNow" xml:space="preserve">Most ezt kéri: {0}</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkRules" xml:space="preserve">Új szabály a Szabályok oldalon…</sys:String>
+    <sys:String x:Key="PowerPlanView_LinkShort" xml:space="preserve">Program hozzárendelése</sys:String>
+    <sys:String x:Key="PowerPlanView_WhatItDoes" xml:space="preserve">Mit csinál</sys:String>
+    <sys:String x:Key="PowerPlanView_Rewrite" xml:space="preserve">Beállításainak újraírása</sys:String>
+    <sys:String x:Key="PowerPlanView_ModeSubtitle" xml:space="preserve">Ezen a gépen többet számít, mint a séma</sys:String>
+    <sys:String x:Key="PowerPlanView_InUseSuffix" xml:space="preserve">, használatban</sys:String>
+    <sys:String x:Key="PowerPlanView_ResumeMonitoring" xml:space="preserve">Figyelés bekapcsolása</sys:String>
+    <sys:String x:Key="PowerPlanView_Plan" xml:space="preserve">Séma</sys:String>
+    <sys:String x:Key="PowerPlanView_Programs" xml:space="preserve">Programok, amelyek kérik</sys:String>
+    <sys:String x:Key="PowerPlanView_InWindows" xml:space="preserve">A Windowsban</sys:String>
+    <sys:String x:Key="PowerPlanView_ToAdd" xml:space="preserve">Hozzáadható</sys:String>
+    <sys:String x:Key="PowerPlanView_Create" xml:space="preserve">Létrehozás</sys:String>
+    <sys:String x:Key="PowerPlanView_TurnOff" xml:space="preserve">Kikapcsolás</sys:String>
+    <sys:String x:Key="PowerPlanView_Restore" xml:space="preserve">Visszaállítás</sys:String>
+    <sys:String x:Key="PowerPlanView_Cancel" xml:space="preserve">Mégse</sys:String>
 
     <!-- ProcessPowerPlanAssociationView -->
     <sys:String x:Key="ProcessPowerPlanAssociationView_Title">Szabályok</sys:String>
@@ -1777,7 +1841,6 @@
     <sys:String x:Key="MainWindow_CpuSummarySmtOnFormat">Magok: {0} · Szálak: {1} · SMT bekapcsolva</sys:String>
     <sys:String x:Key="MainWindow_CpuSummarySmtOffFormat">Magok: {0} · Szálak: {1} · SMT kikapcsolva</sys:String>
     <sys:String x:Key="ProcessPowerPlanAssociationView_SummaryFormat">Szabályok: {0} · Alkalmazva: {1} · Sikertelen: {2}</sys:String>
-    <sys:String x:Key="PowerPlanView_SummaryFormat">Aktív: {0} · Sémák: {1}</sys:String>
     <sys:String x:Key="SystemTweaksView_SummaryFormat">A javaslat szerint: {0} / {1}</sys:String>
     <sys:String x:Key="CaptureComparison_ContextCpuWaits">A játéktól elvett CPU</sys:String>
     <sys:String x:Key="CaptureComparison_AddToBackground">{0} háttérbe helyezése</sys:String>
@@ -1793,9 +1856,6 @@
     <sys:String x:Key="CaptureComparison_ContextStutter">Akadások</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackground">A(z) {0} bekerült a Game Boost háttéralkalmazásai közé</sys:String>
     <sys:String x:Key="Msg_Performance_AddedToBackgroundOff">A(z) {0} bekerült a Game Boost háttéralkalmazásai közé. A Game Boost ki van kapcsolva: kapcsold be a beállításokban.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutter" xml:space="preserve">Anti-stutter séma létrehozása</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateAntiStutterTooltip" xml:space="preserve">Az aktív séma másolata: processzor 100%-on, core parking és a séma energiatakarékossága kikapcsolva. Nem aktiválódik: rendeld egy játékhoz.</sys:String>
-    <sys:String x:Key="PowerPlanView_CreateCStatesOff" xml:space="preserve">C-States nélküli séma létrehozása</sys:String>
     <sys:String x:Key="PowerPlanView_CreateCStatesOffTooltip" xml:space="preserve">CPU mindig 100%-on (C-States kikapcsolva): melegebb és többet fogyaszt.</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfoName" xml:space="preserve">Az Anti-stutter sémáról</sys:String>
     <sys:String x:Key="PowerPlanView_AntiStutterInfo" xml:space="preserve">Mit csinál: az aktív energiaséma másolatát hozza létre, amely a processzort 100%-on tartja core parking nélkül, és a teljesítmény előnyben részesítését kéri tőle. Kikapcsolja a séma energiatakarékosságát is: USB, PCI Express, lemezek, Wi-Fi adapter, képernyő, alvás és hibernálás.&#10;&#10;A külön „Eszközök energiatakarékosságának kikapcsolása” gomb megakadályozza, hogy a Windows lekapcsolja az USB-, hálózati és egyéb eszközöket. Ez mindig érvényes, nem csak játék közben, amíg vissza nem állítod.&#10;&#10;Mire ne számíts: az átlagos FPS nem lesz magasabb, sőt kicsit alacsonyabb lehet. Több hő, nagyobb fogyasztás és rövidebb akkumulátoridő várható.&#10;&#10;Egy konkrét problémát old meg konkrét esetekben, például az akadozást a Fiesta Online zsúfolt lobbitérképén. Akkor próbáld ki, ha a normál Windows-séma mellett látható akadozás vagy egyenetlen képkockaidő marad, majd hasonlítsd össze vele és nélküle.</sys:String>
@@ -1824,7 +1884,6 @@
     <sys:String x:Key="Msg_PowerPlan_PlanUpdated" xml:space="preserve">{0} már létezett: a beállításai újra ki lettek írva. Rendeld játékhoz a Szabályok oldalon.</sys:String>
     <sys:String x:Key="Msg_PowerPlan_CreatePlanFailed" xml:space="preserve">Nem sikerült létrehozni a(z) {0} energiasémát</sys:String>
     <sys:String x:Key="PowerPlanView_PowerMode">Energiagazdálkodási mód</sys:String>
-    <sys:String x:Key="PowerPlanView_PowerModeHelp">A használt áramforrásra (hálózat vagy akkumulátor) vonatkozik. Ez a gép Modern Standbyt használ, ahol a mód többet számít, mint a séma.</sys:String>
     <sys:String x:Key="NumberValue_Range">{0} és {1} között</sys:String>
     <sys:String x:Key="NumberValue_Set">Beállítás</sys:String>
     <sys:String x:Key="NumberValue_Invalid">Adj meg egy egész számot {0} és {1} között.</sys:String>
