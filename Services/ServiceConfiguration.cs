@@ -77,6 +77,7 @@ namespace ThreadPilot.Services
             services.AddSingleton<IProcessClassifier, ProcessClassifier>();
             services.AddSingleton<IProcessService, ProcessService>();
             services.AddSingleton<IProcessIoSampler, ProcessIoSampler>();
+            services.AddSingleton<IProcessAttentionService, ProcessAttentionService>();
             services.AddSingleton<IAffinityApplyService, AffinityApplyService>();
             services.AddSingleton<IProcessAffinityApplyCoordinator, ProcessAffinityApplyCoordinator>();
             services.AddSingleton<IForegroundMaskShortcutService, ForegroundMaskShortcutService>();

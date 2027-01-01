@@ -77,6 +77,8 @@ namespace ThreadPilot.Core.Tests
             ["ProcessViewModel.LoadProcessesCommand"] = "process list",
             ["ProcessViewModel.LoadProfileCommand"] = "excluded: legacy profiles; settings import covers moving configuration (decision 19)",
             ["ProcessViewModel.OpenContextExecutableLocationCommand"] = "excluded: opens Explorer; tp process show prints the path",
+            ["ProcessViewModel.ShowContextAttentionReasonsCommand"] = "excluded: dialog of the GUI-only marker for processes to check",
+            ["ProcessViewModel.TrustContextProcessCommand"] = "excluded: trusts a mark of the GUI-only marker",
             ["ProcessViewModel.OpenRulesTabCommand"] = "excluded: GUI navigation",
             ["ProcessViewModel.QuickApplyAffinityAndPowerPlanCommand"] = "process set --affinity, then powerplan set (the plan is system-wide)",
             ["ProcessViewModel.ReadCpuSetDiagnosticCommand"] = "process show --cpu-sets",

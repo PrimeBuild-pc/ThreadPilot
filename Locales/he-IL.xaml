@@ -1781,4 +1781,17 @@
     <sys:String x:Key="PowerMode_Unchanged">ללא שינוי</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">מצב צריכת חשמל: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows לא שינתה את מצב צריכת החשמל.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggle">הדגשת תהליכים לבדיקה</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggleTooltip">מסמן תהליכים ששווה לבחון מקרוב. הכול נבדק במחשב הזה; שום דבר לא נשלח.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWhy">למה סומן</sys:String>
+    <sys:String x:Key="ProcessView_AttentionTrust">סמוך על קובץ זה</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWarning">אזהרה</sys:String>
+    <sys:String x:Key="ProcessView_AttentionReview">לבדיקה</sys:String>
+    <sys:String x:Key="ProcessView_AttentionSystemName">נושא שם של תהליך Windows אך פועל מתיקייה אחרת.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionInvalidSignature">החתימה הדיגיטלית אינה תקפה: ייתכן שהקובץ שונה.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionRecycleBin">פועל מסל המיחזור.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDoubleExtension">לשם הקובץ יש שתי סיומות, ולכן הוא עלול להיראות כמו מסמך.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedTemp">אין לו חתימה דיגיטלית והוא פועל מתיקייה זמנית.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedConnected">אין לו חתימה דיגיטלית, הוא פועל מתיקייה שמשתמשים יכולים לכתוב בה ומחובר לאינטרנט.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDisclaimer">זו אינה סריקת וירוסים: אלה רק סיבות לבחון מקרוב.</sys:String>
 </ResourceDictionary>

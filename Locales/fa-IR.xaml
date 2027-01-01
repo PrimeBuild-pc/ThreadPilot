@@ -1781,4 +1781,17 @@
     <sys:String x:Key="PowerMode_Unchanged">بدون تغییر</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">حالت توان: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows حالت توان را تغییر نداد.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggle">برجسته کردن فرایندهای نیازمند بررسی</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggleTooltip">فرایندهایی را که ارزش بررسی دقیق‌تر دارند علامت می‌زند. همه چیز روی همین رایانه بررسی می‌شود و چیزی ارسال نمی‌شود.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWhy">چرا علامت خورده است</sys:String>
+    <sys:String x:Key="ProcessView_AttentionTrust">به این فایل اعتماد کن</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWarning">هشدار</sys:String>
+    <sys:String x:Key="ProcessView_AttentionReview">برای بررسی</sys:String>
+    <sys:String x:Key="ProcessView_AttentionSystemName">نام یک فرایند Windows را دارد اما از پوشه دیگری اجرا می‌شود.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionInvalidSignature">امضای دیجیتال معتبر نیست: ممکن است فایل تغییر کرده باشد.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionRecycleBin">از سطل بازیافت اجرا می‌شود.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDoubleExtension">نام فایل دو پسوند دارد و می‌تواند مانند یک سند به نظر برسد.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedTemp">امضای دیجیتال ندارد و از یک پوشه موقت اجرا می‌شود.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedConnected">امضای دیجیتال ندارد، از پوشه‌ای که کاربران می‌توانند در آن بنویسند اجرا می‌شود و به اینترنت متصل است.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDisclaimer">این اسکن ویروس نیست: فقط دلایلی برای بررسی دقیق‌تر است.</sys:String>
 </ResourceDictionary>

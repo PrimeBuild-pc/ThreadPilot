@@ -2388,6 +2388,8 @@ namespace ThreadPilot.ViewModels
             {
                 this.isApplyingFilter = false;
             }
+
+            _ = this.ScheduleAttentionScan();
         }
 
         private async Task LoadProcessPowerPlanAssociation(ProcessModel process)

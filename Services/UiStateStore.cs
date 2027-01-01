@@ -37,6 +37,11 @@ namespace ThreadPilot.Services
         public bool ShowWindowTitleColumn { get; init; }
 
         public bool ShowHasWindowColumn { get; init; }
+
+        public bool HighlightProcessesToCheck { get; init; }
+
+        /// <summary>Programs the user marked as trusted: upper-case path to SHA-256. Replace it, do not edit it.</summary>
+        public System.Collections.Generic.IReadOnlyDictionary<string, string>? TrustedProcesses { get; init; }
     }
 
     public static class UiStateStore

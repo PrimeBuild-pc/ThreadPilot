@@ -315,6 +315,9 @@
                                     <MenuItem Header="{DynamicResource ProcessView_HideIdle}" IsCheckable="True" StaysOpenOnClick="True"
                                               IsChecked="{Binding HideIdleProcesses}" ToolTip="{DynamicResource ProcessView_HideLowCpu}"/>
                                     <Separator/>
+                                    <MenuItem Header="{DynamicResource ProcessView_AttentionToggle}" IsCheckable="True" StaysOpenOnClick="True"
+                                              IsChecked="{Binding HighlightProcessesToCheck}" ToolTip="{DynamicResource ProcessView_AttentionToggleTooltip}"/>
+                                    <Separator/>
                                     <MenuItem Header="{DynamicResource ProcessView_LockList}" IsCheckable="True" StaysOpenOnClick="True"
                                               IsChecked="{Binding IsProcessListLocked}" ToolTip="{DynamicResource ProcessView_LockListTooltip}"/>
                                     <Separator/>
@@ -478,6 +481,7 @@
                                 <Setter Property="Background" Value="Transparent"/>
                                 <Setter Property="BorderBrush" Value="Transparent"/>
                                 <Setter Property="BorderThickness" Value="3,0,0,0"/>
+                                <Setter Property="AutomationProperties.HelpText" Value="{Binding AttentionText}"/>
                                 <EventSetter Event="PreviewMouseRightButtonDown" Handler="ProcessRow_PreviewMouseRightButtonDown"/>
                                 <Setter Property="ContextMenu">
                                     <Setter.Value>
@@ -596,6 +600,16 @@
                                             </MenuItem>
                                             <Separator Style="{StaticResource ProcessContextMenuSeparatorStyle}"/>
                                             <MenuItem Style="{StaticResource ProcessContextMenuItemStyle}"
+                                                      Header="{DynamicResource ProcessView_AttentionWhy}"
+                                                      Command="{Binding ShowContextAttentionReasonsCommand}"
+                                                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                      Visibility="{Binding PlacementTarget.DataContext.NeedsAttention, RelativeSource={RelativeSource AncestorType=ContextMenu}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                            <MenuItem Style="{StaticResource ProcessContextMenuItemStyle}"
+                                                      Header="{DynamicResource ProcessView_AttentionTrust}"
+                                                      Command="{Binding TrustContextProcessCommand}"
+                                                      CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                      Visibility="{Binding PlacementTarget.DataContext.NeedsAttention, RelativeSource={RelativeSource AncestorType=ContextMenu}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                            <MenuItem Style="{StaticResource ProcessContextMenuItemStyle}"
                                                       Header="{DynamicResource ProcessView_OpenLocation}"
                                                       Command="{Binding OpenContextExecutableLocationCommand}"
                                                       CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
@@ -667,6 +681,32 @@
                                                 </Ellipse.Style>
                                             </Ellipse>
                                             <Image helpers:ProcessIcon.Path="{Binding ExecutablePath}" Width="16" Height="16" Margin="0,0,6,0"/>
+                                            <!-- Worth checking: the shape tells the level, the tooltip tells why. -->
+                                            <TextBlock DockPanel.Dock="Right" Margin="4,0,0,0" VerticalAlignment="Center" Background="Transparent"
+                                                       ToolTip="{Binding AttentionText}" AutomationProperties.Name="{Binding AttentionText}">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding NeedsAttention}" Value="False">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                                <ui:SymbolIcon FontSize="16">
+                                                    <ui:SymbolIcon.Style>
+                                                        <Style TargetType="ui:SymbolIcon">
+                                                            <Setter Property="Symbol" Value="QuestionCircle24"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding AttentionLevel}" Value="Warning">
+                                                                    <Setter Property="Symbol" Value="Warning24"/>
+                                                                    <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </ui:SymbolIcon.Style>
+                                                </ui:SymbolIcon>
+                                            </TextBlock>
                                             <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
                                                 <TextBlock.Style>
                                                     <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">

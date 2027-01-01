@@ -1781,4 +1781,17 @@
     <sys:String x:Key="PowerMode_Unchanged">Ne pas modifier</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Mode d’alimentation : {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows n’a pas changé le mode d’alimentation.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggle">Signaler les processus à vérifier</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggleTooltip">Signale les processus qui méritent un examen. Tout est vérifié sur ce PC ; rien n'est envoyé.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWhy">Pourquoi est-il signalé</sys:String>
+    <sys:String x:Key="ProcessView_AttentionTrust">Approuver ce fichier</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWarning">Avertissement</sys:String>
+    <sys:String x:Key="ProcessView_AttentionReview">À vérifier</sys:String>
+    <sys:String x:Key="ProcessView_AttentionSystemName">Porte le nom d'un processus Windows mais s'exécute depuis un autre dossier.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionInvalidSignature">La signature numérique n'est pas valide : le fichier a peut-être été modifié.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionRecycleBin">S'exécute depuis la Corbeille.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDoubleExtension">Le nom du fichier a deux extensions et peut passer pour un document.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedTemp">N'a pas de signature numérique et s'exécute depuis un dossier temporaire.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedConnected">N'a pas de signature numérique, s'exécute depuis un dossier accessible en écriture aux utilisateurs et est connecté à Internet.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDisclaimer">Ce n'est pas une analyse antivirus : ce sont seulement des raisons d'y regarder de plus près.</sys:String>
 </ResourceDictionary>

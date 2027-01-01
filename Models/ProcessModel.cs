@@ -16,6 +16,14 @@ namespace ThreadPilot.Models
         Unknown,
     }
 
+    /// <summary>How much a process is worth checking; None unless the user turned the marker on.</summary>
+    public enum ProcessAttentionLevel
+    {
+        None,
+        Review,
+        Warning,
+    }
+
     public enum ProcessListGroup
     {
         Apps,
@@ -83,6 +91,16 @@ namespace ThreadPilot.Models
         private bool tagActive;
 
         public bool HasColorTag => this.TagColor != null;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(NeedsAttention))]
+        private ProcessAttentionLevel attentionLevel;
+
+        /// <summary>Gets or sets the level and the reasons of the marker, in the app's language.</summary>
+        [ObservableProperty]
+        private string? attentionText;
+
+        public bool NeedsAttention => this.AttentionLevel != ProcessAttentionLevel.None;
 
         [ObservableProperty]
         private IntPtr mainWindowHandle;

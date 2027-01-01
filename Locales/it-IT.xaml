@@ -1781,4 +1781,17 @@
     <sys:String x:Key="PowerMode_Unchanged">Lascia com’è</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">Modalità risparmio energia: {0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows non ha cambiato la modalità risparmio energia.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggle">Evidenzia processi da controllare</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggleTooltip">Segnala i processi che meritano un controllo. Tutto viene verificato su questo PC; nulla viene inviato.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWhy">Perché è segnalato</sys:String>
+    <sys:String x:Key="ProcessView_AttentionTrust">Considera attendibile</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWarning">Avviso</sys:String>
+    <sys:String x:Key="ProcessView_AttentionReview">Da controllare</sys:String>
+    <sys:String x:Key="ProcessView_AttentionSystemName">Ha il nome di un processo di Windows ma è eseguito da un'altra cartella.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionInvalidSignature">La firma digitale non è valida: il file potrebbe essere stato modificato.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionRecycleBin">È eseguito dal Cestino.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDoubleExtension">Il nome del file ha due estensioni, quindi può sembrare un documento.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedTemp">Non ha firma digitale ed è eseguito da una cartella temporanea.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedConnected">Non ha firma digitale, è eseguito da una cartella scrivibile dagli utenti ed è connesso a Internet.</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDisclaimer">Non è una scansione antivirus: sono solo motivi per un controllo più attento.</sys:String>
 </ResourceDictionary>

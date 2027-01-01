@@ -1781,4 +1781,17 @@
     <sys:String x:Key="PowerMode_Unchanged">保持不变</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeSet">电源模式：{0}</sys:String>
     <sys:String x:Key="Msg_PowerPlan_PowerModeFailed">Windows 未更改电源模式。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggle">突出显示需要检查的进程</sys:String>
+    <sys:String x:Key="ProcessView_AttentionToggleTooltip">标记值得仔细查看的进程。所有检查都在本机完成，不会发送任何内容。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWhy">为何被标记</sys:String>
+    <sys:String x:Key="ProcessView_AttentionTrust">信任此文件</sys:String>
+    <sys:String x:Key="ProcessView_AttentionWarning">警告</sys:String>
+    <sys:String x:Key="ProcessView_AttentionReview">待检查</sys:String>
+    <sys:String x:Key="ProcessView_AttentionSystemName">使用了 Windows 进程的名称，但从其他文件夹运行。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionInvalidSignature">数字签名无效：文件可能已被更改。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionRecycleBin">从回收站运行。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDoubleExtension">文件名带有两个扩展名，可能伪装成文档。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedTemp">没有数字签名，且从临时文件夹运行。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionUnsignedConnected">没有数字签名，从用户可写入的文件夹运行，并且已连接到互联网。</sys:String>
+    <sys:String x:Key="ProcessView_AttentionDisclaimer">这不是病毒扫描，只是提示您值得进一步查看的原因。</sys:String>
 </ResourceDictionary>
