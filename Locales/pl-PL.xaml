@@ -1881,6 +1881,11 @@
     <sys:String x:Key="Rules_NothingChosen">Przed zapisaniem wybierz rdzenie, priorytet lub plan.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Poprzedni plan</sys:String>
     <sys:String x:Key="Rules_ClearPath">Usuń ścieżkę</sys:String>
+    <sys:String x:Key="Rules_NoPlanForAllGames">Reguła dla wszystkich gier nie może zmieniać planu zasilania.</sys:String>
+    <sys:String x:Key="Rules_NameTaken">{0} ma już regułę planu: zmień tamtą.</sys:String>
+    <sys:String x:Key="Rules_ModeNeedsPlan">Najpierw wybierz plan zasilania: tryb zasilania idzie razem z nim.</sys:String>
+    <sys:String x:Key="Rules_OverriddenLoad">Reguła procesu ma też warunek obciążenia (powyżej {0}% CPU). Pozostaje bez zmian; priorytet powyżej pochodzi z reguły planu.</sys:String>
+    <sys:String x:Key="Rules_OverriddenWindows">Reguła procesu prosi też system Windows o ustawienie priorytetu. To pozostaje; priorytet powyżej pochodzi z reguły planu.</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">Jeszcze nie zastosowano</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Zastosowano</sys:String>
     <sys:String x:Key="Rules_StatusDisabled">Wyłączona</sys:String>

@@ -1881,6 +1881,11 @@
     <sys:String x:Key="Rules_NothingChosen">Kaydetmeden önce çekirdek, öncelik veya plan seçin.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Önceki plan</sys:String>
     <sys:String x:Key="Rules_ClearPath">Yolu kaldır</sys:String>
+    <sys:String x:Key="Rules_NoPlanForAllGames">Tüm oyunlar kuralı güç planını değiştiremez.</sys:String>
+    <sys:String x:Key="Rules_NameTaken">{0} için zaten bir plan kuralı var: onu değiştirin.</sys:String>
+    <sys:String x:Key="Rules_ModeNeedsPlan">Önce bir güç planı seçin: güç modu onunla birlikte ayarlanır.</sys:String>
+    <sys:String x:Key="Rules_OverriddenLoad">İşlem kuralında ayrıca bir CPU yükü koşulu var (%{0} üzeri). Olduğu gibi kalır; yukarıdaki öncelik plan kuralınındır.</sys:String>
+    <sys:String x:Key="Rules_OverriddenWindows">İşlem kuralı ayrıca Windows'tan önceliği ayarlamasını ister. Olduğu gibi kalır; yukarıdaki öncelik plan kuralınındır.</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">Henüz uygulanmadı</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Uygulandı</sys:String>
     <sys:String x:Key="Rules_StatusDisabled">Devre dışı</sys:String>

@@ -1881,6 +1881,11 @@
     <sys:String x:Key="Rules_NothingChosen">保存する前に、コア、優先度、プランのいずれかを選んでください。</sys:String>
     <sys:String x:Key="Rules_PlanBefore">以前のプラン</sys:String>
     <sys:String x:Key="Rules_ClearPath">パスを削除</sys:String>
+    <sys:String x:Key="Rules_NoPlanForAllGames">すべてのゲーム向けのルールでは電源プランを変更できません。</sys:String>
+    <sys:String x:Key="Rules_NameTaken">{0} には既にプランのルールがあります。そちらを変更してください。</sys:String>
+    <sys:String x:Key="Rules_ModeNeedsPlan">先に電源プランを選んでください。電源モードはプランと一緒に設定されます。</sys:String>
+    <sys:String x:Key="Rules_OverriddenLoad">プロセスのルールには CPU 負荷の条件（{0}% 超）もあります。条件はそのまま残り、上の優先度はプランのルールのものです。</sys:String>
+    <sys:String x:Key="Rules_OverriddenWindows">プロセスのルールは Windows にも優先度の設定を依頼しています。そのまま残り、上の優先度はプランのルールのものです。</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">未適用</sys:String>
     <sys:String x:Key="Rules_StatusApplied">適用済み</sys:String>
     <sys:String x:Key="Rules_StatusDisabled">無効</sys:String>

@@ -1881,6 +1881,11 @@
     <sys:String x:Key="Rules_NothingChosen">Перед збереженням виберіть ядра, пріоритет або план.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Попередній план</sys:String>
     <sys:String x:Key="Rules_ClearPath">Прибрати шлях</sys:String>
+    <sys:String x:Key="Rules_NoPlanForAllGames">Правило для всіх ігор не може змінювати план живлення.</sys:String>
+    <sys:String x:Key="Rules_NameTaken">{0} уже має правило з планом: змініть його.</sys:String>
+    <sys:String x:Key="Rules_ModeNeedsPlan">Спочатку виберіть план живлення: режим живлення задається разом із ним.</sys:String>
+    <sys:String x:Key="Rules_OverriddenLoad">Правило процесу також має умову навантаження (понад {0}% ЦП). Вона зберігається; пріоритет вище задано правилом плану.</sys:String>
+    <sys:String x:Key="Rules_OverriddenWindows">Правило процесу також просить Windows задати пріоритет. Це зберігається; пріоритет вище задано правилом плану.</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">Ще не застосовано</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Застосовано</sys:String>
     <sys:String x:Key="Rules_StatusDisabled">Вимкнено</sys:String>

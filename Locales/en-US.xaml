@@ -1010,6 +1010,11 @@
     <sys:String x:Key="Rules_NothingChosen">Choose cores, a priority or a plan before saving.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">The plan from before</sys:String>
     <sys:String x:Key="Rules_ClearPath">Remove the path</sys:String>
+    <sys:String x:Key="Rules_NoPlanForAllGames">The rule for all games cannot change the power plan.</sys:String>
+    <sys:String x:Key="Rules_NameTaken">{0} already has a plan rule: change that one.</sys:String>
+    <sys:String x:Key="Rules_ModeNeedsPlan">Choose a power plan first: the power mode goes with it.</sys:String>
+    <sys:String x:Key="Rules_OverriddenLoad">The process rule also has a CPU load condition (above {0}% CPU). It stays as it is; the priority above is the plan rule's.</sys:String>
+    <sys:String x:Key="Rules_OverriddenWindows">The process rule also asks Windows to set the priority. It stays as it is; the priority above is the plan rule's.</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">Not applied yet</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Applied</sys:String>
     <sys:String x:Key="Rules_StatusDisabled">Disabled</sys:String>

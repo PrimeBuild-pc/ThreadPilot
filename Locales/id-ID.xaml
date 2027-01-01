@@ -1881,6 +1881,11 @@
     <sys:String x:Key="Rules_NothingChosen">Pilih inti, prioritas, atau skema sebelum menyimpan.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Skema sebelumnya</sys:String>
     <sys:String x:Key="Rules_ClearPath">Hapus jalur</sys:String>
+    <sys:String x:Key="Rules_NoPlanForAllGames">Aturan untuk semua game tidak dapat mengubah rencana daya.</sys:String>
+    <sys:String x:Key="Rules_NameTaken">{0} sudah memiliki aturan rencana: ubah yang itu.</sys:String>
+    <sys:String x:Key="Rules_ModeNeedsPlan">Pilih rencana daya dulu: mode daya diatur bersamanya.</sys:String>
+    <sys:String x:Key="Rules_OverriddenLoad">Aturan proses juga memiliki syarat beban CPU (di atas {0}%). Syarat itu tetap; prioritas di atas milik aturan rencana.</sys:String>
+    <sys:String x:Key="Rules_OverriddenWindows">Aturan proses juga meminta Windows mengatur prioritas. Itu tetap; prioritas di atas milik aturan rencana.</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">Belum diterapkan</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Diterapkan</sys:String>
     <sys:String x:Key="Rules_StatusDisabled">Nonaktif</sys:String>

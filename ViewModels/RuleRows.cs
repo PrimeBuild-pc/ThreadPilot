@@ -106,6 +106,9 @@ namespace ThreadPilot.ViewModels
 
         public bool IsEnabled { get; init; } = true;
 
+        /// <summary>Gets a value indicating whether cores saved on another CPU were chosen again on this one.</summary>
+        public bool CoresConfirmed { get; init; }
+
         /// <summary>Gets the chosen logical processors; null leaves the program's cores alone.</summary>
         public IReadOnlyList<int>? Cores { get; init; }
 
@@ -272,6 +275,7 @@ namespace ThreadPilot.ViewModels
 
             // The assignment and the check belong to the process rule: the cores have to be there for them to act.
             var coresChanged = !RuleValues.SameCores(before.Cores, after.Cores)
+                || (after.CoresConfirmed && !before.CoresConfirmed)
                 || (!string.IsNullOrEmpty(row.Plan?.CoreMaskId) && (removePlan || assignmentChanged));
             if (coresChanged)
             {
@@ -352,22 +356,26 @@ namespace ThreadPilot.ViewModels
                     rule = rule with { IsEnabled = after.IsEnabled };
                 }
 
-                if (priorityChanged)
+                // A level written in the plan rule leaves the process rule alone, and so does taking the plan away from
+                // a rule that has a condition of its own. "No change" empties the priority wherever it is.
+                var keepsItsOwn = after.Priority != null && (priorityInPlan
+                    || (removePlan && after.Priority == before.Priority && after.Timing == before.Timing
+                        && (rule.CpuLoad != null || rule.ApplyPriorityViaWindows)));
+                if (priorityChanged && !keepsItsOwn)
                 {
-                    rule = priorityInPlan
-                        ? rule with { CpuLoad = null, ApplyPriorityViaWindows = false }
-                        : rule with
+                    var timing = after.Priority == null ? PriorityTiming.AtStart : after.Timing;
+                    rule = rule with
+                    {
+                        Priority = after.Priority,
+                        ApplyPriorityOnStart = after.Priority != null && timing != PriorityTiming.UnderLoad,
+                        ApplyPriorityViaWindows = timing == PriorityTiming.ByWindows,
+                        CpuLoad = timing != PriorityTiming.UnderLoad ? null : new CpuLoadCondition
                         {
-                            Priority = after.Priority,
-                            ApplyPriorityOnStart = after.Priority != null && after.Timing != PriorityTiming.UnderLoad,
-                            ApplyPriorityViaWindows = after.Timing == PriorityTiming.ByWindows,
-                            CpuLoad = after.Priority == null || after.Timing != PriorityTiming.UnderLoad ? null : new CpuLoadCondition
-                            {
-                                AbovePercent = after.LoadPercent,
-                                Seconds = after.LoadSeconds,
-                                PreviewOnly = after.LoadPreview,
-                            },
-                        };
+                            AbovePercent = after.LoadPercent,
+                            Seconds = after.LoadSeconds,
+                            PreviewOnly = after.LoadPreview,
+                        },
+                    };
                 }
 
                 if (after.MemoryPriority != before.MemoryPriority)

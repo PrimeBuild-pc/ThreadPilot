@@ -243,6 +243,16 @@ namespace ThreadPilot.ViewModels
             set => this.Edit(values => values with { Note = value ?? string.Empty });
         }
 
+        /// <summary>Gets a value indicating whether a power mode can be chosen: it goes with a plan.</summary>
+        public bool CanChooseMode => this.Draft.PlanGuid != null;
+
+        /// <summary>Gets a value indicating whether the saved cores were chosen on another CPU.</summary>
+        public bool NeedsCoreReview { get; internal set; }
+
+        /// <summary>A core choice made by the user: on a rule from another CPU, the same cores count as a change.</summary>
+        public void ChooseCores(IReadOnlyList<int> cores) =>
+            this.Edit(values => values with { Cores = cores, CoresConfirmed = this.NeedsCoreReview });
+
         public void Edit(Func<RuleValues, RuleValues> change)
         {
             var draft = change(this.Draft);

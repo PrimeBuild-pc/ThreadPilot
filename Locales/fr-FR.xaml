@@ -1010,6 +1010,11 @@
     <sys:String x:Key="Rules_NothingChosen">Choisissez des cœurs, une priorité ou un mode avant d'enregistrer.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Le mode d'avant</sys:String>
     <sys:String x:Key="Rules_ClearPath">Retirer le chemin</sys:String>
+    <sys:String x:Key="Rules_NoPlanForAllGames">La règle pour tous les jeux ne peut pas changer le mode de gestion.</sys:String>
+    <sys:String x:Key="Rules_NameTaken">{0} a déjà une règle de plan : modifiez celle-là.</sys:String>
+    <sys:String x:Key="Rules_ModeNeedsPlan">Choisissez d'abord un plan d'alimentation : le mode d'énergie va avec.</sys:String>
+    <sys:String x:Key="Rules_OverriddenLoad">La règle de processus a aussi une condition de charge (au-delà de {0} % de CPU). Elle est conservée ; la priorité ci-dessus est celle de la règle de plan.</sys:String>
+    <sys:String x:Key="Rules_OverriddenWindows">La règle de processus demande aussi à Windows de fixer la priorité. Cela reste ; la priorité ci-dessus est celle de la règle de plan.</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">Pas encore appliquée</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Appliquée</sys:String>
     <sys:String x:Key="Rules_StatusDisabled">Désactivée</sys:String>

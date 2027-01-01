@@ -1881,6 +1881,11 @@
     <sys:String x:Key="Rules_NothingChosen">Mentés előtt válasszon magokat, prioritást vagy sémát.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">A korábbi séma</sys:String>
     <sys:String x:Key="Rules_ClearPath">Útvonal eltávolítása</sys:String>
+    <sys:String x:Key="Rules_NoPlanForAllGames">Az összes játékra vonatkozó szabály nem válthat energiasémát.</sys:String>
+    <sys:String x:Key="Rules_NameTaken">A(z) {0} programnak már van sémaszabálya: azt módosítsa.</sys:String>
+    <sys:String x:Key="Rules_ModeNeedsPlan">Előbb válasszon energiasémát: az energiaüzemmód azzal együtt jár.</sys:String>
+    <sys:String x:Key="Rules_OverriddenLoad">A folyamatszabálynak processzorterhelési feltétele is van ({0}% felett). Megmarad; a fenti prioritás a sémaszabályé.</sys:String>
+    <sys:String x:Key="Rules_OverriddenWindows">A folyamatszabály a Windowstól is kéri a prioritás beállítását. Ez megmarad; a fenti prioritás a sémaszabályé.</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">Még nem lett alkalmazva</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Alkalmazva</sys:String>
     <sys:String x:Key="Rules_StatusDisabled">Letiltva</sys:String>

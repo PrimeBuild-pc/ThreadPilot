@@ -33,6 +33,8 @@ namespace ThreadPilot.ViewModels
         private readonly IProcessRuleCreationService? ruleCreationService;
         private readonly IPersistentRuleAutoApplyService? ruleAutoApplyService;
         private readonly HashSet<string> activeMaskRules = new(StringComparer.Ordinal);
+        private readonly CpuSelectionMigrationService coreReview = new();
+        private CpuTopologySnapshot? topology;
         private bool isInitialized;
         private bool isLoading;
         private int ownWrites;
@@ -204,7 +206,8 @@ namespace ThreadPilot.ViewModels
             try
             {
                 this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_LoadingData", "Loading data..."));
-                this.Map = CoreMap.From(await this.topologyProvider.GetTopologySnapshotAsync().ConfigureAwait(true));
+                this.topology = await this.topologyProvider.GetTopologySnapshotAsync().ConfigureAwait(true);
+                this.Map = CoreMap.From(this.topology);
                 await this.coreMaskService.InitializeAsync().ConfigureAwait(true);
                 this.ClearStatus();
             }
@@ -430,7 +433,7 @@ namespace ThreadPilot.ViewModels
             this.Update();
             if (changedElsewhere)
             {
-                this.SetStatus(this.Localize("Rules_ChangedExternally", "Rule changed from the command line: saving will overwrite it."), false);
+                this.Tell(this.Localize("Rules_ChangedExternally", "Rule changed from the command line: saving will overwrite it."));
             }
         }
 
@@ -479,6 +482,12 @@ namespace ThreadPilot.ViewModels
 
         private void OnRowEdited(RuleRowViewModel row)
         {
+            // The power mode is set together with the plan: without one there is nothing to hang it on.
+            if (row.Draft.PlanGuid == null && row.Draft.PowerModeGuid != null)
+            {
+                row.Draft = row.Draft with { PowerModeGuid = null };
+            }
+
             if (row.Draft.PlanGuid is { } guid
                 && this.AvailablePowerPlans.FirstOrDefault(plan => string.Equals(plan.Guid, guid, StringComparison.OrdinalIgnoreCase)) is { } chosen)
             {
@@ -658,6 +667,9 @@ namespace ThreadPilot.ViewModels
         private void ShowValues(RuleRowViewModel row, string? next, CultureInfo culture)
         {
             var draft = row.Draft;
+            row.NeedsCoreReview = this.topology != null
+                && row.Data.Rule is { ApplyAffinityOnStart: true, CpuSelection: { GlobalLogicalProcessorIndexes.Count: > 0 } selection }
+                && this.coreReview.ShouldRequireReview(selection, selection.Metadata.TopologySignature, this.topology);
             row.CoresText = this.Map?.Describe(draft.Cores?.ToList()) ?? string.Empty;
             if (row.Presets.Count == 0 && this.Map != null)
             {
@@ -732,6 +744,24 @@ namespace ThreadPilot.ViewModels
                     "Rules_OverriddenPriority",
                     "The process rule asks for priority {0}: it has no effect while the plan rule sets another one.",
                     this.Level("ProcessView_Priority", lost.ToString())));
+            }
+
+            // What the process rule asks for on top of its level: kept, and said here because the row cannot show it.
+            if (RuleValues.Parse(row.Data.Plan?.ProcessPriority) != null && row.Data.Rule is { } hidden)
+            {
+                if (hidden.CpuLoad is { } load)
+                {
+                    overridden.Add(UiText.Text(
+                        "Rules_OverriddenLoad",
+                        "The process rule also has a CPU load condition (above {0}% CPU). It stays as it is; the priority above is the plan rule's.",
+                        load.AbovePercent));
+                }
+                else if (hidden.ApplyPriorityViaWindows)
+                {
+                    overridden.Add(this.Localize(
+                        "Rules_OverriddenWindows",
+                        "The process rule also asks Windows to set the priority. It stays as it is; the priority above is the plan rule's."));
+                }
             }
 
             row.OverriddenText = string.Join(" ", overridden);
@@ -839,7 +869,16 @@ namespace ThreadPilot.ViewModels
         });
 
         private void OnProcessPowerPlanChanged(object? sender, ProcessPowerPlanChangeEventArgs e) => RunOnUiThread(() =>
-            this.SetStatus(UiText.Text("Msg_ProcessPowerPlanAssociation_PowerPlanChangedFor", "Power plan changed: {0} for {1}", e.NewPowerPlan?.Name, e.Process.Name), false));
+            this.Tell(UiText.Text("Msg_ProcessPowerPlanAssociation_PowerPlanChangedFor", "Power plan changed: {0} for {1}", e.NewPowerPlan?.Name, e.Process.Name)));
+
+        // A notice; it never takes the place of an error still on screen.
+        private void Tell(string message)
+        {
+            if (!this.HasError)
+            {
+                this.SetStatus(message, false);
+            }
+        }
 
         private void ShowError(string message)
         {

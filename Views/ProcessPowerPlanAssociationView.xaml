@@ -153,13 +153,30 @@
 
         <DataTemplate x:Key="PlanEditorTemplate">
             <StackPanel>
+                <TextBlock Style="{StaticResource RowCaptionStyle}" Text="{DynamicResource Rules_Unchanged}"
+                           Visibility="{Binding IsAllGames, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                <StackPanel Visibility="{Binding IsAllGames, Converter={StaticResource NotVisible}}">
                 <ComboBox Style="{StaticResource ValueComboBoxStyle}" ItemsSource="{Binding DataContext.PlanOptions, ElementName=Page}"
                           SelectedValuePath="Value" SelectedValue="{Binding PlanChoice}" ToolTip="{Binding SelectedItem.Label, RelativeSource={RelativeSource Self}}" AutomationProperties.Name="{DynamicResource Rules_ColPlan}"/>
                 <TextBlock Style="{StaticResource PlanStateStyle}" Text="{Binding PlanCaption}"/>
                 <StackPanel Visibility="{Binding DataContext.IsPowerModeSupported, ElementName=Page, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <StackPanel.Resources>
+                        <Style x:Key="ModeNeedsPlan" TargetType="TextBlock" BasedOn="{StaticResource RowCaptionStyle}">
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CanChooseMode}" Value="False">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Resources>
                     <TextBlock Style="{StaticResource RowCaptionStyle}" Margin="0,6,0,0" Text="{DynamicResource Rules_EnergyMode}"/>
                     <ComboBox Style="{StaticResource ValueComboBoxStyle}" ItemsSource="{Binding DataContext.PowerModeOptions, ElementName=Page}"
-                              SelectedValuePath="Value" SelectedValue="{Binding ModeChoice}" ToolTip="{Binding SelectedItem.Label, RelativeSource={RelativeSource Self}}" AutomationProperties.Name="{DynamicResource Rules_EnergyMode}"/>
+                              SelectedValuePath="Value" SelectedValue="{Binding ModeChoice}" ToolTip="{Binding SelectedItem.Label, RelativeSource={RelativeSource Self}}" AutomationProperties.Name="{DynamicResource Rules_EnergyMode}"
+                              IsEnabled="{Binding CanChooseMode}" AutomationProperties.HelpText="{DynamicResource Rules_ModeNeedsPlan}"/>
+                    <TextBlock Style="{StaticResource ModeNeedsPlan}" Text="{DynamicResource Rules_ModeNeedsPlan}"/>
+                </StackPanel>
                 </StackPanel>
             </StackPanel>
         </DataTemplate>

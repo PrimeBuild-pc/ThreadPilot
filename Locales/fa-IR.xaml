@@ -1881,6 +1881,11 @@
     <sys:String x:Key="Rules_NothingChosen">پیش از ذخیره هسته، اولویت یا طرح انتخاب کنید.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">طرح قبلی</sys:String>
     <sys:String x:Key="Rules_ClearPath">حذف مسیر</sys:String>
+    <sys:String x:Key="Rules_NoPlanForAllGames">قانون همهٔ بازی‌ها نمی‌تواند طرح برق را تغییر دهد.</sys:String>
+    <sys:String x:Key="Rules_NameTaken">{0} از قبل قانون طرح دارد: همان را تغییر دهید.</sys:String>
+    <sys:String x:Key="Rules_ModeNeedsPlan">ابتدا یک طرح برق انتخاب کنید: حالت انرژی همراه آن تنظیم می‌شود.</sys:String>
+    <sys:String x:Key="Rules_OverriddenLoad">قانون فرایند یک شرط بار پردازنده هم دارد (بیش از {0}٪). دست‌نخورده می‌ماند؛ اولویت بالا متعلق به قانون طرح است.</sys:String>
+    <sys:String x:Key="Rules_OverriddenWindows">قانون فرایند از Windows هم می‌خواهد اولویت را تنظیم کند. دست‌نخورده می‌ماند؛ اولویت بالا متعلق به قانون طرح است.</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">هنوز اعمال نشده</sys:String>
     <sys:String x:Key="Rules_StatusApplied">اعمال شد</sys:String>
     <sys:String x:Key="Rules_StatusDisabled">غیرفعال</sys:String>

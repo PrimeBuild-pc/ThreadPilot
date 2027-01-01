@@ -1881,6 +1881,11 @@
     <sys:String x:Key="Rules_NothingChosen">בחר ליבות, עדיפות או תוכנית לפני השמירה.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">התוכנית הקודמת</sys:String>
     <sys:String x:Key="Rules_ClearPath">הסר את הנתיב</sys:String>
+    <sys:String x:Key="Rules_NoPlanForAllGames">הכלל לכל המשחקים לא יכול לשנות את תוכנית צריכת החשמל.</sys:String>
+    <sys:String x:Key="Rules_NameTaken">ל-{0} כבר יש כלל תוכנית: שנו אותו.</sys:String>
+    <sys:String x:Key="Rules_ModeNeedsPlan">בחרו תחילה תוכנית צריכת חשמל: מצב החשמל נקבע יחד איתה.</sys:String>
+    <sys:String x:Key="Rules_OverriddenLoad">לכלל התהליך יש גם תנאי עומס מעבד (מעל {0}%). הוא נשאר כפי שהוא; העדיפות למעלה היא של כלל התוכנית.</sys:String>
+    <sys:String x:Key="Rules_OverriddenWindows">כלל התהליך גם מבקש מ-Windows לקבוע את העדיפות. זה נשאר כפי שהוא; העדיפות למעלה היא של כלל התוכנית.</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">טרם הוחל</sys:String>
     <sys:String x:Key="Rules_StatusApplied">הוחל</sys:String>
     <sys:String x:Key="Rules_StatusDisabled">מושבת</sys:String>

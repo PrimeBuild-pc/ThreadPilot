@@ -1010,6 +1010,11 @@
     <sys:String x:Key="Rules_NothingChosen">Scegli i core, una priorità o un piano prima di salvare.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Il piano di prima</sys:String>
     <sys:String x:Key="Rules_ClearPath">Togli il percorso</sys:String>
+    <sys:String x:Key="Rules_NoPlanForAllGames">La regola per tutti i giochi non può cambiare il piano.</sys:String>
+    <sys:String x:Key="Rules_NameTaken">{0} ha già una regola di piano: modifica quella.</sys:String>
+    <sys:String x:Key="Rules_ModeNeedsPlan">Scegli prima un piano: la modalità energia va insieme al piano.</sys:String>
+    <sys:String x:Key="Rules_OverriddenLoad">La regola di processo ha anche una condizione di carico (sopra il {0}% di CPU). Resta com'è; la priorità qui sopra è quella della regola di piano.</sys:String>
+    <sys:String x:Key="Rules_OverriddenWindows">La regola di processo chiede anche a Windows di impostare la priorità. Resta com'è; la priorità qui sopra è quella della regola di piano.</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">Non ancora applicata</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Applicata</sys:String>
     <sys:String x:Key="Rules_StatusDisabled">Disabilitata</sys:String>

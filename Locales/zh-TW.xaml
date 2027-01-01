@@ -1881,6 +1881,11 @@
     <sys:String x:Key="Rules_NothingChosen">儲存前請選擇核心、優先順序或計畫。</sys:String>
     <sys:String x:Key="Rules_PlanBefore">先前的計畫</sys:String>
     <sys:String x:Key="Rules_ClearPath">移除路徑</sys:String>
+    <sys:String x:Key="Rules_NoPlanForAllGames">適用於所有遊戲的規則無法變更電源計畫。</sys:String>
+    <sys:String x:Key="Rules_NameTaken">{0} 已有電源計畫規則：請修改該規則。</sys:String>
+    <sys:String x:Key="Rules_ModeNeedsPlan">請先選擇電源計畫：電源模式隨計畫一起設定。</sys:String>
+    <sys:String x:Key="Rules_OverriddenLoad">程序規則還帶有 CPU 負載條件（高於 {0}%）。該條件保持不變；上面的優先順序來自計畫規則。</sys:String>
+    <sys:String x:Key="Rules_OverriddenWindows">程序規則還要求 Windows 設定優先順序。該設定保持不變；上面的優先順序來自計畫規則。</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">尚未套用</sys:String>
     <sys:String x:Key="Rules_StatusApplied">已套用</sys:String>
     <sys:String x:Key="Rules_StatusDisabled">已停用</sys:String>

@@ -479,6 +479,232 @@ namespace ThreadPilot.Core.Tests
             Assert.Equal((string.Empty, string.Empty), page.Plans.DefaultPlan);
         }
 
+        // The plan file refuses a second rule for the same program: nothing may be left behind in the other file.
+        [Fact]
+        public async Task SaveAsNew_ForAProgramThatHasAPlanRule_WritesNothing()
+        {
+            var page = new Page([Plan("one", "a.exe", 2)], [Rule("r1", "a")]);
+            await page.ViewModel.InitializeAsync();
+            var row = page.ViewModel.PlanRows[0];
+            row.Edit(values => values with { MemoryPriority = ProcessMemoryPriority.Low });
+
+            await page.ViewModel.SaveAsNewCommand.ExecuteAsync(row);
+            await page.ViewModel.SaveAsNewCommand.ExecuteAsync(row);
+
+            Assert.Equal("r1", Assert.Single(page.Store.Rules).Id);
+            Assert.Single(page.Plans.Rules);
+            Assert.True(page.ViewModel.HasError);
+        }
+
+        [Fact]
+        public async Task RenamingToATakenProgram_WritesNothing()
+        {
+            var page = new Page([Plan("one", "a.exe", 2), Plan("two", "b.exe", 1)], [Rule("r1", "a")]);
+            await page.ViewModel.InitializeAsync();
+            var row = page.ViewModel.PlanRows[0];
+
+            row.Edit(values => values with { Name = "b" });
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(row);
+
+            Assert.Equal(["a.exe", "b.exe"], page.Plans.Rules.Select(rule => rule.ExecutableName));
+            Assert.Equal("a", Assert.Single(page.Store.Rules).ProcessName);
+            Assert.True(page.ViewModel.HasError);
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task WhenThePlanFileFails_TheProcessRuleIsAsItWas(bool throws)
+        {
+            var page = new Page([Plan("one", "a.exe", 2)], [Rule("r1", "a", priority: ProcessPriorityClass.High)]);
+            var update = page.Plans.Mock.Setup(service => service.UpdateAssociationAsync(It.IsAny<ProcessPowerPlanAssociation>()));
+            if (throws)
+            {
+                update.ThrowsAsync(new IOException("disk full"));
+            }
+            else
+            {
+                update.ReturnsAsync(false);
+            }
+
+            await page.ViewModel.InitializeAsync();
+            var row = page.ViewModel.PlanRows[0];
+
+            row.Edit(values => values with { PlanGuid = "plan-2", MemoryPriority = ProcessMemoryPriority.Low });
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(row);
+
+            Assert.Null(Assert.Single(page.Store.Rules).MemoryPriority);
+            Assert.True(page.ViewModel.HasError);
+            Assert.True(row.IsDirty);
+        }
+
+        [Fact]
+        public async Task WhenThePlanFileFails_TheRuleJustAddedIsTakenAway()
+        {
+            var page = new Page([Plan("one", "a.exe", 2)], []);
+            page.Plans.Mock.Setup(service => service.UpdateAssociationAsync(It.IsAny<ProcessPowerPlanAssociation>())).ReturnsAsync(false);
+            await page.ViewModel.InitializeAsync();
+            var row = page.ViewModel.PlanRows[0];
+
+            row.Edit(values => values with { PlanGuid = "plan-2", MemoryPriority = ProcessMemoryPriority.Low });
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(row);
+
+            Assert.Empty(page.Store.Rules);
+        }
+
+        [Fact]
+        public async Task ADeletionThePlanFileRefuses_LeavesBothRules()
+        {
+            var page = new Page([Plan("one", "a.exe", 2)], [Rule("r1", "a", priority: ProcessPriorityClass.High)]);
+            page.Plans.Mock.Setup(service => service.RemoveAssociationAsync(It.IsAny<string>())).ReturnsAsync(false);
+            await page.ViewModel.InitializeAsync();
+
+            await page.ViewModel.DeleteRowCommand.ExecuteAsync(page.ViewModel.PlanRows[0]);
+
+            Assert.Equal("r1", Assert.Single(page.Store.Rules).Id);
+            Assert.Single(page.Plans.Rules);
+            Assert.True(page.ViewModel.HasError);
+        }
+
+        [Fact]
+        public async Task AnUndoThatStopsHalfway_CanBeAskedAgain()
+        {
+            var page = new Page([Plan("one", "a.exe", 2)], [Rule("r1", "a", priority: ProcessPriorityClass.High)]);
+            await page.ViewModel.InitializeAsync();
+            await page.ViewModel.DeleteRowCommand.ExecuteAsync(page.ViewModel.PlanRows[0]);
+
+            page.Store.FailingSaves = 1;
+            await page.ViewModel.UndoDeleteCommand.ExecuteAsync(null);
+            Assert.True(page.ViewModel.HasError);
+            Assert.NotEmpty(page.ViewModel.UndoText);
+
+            await page.ViewModel.UndoDeleteCommand.ExecuteAsync(null);
+
+            Assert.Equal("one", Assert.Single(page.Plans.Rules).Id);
+            Assert.Equal("r1", Assert.Single(page.Store.Rules).Id);
+            Assert.Empty(page.ViewModel.UndoText);
+        }
+
+        // Reading the files again after a failed save must not blame the command line and drop the error.
+        [Fact]
+        public async Task ASaveThatFailsHalfway_KeepsItsError()
+        {
+            var page = new Page([Plan("one", "a.exe", 2)], []);
+            page.Plans.Mock.Setup(service => service.UpdateAssociationAsync(It.IsAny<ProcessPowerPlanAssociation>()))
+                .Callback(() => page.Plans.Rules[0].Description = "half written")
+                .ReturnsAsync(false);
+            await page.ViewModel.InitializeAsync();
+            var row = page.ViewModel.PlanRows[0];
+
+            row.Edit(values => values with { Note = "typed" });
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(row);
+
+            Assert.True(page.ViewModel.HasError);
+            Assert.DoesNotContain("command line", page.ViewModel.StatusMessage, StringComparison.Ordinal);
+        }
+
+        [Fact]
+        public async Task TheAllGamesRule_CannotHaveAPlan()
+        {
+            var page = new Page([], []);
+            await page.ViewModel.InitializeAsync();
+            await page.ViewModel.AddAllGamesRuleCommand.ExecuteAsync(null);
+            var row = page.ViewModel.OtherRows[0];
+
+            row.Edit(values => values with { PlanGuid = "plan-1" });
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(row);
+
+            Assert.Empty(page.Plans.Rules);
+            Assert.True(page.ViewModel.HasError);
+        }
+
+        [Fact]
+        public async Task NoChangeForThePriority_EmptiesItInBothRules()
+        {
+            var plan = Plan("one", "a.exe", 2);
+            plan.ProcessPriority = "High";
+            var page = new Page([plan], [Rule("r1", "a", priority: ProcessPriorityClass.BelowNormal)]);
+            await page.ViewModel.InitializeAsync();
+            var row = page.ViewModel.PlanRows[0];
+
+            row.Edit(values => values with { Priority = null });
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(row);
+
+            Assert.True(string.IsNullOrEmpty(page.Plans.Rules[0].ProcessPriority));
+            Assert.Null(Assert.Single(page.Store.Rules).Priority);
+            Assert.Null(row.Draft.Priority);
+        }
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task ChangingThePriorityOfAPlanRule_KeepsWhatTheProcessRuleAsksFor(bool underLoad)
+        {
+            var plan = Plan("one", "a.exe", 2);
+            plan.ProcessPriority = "High";
+            var rule = Rule("r1", "a", priority: ProcessPriorityClass.High);
+            rule = underLoad
+                ? rule with { ApplyPriorityOnStart = false, CpuLoad = new CpuLoadCondition { AbovePercent = 66, Seconds = 30 } }
+                : rule with { ApplyPriorityViaWindows = true };
+            var page = new Page([plan], [rule]);
+            await page.ViewModel.InitializeAsync();
+            var row = page.ViewModel.PlanRows[0];
+            Assert.Contains(underLoad ? "66" : "Windows", row.OverriddenText, StringComparison.Ordinal);
+
+            row.Edit(values => values with { Priority = ProcessPriorityClass.AboveNormal });
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(row);
+
+            var stored = Assert.Single(page.Store.Rules);
+            Assert.Equal("AboveNormal", page.Plans.Rules[0].ProcessPriority);
+            Assert.Equal(underLoad, stored.CpuLoad != null);
+            Assert.Equal(!underLoad, stored.ApplyPriorityViaWindows);
+        }
+
+        [Fact]
+        public async Task APowerMode_NeedsAPlan()
+        {
+            var mode = PowerModeService.BestPerformance.ToString("D");
+            var rule = Plan("one", "a.exe", 2);
+            rule.PowerModeGuid = mode;
+            var page = new Page([rule], [Rule("r2", "b")]);
+            await page.ViewModel.InitializeAsync();
+            var other = page.ViewModel.OtherRows[0];
+            var row = page.ViewModel.PlanRows[0];
+            Assert.False(other.CanChooseMode);
+            Assert.True(row.CanChooseMode);
+
+            other.Edit(values => values with { PowerModeGuid = mode });
+            row.PlanChoice = string.Empty;
+
+            Assert.Null(other.Draft.PowerModeGuid);
+            Assert.False(other.IsDirty);
+            Assert.Null(row.Draft.PowerModeGuid);
+            Assert.False(row.CanChooseMode);
+        }
+
+        [Fact]
+        public async Task CoresSavedOnAnotherCpu_ChosenAgain_AreSavedForThisOne()
+        {
+            var selection = new CpuSelection
+            {
+                GlobalLogicalProcessorIndexes = [0, 1],
+                Metadata = new CpuSelectionMetadata { TopologySignature = new CpuTopologySignature { LogicalProcessorCount = 64, PhysicalCoreCount = 32 } },
+            };
+            var page = new Page([], [Rule("r1", "b", cores: [0, 1]) with { CpuSelection = selection }]);
+            await page.ViewModel.InitializeAsync();
+            var row = page.ViewModel.OtherRows[0];
+
+            row.ChooseCores([0, 1]);
+            Assert.True(row.CanSave);
+            await page.ViewModel.SaveRowCommand.ExecuteAsync(row);
+
+            Assert.False(page.ViewModel.HasError, page.ViewModel.ErrorMessage);
+            Assert.NotEqual(64, Assert.Single(page.Store.Rules).CpuSelection!.Metadata.TopologySignature!.LogicalProcessorCount);
+            Assert.False(row.IsDirty);
+            row.ChooseCores([0, 1]);
+            Assert.False(row.IsDirty);
+        }
+
         private static ProcessPowerPlanAssociation Plan(string id, string name, int priority) => new()
         {
             Id = id,
@@ -584,6 +810,11 @@ namespace ThreadPilot.Core.Tests
                 this.Mock.Setup(service => service.AddAssociationAsync(It.IsAny<ProcessPowerPlanAssociation>()))
                     .ReturnsAsync((ProcessPowerPlanAssociation rule) =>
                     {
+                        if (this.Rules.Any(existing => ProcessPowerPlanAssociationService.AreAssociationsConflicting(existing, rule)))
+                        {
+                            return false;
+                        }
+
                         this.Rules.Add(rule.CreateSnapshot());
                         return true;
                     });
@@ -618,12 +849,20 @@ namespace ThreadPilot.Core.Tests
 
             public event EventHandler? Changed;
 
+            public int FailingSaves { get; set; }
+
             public void RaiseChanged() => this.Changed?.Invoke(this, EventArgs.Empty);
 
             public Task<IReadOnlyList<PersistentProcessRule>> LoadAsync() => Task.FromResult(this.Rules);
 
             public Task SaveAsync(IReadOnlyList<PersistentProcessRule> rules)
             {
+                if (this.FailingSaves > 0)
+                {
+                    this.FailingSaves--;
+                    throw new IOException("disk full");
+                }
+
                 this.Rules = rules.ToList();
                 return Task.CompletedTask;
             }

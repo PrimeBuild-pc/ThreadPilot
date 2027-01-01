@@ -1881,6 +1881,11 @@
     <sys:String x:Key="Rules_NothingChosen">اختر الأنوية أو أولوية أو خطة قبل الحفظ.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">الخطة السابقة</sys:String>
     <sys:String x:Key="Rules_ClearPath">إزالة المسار</sys:String>
+    <sys:String x:Key="Rules_NoPlanForAllGames">لا يمكن لقاعدة كل الألعاب تغيير خطة الطاقة.</sys:String>
+    <sys:String x:Key="Rules_NameTaken">لدى {0} قاعدة خطة بالفعل: عدّلها.</sys:String>
+    <sys:String x:Key="Rules_ModeNeedsPlan">اختر خطة طاقة أولاً: وضع الطاقة يأتي معها.</sys:String>
+    <sys:String x:Key="Rules_OverriddenLoad">لقاعدة العملية أيضاً شرط حمل للمعالج (أعلى من {0}%). يبقى كما هو؛ والأولوية أعلاه من قاعدة الخطة.</sys:String>
+    <sys:String x:Key="Rules_OverriddenWindows">تطلب قاعدة العملية أيضاً من Windows تعيين الأولوية. يبقى ذلك كما هو؛ والأولوية أعلاه من قاعدة الخطة.</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">لم تُطبَّق بعد</sys:String>
     <sys:String x:Key="Rules_StatusApplied">مُطبَّقة</sys:String>
     <sys:String x:Key="Rules_StatusDisabled">معطّلة</sys:String>

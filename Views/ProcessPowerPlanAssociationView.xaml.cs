@@ -214,7 +214,7 @@ namespace ThreadPilot.Views
         {
             if (sender != null && RowOf(sender) is { } row)
             {
-                row.Edit(values => values with { Cores = cores });
+                row.ChooseCores(cores);
             }
         }
 
@@ -232,7 +232,7 @@ namespace ThreadPilot.Views
             {
                 if ((parent as FrameworkElement)?.DataContext is RuleRowViewModel row)
                 {
-                    row.Edit(values => values with { Cores = preset.Cores });
+                    row.ChooseCores(preset.Cores);
                     button.IsChecked = preset.IsCurrent;
                     return;
                 }
@@ -259,7 +259,7 @@ namespace ThreadPilot.Views
                     Icon = new CoreStrip { Map = this.viewModel.Map, Cores = cores, CompactSize = true, Width = 84 },
                     IsChecked = RuleValues.SameCores(row.Draft.Cores, cores),
                 };
-                item.Click += (_, _) => row.Edit(values => values with { Cores = cores });
+                item.Click += (_, _) => row.ChooseCores(cores);
                 menu.Items.Add(item);
             }
 

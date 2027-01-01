@@ -1881,6 +1881,11 @@
     <sys:String x:Key="Rules_NothingChosen">Hãy chọn lõi, mức ưu tiên hoặc sơ đồ trước khi lưu.</sys:String>
     <sys:String x:Key="Rules_PlanBefore">Sơ đồ trước đó</sys:String>
     <sys:String x:Key="Rules_ClearPath">Bỏ đường dẫn</sys:String>
+    <sys:String x:Key="Rules_NoPlanForAllGames">Quy tắc cho mọi trò chơi không thể đổi chế độ nguồn.</sys:String>
+    <sys:String x:Key="Rules_NameTaken">{0} đã có quy tắc chế độ nguồn: hãy sửa quy tắc đó.</sys:String>
+    <sys:String x:Key="Rules_ModeNeedsPlan">Hãy chọn chế độ nguồn trước: chế độ năng lượng đi kèm với nó.</sys:String>
+    <sys:String x:Key="Rules_OverriddenLoad">Quy tắc tiến trình còn có điều kiện tải CPU (trên {0}%). Điều kiện được giữ nguyên; mức ưu tiên ở trên là của quy tắc nguồn.</sys:String>
+    <sys:String x:Key="Rules_OverriddenWindows">Quy tắc tiến trình còn yêu cầu Windows đặt mức ưu tiên. Điều đó được giữ nguyên; mức ưu tiên ở trên là của quy tắc nguồn.</sys:String>
     <sys:String x:Key="Rules_StatusNotApplied">Chưa áp dụng</sys:String>
     <sys:String x:Key="Rules_StatusApplied">Đã áp dụng</sys:String>
     <sys:String x:Key="Rules_StatusDisabled">Đã tắt</sys:String>

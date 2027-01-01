@@ -130,7 +130,7 @@ namespace ThreadPilot.ViewModels
             try
             {
                 this.PlanRows.Move(from, index);
-                var order = this.PlanRows.Select(other => other.Data.Plan!.Id).ToList();
+                var order = this.PlanOrder();
                 if (!await this.associationService.ReorderAsync(order).ConfigureAwait(true))
                 {
                     this.ShowError(UiText.Text("Msg_ProcessPowerPlanAssociation_FailedToUpdateRule", "Failed to update rule"));
@@ -157,12 +157,14 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
-            var gone = new DeletedRow(row.Name, row.Data, this.PlanRows.Select(other => other.Data.Plan!.Id).ToList());
+            var data = row.Data;
+            var gone = new DeletedRow(row.Name, data, this.PlanOrder());
             this.ownWrites++;
             var failed = false;
+            var ruleGone = false;
             try
             {
-                if (row.Data.Rule is { } rule && this.ruleCreationService != null)
+                if (data.Rule is { } rule && this.ruleCreationService != null)
                 {
                     var result = await this.ruleCreationService.DeleteRuleByIdAsync(rule.Id).ConfigureAwait(true);
                     if (!result.Success)
@@ -170,9 +172,11 @@ namespace ThreadPilot.ViewModels
                         this.ShowError(result.UserMessage);
                         failed = true;
                     }
+
+                    ruleGone = !failed;
                 }
 
-                if (!failed && row.Data.Plan is { } plan && !await this.associationService.RemoveAssociationAsync(plan.Id).ConfigureAwait(true))
+                if (!failed && data.Plan is { } plan && !await this.associationService.RemoveAssociationAsync(plan.Id).ConfigureAwait(true))
                 {
                     this.ShowError(UiText.Text("Msg_ProcessPowerPlanAssociation_FailedToRemoveRule", "Failed to remove rule"));
                     failed = true;
@@ -183,16 +187,20 @@ namespace ThreadPilot.ViewModels
                 this.ShowError(UiText.Text("Msg_ProcessPowerPlanAssociation_ErrorRemovingRule", "Error removing rule: {0}", ex.Message));
                 failed = true;
             }
-            finally
-            {
-                this.ownWrites--;
-            }
 
-            if (!failed)
+            // Half a deletion is put back; when that fails too, the half taken away stays offered for undo.
+            var halfGone = failed && ruleGone && !await this.PutBackAsync(data.Rule!.Id, data.Rule).ConfigureAwait(true);
+            this.ownWrites--;
+
+            if (!failed || halfGone)
             {
-                // Nothing left to keep of this row: what was typed goes with it.
-                row.Draft = row.Saved;
-                this.deleted = gone;
+                if (!failed)
+                {
+                    // Nothing left to keep of this row: what was typed goes with it.
+                    row.Draft = row.Saved;
+                }
+
+                this.deleted = halfGone ? gone with { Data = new RuleRowData(null, data.Rule) } : gone;
                 this.UndoText = UiText.Text("Rules_Deleted", "Rule for {0} deleted.", gone.Name);
             }
 
@@ -207,12 +215,15 @@ namespace ThreadPilot.ViewModels
                 return;
             }
 
+            this.ForgetSaveError();
             this.ownWrites++;
             try
             {
+                // Asking again after a failure finishes the job: what is already back is left alone.
                 if (gone.Data.Plan is { } plan)
                 {
-                    if (!await this.associationService.AddAssociationAsync(plan.CreateSnapshot()).ConfigureAwait(true))
+                    var back = (await this.associationService.GetAssociationsAsync().ConfigureAwait(true) ?? []).Any(other => other.Id == plan.Id);
+                    if (!back && !await this.associationService.AddAssociationAsync(plan.CreateSnapshot()).ConfigureAwait(true))
                     {
                         this.ShowError(UiText.Text("Msg_ProcessPowerPlanAssociation_FailedToAddRuleIt", "Failed to add rule - it may already exist"));
                         return;
@@ -225,7 +236,11 @@ namespace ThreadPilot.ViewModels
                 {
                     await this.persistentRuleStore.EditAsync(rules =>
                     {
-                        rules.Add(rule);
+                        if (!rules.Any(other => other.Id == rule.Id))
+                        {
+                            rules.Add(rule);
+                        }
+
                         return Task.FromResult(true);
                     }).ConfigureAwait(true);
                 }
@@ -458,6 +473,8 @@ namespace ThreadPilot.ViewModels
             }
         }
 
+        private List<string> PlanOrder() => this.PlanRows.Select(row => row.Data.Plan?.Id).OfType<string>().ToList();
+
         private void ForgetDeleted()
         {
             this.deleted = null;
@@ -478,13 +495,16 @@ namespace ThreadPilot.ViewModels
         {
             this.ForgetSaveError();
             this.ForgetDeleted();
-            var change = RuleSave.Plan(row.Data, before, after, this.AvailableCoreMasks);
+
+            // A reload may replace what the row holds while the files are being written.
+            var data = row.Data;
+            var change = RuleSave.Plan(data, before, after, this.AvailableCoreMasks);
             var saved = false;
             this.ownWrites++;
             try
             {
-                var problem = this.Problem(row, after, change) ?? await this.WriteRuleAsync(row, change).ConfigureAwait(true)
-                    ?? await this.WritePlanAsync(row, change).ConfigureAwait(true);
+                var problem = this.Problem(row, after, change) ?? await this.NameTakenAsync(data, change).ConfigureAwait(true)
+                    ?? await this.WriteBothAsync(data, change).ConfigureAwait(true);
                 if (problem != null)
                 {
                     this.ShowError(problem);
@@ -493,14 +513,14 @@ namespace ThreadPilot.ViewModels
                 {
                     saved = true;
                     row.Data = new RuleRowData(
-                        change.RemoveAssociation ? null : change.Association ?? row.Data.Plan,
-                        change.Rule ?? row.Data.Rule)
+                        change.RemoveAssociation ? null : change.Association ?? data.Plan,
+                        change.Rule ?? data.Rule)
                     {
                         NewName = after.Name,
                         NewPath = after.Path,
                     };
-                    row.Saved = after;
-                    row.Draft = after;
+                    row.Saved = after with { CoresConfirmed = false };
+                    row.Draft = row.Saved;
                 }
             }
             catch (Exception ex)
@@ -530,6 +550,12 @@ namespace ThreadPilot.ViewModels
                 return UiText.Text("Msg_ProcessPowerPlanAssociation_PleaseSelectAnExecutableAnd", "Choose a program and a power plan.");
             }
 
+            // It stands for many programs: there is no single one whose opening could change the plan.
+            if (row.IsAllGames && after.PlanGuid != null)
+            {
+                return UiText.Text("Rules_NoPlanForAllGames", "The rule for all games cannot change the power plan.");
+            }
+
             if (after.Cores is { Count: 0 })
             {
                 return UiText.Text("Rules_NoCoreChosen", "Choose at least one core, or \"Leave the cores alone\".");
@@ -540,7 +566,81 @@ namespace ThreadPilot.ViewModels
                 : null;
         }
 
-        private async Task<string?> WriteRuleAsync(RuleRowViewModel row, RuleChange change)
+        // Asked before anything is written: the plan file refuses a second rule, and by then the other file has its half.
+        private async Task<string?> NameTakenAsync(RuleRowData data, RuleChange change)
+        {
+            if (change.Association is not { } wanted || (data.Plan is { } old && !change.IsNewAssociation
+                && old.ExecutableName == wanted.ExecutableName && old.ExecutablePath == wanted.ExecutablePath
+                && old.MatchByPath == wanted.MatchByPath))
+            {
+                return null;
+            }
+
+            var all = await this.associationService.GetAssociationsAsync().ConfigureAwait(true) ?? [];
+            return all.Any(other => other.Id != wanted.Id && ProcessPowerPlanAssociationService.AreAssociationsConflicting(other, wanted))
+                ? UiText.Text("Rules_NameTaken", "{0} already has a plan rule: change that one.", RuleRowData.WithoutExe(wanted.ExecutableName))
+                : null;
+        }
+
+        // The process rule goes first: it is the one that can be refused. If the plan file then fails, it is put back.
+        private async Task<string?> WriteBothAsync(RuleRowData data, RuleChange change)
+        {
+            var done = false;
+            try
+            {
+                var problem = await this.WriteRuleAsync(change).ConfigureAwait(true)
+                    ?? await this.WritePlanAsync(data, change).ConfigureAwait(true);
+                done = problem == null;
+                return problem;
+            }
+            finally
+            {
+                if (!done && change.Rule is { } written)
+                {
+                    await this.PutBackAsync(written.Id, data.Rule).ConfigureAwait(true);
+                }
+            }
+        }
+
+        /// <summary>Makes the rule with this id what it was, or takes it away when there was none.</summary>
+        private async Task<bool> PutBackAsync(string id, PersistentProcessRule? was)
+        {
+            if (this.persistentRuleStore == null)
+            {
+                return false;
+            }
+
+            try
+            {
+                await this.persistentRuleStore.EditAsync(rules =>
+                {
+                    var index = rules.FindIndex(rule => rule.Id == id);
+                    if (was == null)
+                    {
+                        rules.RemoveAll(rule => rule.Id == id);
+                    }
+                    else if (index < 0)
+                    {
+                        rules.Add(was);
+                    }
+                    else
+                    {
+                        rules[index] = was;
+                    }
+
+                    return Task.FromResult(true);
+                }).ConfigureAwait(true);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                // The error already shown is the one that matters.
+                this.Logger.LogWarning(ex, "Could not put back a rule");
+                return false;
+            }
+        }
+
+        private async Task<string?> WriteRuleAsync(RuleChange change)
         {
             if (change.Rule is not { } wanted)
             {
@@ -585,11 +685,6 @@ namespace ThreadPilot.ViewModels
             var result = await this.ruleCreationService.EditRuleAsync(wanted.Id, _ => wanted, selection).ConfigureAwait(true);
             if (!result.Success)
             {
-                if (change.IsNewRule)
-                {
-                    await this.ruleCreationService.DeleteRuleByIdAsync(wanted.Id).ConfigureAwait(true);
-                }
-
                 return result.UserMessage;
             }
 
@@ -617,11 +712,11 @@ namespace ThreadPilot.ViewModels
             return null;
         }
 
-        private async Task<string?> WritePlanAsync(RuleRowViewModel row, RuleChange change)
+        private async Task<string?> WritePlanAsync(RuleRowData data, RuleChange change)
         {
             if (change.RemoveAssociation)
             {
-                return await this.associationService.RemoveAssociationAsync(row.Data.Plan!.Id).ConfigureAwait(true)
+                return data.Plan is not { } old || await this.associationService.RemoveAssociationAsync(old.Id).ConfigureAwait(true)
                     ? null
                     : UiText.Text("Msg_ProcessPowerPlanAssociation_FailedToRemoveRule", "Failed to remove rule");
             }
