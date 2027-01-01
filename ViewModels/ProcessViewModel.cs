@@ -24,10 +24,13 @@ namespace ThreadPilot.ViewModels
 
         // Just over the shortest interval the sampler measures.
         private static readonly TimeSpan FirstRatesDelay = TimeSpan.FromMilliseconds(1100);
+        private static readonly TimeSpan IoRefreshInterval = TimeSpan.FromSeconds(1);
 
         private readonly IProcessService processService;
         private readonly ProcessFilterService processFilterService;
         private readonly IProcessIoSampler? processIoSampler;
+        private System.Timers.Timer? ioTimer;
+        private int isRefreshIoInProgress;
         private bool showNetworkColumn = UiStateStore.Current.ShowNetworkColumn;
         private bool showDiskColumn = UiStateStore.Current.ShowDiskColumn;
         private readonly IVirtualizedProcessService virtualizedProcessService;

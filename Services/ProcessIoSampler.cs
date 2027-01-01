@@ -27,7 +27,7 @@ namespace ThreadPilot.Services
         private const int SystemFullProcessInformation = 148;
         private const int StatusInfoLengthMismatch = unchecked((int)0xC0000004);
 
-        private static readonly TimeSpan MinimumInterval = TimeSpan.FromSeconds(1);
+        private static readonly TimeSpan MinimumInterval = TimeSpan.FromMilliseconds(900);
 
         // Something that keeps stopping the session must not make every refresh start a new one.
         private static readonly TimeSpan RestartInterval = TimeSpan.FromMinutes(1);
@@ -211,7 +211,8 @@ namespace ThreadPilot.Services
                     }
 
                     var history = this.rates.GetValueOrDefault(id)?.DiskHistory ?? [];
-                    if (read.HasValue)
+                    // An idle process keeps the same list, so its row is not notified and redrawn every second.
+                    if (read.HasValue && !(read + write == 0 && history.Count == HistoryLength && history.All(v => v == 0)))
                     {
                         history = [.. history.TakeLast(HistoryLength - 1), read.Value + write!.Value];
                     }

@@ -1,6 +1,7 @@
 namespace ThreadPilot.Services
 {
     using System;
+    using System.Collections.Concurrent;
     using System.Collections.Generic;
     using System.Collections.ObjectModel;
     using System.Diagnostics;
@@ -35,7 +36,7 @@ namespace ThreadPilot.Services
         private int topologyBackfillInProgress;
 
         // Tracks which masks are actively applied to processes
-        private readonly Dictionary<int, string> activeProcessMasks = new(); // ProcessId -> MaskId
+        private readonly ConcurrentDictionary<int, string> activeProcessMasks = new(); // ProcessId -> MaskId
 
         public ObservableCollection<CoreMask> AvailableMasks { get; private set; } = new();
 
@@ -418,7 +419,7 @@ namespace ThreadPilot.Services
             try
             {
                 // Check our tracking dictionary for active process masks
-                var isActive = this.activeProcessMasks.ContainsValue(maskId);
+                var isActive = this.activeProcessMasks.Values.Contains(maskId);
 
                 if (isActive)
                 {
@@ -440,11 +441,11 @@ namespace ThreadPilot.Services
                     // Clean up dead processes
                     foreach (var pid in deadProcesses)
                     {
-                        this.activeProcessMasks.Remove(pid);
+                        this.activeProcessMasks.TryRemove(pid, out _);
                     }
 
                     // Re-check after cleanup
-                    isActive = this.activeProcessMasks.ContainsValue(maskId);
+                    isActive = this.activeProcessMasks.Values.Contains(maskId);
                 }
 
                 await Task.CompletedTask;
@@ -540,7 +541,7 @@ namespace ThreadPilot.Services
 
         public void UnregisterMaskApplication(int processId)
         {
-            if (this.activeProcessMasks.Remove(processId))
+            if (this.activeProcessMasks.TryRemove(processId, out _))
             {
                 this.logger.LogDebug("Unregistered mask for process {ProcessId}", processId);
             }

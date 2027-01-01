@@ -95,6 +95,11 @@ namespace ThreadPilot.Services
 
         public Dictionary<int, (long Received, long Sent)> Take()
         {
+            // The session flushes once a second on its own clock: without this, a one second sample
+            // gets zero or two of those flushes and the rate flickers.
+            this.Flush();
+            Thread.Sleep(50);
+
             lock (this.sync)
             {
                 var taken = this.totals;
@@ -112,6 +117,19 @@ namespace ThreadPilot.Services
             this.thread.Join(TimeSpan.FromSeconds(3));
             Marshal.FreeHGlobal(this.sessionName);
             GC.KeepAlive(this.callback);
+        }
+
+        private void Flush()
+        {
+            var properties = CreateProperties();
+            try
+            {
+                _ = ControlTraceW(this.session, null, properties, 3); // EVENT_TRACE_CONTROL_FLUSH
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(properties);
+            }
         }
 
         /// <summary>Reads one data event: process id, byte count, then destination and source address.</summary>

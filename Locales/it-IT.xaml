@@ -564,7 +564,7 @@
     <sys:String x:Key="Dialog_Yes">Sì</sys:String>
     <sys:String x:Key="Dialog_No">No</sys:String>
     <sys:String x:Key="MonitoringDisableDialog_Confirm">Disabilita monitoraggio</sys:String>
-    <sys:String x:Key="SettingsWindow_Discard">Scartare</sys:String>
+    <sys:String x:Key="SettingsWindow_Discard">Scarta</sys:String>
     <sys:String x:Key="SettingsWindow_Save">Salva</sys:String>
 
     <!-- SystemTweaksView -->
