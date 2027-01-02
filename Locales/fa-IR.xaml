@@ -2098,4 +2098,14 @@
     <sys:String x:Key="Activity_InterruptAffinity">وابستگی وقفه‌ها</sys:String>
     <sys:String x:Key="Msg_GameSession_ReasonNoRecoveryData">داده‌های بازیابی ذخیره نشد</sys:String>
     <sys:String x:Key="Msg_GameSession_EfficiencyUnreadable">حالت بهره‌وری خوانده نمی‌شود: دسترسی رد شد یا فرایند محافظت‌شده است</sys:String>
+    <sys:String x:Key="InterruptsView_DeltaLegend">تغییر نسبت به اندازه‌گیری مرجع: سبز = کار کمتر درایورها، خاکستری = بیشتر ولی کمتر از پرکارترین CPU قبلی (کار به اینجا منتقل شده)، قرمز = بالاتر از آن.</sys:String>
+    <sys:String x:Key="Interrupts_HotBeforeFormat">قبلاً: CPU {0} در {1:F1}%</sys:String>
+    <sys:String x:Key="Interrupts_VerdictImprovedFormat">اکنون CPU {0} با {1:F1}% پرکارترین برای درایورهاست و از اوج مرجع {2:F1}% کمتر است: این یک بهبود است.</sys:String>
+    <sys:String x:Key="Interrupts_RestartNeededFormat">در انتظار راه‌اندازی مجدد ویندوز: {0}.</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMon">بررسی با LatencyMon</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMonHint">LatencyMon، یک تحلیلگر تأخیر جداگانه، را باز می‌کند و در صورت موافقت ابتدا آن را نصب می‌کند.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmInstallLatencyMon">LatencyMon از Resplendence نصب نیست. با winget دانلود و نصب شود؟ برنامه‌ای جداگانه با مجوز خودش است (نسخه رایگان Home برای استفاده شخصی است): انتخاب «بله» یعنی پذیرش آن.</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonInstalling">در حال نصب LatencyMon...</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonFailed">LatencyMon باز نشد: {0} می‌توانید آن را از resplendence.com/latencymon دریافت کنید.</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonOpened">LatencyMon باز شد: دکمه شروع را بزنید، چند دقیقه معمولی از رایانه استفاده کنید و سپس زبانه Drivers را ببینید.</sys:String>
 </ResourceDictionary>

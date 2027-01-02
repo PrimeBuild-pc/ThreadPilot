@@ -32,13 +32,19 @@ namespace ThreadPilot.Services
 
         Task<InterruptWriteResult> ApplyRssAsync(IReadOnlyList<RssChange> changes);
 
-        /// <summary>Puts back the original values of the given devices (PCI instance IDs or RSS adapter instance IDs).</summary>
+        /// <summary>Puts back the original interrupt values of the given devices; their RSS values stay.</summary>
         Task<InterruptWriteResult> RestoreAsync(IReadOnlyCollection<string> instanceIds);
+
+        /// <summary>Puts back the original RSS values of the given network adapters; their interrupt values stay.</summary>
+        Task<InterruptWriteResult> RestoreRssAsync(IReadOnlyCollection<string> instanceIds);
 
         Task<InterruptWriteResult> RestoreAllAsync();
 
-        /// <summary>Instance IDs with interrupt or RSS values written by ThreadPilot and still in place.</summary>
+        /// <summary>Instance IDs with interrupt values written by ThreadPilot and still in place.</summary>
         IReadOnlyCollection<string> GetManagedInstanceIds();
+
+        /// <summary>Instance IDs of network adapters with RSS values written by ThreadPilot and still in place.</summary>
+        IReadOnlyCollection<string> GetManagedRssInstanceIds();
 
         /// <summary>Instance IDs with at least one ThreadPilot value that is no longer in the registry, whoever changed it.</summary>
         IReadOnlyCollection<string> GetResetInstanceIds();

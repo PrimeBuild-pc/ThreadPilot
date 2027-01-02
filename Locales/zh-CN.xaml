@@ -2098,4 +2098,14 @@
     <sys:String x:Key="Activity_InterruptAffinity">中断相关性</sys:String>
     <sys:String x:Key="Msg_GameSession_ReasonNoRecoveryData">无法保存恢复数据</sys:String>
     <sys:String x:Key="Msg_GameSession_EfficiencyUnreadable">无法读取效率模式：访问被拒绝或进程受保护</sys:String>
+    <sys:String x:Key="InterruptsView_DeltaLegend">与基准测量相比的变化：绿色 = 驱动程序工作减少；灰色 = 增加，但仍低于原来最忙的 CPU（工作移到了这里）；红色 = 超过它。</sys:String>
+    <sys:String x:Key="Interrupts_HotBeforeFormat">之前：CPU {0} 为 {1:F1}%</sys:String>
+    <sys:String x:Key="Interrupts_VerdictImprovedFormat">现在驱动程序负载最高的是 CPU {0}（{1:F1}%），低于基准峰值 {2:F1}%：这是改善。</sys:String>
+    <sys:String x:Key="Interrupts_RestartNeededFormat">等待重新启动 Windows：{0}。</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMon">用 LatencyMon 复核</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMonHint">打开独立的延迟分析工具 LatencyMon；若您同意，会先安装。</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmInstallLatencyMon">尚未安装 Resplendence 的 LatencyMon。是否用 winget 下载并安装？它是独立程序，有自己的许可证（免费的 Home Edition 仅限个人使用）：选择“是”即表示接受。</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonInstalling">正在安装 LatencyMon...</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonFailed">无法打开 LatencyMon：{0} 可从 resplendence.com/latencymon 获取。</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonOpened">LatencyMon 已打开：按开始按钮，照常使用电脑几分钟，然后查看 Drivers 选项卡。</sys:String>
 </ResourceDictionary>

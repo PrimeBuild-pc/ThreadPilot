@@ -132,6 +132,7 @@ namespace ThreadPilot.Core.Tests
             ["SettingsViewModel.TestNotificationCommand"] = "excluded: GUI notification preview (CLI actions never notify, decision 18)",
             ["SettingsViewModel.OpenWindowsNotificationSettingsCommand"] = "excluded: opens the Windows notification settings page (CLI actions never notify, decision 18)",
             ["InterruptsViewModel.LoadCommand"] = "latency",
+            ["InterruptsViewModel.OpenLatencyMonCommand"] = "excluded: installs and opens a third-party GUI analyzer",
             ["InterruptsViewModel.MeasureCommand"] = "latency",
             ["InterruptsViewModel.ResetBaselineCommand"] = "excluded: the reference measurement is a GUI comparison aid (#213)",
             ["InterruptsViewModel.ShowLayoutCommand"] = "excluded: interrupt writes need a restart and confirmation, GUI only (#213)",

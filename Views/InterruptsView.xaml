@@ -75,6 +75,9 @@
                 <DataTrigger Binding="{Binding Kind}" Value="Worse">
                     <Setter Property="Foreground" Value="{DynamicResource ErrorTextBrush}"/>
                 </DataTrigger>
+                <DataTrigger Binding="{Binding Kind}" Value="Moved">
+                    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                </DataTrigger>
             </Style.Triggers>
         </Style>
         <Style x:Key="ChipStyle" TargetType="Border">
@@ -107,6 +110,11 @@
                            Visibility="{Binding ErrorMessage, Converter={StaticResource StringToVisibilityConverter}}"/>
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                <ui:Button Icon="{ui:SymbolIcon ArrowUndo24}"
+                           Content="{DynamicResource InterruptsView_RestoreAll}"
+                           Command="{Binding RestoreAllCommand}"
+                           Visibility="{Binding HasChanges, Converter={StaticResource BooleanToVisibilityConverter}}"
+                           Margin="0,0,8,0"/>
                 <ui:Button Icon="{ui:SymbolIcon ArrowClockwise24}"
                            Content="{DynamicResource InterruptsView_Refresh}"
                            Command="{Binding LoadCommand}"
@@ -126,7 +134,11 @@
                 <!-- Banners -->
                 <Border Style="{StaticResource InterruptBannerStyle}"
                         Visibility="{Binding RestartPending, Converter={StaticResource BooleanToVisibilityConverter}}">
-                    <TextBlock Text="{DynamicResource InterruptsView_RestartPending}" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource InterruptsView_RestartPending}" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{Binding RestartPendingDevices}" TextWrapping="Wrap" Margin="0,4,0,0" Foreground="{DynamicResource TextPrimaryBrush}"
+                                   Visibility="{Binding RestartPendingDevices, Converter={StaticResource StringToVisibilityConverter}}"/>
+                    </StackPanel>
                 </Border>
                 <Border Style="{StaticResource InterruptBannerStyle}"
                         Visibility="{Binding ResetText, Converter={StaticResource StringToVisibilityConverter}}">
@@ -261,6 +273,8 @@
                                 <Rectangle Width="10" Height="10" Fill="{DynamicResource WarningTextBrush}" VerticalAlignment="Center"/>
                                 <TextBlock Text="{DynamicResource InterruptsView_LegendDrivers}" Style="{StaticResource HintTextStyle}" Margin="4,0,0,0"/>
                             </StackPanel>
+                            <TextBlock Text="{DynamicResource InterruptsView_DeltaLegend}" Style="{StaticResource HintTextStyle}" TextWrapping="Wrap" Margin="0,0,0,6"
+                                       Visibility="{Binding HasComparison, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                             <CheckBox IsChecked="{Binding ShowPlacement}" Margin="0,0,0,6">
                                 <TextBlock Text="{DynamicResource InterruptsView_ShowPlacement}" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}"/>
                             </CheckBox>
@@ -346,6 +360,8 @@
                         <StackPanel>
                             <TextBlock Text="{DynamicResource InterruptsView_DriversTitle}" Style="{StaticResource SectionTitleStyle}"/>
                             <TextBlock Text="{DynamicResource InterruptsView_DriversDescription}" Style="{StaticResource HintTextStyle}" Margin="0,4,0,8"/>
+                            <ui:Button Icon="{ui:SymbolIcon Open24}" Content="{DynamicResource InterruptsView_LatencyMon}" Command="{Binding OpenLatencyMonCommand}"
+                                       ToolTip="{DynamicResource InterruptsView_LatencyMonHint}" HorizontalAlignment="Left" Margin="0,0,0,8"/>
                             <TextBlock Text="{DynamicResource InterruptsView_DriversNotMeasured}" FontStyle="Italic">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock" BasedOn="{StaticResource HintTextStyle}">

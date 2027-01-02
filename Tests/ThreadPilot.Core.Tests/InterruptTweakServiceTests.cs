@@ -94,11 +94,13 @@ public sealed class InterruptTweakServiceTests : IDisposable
         this.registry.Write(policy, "DevicePolicy", 4, RegistryValueKind.DWord);
         this.registry.Write(@"SYSTEM\Other", "Tweak", 1, RegistryValueKind.DWord);
 
-        Assert.Equal(new HashSet<string> { NicId, GpuId }, service.GetManagedInstanceIds().ToHashSet());
+        Assert.Equal([GpuId], service.GetManagedInstanceIds());
+        Assert.Equal([NicId], service.GetManagedRssInstanceIds());
         Assert.Empty(service.GetResetInstanceIds());
 
         this.registry.Values.Remove((policy, "DevicePolicy")); // driver update recreated the key
-        Assert.Equal([NicId], service.GetManagedInstanceIds());
+        Assert.Empty(service.GetManagedInstanceIds());
+        Assert.Equal([NicId], service.GetManagedRssInstanceIds());
         Assert.Equal([GpuId], service.GetResetInstanceIds());
 
         this.registry.Values[(policy, "DevicePolicy")] = new("2", RegistryValueKind.DWord); // neither the original nor ours
@@ -151,7 +153,10 @@ public sealed class InterruptTweakServiceTests : IDisposable
         Assert.True((await service.ReapplyAsync([], [Nic(NicClass)])).Success);
         Assert.Equal("2", this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)].Text);
 
-        await service.RestoreAsync([NicId]);
+        await service.RestoreAsync([NicId]); // the interrupt restore of the same device leaves RSS alone
+        Assert.Equal("2", this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)].Text);
+
+        await service.RestoreRssAsync([NicId]);
         Assert.Equal("0", this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)].Text);
     }
 

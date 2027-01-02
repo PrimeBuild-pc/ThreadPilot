@@ -230,5 +230,8 @@ namespace ThreadPilot.Models
     public sealed record DeviceControlResult(bool Success, bool RestartRequired, string? Error)
     {
         public static DeviceControlResult Ok { get; } = new(true, false, null);
+
+        /// <summary>Gets the devices that could not restart live and wait for Windows.</summary>
+        public IReadOnlyList<string> PendingInstanceIds { get; init; } = [];
     }
 }

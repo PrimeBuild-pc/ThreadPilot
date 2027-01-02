@@ -167,6 +167,7 @@ namespace ThreadPilot.Services
             try
             {
                 var restarted = new List<string>();
+                var pending = new List<string>();
                 var restartRequired = false;
                 foreach (var device in devices)
                 {
@@ -177,14 +178,19 @@ namespace ThreadPilot.Services
                     if (!result.Success)
                     {
                         var done = restarted.Count == 0 ? UiText.Text("Msg_DeviceControl_NoDeviceWasRestarted", "No device was restarted.") : UiText.Text("Msg_DeviceControl_Restarted", "Restarted: {0}.", string.Join(", ", restarted));
-                        return new DeviceControlResult(false, restartRequired, $"{done} Stopped at {device.Name}: {result.Error}");
+                        return new DeviceControlResult(false, restartRequired, $"{done} Stopped at {device.Name}: {result.Error}") { PendingInstanceIds = pending };
                     }
 
                     restartRequired |= result.RestartRequired;
+                    if (result.RestartRequired)
+                    {
+                        pending.Add(device.InstanceId);
+                    }
+
                     restarted.Add(device.Name);
                 }
 
-                return new DeviceControlResult(true, restartRequired, null);
+                return new DeviceControlResult(true, restartRequired, null) { PendingInstanceIds = pending };
             }
             finally
             {

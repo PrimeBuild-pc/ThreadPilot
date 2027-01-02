@@ -30,6 +30,9 @@ namespace ThreadPilot.ViewModels
         Better,
         Same,
         Worse,
+
+        /// <summary>A CPU that gained driver work but stays under the reference's busiest one: work moved, not added on top.</summary>
+        Moved,
     }
 
     public enum DeviceStatusKind
@@ -62,6 +65,7 @@ namespace ThreadPilot.ViewModels
         private readonly ILocalizationService localizationService;
         private readonly IGameSessionService? gameSessionService;
         private readonly ICoreLatencyMeter? coreLatencyMeter;
+        private readonly ILatencyMonLauncher? latencyMon;
 
         private CpuTopologySnapshot? topology;
         private ulong gameMask;
@@ -76,6 +80,7 @@ namespace ThreadPilot.ViewModels
         private readonly HashSet<string> writtenSinceOpen = new(StringComparer.OrdinalIgnoreCase);
         private readonly HashSet<string> restartedSinceOpen = new(StringComparer.OrdinalIgnoreCase);
         private bool? restartPendingAtOpen;
+        private readonly SortedSet<string> awaitingRestart = new(StringComparer.CurrentCulture);
 
         [ObservableProperty]
         private bool showPlacement;
@@ -117,6 +122,9 @@ namespace ThreadPilot.ViewModels
         private DeltaBadge interruptsDelta = DeltaBadge.None;
 
         [ObservableProperty]
+        private bool hasComparison;
+
+        [ObservableProperty]
         private string topDriverText = "–";
 
         [ObservableProperty]
@@ -133,6 +141,12 @@ namespace ThreadPilot.ViewModels
 
         [ObservableProperty]
         private bool restartPending;
+
+        [ObservableProperty]
+        private string restartPendingDevices = string.Empty;
+
+        [ObservableProperty]
+        private bool hasChanges;
 
         [ObservableProperty]
         private string undoCommandText = string.Empty;
@@ -168,7 +182,8 @@ namespace ThreadPilot.ViewModels
             IEnhancedLoggingService? enhancedLoggingService = null,
             IActivityAuditService? activityAuditService = null,
             IGameSessionService? gameSessionService = null,
-            ICoreLatencyMeter? coreLatencyMeter = null)
+            ICoreLatencyMeter? coreLatencyMeter = null,
+            ILatencyMonLauncher? latencyMon = null)
             : base(logger, enhancedLoggingService, activityAuditService)
         {
             this.diagnostics = diagnostics;
@@ -179,6 +194,7 @@ namespace ThreadPilot.ViewModels
             this.localizationService = localizationService;
             this.gameSessionService = gameSessionService;
             this.coreLatencyMeter = coreLatencyMeter;
+            this.latencyMon = latencyMon;
             this.ShowLayoutDialog = _ =>
             {
                 var dialog = new Views.InterruptLayoutDialog(this) { Owner = Application.Current?.MainWindow };
@@ -238,6 +254,24 @@ namespace ThreadPilot.ViewModels
             return improvement > 0
                 ? new DeltaBadge("−" + rounded + "%", DeltaKind.Better)
                 : new DeltaBadge("+" + rounded + "%", DeltaKind.Worse);
+        }
+
+        /// <summary>
+        /// One CPU against itself, shown as "before → after": percentages of tiny values read as alarms. A rise is red only
+        /// above the busiest CPU of the reference; below it, the work was moved there from a busier core.
+        /// </summary>
+        public static DeltaBadge CompareCpu(double? before, double current, double previousPeak)
+        {
+            var badge = CompareToBaseline(before, current, DriverPercentNoiseFloor);
+            if (badge.Kind is not (DeltaKind.Better or DeltaKind.Worse))
+            {
+                return badge;
+            }
+
+            var text = string.Format(CultureInfo.CurrentCulture, "{0:F1}% → {1:F1}%", before, current);
+            return new DeltaBadge(
+                text,
+                badge.Kind == DeltaKind.Worse && current < previousPeak + DriverPercentNoiseFloor ? DeltaKind.Moved : badge.Kind);
         }
 
         /// <summary>Reads the topology and the device list; never measures (that waits for the user).</summary>
@@ -555,6 +589,48 @@ namespace ThreadPilot.ViewModels
             });
         }
 
+        /// <summary>Opens LatencyMon as a second opinion on the measurement, installing it first if the user agrees.</summary>
+        [RelayCommand]
+        public async Task OpenLatencyMonAsync()
+        {
+            if (this.latencyMon == null)
+            {
+                return;
+            }
+
+            var failed = "LatencyMon could not be opened: {0} You can get it from resplendence.com/latencymon.";
+            try
+            {
+                if (!this.latencyMon.IsInstalled)
+                {
+                    if (!this.ConfirmPrompt(
+                        this.Localize(
+                            "Interrupts_ConfirmInstallLatencyMon",
+                            "LatencyMon by Resplendence is not installed. Download and install it with winget? It is a separate program with its own license (the free Home Edition is for personal use): choosing Yes accepts it."),
+                        this.Localize("InterruptsView_LatencyMon", "Cross-check with LatencyMon")))
+                    {
+                        return;
+                    }
+
+                    this.SetStatus(this.Localize("Interrupts_LatencyMonInstalling", "Installing LatencyMon..."));
+                    if (await this.latencyMon.InstallAsync() is { } error)
+                    {
+                        this.SetError(this.Localize("Interrupts_LatencyMonFailed", failed, error));
+                        return;
+                    }
+                }
+
+                this.latencyMon.Open();
+                this.SetStatus(
+                    this.Localize("Interrupts_LatencyMonOpened", "LatencyMon is open: press its start button, use the PC as usual for a few minutes, then read its Drivers tab."),
+                    false);
+            }
+            catch (Exception ex)
+            {
+                this.SetError(this.Localize("Interrupts_LatencyMonFailed", failed, ex.Message), ex);
+            }
+        }
+
         internal string DescribeVerdict(InterruptHotCore? hot) => hot == null
             ? this.Localize("Interrupts_VerdictNone", "No core stands out: driver work is spread normally.")
             : this.Localize(
@@ -822,6 +898,8 @@ namespace ThreadPilot.ViewModels
 
             var hot = InterruptPolicy.FindHotCore(this.loads);
             var baselineByCpu = this.baseline?.Cpus.ToDictionary(load => load.Cpu);
+            var previousPeak = this.PreviousPeak;
+            var peakImproved = this.PeakImproved;
             IEnumerable<CpuInterruptLoad> ordered = (this.SelectedSort?.Value ?? CpuSortOrder.CpuNumber) switch
             {
                 CpuSortOrder.DriverTime => this.loads.OrderByDescending(DriverPercent),
@@ -839,13 +917,20 @@ namespace ThreadPilot.ViewModels
                     programs * BarPixelsPerPercent,
                     driver * BarPixelsPerPercent,
                     this.Localize("Interrupts_LoadDetailFormat", "Programs {0:F1}% · drivers {1:F1}% · {2:N0} interrupts/s", programs, driver, load.InterruptsPerSecond),
-                    hot?.Cpu == load.Cpu,
+                    hot?.Cpu == load.Cpu && !peakImproved,
                     false,
-                    this.IsComparing ? CompareToBaseline(previous, driver, DriverPercentNoiseFloor) : DeltaBadge.None);
+                    this.IsComparing ? CompareCpu(previous, driver, previousPeak) : DeltaBadge.None);
                 this.CpuLoads.Add(this.WithPlacement(row, load.Cpu, load));
             }
 
-            this.VerdictText = this.DescribeVerdict(hot);
+            this.VerdictText = hot != null && peakImproved
+                ? this.Localize(
+                    "Interrupts_VerdictImprovedFormat",
+                    "CPU {0} is now the busiest for drivers at {1:F1}%, below the reference peak of {2:F1}%: that is an improvement.",
+                    hot.Cpu,
+                    this.loads.Max(DriverPercent),
+                    previousPeak)
+                : this.DescribeVerdict(hot);
             this.BuildSummary();
         }
 
@@ -959,8 +1044,15 @@ namespace ThreadPilot.ViewModels
         private bool IsComparing => this.baseline != null && this.HasMeasurement && !ReferenceEquals(this.baseline.Cpus, this.loads)
             && !this.baseline.Cpus.SequenceEqual(this.loads);
 
+        private double PreviousPeak => this.baseline?.Cpus.Select(DriverPercent).DefaultIfEmpty().Max() ?? 0;
+
+        /// <summary>Gets a value indicating whether the busiest CPU now carries less driver work than the reference's busiest one.</summary>
+        private bool PeakImproved => this.IsComparing && this.loads.Count > 0
+            && CompareToBaseline(this.PreviousPeak, this.loads.Max(DriverPercent), DriverPercentNoiseFloor).Kind == DeltaKind.Better;
+
         private void BuildSummary()
         {
+            this.HasComparison = this.IsComparing;
             if (this.loads.Count == 0)
             {
                 this.HotCpuText = this.AverageDriverText = this.InterruptsText = "–";
@@ -978,7 +1070,7 @@ namespace ThreadPilot.ViewModels
 
             var busiest = this.loads.MaxBy(DriverPercent)!;
             var hot = InterruptPolicy.FindHotCore(this.loads);
-            this.HotCoreIsAlert = hot != null;
+            this.HotCoreIsAlert = hot != null && !this.PeakImproved;
             this.HotCpuText = "CPU " + busiest.Cpu.ToString(CultureInfo.InvariantCulture);
             this.HotValueText = this.Localize("Interrupts_HotValueFormat", "{0:F1}% driver time", DriverPercent(busiest));
             this.AverageDriverText = this.loads.Average(DriverPercent).ToString("F2", CultureInfo.CurrentCulture) + "%";
@@ -986,9 +1078,18 @@ namespace ThreadPilot.ViewModels
 
             var comparing = this.IsComparing;
             var old = this.baseline?.Cpus;
+            if (comparing && old!.MaxBy(DriverPercent) is { } before)
+            {
+                this.HotValueText += " · " + this.Localize("Interrupts_HotBeforeFormat", "before: CPU {0} at {1:F1}%", before.Cpu, DriverPercent(before));
+            }
+
             this.HotDelta = comparing ? CompareToBaseline(old!.Max(DriverPercent), DriverPercent(busiest), DriverPercentNoiseFloor) : DeltaBadge.None;
             this.AverageDelta = comparing ? CompareToBaseline(old!.Average(DriverPercent), this.loads.Average(DriverPercent), DriverPercentNoiseFloor / 4) : DeltaBadge.None;
-            this.InterruptsDelta = comparing ? CompareToBaseline(old!.Sum(load => load.InterruptsPerSecond), this.loads.Sum(load => load.InterruptsPerSecond), 50) : DeltaBadge.None;
+            var rate = comparing ? CompareToBaseline(old!.Sum(load => load.InterruptsPerSecond), this.loads.Sum(load => load.InterruptsPerSecond), 50) : DeltaBadge.None;
+
+            // How many interrupts arrive depends on what the PC is doing, not on which CPU takes them: a higher
+            // rate is shown without calling it worse.
+            this.InterruptsDelta = rate.Kind == DeltaKind.Worse ? rate with { Kind = DeltaKind.Moved } : rate;
             this.BaselineText = this.baseline == null ? string.Empty
                 : comparing ? this.Localize("Interrupts_BaselineCompareFormat", "Compared with the reference measurement of {0:g}.", this.baseline.TakenLocal)
                 : this.Localize("Interrupts_BaselineSaved", "This is the reference measurement: the next ones are compared with it.");
@@ -1081,7 +1182,9 @@ namespace ThreadPilot.ViewModels
         private void BuildDeviceRows()
         {
             var managed = this.tweaks.GetManagedInstanceIds().ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var managedRss = this.tweaks.GetManagedRssInstanceIds().ToHashSet(StringComparer.OrdinalIgnoreCase);
             var reset = this.PresentResetDevices();
+            this.HasChanges = managed.Count > 0 || managedRss.Count > 0;
             var count = this.topology?.LogicalProcessors.Count ?? 0;
             this.DeviceRows.Clear();
             this.RssRows.Clear();
@@ -1104,7 +1207,7 @@ namespace ThreadPilot.ViewModels
 
                 foreach (var adapter in this.adapters)
                 {
-                    this.RssRows.Add(this.CreateRssRow(adapter, InterruptPolicy.SuggestRssBase(this.topology, adapter, this.gameMask, this.devices), managed.Contains(adapter.InstanceId), reset.ContainsKey(adapter.InstanceId)));
+                    this.RssRows.Add(this.CreateRssRow(adapter, InterruptPolicy.SuggestRssBase(this.topology, adapter, this.gameMask, this.devices), managedRss.Contains(adapter.InstanceId), reset.ContainsKey(adapter.InstanceId)));
                 }
             }
 
@@ -1155,10 +1258,13 @@ namespace ThreadPilot.ViewModels
                 : suggested == null ? this.Localize("Interrupts_RssNoCore", "No suitable core in the range the driver accepts.")
                 : suggested == adapter.BaseProcessor ? this.Localize("Interrupts_RssAlreadySet", "Already on the suggested core.")
                 : string.Empty;
+            // The device list tells two identical adapters apart ("#2"); the driver description does not.
+            var device = this.devices.FirstOrDefault(item => item.InstanceId.Equals(adapter.InstanceId, StringComparison.OrdinalIgnoreCase));
+            var name = device == null ? adapter.AdapterName : this.DisplayName(device);
             var row = new NetworkRssRow
             {
                 Adapter = adapter,
-                Name = adapter.AdapterName,
+                Name = name,
                 StateText = adapter.Enabled switch
                 {
                     true => this.Localize("Interrupts_RssOnFormat", "RSS on · first CPU {0} · up to {1} CPUs", adapter.BaseProcessor?.ToString(CultureInfo.CurrentCulture) ?? "?", adapter.MaxProcessors?.ToString(CultureInfo.CurrentCulture) ?? "?"),
@@ -1173,9 +1279,13 @@ namespace ThreadPilot.ViewModels
             };
             row.ApplyCommand = new AsyncRelayCommand(() => this.WriteAsync(
                 "RSS base",
-                adapter.AdapterName,
+                name,
                 () => this.tweaks.ApplyRssAsync([new RssChange(adapter, suggested!.Value, adapter.MaxProcessors)])));
-            row.RestoreCommand = new AsyncRelayCommand(() => this.RestoreAsync(adapter.InstanceId, adapter.AdapterName));
+            row.RestoreCommand = new AsyncRelayCommand(() => this.WriteAsync(
+                this.Localize("InterruptsView_Restore", "Restore"),
+                name,
+                () => this.tweaks.RestoreRssAsync([adapter.InstanceId]),
+                [adapter.InstanceId]));
             return row;
         }
 
@@ -1334,7 +1444,7 @@ namespace ThreadPilot.ViewModels
                 this.Localize(
                     "Interrupts_ConfirmRestartFormat",
                     "Restart {0} now so the change applies without restarting Windows? {1} ThreadPilot then measures again.",
-                    string.Join(", ", restartable.Select(device => device.Name)),
+                    string.Join(", ", restartable.Select(this.DisplayName)),
                     this.DescribeRestartEffects(restartable)),
                 this.Localize("Interrupts_RestartTitle", "Restart devices")))
             {
@@ -1358,21 +1468,29 @@ namespace ThreadPilot.ViewModels
             }
 
             var restarted = false;
+            var names = string.Join(", ", restartable.Select(this.DisplayName));
             try
             {
                 // Measure stays off while devices restart: a sample taken meanwhile would be meaningless.
                 this.IsSampling = true;
                 this.SetStatus(this.Localize("Interrupts_StatusRestarting", "Restarting devices..."));
                 var result = await this.deviceControl.RestartAsync(restartable);
-                restarted = await this.ReportDeviceControlAsync(this.Localize("Interrupts_RestartTitle", "Restart devices"), string.Join(", ", restartable.Select(device => device.Name)), result);
-                if (restarted && !result.RestartRequired)
+                var waiting = restartable.Where(device => result.PendingInstanceIds.Contains(device.InstanceId, StringComparer.OrdinalIgnoreCase)).ToList();
+                var waitingNames = string.Join(", ", waiting.Select(this.DisplayName));
+                restarted = await this.ReportDeviceControlAsync(this.Localize("Interrupts_RestartTitle", "Restart devices"), waiting.Count > 0 ? waitingNames : names, result);
+                if (restarted)
                 {
-                    this.restartedSinceOpen.UnionWith(restartable.Select(device => device.InstanceId));
+                    this.restartedSinceOpen.UnionWith(restartable.Except(waiting).Where(_ => waiting.Count > 0 || !result.RestartRequired).Select(device => device.InstanceId));
+                    this.awaitingRestart.ExceptWith(restartable.Except(waiting).Select(this.DisplayName));
+                    this.awaitingRestart.UnionWith(waiting.Select(this.DisplayName));
+                    this.RestartPendingDevices = this.awaitingRestart.Count == 0
+                        ? string.Empty
+                        : this.Localize("Interrupts_RestartNeededFormat", "Waiting for a Windows restart: {0}.", string.Join(", ", this.awaitingRestart));
                 }
             }
             catch (Exception ex)
             {
-                this.SetError(this.Localize("Interrupts_StatusFailedFormat", "{0}: not applied. {1}", string.Join(", ", restartable.Select(device => device.Name)), ex.Message), ex);
+                this.SetError(this.Localize("Interrupts_StatusFailedFormat", "{0}: not applied. {1}", names, ex.Message), ex);
             }
             finally
             {
@@ -1437,7 +1555,7 @@ namespace ThreadPilot.ViewModels
                     ? this.Localize("Interrupts_StatusDoneFormat", "{0}: done. Restart Windows for the change to take effect.", target)
                     : this.Localize("Interrupts_StatusDeviceDoneFormat", "{0}: done.", target),
                 false);
-            await this.LogUserActionAsync("InterruptTweakApplied", $"{action}: {target}", this.Localize("MainWindow_NavInterrupts", "Interrupts"));
+            await this.LogUserActionAsync("InterruptTweakApplied", $"{action}: {target}{(result.RestartRequired ? " (Windows restart required)" : string.Empty)}", this.Localize("MainWindow_NavInterrupts", "Interrupts"));
             return true;
         }
 

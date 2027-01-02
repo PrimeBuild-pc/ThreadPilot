@@ -920,6 +920,87 @@ namespace ThreadPilot.Core.Tests
             Assert.All(viewModel.CpuLoads, load => Assert.Empty(load.Devices));
         }
 
+        [Theory]
+        [InlineData(0.2, 2.0, 7.0, DeltaKind.Moved)]
+        [InlineData(0.2, 8.0, 7.0, DeltaKind.Worse)]
+        [InlineData(4.0, 1.0, 7.0, DeltaKind.Better)]
+        public void CompareCpu_IsRedOnlyAboveTheOldBusiestCpu(double before, double after, double previousPeak, DeltaKind kind)
+        {
+            var badge = InterruptsViewModel.CompareCpu(before, after, previousPeak);
+
+            Assert.Equal(kind, badge.Kind);
+            Assert.Contains("\u2192", badge.Text);
+        }
+
+        [Fact]
+        public async Task Measure_ALowerPeakIsNotFlaggedAsAProblem()
+        {
+            var harness = new Harness();
+            harness.Diagnostics.SetupSequence(service => service.SampleLoadAsync(It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync([Load(0, 7.0), Load(1, 0.2), Load(2, 0.2), Load(3, 0.2)])
+                .ReturnsAsync([Load(0, 0.5), Load(1, 2.0), Load(2, 0.2), Load(3, 0.2)]);
+            var viewModel = harness.CreateViewModel();
+            await viewModel.LoadAsync();
+
+            await viewModel.MeasureAsync();
+            await viewModel.MeasureAsync();
+
+            Assert.True(viewModel.HasComparison);
+            Assert.False(viewModel.HotCoreIsAlert);
+            Assert.All(viewModel.CpuLoads, row => Assert.False(row.IsHot));
+            Assert.Equal(DeltaKind.Moved, viewModel.CpuLoads.Single(row => row.CpuText == "CPU 1").Delta.Kind);
+        }
+
+        [Fact]
+        public async Task Load_NetworkRssAloneCountsAsAChangeToUndo()
+        {
+            var harness = new Harness();
+            harness.Tweaks.Setup(service => service.GetManagedRssInstanceIds()).Returns(["PCI\\NIC"]);
+            var viewModel = harness.CreateViewModel();
+
+            await viewModel.LoadAsync();
+
+            Assert.True(viewModel.HasChanges);
+        }
+
+        [Fact]
+        public async Task ShowLayout_NamesOnlyTheDevicesWaitingForAWindowsRestart()
+        {
+            var harness = new Harness();
+            harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>())).ReturnsAsync([Device("GPU")]);
+            harness.Tweaks.Setup(service => service.ApplyAsync(It.IsAny<IReadOnlyList<InterruptChange>>())).ReturnsAsync(InterruptWriteResult.Ok);
+            harness.DeviceControl.Setup(service => service.RestartAsync(It.IsAny<IReadOnlyList<InterruptDevice>>()))
+                .ReturnsAsync(DeviceControlResult.Ok with { RestartRequired = true, PendingInstanceIds = ["PCI\\GPU"] });
+            harness.Tweaks.SetupGet(service => service.RestartPending).Returns(true);
+            var viewModel = harness.CreateViewModel();
+            await viewModel.LoadAsync();
+            viewModel.ShowLayoutDialog = _ => true;
+
+            await viewModel.ShowLayoutAsync();
+
+            Assert.True(viewModel.RestartPending);
+            Assert.Contains("GPU", viewModel.RestartPendingDevices);
+        }
+
+        [Theory]
+        [InlineData(true, false, 0, 1)]
+        [InlineData(false, true, 1, 1)]
+        [InlineData(false, false, 0, 0)]
+        public async Task OpenLatencyMon_InstallsOnlyWithConsent(bool installed, bool consent, int installs, int opens)
+        {
+            var harness = new Harness();
+            var latencyMon = new Mock<ILatencyMonLauncher>();
+            latencyMon.SetupGet(launcher => launcher.IsInstalled).Returns(installed);
+            latencyMon.Setup(launcher => launcher.InstallAsync()).ReturnsAsync((string?)null);
+            var viewModel = harness.CreateViewModel(latencyMon: latencyMon.Object);
+            viewModel.ConfirmPrompt = (_, _) => consent;
+
+            await viewModel.OpenLatencyMonAsync();
+
+            latencyMon.Verify(launcher => launcher.InstallAsync(), Times.Exactly(installs));
+            latencyMon.Verify(launcher => launcher.Open(), Times.Exactly(opens));
+        }
+
         private static CpuInterruptLoad Load(int cpu, double driverPercent) => new(cpu, driverPercent + 5, driverPercent, 100);
 
         private static InterruptDevice Device(
@@ -962,6 +1043,7 @@ namespace ThreadPilot.Core.Tests
                 this.Diagnostics.Setup(service => service.GetNetworkRssAsync(It.IsAny<CancellationToken>())).ReturnsAsync([]);
                 this.Diagnostics.Setup(service => service.SampleLoadAsync(It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>())).ReturnsAsync([]);
                 this.Tweaks.Setup(service => service.GetManagedInstanceIds()).Returns([]);
+                this.Tweaks.Setup(service => service.GetManagedRssInstanceIds()).Returns([]);
                 this.Tweaks.Setup(service => service.GetResetInstanceIds()).Returns([]);
                 this.Tracer.Setup(service => service.TraceAsync(It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>()))
                     .ReturnsAsync(new DriverTraceResult(TimeSpan.FromSeconds(5), [], null));
@@ -973,7 +1055,7 @@ namespace ThreadPilot.Core.Tests
                     .ReturnsAsync(CpuTopologySnapshot.Create(Enumerable.Range(0, 8).Select(index => new ProcessorRef(0, (byte)index, index))));
             }
 
-            public InterruptsViewModel CreateViewModel(ICoreLatencyMeter? coreLatencyMeter = null)
+            public InterruptsViewModel CreateViewModel(ICoreLatencyMeter? coreLatencyMeter = null, ILatencyMonLauncher? latencyMon = null)
             {
                 return new InterruptsViewModel(
                     this.Diagnostics.Object,
@@ -983,7 +1065,8 @@ namespace ThreadPilot.Core.Tests
                     this.Topology.Object,
                     this.Localization.Object,
                     NullLogger<InterruptsViewModel>.Instance,
-                    coreLatencyMeter: coreLatencyMeter)
+                    coreLatencyMeter: coreLatencyMeter,
+                    latencyMon: latencyMon)
                 {
                     BaselinePath = this.BaselinePath,
                 };

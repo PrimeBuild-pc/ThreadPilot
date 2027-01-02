@@ -2098,4 +2098,14 @@
     <sys:String x:Key="Activity_InterruptAffinity">Afinitas interupsi</sys:String>
     <sys:String x:Key="Msg_GameSession_ReasonNoRecoveryData">data pemulihan tidak dapat disimpan</sys:String>
     <sys:String x:Key="Msg_GameSession_EfficiencyUnreadable">mode efisiensi tidak terbaca: akses ditolak atau proses terlindungi</sys:String>
+    <sys:String x:Key="InterruptsView_DeltaLegend">Perubahan dari pengukuran acuan: hijau = kerja driver lebih sedikit, abu-abu = lebih banyak tetapi di bawah CPU tersibuk sebelumnya (kerja pindah ke sini), merah = di atasnya.</sys:String>
+    <sys:String x:Key="Interrupts_HotBeforeFormat">sebelumnya: CPU {0} di {1:F1}%</sys:String>
+    <sys:String x:Key="Interrupts_VerdictImprovedFormat">CPU {0} kini paling sibuk untuk driver, {1:F1}%, di bawah puncak acuan {2:F1}%: ini perbaikan.</sys:String>
+    <sys:String x:Key="Interrupts_RestartNeededFormat">Menunggu Windows dimulai ulang: {0}.</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMon">Cek silang dengan LatencyMon</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMonHint">Membuka LatencyMon, penganalisis latensi terpisah; jika Anda setuju, dipasang dulu.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmInstallLatencyMon">LatencyMon dari Resplendence belum terpasang. Unduh dan pasang dengan winget? Ini program terpisah dengan lisensi sendiri (Home Edition gratis untuk penggunaan pribadi): memilih Ya berarti menyetujuinya.</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonInstalling">Memasang LatencyMon...</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonFailed">LatencyMon tidak dapat dibuka: {0} Anda bisa mendapatkannya di resplendence.com/latencymon.</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonOpened">LatencyMon terbuka: tekan tombol mulainya, gunakan PC seperti biasa beberapa menit, lalu lihat tab Drivers.</sys:String>
 </ResourceDictionary>

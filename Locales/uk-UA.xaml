@@ -2098,4 +2098,14 @@
     <sys:String x:Key="Activity_InterruptAffinity">Спорідненість переривань</sys:String>
     <sys:String x:Key="Msg_GameSession_ReasonNoRecoveryData">не вдалося зберегти дані відновлення</sys:String>
     <sys:String x:Key="Msg_GameSession_EfficiencyUnreadable">режим ефективності недоступний: доступ заборонено або процес захищений</sys:String>
+    <sys:String x:Key="InterruptsView_DeltaLegend">Зміна відносно еталонного вимірювання: зелений = менше роботи драйверів, сірий = більше, але нижче колишнього найзавантаженішого ЦП (роботу перенесено сюди), червоний = вище.</sys:String>
+    <sys:String x:Key="Interrupts_HotBeforeFormat">раніше: CPU {0} — {1:F1}%</sys:String>
+    <sys:String x:Key="Interrupts_VerdictImprovedFormat">CPU {0} тепер найбільше завантажений драйверами: {1:F1}%, нижче еталонного піку {2:F1}%. Це покращення.</sys:String>
+    <sys:String x:Key="Interrupts_RestartNeededFormat">Очікується перезавантаження Windows: {0}.</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMon">Перевірити в LatencyMon</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMonHint">Відкриває LatencyMon, окремий аналізатор затримок; за вашою згодою спершу встановлює його.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmInstallLatencyMon">LatencyMon від Resplendence не встановлено. Завантажити та встановити через winget? Це окрема програма з власною ліцензією (безкоштовна Home Edition — для особистого користування): обравши «Так», ви її приймаєте.</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonInstalling">Встановлення LatencyMon...</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonFailed">Не вдалося відкрити LatencyMon: {0} Його можна завантажити з resplendence.com/latencymon.</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonOpened">LatencyMon відкрито: натисніть кнопку запуску, попрацюйте за ПК кілька хвилин і перегляньте вкладку Drivers.</sys:String>
 </ResourceDictionary>

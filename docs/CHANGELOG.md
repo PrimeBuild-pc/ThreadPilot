@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+- Interrupts: the comparison with the reference measurement is red only for a CPU that is now above the old busiest one. A CPU that received the moved work is grey and shows before and after, and a lower peak is reported as an improvement. A higher interrupt rate is no longer shown in red.
+- Interrupts: **Restore all interrupt changes** is also at the top of the page.
+- Interrupts: **Cross-check with LatencyMon** opens Resplendence LatencyMon, installing it with winget after you agree.
+- Interrupts: the page names the devices that wait for a Windows restart. Two devices with the same name are told apart.
+- Fixed Interrupts: restoring a device also undid the network RSS settings of the same adapter, and restoring RSS is now separate.
 - Interrupts: every change now writes `%AppData%\ThreadPilot\undo-interrupts.ps1`, a PowerShell script that puts the MSI, interrupt core and RSS values back as they were before ThreadPilot, also without ThreadPilot. The page shows its path and command (#354).
 
 ## v1.13.0 - Rules, power plans and settings redesigned, slow frames explained

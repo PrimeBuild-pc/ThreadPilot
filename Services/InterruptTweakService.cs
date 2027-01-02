@@ -372,17 +372,17 @@ namespace ThreadPilot.Services
             }
         }
 
-        public Task<InterruptWriteResult> RestoreAsync(IReadOnlyCollection<string> instanceIds)
-        {
-            var ids = new HashSet<string>(instanceIds, StringComparer.OrdinalIgnoreCase);
-            var rss = this.LoadState().RssAdapters;
-            return this.RestoreAsync((path, name) => this.InstanceIdOf(path, name, rss) is string id && ids.Contains(id));
-        }
+        public Task<InterruptWriteResult> RestoreAsync(IReadOnlyCollection<string> instanceIds) => this.RestoreAsync(instanceIds, rssValues: false);
+
+        public Task<InterruptWriteResult> RestoreRssAsync(IReadOnlyCollection<string> instanceIds) => this.RestoreAsync(instanceIds, rssValues: true);
 
         public Task<InterruptWriteResult> RestoreAllAsync() => this.RestoreAsync(IsManagedEntry);
 
         public IReadOnlyCollection<string> GetManagedInstanceIds() =>
-            this.InstanceIds(entry => entry.Current == entry.Written);
+            this.InstanceIds(entry => !IsRssPath(entry.Path) && entry.Current == entry.Written);
+
+        public IReadOnlyCollection<string> GetManagedRssInstanceIds() =>
+            this.InstanceIds(entry => IsRssPath(entry.Path) && entry.Current == entry.Written);
 
         public IReadOnlyCollection<string> GetResetInstanceIds() => this.IntendedEntries(this.TryLoadJournal())
             .Where(item => IsReset(item.Entry))
@@ -573,6 +573,16 @@ namespace ThreadPilot.Services
         internal static bool IsManagedEntry(string path, string name) =>
             (path.StartsWith(EnumPath, StringComparison.OrdinalIgnoreCase) && path.Contains(InterruptManagement, StringComparison.OrdinalIgnoreCase))
             || (path.StartsWith(ClassPath, StringComparison.OrdinalIgnoreCase) && (name == RssBaseName || name == RssMaxName));
+
+        // A network adapter can hold both interrupt values (under Enum) and RSS values (under Class): each is shown and restored on its own.
+        private static bool IsRssPath(string path) => path.StartsWith(ClassPath, StringComparison.OrdinalIgnoreCase);
+
+        private Task<InterruptWriteResult> RestoreAsync(IReadOnlyCollection<string> instanceIds, bool rssValues)
+        {
+            var ids = new HashSet<string>(instanceIds, StringComparer.OrdinalIgnoreCase);
+            var rss = this.LoadState().RssAdapters;
+            return this.RestoreAsync((path, name) => IsRssPath(path) == rssValues && this.InstanceIdOf(path, name, rss) is string id && ids.Contains(id));
+        }
 
         private static InterruptWriteResult NotAdministrator() =>
             new(false, [UiText.Text("Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator", "ThreadPilot must run as administrator to change interrupt settings.")]);
