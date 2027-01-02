@@ -10,6 +10,8 @@ Version 1.12.0 was prepared but not published. Coming from 1.11.0 you also get e
 - **Interrupt layout ordered by a measurement** of your cores.
 - **Power mode for Modern Standby laptops**, also per rule.
 - **Processes worth checking** can be marked in the list. Off by default, nothing leaves your PC.
+- **A new black, white and grey look** in both themes, tray menu included. Colour stays where it carries information.
+- **Lighter in the tray:** no CPU spent on animations nobody sees, and a much smaller working set.
 - **Memory no longer grows** while ThreadPilot stays open. Each program started or closed on the PC used to leave about 40 KB behind.
 
 ## Security
@@ -24,7 +26,7 @@ Version 1.12.0 was prepared but not published. Coming from 1.11.0 you also get e
 
 ## Rules
 
-- One table under a processor header: cores, CPU priority and plan at a glance. Blue marks only what is in force now.
+- One table under a processor header: cores, CPU priority and plan at a glance. Only what is in force now stands out.
 - Programs that change the power plan are listed in order of precedence. Move them by dragging or with Alt+Up and Alt+Down.
 - Optional, per rule:
   - **CPU load condition**: the CPU priority applies only under sustained load. Preview mode, the default, only records when it would act ([details](https://github.com/PrimeBuild-pc/ThreadPilot/blob/main/docs/cli.md#cpu-load-condition)).
@@ -44,6 +46,7 @@ Version 1.12.0 was prepared but not published. Coming from 1.11.0 you also get e
 ## Processes
 
 - **Filters > Highlight processes to check** marks, for example, a Windows process name outside its folder or an invalid signature, and says why. It is not an antivirus: it does not stop, delete or upload anything. You can trust a file, and stop trusting it.
+- Network and disk rates and graphs update every second by default, and the interval can be chosen in Settings.
 - **Sort by** works after a column header was clicked ([#244](https://github.com/PrimeBuild-pc/ThreadPilot/issues/244)).
 
 ## Interrupts
@@ -88,6 +91,8 @@ Version 1.12.0 was prepared but not published. Coming from 1.11.0 you also get e
 
 ## Languages and accessibility
 
+- `tp assoc` shows and sets the Windows power mode of a rule with `--power-mode`.
+- The capture comparison window says that frame generation changes what its numbers mean.
 - Changing the language updates the texts that used to wait for a restart. Activity and the Diagnostics timeline are translated too.
 - Screen readers read the name of each row in the lists, and keyboard focus stays inside dialogs.
 - Interrupts, Diagnostics and Activity rearrange in small windows and at high display scaling.
