@@ -5,6 +5,10 @@ All notable changes to this project are documented in this file.
 ## v1.13.0 - Rules, power plans and settings redesigned, slow frames explained
 
 - The app is black, white and grey in the dark and the light theme: switches, checkboxes, buttons, selections and marks no longer take the Windows accent colour or blue. Colour stays where it carries information: warnings and errors, mask colours, the network and disk graphs and the two captures of a comparison.
+- In the tray ThreadPilot no longer spends CPU on animations nobody sees, and it trims its working set again after 30 seconds and then every 5 minutes.
+- Processes: network and disk rates and graphs update every second by default; the interval can be chosen in Settings.
+- The tray menu uses the same colors as the main window in the dark and the light theme.
+- `tp assoc` shows and sets the Windows power mode of a rule with `--power-mode`.
 - The capture comparison window says that frame generation changes what its numbers mean: compare runs with the same frame generation setting.
 - Activity lists the power plan changes made by rules: the plan set for a program, the plan put back when no rule asks for another one, and a change Windows refused.
 - Activity and the Diagnostics timeline are now in your language, including the Severity column. Entries written before the language was changed keep their text. Technical details (process ID, rule ID, path) stay in English.
