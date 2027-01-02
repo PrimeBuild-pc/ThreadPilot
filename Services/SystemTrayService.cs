@@ -770,20 +770,12 @@ namespace ThreadPilot.Services
                 borderColor = SystemColors.MenuText;
                 disabledColor = SystemColors.GrayText;
             }
-            else if (this.isDarkTheme)
-            {
-                // Force stable dark palette for WinForms tray menu even if XAML resources are unavailable.
-                backgroundColor = Color.FromArgb(28, 28, 30);
-                foregroundColor = Color.FromArgb(232, 232, 232);
-                selectionColor = Color.FromArgb(60, 60, 64);
-                borderColor = Color.FromArgb(74, 74, 79);
-                disabledColor = Color.FromArgb(132, 132, 136);
-            }
             else
             {
-                backgroundColor = ResolveColorFromResource("SurfaceAltBrush", SystemColors.Menu);
+                // Same resources as the main window, so the menu follows both themes.
+                backgroundColor = ResolveColorFromResource("AppBackgroundBrush", SystemColors.Menu);
                 foregroundColor = ResolveColorFromResource("TextPrimaryBrush", SystemColors.MenuText);
-                selectionColor = ResolveColorFromResource("SoftSelectionBackgroundBrush", Color.FromArgb(224, 233, 243));
+                selectionColor = ResolveColorFromResource("SoftSelectionBackgroundBrush", SystemColors.ControlLight);
                 borderColor = ResolveColorFromResource("BorderBrush", SystemColors.ControlDark);
                 disabledColor = ResolveColorFromResource("TextDisabledBrush", SystemColors.GrayText);
             }
@@ -817,12 +809,22 @@ namespace ThreadPilot.Services
                     menuItem.DropDown.Renderer = renderer;
                     menuItem.DropDown.BackColor = backColor;
                     menuItem.DropDown.ForeColor = foreColor;
+                    menuItem.DropDown.Opened -= RoundDropDownCorners;
+                    menuItem.DropDown.Opened += RoundDropDownCorners;
 
                     if (menuItem.DropDownItems.Count > 0)
                     {
                         ApplyMenuItemTheme(menuItem.DropDownItems, renderer, backColor, foreColor, disabledColor);
                     }
                 }
+            }
+        }
+
+        private static void RoundDropDownCorners(object? sender, EventArgs e)
+        {
+            if (sender is ToolStripDropDown dropDown)
+            {
+                DwmHelper.RoundPopupCorners(dropDown.Handle);
             }
         }
 
