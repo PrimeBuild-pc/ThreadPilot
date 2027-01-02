@@ -1580,6 +1580,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: נדרש לפחות מעבד RSS אחד.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: מנהל ההתקן אינו חושף את {1}.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: לא קיים, ההגדרות שלו נשארו כפי שהן.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">סקריפט ביטול (פועל ללא ThreadPilot, גם במצב בטוח)</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">השינוי הראשון בפסיקות יוצר סקריפט שמחזיר את הערכים המקוריים. הרץ אותו במסוף שנפתח כמנהל (הוסף -DryRun לצפייה בשינויים בלבד), ואז הפעל מחדש את Windows.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">יומן הביטול והסקריפט אינם מסונכרנים.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">צור את הסקריפט מחדש</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">העתק פקודה</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">אפס יומן</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">הפקודה הועתקה.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">להשליך את הערכים המקוריים שנרשמו? הערכים הנוכחיים יהפכו למקוריים שהסקריפט משחזר. לא ניתן לבטל פעולה זו.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">לא ניתן היה לשמור את סקריפט הביטול ({0}), ולכן לא בוצע שינוי.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">יש להפעיל את ThreadPilot כמנהל מערכת כדי לשנות הגדרות פסיקה.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">מחשבים עם יותר מ-64 מעבדים לוגיים אינם נתמכים.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows סירב לשינוי ({0}). הערכים שנכתבו בשלב זה שוחזרו.</sys:String>

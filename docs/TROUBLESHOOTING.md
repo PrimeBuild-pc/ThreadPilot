@@ -100,6 +100,23 @@ A rule with **Let Windows apply the priority when ThreadPilot is closed** writes
 - Some antivirus and anti-cheat software treats this registry location as suspicious. A game may also change its own priority afterwards.
 - Turning the option or the rule off, removing the rule and uninstalling ThreadPilot (with Windows recovery) remove the values. If ThreadPilot was deleted without its uninstaller, or uninstalled keeping Windows changes, delete those two values by hand with Registry Editor. ThreadPilot lists the file names it wrote under `HKLM\SOFTWARE\ThreadPilot\WindowsPriorityRules`.
 
+## Undo Interrupt Changes Without ThreadPilot
+
+Every interrupt change (MSI, interrupt core, RSS) rewrites `%AppData%\ThreadPilot\undo-interrupts.ps1`, which holds the values found before ThreadPilot first changed them. The Interrupts page shows its path and the command to copy. It does not need ThreadPilot, so it also works after an uninstall that kept app data, or from Safe Mode.
+
+From a terminal opened as administrator:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:APPDATA\ThreadPilot\undo-interrupts.ps1" -DryRun
+```
+
+`-DryRun` lists what would be restored and writes nothing. Run the same command without it to restore, then restart Windows. The script reads every value back, prints PASS, SKIP or FAIL per device and exits with 1 when a value could not be restored. Running it twice is safe.
+
+- The originals are kept in `interrupt_journal.json` next to the script. Only **Reset journal** on the Interrupts page drops them.
+- Devices disabled from ThreadPilot are not part of the script: use **Restore all interrupt changes** on the Interrupts page, or Device Manager.
+- The script is in your user folder and you run it as administrator: read it first if other programs or people can write there.
+- Uninstalling ThreadPilot and removing app data removes the script too. Copy it elsewhere first if you want to keep it.
+
 ## Uninstall Details
 
 - **Unattended Setup removal:** run the registered uninstaller with `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`. It restores tracked Windows changes and removes app data by default. Add `/PURGEDATA=0` to keep app data or `/RESTOREWINDOWS=0` to keep Windows changes. Warnings are written to `%WINDIR%\Temp\ThreadPilot-uninstall-*\cleanup.log`.

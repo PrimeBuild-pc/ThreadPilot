@@ -13,10 +13,21 @@ public sealed class InterruptTweakServiceTests : IDisposable
     private const string WifiClass = @"SYSTEM\CurrentControlSet\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\0002";
     private const string GpuId = @"PCI\VEN_1002&DEV_73A5\4&1";
 
-    private readonly string statePath = Path.Combine(Path.GetTempPath(), $"tp-irq-{Guid.NewGuid():N}.json");
+    private const string NicId = @"PCI\VEN_10EC&DEV_8125\4&2";
+    private const string WifiId = @"PCI\VEN_8086&DEV_2725\4&3";
+
+    // The journal and the undo script are written next to the state file, so each test has its own folder.
+    private readonly string folder = Directory.CreateTempSubdirectory("tp-irq-").FullName;
+    private readonly string statePath;
     private readonly FakeRegistry registry = new();
 
-    public void Dispose() => File.Delete(this.statePath);
+    public InterruptTweakServiceTests() => this.statePath = Path.Combine(this.folder, "state.json");
+
+    private string JournalPath => Path.Combine(this.folder, "interrupt_journal.json");
+
+    private string ScriptPath => Path.Combine(this.folder, "undo-interrupts.ps1");
+
+    public void Dispose() => Directory.Delete(this.folder, recursive: true);
 
     [Fact]
     public void MaskBecomesEightLittleEndianBytes()
@@ -56,7 +67,7 @@ public sealed class InterruptTweakServiceTests : IDisposable
         this.registry.FailOn = (WifiClass, InterruptTweakService.RssBaseName);
         var service = this.Create();
 
-        var result = await service.ApplyRssAsync([new RssChange(Nic(NicClass), 2, null), new RssChange(Nic(WifiClass, "wifi"), 3, null)]);
+        var result = await service.ApplyRssAsync([new RssChange(Nic(NicClass), 2, null), new RssChange(Nic(WifiClass, WifiId), 3, null)]);
 
         Assert.False(result.Success);
         Assert.Equal(new RegValue("0", RegistryValueKind.DWord), this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)]);
@@ -83,11 +94,11 @@ public sealed class InterruptTweakServiceTests : IDisposable
         this.registry.Write(policy, "DevicePolicy", 4, RegistryValueKind.DWord);
         this.registry.Write(@"SYSTEM\Other", "Tweak", 1, RegistryValueKind.DWord);
 
-        Assert.Equal(new HashSet<string> { "nic", GpuId }, service.GetManagedInstanceIds().ToHashSet());
+        Assert.Equal(new HashSet<string> { NicId, GpuId }, service.GetManagedInstanceIds().ToHashSet());
         Assert.Empty(service.GetResetInstanceIds());
 
         this.registry.Values.Remove((policy, "DevicePolicy")); // driver update recreated the key
-        Assert.Equal(["nic"], service.GetManagedInstanceIds());
+        Assert.Equal([NicId], service.GetManagedInstanceIds());
         Assert.Equal([GpuId], service.GetResetInstanceIds());
 
         this.registry.Values[(policy, "DevicePolicy")] = new("2", RegistryValueKind.DWord); // neither the original nor ours
@@ -140,7 +151,7 @@ public sealed class InterruptTweakServiceTests : IDisposable
         Assert.True((await service.ReapplyAsync([], [Nic(NicClass)])).Success);
         Assert.Equal("2", this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)].Text);
 
-        await service.RestoreAsync(["nic"]);
+        await service.RestoreAsync([NicId]);
         Assert.Equal("0", this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)].Text);
     }
 
@@ -160,13 +171,13 @@ public sealed class InterruptTweakServiceTests : IDisposable
         this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)] = new("0", RegistryValueKind.DWord);
         this.registry.Values[(WifiClass, InterruptTweakService.RssBaseName)] = new("0", RegistryValueKind.DWord);
         var service = this.Create();
-        await service.ApplyRssAsync([new RssChange(Nic(NicClass), 2, null), new RssChange(Nic(WifiClass, "wifi") with { BaseProcessorMax = 63 }, 40, null)]);
+        await service.ApplyRssAsync([new RssChange(Nic(NicClass), 2, null), new RssChange(Nic(WifiClass, WifiId) with { BaseProcessorMax = 63 }, 40, null)]);
         this.registry.Values.Remove((policy, "DevicePolicy"));
         this.registry.Values.Remove((usbPolicy, "DevicePolicy"));
         this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)] = new("0", RegistryValueKind.DWord);
         this.registry.Values[(WifiClass, InterruptTweakService.RssBaseName)] = new("0", RegistryValueKind.DWord);
 
-        var result = await service.ReapplyAsync([Gpu()], [Nic(NicClass), Nic(WifiClass, "wifi") with { BaseProcessorMax = 63 }]);
+        var result = await service.ReapplyAsync([Gpu()], [Nic(NicClass), Nic(WifiClass, WifiId) with { BaseProcessorMax = 63 }]);
 
         Assert.True(result.Success);
         Assert.Equal(3, result.Failures.Count);
@@ -206,7 +217,7 @@ public sealed class InterruptTweakServiceTests : IDisposable
 
         Assert.False((await service.ReapplyAsync([], [Nic(NicClass)])).Success);
         Assert.Equal("0", this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)].Text);
-        Assert.Equal(["nic"], service.GetResetInstanceIds());
+        Assert.Equal([NicId], service.GetResetInstanceIds());
 
         Assert.True((await service.ReapplyAsync([], [Nic(NicClass)])).Success);
         Assert.Equal("2", this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)].Text);
@@ -316,7 +327,209 @@ public sealed class InterruptTweakServiceTests : IDisposable
         Assert.Equal(new RegValue("0", RegistryValueKind.DWord), this.registry.Values[(path, "MSISupported")]);
     }
 
-    private static NetworkRssInfo Nic(string classKey, string id = "nic") =>
+    [Fact]
+    public async Task JournalKeepsTheFirstOriginalUntilItIsReset()
+    {
+        var msi = InterruptTweakService.MsiPath(GpuId);
+        this.registry.Values[(msi, "MSISupported")] = new("0", RegistryValueKind.DWord);
+        this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)] = new("0", RegistryValueKind.String);
+        var service = this.Create();
+        await service.ApplyAsync([new InterruptChange(Gpu(), 1UL << 3, true)]);
+        await service.ApplyRssAsync([new RssChange(Nic(NicClass), 2, null)]);
+
+        // Another tool changes a value, then ThreadPilot writes it again.
+        this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)] = new("5", RegistryValueKind.String);
+        await service.ApplyRssAsync([new RssChange(Nic(NicClass), 4, null)]);
+
+        var rss = this.Journaled(NicId, InterruptTweakService.RssBaseName);
+        Assert.Equal(new RegValue("0", RegistryValueKind.String), rss.Original);
+        Assert.Equal(new RegValue("4", RegistryValueKind.String), rss.Written);
+        Assert.Equal(new RegValue("0", RegistryValueKind.DWord), this.Journaled(GpuId, "MSISupported").Original);
+        Assert.Null(this.Journaled(GpuId, "AssignmentSetOverride").Original.Text);
+        Assert.Equal("0800000000000000", this.Journaled(GpuId, "AssignmentSetOverride").Written?.Text);
+
+        // Restoring in the app removes what is written, never the recorded original.
+        Assert.True((await service.RestoreAllAsync()).Success);
+        Assert.Null(this.Journaled(NicId, InterruptTweakService.RssBaseName).Written);
+        Assert.Equal("0", this.Journaled(NicId, InterruptTweakService.RssBaseName).Original.Text);
+
+        Assert.True((await service.ResetUndoJournalAsync()).Success);
+        Assert.Equal(InterruptUndoState.NoChanges, service.GetUndoStatus().State);
+        this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)] = new("5", RegistryValueKind.String);
+        await service.ApplyRssAsync([new RssChange(Nic(NicClass), 2, null)]);
+        Assert.Equal("5", this.Journaled(NicId, InterruptTweakService.RssBaseName).Original.Text);
+    }
+
+    [Fact]
+    public async Task NothingIsWrittenWhenTheUndoScriptCannotBeSaved()
+    {
+        Directory.CreateDirectory(this.ScriptPath);
+        this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)] = new("0", RegistryValueKind.DWord);
+
+        var result = await this.Create().ApplyRssAsync([new RssChange(Nic(NicClass), 2, null)]);
+
+        Assert.False(result.Success);
+        Assert.Equal("0", this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)].Text);
+    }
+
+    [Fact]
+    public async Task UndoStatusReportsAStaleScriptAndADamagedJournal()
+    {
+        this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)] = new("0", RegistryValueKind.DWord);
+        var service = this.Create();
+        Assert.Equal(InterruptUndoState.NoChanges, service.GetUndoStatus().State);
+        await service.ApplyRssAsync([new RssChange(Nic(NicClass), 2, null)]);
+        Assert.Equal(new InterruptUndoStatus(InterruptUndoState.Ready, this.ScriptPath), service.GetUndoStatus());
+
+        File.AppendAllText(this.ScriptPath, "# edited");
+        Assert.Equal(InterruptUndoState.OutOfSync, service.GetUndoStatus().State);
+        Assert.True((await service.RegenerateUndoScriptAsync()).Success);
+        Assert.Equal(InterruptUndoState.Ready, service.GetUndoStatus().State);
+
+        File.WriteAllText(this.JournalPath, "{ broken");
+        Assert.Equal(InterruptUndoState.OutOfSync, service.GetUndoStatus().State);
+        Assert.False((await service.ApplyRssAsync([new RssChange(Nic(NicClass), 3, null)])).Success);
+        Assert.False((await service.RegenerateUndoScriptAsync()).Success);
+        Assert.Equal("{ broken", File.ReadAllText(this.JournalPath));
+        Assert.Equal("2", this.registry.Values[(NicClass, InterruptTweakService.RssBaseName)].Text);
+    }
+
+    [Fact]
+    public void ChangesMadeBeforeTheJournalExistedAreSeededWithTheirOriginals()
+    {
+        var policy = InterruptTweakService.AffinityPolicyPath(GpuId);
+        this.registry.Write(policy, "DevicePolicy", 4, RegistryValueKind.DWord);
+
+        Assert.Equal(InterruptUndoState.Ready, this.Create().GetUndoStatus().State);
+        Assert.Null(this.Journaled(GpuId, "DevicePolicy").Original.Text);
+        Assert.Contains("DevicePolicy", File.ReadAllText(this.ScriptPath));
+    }
+
+    [Theory]
+    [InlineData(GpuId, @"SYSTEM\CurrentControlSet\Services\Tcpip", "Start", "1")]
+    [InlineData(GpuId, @"SYSTEM\CurrentControlSet\Enum\PCI\VEN_1\1\Device Parameters\Interrupt Management\Affinity Policy", "DevicePolicy", "1")]
+    [InlineData(GpuId, NicClass, "DriverDesc", "1")]
+    [InlineData("x\r\ny\\z", NicClass, "*RssBaseProcNumber", "1")]
+    [InlineData(NicId, NicClass, "*RssBaseProcNumber", "1; Stop-Computer")]
+    public void JournalRefusesWhatTheScriptMustNotWrite(string id, string path, string name, string data)
+    {
+        var journal = new InterruptUndoJournal([]);
+        Assert.Throws<InvalidOperationException>(() => journal.RecordOriginal(id, "x", path, name, new(data, RegistryValueKind.DWord)));
+
+        // A journal edited on disk is checked again before it becomes a script.
+        journal.Devices.Add(new InterruptJournalDevice(id, "x", [new(path, name, new(data, RegistryValueKind.DWord), null)]));
+        Assert.Throws<InvalidOperationException>(() => journal.ToScript());
+    }
+
+    [Fact]
+    public void UndoScriptRestoresReadsBackAndReportsEachDevice()
+    {
+        const string GoneId = @"PCI\VEN_1022&DEV_43EE\5&1";
+        var affinity = InterruptTweakService.AffinityPolicyPath(GpuId);
+        var msi = InterruptTweakService.MsiPath(GpuId);
+        const string HostileName = "GPU' ; throw 'injected' # \u2019$(throw 'x')\r\nthrow 'newline'";
+        var journal = new InterruptUndoJournal([]);
+        journal.RecordOriginal(GpuId, HostileName, msi, "MSISupported", new("0", RegistryValueKind.DWord));
+        journal.RecordOriginal(GpuId, HostileName, affinity, "DevicePolicy", default);
+        journal.RecordOriginal(GpuId, HostileName, affinity, "AssignmentSetOverride", new("1000000000000000", RegistryValueKind.Binary));
+        journal.RecordOriginal(NicId, "NIC", NicClass, InterruptTweakService.RssBaseName, new("0", RegistryValueKind.String));
+        journal.RecordOriginal(GoneId, "USB", InterruptTweakService.MsiPath(GoneId), "MSISupported", new("1", RegistryValueKind.DWord));
+
+        // The real script, pointed at a throwaway key instead of HKLM and told it is elevated.
+        var sandbox = $@"Software\ThreadPilotTests\{Guid.NewGuid():N}";
+        var script = journal.ToScript()
+            .Replace("[Microsoft.Win32.RegistryKey]::OpenBaseKey([Microsoft.Win32.RegistryHive]::LocalMachine, [Microsoft.Win32.RegistryView]::Registry64)", $"[Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('{sandbox}', $true)")
+            .Replace("if (-not $DryRun -and -not $admin)", "if ($false)");
+        Assert.Contains(sandbox, script);
+        File.WriteAllText(this.ScriptPath, script, new System.Text.UTF8Encoding(true));
+
+        using var root = Registry.CurrentUser.CreateSubKey(sandbox);
+        try
+        {
+            using (var key = root.CreateSubKey(msi))
+            {
+                key.SetValue("MSISupported", 1, RegistryValueKind.DWord);
+                key.SetValue("MessageNumberLimit", 8, RegistryValueKind.DWord);
+            }
+
+            using (var key = root.CreateSubKey(affinity))
+            {
+                key.SetValue("DevicePolicy", 4, RegistryValueKind.DWord);
+                key.SetValue("AssignmentSetOverride", new byte[] { 8, 0, 0, 0, 0, 0, 0, 0 }, RegistryValueKind.Binary);
+            }
+
+            using (var key = root.CreateSubKey(NicClass))
+            {
+                key.SetValue("DeviceInstanceID", NicId);
+                key.SetValue(InterruptTweakService.RssBaseName, "2");
+            }
+
+            var (dryCode, dryOutput) = this.RunScript("-DryRun");
+            Assert.True(dryCode == 0, dryOutput);
+            Assert.Contains("PLAN  ", dryOutput);
+            Assert.Equal(1, Value(msi, "MSISupported"));
+            Assert.Equal("2", Value(NicClass, InterruptTweakService.RssBaseName));
+
+            var (code, output) = this.RunScript();
+            Assert.True(code == 0, output);
+            Assert.Equal(0, Value(msi, "MSISupported"));
+            Assert.Equal(8, Value(msi, "MessageNumberLimit"));
+            Assert.Null(Value(affinity, "DevicePolicy"));
+            Assert.Equal(new byte[] { 0x10, 0, 0, 0, 0, 0, 0, 0 }, Value(affinity, "AssignmentSetOverride"));
+            Assert.Equal("0", Value(NicClass, InterruptTweakService.RssBaseName));
+            Assert.Contains("PASS  GPU", output);
+            Assert.Contains($"PASS  NIC [{NicId}]", output);
+            Assert.Contains($"SKIP  USB [{GoneId}]", output);
+
+            var (againCode, again) = this.RunScript();
+            Assert.True(againCode == 0, again);
+            Assert.Contains($"PASS  NIC [{NicId}]", again);
+
+            // A value that cannot be restored fails its device and the exit code.
+            File.WriteAllText(this.ScriptPath, script.Replace("Name = 'MSISupported'; Kind = 'DWord'; Value = '0'", "Name = 'MSISupported'; Kind = 'DWord'; Value = 'zero'"), new System.Text.UTF8Encoding(true));
+            var (failCode, failed) = this.RunScript();
+            Assert.True(failCode == 1, failed);
+            Assert.Contains("FAIL  GPU", failed);
+            Assert.Contains($"PASS  NIC [{NicId}]", failed);
+        }
+        finally
+        {
+            Registry.CurrentUser.DeleteSubKeyTree(sandbox, throwOnMissingSubKey: false);
+        }
+
+        object? Value(string path, string name)
+        {
+            using var key = root.OpenSubKey(path);
+            return key?.GetValue(name);
+        }
+    }
+
+    private (int ExitCode, string Output) RunScript(params string[] arguments)
+    {
+        var start = new System.Diagnostics.ProcessStartInfo(Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe"))
+        {
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+        };
+        foreach (var argument in new[] { "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", this.ScriptPath }.Concat(arguments))
+        {
+            start.ArgumentList.Add(argument);
+        }
+
+        // A PowerShell 7 parent leaves a module path that Windows PowerShell cannot load from.
+        start.Environment.Remove("PSModulePath");
+        using var process = System.Diagnostics.Process.Start(start)!;
+        var error = process.StandardError.ReadToEndAsync();
+        var output = process.StandardOutput.ReadToEnd();
+        process.WaitForExit();
+        return (process.ExitCode, output + error.Result);
+    }
+
+    private InterruptJournalValue Journaled(string id, string name) =>
+        System.Text.Json.JsonSerializer.Deserialize<InterruptUndoJournal>(File.ReadAllText(this.JournalPath))!
+            .Devices.Single(device => device.InstanceId == id).Values.Single(value => value.Name == name);
+
+    private static NetworkRssInfo Nic(string classKey, string id = NicId) =>
         new(id, id, classKey, Connected: true, Enabled: true, BaseProcessor: 0, MaxProcessors: null, BaseProcessorMin: 0, BaseProcessorMax: 7);
 
     private static InterruptDevice Gpu() =>

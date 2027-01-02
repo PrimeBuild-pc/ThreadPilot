@@ -1580,6 +1580,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}：至少需要一個 RSS 處理器。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}：驅動程式未提供 {1}。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}：裝置不存在，其設定保持不變。</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">復原指令碼（不需 ThreadPilot，安全模式下也可使用）</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">首次變更中斷設定時會產生還原原始值的指令碼。請在以系統管理員身分開啟的終端機中執行（加上 -DryRun 僅檢視變更），然後重新啟動 Windows。</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">復原記錄與指令碼不一致。</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">重新產生指令碼</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">複製命令</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">重設記錄</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">已複製命令。</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">要捨棄已記錄的原始值嗎？目前的值會成為指令碼還原的原始值。此動作無法復原。</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">無法儲存復原指令碼（{0}），因此未做任何變更。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot 必須以系統管理員身分執行，才能變更中斷設定。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">不支援超過 64 個邏輯處理器的電腦。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows 拒絕了變更（{0}）。此步驟寫入的值已復原。</sys:String>

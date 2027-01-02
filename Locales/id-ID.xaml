@@ -1580,6 +1580,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: diperlukan minimal satu prosesor RSS.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: driver tidak menyediakan {1}.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: tidak ada, pengaturannya dibiarkan apa adanya.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">Skrip pembatalan (berfungsi tanpa ThreadPilot, juga di Mode Aman)</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">Perubahan interupsi pertama membuat skrip yang mengembalikan nilai asli. Jalankan di terminal yang dibuka sebagai administrator (tambahkan -DryRun untuk hanya melihat perubahan), lalu mulai ulang Windows.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">Jurnal pembatalan dan skrip tidak sinkron.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">Buat ulang skrip</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">Salin perintah</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">Atur ulang jurnal</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">Perintah disalin.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">Buang nilai asli yang tercatat? Nilai yang ada sekarang menjadi nilai asli yang dipulihkan skrip. Ini tidak dapat dibatalkan.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">Skrip pembatalan tidak dapat disimpan ({0}), jadi tidak ada yang diubah.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot harus dijalankan sebagai administrator untuk mengubah pengaturan interupsi.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">PC dengan lebih dari 64 prosesor logis tidak didukung.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows menolak perubahan ({0}). Nilai yang ditulis pada langkah ini telah dikembalikan.</sys:String>

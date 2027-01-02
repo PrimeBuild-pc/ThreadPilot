@@ -197,6 +197,19 @@ namespace ThreadPilot.Models
         Measured,
     }
 
+    public enum InterruptUndoState
+    {
+        /// <summary>ThreadPilot has changed nothing, or the journal was reset.</summary>
+        NoChanges,
+
+        Ready,
+
+        /// <summary>The script is missing or differs from the journal, or the journal cannot be read.</summary>
+        OutOfSync,
+    }
+
+    public readonly record struct InterruptUndoStatus(InterruptUndoState State, string ScriptPath);
+
     public enum DeviceControlAction
     {
         Enable,

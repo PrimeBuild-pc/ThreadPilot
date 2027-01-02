@@ -1698,6 +1698,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: se necesita al menos un procesador RSS.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: el controlador no expone {1}.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: no está presente, su configuración se dejó como está.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">Script para deshacer (funciona sin ThreadPilot, también en modo seguro)</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">El primer cambio de interrupciones crea un script que restaura los valores originales. Ejecútalo en un terminal abierto como administrador (añade -DryRun para solo ver los cambios) y reinicia Windows.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">El registro para deshacer y el script no coinciden.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">Regenerar script</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">Copiar comando</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">Restablecer registro</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">Comando copiado.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">¿Descartar los valores originales guardados? Los valores actuales pasan a ser los originales que restaura el script. No se puede deshacer.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">No se pudo guardar el script para deshacer ({0}), así que no se ha cambiado nada.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot debe ejecutarse como administrador para cambiar los ajustes de interrupciones.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">No se admiten PC con más de 64 procesadores lógicos.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows rechazó el cambio ({0}). Los valores escritos en este paso se han restituido.</sys:String>

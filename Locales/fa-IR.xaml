@@ -1580,6 +1580,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: دست‌کم یک پردازنده RSS لازم است.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: درایور {1} را ارائه نمی‌کند.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: موجود نیست، تنظیماتش دست‌نخورده ماند.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">اسکریپت واگرد (بدون ThreadPilot و در حالت امن هم کار می‌کند)</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">نخستین تغییر وقفه‌ها اسکریپتی می‌سازد که مقادیر اصلی را برمی‌گرداند. آن را در پایانه‌ای با دسترسی مدیر اجرا کنید (برای فقط دیدن تغییرات -DryRun را بیفزایید) و سپس Windows را راه‌اندازی مجدد کنید.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">گزارش واگرد و اسکریپت هماهنگ نیستند.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">ساخت دوباره اسکریپت</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">کپی دستور</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">بازنشانی گزارش</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">دستور کپی شد.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">مقادیر اصلی ثبت‌شده دور ریخته شود؟ مقادیر کنونی به مقادیر اصلی‌ای تبدیل می‌شوند که اسکریپت بازیابی می‌کند. این کار برگشت‌پذیر نیست.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">اسکریپت واگرد ذخیره نشد ({0})، بنابراین چیزی تغییر نکرد.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">برای تغییر تنظیمات وقفه باید ThreadPilot را با دسترسی مدیر اجرا کنید.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">رایانه‌های دارای بیش از 64 پردازنده منطقی پشتیبانی نمی‌شوند.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows تغییر را نپذیرفت ({0}). مقدارهای نوشته‌شده در این مرحله بازگردانده شدند.</sys:String>

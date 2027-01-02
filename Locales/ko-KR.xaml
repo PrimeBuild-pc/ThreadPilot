@@ -1580,6 +1580,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: RSS 프로세서가 하나 이상 필요합니다.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: 드라이버가 {1}을(를) 제공하지 않습니다.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: 장치가 없어 설정을 그대로 두었습니다.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">되돌리기 스크립트 (ThreadPilot 없이, 안전 모드에서도 작동)</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">첫 번째 인터럽트 변경 시 원래 값으로 되돌리는 스크립트가 만들어집니다. 관리자 권한 터미널에서 실행한 뒤(-DryRun을 추가하면 변경 내용만 표시) Windows를 다시 시작하세요.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">되돌리기 기록과 스크립트가 일치하지 않습니다.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">스크립트 다시 생성</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">명령 복사</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">기록 초기화</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">명령을 복사했습니다.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">기록된 원래 값을 버릴까요? 지금의 값이 스크립트가 복원하는 원래 값이 됩니다. 이 작업은 되돌릴 수 없습니다.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">되돌리기 스크립트를 저장할 수 없어({0}) 아무것도 변경하지 않았습니다.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">인터럽트 설정을 변경하려면 ThreadPilot을 관리자 권한으로 실행해야 합니다.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">논리 프로세서가 64개를 넘는 PC는 지원하지 않습니다.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows가 변경을 거부했습니다({0}). 이 단계에서 쓴 값은 되돌렸습니다.</sys:String>

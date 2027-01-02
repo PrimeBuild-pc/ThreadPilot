@@ -1580,6 +1580,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: é necessário pelo menos um processador RSS.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: o driver não expõe {1}.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: não está presente, suas configurações foram mantidas como estão.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">Script para desfazer (funciona sem o ThreadPilot, também no modo de segurança)</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">A primeira alteração de interrupções cria um script que restaura os valores originais. Execute-o em um terminal aberto como administrador (use -DryRun para apenas ver as alterações) e reinicie o Windows.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">O registro para desfazer e o script estão fora de sincronia.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">Gerar script novamente</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">Copiar comando</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">Redefinir registro</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">Comando copiado.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">Descartar os valores originais registrados? Os valores atuais passam a ser os originais que o script restaura. Não é possível desfazer.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">Não foi possível salvar o script para desfazer ({0}); nada foi alterado.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">O ThreadPilot precisa ser executado como administrador para alterar as configurações de interrupção.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">PCs com mais de 64 processadores lógicos não são compatíveis.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">O Windows recusou a alteração ({0}). Os valores gravados nesta etapa foram restaurados.</sys:String>

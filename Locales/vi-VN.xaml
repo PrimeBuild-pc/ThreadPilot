@@ -1580,6 +1580,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: cần ít nhất một bộ xử lý RSS.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: trình điều khiển không cung cấp {1}.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: không có mặt, cài đặt được giữ nguyên.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">Tập lệnh hoàn tác (chạy không cần ThreadPilot, cả trong Safe Mode)</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">Lần thay đổi ngắt đầu tiên sẽ tạo tập lệnh khôi phục giá trị gốc. Chạy nó trong terminal mở với quyền quản trị (thêm -DryRun để chỉ xem thay đổi), rồi khởi động lại Windows.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">Nhật ký hoàn tác và tập lệnh không đồng bộ.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">Tạo lại tập lệnh</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">Sao chép lệnh</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">Đặt lại nhật ký</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">Đã sao chép lệnh.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">Bỏ các giá trị gốc đã ghi? Giá trị hiện tại sẽ trở thành giá trị gốc mà tập lệnh khôi phục. Không thể hoàn tác.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">Không thể lưu tập lệnh hoàn tác ({0}), nên không có gì thay đổi.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot phải chạy với quyền quản trị viên để thay đổi thiết lập ngắt.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">Không hỗ trợ máy tính có hơn 64 bộ xử lý logic.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows từ chối thay đổi ({0}). Các giá trị đã ghi ở bước này đã được trả lại.</sys:String>
