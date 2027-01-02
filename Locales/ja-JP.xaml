@@ -2098,4 +2098,14 @@
     <sys:String x:Key="Activity_InterruptAffinity">割り込みアフィニティ</sys:String>
     <sys:String x:Key="Msg_GameSession_ReasonNoRecoveryData">復元用データを保存できません</sys:String>
     <sys:String x:Key="Msg_GameSession_EfficiencyUnreadable">効率モードを読み取れません: アクセス拒否または保護されたプロセス</sys:String>
+    <sys:String x:Key="InterruptsView_DeltaLegend">基準測定との差: 緑 = ドライバー処理が減少、灰色 = 増加したが以前の最多 CPU 未満 (処理がここへ移動)、赤 = それを超過。</sys:String>
+    <sys:String x:Key="Interrupts_HotBeforeFormat">以前: CPU {0} が {1:F1}%</sys:String>
+    <sys:String x:Key="Interrupts_VerdictImprovedFormat">現在ドライバー負荷が最も高いのは CPU {0} ({1:F1}%) で、基準のピーク {2:F1}% を下回っています。改善です。</sys:String>
+    <sys:String x:Key="Interrupts_RestartNeededFormat">Windows の再起動待ち: {0}。</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMon">LatencyMon で確認</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMonHint">別の遅延解析ツール LatencyMon を開きます。同意すれば先にインストールします。</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmInstallLatencyMon">Resplendence の LatencyMon はインストールされていません。winget でダウンロードしてインストールしますか? 独自のライセンスを持つ別のプログラムです (無料の Home Edition は個人利用向け)。「はい」を選ぶと同意したことになります。</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonInstalling">LatencyMon をインストールしています...</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonFailed">LatencyMon を開けませんでした: {0} resplendence.com/latencymon から入手できます。</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonOpened">LatencyMon を開きました。開始ボタンを押し、数分間いつもどおり PC を使ってから Drivers タブを確認してください。</sys:String>
 </ResourceDictionary>

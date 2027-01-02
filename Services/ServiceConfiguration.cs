@@ -178,6 +178,7 @@ namespace ThreadPilot.Services
             services.AddSingleton<IInterruptDiagnosticsService, InterruptDiagnosticsService>();
             services.AddSingleton<IDriverInterruptTracer, DriverInterruptTracer>();
             services.AddSingleton<ICoreLatencyMeter, CoreLatencyMeter>();
+            services.AddSingleton<ILatencyMonLauncher, LatencyMonLauncher>();
 
             // Keyboard shortcut service
             services.AddSingleton<IKeyboardShortcutService, KeyboardShortcutService>();

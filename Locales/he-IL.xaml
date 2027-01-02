@@ -2098,4 +2098,14 @@
     <sys:String x:Key="Activity_InterruptAffinity">זיקת פסיקות</sys:String>
     <sys:String x:Key="Msg_GameSession_ReasonNoRecoveryData">לא ניתן לשמור את נתוני השחזור</sys:String>
     <sys:String x:Key="Msg_GameSession_EfficiencyUnreadable">לא ניתן לקרוא את מצב היעילות: הגישה נדחתה או שהתהליך מוגן</sys:String>
+    <sys:String x:Key="InterruptsView_DeltaLegend">שינוי לעומת מדידת הייחוס: ירוק = פחות עבודת מנהלי התקנים, אפור = יותר אך מתחת למעבד העמוס ביותר הקודם (העבודה הועברה לכאן), אדום = מעליו.</sys:String>
+    <sys:String x:Key="Interrupts_HotBeforeFormat">לפני כן: CPU {0} ב-{1:F1}%</sys:String>
+    <sys:String x:Key="Interrupts_VerdictImprovedFormat">CPU {0} הוא כעת העמוס ביותר במנהלי התקנים, {1:F1}%, מתחת לשיא הייחוס {2:F1}%: זהו שיפור.</sys:String>
+    <sys:String x:Key="Interrupts_RestartNeededFormat">ממתין להפעלה מחדש של Windows: {0}.</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMon">בדיקה צולבת עם LatencyMon</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMonHint">פותח את LatencyMon, מנתח השהיות נפרד, ומתקין אותו קודם אם תסכים.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmInstallLatencyMon">LatencyMon של Resplendence אינו מותקן. להוריד ולהתקין אותו באמצעות winget? זו תוכנה נפרדת עם רישיון משלה (מהדורת Home החינמית מיועדת לשימוש אישי): בחירה ב'כן' מקבלת אותו.</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonInstalling">מתקין את LatencyMon...</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonFailed">לא ניתן לפתוח את LatencyMon: {0} אפשר להוריד אותו מ-resplendence.com/latencymon.</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonOpened">LatencyMon פתוח: לחץ על כפתור ההתחלה, השתמש במחשב כרגיל כמה דקות ואז בדוק את הלשונית Drivers.</sys:String>
 </ResourceDictionary>

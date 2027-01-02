@@ -2098,4 +2098,14 @@
     <sys:String x:Key="Activity_InterruptAffinity">Kesme benzeşimi</sys:String>
     <sys:String x:Key="Msg_GameSession_ReasonNoRecoveryData">kurtarma verileri kaydedilemedi</sys:String>
     <sys:String x:Key="Msg_GameSession_EfficiencyUnreadable">verimlilik modu okunamıyor: erişim reddedildi veya korumalı süreç</sys:String>
+    <sys:String x:Key="InterruptsView_DeltaLegend">Referans ölçüme göre değişim: yeşil = daha az sürücü işi, gri = daha fazla ama eski en yoğun CPU'nun altında (iş buraya taşındı), kırmızı = üstünde.</sys:String>
+    <sys:String x:Key="Interrupts_HotBeforeFormat">önce: CPU {0}, %{1:F1}</sys:String>
+    <sys:String x:Key="Interrupts_VerdictImprovedFormat">CPU {0} artık sürücüler için en yoğun: %{1:F1}, %{2:F1} olan referans zirvesinin altında. Bu bir iyileşme.</sys:String>
+    <sys:String x:Key="Interrupts_RestartNeededFormat">Windows'un yeniden başlatılması bekleniyor: {0}.</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMon">LatencyMon ile doğrula</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMonHint">Ayrı bir gecikme çözümleyicisi olan LatencyMon'u açar; onaylarsanız önce yükler.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmInstallLatencyMon">Resplendence LatencyMon yüklü değil. winget ile indirilip yüklensin mi? Kendi lisansı olan ayrı bir programdır (ücretsiz Home Edition kişisel kullanım içindir): Evet'i seçmek lisansı kabul eder.</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonInstalling">LatencyMon yükleniyor...</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonFailed">LatencyMon açılamadı: {0} resplendence.com/latencymon adresinden edinebilirsiniz.</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonOpened">LatencyMon açık: başlat düğmesine basın, birkaç dakika PC'yi her zamanki gibi kullanın, ardından Drivers sekmesine bakın.</sys:String>
 </ResourceDictionary>

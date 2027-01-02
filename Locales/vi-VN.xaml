@@ -2098,4 +2098,14 @@
     <sys:String x:Key="Activity_InterruptAffinity">Affinity ngắt</sys:String>
     <sys:String x:Key="Msg_GameSession_ReasonNoRecoveryData">không lưu được dữ liệu khôi phục</sys:String>
     <sys:String x:Key="Msg_GameSession_EfficiencyUnreadable">không đọc được chế độ hiệu quả: bị từ chối truy cập hoặc tiến trình được bảo vệ</sys:String>
+    <sys:String x:Key="InterruptsView_DeltaLegend">Thay đổi so với lần đo tham chiếu: xanh = ít việc trình điều khiển hơn, xám = nhiều hơn nhưng thấp hơn CPU bận nhất trước đây (việc chuyển sang đây), đỏ = cao hơn.</sys:String>
+    <sys:String x:Key="Interrupts_HotBeforeFormat">trước đó: CPU {0} ở {1:F1}%</sys:String>
+    <sys:String x:Key="Interrupts_VerdictImprovedFormat">CPU {0} hiện bận nhất vì trình điều khiển, {1:F1}%, thấp hơn đỉnh tham chiếu {2:F1}%: đó là cải thiện.</sys:String>
+    <sys:String x:Key="Interrupts_RestartNeededFormat">Đang chờ khởi động lại Windows: {0}.</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMon">Đối chiếu bằng LatencyMon</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMonHint">Mở LatencyMon, công cụ phân tích độ trễ riêng; nếu bạn đồng ý sẽ cài đặt trước.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmInstallLatencyMon">LatencyMon của Resplendence chưa được cài đặt. Tải xuống và cài bằng winget? Đây là chương trình riêng có giấy phép riêng (Home Edition miễn phí dành cho cá nhân): chọn Có là chấp nhận giấy phép.</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonInstalling">Đang cài đặt LatencyMon...</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonFailed">Không thể mở LatencyMon: {0} Bạn có thể tải tại resplendence.com/latencymon.</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonOpened">LatencyMon đã mở: nhấn nút bắt đầu, dùng máy như bình thường vài phút rồi xem thẻ Drivers.</sys:String>
 </ResourceDictionary>

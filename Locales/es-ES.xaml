@@ -2098,4 +2098,14 @@
     <sys:String x:Key="Activity_InterruptAffinity">Afinidad de interrupciones</sys:String>
     <sys:String x:Key="Msg_GameSession_ReasonNoRecoveryData">no se pudieron guardar los datos de recuperación</sys:String>
     <sys:String x:Key="Msg_GameSession_EfficiencyUnreadable">modo de eficiencia ilegible: acceso denegado o proceso protegido</sys:String>
+    <sys:String x:Key="InterruptsView_DeltaLegend">Cambio respecto a la medición de referencia: verde = menos trabajo de controladores, gris = más, pero por debajo de la CPU antes más cargada (trabajo movido aquí), rojo = por encima.</sys:String>
+    <sys:String x:Key="Interrupts_HotBeforeFormat">antes: CPU {0} al {1:F1}%</sys:String>
+    <sys:String x:Key="Interrupts_VerdictImprovedFormat">CPU {0} es ahora la más cargada por controladores, al {1:F1}%, por debajo del pico de referencia del {2:F1}%: es una mejora.</sys:String>
+    <sys:String x:Key="Interrupts_RestartNeededFormat">Pendiente de reiniciar Windows: {0}.</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMon">Comprobar con LatencyMon</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMonHint">Abre LatencyMon, un analizador de latencia independiente; si aceptas, lo instala antes.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmInstallLatencyMon">LatencyMon de Resplendence no está instalado. ¿Descargarlo e instalarlo con winget? Es un programa independiente con su propia licencia (la Home Edition gratuita es para uso personal): al elegir Sí la aceptas.</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonInstalling">Instalando LatencyMon...</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonFailed">No se pudo abrir LatencyMon: {0} Puedes obtenerlo en resplendence.com/latencymon.</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonOpened">LatencyMon está abierto: pulsa su botón de inicio, usa el PC con normalidad unos minutos y lee la pestaña Drivers.</sys:String>
 </ResourceDictionary>

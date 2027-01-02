@@ -2098,4 +2098,14 @@
     <sys:String x:Key="Activity_InterruptAffinity">ارتباط المقاطعات</sys:String>
     <sys:String x:Key="Msg_GameSession_ReasonNoRecoveryData">تعذّر حفظ بيانات الاستعادة</sys:String>
     <sys:String x:Key="Msg_GameSession_EfficiencyUnreadable">تعذّرت قراءة وضع الكفاءة: الوصول مرفوض أو العملية محمية</sys:String>
+    <sys:String x:Key="InterruptsView_DeltaLegend">التغيّر مقارنةً بالقياس المرجعي: الأخضر = عمل أقل لبرامج التشغيل، الرمادي = أكثر لكنه أقل من أكثر معالج انشغالاً سابقاً (انتقل العمل إلى هنا)، الأحمر = أعلى منه.</sys:String>
+    <sys:String x:Key="Interrupts_HotBeforeFormat">سابقاً: CPU {0} عند {1:F1}%</sys:String>
+    <sys:String x:Key="Interrupts_VerdictImprovedFormat">أصبح CPU {0} الأكثر انشغالاً ببرامج التشغيل بنسبة {1:F1}%، أقل من الذروة المرجعية {2:F1}%: وهذا تحسّن.</sys:String>
+    <sys:String x:Key="Interrupts_RestartNeededFormat">بانتظار إعادة تشغيل Windows: {0}.</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMon">تحقق باستخدام LatencyMon</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMonHint">يفتح LatencyMon، وهو محلل زمن استجابة مستقل، ويثبّته أولاً إذا وافقت.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmInstallLatencyMon">برنامج LatencyMon من Resplendence غير مثبّت. هل تريد تنزيله وتثبيته عبر winget؟ إنه برنامج مستقل له ترخيصه الخاص (إصدار Home المجاني للاستخدام الشخصي): اختيار «نعم» يعني قبوله.</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonInstalling">جارٍ تثبيت LatencyMon...</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonFailed">تعذّر فتح LatencyMon: {0} يمكنك الحصول عليه من resplendence.com/latencymon.</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonOpened">تم فتح LatencyMon: اضغط زر البدء، واستخدم الجهاز كالمعتاد بضع دقائق، ثم راجع علامة التبويب Drivers.</sys:String>
 </ResourceDictionary>

@@ -2098,4 +2098,14 @@
     <sys:String x:Key="Activity_InterruptAffinity">Megszakítás-affinitás</sys:String>
     <sys:String x:Key="Msg_GameSession_ReasonNoRecoveryData">a helyreállítási adatok nem menthetők</sys:String>
     <sys:String x:Key="Msg_GameSession_EfficiencyUnreadable">a hatékonysági mód nem olvasható: hozzáférés megtagadva vagy védett folyamat</sys:String>
+    <sys:String x:Key="InterruptsView_DeltaLegend">Változás a referenciaméréshez képest: zöld = kevesebb illesztőprogram-munka, szürke = több, de a korábbi legterheltebb CPU alatt (ide került a munka), piros = afölött.</sys:String>
+    <sys:String x:Key="Interrupts_HotBeforeFormat">korábban: CPU {0}, {1:F1}%</sys:String>
+    <sys:String x:Key="Interrupts_VerdictImprovedFormat">Most a CPU {0} a legterheltebb az illesztőprogramoktól ({1:F1}%), a referencia {2:F1}%-os csúcsa alatt: ez javulás.</sys:String>
+    <sys:String x:Key="Interrupts_RestartNeededFormat">Windows-újraindításra vár: {0}.</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMon">Ellenőrzés LatencyMonnal</sys:String>
+    <sys:String x:Key="InterruptsView_LatencyMonHint">Megnyitja a LatencyMont, egy külön késleltetés-elemzőt; beleegyezéssel előbb telepíti.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmInstallLatencyMon">A Resplendence LatencyMon nincs telepítve. Letölti és telepíti a wingettel? Külön program saját licenccel (az ingyenes Home Edition személyes használatra szól): az Igen választásával elfogadja.</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonInstalling">A LatencyMon telepítése...</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonFailed">A LatencyMon nem nyitható meg: {0} Letölthető innen: resplendence.com/latencymon.</sys:String>
+    <sys:String x:Key="Interrupts_LatencyMonOpened">A LatencyMon megnyílt: nyomja meg az indítógombját, használja a gépet pár percig a megszokott módon, majd nézze meg a Drivers lapot.</sys:String>
 </ResourceDictionary>
