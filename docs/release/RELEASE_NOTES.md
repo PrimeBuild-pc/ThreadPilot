@@ -1,137 +1,114 @@
-# ThreadPilot v1.12.0
+# ThreadPilot v1.13.0
 
-Thank you to **kajusnau** for the clear reports and ideas behind much of this release.
+Version 1.12.0 was prepared but not published. Coming from 1.11.0 you also get everything in the [1.12.0 notes](https://github.com/PrimeBuild-pc/ThreadPilot/blob/main/docs/releases/v1.12.0.md); the main points are under "Also new since 1.11.0".
 
 ## Highlights
 
-- **No UAC prompt** when you open the installed app with Start with Windows on.
-- **Who made the game wait**: guided captures rank the processes that took the CPU from the game.
-- **Network and disk rates** in the process list.
-- **Anti-stutter power plan** to bind to one game: processor at 100% with core parking off. It can cost a little average FPS.
-- **Game Boost steps back** when you leave the game window.
-- One rule for all games, suggested tweaks and 20 languages.
+- **Rules, Power Plans and Settings redesigned** around what is in force now and what changes next.
+- **Anti-stutter power plan**, complete and made to bind to one game.
+- **Slow frames explained**: a guided capture says which process or driver each stutter coincides with.
+- **Interrupt layout ordered by a measurement** of your cores.
+- **Power mode for Modern Standby laptops**, also per rule.
+- **Processes worth checking** can be marked in the list. Off by default, nothing leaves your PC.
+- **A new black, white and grey look** in both themes, tray menu included. Colour stays where it carries information.
+- **Lighter in the tray:** no CPU spent on animations nobody sees, and a much smaller working set.
+- **Memory no longer grows** while ThreadPilot stays open. Each program started or closed on the PC used to leave about 40 KB behind.
 
 ## Security
 
 - With Start with Windows on, the scheduled tasks of versions up to 1.11.0 let a program running as the same user gain administrator rights. The tasks now start ThreadPilot with a clean environment, only administrators can change them, and each user has their own. Setup replaces the old ones. **Turn Start with Windows off before going back to an older version.**
 
-## Opening the app
+## Before you update
 
-- Installed version with Start with Windows on: no UAC prompt. If the launch task does not work, the normal prompt appears. The portable and Store versions still ask at every start.
-- Opening ThreadPilot while it is running brings its window to the front, also from the tray.
-- Setup opens ThreadPilot at the end without a second UAC prompt.
-
-## Guided captures
-
-- The processes that made the game wait for the CPU are ranked in milliseconds, and one click moves a process to Game Boost's background apps.
-- The busiest processes are noted once per second; the comparison names a probable cause when one rose during slow frames. Process names only, saved next to the capture.
-- Each capture saves its context, for A/B comparison.
-- A capture during which the PC went to sleep is discarded with a message.
-
-## Game Boost and rules
-
-- Background apps are released after 10 seconds in another window and moved again when you return to the game. On by default; turn it off in Tweaks.
-- A saved CPU affinity is checked once more after a process starts (90 seconds by default) and restored if the process changed it, as some games do while loading. On by default, also for existing rules.
-
-## Interrupts page
-
-- A per-CPU view of the devices configured next to the measured load.
-- The suggested layout uses the cores Windows favours last, can put the USB controller of your default audio device on the audio core, and shows device names in full.
-- MSI is offered only when the hardware supports it, and can no longer be turned off where there is no other interrupt type. GPU MSI Mode checks this too.
-- Intel hybrid CPUs: the built-in P-Cores mask selected the E-cores. Fixed; rules saved from the wrong mask keep their old cores, so save them again.
-- Core Ultra CPUs with LP E-cores get a suggested layout again.
+- Intel hybrid CPUs: up to 1.11.0 the built-in P-Cores mask selected the E-cores. It is fixed, but rules saved from it keep their old cores, so save them again.
+- Create your Anti-stutter plans again to get the new values.
+- Settings and rules now wait for **Save**, except a rule's switch and order.
 
 ## Rules
 
-- **One rule for all games**: on the Rules page, add a single saved rule that applies to every game ThreadPilot recognizes. A rule for a specific game wins, setting by setting. To leave a game out, add it to "Games never boosted" in Tweaks > Game Boost. From the command line: `tp rule add --all-games`. After enabling it from the command line or importing it, use `tp rule apply-now` for games already running.
-- **Status of each rule**: the saved rules table now shows "Not applied yet", "Applied" or "Failed", with the reason. Hover to see which process and when. A priority that Windows or the program changes back shows as failed.
+- One table under a processor header: cores, CPU priority and plan at a glance. Only what is in force now stands out.
+- Programs that change the power plan are listed in order of precedence. Move them by dragging or with Alt+Up and Alt+Down.
+- Optional, per rule:
+  - **CPU load condition**: the CPU priority applies only under sustained load. Preview mode, the default, only records when it would act ([details](https://github.com/PrimeBuild-pc/ThreadPilot/blob/main/docs/cli.md#cpu-load-condition)).
+  - **Let Windows apply the priority when ThreadPilot is closed** ([details](https://github.com/PrimeBuild-pc/ThreadPilot/blob/main/docs/TROUBLESHOOTING.md#priorities-applied-by-windows)).
+  - **Color tags** for rules and core masks, shown in the process list ([details](https://github.com/PrimeBuild-pc/ThreadPilot/blob/main/docs/cpu-assignment.md#color-tags)).
+- A plan bound to a program is applied again when something else changes it, and the plan it replaced comes back when the rule ends.
 
-## Tweaks
+## Power plans
 
-- Each tweak now shows whether it matches the suggested state (`✓`), differs from it (`!`) or has no suggestion (`●`).
-- **Apply suggested** shows how many settings differ, lists exactly what will change and applies it only after you confirm.
-- **Undo apply** puts back what you had before the last apply.
+- Each plan shows when it was in use, what set the current one and what happens next.
+- **Anti-stutter** plan and a **C-States off** variant, made from your active plan and not activated. Average FPS can be slightly lower; C-States off also raises idle temperature and power ([details](https://github.com/PrimeBuild-pc/ThreadPilot/blob/main/docs/anti-stutter.md)).
+- **Turn off device power saving**, with a restore that puts back exactly what was changed.
+- Modern Standby PCs: choose the Windows power mode on the page or in a rule.
+- If Windows keeps another plan after a switch, ThreadPilot says it failed.
+- Prevent Core Parking, C-States and USB Selective Suspend now also change the battery value.
 
-## Processes page
+## Processes
 
-- App icons next to process names.
-- The list uses the full width until you select a process.
-- The sort list has a "Sort by:" label, and the CPU buttons line up in columns.
-- "Active apps only" also lists apps with a notification area (tray) icon, on Windows 11.
-- A sort by column header now stays correct while the values refresh.
+- **Filters > Highlight processes to check** marks, for example, a Windows process name outside its folder or an invalid signature, and says why. It is not an antivirus: it does not stop, delete or upload anything. You can trust a file, and stop trusting it.
+- Network and disk rates and graphs update every second by default, and the interval can be chosen in Settings.
+- **Sort by** works after a column header was clicked ([#244](https://github.com/PrimeBuild-pc/ThreadPilot/issues/244)).
 
-- New optional Network and Disk columns, measured only while the list is on screen.
-- Processes are grouped, with one Apply and a flow to save a rule.
+## Interrupts
 
-## CPU Masks
+- **Measure cores** orders the cores of the suggested layout by two rounds of measurement. If the rounds disagree, it says so and keeps the estimate.
+- The USB controller with the mouse gets its own core when enough cores are left.
+- Drivers above the DPC and ISR limits Microsoft recommends are pointed out.
+- **Apply again** writes back the exact values you had chosen, including MSI and RSS.
+- Percentages against the reference show how the value changed: less driver work is "−" in green, more is "+" in red. The signs were the other way round.
 
-- The CPU count in the mask list and "x of y cores selected" now follow the mask you select or edit.
-- Each CPU shows which physical core it belongs to, with the same labels as the Processes page, in even columns.
+## Guided captures
 
-## Diagnostics and appearance
+- Every stutter is checked against the processes and driver interrupts on the game's CPU. When neither explains it, the capture says so. Coinciding is not proof of cause.
+- PresentMon 2.6.1 is accepted.
 
-- Opening Diagnostics for the first time no longer freezes the app; it shows a loading indicator.
-- Metric times are shown in local time instead of UTC.
-- Text on the accent (blue) buttons is readable in light and dark themes.
-- Page headers are shorter; long explanations moved to info icons.
+## Games and tweaks
 
-- The app icon is sharp on the desktop and in the tray.
-- A Windows colour or theme change no longer replaces the theme chosen in Settings.
-- The sidebar shows the CPU, also after starting in the tray.
+- Two optional global shortcuts apply and clear a CPU mask on the game in front (off by default).
+- Optional network priority for the game through a temporary Windows QoS policy. It matters only if your router honours DSCP; no latency gain has been measured.
+- **Accessibility shortcut popups**: stop the Sticky, Toggle and Filter keys popups from interrupting a game.
 
-## Languages
+## Also new since 1.11.0
 
-- 13 new interface languages, 20 in total: Vietnamese, Traditional Chinese, Hebrew, Korean, Japanese, Polish, Brazilian Portuguese, Turkish, Arabic, Indonesian, Persian, Hungarian and Ukrainian.
-- Hebrew, Arabic and Persian use a right-to-left layout.
-- The Windows display language now selects the matching interface language.
-- Many messages that were only in English are now translated.
+- No UAC prompt when you open the installed app with Start with Windows on.
+- One rule for all games, and a status for each saved rule.
+- Guided captures rank the processes that made the game wait for the CPU.
+- Network and disk columns and app icons in the process list.
+- Game Boost steps back when you leave the game window.
+- Tweaks show whether each one matches the suggested state, with Apply suggested and Undo apply.
+- 13 new interface languages, 20 in total.
 
-## Keyboard and screen readers
+## Settings
 
-- On the Processes page you can reach the table, select a process and edit it without a mouse.
-- In Rules, Tab no longer selects every saved rule on the way, so an edit cannot end up in another rule. Unsaved changes are kept when you leave the page and come back.
+- One sheet with a search box (Ctrl+F). What differs from the default stands out, and each change can be undone.
+- **Reset settings** no longer changes the language, Start with Windows or how saved rules assign CPUs.
 
-## Reliability and uninstall
+## Reliability
 
-- Uninstall now removes ThreadPilot's user data, also with UAC turned off.
-- A failed power plan import no longer leaves a plan behind.
-- A Windows tool that hangs can no longer block ThreadPilot past its time limit.
-- Interrupts page: a device you disable is now recorded first, so "Restore all" and uninstall can still enable it when the disable times out or waits for a restart; a write that fails its check is rolled back; the list refreshes after a failed device restart; the RSS button is off when the driver does not support it.
-- New guide: [CPU placement on Intel P/E-cores and AMD X3D](https://github.com/PrimeBuild-pc/ThreadPilot/blob/main/docs/cpu-assignment.md).
+- Settings, masks and rules that cannot be read are copied aside before anything is written over them.
+- When Windows denies WMI events, rules are no longer applied again every 10 seconds.
+- Warnings and errors from every part of the app are written to ThreadPilot.log.
 
-- ThreadPilot closes again when Windows or an installer asks it to (sign out, shutdown, update).
-- Prevent Core Parking works, and shows its real state, in the Best performance and Best power efficiency power modes.
+## Languages and accessibility
 
-## Performance
+- `tp assoc` shows and sets the Windows power mode of a rule with `--power-mode`.
+- The capture comparison window says that frame generation changes what its numbers mean.
+- Changing the language updates the texts that used to wait for a restart. Activity and the Diagnostics timeline are translated too.
+- Screen readers read the name of each row in the lists, and keyboard focus stays inside dialogs.
+- Interrupts, Diagnostics and Activity rearrange in small windows and at high display scaling.
 
-- CPU usage comes from processor cycle counters. Difference from the measured load on one processor: 2 ms bursts 14.9 to 2.1 points, 5 ms bursts 24.8 to 10.6; reading 16 processors 820 to 7 µs. Bursts of 1 ms or less remain inaccurate.
-- While the screen is off, an open window stops refreshing; rules and Game Boost keep running.
-- Started to the tray (Ryzen 7 5800X3D, Windows 11, elevated):
-
-| | 1.11.0 behaviour | 1.12.0 |
-| --- | ---: | ---: |
-| Working set at 40 s | 218-223 MB | 61-91 MB |
-| Working set at 100 s | 240-284 MB | 118-131 MB |
-| Private bytes | 126-136 MB | 128-141 MB |
-| Priority class | Normal | BelowNormal |
-
-  Private bytes do not change: memory is returned to Windows, not allocated less. Method and other states: [background footprint](https://github.com/PrimeBuild-pc/ThreadPilot/blob/main/docs/validation/background-footprint-1.12.md).
+All changes: [changelog](https://github.com/PrimeBuild-pc/ThreadPilot/blob/main/docs/CHANGELOG.md).
 
 ## Known limits
 
-- A rule shows only its last result. The status is not saved: it starts again each time ThreadPilot starts, and also after you edit the rule.
-- The "Undo apply" list on the Tweaks page is kept only until ThreadPilot closes.
-- If you change language while ThreadPilot is open, some texts and table headers stay in the previous language until you restart.
-- Built-in mask names and log level filter values stay in English, and the installer is still in English only.
-- The new translations have not been reviewed by native speakers.
-
+- The new translations have not been reviewed by native speakers, and the installer is in English only.
+- Anti-stutter plans write the settings for Intel CPUs with three core types, but have not been tried on one.
+- Prevent Core Parking does not cover the second core type of hybrid CPUs yet ([#197](https://github.com/PrimeBuild-pc/ThreadPilot/issues/197)).
 - The portable executable, run as administrator, loads DLLs placed next to it: run it from a folder that only you can write to. The installed version is not affected.
-- In a High Contrast theme the window turns light without using the contrast colours.
-- Not tested: Narrator audio, a display really set to 150% scaling, the CPU Sets split while switching windows, two administrator accounts on one PC, and the effect of interrupt changes after a restart on AMD multi-CCD, USB audio, MSI-only hardware and RSS.
 
 ## Thanks
 
-Closed reports from kajusnau: [#237](https://github.com/PrimeBuild-pc/ThreadPilot/issues/237), [#238](https://github.com/PrimeBuild-pc/ThreadPilot/issues/238), [#239](https://github.com/PrimeBuild-pc/ThreadPilot/issues/239), [#240](https://github.com/PrimeBuild-pc/ThreadPilot/issues/240), [#241](https://github.com/PrimeBuild-pc/ThreadPilot/issues/241), [#242](https://github.com/PrimeBuild-pc/ThreadPilot/issues/242), [#243](https://github.com/PrimeBuild-pc/ThreadPilot/issues/243), [#245](https://github.com/PrimeBuild-pc/ThreadPilot/issues/245), [#246](https://github.com/PrimeBuild-pc/ThreadPilot/issues/246), [#247](https://github.com/PrimeBuild-pc/ThreadPilot/issues/247), [#248](https://github.com/PrimeBuild-pc/ThreadPilot/issues/248), [#249](https://github.com/PrimeBuild-pc/ThreadPilot/issues/249) and [#250](https://github.com/PrimeBuild-pc/ThreadPilot/issues/250).
+To **Careless** for the color tags idea ([#307](https://github.com/PrimeBuild-pc/ThreadPilot/issues/307)) and the FancyZones report ([#306](https://github.com/PrimeBuild-pc/ThreadPilot/issues/306)), and to **kajusnau** for the many reports behind 1.12.0, for [#244](https://github.com/PrimeBuild-pc/ThreadPilot/issues/244) and for the link to SCSKiller ([#259](https://github.com/PrimeBuild-pc/ThreadPilot/issues/259)).
 
 The Windows installer and portable executable are unsigned in this release while code signing through SignPath is pending. SHA-256 checksums are provided with the downloads.
 
