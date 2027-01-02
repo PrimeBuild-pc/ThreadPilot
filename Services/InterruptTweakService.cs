@@ -6,6 +6,7 @@ namespace ThreadPilot.Services
     using System.Globalization;
     using System.IO;
     using System.Linq;
+    using System.Text;
     using System.Text.Json;
     using System.Threading;
     using System.Threading.Tasks;
@@ -107,6 +108,10 @@ namespace ThreadPilot.Services
             this.statePath = statePath;
         }
 
+        private string UndoJournalPath => Path.Combine(Path.GetDirectoryName(this.statePath)!, "interrupt_journal.json");
+
+        private string UndoScriptPath => Path.Combine(Path.GetDirectoryName(this.statePath)!, "undo-interrupts.ps1");
+
         public bool RestartPending => IsRestartPending(this.LoadState().LastWriteUtc, this.registry.LastBootUtc);
 
         internal static bool IsRestartPending(DateTime? lastWriteUtc, DateTime lastBootUtc) => lastWriteUtc > lastBootUtc;
@@ -152,7 +157,7 @@ namespace ThreadPilot.Services
                             failures.Add(UiText.Text("Msg_InterruptTweak_TheAffinityWasSetOutside", "{0}: the affinity was set outside ThreadPilot and was left as is.", device.Name));
                         }
 
-                        writes.AddRange(mine.Select(entry => new PendingWrite(path, entry.Name, entry.Original.ToObject(), entry.Original.Kind)));
+                        writes.AddRange(mine.Select(entry => new PendingWrite(device.InstanceId, device.Name, path, entry.Name, entry.Original.ToObject(), entry.Original.Kind)));
                     }
                     else if (InterruptPolicy.CheckAffinity(device, mask, topology!) is var guard and not InterruptGuardResult.Allowed)
                     {
@@ -160,8 +165,8 @@ namespace ThreadPilot.Services
                     }
                     else
                     {
-                        writes.Add(new PendingWrite(path, "DevicePolicy", InterruptDevice.SpecifiedProcessorsPolicy, RegistryValueKind.DWord));
-                        writes.Add(new PendingWrite(path, "AssignmentSetOverride", MaskToBytes(mask), RegistryValueKind.Binary));
+                        writes.Add(new PendingWrite(device.InstanceId, device.Name, path, "DevicePolicy", InterruptDevice.SpecifiedProcessorsPolicy, RegistryValueKind.DWord));
+                        writes.Add(new PendingWrite(device.InstanceId, device.Name, path, "AssignmentSetOverride", MaskToBytes(mask), RegistryValueKind.Binary));
                     }
                 }
 
@@ -175,7 +180,7 @@ namespace ThreadPilot.Services
                     }
                     else
                     {
-                        writes.Add(new PendingWrite(path, "MSISupported", enable ? 1 : 0, RegistryValueKind.DWord));
+                        writes.Add(new PendingWrite(device.InstanceId, device.Name, path, "MSISupported", enable ? 1 : 0, RegistryValueKind.DWord));
                     }
                 }
             }
@@ -263,7 +268,7 @@ namespace ThreadPilot.Services
                         var guard = this.CheckMsi(device, entry.Written.Text == "1");
                         if (guard == InterruptGuardResult.Allowed)
                         {
-                            writes.Add(new PendingWrite(entry.Path, entry.Name, entry.Written.ToObject(), entry.Written.Kind));
+                            writes.Add(new PendingWrite(device.InstanceId, device.Name, entry.Path, entry.Name, entry.Written.ToObject(), entry.Written.Kind));
                         }
                         else
                         {
@@ -280,8 +285,8 @@ namespace ThreadPilot.Services
                     var guard = bits == 0 ? InterruptGuardResult.EmptyMask : InterruptPolicy.CheckAffinity(device, bits, topology);
                     if (guard == InterruptGuardResult.Allowed)
                     {
-                        writes.Add(new PendingWrite(group.Key, "DevicePolicy", InterruptDevice.SpecifiedProcessorsPolicy, RegistryValueKind.DWord));
-                        writes.Add(new PendingWrite(group.Key, "AssignmentSetOverride", mask.ToObject(), RegistryValueKind.Binary));
+                        writes.Add(new PendingWrite(device.InstanceId, device.Name, group.Key, "DevicePolicy", InterruptDevice.SpecifiedProcessorsPolicy, RegistryValueKind.DWord));
+                        writes.Add(new PendingWrite(device.InstanceId, device.Name, group.Key, "AssignmentSetOverride", mask.ToObject(), RegistryValueKind.Binary));
                     }
                     else
                     {
@@ -360,7 +365,7 @@ namespace ThreadPilot.Services
                     continue;
                 }
 
-                writes.Add(new PendingWrite(adapter.ClassKeyPath, name, data, kind!.Value));
+                writes.Add(new PendingWrite(adapter.InstanceId, adapter.AdapterName, adapter.ClassKeyPath, name, data, kind!.Value));
             }
         }
 
@@ -442,7 +447,22 @@ namespace ThreadPilot.Services
                 var touched = this.registry.GetTracked(filter).Any(entry => entry.Current != entry.Original);
                 var residuals = new List<string>();
                 var failures = new List<string>();
+
+                // Before the restore, which drops the history an older version's originals are seeded from.
+                var journal = this.TryLoadJournal();
+                if (journal != null && (journal.Devices.Count > 0 || File.Exists(this.UndoJournalPath)))
+                {
+                    this.TrySaveJournal(journal);
+                }
+
                 this.registry.Restore(filter, residuals, failures);
+                if (journal != null && journal.Devices.Count > 0)
+                {
+                    journal.SetWritten(
+                        value => filter(value.Path, value.Name) && value.Written != this.registry.Read(value.Path, value.Name),
+                        _ => null);
+                    this.TrySaveJournal(journal);
+                }
                 if (touched)
                 {
                     this.SaveState(this.LoadState() with { LastWriteUtc = DateTime.UtcNow });
@@ -468,6 +488,24 @@ namespace ThreadPilot.Services
             var done = new List<(PendingWrite Write, RegistryTweakHistory.RegistryValue Previous)>();
             try
             {
+                // The way back is on disk before anything changes; without it nothing is written.
+                InterruptUndoJournal journal;
+                try
+                {
+                    journal = this.LoadJournal();
+                    foreach (var write in writes)
+                    {
+                        journal.RecordOriginal(write.InstanceId, write.DeviceName, write.Path, write.Name, this.registry.Read(write.Path, write.Name));
+                    }
+
+                    this.SaveJournal(journal);
+                }
+                catch (Exception ex)
+                {
+                    this.logger.LogWarning(ex, "Could not save the interrupt undo script; nothing written");
+                    return new InterruptWriteResult(false, [UndoNotSaved(ex)]);
+                }
+
                 foreach (var write in writes)
                 {
                     var previous = this.registry.Read(write.Path, write.Name);
@@ -492,6 +530,14 @@ namespace ThreadPilot.Services
                 }
 
                 this.SaveState(new InterruptTweakState(DateTime.UtcNow, adapters));
+                foreach (var write in writes)
+                {
+                    journal.SetWritten(
+                        value => value.Path.Equals(write.Path, StringComparison.OrdinalIgnoreCase) && value.Name == write.Name,
+                        _ => RegistryTweakHistory.RegistryValue.From(write.Value, write.Kind));
+                }
+
+                this.TrySaveJournal(journal);
                 return InterruptWriteResult.Ok;
             }
             catch (Exception ex)
@@ -521,6 +567,139 @@ namespace ThreadPilot.Services
             finally
             {
                 this.gate.Release();
+            }
+        }
+
+        public InterruptUndoStatus GetUndoStatus()
+        {
+            this.gate.Wait();
+            try
+            {
+                var path = this.UndoScriptPath;
+                try
+                {
+                    var isNew = !File.Exists(this.UndoJournalPath);
+                    var journal = this.LoadJournal();
+                    if (isNew)
+                    {
+                        if (journal.Devices.Count == 0)
+                        {
+                            return new InterruptUndoStatus(File.Exists(path) ? InterruptUndoState.OutOfSync : InterruptUndoState.NoChanges, path);
+                        }
+
+                        // Changes made by a version without the journal.
+                        this.SaveJournal(journal);
+                    }
+
+                    var current = File.Exists(path) && File.ReadAllText(path) == journal.ToScript();
+                    var state = !current ? InterruptUndoState.OutOfSync
+                        : journal.Devices.Count == 0 ? InterruptUndoState.NoChanges
+                        : InterruptUndoState.Ready;
+                    return new InterruptUndoStatus(state, path);
+                }
+                catch (Exception ex)
+                {
+                    this.logger.LogWarning(ex, "Could not check the interrupt undo script");
+                    return new InterruptUndoStatus(InterruptUndoState.OutOfSync, path);
+                }
+            }
+            finally
+            {
+                this.gate.Release();
+            }
+        }
+
+        public Task<InterruptWriteResult> RegenerateUndoScriptAsync() => this.ChangeJournalAsync(this.LoadJournal);
+
+        public Task<InterruptWriteResult> ResetUndoJournalAsync() => this.ChangeJournalAsync(() => new InterruptUndoJournal([]));
+
+        private static string UndoNotSaved(Exception ex) =>
+            UiText.Text("Msg_InterruptTweak_UndoNotSaved", "The undo script could not be saved ({0}), so nothing was changed.", ex.Message);
+
+        private async Task<InterruptWriteResult> ChangeJournalAsync(Func<InterruptUndoJournal> next)
+        {
+            await this.gate.WaitAsync().ConfigureAwait(false);
+            try
+            {
+                this.SaveJournal(next());
+                return InterruptWriteResult.Ok;
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogWarning(ex, "Could not save the interrupt undo script");
+                return new InterruptWriteResult(false, [ex.Message]);
+            }
+            finally
+            {
+                this.gate.Release();
+            }
+        }
+
+        /// <summary>
+        /// The journal on disk; without a file, the originals ThreadPilot already tracked. Throws on an unreadable file,
+        /// which is then left as it is: its originals cannot be rebuilt.
+        /// </summary>
+        private InterruptUndoJournal LoadJournal()
+        {
+            if (File.Exists(this.UndoJournalPath))
+            {
+                var stored = JsonSerializer.Deserialize<InterruptUndoJournal>(File.ReadAllText(this.UndoJournalPath));
+                return stored?.Devices != null ? stored : throw new InvalidDataException("The interrupt undo journal is empty.");
+            }
+
+            var journal = new InterruptUndoJournal([]);
+            var rss = this.LoadState().RssAdapters;
+            foreach (var entry in this.registry.GetTracked(IsManagedEntry))
+            {
+                if (this.InstanceIdOf(entry.Path, entry.Name, rss) is not { } id)
+                {
+                    continue;
+                }
+
+                journal.RecordOriginal(id, id, entry.Path, entry.Name, entry.Original);
+                if (entry.Current == entry.Written)
+                {
+                    journal.SetWritten(value => value.Path == entry.Path && value.Name == entry.Name, _ => entry.Written);
+                }
+            }
+
+            return journal;
+        }
+
+        private InterruptUndoJournal? TryLoadJournal()
+        {
+            try
+            {
+                return this.LoadJournal();
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogWarning(ex, "Could not read the interrupt undo journal");
+                return null;
+            }
+        }
+
+        /// <summary>Journal and script, each replaced atomically. The BOM keeps device names right in Windows PowerShell 5.1.</summary>
+        private void SaveJournal(InterruptUndoJournal journal)
+        {
+            var script = journal.ToScript();
+            Task.Run(async () =>
+            {
+                await AtomicFileWriter.WriteAllTextAsync(this.UndoJournalPath, JsonSerializer.Serialize(journal)).ConfigureAwait(false);
+                await AtomicFileWriter.WriteAllTextAsync(this.UndoScriptPath, script, new UTF8Encoding(true)).ConfigureAwait(false);
+            }).GetAwaiter().GetResult();
+        }
+
+        // The originals are already on disk by now; a failure leaves the last written values out of date.
+        private void TrySaveJournal(InterruptUndoJournal journal)
+        {
+            try
+            {
+                this.SaveJournal(journal);
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogWarning(ex, "Could not update the interrupt undo journal");
             }
         }
 
@@ -558,7 +737,7 @@ namespace ThreadPilot.Services
             }
         }
 
-        private sealed record PendingWrite(string Path, string Name, object? Value, RegistryValueKind Kind, bool KeepHistory = false);
+        private sealed record PendingWrite(string InstanceId, string DeviceName, string Path, string Name, object? Value, RegistryValueKind Kind, bool KeepHistory = false);
 
         private sealed record InterruptTweakState(DateTime? LastWriteUtc, Dictionary<string, string> RssAdapters);
     }

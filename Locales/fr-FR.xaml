@@ -1698,6 +1698,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0} : au moins un processeur RSS est nécessaire.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0} : le pilote n'expose pas {1}.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0} : absent, ses réglages ont été laissés tels quels.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">Script d'annulation (fonctionne sans ThreadPilot, même en mode sans échec)</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">La première modification des interruptions crée un script qui remet les valeurs d'origine. Exécutez-le dans un terminal ouvert en tant qu'administrateur (ajoutez -DryRun pour seulement voir les modifications), puis redémarrez Windows.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">Le journal d'annulation et le script ne sont pas synchronisés.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">Régénérer le script</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">Copier la commande</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">Réinitialiser le journal</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">Commande copiée.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">Abandonner les valeurs d'origine enregistrées ? Les valeurs actuelles deviennent les valeurs d'origine restaurées par le script. Cette action est irréversible.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">Impossible d'enregistrer le script d'annulation ({0}) : rien n'a été modifié.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot doit être exécuté en tant qu'administrateur pour modifier les paramètres d'interruption.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">Les PC de plus de 64 processeurs logiques ne sont pas pris en charge.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows a refusé la modification ({0}). Les valeurs écrites à cette étape ont été rétablies.</sys:String>

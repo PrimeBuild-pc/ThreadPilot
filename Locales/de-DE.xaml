@@ -1698,6 +1698,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: Mindestens ein RSS-Prozessor ist erforderlich.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: Der Treiber stellt {1} nicht bereit.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: nicht vorhanden, die Einstellungen blieben unverändert.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">Rückgängig-Skript (funktioniert ohne ThreadPilot, auch im abgesicherten Modus)</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">Die erste Interrupt-Änderung erstellt ein Skript, das die ursprünglichen Werte zurücksetzt. Führen Sie es in einem als Administrator geöffneten Terminal aus (mit -DryRun nur anzeigen) und starten Sie Windows neu.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">Rückgängig-Protokoll und Skript stimmen nicht überein.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">Skript neu erzeugen</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">Befehl kopieren</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">Protokoll zurücksetzen</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">Befehl kopiert.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">Die gespeicherten ursprünglichen Werte verwerfen? Die jetzt vorhandenen Werte werden zu den Originalen, die das Skript wiederherstellt. Dies kann nicht rückgängig gemacht werden.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">Das Rückgängig-Skript konnte nicht gespeichert werden ({0}), daher wurde nichts geändert.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot muss als Administrator ausgeführt werden, um Interrupteinstellungen zu ändern.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">PCs mit mehr als 64 logischen Prozessoren werden nicht unterstützt.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows hat die Änderung abgelehnt ({0}). Die in diesem Schritt geschriebenen Werte wurden zurückgesetzt.</sys:String>

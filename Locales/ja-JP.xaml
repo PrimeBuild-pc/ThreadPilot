@@ -1580,6 +1580,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: RSS プロセッサが少なくとも 1 つ必要です。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: ドライバーは {1} を公開していません。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: 接続されていないため、設定はそのままにしました。</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">元に戻すスクリプト（ThreadPilot なし、セーフ モードでも動作）</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">最初の割り込み変更時に、元の値に戻すスクリプトが作成されます。管理者として開いたターミナルで実行し（-DryRun を付けると変更内容の確認のみ）、Windows を再起動してください。</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">元に戻す記録とスクリプトが一致していません。</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">スクリプトを再生成</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">コマンドをコピー</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">記録をリセット</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">コマンドをコピーしました。</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">記録した元の値を破棄しますか？現在の値が、スクリプトで復元される元の値になります。この操作は取り消せません。</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">元に戻すスクリプトを保存できなかったため（{0}）、何も変更していません。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">割り込み設定を変更するには、ThreadPilot を管理者として実行する必要があります。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">論理プロセッサが 64 個を超える PC には対応していません。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows が変更を拒否しました（{0}）。この手順で書き込んだ値は元に戻しました。</sys:String>

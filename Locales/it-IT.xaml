@@ -1698,6 +1698,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: serve almeno un processore RSS.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: il driver non espone {1}.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: non presente, le sue impostazioni sono state lasciate come sono.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">Script di annullamento (funziona senza ThreadPilot, anche in modalità provvisoria)</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">La prima modifica agli interrupt crea uno script che rimette i valori originali. Eseguilo da un terminale aperto come amministratore (aggiungi -DryRun per vedere solo le modifiche), poi riavvia Windows.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">Il registro di annullamento e lo script non sono allineati.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">Rigenera script</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">Copia comando</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">Azzera registro</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">Comando copiato.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">Scartare i valori originali registrati? I valori presenti ora diventano gli originali ripristinati dallo script. L'operazione non è reversibile.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">Non è stato possibile salvare lo script di annullamento ({0}), quindi non è stato modificato nulla.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot deve essere eseguito come amministratore per modificare le impostazioni degli interrupt.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">I PC con più di 64 processori logici non sono supportati.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows ha rifiutato la modifica ({0}). I valori scritti in questo passaggio sono stati ripristinati.</sys:String>

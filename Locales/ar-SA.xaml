@@ -1580,6 +1580,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: يلزم معالج RSS واحد على الأقل.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: لا يوفر برنامج التشغيل {1}.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: غير موجود، تُركت إعداداته كما هي.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">نص التراجع (يعمل دون ThreadPilot، وفي الوضع الآمن أيضًا)</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">ينشئ أول تغيير للمقاطعات نصًا يعيد القيم الأصلية. شغّله من طرفية مفتوحة كمسؤول (أضف -DryRun لعرض التغييرات فقط)، ثم أعد تشغيل Windows.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">سجل التراجع والنص غير متزامنين.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">إعادة إنشاء النص</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">نسخ الأمر</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">إعادة تعيين السجل</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">تم نسخ الأمر.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">هل تريد تجاهل القيم الأصلية المسجلة؟ تصبح القيم الحالية هي الأصلية التي يستعيدها النص. لا يمكن التراجع عن هذا.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">تعذر حفظ نص التراجع ({0})، لذلك لم يتغير شيء.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">يجب تشغيل ThreadPilot كمسؤول لتغيير إعدادات المقاطعة.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">أجهزة الكمبيوتر التي تحتوي على أكثر من 64 معالجاً منطقياً غير مدعومة.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">رفض Windows التغيير ({0}). تمت استعادة القيم المكتوبة في هذه الخطوة.</sys:String>

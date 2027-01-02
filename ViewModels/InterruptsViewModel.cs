@@ -135,6 +135,12 @@ namespace ThreadPilot.ViewModels
         private bool restartPending;
 
         [ObservableProperty]
+        private string undoCommandText = string.Empty;
+
+        [ObservableProperty]
+        private bool undoOutOfSync;
+
+        [ObservableProperty]
         private string resetText = string.Empty;
 
         [ObservableProperty]
@@ -199,6 +205,8 @@ namespace ThreadPilot.ViewModels
 
         /// <summary>Gets or sets the layout preview dialog; null means cancelled, otherwise whether to restart the devices now.</summary>
         internal Func<IReadOnlyList<InterruptLayoutPreviewRow>, bool?> ShowLayoutDialog { get; set; }
+
+        internal Action<string> CopyToClipboard { get; set; } = System.Windows.Clipboard.SetText;
 
         internal string BaselinePath { get; set; } = Path.Combine(StoragePaths.AppDataRoot, "interrupt_baseline.json");
 
@@ -427,6 +435,56 @@ namespace ThreadPilot.ViewModels
                 .Where(item => reset.Contains(item.InstanceId))
                 .GroupBy(item => item.InstanceId, StringComparer.OrdinalIgnoreCase)
                 .ToDictionary(group => group.Key, group => group.First().Name, StringComparer.OrdinalIgnoreCase);
+        }
+
+        private void ShowUndoStatus()
+        {
+            var status = this.tweaks.GetUndoStatus();
+            this.UndoCommandText = status.State == InterruptUndoState.NoChanges || string.IsNullOrEmpty(status.ScriptPath)
+                ? string.Empty
+                : $"powershell -NoProfile -ExecutionPolicy Bypass -File \"{status.ScriptPath}\"";
+            this.UndoOutOfSync = status.State == InterruptUndoState.OutOfSync;
+        }
+
+        [RelayCommand]
+        private void CopyUndo()
+        {
+            try
+            {
+                this.CopyToClipboard(this.UndoCommandText);
+                this.SetStatus(this.Localize("Interrupts_UndoCopied", "Command copied."), false);
+            }
+            catch (Exception ex)
+            {
+                this.SetError(ex.Message, ex);
+            }
+        }
+
+        [RelayCommand]
+        private Task RegenerateUndoScriptAsync() => this.ChangeUndoScriptAsync(this.tweaks.RegenerateUndoScriptAsync);
+
+        [RelayCommand]
+        private async Task ResetUndoJournalAsync()
+        {
+            if (this.ConfirmPrompt(
+                this.Localize(
+                    "Interrupts_ConfirmUndoReset",
+                    "Discard the recorded original values? The values in place now become the originals the undo script restores. This cannot be undone."),
+                this.Localize("InterruptsView_UndoReset", "Reset journal")))
+            {
+                await this.ChangeUndoScriptAsync(this.tweaks.ResetUndoJournalAsync);
+            }
+        }
+
+        private async Task ChangeUndoScriptAsync(Func<Task<InterruptWriteResult>> change)
+        {
+            var result = await change();
+            if (!result.Success)
+            {
+                this.SetError(string.Join("; ", result.Failures));
+            }
+
+            this.ShowUndoStatus();
         }
 
         [RelayCommand]
@@ -1003,6 +1061,8 @@ namespace ThreadPilot.ViewModels
                     this.RssRows.Add(this.CreateRssRow(adapter, InterruptPolicy.SuggestRssBase(this.topology, adapter, this.gameMask, this.devices), managed.Contains(adapter.InstanceId), reset.ContainsKey(adapter.InstanceId)));
                 }
             }
+
+            this.ShowUndoStatus();
 
             // Restarted devices already use their new values; the banner stays while any other change waits for Windows.
             var pending = this.tweaks.RestartPending;

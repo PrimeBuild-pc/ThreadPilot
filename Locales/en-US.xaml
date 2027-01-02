@@ -1698,6 +1698,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: at least one RSS processor is needed.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: the driver does not expose {1}.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: not present, its settings were left as they are.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">Undo script (works without ThreadPilot, also in Safe Mode)</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">The first interrupt change creates a script that puts back the original values. Run it from a terminal opened as administrator (add -DryRun to only see the changes), then restart Windows.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">The undo journal and the script are out of sync.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">Regenerate script</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">Copy command</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">Reset journal</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">Command copied.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">Discard the recorded original values? The values in place now become the originals the undo script restores. This cannot be undone.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">The undo script could not be saved ({0}), so nothing was changed.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot must run as administrator to change interrupt settings.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">PCs with more than 64 logical processors are not supported.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows refused the change ({0}). Values written in this step were put back.</sys:String>

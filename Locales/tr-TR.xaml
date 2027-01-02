@@ -1580,6 +1580,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: en az bir RSS işlemcisi gerekir.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: sürücü {1} değerini sunmuyor.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: mevcut değil, ayarları olduğu gibi bırakıldı.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">Geri alma betiği (ThreadPilot olmadan, Güvenli Modda da çalışır)</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">İlk kesme değişikliği, özgün değerleri geri yükleyen bir betik oluşturur. Yönetici olarak açılmış bir terminalde çalıştırın (yalnızca değişiklikleri görmek için -DryRun ekleyin), ardından Windows'u yeniden başlatın.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">Geri alma günlüğü ile betik eşleşmiyor.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">Betiği yeniden oluştur</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">Komutu kopyala</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">Günlüğü sıfırla</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">Komut kopyalandı.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">Kaydedilen özgün değerler silinsin mi? Şu anki değerler, betiğin geri yükleyeceği özgün değerler olur. Bu işlem geri alınamaz.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">Geri alma betiği kaydedilemedi ({0}), bu yüzden hiçbir şey değiştirilmedi.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">Kesme ayarlarını değiştirmek için ThreadPilot yönetici olarak çalıştırılmalıdır.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">64'ten fazla mantıksal işlemcisi olan bilgisayarlar desteklenmiyor.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows değişikliği reddetti ({0}). Bu adımda yazılan değerler geri yüklendi.</sys:String>

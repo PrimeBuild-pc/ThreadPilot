@@ -1698,6 +1698,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: нужен хотя бы один процессор RSS.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: драйвер не предоставляет {1}.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: отсутствует, его настройки оставлены как есть.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">Скрипт отмены (работает без ThreadPilot, в том числе в безопасном режиме)</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">При первом изменении прерываний создаётся скрипт, возвращающий исходные значения. Запустите его в терминале от имени администратора (с -DryRun — только просмотр изменений), затем перезагрузите Windows.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">Журнал отмены и скрипт не совпадают.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">Создать скрипт заново</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">Копировать команду</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">Сбросить журнал</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">Команда скопирована.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">Удалить сохранённые исходные значения? Текущие значения станут исходными, которые восстанавливает скрипт. Это действие необратимо.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">Не удалось сохранить скрипт отмены ({0}), поэтому ничего не изменено.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">Чтобы менять настройки прерываний, ThreadPilot нужно запустить от имени администратора.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">Компьютеры с более чем 64 логическими процессорами не поддерживаются.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows отклонила изменение ({0}). Значения, записанные на этом шаге, возвращены.</sys:String>

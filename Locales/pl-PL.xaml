@@ -1580,6 +1580,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: wymagany jest co najmniej jeden procesor RSS.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: sterownik nie udostępnia {1}.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: brak urządzenia, jego ustawienia pozostawiono bez zmian.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">Skrypt cofania (działa bez ThreadPilot, także w trybie awaryjnym)</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">Pierwsza zmiana przerwań tworzy skrypt przywracający pierwotne wartości. Uruchom go w terminalu otwartym jako administrator (dodaj -DryRun, aby tylko zobaczyć zmiany), a potem uruchom ponownie system Windows.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">Dziennik cofania i skrypt nie są zgodne.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">Wygeneruj skrypt ponownie</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">Kopiuj polecenie</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">Zresetuj dziennik</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">Skopiowano polecenie.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">Odrzucić zapisane pierwotne wartości? Obecne wartości staną się pierwotnymi, które przywraca skrypt. Tego nie można cofnąć.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">Nie udało się zapisać skryptu cofania ({0}), więc nic nie zmieniono.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">Aby zmieniać ustawienia przerwań, ThreadPilot musi działać jako administrator.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">Komputery z więcej niż 64 procesorami logicznymi nie są obsługiwane.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">System Windows odrzucił zmianę ({0}). Wartości zapisane w tym kroku zostały przywrócone.</sys:String>

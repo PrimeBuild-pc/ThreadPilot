@@ -1698,6 +1698,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}：至少需要一个 RSS 处理器。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}：驱动程序未提供 {1}。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}：设备不存在，其设置保持不变。</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">撤销脚本（无需 ThreadPilot，安全模式下也可用）</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">首次更改中断设置时会生成一个还原原始值的脚本。请在以管理员身份打开的终端中运行（添加 -DryRun 仅查看更改），然后重启 Windows。</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">撤销记录与脚本不一致。</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">重新生成脚本</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">复制命令</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">重置记录</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">命令已复制。</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">要丢弃已记录的原始值吗？当前值将成为脚本还原的原始值。此操作无法撤销。</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">无法保存撤销脚本（{0}），因此未做任何更改。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">ThreadPilot 必须以管理员身份运行才能更改中断设置。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">不支持超过 64 个逻辑处理器的电脑。</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows 拒绝了更改（{0}）。本步骤写入的值已恢复。</sys:String>

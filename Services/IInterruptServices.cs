@@ -49,6 +49,18 @@ namespace ThreadPilot.Services
         /// anything was written.
         /// </summary>
         Task<InterruptWriteResult> ReapplyAsync(IReadOnlyList<InterruptDevice> devices, IReadOnlyList<NetworkRssInfo> adapters);
+
+        /// <summary>
+        /// Whether the standalone undo script matches the journal of original values. Creates both when an earlier version
+        /// of ThreadPilot made changes and they do not exist yet.
+        /// </summary>
+        InterruptUndoStatus GetUndoStatus();
+
+        /// <summary>Writes the undo script again from the journal.</summary>
+        Task<InterruptWriteResult> RegenerateUndoScriptAsync();
+
+        /// <summary>Forgets the recorded originals: the values in place at the next change become the originals.</summary>
+        Task<InterruptWriteResult> ResetUndoJournalAsync();
     }
 
     /// <summary>

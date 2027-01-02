@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented in this file.
 
+## Unreleased
+
+- Interrupts: every change now writes `%AppData%\ThreadPilot\undo-interrupts.ps1`, a PowerShell script that puts the MSI, interrupt core and RSS values back as they were before ThreadPilot, also without ThreadPilot. The page shows its path and command (#354).
+
 ## v1.13.0 - Rules, power plans and settings redesigned, slow frames explained
 
 - The app is black, white and grey in the dark and the light theme: switches, checkboxes, buttons, selections and marks no longer take the Windows accent colour or blue. Colour stays where it carries information: warnings and errors, mask colours, the network and disk graphs and the two captures of a comparison.

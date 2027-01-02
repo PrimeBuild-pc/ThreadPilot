@@ -1580,6 +1580,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: legalább egy RSS-processzor szükséges.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: az illesztőprogram nem teszi elérhetővé ezt: {1}.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: nincs jelen, a beállításai változatlanok maradtak.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">Visszavonó szkript (ThreadPilot nélkül, csökkentett módban is működik)</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">Az első megszakítás-módosítás létrehoz egy szkriptet, amely visszaállítja az eredeti értékeket. Futtassa rendszergazdaként megnyitott terminálban (a -DryRun csak megmutatja a változásokat), majd indítsa újra a Windowst.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">A visszavonási napló és a szkript nincs szinkronban.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">Szkript újragenerálása</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">Parancs másolása</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">Napló alaphelyzetbe</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">Parancs másolva.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">Elveti a rögzített eredeti értékeket? A jelenlegi értékek lesznek az eredetiek, amelyeket a szkript visszaállít. Ez nem vonható vissza.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">A visszavonó szkriptet nem sikerült menteni ({0}), ezért semmi sem változott.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">A megszakítási beállítások módosításához a ThreadPilotot rendszergazdaként kell futtatni.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">A 64-nél több logikai processzorral rendelkező számítógépek nem támogatottak.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">A Windows elutasította a módosítást ({0}). Az ebben a lépésben írt értékek visszaálltak.</sys:String>

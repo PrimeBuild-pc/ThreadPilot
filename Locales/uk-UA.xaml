@@ -1580,6 +1580,15 @@
     <sys:String x:Key="Msg_InterruptTweak_AtLeastOneRssProcessor">{0}: потрібен принаймні один процесор RSS.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_TheDriverDoesNotExpose">{0}: драйвер не надає {1}.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_NotPresent">{0}: відсутній, його налаштування залишено без змін.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoTitle">Скрипт скасування (працює без ThreadPilot, також у безпечному режимі)</sys:String>
+    <sys:String x:Key="InterruptsView_UndoHint">Перша зміна переривань створює скрипт, що повертає початкові значення. Запустіть його в терміналі від імені адміністратора (з -DryRun — лише перегляд змін), потім перезавантажте Windows.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoOutOfSync">Журнал скасування та скрипт не збігаються.</sys:String>
+    <sys:String x:Key="InterruptsView_UndoRegenerate">Створити скрипт заново</sys:String>
+    <sys:String x:Key="InterruptsView_UndoCopy">Копіювати команду</sys:String>
+    <sys:String x:Key="InterruptsView_UndoReset">Скинути журнал</sys:String>
+    <sys:String x:Key="Interrupts_UndoCopied">Команду скопійовано.</sys:String>
+    <sys:String x:Key="Interrupts_ConfirmUndoReset">Відкинути збережені початкові значення? Поточні значення стануть початковими, які відновлює скрипт. Цю дію не можна скасувати.</sys:String>
+    <sys:String x:Key="Msg_InterruptTweak_UndoNotSaved">Не вдалося зберегти скрипт скасування ({0}), тому нічого не змінено.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_ThreadpilotMustRunAsAdministrator">Щоб змінювати налаштування переривань, ThreadPilot має бути запущений від імені адміністратора.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_PcsWithMoreThanLogical">Комп’ютери з понад 64 логічними процесорами не підтримуються.</sys:String>
     <sys:String x:Key="Msg_InterruptTweak_WindowsRefusedTheChangeValues">Windows відхилила зміну ({0}). Значення, записані на цьому кроці, повернуто.</sys:String>

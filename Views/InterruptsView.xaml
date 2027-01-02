@@ -530,6 +530,23 @@
                 <Border Style="{StaticResource InterruptCardStyle}">
                     <StackPanel>
                         <ui:Button Icon="{ui:SymbolIcon ArrowUndo24}" Content="{DynamicResource InterruptsView_RestoreAll}" Command="{Binding RestoreAllCommand}" HorizontalAlignment="Left"/>
+                        <TextBlock Text="{DynamicResource InterruptsView_UndoTitle}" Style="{StaticResource SectionTitleStyle}" Margin="0,16,0,4"/>
+                        <Border Style="{StaticResource InterruptBannerStyle}" Margin="0,0,0,8"
+                                Visibility="{Binding UndoOutOfSync, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="{DynamicResource InterruptsView_UndoRegenerate}" Command="{Binding RegenerateUndoScriptCommand}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource InterruptsView_UndoOutOfSync}" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            </DockPanel>
+                        </Border>
+                        <TextBlock Text="{DynamicResource InterruptsView_UndoHint}" Style="{StaticResource HintTextStyle}" Margin="0,0,0,6"/>
+                        <StackPanel Visibility="{Binding UndoCommandText, Converter={StaticResource StringToVisibilityConverter}}">
+                            <TextBox Text="{Binding UndoCommandText, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" Margin="0,0,0,6"
+                                     AutomationProperties.Name="{DynamicResource InterruptsView_UndoTitle}"/>
+                            <WrapPanel>
+                                <Button Content="{DynamicResource InterruptsView_UndoCopy}" Command="{Binding CopyUndoCommand}" Margin="0,0,8,4"/>
+                                <Button Content="{DynamicResource InterruptsView_UndoReset}" Command="{Binding ResetUndoJournalCommand}" Margin="0,0,0,4"/>
+                            </WrapPanel>
+                        </StackPanel>
                         <Expander Header="{DynamicResource InterruptsView_RecoveryTitle}" Margin="0,12,0,0">
                             <StackPanel Margin="0,6,0,0">
                                 <TextBlock Text="{DynamicResource InterruptsView_RecoveryStep1}" Style="{StaticResource HintTextStyle}" Margin="0,0,0,4"/>
