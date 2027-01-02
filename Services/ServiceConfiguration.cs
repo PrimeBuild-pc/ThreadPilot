@@ -172,6 +172,7 @@ namespace ThreadPilot.Services
 
             // System tweaks service
             services.AddSingleton<IInterruptTweakService, InterruptTweakService>();
+            services.AddSingleton<InterruptDriftMonitor>();
             services.AddSingleton<IDeviceControlService, DeviceControlService>();
             services.AddSingleton<ISystemTweaksService, SystemTweaksService>();
             services.AddSingleton<IInterruptDiagnosticsService, InterruptDiagnosticsService>();

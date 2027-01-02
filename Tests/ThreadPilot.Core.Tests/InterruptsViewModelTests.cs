@@ -316,17 +316,19 @@ namespace ThreadPilot.Core.Tests
             harness.Tweaks.Setup(service => service.ReapplyAsync(It.IsAny<IReadOnlyList<InterruptDevice>>(), It.IsAny<IReadOnlyList<NetworkRssInfo>>()))
                 .ReturnsAsync(new InterruptWriteResult(true, ["NIC: no link"]));
             var viewModel = harness.CreateViewModel();
-            string? question = null;
+            var questions = new List<string>();
             viewModel.ConfirmPrompt = (message, _) =>
             {
-                question = message;
-                return true;
+                // Yes to writing, no to the restart offered afterwards.
+                questions.Add(message);
+                return questions.Count == 1;
             };
             await viewModel.LoadAsync();
 
             await viewModel.ApplyAgainAsync();
 
-            Assert.Contains(usb.Name, question);
+            Assert.Equal(2, questions.Count);
+            Assert.Contains(usb.Name, questions[0]);
             harness.Tweaks.Verify(service => service.ReapplyAsync(It.Is<IReadOnlyList<InterruptDevice>>(devices => devices.Single() == usb), It.IsAny<IReadOnlyList<NetworkRssInfo>>()), Times.Once);
             harness.Tweaks.Verify(service => service.ApplyAsync(It.IsAny<IReadOnlyList<InterruptChange>>()), Times.Never);
             Assert.False(viewModel.HasError);
@@ -350,6 +352,33 @@ namespace ThreadPilot.Core.Tests
             var row = Assert.Single(viewModel.DeviceRows);
             Assert.False(row.IsManaged);
             Assert.True(row.CanRestore);
+        }
+
+        [Fact]
+        public async Task ResetBanner_NamesTheCauseAndAnAnswerIsRemembered()
+        {
+            var harness = new Harness();
+            var usb = Device("XHCI", deviceClass: "USB");
+            var drift = new InterruptDrift(usb.InstanceId, usb.Name, [InterruptSetting.Msi], InterruptDriftCause.DriverUpdated, [new(InterruptEvidenceKind.DriverVersion, "1.0", "2.0")], "a", Muted: false, Hidden: false);
+            harness.Diagnostics.Setup(service => service.GetDevicesAsync(It.IsAny<CancellationToken>())).ReturnsAsync([usb]);
+            harness.Tweaks.Setup(service => service.GetResetInstanceIds()).Returns([usb.InstanceId]);
+            harness.Tweaks.Setup(service => service.CheckDrift()).Returns([drift]);
+            var viewModel = harness.CreateViewModel();
+            viewModel.ConfirmPrompt = (_, _) => false;
+            await viewModel.LoadAsync();
+
+            Assert.Contains("A driver update likely reset MSI", viewModel.DriftText);
+            Assert.Contains("1.0", viewModel.DriftText);
+
+            await viewModel.ApplyAgainAsync();
+            harness.Tweaks.Verify(service => service.SetDriftDecision(It.Is<IReadOnlyList<InterruptDrift>>(drifts => drifts.Single() == drift), false, null), Times.Once);
+
+            harness.Tweaks.Setup(service => service.CheckDrift()).Returns([drift with { Muted = true, Hidden = true }]);
+            viewModel.SnoozeDriftCommand.Execute(null);
+
+            harness.Tweaks.Verify(service => service.SetDriftDecision(It.IsAny<IReadOnlyList<InterruptDrift>>(), true, TimeSpan.FromDays(7)), Times.Once);
+            Assert.Equal(string.Empty, viewModel.ResetText);
+            Assert.Equal(string.Empty, viewModel.DriftText);
         }
 
         [Fact]

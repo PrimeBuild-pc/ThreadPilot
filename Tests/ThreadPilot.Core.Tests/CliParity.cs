@@ -139,6 +139,8 @@ namespace ThreadPilot.Core.Tests
             ["InterruptsViewModel.MeasureCoresCancelCommand"] = "excluded: orders the suggested layout, which is GUI only (#213)",
             ["InterruptDeviceRow.ToggleEnabledCommand"] = "excluded: enabling and disabling devices needs confirmation, GUI only (#213)",
             ["InterruptsViewModel.ApplyAgainCommand"] = "excluded: interrupt writes need a restart and confirmation, GUI only (#213)",
+            ["InterruptsViewModel.SnoozeDriftCommand"] = "excluded: answers the reset banner of the Interrupts page, GUI only (#355)",
+            ["InterruptsViewModel.DismissDriftCommand"] = "excluded: answers the reset banner of the Interrupts page, GUI only (#355)",
             ["InterruptsViewModel.RestoreAllCommand"] = "excluded: interrupt writes need a restart and confirmation, GUI only (#213)",
             ["InterruptsViewModel.CopyUndoCommand"] = "excluded: copies the command line of the generated undo script, which runs without ThreadPilot (#354)",
             ["InterruptsViewModel.RegenerateUndoScriptCommand"] = "excluded: interrupt writes are GUI only, and they regenerate the script themselves (#354)",
