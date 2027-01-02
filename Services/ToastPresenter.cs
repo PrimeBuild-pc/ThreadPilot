@@ -18,6 +18,11 @@ namespace ThreadPilot.Services
         bool Show(string title, string message, string? tag, bool silent);
     }
 
+    public sealed class ToastActivatedEventArgs(string? tag) : EventArgs
+    {
+        public string? Tag { get; } = tag;
+    }
+
     /// <summary>
     /// Shows Windows toasts. The MSIX build uses its package identity; the EXE build registers its own
     /// AppUserModelID under HKCU, which needs no Start menu shortcut and works while elevated.
@@ -105,7 +110,7 @@ namespace ThreadPilot.Services
                         toast.Tag = tag.Length > 64 ? tag[..64] : tag;
                     }
 
-                    toast.Activated += (_, _) => this.Activated?.Invoke(this, EventArgs.Empty);
+                    toast.Activated += (_, _) => this.Activated?.Invoke(this, new ToastActivatedEventArgs(tag));
                     current.Show(toast);
 
                     this.recentToasts.Enqueue(toast);

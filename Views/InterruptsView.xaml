@@ -130,10 +130,16 @@
                 </Border>
                 <Border Style="{StaticResource InterruptBannerStyle}"
                         Visibility="{Binding ResetText, Converter={StaticResource StringToVisibilityConverter}}">
-                    <DockPanel>
-                        <Button DockPanel.Dock="Right" Content="{DynamicResource InterruptsView_ApplyAgain}" Command="{Binding ApplyAgainCommand}" Margin="12,0,0,0" VerticalAlignment="Center"/>
-                        <TextBlock Text="{Binding ResetText}" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                    </DockPanel>
+                    <StackPanel>
+                        <TextBlock Text="{Binding ResetText}" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{Binding DriftText}" TextWrapping="Wrap" Margin="0,4,0,0" Foreground="{DynamicResource TextPrimaryBrush}"
+                                   Visibility="{Binding DriftText, Converter={StaticResource StringToVisibilityConverter}}"/>
+                        <WrapPanel Margin="0,8,0,0">
+                            <Button Content="{DynamicResource InterruptsView_ApplyAgain}" Command="{Binding ApplyAgainCommand}" Margin="0,0,8,0"/>
+                            <Button Content="{DynamicResource InterruptsView_SnoozeDrift}" Command="{Binding SnoozeDriftCommand}" Margin="0,0,8,0"/>
+                            <Button Content="{DynamicResource InterruptsView_DismissDrift}" Command="{Binding DismissDriftCommand}"/>
+                        </WrapPanel>
+                    </StackPanel>
                 </Border>
                 <Border Style="{StaticResource InterruptBannerStyle}"
                         Visibility="{Binding GameConflictText, Converter={StaticResource StringToVisibilityConverter}}">

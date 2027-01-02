@@ -143,6 +143,11 @@ namespace ThreadPilot.ViewModels
         [ObservableProperty]
         private string resetText = string.Empty;
 
+        private IReadOnlyList<InterruptDrift> drifts = [];
+
+        [ObservableProperty]
+        private string driftText = string.Empty;
+
         [ObservableProperty]
         private string gameConflictText = string.Empty;
 
@@ -408,6 +413,11 @@ namespace ThreadPilot.ViewModels
         public async Task ApplyAgainAsync()
         {
             var reset = this.PresentResetDevices();
+            foreach (var drift in this.drifts.Where(drift => drift.Hidden))
+            {
+                reset.Remove(drift.InstanceId);
+            }
+
             if (reset.Count == 0)
             {
                 this.SetStatus(this.Localize("Interrupts_StatusNothingToChange", "Nothing to change: every device is already set."), false);
@@ -422,9 +432,45 @@ namespace ThreadPilot.ViewModels
                     names),
                 this.Localize("InterruptsView_ApplyAgain", "Apply again")))
             {
-                await this.WriteAsync(this.Localize("InterruptsView_ApplyAgain", "Apply again"), names, () => this.tweaks.ReapplyAsync(this.devices, this.adapters), reset.Keys);
+                var restart = this.devices.Where(device => reset.ContainsKey(device.InstanceId)).ToList();
+                if (!await this.WriteAsync(this.Localize("InterruptsView_ApplyAgain", "Apply again"), names, () => this.tweaks.ReapplyAsync(this.devices, this.adapters), reset.Keys))
+                {
+                    return;
+                }
+
+                // Read back: WriteAsync has just read the registry again.
+                var left = this.drifts.Where(drift => !drift.Hidden && reset.ContainsKey(drift.InstanceId)).ToList();
+                if (left.Count > 0)
+                {
+                    this.SetError(this.Localize(
+                        "Interrupts_StatusStillDifferentFormat",
+                        "Read back: these still differ from your settings: {0}.",
+                        string.Join(", ", left.Select(drift => reset[drift.InstanceId]))));
+                }
+
+                await this.OfferRestartAsync(restart);
+            }
+            else
+            {
+                // Declined: nothing is written and this drift is not announced again.
+                this.tweaks.SetDriftDecision(this.drifts.Where(drift => !drift.Hidden).ToList(), hidden: false, period: null);
             }
         }
+
+        [RelayCommand]
+        private void SnoozeDrift() => this.HideDrifts(TimeSpan.FromDays(7));
+
+        [RelayCommand]
+        private void DismissDrift() => this.HideDrifts(null);
+
+        private void HideDrifts(TimeSpan? period)
+        {
+            this.tweaks.SetDriftDecision(this.drifts.Where(drift => !drift.Hidden).ToList(), hidden: true, period);
+            this.BuildDeviceRows();
+        }
+
+        /// <summary>Reads the devices again, for a page that is already open when a drift notification is clicked.</summary>
+        internal Task RefreshAsync() => this.RefreshDevicesAsync();
 
         /// <summary>Names by instance ID. Only present devices: the settings of a removed card are not in effect either, but nothing can be done about it.</summary>
         private Dictionary<string, string> PresentResetDevices()
@@ -1069,12 +1115,22 @@ namespace ThreadPilot.ViewModels
             this.restartPendingAtOpen ??= pending;
             this.RestartPending = pending && (this.restartPendingAtOpen == true || !this.restartedSinceOpen.IsSupersetOf(this.writtenSinceOpen));
 
-            this.ResetText = reset.Count == 0
+            this.drifts = this.tweaks.CheckDrift() ?? [];
+            var hidden = this.drifts.Where(drift => drift.Hidden).Select(drift => drift.InstanceId).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var announced = reset.Where(item => !hidden.Contains(item.Key)).Select(item => item.Value).ToList();
+            this.ResetText = announced.Count == 0
                 ? string.Empty
                 : this.Localize(
                     "Interrupts_BannerResetFormat",
                     "The interrupt settings chosen in ThreadPilot are no longer in effect for: {0}.",
-                    string.Join(", ", reset.Values));
+                    string.Join(", ", announced));
+            this.DriftText = string.Join(
+                Environment.NewLine,
+                this.drifts.Where(drift => !drift.Hidden && reset.ContainsKey(drift.InstanceId)).Select(drift =>
+                {
+                    var line = InterruptDriftMonitor.Describe(drift, reset[drift.InstanceId]);
+                    return drift.Evidence.Count == 0 ? line : $"{line} ({InterruptDriftMonitor.DescribeEvidence(drift)})";
+                }));
             this.GameConflictText = this.gameMask == 0
                 ? string.Empty
                 : string.Join(

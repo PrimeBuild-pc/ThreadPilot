@@ -638,6 +638,8 @@ namespace ThreadPilot
             }
         }
 
+        private System.Windows.Threading.DispatcherTimer? interruptDriftTimer;
+
         private async Task InitializeSystemTrayAsync()
         {
             try
@@ -673,6 +675,7 @@ namespace ThreadPilot
 
                 // Start periodic system tray updates
                 this.StartSystemTrayUpdateTimer();
+                this.StartInterruptDriftTimer();
             }
             catch (Exception ex)
             {
@@ -703,6 +706,7 @@ namespace ThreadPilot
                 this.systemTrayService.ApplyTheme(this.themeService.IsDarkTheme);
                 this.systemTrayService.UpdateTooltip("ThreadPilot - Process & Power Plan Manager (Basic Mode)");
 
+                this.StartInterruptDriftTimer();
                 this.LogDebug("Basic system tray initialization completed");
             }
             catch (Exception ex)
@@ -805,7 +809,43 @@ namespace ThreadPilot
         // Toast clicks arrive on a WinRT thread pool thread.
         private void OnToastActivated(object? sender, EventArgs e)
         {
-            this.Dispatcher.InvokeAsync(() => this.ShowWindowFromTray());
+            this.Dispatcher.InvokeAsync(() =>
+            {
+                this.ShowWindowFromTray();
+                if (e is ToastActivatedEventArgs { Tag: InterruptDriftMonitor.NotificationTag })
+                {
+                    TaskSafety.FireAndForget(this.ShowInterruptDriftAsync(), ex => this.LogDebug($"Could not open Interrupts: {ex.Message}"));
+                }
+            });
+        }
+
+        private async Task ShowInterruptDriftAsync()
+        {
+            // A page opened earlier does not read the devices again by itself.
+            var opened = this.InterruptsViewControl.DataContext as InterruptsViewModel;
+            await this.OpenInterruptsAsync();
+            if (opened != null)
+            {
+                await opened.RefreshAsync();
+            }
+        }
+
+        // Shortly after startup, then hourly: a few registry reads, no device enumeration, no Interrupts page.
+        private void StartInterruptDriftTimer()
+        {
+            if (this.interruptDriftTimer != null)
+            {
+                return;
+            }
+
+            var monitor = this.serviceProvider.GetRequiredService<InterruptDriftMonitor>();
+            this.interruptDriftTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(30) };
+            this.interruptDriftTimer.Tick += (_, _) =>
+            {
+                this.interruptDriftTimer.Interval = TimeSpan.FromHours(1);
+                TaskSafety.FireAndForget(monitor.CheckAsync(), ex => this.LogDebug($"Interrupt drift check failed: {ex.Message}"));
+            };
+            this.interruptDriftTimer.Start();
         }
 
         private void OnExitRequested(object? sender, EventArgs e)

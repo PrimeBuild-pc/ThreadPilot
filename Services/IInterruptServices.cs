@@ -44,6 +44,18 @@ namespace ThreadPilot.Services
         IReadOnlyCollection<string> GetResetInstanceIds();
 
         /// <summary>
+        /// Devices whose written values are not in the registry any more, with the likely cause. Also records the driver
+        /// of the devices that are still as written. Reads the registry only; does not need the Interrupts page.
+        /// </summary>
+        IReadOnlyList<InterruptDrift> CheckDrift();
+
+        /// <summary>
+        /// Remembers the answer about these drifts: no further notification, and with hidden no banner either, for
+        /// period (null: until the values change again). Changes nothing in Windows.
+        /// </summary>
+        void SetDriftDecision(IReadOnlyList<InterruptDrift> drifts, bool hidden, TimeSpan? period);
+
+        /// <summary>
         /// Writes again the affinity, MSI and RSS values ThreadPilot had written and that were changed since. The originals
         /// stay as recorded. What is no longer valid on this PC is left alone and listed in Failures; Success tells whether
         /// anything was written.

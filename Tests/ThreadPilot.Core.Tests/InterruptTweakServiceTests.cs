@@ -395,6 +395,99 @@ public sealed class InterruptTweakServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task DriftNamesTheDeviceTheValuesAndTheDriverUpdate()
+    {
+        var service = await this.ApplyGpuMsiWithDriver("1.0");
+        Assert.Empty(service.CheckDrift());
+
+        this.SetDriver("2.0");
+        this.registry.Values[(InterruptTweakService.MsiPath(GpuId), "MSISupported")] = new("0", RegistryValueKind.DWord);
+        var drift = Assert.Single(this.Create().CheckDrift());
+
+        Assert.Equal((GpuId, "GPU", InterruptDriftCause.DriverUpdated), (drift.InstanceId, drift.DeviceName, drift.Cause));
+        Assert.Equal([InterruptSetting.Msi], drift.Settings);
+        Assert.Equal(new InterruptEvidence(InterruptEvidenceKind.DriverVersion, "1.0", "2.0"), Assert.Single(drift.Evidence));
+        Assert.False(drift.Muted);
+
+        // Looking changes nothing in Windows; writing again does, keeps the original and takes the new driver.
+        Assert.Equal("0", this.registry.Values[(InterruptTweakService.MsiPath(GpuId), "MSISupported")].Text);
+        Assert.True((await service.ReapplyAsync([Gpu() with { MsiEnabled = false }], [])).Success);
+        Assert.Equal("1", this.registry.Values[(InterruptTweakService.MsiPath(GpuId), "MSISupported")].Text);
+        Assert.Empty(service.CheckDrift());
+        Assert.Equal("0", this.Journaled(GpuId, "MSISupported").Original.Text);
+        Assert.Contains("\"Version\":\"2.0\"", File.ReadAllText(this.JournalPath));
+    }
+
+    [Fact]
+    public async Task ADismissedOrSnoozedDriftStaysQuietUntilTheValuesChangeOrTheTimeIsUp()
+    {
+        var msi = InterruptTweakService.MsiPath(GpuId);
+        var service = await this.ApplyGpuMsiWithDriver("1.0");
+        this.registry.Values[(msi, "MSISupported")] = new("0", RegistryValueKind.DWord);
+
+        service.SetDriftDecision(service.CheckDrift(), hidden: false, period: null);
+        var drift = Assert.Single(service.CheckDrift());
+        Assert.True(drift is { Muted: true, Hidden: false });
+
+        service.SetDriftDecision([drift], hidden: true, period: null);
+        Assert.True(Assert.Single(this.Create().CheckDrift()) is { Muted: true, Hidden: true });
+        Assert.False((await service.ReapplyAsync([Gpu() with { MsiEnabled = false }], [])).Success);
+        Assert.Equal("0", this.registry.Values[(msi, "MSISupported")].Text);
+
+        service.SetDriftDecision([drift], hidden: true, period: TimeSpan.FromSeconds(-1));
+        Assert.False(Assert.Single(service.CheckDrift()).Muted);
+
+        // The same values again after they were back in place are a new event.
+        service.SetDriftDecision([drift], hidden: true, period: null);
+        this.registry.Values[(msi, "MSISupported")] = new("1", RegistryValueKind.DWord);
+        Assert.Empty(service.CheckDrift());
+        this.registry.Values[(msi, "MSISupported")] = new("0", RegistryValueKind.DWord);
+        Assert.False(Assert.Single(service.CheckDrift()).Muted);
+    }
+
+    [Theory]
+    [InlineData("2.0", "a", "1", (int)InterruptDriftCause.DriverUpdated)]
+    [InlineData("1.0", "b", "2", (int)InterruptDriftCause.DeviceReinstalled)]
+    [InlineData("1.0", "a", "2", (int)InterruptDriftCause.WindowsUpdated)]
+    [InlineData("1.0", "a", "1", (int)InterruptDriftCause.ChangedOutside)]
+    public void DriftCauseComesFromWhatChangedSinceTheValuesWereSeen(string version, string driverKey, string build, int cause)
+    {
+        var before = new InterruptDriverFingerprint("1.0", "1-1-2026", "Vendor", "1", "a");
+
+        Assert.Equal((InterruptDriftCause)cause, InterruptDriftAnalysis.Attribute(before, before with { Version = version, DriverKey = driverKey, WindowsBuild = build }).Cause);
+        Assert.Equal(InterruptDriftCause.Unknown, InterruptDriftAnalysis.Attribute(null, before).Cause);
+    }
+
+    [Fact]
+    public void AValueResetBeforeTheJournalExistedIsStillReported()
+    {
+        var msi = InterruptTweakService.MsiPath(GpuId);
+        this.registry.Values[(InterruptTweakService.EnumPath + GpuId, "DeviceDesc")] = new("@oem1.inf,%gpu%;The GPU", RegistryValueKind.String);
+        this.registry.Values[(msi, "MSISupported")] = new("0", RegistryValueKind.DWord);
+        this.registry.Write(msi, "MSISupported", 1, RegistryValueKind.DWord);
+        this.registry.Values[(msi, "MSISupported")] = new("0", RegistryValueKind.DWord);
+
+        var drift = Assert.Single(this.Create().CheckDrift());
+
+        Assert.Equal(("The GPU", InterruptDriftCause.Unknown), (drift.DeviceName, drift.Cause));
+    }
+
+    private void SetDriver(string version)
+    {
+        this.registry.Values[(InterruptTweakService.EnumPath + GpuId, "Driver")] = new(@"{guid}\0000", RegistryValueKind.String);
+        this.registry.Values[(InterruptTweakService.ClassPath + @"{guid}\0000", "DriverVersion")] = new(version, RegistryValueKind.String);
+    }
+
+    private async Task<InterruptTweakService> ApplyGpuMsiWithDriver(string version)
+    {
+        this.SetDriver(version);
+        this.registry.Values[(InterruptTweakService.MsiPath(GpuId), "MSISupported")] = new("0", RegistryValueKind.DWord);
+        var service = this.Create();
+        Assert.True((await service.ApplyAsync([new InterruptChange(Gpu() with { MsiEnabled = false }, null, true)])).Success);
+        return service;
+    }
+
+    [Fact]
     public void ChangesMadeBeforeTheJournalExistedAreSeededWithTheirOriginals()
     {
         var policy = InterruptTweakService.AffinityPolicyPath(GpuId);

@@ -294,17 +294,16 @@ namespace ThreadPilot.Services
     }
 
     /// <summary>
-    /// One device of the journal. Driver is the fingerprint of the driver the written values were applied to;
-    /// nothing fills it yet (drift detection).
+    /// One device of the journal. Driver is the fingerprint taken while the written values were last seen in place,
+    /// Drift what the user answered about values that changed since.
     /// </summary>
     internal sealed record InterruptJournalDevice(
         string InstanceId,
         string Name,
         List<InterruptJournalValue> Values,
-        InterruptDriverFingerprint? Driver = null);
+        InterruptDriverFingerprint? Driver = null,
+        InterruptDriftDecision? Drift = null);
 
     /// <summary>One registry value: what it was before ThreadPilot, and what ThreadPilot last wrote and left in place.</summary>
     internal sealed record InterruptJournalValue(string Path, string Name, RegistryValue Original, RegistryValue? Written);
-
-    internal sealed record InterruptDriverFingerprint(string? Version, string? Date, string? Provider, string? WindowsBuild);
 }

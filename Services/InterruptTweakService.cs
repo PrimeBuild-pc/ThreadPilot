@@ -77,6 +77,7 @@ namespace ThreadPilot.Services
         internal const string ClassPath = @"SYSTEM\CurrentControlSet\Control\Class\";
         internal const string RssBaseName = "*RssBaseProcNumber";
         internal const string RssMaxName = "*MaxRssProcessors";
+        internal const string WindowsVersionPath = @"SOFTWARE\Microsoft\Windows NT\CurrentVersion";
 
         private readonly ILogger<InterruptTweakService> logger;
         private readonly IElevationService elevationService;
@@ -218,20 +219,21 @@ namespace ThreadPilot.Services
             }
 
             var topology = await this.topologyProvider.GetTopologySnapshotAsync().ConfigureAwait(false);
-            var rss = this.LoadState().RssAdapters;
-            var tracked = this.registry.GetTracked(IsManagedEntry);
+            // Drifts the user dismissed or snoozed stay as they are.
+            var hidden = this.CheckDrift().Where(drift => drift.Hidden).Select(drift => drift.InstanceId).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var history = this.registry.GetTracked(IsManagedEntry);
+            var tracked = this.IntendedEntries(this.TryLoadJournal());
             var notes = new List<string>();
             var writes = new List<PendingWrite>();
             var rssAdapters = new List<NetworkRssInfo>();
-            foreach (var group in tracked.Where(IsReset).GroupBy(entry => entry.Path, StringComparer.OrdinalIgnoreCase))
+            foreach (var group in tracked.Where(item => IsReset(item.Entry) && !hidden.Contains(item.InstanceId))
+                .GroupBy(item => (Id: item.InstanceId.ToUpperInvariant(), Path: item.Entry.Path.ToUpperInvariant())))
             {
-                if (this.InstanceIdOf(group.Key, group.First().Name, rss) is not { } id)
-                {
-                    continue;
-                }
-
+                var id = group.First().InstanceId;
+                var path = group.First().Entry.Path;
+                var entries = group.Select(item => item.Entry).ToList();
                 var device = devices.FirstOrDefault(item => item.InstanceId.Equals(id, StringComparison.OrdinalIgnoreCase));
-                if (group.Key.StartsWith(ClassPath, StringComparison.OrdinalIgnoreCase))
+                if (path.StartsWith(ClassPath, StringComparison.OrdinalIgnoreCase))
                 {
                     var adapter = adapters.FirstOrDefault(item => item.InstanceId.Equals(id, StringComparison.OrdinalIgnoreCase));
                     if (adapter == null)
@@ -241,7 +243,7 @@ namespace ThreadPilot.Services
                     }
 
                     int? WrittenRss(string name) =>
-                        int.TryParse(group.FirstOrDefault(entry => entry.Name == name)?.Written.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) ? value : null;
+                        int.TryParse(entries.FirstOrDefault(entry => entry.Name == name)?.Written.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) ? value : null;
 
                     var baseProcessor = WrittenRss(RssBaseName);
                     if (baseProcessor is int cpu && topology.LogicalProcessors.All(processor => processor.GlobalIndex != cpu))
@@ -261,9 +263,9 @@ namespace ThreadPilot.Services
                 {
                     notes.Add(NotPresent(id));
                 }
-                else if (group.Key.Equals(MsiPath(id), StringComparison.OrdinalIgnoreCase))
+                else if (path.Equals(MsiPath(id), StringComparison.OrdinalIgnoreCase))
                 {
-                    foreach (var entry in group)
+                    foreach (var entry in entries)
                     {
                         var guard = this.CheckMsi(device, entry.Written.Text == "1");
                         if (guard == InterruptGuardResult.Allowed)
@@ -279,14 +281,15 @@ namespace ThreadPilot.Services
                 else
                 {
                     // Policy and mask only work together. The mask has no entry of its own when it already had the chosen value.
-                    var mask = tracked.FirstOrDefault(entry => entry.Name == "AssignmentSetOverride" && entry.Path.Equals(group.Key, StringComparison.OrdinalIgnoreCase))
-                        ?.Written ?? this.registry.Read(group.Key, "AssignmentSetOverride");
+                    var mask = tracked.Select(item => item.Entry)
+                        .FirstOrDefault(entry => entry.Name == "AssignmentSetOverride" && entry.Path.Equals(path, StringComparison.OrdinalIgnoreCase))
+                        ?.Written ?? this.registry.Read(path, "AssignmentSetOverride");
                     var bits = mask.ToObject() is byte[] { Length: 8 } bytes ? BinaryPrimitives.ReadUInt64LittleEndian(bytes) : 0;
                     var guard = bits == 0 ? InterruptGuardResult.EmptyMask : InterruptPolicy.CheckAffinity(device, bits, topology);
                     if (guard == InterruptGuardResult.Allowed)
                     {
-                        writes.Add(new PendingWrite(device.InstanceId, device.Name, group.Key, "DevicePolicy", InterruptDevice.SpecifiedProcessorsPolicy, RegistryValueKind.DWord));
-                        writes.Add(new PendingWrite(device.InstanceId, device.Name, group.Key, "AssignmentSetOverride", mask.ToObject(), RegistryValueKind.Binary));
+                        writes.Add(new PendingWrite(device.InstanceId, device.Name, path, "DevicePolicy", InterruptDevice.SpecifiedProcessorsPolicy, RegistryValueKind.DWord));
+                        writes.Add(new PendingWrite(device.InstanceId, device.Name, path, "AssignmentSetOverride", mask.ToObject(), RegistryValueKind.Binary));
                     }
                     else
                     {
@@ -300,7 +303,7 @@ namespace ThreadPilot.Services
                 return new InterruptWriteResult(false, notes);
             }
 
-            var written = tracked.ToDictionary(entry => (entry.Path, entry.Name), entry => entry.Written);
+            var written = history.ToDictionary(entry => (entry.Path, entry.Name), entry => entry.Written);
             var result = await this.WriteAllAsync(
                 writes.Select(write => write with
                 {
@@ -381,7 +384,187 @@ namespace ThreadPilot.Services
         public IReadOnlyCollection<string> GetManagedInstanceIds() =>
             this.InstanceIds(entry => entry.Current == entry.Written);
 
-        public IReadOnlyCollection<string> GetResetInstanceIds() => this.InstanceIds(IsReset);
+        public IReadOnlyCollection<string> GetResetInstanceIds() => this.IntendedEntries(this.TryLoadJournal())
+            .Where(item => IsReset(item.Entry))
+            .Select(item => item.InstanceId)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        public IReadOnlyList<InterruptDrift> CheckDrift()
+        {
+            this.gate.Wait();
+            try
+            {
+                if (this.TryLoadJournal() is not { } journal)
+                {
+                    return [];
+                }
+
+                var reset = this.IntendedEntries(journal)
+                    .Where(item => IsReset(item.Entry) && this.registry.KeyExists(EnumPath + item.InstanceId))
+                    .GroupBy(item => item.InstanceId, StringComparer.OrdinalIgnoreCase)
+                    .ToList();
+                if (this.RecordDrivers(journal, reset.Select(group => group.Key)))
+                {
+                    this.TrySaveJournal(journal);
+                }
+
+                var build = this.WindowsBuild();
+                var now = DateTime.UtcNow;
+                return reset.Select(group =>
+                {
+                    var device = journal.Devices.Find(item => item.InstanceId.Equals(group.Key, StringComparison.OrdinalIgnoreCase));
+                    var (cause, evidence) = InterruptDriftAnalysis.Attribute(device?.Driver, this.Fingerprint(group.Key, build));
+                    var signature = InterruptDriftAnalysis.Signature(group.Select(item => (item.Entry.Path, item.Entry.Name, item.Entry.Current)));
+                    var muted = device?.Drift?.Covers(signature, now) == true;
+                    return new InterruptDrift(
+                        group.Key,
+                        this.DeviceName(group.Key, device?.Name),
+                        group.Select(item => SettingOf(item.Entry.Path)).Distinct().Order().ToList(),
+                        cause,
+                        evidence,
+                        signature,
+                        muted,
+                        muted && device!.Drift!.Hidden);
+                }).ToList();
+            }
+            finally
+            {
+                this.gate.Release();
+            }
+        }
+
+        public void SetDriftDecision(IReadOnlyList<InterruptDrift> drifts, bool hidden, TimeSpan? period)
+        {
+            this.gate.Wait();
+            try
+            {
+                if (this.TryLoadJournal() is not { } journal)
+                {
+                    return;
+                }
+
+                foreach (var drift in drifts)
+                {
+                    var index = journal.Devices.FindIndex(device => device.InstanceId.Equals(drift.InstanceId, StringComparison.OrdinalIgnoreCase));
+                    if (index >= 0)
+                    {
+                        journal.Devices[index] = journal.Devices[index] with
+                        {
+                            Drift = new InterruptDriftDecision(drift.Signature, DateTime.UtcNow + period, hidden),
+                        };
+                    }
+                }
+
+                this.TrySaveJournal(journal);
+            }
+            finally
+            {
+                this.gate.Release();
+            }
+        }
+
+        /// <summary>
+        /// What ThreadPilot means to be in the registry: the tracked history, overlaid with the journal, each with the
+        /// value found now. RSS values are read from the adapter's current class key, which a reinstall can renumber.
+        /// </summary>
+        private List<(string InstanceId, RegistryTweakHistory.TrackedEntry Entry)> IntendedEntries(InterruptUndoJournal? journal)
+        {
+            var rss = this.LoadState().RssAdapters;
+            var entries = new Dictionary<(string Path, string Name), (string InstanceId, RegistryTweakHistory.TrackedEntry Entry)>();
+            foreach (var entry in this.registry.GetTracked(IsManagedEntry))
+            {
+                if (this.InstanceIdOf(entry.Path, entry.Name, rss) is { } id)
+                {
+                    Add(id, entry.Path, entry.Name, entry.Original, entry.Written);
+                }
+            }
+
+            foreach (var device in journal?.Devices ?? [])
+            {
+                foreach (var value in device.Values)
+                {
+                    if (value.Written is { } written)
+                    {
+                        Add(device.InstanceId, value.Path, value.Name, value.Original, written);
+                    }
+                }
+            }
+
+            return [.. entries.Values];
+
+            void Add(string id, string path, string name, RegistryTweakHistory.RegistryValue original, RegistryTweakHistory.RegistryValue written)
+            {
+                if (path.StartsWith(ClassPath, StringComparison.OrdinalIgnoreCase)
+                    && this.registry.Read(EnumPath + id, "Driver").Text is { Length: > 0 } driverKey)
+                {
+                    path = ClassPath + driverKey;
+                }
+
+                entries[(path.ToUpperInvariant(), name)] =
+                    (id, new RegistryTweakHistory.TrackedEntry(path, name, original, written, this.registry.Read(path, name)));
+            }
+        }
+
+        private static InterruptSetting SettingOf(string path) =>
+            path.StartsWith(ClassPath, StringComparison.OrdinalIgnoreCase) ? InterruptSetting.Rss
+            : path.EndsWith("Affinity Policy", StringComparison.OrdinalIgnoreCase) ? InterruptSetting.Affinity
+            : InterruptSetting.Msi;
+
+        /// <summary>
+        /// Stores the driver of every device not in <paramref name="drifted"/> and forgets the answer about an earlier
+        /// drift. True when the journal changed.
+        /// </summary>
+        private bool RecordDrivers(InterruptUndoJournal journal, IEnumerable<string> drifted)
+        {
+            var skip = new HashSet<string>(drifted, StringComparer.OrdinalIgnoreCase);
+            var build = this.WindowsBuild();
+            var changed = false;
+            for (var i = 0; i < journal.Devices.Count; i++)
+            {
+                var device = journal.Devices[i];
+                if (skip.Contains(device.InstanceId) || !this.registry.KeyExists(EnumPath + device.InstanceId))
+                {
+                    continue;
+                }
+
+                var current = this.Fingerprint(device.InstanceId, build);
+                if (device.Driver != current || device.Drift != null)
+                {
+                    journal.Devices[i] = device with { Driver = current, Drift = null };
+                    changed = true;
+                }
+            }
+
+            return changed;
+        }
+
+        private InterruptDriverFingerprint Fingerprint(string instanceId, string? windowsBuild)
+        {
+            var driverKey = this.registry.Read(EnumPath + instanceId, "Driver").Text;
+            string? Driver(string name) => driverKey == null ? null : this.registry.Read(ClassPath + driverKey, name).Text;
+            return new InterruptDriverFingerprint(Driver("DriverVersion"), Driver("DriverDate"), Driver("ProviderName"), windowsBuild, driverKey);
+        }
+
+        private string? WindowsBuild()
+        {
+            var build = this.registry.Read(WindowsVersionPath, "CurrentBuildNumber").Text;
+            var revision = this.registry.Read(WindowsVersionPath, "UBR").Text;
+            return build == null || revision == null ? build : $"{build}.{revision}";
+        }
+
+        /// <summary>A journal seeded from the older history only knows the instance ID.</summary>
+        private string DeviceName(string instanceId, string? journaled)
+        {
+            if (journaled != null && journaled != instanceId)
+            {
+                return journaled;
+            }
+
+            var name = this.registry.Read(EnumPath + instanceId, "FriendlyName").Text
+                ?? this.registry.Read(EnumPath + instanceId, "DeviceDesc").Text;
+            return name == null ? instanceId : name[(name.LastIndexOf(';') + 1)..];
+        }
 
         /// <summary>A value ThreadPilot wrote that is no longer there. Entries it put back to the original itself do not count.</summary>
         private static bool IsReset(RegistryTweakHistory.TrackedEntry entry) =>
@@ -537,6 +720,8 @@ namespace ThreadPilot.Services
                         _ => RegistryTweakHistory.RegistryValue.From(write.Value, write.Kind));
                 }
 
+                var drifted = this.IntendedEntries(journal).Where(item => IsReset(item.Entry)).Select(item => item.InstanceId);
+                this.RecordDrivers(journal, drifted.ToList());
                 this.TrySaveJournal(journal);
                 return InterruptWriteResult.Ok;
             }
@@ -657,10 +842,9 @@ namespace ThreadPilot.Services
                 }
 
                 journal.RecordOriginal(id, id, entry.Path, entry.Name, entry.Original);
-                if (entry.Current == entry.Written)
-                {
-                    journal.SetWritten(value => value.Path == entry.Path && value.Name == entry.Name, _ => entry.Written);
-                }
+
+                // Also when it is not in place any more: the history says ThreadPilot still means it to be.
+                journal.SetWritten(value => value.Path == entry.Path && value.Name == entry.Name, _ => entry.Written);
             }
 
             return journal;
